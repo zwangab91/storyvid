@@ -116,6 +116,8 @@ jobs:
               git -C "$dest" rm -rfq .
             fi
             mkdir -p "$dest/$name"
+            # GitHub refuses files over 100 MB; leave any such file out so the rest (the paid media) is still saved.
+            find "$src" -type f -size +95M -print -delete | sed 's/^/::warning::not saved (over 95 MB): /'
             rsync -a --delete "$src/" "$dest/$name/"
             git -C "$dest" add -A "$name"
             if git -C "$dest" diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi

@@ -664,7 +664,7 @@ class Film:
             _write_wav_f32(wav, mix, SAMPLE_RATE)
             cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s",
                    f"{CANVAS_WIDTH}x{CANVAS_HEIGHT}", "-r", str(fps), "-i", "-", "-i", wav,
-                   "-map", "0:v", "-map", "1:a", "-c:v", "libvpx-vp9", "-b:v", "4500k", "-deadline", "good",
+                   "-map", "0:v", "-map", "1:a", "-c:v", "libvpx-vp9", "-b:v", "4500k", "-qmin", "4", "-qmax", "56", "-deadline", "good",
                    "-cpu-used", "4", "-row-mt", "1", "-pix_fmt", "yuv420p", "-c:a", "libopus", "-b:a", "128k",
                    "-shortest", out_webm]
             if out_mp4:
