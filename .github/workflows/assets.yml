@@ -52,7 +52,7 @@ jobs:
           pip install requests pillow numpy opencv-python-headless
           if grep -q '"kind": *"paperwing"' "$MANIFEST"; then
             pip install skia-python
-            command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libegl1 libgl1 libfontconfig1
           fi
 
       - name: Check inputs

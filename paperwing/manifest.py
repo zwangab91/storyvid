@@ -89,9 +89,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     log(f"[paperwing] {len(p['scenes'])} beats, {sum(1 for s in p['scenes'] if s.get('videoClipUrl'))} clips; "
         f"spent ${ledger.total - before:.2f} this run, ${ledger.total:.2f} in all")
     if m.get("export", True) and done and not stopped:
-        from .cinema import export_story_film
         slug = p["slug"]
         try:
+            from .cinema import export_story_film
             export_story_film(out_dir, os.path.join(out_dir, f"{slug}.webm"), os.path.join(out_dir, f"{slug}.mp4"), log)
         except Exception as e:  # the paid work is saved either way; the film can be exported again locally
             log(f"[paperwing] export failed: {e}")
