@@ -1,0 +1,253 @@
+{
+ "id": "pilot-jingwei",
+ "slug": "jingwei-fills-the-sea",
+ "title": "Jingwei Fills the Sea",
+ "nativeTitle": "精卫填海",
+ "subtitle": "Chinese myth — crow-like patterned bird with white beak & red feet",
+ "language": "zh",
+ "isPilot": true,
+ "coverImage": "/src/assets/images/pilot_jingwei_crow_collage_1795700804897.jpg",
+ "sourceText": "《山海经·北山经》记载：炎帝的小女儿女娃非常喜爱大海。有一天，她去东海游玩，不幸溺水再也没有回来。女娃化作一只居住在发鸠山上的小鸟，名叫“精卫”——它形似乌鸦，头上有精致的花纹，长着洁白的尖喙和赤红的双足（其状如乌，文首，白喙，赤足），常发出清脆的“精卫、精卫”鸣声。为了不让东海再吞噬生灵，精卫每日飞往西山，用白喙衔起树枝与小石子，飞越辽阔海面投进东海。无论风浪多大，它始终振翅不息，立志将东海填平。",
+ "voiceName": "Kore",
+ "imageQuality": "high",
+ "videoClipDuration": "auto",
+ "styleProfile": {
+  "paperTexture": "rich-acrylic",
+  "edgeStyle": "crisp-scissor",
+  "backdropStyle": "archival-cream",
+  "characterBible": "Faithful to the Classic of Mountains and Seas (\"shaped like a crow, patterned head, white beak, red feet\"): Jingwei is a noble crow-shaped mythical bird built from layered hand-painted acrylic tissue-paper cutouts—sleek ink-black, deep charcoal, and midnight-indigo crow body, wings, and tail feathers with subtle sponge mottling; an ornate patterned head decorated with cream, golden-ochre, and umber geometric feather markings; a crisp pure ivory-white pointed beak (NEVER red); an expressive dark round eye; and vivid cinnabar-red feet and talons carrying a brown cut-paper twig and speckled pebble.",
+  "palette": [
+   {
+    "name": "Raven Ink",
+    "hex": "#1F2430",
+    "usage": "Crow-like body, wings, and tail feathers"
+   },
+   {
+    "name": "Ivory Beak & Crown",
+    "hex": "#F3EEE4",
+    "usage": "Pure white pointed beak and patterned head markings"
+   },
+   {
+    "name": "Cinnabar Talons",
+    "hex": "#D63A2A",
+    "usage": "Vivid red feet/claws and Nüwa’s robe accents"
+   },
+   {
+    "name": "Eastern Sea Indigo",
+    "hex": "#1B498A",
+    "usage": "Layered comb-textured ocean waves"
+   },
+   {
+    "name": "West Mountain Sienna",
+    "hex": "#B85D2A",
+    "usage": "Distant Fajiu/West Mountain ridges, twigs, and pebbles"
+   }
+  ],
+  "styleNotes": "Blend Eric Carle’s unmistakable acrylic-painted tissue-paper collage craft with classical Chinese mountain-and-sea minimalism: sweeping blue comb-textured paper waves, warm sienna mountain silhouettes, layered sponge-mottled textures, and open archival cream-white sky space."
+ },
+ "characters": [
+  {
+   "id": "nuwa-girl",
+   "name": "Nüwa (Young Girl · 女娃)",
+   "role": "Pre-transformation human protagonist",
+   "description": "Nine-year-old ancient Chinese girl crafted from flat hand-painted tissue-paper cutouts: round cheerful warm-peach paper face, dark ink-black hair strictly tied in two neat high double hair buns secured with bright cinnabar-red paper ribbons (NEVER loose hair), wearing a flowing terracotta-red and golden-ochre traditional long-sleeved tunic over an off-white pleated skirt and cloth sandals.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-nuwa-girl.jpg"
+  },
+  {
+   "id": "jingwei-bird",
+   "name": "Jingwei Bird (精卫鸟)",
+   "role": "Reborn mythical crow-like bird",
+   "description": "Faithful to the Classic of Mountains and Seas (\"shaped like a crow, patterned head, white beak, red feet\"): a noble crow-shaped mythical bird built from layered hand-painted acrylic tissue-paper cutouts—sleek ink-black, deep charcoal, and midnight-indigo crow body, wings, and tail feathers with subtle sponge mottling; an ornate patterned head decorated with cream, golden-ochre, and umber geometric feather markings; a crisp pure ivory-white pointed beak (NEVER red); an expressive dark round eye; and vivid cinnabar-red feet and talons carrying a brown cut-paper twig and speckled pebble.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-jingwei-bird.jpg"
+  }
+ ],
+ "referenceSheetStatus": "ready",
+ "musicPrompt": "Poetic gentle storybook acoustic chamber piece blending delicate Chinese guzheng plucks, warm bamboo flute, and soft wooden glockenspiel, hopeful and resilient lullaby mood, no vocals, 30 seconds loopable.",
+ "musicCues": {
+  "heroic-warm": {
+   "prompt": "Poetic storybook acoustic chamber score blending delicate Chinese guzheng plucks, warm bamboo flute, and gentle chamber strings, luminous coastal wonder and steady determination, no vocals, 30 seconds loopable.",
+   "status": "ready",
+   "audio": "media/music-heroic-warm.mp3"
+  },
+  "somber-tense": {
+   "prompt": "Poignant, hushed Chinese myth acoustic chamber cue with slow mournful bamboo flute, deep sustained cello swells, and sparse reverberant guzheng notes evoking stormy ocean waves and quiet sorrow, no vocals, 30 seconds loopable.",
+   "status": "ready",
+   "audio": "media/music-somber-tense.mp3"
+  },
+  "joyful-finale": {
+   "prompt": "Uplifting, resolute poetic chamber finale with soaring bamboo flute, cascading bright guzheng harmonics, and shimmering wooden glockenspiel honoring unwavering courage over the sea, no vocals, 30 seconds loopable.",
+   "status": "ready",
+   "audio": "media/music-joyful-finale.mp3"
+  }
+ },
+ "musicStatus": "ready",
+ "musicVolume": 0.28,
+ "captionMode": "bilingual",
+ "updatedAt": 1796024963877,
+ "scenes": [
+  {
+   "id": "jw-s1",
+   "index": 1,
+   "title": "东海上的小船 · Boat on the Eastern Sea",
+   "narrationText": "很久很久以前，炎帝的小女儿女娃非常喜爱波光粼粼的大海，乘着一叶小舟驶向宽广的东海。",
+   "translationText": "Long ago, Emperor Yan’s young daughter Nüwa loved the sparkling ocean and sailed a small boat onto the vast Eastern Sea.",
+   "visualPrompt": "A poetic 2D hand-painted tissue-paper collage on clean cream-white paper sky: young Nüwa in a flowing vermilion and golden-ochre cut-paper robe sailing a crescent painted-wood paper boat over calm layered cerulean and turquoise brushstroke ocean waves.",
+   "motionPrompt": "Gentle 2D paper-cutout animation: the crescent paper boat bobs softly across layered turquoise brushed-paper waves while a warm golden tissue-paper sun glows in the cream sky.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "characterIds": [
+    "nuwa-girl"
+   ],
+   "referenceMode": "full",
+   "durationSec": 13,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-jw-s1.wav",
+   "narrationDurationSec": 11.87,
+   "recordedNarrationText": "很久很久以前，炎帝的小女儿女娃非常喜爱波光粼粼的大海，乘着一叶小舟驶向宽广的东海。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024536650-ch1",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 11.87,
+   "pauseAfterSec": 1.06,
+   "keyframeImage": "media/keyframe-jw-s1.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-jw-s1.mp4",
+   "videoDurationSec": 13,
+   "videoRenderedNarrationText": "很久很久以前，炎帝的小女儿女娃非常喜爱波光粼粼的大海，乘着一叶小舟驶向宽广的东海。"
+  },
+  {
+   "id": "jw-s2",
+   "index": 2,
+   "title": "狂风与巨浪 · The Rising Storm",
+   "narrationText": "忽然间乌云密布，狂风卷起层层深蓝色的巨浪，将小小的木船吞没在汹涌的波涛之中。",
+   "translationText": "Suddenly dark clouds gathered, and fierce winds raised towering indigo waves that swallowed the little wooden boat.",
+   "visualPrompt": "Dramatic yet picture-book friendly Eric Carle tissue-paper collage: curling multi-layered waves of deep indigo, Prussian blue, and white-foamed acrylic tissue paper rising steeply against swirled charcoal-blue storm cloud cutouts, with a tiny tilted wooden paper boat cresting the wave.",
+   "motionPrompt": "Expressive 2D paper-cutout stop-motion: layered indigo painted-paper waves surge and curl in rhythmic stepped motion while textured paper clouds drift swiftly across the sky.",
+   "backgroundTone": "moonlit-indigo",
+   "musicMood": "somber-tense",
+   "characterIds": [],
+   "referenceMode": "style-only",
+   "durationSec": 13,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-jw-s2.wav",
+   "narrationDurationSec": 11.79,
+   "recordedNarrationText": "忽然间乌云密布，狂风卷起层层深蓝色的巨浪，将小小的木船吞没在汹涌的波涛之中。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024536650-ch1",
+   "oneTakeStartSec": 11.87,
+   "oneTakeEndSec": 23.66,
+   "pauseAfterSec": 1.12,
+   "keyframeImage": "media/keyframe-jw-s2.jpg",
+   "lastResolvedReferenceMode": "style-only",
+   "videoClipUrl": "media/video-jw-s2.mp4",
+   "videoDurationSec": 13,
+   "videoRenderedNarrationText": "忽然间乌云密布，狂风卷起层层深蓝色的巨浪，将小小的木船吞没在汹涌的波涛之中。"
+  },
+  {
+   "id": "jw-s3",
+   "index": 3,
+   "title": "化作精卫鸟 · Reborn as Jingwei",
+   "narrationText": "女娃化作一只形似乌鸦的精卫鸟——头有花纹、白喙赤足，展翅飞向天空。",
+   "translationText": "Nüwa was reborn as the crow-like Jingwei bird—patterned crown, white beak, and red feet—soaring into the sky.",
+   "visualPrompt": "Close-up hero portrait in hand-painted acrylic tissue-paper collage on clean cream archival paper: the crow-shaped mythical Jingwei bird spreading wide layered ink-black, charcoal, and midnight-indigo painted paper wings, with ornate cream-and-ochre geometric patterned head feathers, a crisp pure ivory-white pointed beak, and vivid cinnabar-red feet rising above gentle blue waves.",
+   "motionPrompt": "Graceful 2D tissue-paper cutout animation: the crow-shaped Jingwei bird unfurls its dark textured cut-paper wings, lifting upward with gentle rhythmic wingbeats and tucked crimson talons against bright cream paper.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "characterIds": [
+    "jingwei-bird"
+   ],
+   "referenceMode": "full",
+   "durationSec": 12,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-jw-s3.wav",
+   "narrationDurationSec": 10.18,
+   "recordedNarrationText": "女娃化作一只形似乌鸦的精卫鸟——头有花纹、白喙赤足，展翅飞向天空。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024536650-ch1",
+   "oneTakeStartSec": 23.66,
+   "oneTakeEndSec": 33.84,
+   "pauseAfterSec": 1.16,
+   "keyframeImage": "media/keyframe-jw-s3.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-jw-s3.mp4",
+   "videoDurationSec": 12,
+   "videoRenderedNarrationText": "女娃化作一只形似乌鸦的精卫鸟——头有花纹、白喙赤足，展翅飞向天空。"
+  },
+  {
+   "id": "jw-s4",
+   "index": 4,
+   "title": "西山衔木石 · Twigs from West Mountain",
+   "narrationText": "她飞往遥远的西山，小心翼翼地用洁白的尖喙衔起细树枝和花纹小石子，准备飞回东海。",
+   "translationText": "She flew to distant West Mountain, carefully gathering slender twigs and speckled pebbles in her pure white beak to carry back to the sea.",
+   "visualPrompt": "Layered burnt-sienna, terracotta, and olive-green painted tissue-paper mountain peaks on clean archival cream paper, where the crow-shaped Jingwei bird (dark ink-black and indigo layered tissue wings, ornate cream-and-gold patterned head, crisp ivory-white pointed beak, and bright cinnabar-red feet) perches beside a stylized pine branch, delicately picking up a cut-paper brown twig and speckled pebble in its white beak.",
+   "motionPrompt": "Charming 2D cutout stop-motion: Jingwei hops lightly on her bright red talons along the painted sienna mountain ridge, tilts her patterned head, and lifts a cut-paper twig and speckled stone into her ivory-white beak.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "characterIds": [
+    "jingwei-bird"
+   ],
+   "referenceMode": "full",
+   "durationSec": 13,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-jw-s4.wav",
+   "narrationDurationSec": 11.17,
+   "recordedNarrationText": "她飞往遥远的西山，小心翼翼地用洁白的尖喙衔起细树枝和花纹小石子，准备飞回东海。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024536650-ch1",
+   "oneTakeStartSec": 33.84,
+   "oneTakeEndSec": 45.012,
+   "keyframeImage": "media/keyframe-jw-s4.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-jw-s4.mp4",
+   "videoDurationSec": 13,
+   "videoRenderedNarrationText": "她飞往遥远的西山，小心翼翼地用洁白的尖喙衔起细树枝和花纹小石子，准备飞回东海。"
+  },
+  {
+   "id": "jw-s5",
+   "index": 5,
+   "title": "矢志填东海 · Never Giving Up",
+   "narrationText": "日复一日，白喙赤足的精卫鸟迎风飞翔，将木枝与石子投入东海，永不放弃。",
+   "translationText": "Day after day, the white-beaked, red-footed Jingwei braved the wind, dropping twigs and pebbles into the Eastern Sea.",
+   "visualPrompt": "A courageous crow-shaped Jingwei bird with layered ink-black, charcoal, and midnight-blue painted tissue-paper wings, ornate cream-and-gold patterned head feathers, a crisp ivory-white pointed beak, and vivid cinnabar-red talons soaring steadily above rolling cobalt and indigo painted tissue-paper ocean waves while carrying a brown twig and speckled pebble, distant burnt-sienna West Mountain on the horizon against crisp archival cream sky.",
+   "motionPrompt": "Inspiring 2D tissue-paper cutout animation: Jingwei glides steadily across the frame with rhythmic painted-paper wingbeats as rolling indigo paper waves shimmer below and a tiny pebble drops toward the sea.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "joyful-finale",
+   "characterIds": [
+    "jingwei-bird"
+   ],
+   "referenceMode": "full",
+   "durationSec": 13,
+   "keyframeImage": "/src/assets/images/pilot_jingwei_crow_collage_1795700804897.jpg",
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-jw-s5.wav",
+   "narrationDurationSec": 11.5,
+   "recordedNarrationText": "日复一日，白喙赤足的精卫鸟迎风飞翔，将木枝与石子投入东海，永不放弃。",
+   "recordedPronunciationGuide": "",
+   "videoClipUrl": "media/video-jw-s5.mp4",
+   "videoDurationSec": 13,
+   "videoRenderedNarrationText": "日复一日，白喙赤足的精卫鸟迎风飞翔，将木枝与石子投入东海，永不放弃。"
+  }
+ ],
+ "masterNarrationTracks": {
+  "onetake-1796024536650-ch1": "media/master-onetake-1796024536650-ch1.wav"
+ },
+ "referenceSheetImage": "media/sheet-nuwa-girl.jpg",
+ "musicAudio": "media/music-heroic-warm.mp3"
+}
