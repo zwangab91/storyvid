@@ -93,7 +93,7 @@
  "musicStatus": "ready",
  "musicVolume": 0.28,
  "captionMode": "bilingual",
- "updatedAt": 1796024934511,
+ "updatedAt": 1796026854743,
  "scenes": [
   {
    "id": "rrh-s1",
@@ -112,8 +112,8 @@
    "durationSec": 11,
    "keyframeImage": "/src/assets/images/pilot_red_riding_hood_collage_1795424787023.jpg",
    "keyframeStatus": "ready",
-   "videoStatus": "error",
-   "motionMode": "cutout-2d",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
    "narrationStatus": "ready",
    "narrationAudio": "media/voice-rrh-s1.wav",
    "narrationDurationSec": 9.34,
@@ -123,7 +123,9 @@
    "oneTakeStartSec": 0.0,
    "oneTakeEndSec": 9.34,
    "pauseAfterSec": 0.88,
-   "videoError": "400 : Interpolation duration 11 seconds exceeds maximum duration 10 seconds."
+   "videoClipUrl": "media/video-rrh-s1.mp4",
+   "videoDurationSec": 11,
+   "videoRenderedNarrationText": "With a bright scarlet cloak on her shoulders and a basket of honey bread in hand, Little Red Riding Hood stepped onto the woodland path."
   },
   {
    "id": "rrh-s2",
