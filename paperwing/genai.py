@@ -1,0 +1,282 @@
+"""The slice of @google/genai that Paperwing Studio uses, over plain REST, sending the same request bodies.
+
+`ai.models.generateContent({model, contents, config})` in the JavaScript SDK becomes `generate_content(model,
+contents, config, api_version)`: contents are normalised the way the SDK does (a string becomes one user turn; an object
+with `parts` becomes a user turn), and `config` is split into `generationConfig`, `systemInstruction` and `tools`.
+`generateContentStream` is `streamGenerateContent?alt=sse`, and `ai.interactions.create` is `POST /v1beta/interactions`.
+
+Every call is recorded in a spend ledger (`Ledger`), priced from the response's usage metadata where it has one.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import time
+
+BASE = "https://generativelanguage.googleapis.com"
+USER_AGENT = "aistudio-build"  # Paperwing's getAiClient sets this header
+
+# USD per million tokens (input, output) and flat prices, Gemini API standard tier. gemini-4-hydrogen and
+# gemini-3.1-flash-lite prices are estimates (no public price seen); everything else as storyvid already uses.
+PRICES = {
+    "gemini-4-hydrogen": {"in": 2.00, "out": 12.00, "estimate": True},
+    "gemini-3.1-flash-lite": {"in": 0.10, "out": 0.40, "estimate": True},
+    "gemini-3.8-flash-tts": {"in": 0.50, "out": 9.00},
+    "gemini-nano-banana-2.1": {"in": 1.50, "out": 7.50, "image_out": 30.00},
+    "gemini-3.1-flash-lite-image": {"in": 0.10, "out": 0.40, "image_out": 30.00, "estimate": True},
+    "gemini-omni-1.2-flash": {"in": 1.50, "out": 9.00, "video_out": 12.00},
+    "lyria-3-clip-preview": {"flat": 0.04},
+}
+
+# rough cost of one call, for the budget check before it starts
+UPCOMING = {"gemini-4-hydrogen": 0.08, "gemini-3.1-flash-lite": 0.002, "gemini-3.8-flash-tts": 0.03,
+            "gemini-nano-banana-2.1": 0.05, "gemini-3.1-flash-lite-image": 0.045, "lyria-3-clip-preview": 0.04}
+
+
+class GeminiError(Exception):
+    pass
+
+
+class StopRun(GeminiError):
+    """The run's budget or deadline is reached: stop starting paid calls, keep what is done."""
+
+
+class Ledger:
+    """Spend log: one record per call, kept in <out>/spend.json."""
+
+    def __init__(self, path: str | None = None, budget_usd: float | None = None, deadline: float | None = None):
+        self.path = path
+        self.budget = budget_usd
+        self.deadline = deadline  # epoch seconds after which no new call starts
+        self.records: list[dict] = []
+        if path and os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                self.records = json.load(f).get("calls", [])
+
+    @property
+    def total(self) -> float:
+        return round(sum(r.get("usd", 0.0) for r in self.records), 4)
+
+    def check(self, upcoming_usd: float = 0.0, what: str = ""):
+        if self.deadline is not None and time.time() > self.deadline:
+            raise StopRun(f"time limit reached before {what or 'the next call'}")
+        if self.budget is not None and self.total + upcoming_usd > self.budget:
+            raise StopRun(f"budget ${self.budget:.2f} would be exceeded by {what or 'this call'} "
+                              f"(spent ${self.total:.2f}, next about ${upcoming_usd:.2f})")
+
+    def add(self, model: str, purpose: str, usage: dict | None = None, extra: dict | None = None):
+        usd, tokens = price_of(model, usage or {})
+        rec = {"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": model, "purpose": purpose,
+               "usd": round(usd, 5), "tokens": tokens}
+        if PRICES.get(model, {}).get("estimate"):
+            rec["price_is_estimate"] = True
+        if extra:
+            rec.update(extra)
+        self.records.append(rec)
+        self.save()
+        return rec
+
+    def save(self):
+        if not self.path:
+            return
+        os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
+        by_model: dict[str, float] = {}
+        for r in self.records:
+            by_model[r["model"]] = round(by_model.get(r["model"], 0.0) + r.get("usd", 0.0), 4)
+        with open(self.path, "w", encoding="utf-8") as f:
+            json.dump({"total_usd": self.total, "by_model": by_model, "calls": self.records}, f, indent=1)
+
+
+def price_of(model: str, usage: dict) -> tuple[float, dict]:
+    """-> (usd, token counts) from generateContent usageMetadata or Interactions usage."""
+    p = PRICES.get(model, {"in": 2.0, "out": 12.0, "estimate": True})
+    if "flat" in p:
+        return p["flat"], {}
+    if "total_input_tokens" in usage or "output_tokens_by_modality" in usage:  # Interactions API
+        vid = sum(x.get("tokens", 0) for x in usage.get("output_tokens_by_modality", []) if x.get("modality") == "video")
+        tin = usage.get("total_input_tokens", 0)
+        tout = usage.get("total_output_tokens", 0) - vid + usage.get("total_thought_tokens", 0)
+        usd = (tin * p.get("in", 0) + vid * p.get("video_out", 0) + max(0, tout) * p.get("out", 0)) / 1e6
+        return usd, {"in": tin, "video_out": vid, "other_out": max(0, tout)}
+    tin = usage.get("promptTokenCount", 0)
+    img = 0
+    for d in usage.get("candidatesTokensDetails", []) or []:
+        if d.get("modality") == "IMAGE":
+            img += d.get("tokenCount", 0)
+    tout = usage.get("candidatesTokenCount", 0) - img + usage.get("thoughtsTokenCount", 0)
+    usd = (tin * p.get("in", 0) + img * p.get("image_out", 0) + max(0, tout) * p.get("out", 0)) / 1e6
+    return usd, {"in": tin, "image_out": img, "other_out": max(0, tout)}
+
+
+# --------------------------------------------------------------------------- request shaping (as the JS SDK does)
+
+def to_contents(contents) -> list[dict]:
+    if isinstance(contents, str):
+        return [{"role": "user", "parts": [{"text": contents}]}]
+    if isinstance(contents, dict):
+        c = dict(contents)
+        c.setdefault("role", "user")
+        return [c]
+    out = []
+    for c in contents:
+        if isinstance(c, str):
+            out.append({"role": "user", "parts": [{"text": c}]})
+        else:
+            c = dict(c)
+            c.setdefault("role", "user")
+            out.append(c)
+    return out
+
+
+GEN_CONFIG_KEYS = ("responseMimeType", "responseSchema", "imageConfig", "thinkingConfig", "responseModalities",
+                   "speechConfig", "temperature", "topP", "topK", "maxOutputTokens", "candidateCount", "seed")
+
+
+def build_body(contents, config: dict | None) -> dict:
+    config = dict(config or {})
+    body: dict = {"contents": to_contents(contents)}
+    si = config.pop("systemInstruction", None)
+    if si:
+        body["systemInstruction"] = {"parts": [{"text": si}]} if isinstance(si, str) else si
+    tools = config.pop("tools", None)
+    if tools:
+        body["tools"] = tools
+    gen = {k: config.pop(k) for k in GEN_CONFIG_KEYS if k in config}
+    if gen:
+        body["generationConfig"] = gen
+    return body
+
+
+def response_text(data: dict) -> str:
+    """The SDK's `response.text`: the first candidate's text parts that are not thoughts, joined."""
+    cand = (data.get("candidates") or [{}])[0]
+    parts = (cand.get("content") or {}).get("parts") or []
+    texts = [p["text"] for p in parts if isinstance(p.get("text"), str) and not p.get("thought")]
+    return "".join(texts)
+
+
+def inline_parts(data: dict) -> list[dict]:
+    cand = (data.get("candidates") or [{}])[0]
+    out = []
+    for p in (cand.get("content") or {}).get("parts") or []:
+        inline = p.get("inlineData") or p.get("inline_data")
+        if inline and inline.get("data"):
+            out.append({"data": inline["data"], "mimeType": inline.get("mimeType") or inline.get("mime_type")})
+    return out
+
+
+# --------------------------------------------------------------------------- client
+
+class Client:
+    def __init__(self, api_key: str | None = None, ledger: Ledger | None = None, session=None, log=print):
+        self.api_key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
+        self.ledger = ledger or Ledger()
+        self.log = log
+        if session is None:
+            import requests
+            session = requests.Session()
+        self.http = session
+
+    def _headers(self) -> dict:
+        if not self.api_key:
+            raise GeminiError("GEMINI_API_KEY is not configured. Please attach your Gemini API key in Settings > Secrets.")
+        return {"x-goog-api-key": self.api_key, "Content-Type": "application/json", "User-Agent": USER_AGENT}
+
+    def _post(self, url: str, body: dict, timeout: float = 600, stream: bool = False):
+        last = ""
+        for k in range(4):
+            try:
+                r = self.http.post(url, headers=self._headers(), json=body, timeout=timeout, stream=stream)
+            except Exception as e:  # network trouble: retry like the SDK's transport would surface it
+                last = f"network error: {e}"
+                time.sleep(10 * (k + 1))
+                continue
+            if r.status_code == 200:
+                return r
+            try:
+                err = r.json().get("error", {})
+                msg = f"{r.status_code} {err.get('status', '')}: {err.get('message', '')}"
+            except ValueError:
+                msg = f"{r.status_code}: {r.text[:300]}"
+            last = msg
+            if r.status_code in (429, 500, 502, 503, 504) and k < 3:
+                time.sleep(15 * (k + 1))
+                continue
+            break
+        raise GeminiError(last)
+
+    def generate_content(self, model: str, contents, config: dict | None = None, api_version: str = "v1beta",
+                         purpose: str = "") -> dict:
+        url = f"{BASE}/{api_version}/models/{model}:generateContent"
+        self.ledger.check(UPCOMING.get(model, 0.05), purpose or model)
+        data = self._post(url, build_body(contents, config)).json()
+        self.ledger.add(model, purpose, data.get("usageMetadata"))
+        return data
+
+    def generate_content_stream(self, model: str, contents, config: dict | None = None, api_version: str = "v1beta",
+                                purpose: str = "") -> list[dict]:
+        url = f"{BASE}/{api_version}/models/{model}:streamGenerateContent?alt=sse"
+        self.ledger.check(UPCOMING.get(model, 0.05), purpose or model)
+        r = self._post(url, build_body(contents, config), stream=True)
+        chunks, usage = [], None
+        for line in r.iter_lines(decode_unicode=True):
+            if not line or not line.startswith("data:"):
+                continue
+            payload = line[5:].strip()
+            if not payload:
+                continue
+            chunk = json.loads(payload)
+            chunks.append(chunk)
+            usage = chunk.get("usageMetadata") or usage
+        self.ledger.add(model, purpose, usage)
+        return chunks
+
+    def interactions_create(self, body: dict, purpose: str = "", timeout: float = 300) -> dict:
+        url = f"{BASE}/v1beta/interactions"
+        self.ledger.check(0.0, purpose or "interaction")
+        data = self._post(url, body, timeout=max(timeout, 900)).json()
+        t0 = time.time()
+        while data.get("id") and data.get("status") in ("in_progress", "pending", "queued") and not _find_block(data, "video"):
+            if time.time() - t0 > 900:
+                raise GeminiError("interaction did not finish in time")
+            time.sleep(10)
+            data = self.http.get(f"{url}/{data['id']}", headers=self._headers(), timeout=120).json()
+        self.ledger.add(body.get("model", "?"), purpose, data.get("usage"))
+        return data
+
+    def fetch(self, uri: str) -> tuple[bytes, str]:
+        for _ in range(60):
+            r = self.http.get(uri, headers={"x-goog-api-key": self.api_key} if self.api_key else None, timeout=300)
+            if r.status_code == 200 and r.content:
+                return r.content, r.headers.get("content-type", "")
+            time.sleep(10)
+        raise GeminiError(f"Failed to retrieve generated video stream ({r.status_code}).")
+
+
+def _find_block(obj, kind: str):
+    if isinstance(obj, dict):
+        if obj.get("type") == kind and (obj.get("data") or obj.get("uri")):
+            return obj
+        for v in obj.values():
+            hit = _find_block(v, kind)
+            if hit:
+                return hit
+    elif isinstance(obj, list):
+        for v in obj:
+            hit = _find_block(v, kind)
+            if hit:
+                return hit
+    return None
+
+
+def output_video(interaction: dict) -> dict | None:
+    """The SDK's `interaction.output_video`: the video block of the interaction's outputs."""
+    for key in ("output_video", "outputVideo"):
+        if isinstance(interaction.get(key), dict):
+            return interaction[key]
+    return _find_block(interaction.get("outputs") or interaction.get("steps") or interaction, "video")
+
+
+def b64(raw: bytes) -> str:
+    return base64.b64encode(raw).decode()

@@ -1,0 +1,196 @@
+"""Tests for the Paperwing Studio port (paperwing/), offline against tests/paperwing_fake.py."""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from paperwing import pipeline as P  # noqa: E402
+from paperwing.audio_param import AudioParam  # noqa: E402
+from paperwing.genai import Client, Ledger, StopRun  # noqa: E402
+from paperwing.measure import compute_target_video_duration_sec, measure_audio_duration  # noqa: E402
+from paperwing.moods import compute_music_transition_profile, get_active_project_moods  # noqa: E402
+from paperwing.studio import Studio, custom_project, pilot_project, run  # noqa: E402
+
+STORY = ("Once a quick brown hare laughed at a slow green tortoise. The tortoise only smiled. "
+         "She said they should race to the old oak. The hare agreed at once. The animals gathered at dawn. "
+         "The fox waved a red leaf to start. The hare shot ahead like an arrow. The tortoise walked on, step by step. "
+         "Halfway there the hare lay down in the shade. Soon he was fast asleep. "
+         "The tortoise passed him without a sound. She kept going all afternoon. "
+         "The hare woke as the sun went down. He ran as fast as he could. "
+         "But the tortoise was already at the oak. Slow and steady wins the race.")
+
+
+def test_js_number_helpers():
+    assert P.to_fixed(1.005) == "1.00" and P.to_fixed(2.675) == "2.67" and P.to_fixed(0.125) == "0.13"
+    assert P.js_round(2.5) == 3 and P.js_round(-2.5) == -2 and P.js_round(-0.5) == 0
+    assert P.kebab("  Jing Wei--Bird ") == "jing-wei-bird" and P.kebab("Hare") == "hare"
+
+
+def test_speech_estimates_and_target_durations():
+    assert P.estimate_speech_seconds_server("", "en") == 5
+    assert P.estimate_speech_seconds_server("one two three", "en") == 3
+    assert P.estimate_speech_seconds_server("w " * 30, "en") == math.ceil(30 / 2.15 + 0.6)
+    assert P.estimate_speech_seconds_server("精" * 31, "zh") == math.ceil(31 / 3.1 + 0.6)
+    assert compute_target_video_duration_sec({"narrationDurationSec": 7.3}, "auto", "en") == 9
+    assert compute_target_video_duration_sec({"narrationDurationSec": 14.5}, "auto", "en") == 15
+    assert compute_target_video_duration_sec({"durationSec": 6, "narrationText": "a b"}, "8s", "en") == 8
+    assert P.normalize_omni_duration_sec(2) == 3 and P.normalize_omni_duration_sec("12s") == 12
+    assert P.normalize_omni_duration_sec(None) == 6
+
+
+def test_audio_param_matches_web_audio_semantics():
+    g = AudioParam(0.0001, 1000, 5000)
+    g.set_value_at_time(0.2, 0.0)
+    g.linear_ramp_to_value_at_time(1.0, 1.0)
+    g.advance(0.5)
+    assert abs(g.value_at(0.5) - 0.6) < 1e-9
+    cur = g.value_at(0.5)
+    g.cancel_scheduled_values(0.5)  # the ramp to 1.0 at t=1 is gone ...
+    g.set_value_at_time(cur, 0.5)
+    g.linear_ramp_to_value_at_time(0.0, 1.5)
+    out = g.finish()
+    assert abs(out[250] - 0.4) < 1e-6  # ... but the part already played keeps it
+    assert abs(out[1000] - 0.3) < 1e-6 and abs(out[1499] - 0.0006) < 1e-3 and out[3000] == 0.0
+    g2 = AudioParam(0.5, 1000, 100)
+    g2.set_value_at_time(0.1, 0.05)
+    g2.set_value_at_time(0.9, 0.05)  # same type, same time: replaces
+    assert len(g2.events) == 1 and abs(g2.finish()[60] - 0.9) < 1e-6 and g2.out[10] == 0.5
+
+
+def test_music_transitions():
+    assert compute_music_transition_profile("heroic-warm", "somber-tense")["kind"] == "v-fade"
+    assert compute_music_transition_profile("heroic-warm", "joyful-finale")["kind"] == "crossfade"
+    assert compute_music_transition_profile(None, "joyful-finale")["kind"] == "hold"
+    p = {"scenes": [{"musicMood": "joyful-finale"}, {"musicMood": "x"}]}
+    assert get_active_project_moods(p) == ["heroic-warm", "joyful-finale"]
+
+
+def test_silence_valleys_on_speech():
+    from paperwing_fake import speech_wav, scene_timings
+    pcm = P.parse_wav_pcm16(speech_wav("One two three four. Five six seven. Eight nine."))
+    v = P.detect_silence_valleys(pcm)["valleys"]
+    t = scene_timings(["One two three four.", "Five six seven.", "Eight nine."])
+    mids = [x["midpointSec"] for x in v]
+    for (_, end), (start, _) in zip(t, t[1:]):
+        assert any(abs(m - (end + start) / 2) < 0.06 for m in mids)
+
+
+def test_pronunciation_guide():
+    g = P.apply_pronunciation_guide("精卫衔石", "精卫=jīng wèi，衔 (xián)")
+    assert g["spokenText"] == "jīng wèi衔石" and g["phoneticHint"] == "衔 (xián)"
+
+
+def test_pilots_load():
+    p = pilot_project("pilot-jingwei")
+    assert p["voiceName"] == "Kore" and p["language"] == "zh" and p["sourceText"]
+    assert pilot_project("pilot-kuafu")["voiceName"] == "Charon"
+
+
+def test_budget_stop(tmp_path):
+    from paperwing_fake import FakeGemini
+    ledger = Ledger(str(tmp_path / "spend.json"), budget_usd=0.01)
+    ai = Client(api_key="test", ledger=ledger, session=FakeGemini(), log=lambda *a: None)
+    with pytest.raises(StopRun):
+        P.generate_storyboard(ai, "T", "T", "en", STORY)
+
+
+@pytest.fixture(scope="module")
+def made(tmp_path_factory):
+    from paperwing_fake import FakeGemini
+    out = str(tmp_path_factory.mktemp("pw"))
+    fake = FakeGemini()
+    ai = Client(api_key="test", ledger=Ledger(os.path.join(out, "spend.json")), session=fake, log=lambda *a: None)
+    st = Studio(custom_project("The Tortoise and the Hare", "龟兔赛跑", "en", STORY), out, ai, log=lambda *a: None)
+    run(st)
+    return st, fake, out
+
+
+def test_studio_end_to_end(made):
+    st, fake, out = made
+    p = st.p
+    models = [c[0] for c in fake.calls]
+    # Stage 1: the over-long first beat was split by the storyboard itself (est > 13.8 s)
+    assert any("Split this single storybook scene" in json.dumps(c[2]) for c in fake.calls[:3])
+    assert all(P.estimate_speech_seconds_server(s["narrationText"], "en") <= 13.8 for s in p["scenes"])
+    assert [c["id"] for c in p["characters"]] == ["hare", "tortoise"]
+    assert all(set(s.get("characterIds", [])) <= {"hare", "tortoise"} for s in p["scenes"])
+    # One-Take: master tracks and slices that tile them
+    assert p.get("masterNarrationTracks")
+    sliced = [s for s in p["scenes"] if s.get("oneTakeTrackId")]
+    assert len(sliced) >= len(p["scenes"]) - 1
+    for s in p["scenes"]:
+        assert s["narrationAudio"] and os.path.isfile(os.path.join(out, s["narrationAudio"]))
+        assert s["durationSec"] == max(3, min(15, math.ceil(s["narrationDurationSec"] + 1.0)))
+    # Stage 2: one sheet per character; the second is anchored on the first
+    sheet_calls = [c for c in fake.calls if "banana" in c[0] and "reference sheet strictly for ONE" in json.dumps(c[2])]
+    assert len(sheet_calls) == 2
+    assert "inlineData" in json.dumps(sheet_calls[1][2]["contents"][0]["parts"][0])
+    # Stage 3 and 4: every beat has a keyframe and a clip as long as its voice + 1 s
+    for s in p["scenes"]:
+        assert s["keyframeImage"] and s["videoClipUrl"] and s["motionMode"] == "ai-video"
+        assert s["videoDurationSec"] == compute_target_video_duration_sec(s, "auto", "en")
+    vids = [c for c in fake.calls if c[1].endswith("/interactions")]
+    assert len(vids) == len(p["scenes"])
+    tagged = [s for s in p["scenes"] if s.get("characterIds")]
+    assert tagged and all(v[2]["model"] == "gemini-omni-1.2-flash" for v in vids)
+    # Stage 5: a cue per active mood
+    moods = get_active_project_moods(p)
+    assert all(p["musicCues"][m].get("audio") for m in moods)
+    assert models.count("lyria-3-clip-preview") == len(moods)
+    assert st.ai.ledger.total > 0
+
+
+def test_resume_does_nothing_new(made):
+    st, fake, out = made
+    n = len(fake.calls)
+    run(Studio.open(out, st.ai, log=lambda *a: None))
+    assert len(fake.calls) == n
+
+
+def test_film_timeline_and_audio(made):
+    from paperwing.cinema import Film, TITLE_CARD_DURATION_SEC, END_CARD_DURATION_SEC
+    st, _, out = made
+    film = Film(st.p, out, log=lambda *a: None)
+    assert abs(film.total - (TITLE_CARD_DURATION_SEC + sum(a["durationSec"] for a in film.assets)
+                             + END_CARD_DURATION_SEC)) < 1e-9
+    for t in (0.0, 1.0, 2.5, film.starts[1] + 0.3, film.starts[-1] + 1.0, film.end_start + 0.5, film.total - 0.01):
+        f = film.frame(t)
+        assert f.shape == (720, 1280, 4) and f[..., :3].std() > 1
+    mix = film.audio()
+    assert mix.shape == (int(math.ceil(film.total * 48000)), 2) and np.abs(mix).max() <= 1.0
+    # narration is audible inside the first scene; music alone is quiet at the very start
+    s0 = int(film.starts[0] * 48000)
+    assert np.abs(mix[s0:s0 + 48000 * 2]).max() > 0.2
+    assert np.abs(mix[:2400]).max() < 0.05
+
+
+def test_pilot_run_keeps_paperwings_storyboard(tmp_path):
+    from paperwing_fake import FakeGemini
+    fake = FakeGemini()
+    ai = Client(api_key="test", ledger=Ledger(str(tmp_path / "spend.json")), session=fake, log=lambda *a: None)
+    st = Studio(pilot_project("pilot-red-riding-hood"), str(tmp_path), ai, log=lambda *a: None)
+    run(st)
+    p = st.p
+    assert not any("scenes" in json.dumps((c[2].get("generationConfig") or {}).get("responseSchema") or {})[:200]
+                   for c in fake.calls if c[2] and "generationConfig" in c[2] and "tts" not in c[0])
+    assert p["scenes"][0]["keyframeImage"].startswith("/src/assets/images/")  # the pilot's own art is kept
+    assert P.resolve_image_to_inline_data(p["scenes"][0]["keyframeImage"])["mimeType"] == "image/jpeg"
+    assert all(s.get("videoClipUrl") for s in p["scenes"])
+    first_video = next(c for c in fake.calls if c[1].endswith("/interactions"))
+    assert len(first_video[2]["input"]) == 3  # frame 0 + Red's sheet + the prompt
+    from paperwing.cinema import Film
+    film = Film(p, str(tmp_path), log=lambda *a: None)
+    assert film.assets[0]["visual"].is_video and film.frame(1.0).shape == (720, 1280, 4)
+
+
+def test_manifest_dry_run(tmp_path):
+    from storyvid.assets import run as run_manifest
+    here = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs")
+    for name in ("pw_jingwei", "pw_kuafu", "pw_red", "pw_tortoise"):
+        r = run_manifest(os.path.join(here, name + ".json"), str(tmp_path / name), dry_run=True, log=lambda *a: None)
+        assert 3 < r["estimated_usd"] < 16 and r["spent_usd"] == 0

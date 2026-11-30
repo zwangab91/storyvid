@@ -1,0 +1,708 @@
+"""Port of Paperwing's src/utils/cinemaEngine.ts: the Screening Room's "Export Story Film".
+
+Paperwing draws every frame on a 1280×720 canvas in requestAnimationFrame, plays the voiceover and the looping mood
+cues through Web Audio, and records both with MediaRecorder (canvas.captureStream(30), VP9 + Opus, 4.5 Mbps). This
+module draws the same frames with the same functions (on Skia, via canvas.py) at exact 1/30 s steps instead of wall
+clock time, schedules the same audio graph (AudioParam automation in audio_param.py) and renders it offline at 48 kHz,
+and encodes with ffmpeg to the same formats (VP9 4.5 Mbps + Opus in WebM), plus an H.264 MP4 for the web.
+
+Timing follows the export loop: a 2.6 s title card, each scene for getEffectiveSceneDuration, then a 3.5 s end card.
+Each AI clip starts at its scene's start, plays once, keeps playing under the next scene's dissolve and then stops.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import subprocess
+import tempfile
+
+import numpy as np
+
+from .audio_param import AudioParam
+from .canvas import Ctx, FontBook, Gradient, image_from_file, image_from_rgba
+from .moods import compute_music_transition_profile, get_scene_music_mood, resolve_audio_for_mood
+from .pipeline import js_round, local_asset
+
+CANVAS_WIDTH = 1280
+CANVAS_HEIGHT = 720
+CROSSFADE_DURATION_SEC = 0.9
+NARRATION_PREROLL_SEC = 0.15
+TITLE_CARD_DURATION_SEC = 2.6
+TITLE_CARD_CROSSFADE_SEC = 0.85
+END_CARD_DURATION_SEC = 3.5
+END_CARD_CROSSFADE_SEC = 1.1
+SAMPLE_RATE = 48000
+
+FONT_DISPLAY_600 = lambda px: f'600 {px}px "Fraunces", "Noto Serif SC", Georgia, serif'  # noqa: E731
+FONT_SANS_400_22 = '400 22px "Plus Jakarta Sans", "Noto Sans SC", sans-serif'
+
+
+def _num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def get_scene_one_take_span(scene: dict, masters: dict | None):
+    tid = scene.get("oneTakeTrackId")
+    if not tid:
+        return None
+    url = (masters or {}).get(tid)
+    if not url:
+        return None
+    a, b = scene.get("oneTakeStartSec"), scene.get("oneTakeEndSec")
+    if not _num(a) or not _num(b) or b <= a + 0.1:
+        return None
+    return {"trackId": tid, "trackUrl": url, "startSec": a, "endSec": b}
+
+
+def is_contiguous_one_take_pair(prev: dict | None, nxt: dict | None, masters) -> bool:
+    if not prev or not nxt:
+        return False
+    a, b = get_scene_one_take_span(prev, masters), get_scene_one_take_span(nxt, masters)
+    if not a or not b:
+        return False
+    return a["trackId"] == b["trackId"] and abs(b["startSec"] - a["endSec"]) <= 0.08
+
+
+def get_effective_scene_duration(scene: dict, is_final: bool = False, masters=None) -> float:
+    tail = 0.45 if is_final else 0
+    span = get_scene_one_take_span(scene, masters)
+    if span:
+        return max(2.0, js_round((span["endSec"] - span["startSec"] + tail) * 100) / 100)
+    nd = scene.get("narrationDurationSec")
+    narration_end = nd + NARRATION_PREROLL_SEC + tail if nd and nd > 0 else 0
+    if narration_end > 0:
+        return max(2.5, js_round(narration_end * 100) / 100)
+    if scene.get("motionMode") == "ai-video" and scene.get("videoClipUrl") and scene.get("videoDurationSec"):
+        lead = 0.45 if is_final else 0.65
+        return max(3, js_round(max(3, scene["videoDurationSec"] - lead) * 100) / 100)
+    return max(4, scene.get("durationSec") or 6)
+
+
+def get_scene_caption_lines(scene: dict, caption_mode: str, language: str) -> list[str]:
+    if caption_mode == "off":
+        return []
+    native = scene.get("narrationText") or ""
+    trans = scene.get("translationText") or ""
+    en = native if language == "en" else trans
+    zh = native if language == "zh" else trans
+    if caption_mode == "en":
+        return [x for x in [en or native] if x]
+    if caption_mode == "zh":
+        return [x for x in [zh or native] if x]
+    if caption_mode == "native":
+        return [x for x in [native] if x]
+    arr = [native, trans]
+    return [line for i, line in enumerate(arr) if line and arr.index(line) == i]
+
+
+def wrap_canvas_text(ctx: Ctx, text: str, max_width: float) -> list[str]:
+    import re
+    has_spaces = re.search(r"\s", text) is not None
+    tokens = re.split(r"(\s+)", text) if has_spaces else list(text)
+    lines, cur = [], ""
+    for tok in tokens:
+        test = cur + tok
+        if ctx.measure_text(test) > max_width and cur.strip():
+            lines.append(cur.strip())
+            cur = tok.lstrip()
+        else:
+            cur = test
+    if cur.strip():
+        lines.append(cur.strip())
+    return lines
+
+
+def _tone_fill(scene: dict) -> str:
+    t = scene.get("backgroundTone")
+    return "#162038" if t == "moonlit-indigo" else "#F7EFE4" if t == "warm-dusk" else "#FAF8F3"
+
+
+def _smooth(t: float) -> float:
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+# --------------------------------------------------------------------------- media
+
+
+class StillMedia:
+    is_video = False
+
+    def __init__(self, path: str):
+        self.image = image_from_file(path)
+        self.width, self.height = self.image.width(), self.image.height()
+
+
+class VideoMedia:
+    """An <video> element: decoded front to back through ffmpeg; frame shown at time t is the last one at or before t."""
+    is_video = True
+
+    def __init__(self, path: str):
+        self.path = path
+        info = json.loads(subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+             "stream=width,height,r_frame_rate,avg_frame_rate,nb_read_packets,color_space,color_range:format=duration",
+             "-of", "json", path], capture_output=True, text=True, check=True).stdout)
+        st = info["streams"][0]
+        self.width, self.height = int(st["width"]), int(st["height"])
+        num, den = (st.get("avg_frame_rate") or st.get("r_frame_rate") or "24/1").split("/")
+        self.fps = float(num) / float(den) if float(den) else 24.0
+        self.n = int(st.get("nb_read_packets") or 0) or None
+        self.duration = float(info.get("format", {}).get("duration") or 0)
+        cs = st.get("color_space") or ""
+        self.vf = ("scale=in_color_matrix=auto:in_range=auto,format=rgba" if cs and cs != "unknown"
+                   else "scale=in_color_matrix=bt709:in_range=tv,format=rgba")
+        self.proc = None
+        self.idx = -1
+        self.frame = None
+        self.image = None
+        self.eof = False
+
+    def _open(self):
+        self.close()
+        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", self.path, "-vf", self.vf, "-f", "rawvideo",
+                                      "-pix_fmt", "rgba", "-"], stdout=subprocess.PIPE,
+                                     stderr=subprocess.DEVNULL)
+        self.idx, self.eof = -1, False
+
+    def close(self):
+        if self.proc:
+            self.proc.stdout.close()
+            self.proc.kill()
+            self.proc.wait()
+            self.proc = None
+
+    def seek(self, t: float):
+        target = max(0, int(math.floor(t * self.fps + 1e-6)))
+        if self.n:
+            target = min(target, self.n - 1)
+        if self.proc is None or target < self.idx:
+            self._open()
+        size = self.width * self.height * 4
+        changed = False
+        while self.idx < target and not self.eof:
+            buf = self.proc.stdout.read(size)
+            if len(buf) < size:
+                self.eof = True
+                break
+            self.frame = buf
+            self.idx += 1
+            changed = True
+        if changed or self.image is None:
+            if self.frame is None:
+                return
+            arr = np.frombuffer(self.frame, dtype=np.uint8).reshape(self.height, self.width, 4)
+            self.image = image_from_rgba(arr)
+
+
+# --------------------------------------------------------------------------- drawing (cinemaEngine.ts)
+
+
+def draw_scene_visual_layer(ctx: Ctx, scene: dict, scene_progress: float, media, story_title: str, alpha: float):
+    w, h = CANVAS_WIDTH, CANVAS_HEIGHT
+    ctx.save()
+    ctx.global_alpha = max(0.0, min(1.0, alpha))
+    ctx.set(fill=_tone_fill(scene))
+    ctx.fill_rect(0, 0, w, h)
+    if media is not None and media.image is not None:
+        nat_w, nat_h = media.width or w, media.height or h
+        if nat_w > 0 and nat_h > 0:
+            cover = max(w / nat_w, h / nat_h)
+            draw_scale, ox, oy, rot = cover, 0.0, 0.0, 0.0
+            if not media.is_video:
+                p = max(0.0, min(1.15, scene_progress))
+                stepped = math.floor(p * 48) / 48
+                direction = -1 if scene["index"] % 2 == 0 else 1
+                draw_scale = cover * (1.03 + 0.045 * p)
+                ox = direction * (p - 0.5) * 32
+                oy = math.sin(stepped * math.pi * 2) * 5
+                rot = direction * math.sin(stepped * math.pi) * 0.0045
+            dw, dh = nat_w * draw_scale, nat_h * draw_scale
+            ctx.translate(w / 2 + ox, h / 2 + oy)
+            if rot != 0:
+                ctx.rotate(rot)
+            ctx.draw_image(media.image, -dw / 2, -dh / 2, dw, dh)
+    else:
+        ctx.set(stroke="rgba(24, 24, 27, 0.12)", line_width=2)
+        ctx.stroke_rect(48, 48, w - 96, h - 96)
+        ctx.set(fill="#F4F1EA" if scene.get("backgroundTone") == "moonlit-indigo" else "#27272A",
+                font=FONT_DISPLAY_600(34), align="center")
+        ctx.fill_text(f"Scene {scene['index']}: {scene['title']}", w / 2, h / 2 - 18)
+        ctx.set(fill="rgba(244,241,234,0.72)" if scene.get("backgroundTone") == "moonlit-indigo" else "#57534E",
+                font='400 20px "Plus Jakarta Sans", "Noto Sans SC", sans-serif')
+        ctx.fill_text(f'Generate collage keyframe in Stage 3 to illustrate "{story_title}"', w / 2, h / 2 + 24)
+    ctx.restore()
+
+
+def _frame_edge(ctx: Ctx):
+    ctx.save()
+    ctx.set(stroke="rgba(24, 24, 27, 0.08)", line_width=1)
+    ctx.stroke_rect(0.5, 0.5, CANVAS_WIDTH - 1, CANVAS_HEIGHT - 1)
+    ctx.restore()
+
+
+def _veil(ctx: Ctx, alpha: float, stops):
+    w, h = CANVAS_WIDTH, CANVAS_HEIGHT
+    ctx.save()
+    ctx.global_alpha = alpha
+    g = Gradient("radial", (w / 2, h / 2, 120, w / 2, h / 2, w * 0.62))
+    for off, col in stops:
+        g.add_color_stop(off, col)
+    ctx.set(fill=g)
+    ctx.fill_rect(0, 0, w, h)
+    ctx.set(stroke="rgba(24, 24, 27, 0.1)", line_width=1)
+    ctx.stroke_rect(36, 36, w - 72, h - 72)
+    ctx.restore()
+
+
+def _titles(caption_mode, story_title, native_title):
+    primary = story_title if caption_mode == "en" else (native_title or story_title)
+    secondary = (bool(story_title and native_title and story_title.strip() != native_title.strip())
+                 and caption_mode not in ("en", "native", "zh"))
+    return primary, secondary
+
+
+def draw_title_card_frame(ctx: Ctx, story_title, native_title, language, caption_mode, title_progress,
+                          first_scene=None, first_media=None, is_playing=False):
+    w, h = CANVAS_WIDTH, CANVAS_HEIGHT
+    ctx.set(fill="#FAF8F3")
+    ctx.fill_rect(0, 0, w, h)
+    dissolve_start = (TITLE_CARD_DURATION_SEC - TITLE_CARD_CROSSFADE_SEC) / TITLE_CARD_DURATION_SEC
+    raw = (max(0.0, min(1.0, (title_progress - dissolve_start) / (1 - dissolve_start)))
+           if title_progress > dissolve_start else 0.0)
+    blend = raw * raw * (3 - 2 * raw)
+    if first_scene:
+        draw_scene_visual_layer(ctx, first_scene, 0, first_media, story_title, 0.1 + blend * 0.9)
+    plate = 1 - blend
+    if plate > 0.01:
+        _veil(ctx, plate, [(0, "rgba(250, 248, 243, 0.95)"), (0.65, "rgba(250, 248, 243, 0.88)"),
+                           (1, "rgba(244, 240, 232, 0.93)")])
+    enter = 1.0 if (not is_playing and title_progress <= 0.02) else _smooth(title_progress / 0.18)
+    exit_a = max(0.0, min(1.0, 1 - blend * 1.35))
+    text_alpha = enter * exit_a
+    float_y = (1 - enter) * 8
+    if text_alpha > 0.01:
+        ctx.save()
+        ctx.global_alpha = text_alpha
+        ctx.set(align="center")
+        primary, secondary = _titles(caption_mode, story_title, native_title)
+        if language == "zh":
+            kicker = ("P A P E R W I N G   P I C T U R E   B O O K" if caption_mode == "en" else
+                      "纸 翼 拼 贴 绘 本" if caption_mode in ("zh", "native") else "纸 翼 绘 本   ·   P A P E R W I N G")
+        else:
+            kicker = "P A P E R W I N G   P I C T U R E   B O O K"
+        cy = h / 2 + float_y
+        ctx.set(fill="#78716C", font='500 14px "JetBrains Mono", "Noto Sans SC", monospace')
+        ctx.fill_text(kicker, w / 2, cy - 82)
+        ctx.set(fill="#D63A2A")
+        ctx.fill_rect(w / 2 - 28, cy - 56, 56, 2.5)
+        ctx.set(fill="#18181B", font=FONT_DISPLAY_600(50))
+        ctx.fill_text(primary, w / 2, cy + 6)
+        if secondary:
+            ctx.set(fill="#57534E", font=FONT_SANS_400_22)
+            ctx.fill_text(story_title, w / 2, cy + 48)
+        ctx.restore()
+    _frame_edge(ctx)
+
+
+def draw_story_frame(ctx: Ctx, scene, scene_progress, media, caption_mode, language, story_title, outgoing_scene=None,
+                     outgoing_media=None, outgoing_progress=1.0, crossfade_progress=1.0, is_final=False):
+    w, h = CANVAS_WIDTH, CANVAS_HEIGHT
+    ctx.set(fill=_tone_fill(scene))
+    ctx.fill_rect(0, 0, w, h)
+    if outgoing_scene and crossfade_progress < 1:
+        draw_scene_visual_layer(ctx, outgoing_scene, outgoing_progress, outgoing_media, story_title, 1)
+        draw_scene_visual_layer(ctx, scene, scene_progress, media, story_title, _smooth(crossfade_progress))
+    else:
+        draw_scene_visual_layer(ctx, scene, scene_progress, media, story_title, 1)
+    _frame_edge(ctx)
+
+    incoming = get_scene_caption_lines(scene, caption_mode, language)
+    outgoing = (get_scene_caption_lines(outgoing_scene, caption_mode, language)
+                if outgoing_scene and crossfade_progress < 1 else [])
+    crossfading = bool(outgoing_scene and crossfade_progress < 1)
+    blend = _smooth(crossfade_progress)
+    final_fade = max(0.0, min(1.0, (0.98 - scene_progress) / 0.1)) if is_final and scene_progress > 0.88 else 1.0
+    out_alpha = max(0.0, 1 - blend * 2) if crossfading and outgoing else 0.0
+    in_alpha = (((max(0.0, min(1.0, (blend - 0.35) / 0.65)) if crossfading else 1.0) * final_fade)
+                if incoming else 0.0)
+    if incoming and outgoing:
+        base_scrim = 1.0
+    elif incoming:
+        base_scrim = blend if crossfading else 1.0
+    elif outgoing:
+        base_scrim = 1 - blend
+    else:
+        base_scrim = 0.0
+    scrim = base_scrim * (final_fade if is_final and not crossfading else 1.0)
+    if scrim > 0.01:
+        ctx.save()
+        ctx.global_alpha = scrim
+        g = Gradient("linear", (0, h - 220, 0, h))
+        g.add_color_stop(0, "rgba(18, 18, 22, 0)")
+        g.add_color_stop(0.45, "rgba(18, 18, 22, 0.52)")
+        g.add_color_stop(1, "rgba(18, 18, 22, 0.84)")
+        ctx.set(fill=g)
+        ctx.fill_rect(0, h - 220, w, 220)
+        ctx.restore()
+
+    def draw_caption_text(lines, alpha):
+        if not lines or alpha <= 0.01:
+            return
+        ctx.save()
+        ctx.global_alpha = max(0.0, min(1.0, alpha))
+        ctx.set(align="center")
+        blocks = []
+        for idx, raw in enumerate(lines):
+            sec = idx > 0
+            ctx.set(font=FONT_SANS_400_22 if sec else FONT_DISPLAY_600(28))
+            for line in wrap_canvas_text(ctx, raw, w - 180):
+                blocks.append((line, sec))
+        heights = [30 if sec else 38 for _, sec in blocks]
+        y = h - 34 - sum(heights) + (heights[0] if heights else 34)
+        for i, (text, sec) in enumerate(blocks):
+            ctx.set(font=FONT_SANS_400_22 if sec else FONT_DISPLAY_600(28),
+                    fill="rgba(250, 250, 248, 0.86)" if sec else "#FFFFFF")
+            ctx.fill_text(text, w / 2, y)
+            y += heights[i]
+        ctx.restore()
+
+    draw_caption_text(outgoing, out_alpha)
+    draw_caption_text(incoming, in_alpha)
+
+
+def draw_end_card_frame(ctx: Ctx, story_title, native_title, language, caption_mode, end_progress,
+                        outgoing_scene=None, outgoing_media=None, crossfade_progress=1.0):
+    w, h = CANVAS_WIDTH, CANVAS_HEIGHT
+    ctx.set(fill="#FAF8F3")
+    ctx.fill_rect(0, 0, w, h)
+    blend = _smooth(crossfade_progress)
+    if outgoing_scene:
+        draw_scene_visual_layer(ctx, outgoing_scene, 1 + end_progress * 0.08, outgoing_media, story_title,
+                                max(0.08, 1 - blend * 0.92))
+    _veil(ctx, blend, [(0, "rgba(250, 248, 243, 0.94)"), (0.65, "rgba(250, 248, 243, 0.86)"),
+                       (1, "rgba(244, 240, 232, 0.92)")])
+    tf = max(0.0, min(1.0, (end_progress - 0.14) / 0.3))
+    text_alpha = tf * tf * (3 - 2 * tf)
+    float_y = (1 - text_alpha) * 10
+    if text_alpha > 0.01:
+        ctx.save()
+        ctx.global_alpha = text_alpha
+        ctx.set(align="center")
+        primary, secondary = _titles(caption_mode, story_title, native_title)
+        if language == "zh":
+            label = ("T H E   E N D" if caption_mode == "en" else "完" if caption_mode in ("zh", "native")
+                     else "完   ·   T H E   E N D")
+        else:
+            label = "T H E   E N D"
+        cy = h / 2 + float_y
+        ctx.set(fill="#D63A2A")
+        ctx.fill_rect(w / 2 - 28, cy - 64, 56, 2.5)
+        ctx.set(fill="#18181B", font=FONT_DISPLAY_600(46))
+        ctx.fill_text(primary, w / 2, cy - 6)
+        if secondary:
+            ctx.set(fill="#57534E", font=FONT_SANS_400_22)
+            ctx.fill_text(story_title, w / 2, cy + 34)
+        ctx.set(fill="#78716C", font='500 16px "JetBrains Mono", "Noto Sans SC", monospace')
+        ctx.fill_text(label, w / 2, cy + (82 if secondary else 52))
+        ctx.restore()
+    _frame_edge(ctx)
+
+
+# --------------------------------------------------------------------------- the film
+
+
+def decode_audio(path: str, sr: int = SAMPLE_RATE) -> np.ndarray | None:
+    """decodeAudioData: -> (samples, 2) float32 at the context rate; mono is up-mixed to both channels."""
+    try:
+        ch = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=channels",
+                                 "-of", "csv=p=0", path], capture_output=True, text=True, check=True).stdout.strip() or 1)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ar", str(sr), "-ac", str(ch), "-"],
+                             capture_output=True, check=True).stdout
+    except (subprocess.CalledProcessError, ValueError):
+        return None
+    a = np.frombuffer(raw, dtype=np.float32).reshape(-1, ch)
+    if ch == 1:
+        a = np.repeat(a, 2, axis=1)
+    elif ch > 2:
+        a = a[:, :2]
+    return np.ascontiguousarray(a)
+
+
+class Film:
+    def __init__(self, project: dict, root: str, log=print):
+        self.p, self.root, self.log = project, root, log
+        scenes = project["scenes"]
+        if not scenes:
+            raise ValueError("No scenes available to export.")
+        masters = {k: self._path(v) for k, v in (project.get("masterNarrationTracks") or {}).items()}
+        self.masters = masters
+        self.assets = []
+        for idx, s in enumerate(scenes):
+            visual = None
+            if s.get("motionMode") == "ai-video" and s.get("videoClipUrl"):
+                try:
+                    visual = VideoMedia(self._path(s["videoClipUrl"]))
+                except Exception:
+                    visual = self._still(s)
+            elif s.get("keyframeImage"):
+                visual = self._still(s)
+            span = get_scene_one_take_span(s, masters)
+            mood = get_scene_music_mood(s)
+            track = resolve_audio_for_mood(project, mood)
+            self.assets.append({"scene": s, "visual": visual, "masterSpan": span,
+                                "narrationPath": None if span or not s.get("narrationAudio") else self._path(s["narrationAudio"]),
+                                "mood": mood, "musicKey": track["key"] if track else None,
+                                "musicUrl": self._path(track["url"]) if track else None,
+                                "durationSec": get_effective_scene_duration(s, idx == len(scenes) - 1, masters)})
+        self.starts = []
+        t = TITLE_CARD_DURATION_SEC
+        for a in self.assets:
+            self.starts.append(t)
+            t += a["durationSec"]
+        self.end_start = t
+        self.total = t + END_CARD_DURATION_SEC
+        self.ctx = Ctx(CANVAS_WIDTH, CANVAS_HEIGHT, FontBook())
+
+    def _path(self, rel):
+        if not rel:
+            return rel
+        if rel.startswith("/src/"):
+            return local_asset(rel)
+        return rel if os.path.isabs(rel) else os.path.join(self.root, rel)
+
+    def _still(self, s):
+        try:
+            return StillMedia(self._path(s["keyframeImage"])) if s.get("keyframeImage") else None
+        except Exception:
+            return None
+
+    # ------------------------------------------------------------------ frames
+
+    def _seek(self, asset, t):
+        v = asset["visual"]
+        if v is not None and v.is_video:
+            v.seek(t)
+        return v
+
+    def frame(self, t: float) -> np.ndarray:
+        p, ctx = self.p, self.ctx
+        first = self.assets[0]
+        if t < TITLE_CARD_DURATION_SEC:
+            media = self._seek(first, 0.0)  # paused at currentTime 0 under the title card
+            draw_title_card_frame(ctx, p["title"], p["nativeTitle"], p["language"], p["captionMode"],
+                                  min(1.0, t / TITLE_CARD_DURATION_SEC), first["scene"], media, True)
+            return ctx.rgba()
+        if t < self.end_start:
+            i = max(k for k, s in enumerate(self.starts) if s <= t + 1e-9)
+            a = self.assets[i]
+            local = t - self.starts[i]
+            dur = a["durationSec"]
+            prev = self.assets[i - 1] if i > 0 else None
+            cf = min(CROSSFADE_DURATION_SEC, dur * 0.35)
+            cfp = min(1.0, local / cf) if prev and cf > 0 else 1.0
+            out_media = None
+            if prev and cfp < 1:
+                out_media = self._seek(prev, prev["durationSec"] + local)  # outgoing clip keeps playing
+            media = self._seek(a, local)
+            for k in range(0, i - 1):  # release decoders no longer needed
+                v = self.assets[k]["visual"]
+                if v is not None and v.is_video:
+                    v.close()
+            draw_story_frame(ctx, a["scene"], min(1.0, local / dur), media, p["captionMode"], p["language"], p["title"],
+                             prev["scene"] if prev else None, out_media, 1 + (local / max(1.0, dur)) * 0.12, cfp,
+                             i == len(self.assets) - 1)
+            return ctx.rgba()
+        last = self.assets[-1]
+        local = t - self.end_start
+        cfp = min(1.0, local / END_CARD_CROSSFADE_SEC)
+        media = self._seek(last, last["durationSec"] + min(local, END_CARD_CROSSFADE_SEC))  # paused after the dissolve
+        draw_end_card_frame(ctx, p["title"], p["nativeTitle"], p["language"], p["captionMode"],
+                            min(1.0, local / END_CARD_DURATION_SEC), last["scene"], media, cfp)
+        return ctx.rgba()
+
+    # ------------------------------------------------------------------ audio
+
+    def audio(self, sr: int = SAMPLE_RATE) -> np.ndarray:
+        p = self.p
+        n_total = int(math.ceil(self.total * sr))
+        vol = p.get("musicVolume", 0.28)
+        music: dict[str, np.ndarray] = {}
+        for a in self.assets:
+            if a["musicKey"] and a["musicKey"] not in music and a["musicUrl"]:
+                buf = decode_audio(a["musicUrl"], sr)
+                if buf is not None and len(buf):
+                    music[a["musicKey"]] = buf
+        gains = {k: AudioParam(0.0001, sr, n_total) for k in music}
+
+        def crossfade_music_to(now, key, target, kind, fade_out, dip_hold, fade_in):
+            safe = max(0.0001, min(0.85, target))
+            for k, g in gains.items():
+                g.advance(now)
+                cur = max(0.0001, g.value_at(now))
+                g.cancel_scheduled_values(now)
+                g.set_value_at_time(cur, now)
+                if key and k == key:
+                    if kind == "v-fade" and cur < safe * 0.25:
+                        swell = now + fade_out + dip_hold
+                        g.set_value_at_time(cur, swell)
+                        g.linear_ramp_to_value_at_time(safe, swell + fade_in)
+                    else:
+                        g.linear_ramp_to_value_at_time(safe, now + fade_in)
+                else:
+                    g.linear_ramp_to_value_at_time(0.0001, now + fade_out)
+
+        voices = []  # (path, start, offset, duration or None, stop)
+        decoded_masters = {}
+        for a in self.assets:
+            sp = a["masterSpan"]
+            if sp and sp["trackId"] not in decoded_masters:
+                buf = decode_audio(sp["trackUrl"], sr)
+                if buf is not None:
+                    decoded_masters[sp["trackId"]] = buf
+        pickups = {a["narrationPath"]: decode_audio(a["narrationPath"], sr) for a in self.assets if a["narrationPath"]}
+
+        first = self.assets[0]
+        if first["musicKey"]:
+            crossfade_music_to(0.0, first["musicKey"], max(0.05, vol * 0.72), "hold", 0.4, 0, 1.0)
+
+        active = None  # {"trackId", "runEnd", "voice"}
+        for i, a in enumerate(self.assets):
+            now = self.starts[i]
+            dur = a["durationSec"]
+            prev = self.assets[i - 1] if i > 0 else None
+            nxt = self.assets[i + 1] if i + 1 < len(self.assets) else None
+            sp = a["masterSpan"]
+            pick = pickups.get(a["narrationPath"]) if a["narrationPath"] else None
+            has_voice = pick is not None or bool(sp and sp["trackId"] in decoded_masters)
+            target = max(0.04, vol * 0.45) if has_voice else max(0.05, vol * 0.75)
+            changed = bool(prev and prev["musicKey"] != a["musicKey"])
+            prof = (compute_music_transition_profile(prev["mood"] if prev else None, a["mood"]) if changed else
+                    {"kind": "hold", "fadeOutSec": 0.45, "dipHoldSec": 0, "fadeInSec": 0.45, "preLeadSec": 0})
+            crossfade_music_to(now, a["musicKey"], target, prof["kind"],
+                               0.55 if prof["kind"] == "v-fade" else 1.45 if prof["kind"] == "crossfade" else 0.45,
+                               prof["dipHoldSec"], prof["fadeInSec"])
+            if nxt and nxt["musicKey"] != a["musicKey"] and a["musicKey"] and a["musicKey"] in gains:
+                ex = compute_music_transition_profile(a["mood"], nxt["mood"])
+                lead = min(ex["preLeadSec"], max(0.3, dur * 0.25))
+                taper = now + max(0.1, dur - lead)
+                floor = max(0.0001, target * (0.28 if ex["kind"] == "v-fade" else 0.62))
+                g = gains[a["musicKey"]]
+                g.set_value_at_time(target, taper)
+                g.linear_ramp_to_value_at_time(floor, taper + lead)
+
+            standalone = None
+            if sp and sp["trackId"] in decoded_masters:
+                continuing = active and active["trackId"] == sp["trackId"] and i <= active["runEnd"]
+                if not continuing:
+                    if active:
+                        active["voice"][4] = now
+                    run_end = i
+                    while run_end + 1 < len(self.assets) and is_contiguous_one_take_pair(
+                            self.assets[run_end]["scene"], self.assets[run_end + 1]["scene"], self.masters):
+                        run_end += 1
+                    run_dur = max(0.1, self.assets[run_end]["masterSpan"]["endSec"] - sp["startSec"])
+                    v = [decoded_masters[sp["trackId"]], now, sp["startSec"], run_dur, math.inf]
+                    voices.append(v)
+                    active = {"trackId": sp["trackId"], "runEnd": run_end, "voice": v}
+            else:
+                if active:
+                    active["voice"][4] = now
+                    active = None
+                if pick is not None:
+                    standalone = [pick, now + NARRATION_PREROLL_SEC, 0.0, None, math.inf]
+                    voices.append(standalone)
+            end = now + dur
+            if standalone:
+                standalone[4] = end
+            if active and i >= active["runEnd"]:
+                active["voice"][4] = end
+                active = None
+        if active:
+            active["voice"][4] = self.end_start
+
+        now = self.end_start
+        last = self.assets[-1]
+        swell = max(0.05, min(0.85, vol * 0.75))
+        for k, g in gains.items():
+            g.advance(now)
+            cur = max(0.0001, g.value_at(now))
+            g.cancel_scheduled_values(now)
+            g.set_value_at_time(cur, now)
+            if last["musicKey"] and k == last["musicKey"]:
+                g.linear_ramp_to_value_at_time(swell, now + 0.6)
+                g.linear_ramp_to_value_at_time(0.0001, now + END_CARD_DURATION_SEC - 0.15)
+            else:
+                g.linear_ramp_to_value_at_time(0.0001, now + 0.4)
+
+        mix = np.zeros((n_total, 2), dtype=np.float64)
+        idx = np.arange(n_total)
+        for k, buf in music.items():
+            mix += buf[idx % len(buf)] * gains[k].finish()[:, None]
+        for buf, start, offset, duration, stop in voices:
+            s0 = int(round(start * sr))
+            o0 = int(round(offset * sr))
+            length = len(buf) - o0
+            if duration is not None:
+                length = min(length, int(round(duration * sr)))
+            if math.isfinite(stop):
+                length = min(length, int(round(stop * sr)) - s0)
+            length = min(length, n_total - s0)
+            if length > 0 and o0 >= 0:
+                mix[s0:s0 + length] += buf[o0:o0 + length]
+        return np.clip(mix, -1.0, 1.0).astype(np.float32)
+
+    # ------------------------------------------------------------------ encode
+
+    def export(self, out_webm: str, out_mp4: str | None = None, fps: int = 30):
+        n_frames = int(math.ceil(self.total * fps))
+        self.log(f"[export] {self.p['title']}: {len(self.assets)} scenes, {self.total:.1f}s, {n_frames} frames")
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = os.path.join(tmp, "mix.wav")
+            mix = self.audio()
+            _write_wav_f32(wav, mix, SAMPLE_RATE)
+            cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s",
+                   f"{CANVAS_WIDTH}x{CANVAS_HEIGHT}", "-r", str(fps), "-i", "-", "-i", wav,
+                   "-map", "0:v", "-map", "1:a", "-c:v", "libvpx-vp9", "-b:v", "4500k", "-deadline", "good",
+                   "-cpu-used", "4", "-row-mt", "1", "-pix_fmt", "yuv420p", "-c:a", "libopus", "-b:a", "128k",
+                   "-shortest", out_webm]
+            if out_mp4:
+                cmd += ["-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+                        "-shortest", out_mp4]
+            enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+            step = max(1, n_frames // 10)
+            try:
+                for k in range(n_frames):
+                    enc.stdin.write(self.frame(k / fps).tobytes())
+                    if k % step == 0:
+                        self.log(f"  frame {k}/{n_frames}")
+            finally:
+                enc.stdin.close()
+                enc.wait()
+                for a in self.assets:
+                    v = a["visual"]
+                    if v is not None and v.is_video:
+                        v.close()
+            if enc.returncode:
+                raise RuntimeError("ffmpeg failed")
+        self.log(f"[export] wrote {out_webm}" + (f" and {out_mp4}" if out_mp4 else ""))
+
+
+def _write_wav_f32(path: str, data: np.ndarray, sr: int):
+    import struct
+    ch = data.shape[1]
+    raw = data.astype("<f4").tobytes()
+    hdr = (b"RIFF" + struct.pack("<I", 36 + len(raw)) + b"WAVE" + b"fmt " +
+           struct.pack("<IHHIIHH", 16, 3, ch, sr, sr * ch * 4, ch * 4, 32) + b"data" + struct.pack("<I", len(raw)))
+    with open(path, "wb") as f:
+        f.write(hdr + raw)
+
+
+def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: str | None = None, log=print) -> str:
+    with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
+        project = json.load(f)
+    out_webm = out_webm or os.path.join(project_dir, f"{project['slug']}.webm")
+    Film(project, project_dir, log).export(out_webm, out_mp4)
+    return out_webm

@@ -1,5 +1,6 @@
 """Asset generation: an asset manifest -> images from an image model, generated once and cached.
-(Manifests with "kind": "audio", for narration and music, are passed to storyvid.soundtrack.)
+(Manifests with "kind": "audio", for narration and music, are passed to storyvid.soundtrack; "kind": "video" to
+storyvid.videoclip; "kind": "paperwing" to the Paperwing Studio port in paperwing/.)
 
     python -m storyvid.assets hybrid/assets/jingwei_step1.json --out generated/jingwei_step1 --dry-run
     GEMINI_API_KEY=... python -m storyvid.assets hybrid/assets/jingwei_step1.json --out generated/jingwei_step1
@@ -259,6 +260,12 @@ def run(manifest_path: str, out_dir: str, max_images: int = 12, dry_run: bool = 
         try:
             return videoclip.run(manifest_path, out_dir, max_images, dry_run, api_key, post, log=log)
         except videoclip.VideoError as e:
+            raise AssetError(str(e)) from e
+    if kind == "paperwing":  # Paperwing Studio's own pipeline, ported to Python (paperwing/)
+        from paperwing import manifest as pw
+        try:
+            return pw.run(manifest_path, out_dir, dry_run, api_key, log=log)
+        except pw.ManifestError as e:
             raise AssetError(str(e)) from e
     m = load_manifest(manifest_path)
     steps = plan(m, out_dir)

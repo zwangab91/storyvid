@@ -4,6 +4,9 @@
 # estimated cost and calls nothing. With dry_run off it needs the repository secret GEMINI_API_KEY, generates only
 # assets that are new or changed, cuts each image into pieces (storyvid.cutout), and commits the results to the
 # generated-assets branch, so main stays small and paid images are kept even if a later step fails.
+# Manifests with "kind": "paperwing" run the Python port of Paperwing Studio (paperwing/) and render its film; they
+# have their own budget_usd and stop starting new calls after "minutes", so a long film can be finished by re-running.
+# Different manifests run in parallel; runs of the same manifest queue.
 name: Generate assets
 
 on:
@@ -26,13 +29,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: generate-assets
+  group: generate-assets-${{ inputs.manifest }}
   cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
     env:
       MANIFEST: ${{ inputs.manifest }}
       MAX_IMAGES: ${{ inputs.max_images }}
@@ -45,7 +48,12 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install requests pillow numpy opencv-python-headless
+        run: |
+          pip install requests pillow numpy opencv-python-headless
+          if grep -q '"kind": *"paperwing"' "$MANIFEST"; then
+            pip install skia-python
+            command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+          fi
 
       - name: Check inputs
         env:
@@ -93,8 +101,28 @@ jobs:
       - name: Save outputs to the generated-assets branch
         if: ${{ always() && !inputs.dry_run && steps.prep.outcome == 'success' }}
         run: |
-          cd "$RUNNER_TEMP/gen"
-          git add -A
-          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
-          git commit -q -m "Assets: $(basename "$MANIFEST" .json) (run $GITHUB_RUN_ID)"
-          git push origin HEAD:refs/heads/generated-assets
+          name="$(basename "$MANIFEST" .json)"
+          src="$RUNNER_TEMP/gen/$name"
+          [ -d "$src" ] || { echo "Nothing to save."; exit 0; }
+          # Other manifests may push meanwhile: commit this run's folder onto the branch's latest commit, retrying.
+          for attempt in 1 2 3 4 5 6; do
+            dest="$RUNNER_TEMP/push$attempt"
+            if git ls-remote --exit-code --heads origin generated-assets >/dev/null; then
+              git fetch -q --depth 1 origin generated-assets
+              git worktree add -q --detach "$dest" FETCH_HEAD
+            else
+              git worktree add -q --detach "$dest"
+              git -C "$dest" checkout -q --orphan generated-assets
+              git -C "$dest" rm -rfq .
+            fi
+            mkdir -p "$dest/$name"
+            rsync -a --delete "$src/" "$dest/$name/"
+            git -C "$dest" add -A "$name"
+            if git -C "$dest" diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+            git -C "$dest" commit -q -m "Assets: $name (run $GITHUB_RUN_ID)"
+            if git -C "$dest" push origin HEAD:refs/heads/generated-assets; then exit 0; fi
+            echo "push raced another run; retrying"
+            sleep $((attempt * 7))
+          done
+          echo "::error::could not push to generated-assets"
+          exit 1
