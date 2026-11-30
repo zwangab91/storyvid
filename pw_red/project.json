@@ -1,0 +1,266 @@
+{
+ "id": "pilot-red-riding-hood",
+ "slug": "little-red-riding-hood",
+ "title": "Little Red Riding Hood",
+ "nativeTitle": "Little Red Riding Hood",
+ "subtitle": "Grimm fable — scarlet cloak, pine forest & cottage",
+ "language": "en",
+ "isPilot": true,
+ "coverImage": "/src/assets/images/pilot_red_riding_hood_collage_1795424787023.jpg",
+ "sourceText": "Once upon a time a cheerful little girl wore a bright scarlet hooded cloak stitched by her grandmother. One sunny morning her mother packed a woven basket of warm bread and honey for Grandmother’s woodland cottage. Along the winding pine path, Red Riding Hood met a clever grey wolf who raced ahead to the cottage. Reaching the porch, Red Riding Hood noticed Grandmother’s surprisingly large ears, bright eyes, and wide smile—just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest, leaving Grandmother and Red Riding Hood to share tea and cakes together.",
+ "voiceName": "Zephyr",
+ "imageQuality": "high",
+ "videoClipDuration": "auto",
+ "styleProfile": {
+  "paperTexture": "rich-acrylic",
+  "edgeStyle": "crisp-scissor",
+  "backdropStyle": "archival-cream",
+  "characterBible": "Little Red Riding Hood constructed from layered scarlet and vermilion hand-painted tissue-paper cloak triangles, warm peach paper face in profile, chestnut cutout hair, ochre woven paper basket, and brown boots. The Wolf built from jagged slate-grey, charcoal, and cream sponge-textured paper cutouts with bright amber oval eyes.",
+  "palette": [
+   {
+    "name": "Scarlet Cloak",
+    "hex": "#CF2F24",
+    "usage": "Red Riding Hood cloak and woodland berries"
+   },
+   {
+    "name": "Pine Forest",
+    "hex": "#1F5C4A",
+    "usage": "Layered triangular evergreen trees"
+   },
+   {
+    "name": "Basket Ochre",
+    "hex": "#D99B26",
+    "usage": "Woven basket, cottage roof, and sunbeams"
+   },
+   {
+    "name": "Wolf Slate",
+    "hex": "#4B5563",
+    "usage": "Playful storybook wolf fur cutouts"
+   },
+   {
+    "name": "Meadow Moss",
+    "hex": "#6B8E23",
+    "usage": "Forest floor path and ferns"
+   }
+  ],
+  "styleNotes": "Keep the tone charming and storybook-friendly rather than scary, using tall layered triangular painted-paper pines, translucent yellow tissue sunbeams, and crisp matte cream-white negative space."
+ },
+ "characters": [
+  {
+   "id": "red-riding-hood",
+   "name": "Little Red Riding Hood",
+   "role": "Main protagonist",
+   "description": "Cheerful 8-year-old girl constructed from layered scarlet and vermilion hand-painted tissue-paper hooded cloak triangles, warm peach paper face with rosy cheeks, chestnut shoulder-length cutout hair peeking from her hood, golden-ochre woven paper basket, and brown cutout boots.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-red-riding-hood.jpg"
+  },
+  {
+   "id": "wolf",
+   "name": "The Grey Wolf",
+   "role": "Clever woodland trickster",
+   "description": "Playful folkloric wolf built from jagged slate-grey, charcoal, and cream sponge-textured paper cutouts with long pointed cutout ears, expressive bright amber oval eyes, slender snout, and bushy brushstroke tail.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-wolf.jpg"
+  },
+  {
+   "id": "grandmother",
+   "name": "Grandmother",
+   "role": "Kind woodland elder",
+   "description": "Warm smiling elderly grandmother crafted from soft silver-white cutout hair in a neat bun, round wire-rimmed paper spectacles, a lavender hand-painted tissue-paper knitted shawl, and a cream lace apron.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-grandmother.jpg"
+  }
+ ],
+ "referenceSheetStatus": "ready",
+ "musicPrompt": "Charming European fairytale acoustic chamber music, gentle flute melody with light harp arpeggios, soft pizzicato cello footsteps, warm whimsical storybook mood, no vocals, 30 seconds loopable.",
+ "musicCues": {
+  "heroic-warm": {
+   "prompt": "Charming European fairytale acoustic chamber music, gentle flute melody with light harp arpeggios and soft pizzicato cello footsteps, warm whimsical storybook stroll, no vocals, 30 seconds loopable.",
+   "status": "ready",
+   "audio": "media/music-heroic-warm.mp3"
+  },
+  "somber-tense": {
+   "prompt": "Playfully mysterious minor-key fairytale chamber cue with tiptoeing bassoon and pizzicato cello, hushed woodland flute suspense for the clever wolf encounter, storybook-friendly and restrained, no vocals, 30 seconds loopable.",
+   "status": "ready",
+   "audio": "media/music-somber-tense.mp3"
+  },
+  "joyful-finale": {
+   "prompt": "Warm, sunny European fairytale acoustic chamber finale with bright dancing flute, joyful harp flourishes, and cozy strings celebrating tea and cakes together, no vocals, 30 seconds loopable.",
+   "status": "ready",
+   "audio": "media/music-joyful-finale.mp3"
+  }
+ },
+ "musicStatus": "ready",
+ "musicVolume": 0.28,
+ "captionMode": "bilingual",
+ "updatedAt": 1796024934511,
+ "scenes": [
+  {
+   "id": "rrh-s1",
+   "index": 1,
+   "title": "The Scarlet Cloak & Basket",
+   "narrationText": "With a bright scarlet cloak on her shoulders and a basket of honey bread in hand, Little Red Riding Hood stepped onto the woodland path.",
+   "translationText": "披着鲜红的斗篷，提着装满蜂蜜面包的竹篮，小红帽踏上了林间小路。",
+   "visualPrompt": "Little Red Riding Hood in a layered crimson painted tissue-paper hooded cloak carrying a golden-ochre paper basket along a winding earth-toned paper path framed by tall textured evergreen pine trees and tiny cut-paper wildflowers on clean archival cream-white paper.",
+   "motionPrompt": "Gentle 2D paper-cutout animation: Red Riding Hood walks briskly along the winding paper path with her basket swinging lightly while tall cut-paper pine trees sway in dappled yellow tissue sunlight.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "characterIds": [
+    "red-riding-hood"
+   ],
+   "referenceMode": "full",
+   "durationSec": 11,
+   "keyframeImage": "/src/assets/images/pilot_red_riding_hood_collage_1795424787023.jpg",
+   "keyframeStatus": "ready",
+   "videoStatus": "error",
+   "motionMode": "cutout-2d",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-rrh-s1.wav",
+   "narrationDurationSec": 9.34,
+   "recordedNarrationText": "With a bright scarlet cloak on her shoulders and a basket of honey bread in hand, Little Red Riding Hood stepped onto the woodland path.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024551115-ch1",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 9.34,
+   "pauseAfterSec": 0.88,
+   "videoError": "400 : Interpolation duration 11 seconds exceeds maximum duration 10 seconds."
+  },
+  {
+   "id": "rrh-s2",
+   "index": 2,
+   "title": "Meeting Beneath the Pines",
+   "narrationText": "From behind a tall spruce stepped a curious grey wolf, bowing low as he asked where the sweet-smelling basket was bound.",
+   "translationText": "一只好奇的灰狼从高大的云杉树后走出来，深深鞠躬，问她这只香气扑鼻的篮子要送到哪里去。",
+   "visualPrompt": "In a sunlit clearing of layered dark-teal and moss-green painted tissue-paper pines on clean cream paper, Red Riding Hood in her scarlet cloak stands opposite a stylized folkloric slate-grey tissue-paper wolf with expressive amber oval eyes and spiky brushstroke fur cutouts.",
+   "motionPrompt": "2D cutout stop-motion animation: the painted paper wolf leans forward with twitching cutout ears and wagging tail while Red Riding Hood gestures cheerfully toward her basket.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "somber-tense",
+   "characterIds": [
+    "red-riding-hood",
+    "wolf"
+   ],
+   "referenceMode": "full",
+   "durationSec": 11,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-rrh-s2.wav",
+   "narrationDurationSec": 9.36,
+   "recordedNarrationText": "From behind a tall spruce stepped a curious grey wolf, bowing low as he asked where the sweet-smelling basket was bound.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024551115-ch1",
+   "oneTakeStartSec": 9.34,
+   "oneTakeEndSec": 18.7,
+   "pauseAfterSec": 1.2,
+   "keyframeImage": "media/keyframe-rrh-s2.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-rrh-s2.mp4",
+   "videoDurationSec": 11,
+   "videoRenderedNarrationText": "From behind a tall spruce stepped a curious grey wolf, bowing low as he asked where the sweet-smelling basket was bound."
+  },
+  {
+   "id": "rrh-s3",
+   "index": 3,
+   "title": "The Cottage in the Clearing",
+   "narrationText": "At the edge of the mossy glen stood Grandmother’s timber cottage, with golden windowpanes and smoke curling into the morning sky.",
+   "translationText": "在长满青苔的林间空地尽头，坐落着外婆的木屋，金色窗棂闪亮，炊烟袅袅升向晨空。",
+   "visualPrompt": "A charming storybook cottage assembled from warm sienna wood-grain tissue paper, a scalloped terracotta shingle roof, bright yellow cut-paper windows, and curling grey-white translucent tissue chimney smoke, nestled among cut-paper wildflowers on clean archival cream paper.",
+   "motionPrompt": "Gentle 2D paper-cutout animation: translucent tissue-paper curls of chimney smoke drift slowly upward while wildflowers nod along the cottage garden path.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "characterIds": [],
+   "referenceMode": "style-only",
+   "durationSec": 11,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-rrh-s3.wav",
+   "narrationDurationSec": 9.44,
+   "recordedNarrationText": "At the edge of the mossy glen stood Grandmother’s timber cottage, with golden windowpanes and smoke curling into the morning sky.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024551115-ch1",
+   "oneTakeStartSec": 18.7,
+   "oneTakeEndSec": 28.14,
+   "pauseAfterSec": 1.08,
+   "keyframeImage": "media/keyframe-rrh-s3.jpg",
+   "lastResolvedReferenceMode": "style-only",
+   "videoClipUrl": "media/video-rrh-s3.mp4",
+   "videoDurationSec": 11,
+   "videoRenderedNarrationText": "At the edge of the mossy glen stood Grandmother’s timber cottage, with golden windowpanes and smoke curling into the morning sky."
+  },
+  {
+   "id": "rrh-s4",
+   "index": 4,
+   "title": "What Big Ears You Have",
+   "narrationText": "Inside the quilt-lined room, Red Riding Hood tilted her head at the tall pointed ears poking out from Grandmother’s lace bonnet.",
+   "translationText": "走进铺着拼布被子的房间，小红帽歪着头，打量着外婆蕾丝睡帽下露出的尖尖大耳朵。",
+   "visualPrompt": "A playful flat 2D tissue-paper collage interior showing a patchwork quilt bed made of colorful painted paper squares, the slate-grey wolf hilariously wearing a ruffled white cut-paper bonnet and round spectacles, while Red Riding Hood leans forward curiously in her bright scarlet cloak.",
+   "motionPrompt": "Playful 2D paper-cutout stop-motion: the wolf’s oversized cut-paper ears wiggle beneath the ruffled bonnet as Red Riding Hood steps closer with wide surprised eyes.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "somber-tense",
+   "characterIds": [
+    "red-riding-hood",
+    "wolf"
+   ],
+   "referenceMode": "full",
+   "durationSec": 12,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-rrh-s4.wav",
+   "narrationDurationSec": 10.06,
+   "recordedNarrationText": "Inside the quilt-lined room, Red Riding Hood tilted her head at the tall pointed ears poking out from Grandmother’s lace bonnet.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024551115-ch1",
+   "oneTakeStartSec": 28.14,
+   "oneTakeEndSec": 38.2,
+   "pauseAfterSec": 1.12,
+   "keyframeImage": "media/keyframe-rrh-s4.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-rrh-s4.mp4",
+   "videoDurationSec": 12,
+   "videoRenderedNarrationText": "Inside the quilt-lined room, Red Riding Hood tilted her head at the tall pointed ears poking out from Grandmother’s lace bonnet."
+  },
+  {
+   "id": "rrh-s5",
+   "index": 5,
+   "title": "Tea & Cakes Together",
+   "narrationText": "With the mischievous wolf sent scurrying back to the woods by a friendly woodcutter, Grandmother and Red Riding Hood laughed over warm tea and honey bread.",
+   "translationText": "善良的伐木工把调皮的灰狼赶回森林后，外婆和小红帽欢笑着一起享用热茶和蜂蜜面包。",
+   "visualPrompt": "A joyful celebratory 2D tissue-paper collage on clean cream paper: Grandmother in a soft lavender shawl, Red Riding Hood in her scarlet cloak, and a smiling woodcutter gathered around a painted ochre table topped with a bright turquoise teapot, steaming cups, and golden honey bread slices.",
+   "motionPrompt": "Warm 2D paper-cutout animation: delicate paper-cut wisps of steam rise from the turquoise teapot while characters nod happily and colorful paper butterflies flutter near the open window.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "joyful-finale",
+   "characterIds": [
+    "red-riding-hood",
+    "grandmother"
+   ],
+   "referenceMode": "full",
+   "durationSec": 12,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "narrationAudio": "media/voice-rrh-s5.wav",
+   "narrationDurationSec": 10.88,
+   "recordedNarrationText": "With the mischievous wolf sent scurrying back to the woods by a friendly woodcutter, Grandmother and Red Riding Hood laughed over warm tea and honey bread.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796024551115-ch1",
+   "oneTakeStartSec": 38.2,
+   "oneTakeEndSec": 49.076,
+   "keyframeImage": "media/keyframe-rrh-s5.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-rrh-s5.mp4",
+   "videoDurationSec": 12,
+   "videoRenderedNarrationText": "With the mischievous wolf sent scurrying back to the woods by a friendly woodcutter, Grandmother and Red Riding Hood laughed over warm tea and honey bread."
+  }
+ ],
+ "masterNarrationTracks": {
+  "onetake-1796024551115-ch1": "media/master-onetake-1796024551115-ch1.wav"
+ },
+ "referenceSheetImage": "media/sheet-red-riding-hood.jpg",
+ "musicAudio": "media/music-heroic-warm.mp3"
+}
