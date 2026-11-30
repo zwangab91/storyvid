@@ -1,0 +1,177 @@
+{
+ "total_usd": 4.603,
+ "by_model": {
+  "gemini-3.8-flash-tts": 0.0123,
+  "gemini-4-hydrogen": 0.0135,
+  "gemini-nano-banana-2.1": 0.2302,
+  "gemini-omni-1.2-flash": 4.2271,
+  "lyria-3-clip-preview": 0.12
+ },
+ "calls": [
+  {
+   "t": "2026-11-30T07:42:35Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "one-take chapter 1",
+   "usd": 0.00978,
+   "tokens": {
+    "in": 138,
+    "image_out": 0,
+    "other_out": 1079
+   }
+  },
+  {
+   "t": "2026-11-30T07:42:40Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "align one-take",
+   "usd": 0.01351,
+   "tokens": {
+    "in": 2721,
+    "image_out": 0,
+    "other_out": 672
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-11-30T07:42:44Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "narration (pickup)",
+   "usd": 0.00245,
+   "tokens": {
+    "in": 32,
+    "image_out": 0,
+    "other_out": 270
+   }
+  },
+  {
+   "t": "2026-11-30T07:42:54Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: kuafu",
+   "usd": 0.03928,
+   "tokens": {
+    "in": 608,
+    "image_out": 1120,
+    "other_out": 636
+   }
+  },
+  {
+   "t": "2026-11-30T07:43:10Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u8a93\u7559\u5149\u660e \u00b7 Vow to Keep the Light",
+   "usd": 0.04824,
+   "tokens": {
+    "in": 1806,
+    "image_out": 1120,
+    "other_out": 1591
+   }
+  },
+  {
+   "t": "2026-11-30T07:43:34Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u996e\u5c3d\u6c5f\u6cb3 \u00b7 Drinking the Great Rivers",
+   "usd": 0.05283,
+   "tokens": {
+    "in": 2985,
+    "image_out": 1120,
+    "other_out": 1967
+   }
+  },
+  {
+   "t": "2026-11-30T07:43:48Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u6728\u6756\u843d\u5730 \u00b7 The Staff Comes to Rest",
+   "usd": 0.0439,
+   "tokens": {
+    "in": 484,
+    "image_out": 1120,
+    "other_out": 1277
+   }
+  },
+  {
+   "t": "2026-11-30T07:44:03Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u5341\u91cc\u6843\u6797 \u00b7 The Blooming Peach Grove",
+   "usd": 0.04603,
+   "tokens": {
+    "in": 487,
+    "image_out": 1120,
+    "other_out": 1560
+   }
+  },
+  {
+   "t": "2026-11-30T07:44:56Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.77675,
+   "tokens": {
+    "in": 2933,
+    "video_out": 63712,
+    "other_out": 867
+   }
+  },
+  {
+   "t": "2026-11-30T07:46:03Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (12s)",
+   "usd": 0.84795,
+   "tokens": {
+    "in": 2941,
+    "video_out": 69504,
+    "other_out": 1054
+   }
+  },
+  {
+   "t": "2026-11-30T07:47:04Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (12s)",
+   "usd": 0.84722,
+   "tokens": {
+    "in": 2952,
+    "video_out": 69504,
+    "other_out": 971
+   }
+  },
+  {
+   "t": "2026-11-30T07:48:01Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (13s)",
+   "usd": 0.91358,
+   "tokens": {
+    "in": 1624,
+    "video_out": 75296,
+    "other_out": 844
+   }
+  },
+  {
+   "t": "2026-11-30T07:48:57Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (12s)",
+   "usd": 0.84148,
+   "tokens": {
+    "in": 1602,
+    "video_out": 69504,
+    "other_out": 559
+   }
+  },
+  {
+   "t": "2026-11-30T07:49:07Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: heroic-warm",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-11-30T07:49:17Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: somber-tense",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-11-30T07:49:26Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: joyful-finale",
+   "usd": 0.04,
+   "tokens": {}
+  }
+ ]
+}
