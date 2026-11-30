@@ -136,6 +136,11 @@ class FakeGemini:
             return Resp(_gen([{"inlineData": {"mimeType": "image/png", "data": b}}],
                              {"promptTokenCount": 2000, "candidatesTokenCount": 1290,
                               "candidatesTokensDetails": [{"modality": "IMAGE", "tokenCount": 1290}]}))
+        if any("googleSearch" in t for t in body.get("tools") or []):  # storyboard's search-grounding research call
+            r = _gen([{"text": "Hares are brown; tortoises have domed shells."}])
+            r["candidates"][0]["groundingMetadata"] = {"groundingChunks": [{"web": {"uri": "https://example.org/aesop",
+                                                                                     "title": "Aesop"}}]}
+            return Resp(r)
         schema = (body.get("generationConfig") or {}).get("responseSchema") or {}
         props = schema.get("properties", {})
         text = "".join(p.get("text", "") for c in body["contents"] for p in c["parts"])
@@ -167,7 +172,7 @@ class FakeGemini:
 
     # -------------------------------------------------------------- storyboard
     def storyboard(self, prompt: str) -> dict:
-        src = prompt.split("Source Story:\n", 1)[1]
+        src = prompt.split("Source Story:\n", 1)[1].split("\n\nVerified Canonical Fact Sheet", 1)[0]
         sents = _sentences(src)
         beats, i = [], 0
         while i < len(sents):

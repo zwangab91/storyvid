@@ -1,4 +1,4 @@
-"""Port of Paperwing Studio's server/geminiPipeline.ts (zwangab91/paperwing-studio @ ff5d549).
+"""Port of Paperwing Studio's server/geminiPipeline.ts (zwangab91/paperwing-studio @ 81fb295; server code unchanged since ff5d549).
 
 Same models, same prompts, same request shapes, same post-processing. Function names follow the TypeScript in
 snake_case; inputs and outputs keep the TypeScript's camelCase keys so a project.json reads like Paperwing's

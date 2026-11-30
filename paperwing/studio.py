@@ -186,7 +186,7 @@ class Studio:
         p = self.p
         self.log(f"[stage 1] storyboard for {p['title']} ({p['nativeTitle']})")
         result = P.generate_storyboard(self.ai, p["title"], p["nativeTitle"], p["language"], p["sourceText"],
-                                       bool(p.get("useSearchGrounding")))
+                                       p.get("useSearchGrounding") is not False)
         stamp = now_ms()
         scenes = []
         for idx, s in enumerate(result["scenes"]):
@@ -267,6 +267,26 @@ class Studio:
         self.log(f"[stage 1] {len(scenes)} beats, {len(chars or [])} characters: "
                  f"{', '.join(c['id'] for c in chars or [])}")
 
+    def stage1_extract_cast(self):
+        """Auto Produce: an existing storyboard with no cast list gets one, and every scene is tagged."""
+        p = self.p
+        try:
+            res = P.extract_story_cast(self.ai, p["title"], p["styleProfile"].get("characterBible", ""),
+                                       [{k: s[k] for k in ("id", "title", "narrationText", "visualPrompt")} for s in p["scenes"]])
+        except Exception as e:
+            if isinstance(e, StopRun):
+                raise
+            self.log(f"[stage 1] cast extraction failed ({e}); continuing with one reference sheet")
+            return
+        if res["characters"]:
+            p["characters"] = [{**c, "referenceSheetStatus": "idle"} for c in res["characters"]]
+            for s in p["scenes"]:
+                tags = res["sceneTags"].get(s["id"])
+                if isinstance(tags, list):
+                    s["characterIds"] = tags
+                    s["referenceMode"] = "full" if tags else "style-only"
+            self.save()
+
     def _split_beats(self, scene: dict, target_parts=None) -> list[dict]:
         p = self.p
         res = P.split_story_beat(self.ai, story_title=p["title"], language=p["language"],
@@ -282,6 +302,7 @@ class Studio:
         return res["beats"]
 
     def _new_scenes_from_beats(self, beats, scene, prefix, default_dur, extra) -> list[dict]:
+        """Sub-beats replacing an over-long beat; missing fields fall back to the parent beat's (Auto Produce)."""
         stamp = now_ms()
         out = []
         for i, b in enumerate(beats):
@@ -289,12 +310,14 @@ class Studio:
                 dur = int(float(b.get("durationSec") or 0)) or default_dur
             except (TypeError, ValueError):
                 dur = default_dur
+            tone = b.get("backgroundTone")
+            mode = b.get("referenceMode")
             s = {"id": f"{self.p['id']}-{prefix}-{stamp}-{i + 1}", "index": scene["index"] + i, "title": b.get("title"),
                  "narrationText": b.get("narrationText"), "translationText": b.get("translationText") or "",
                  "visualPrompt": b.get("visualPrompt"), "motionPrompt": b.get("motionPrompt"),
-                 "backgroundTone": _tone(b.get("backgroundTone")),
+                 "backgroundTone": tone if tone in ("moonlit-indigo", "warm-dusk") else scene.get("backgroundTone", "daylight-paper"),
                  "musicMood": normalize_scene_music_mood(b.get("musicMood") or scene.get("musicMood")),
-                 "referenceMode": b.get("referenceMode") if b.get("referenceMode") in ("full", "style-only") else "auto",
+                 "referenceMode": mode if mode in ("full", "style-only") else (scene.get("referenceMode") or "auto"),
                  "durationSec": max(3, min(15, dur)), "motionMode": "cutout-2d", **extra}
             ids = b.get("characterIds") if isinstance(b.get("characterIds"), list) else scene.get("characterIds")
             if ids is not None:
@@ -343,7 +366,7 @@ class Studio:
                 raise
             self.update_scene(scene["id"], {"narrationStatus": "error", "narrationError": str(e)})
             return
-        subs = self._new_scenes_from_beats(beats, scene, "split", 8, {
+        subs = self._new_scenes_from_beats(beats, scene, "split", 6, {
             "keyframeStatus": "idle", "videoStatus": "idle", "narrationStatus": "generating"})
         self.replace_scene(scene["id"], subs)
         for sub in subs:
@@ -773,11 +796,23 @@ class Studio:
 STAGES = ("storyboard", "voices", "sheets", "keyframes", "videos", "music")
 
 
+def is_placeholder_custom_storyboard(p: dict) -> bool:
+    sc = p["scenes"]
+    return (not p.get("isPilot") and len(sc) == 1 and sc[0].get("title") == "Opening Scene"
+            and not sc[0].get("narrationAudio") and not sc[0].get("keyframeImage"))
+
+
 def run(studio: Studio, stages=STAGES):
+    """Paperwing's Auto Produce ("Complete Missing Steps"), src/utils/autoPipelineRunner.ts @ 81fb295."""
     p = studio.p
-    # Pilots open with Paperwing's own five-beat storyboard; a custom story starts from "Generate Storyboard".
-    if "storyboard" in stages and not p.get("isPilot") and not p.get("storyboardRaw"):
-        studio.stage1_storyboard()
+    if p.get("useSearchGrounding") is None:  # resolveAutoParameters: grounding on unless the project says otherwise
+        p["useSearchGrounding"] = True
+        studio.save()
+    if "storyboard" in stages:
+        if not p["scenes"] or is_placeholder_custom_storyboard(p):
+            studio.stage1_storyboard()
+        elif not p.get("characters"):
+            studio.stage1_extract_cast()
     if "voices" in stages and any(s["narrationText"].strip() and not s.get("narrationAudio") for s in p["scenes"]):
         studio.stage1_voices()
     if "sheets" in stages:

@@ -1,6 +1,6 @@
 # Paperwing Studio, in Python
 
-A port of [Paperwing Studio](https://github.com/zwangab91/paperwing-studio) (at `ff5d549`): the same models, prompts,
+A port of [Paperwing Studio](https://github.com/zwangab91/paperwing-studio) (at `81fb295`): the same models, prompts,
 request bodies and post-processing, and the same sequence of steps a person runs by pressing the studio's buttons.
 
 | Paperwing (TypeScript)                                   | here                     |
@@ -25,3 +25,7 @@ python -m paperwing export out/jingwei --webm jingwei.webm --mp4 jingwei.mp4
 
 In GitHub Actions, run "Generate assets" with a manifest from `runs/` (`"kind": "paperwing"`). Tests:
 `python -m pytest tests/test_paperwing.py` (offline, against a stand-in for the Gemini API in `tests/paperwing_fake.py`).
+
+Parity with Paperwing itself: `python paperwing/parity/compare.py --paperwing <checkout> --project <finished project>`
+runs Paperwing's own TypeScript server functions and this port side by side on the same inputs and compares every HTTP
+request they send (URL, body, key headers). All 13 request types match exactly.

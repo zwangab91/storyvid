@@ -114,10 +114,8 @@ def price_of(model: str, usage: dict) -> tuple[float, dict]:
 def to_contents(contents) -> list[dict]:
     if isinstance(contents, str):
         return [{"role": "user", "parts": [{"text": contents}]}]
-    if isinstance(contents, dict):
-        c = dict(contents)
-        c.setdefault("role", "user")
-        return [c]
+    if isinstance(contents, dict):  # the SDK passes a single Content through as it is, without adding a role
+        return [dict(contents)]
     out = []
     for c in contents:
         if isinstance(c, str):
@@ -134,16 +132,17 @@ GEN_CONFIG_KEYS = ("responseMimeType", "responseSchema", "imageConfig", "thinkin
 
 
 def build_body(contents, config: dict | None) -> dict:
+    config_given = config is not None
     config = dict(config or {})
     body: dict = {"contents": to_contents(contents)}
     si = config.pop("systemInstruction", None)
-    if si:
-        body["systemInstruction"] = {"parts": [{"text": si}]} if isinstance(si, str) else si
+    if si:  # the SDK sends a string system instruction as a user-role Content
+        body["systemInstruction"] = {"parts": [{"text": si}], "role": "user"} if isinstance(si, str) else si
     tools = config.pop("tools", None)
     if tools:
         body["tools"] = tools
     gen = {k: config.pop(k) for k in GEN_CONFIG_KEYS if k in config}
-    if gen:
+    if config_given:  # the SDK sends generationConfig (even empty) whenever a config object is passed
         body["generationConfig"] = gen
     return body
 
