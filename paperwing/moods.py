@@ -137,3 +137,19 @@ def preview_scene_pronunciation(text: str, guide: str | None) -> dict:
     hints = [h for h in g["phoneticHints"] if hint_hit(h)]
     return {"spokenText": spoken, "matchedOverrides": matched, "matchedHints": hints,
             "isAffected": bool(matched or hints)}
+
+
+def is_scene_pronunciation_outdated(narration_text: str, has_audio: bool, recorded_guide: str | None,
+                                    current_guide: str) -> bool:
+    """pronunciationGuide.ts isScenePronunciationOutdated."""
+    if not has_audio:
+        return False
+    recorded, current = (recorded_guide or "").strip(), current_guide.strip()
+    if recorded == current:
+        return False
+    cur, prev = preview_scene_pronunciation(narration_text, current), preview_scene_pronunciation(narration_text, recorded)
+    if not cur["isAffected"] and not prev["isAffected"]:
+        return False
+    if cur["spokenText"] != prev["spokenText"]:
+        return True
+    return "|".join(cur["matchedHints"]) != "|".join(prev["matchedHints"])

@@ -586,7 +586,7 @@
     "paperTexture": "rich-acrylic",
     "edgeStyle": "crisp-scissor",
     "backdropStyle": "archival-cream",
-    "characterBible": "Kuafu is a heroic, youthful-prime folkloric giant (always clean-shaven with smooth jawline—NEVER a mustache, goatee, stubble, or elderly wrinkles) crafted from bold geometric hand-painted tissue-paper cutouts: warm terracotta-sienna skin, thick wild charcoal-and-indigo shoulder-length cut-paper hair, an indigo and golden-ochre draped tunic, and a tall wood-grain painted staff. The Sun is an oversized blazing disc of layered vermilion, tangerine, and cadmium-yellow painted tissue-paper strips.",
+    "characterBible": "Kuafu is a heroic, youthful-prime folkloric giant (always clean-shaven with smooth jawline, dark expressive eyes, bold black brows—never a beard, mustache, goatee, stubble, or elderly wrinkles) crafted from layered terracotta-sienna, burnt-umber, and indigo hand-painted tissue paper with thick wild dark-indigo cut-paper hair, a draped ochre tunic, and a tall wood-grain painted staff. The Sun is an oversized blazing disc of layered vermilion, tangerine, and cadmium-yellow painted tissue-paper strips.",
     "palette": [
      {
       "name": "Blazing Vermilion",
@@ -614,14 +614,14 @@
       "usage": "Final blooming peach orchard petals"
      }
     ],
-    "styleNotes": "Combine monumental scale with charming Eric Carle scissor-cut warmth: bold jagged olive-and-umber mountain ridges, dramatic radiating cut-paper sun strips, swirling blue tissue river bands, and a joyful pastel-pink and emerald finale."
+    "styleNotes": "Bold Eric Carle painted tissue-paper landscape motifs: layered jagged mountain peaks in olive and umber, dramatic radiating cut-paper sun strips, swirling blue tissue river bands, and a joyful pastel-pink and emerald peach-grove finale."
    },
    "characters": [
     {
      "id": "kuafu",
      "name": "Kuafu (巨人夸父)",
      "role": "Heroic folkloric giant",
-     "description": "Heroic, youthful-prime folkloric giant (always clean-shaven with smooth square jawline—NEVER a mustache, goatee, stubble, or elderly wrinkles) crafted from bold geometric hand-painted tissue-paper cutouts: warm terracotta-sienna skin, thick wild charcoal-and-indigo shoulder-length cut-paper hair, an indigo and golden-ochre draped tunic, and a tall wood-grain painted staff.",
+     "description": "Heroic, youthful-prime folkloric giant (always clean-shaven with smooth jawline, dark expressive eyes, bold black brows—never a beard, mustache, goatee, stubble, or elderly wrinkles) crafted from layered terracotta-sienna, burnt-umber, and indigo hand-painted tissue paper with thick wild dark-indigo cut-paper hair, a draped ochre tunic, and a tall wood-grain painted staff.",
      "referenceSheetStatus": "idle"
     }
    ],

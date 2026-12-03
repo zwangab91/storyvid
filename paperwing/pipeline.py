@@ -1,4 +1,4 @@
-"""Port of Paperwing Studio's server/geminiPipeline.ts (zwangab91/paperwing-studio @ 81fb295; server code unchanged since ff5d549).
+"""Port of Paperwing Studio's server/geminiPipeline.ts (zwangab91/paperwing-studio @ 32bc637).
 
 Same models, same prompts, same request shapes, same post-processing. Function names follow the TypeScript in
 snake_case; inputs and outputs keep the TypeScript's camelCase keys so a project.json reads like Paperwing's
@@ -29,6 +29,25 @@ def to_fixed(x: float, digits: int = 2) -> str:
     """Number.prototype.toFixed: the exact binary value, halves rounded up in magnitude."""
     q = Decimal(1).scaleb(-digits)
     return str(Decimal(x).quantize(q, rounding=ROUND_HALF_UP))
+
+
+def _js_number(v) -> float:
+    """JavaScript Number(v) for a JSON value (NaN where JS gives NaN)."""
+    if isinstance(v, bool):
+        return 1.0 if v else 0.0
+    if v is None:
+        return 0.0
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str):
+        t = v.strip()
+        if not t:
+            return 0.0
+        try:
+            return float(t)
+        except ValueError:
+            return float("nan")
+    return float("nan")
 
 
 def kebab(value) -> str:
@@ -123,9 +142,9 @@ PILOT_ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pilot_a
 def local_asset(path: str | None) -> str | None:
     """Pilot artwork that Paperwing serves from /src/assets/images/ is shipped in paperwing/pilot_assets/."""
     if path and path.startswith("/src/assets/images/"):
-        name = os.path.basename(path)
-        cand = os.path.join(PILOT_ASSETS, name)
-        return cand if os.path.isfile(cand) and "/" not in path[len("/src/assets/images/"):] else None
+        rel = path.split("?")[0][len("/src/assets/images/"):]  # Paperwing drops a cache-busting query
+        cand = os.path.join(PILOT_ASSETS, rel)
+        return cand if os.path.isfile(cand) and "/" not in rel else None
     return path
 
 
@@ -165,9 +184,12 @@ STORYBOARD_MODEL = "gemini-4-hydrogen"
 
 
 def generate_storyboard(ai: Client, title: str, native_title: str, language: str, source_text: str,
-                        use_search_grounding: bool = False) -> dict:
+                        use_search_grounding: bool = False, preserve_locked_cast: bool = False,
+                        locked_characters: list[dict] | None = None) -> dict:
     verified_facts = ""
     grounding_sources: list[dict] = []
+    locked = ([c for c in locked_characters if c and c.get("id") and c.get("name")]
+              if preserve_locked_cast and isinstance(locked_characters, list) else [])
 
     if use_search_grounding:
         research = _api(ai, lambda v: ai.generate_content(
@@ -188,34 +210,40 @@ def generate_storyboard(ai: Client, title: str, native_title: str, language: str
                 seen.add(uri)
                 grounding_sources.append({"title": t or uri, "uri": uri})
 
+    locked_section = "\n".join(
+        ["", "LOCKED RECURRING CHARACTER CAST (MUST PRESERVE EXACT IDs & VISUAL IDENTITIES):"]
+        + [f'- id="{c["id"]}" | name="{c["name"]}" | role="{c.get("role")}" | locked visual identity: {c.get("description")}'
+           for c in locked]) if locked else ""
+    # [...].filter(Boolean).join('\n'): empty lines (and an empty manuscript) drop out
+    prompt_before = "\n".join(x for x in [f"Story Title: {title} ({native_title})",
+                                          f"Native Language: {'Chinese (Mandarin)' if language == 'zh' else 'English'}",
+                                          "", "Source Story:", source_text, locked_section] if x)
+    prompt_after = ("\n".join([prompt_before, "", "Verified Canonical Fact Sheet (from Google Search):", verified_facts])
+                    if verified_facts else prompt_before)
+
+    locked_directive = ('\n- CRITICAL LOCKED CAST CONTINUITY: This story reuses LOCKED recurring character designs from an existing studio archive. You MUST keep EVERY locked character\'s exact "id", "name", and immutable visual identity description verbatim in the "characters" array (you may add brand-new supporting characters if the story introduces new cast members, but NEVER alter or rename a locked character\'s id or physical appearance). In every scene\'s visualPrompt where a locked character appears, strictly repeat their exact locked appearance and include their exact id in "characterIds".'
+                        if locked else "")
     lang_name = "Simplified Mandarin Chinese" if language == "zh" else "English"
     other_lang = "English" if language == "zh" else "Simplified Chinese"
     system_instruction = f"""You are a master children's picture-book director adapting stories into animated 2D paper-collage films in the exact artistic spirit of Eric Carle's "The Very Hungry Caterpillar" (Illuminated Films adaptation).
-Break the provided story into as many poetic, visually distinct beats as needed so that EVERY single beat fits comfortably inside one continuous 6–11 second animated shot (strictly under the 15s single-shot limit).
-- CRITICAL SHOT-PACING RULE: Each beat becomes one animated shot. Keep each scene's narrationText crisp and lyrical so it reads aloud in 6–11 seconds (roughly 12–24 English words or 18–36 Chinese characters per beat — NEVER long multi-sentence paragraphs). Place scene cuts right at major story reveals, transformations, or location shifts so visual cuts sync naturally with the narration. Always give the final beat a warm, resonant picture-book closing cadence rather than ending abruptly mid-action.
-- CRITICAL CHARACTER CAST & IDENTITY LOCK: Extract EVERY distinct recurring character OR distinct transformation form into the structured "characters" array as its own entry with a short kebab-case id (for example, create separate entries for distinct cast members as well as separate entries for pre-transformation and post-transformation forms). In each character's "description" (and combined in characterBible), explicitly lock IMMUTABLE visual anchors relevant to that subject: exact species/anatomy and build, apparent age, facial features, hair/headwear or surface markings/patterns, exact color palette, attire/garment cut, and recurring signature props. Across EVERY scene's visualPrompt where a character appears (regardless of lighting, weather, or camera angle), explicitly repeat their defining visual anchors so their silhouette, markings, colors, and attire never drift between scenes.
+Break the provided story into 5 to 8 cohesive visual beats (or more beats if the source manuscript is long) so that EVERY single beat fits comfortably inside one continuous 6–11 second animated shot (strictly under the 15s single-shot limit).
+- CRITICAL SHOT-PACING RULE: Keep each scene's narrationText crisp and lyrical so it reads aloud in 6–10 seconds (roughly 12–22 English words or 18–34 Chinese characters per beat — NEVER long multi-sentence paragraphs). Always give the final beat a warm, resonant picture-book closing cadence.
+- CRITICAL CHARACTER CAST & IDENTITY LOCK: Extract EVERY distinct recurring character OR distinct transformation form into the structured "characters" array as its own entry with a short kebab-case id (for example, create separate entries for distinct cast members as well as separate entries for pre-transformation and post-transformation forms). In each character's "description" (and combined in characterBible), explicitly lock IMMUTABLE visual anchors relevant to that subject: exact species/anatomy and build, apparent age, facial features (including clean-shaven vs. facial hair), hair/headwear or surface markings/patterns, exact color palette, attire, and recurring signature props. Across EVERY scene's visualPrompt where a character appears (regardless of lighting, weather, or camera angle), explicitly repeat their defining visual anchors so their silhouette, markings, colors, and attire never drift between scenes.{locked_directive}
 - CRITICAL PER-SCENE CHARACTER TAGGING ("characterIds"): On EVERY scene, set "characterIds" to the EXACT list of IDs from the "characters" array that visibly appear in that scene's visualPrompt. Use [] (empty array) for pure landscape, environment, or object-only scenes where none of the cast characters visibly appear. NEVER tag a post-transformation form in a pre-transformation scene or vice versa!
 - CRITICAL BACKDROP & LIGHTING CONTINUITY: Consecutive beats happening in the same sequence or time of day MUST share the same backgroundTone and cohesive sky/palette lighting. Never abruptly cut from a saturated painted dusk or night backdrop to a stark blank white studio backdrop on consecutive beats unless the story genuinely shifts time or setting.
-- CRITICAL KEYFRAME-TO-MOTION START-STATE LOCK: Each scene's visualPrompt becomes Frame 0—the exact opening still illustration that AI animation begins from. Therefore, visualPrompt MUST strictly depict the exact START pose and world state of motionPrompt—NEVER the Middle or End outcome! For example, if motionPrompt describes a subject starting in one pose/location, performing an action in the middle, and ending in a new state or transformation, visualPrompt MUST depict the exact opening pose and un-transformed starting state.
-- CRITICAL EXPRESSIVE MOTION CHOREOGRAPHY: Write each scene's motionPrompt in vivid, concrete ENGLISH describing a real Start -> Middle -> End articulated 2D physical action (expressive body posture, jointed limb or appendage movement, head turns, facial expressions, and moving environmental paper layers appropriate to the scene) matching what narrationText describes. NEVER write vague passive descriptions like "gentle cutout motion" or "camera slowly pans".
+- CRITICAL KEYFRAME-TO-MOTION START-STATE LOCK: Each scene's visualPrompt becomes Frame 0—the exact opening still illustration that AI animation begins from. Therefore, visualPrompt MUST strictly depict the exact START pose and world state of motionPrompt—NEVER the Middle or End outcome!
+- CRITICAL EXPRESSIVE MOTION CHOREOGRAPHY: Write each scene's motionPrompt in vivid, concrete ENGLISH describing a real Start -> Middle -> End articulated 2D physical action (expressive body posture, jointed limb or appendage movement, head turns, facial expressions, and moving environmental paper layers appropriate to the scene). NEVER write vague passive descriptions like "gentle cutout motion" or "camera slowly pans".
 - CRITICAL EMOTIONAL ACT SCORING: Assign every scene a musicMood matching its dramatic emotion:
   * "heroic-warm" — curious openings, wonder, lively journey, determined action
   * "somber-tense" — danger, hardship, exhaustion, sorrow, quiet sacrifice, suspense
   * "joyful-finale" — blooming transformation, peaceful reunion, radiant resolution
-  Also craft musicCuePrompts with 3 cohesive instrumental Lyria prompts sharing the same core storybook acoustic ensemble suited to the story's cultural setting and tone, tailored to each mood so the score shifts emotionally with the story.
 - Keep narrationText warm, rhythmic, and read-aloud friendly in the story's native language ({lang_name})—this single script is used for both voiceover narration and native on-screen captions.
 - Provide translationText as the natural {other_lang} translation of narrationText for bilingual subtitles.
 - Write visualPrompt in vivid, concrete ENGLISH describing full-bleed edge-to-edge 16:9 cut-paper shapes, hand-painted acrylic tissue-paper textures, scissor-cut edges, and composition (never mention picture-frame borders or margins).
+- If a Verified Canonical Fact Sheet is provided, strictly honor its exact physical descriptions (species, anatomy, silhouette, color markings, attire, key props) across characters, characterBible, and every scene.
 - Keep styleNotes focused ONLY on paper textures, backdrops, lighting, and landscape motifs (do not repeat character anatomy in styleNotes).
-- If a Verified Canonical Fact Sheet is provided below, strictly honor its exact physical descriptions (species, anatomy, silhouette, color markings, attire, key props) across narrationText, translationText, characters, characterBible, palette, and every visualPrompt—correcting any contradictions in the draft.
-- Set referenceMode to "full" whenever characterIds is non-empty, and "style-only" whenever characterIds is empty ([]).
+- Also craft musicCuePrompts with 3 cohesive instrumental Lyria prompts sharing the same core storybook acoustic ensemble suited to the story's cultural setting and tone, tailored to each mood so the score shifts emotionally with the story.
 - Suggest 5 cohesive painted tissue-paper color swatches and a gentle 30-second acoustic storybook chamber music prompt (instrumental only, no vocals)."""
-
-    prompt_before = "\n".join([f"Story Title: {title} ({native_title})",
-                               f"Native Language: {'Chinese (Mandarin)' if language == 'zh' else 'English'}",
-                               "", "Source Story:", source_text])
-    prompt_after = ("\n".join([prompt_before, "", "Verified Canonical Fact Sheet (from Google Search):", verified_facts])
-                    if verified_facts else prompt_before)
 
     S, A, O, I, B, N = "STRING", "ARRAY", "OBJECT", "INTEGER", "BOOLEAN", "NUMBER"
     schema = {
@@ -223,29 +251,15 @@ Break the provided story into as many poetic, visually distinct beats as needed 
         "properties": {
             "characters": {
                 "type": A,
-                "description": "List of distinct recurring characters or distinct transformation forms so each receives "
-                               "its own dedicated cut-paper reference sheet.",
                 "items": {"type": O, "properties": {
-                    "id": {"type": S, "description": 'Short lowercase kebab-case identifier (e.g., "protagonist", '
-                                                     '"companion", "transformed-form").'},
-                    "name": {"type": S, "description": "Concise display name for this character or form."},
-                    "role": {"type": S, "description": 'Brief story role (e.g., "Main protagonist", "Supporting '
-                                                       'character", "Transformed form").'},
-                    "description": {"type": S, "description": "Detailed immutable cut-paper construction guide for THIS "
-                                    "character alone (exact species/anatomy, proportions, apparent age, facial features, "
-                                    "color markings, hair/surface features, attire, and signature props)."},
+                    "id": {"type": S}, "name": {"type": S}, "role": {"type": S}, "description": {"type": S},
                 }, "required": ["id", "name", "role", "description"]},
             },
-            "characterBible": {"type": S, "description": "Combined Eric Carle cut-paper character construction guide "
-                                                         "summarizing all recurring characters."},
-            "styleNotes": {"type": S, "description": "Concise art-direction notes for paper backdrops, lighting, and "
-                                                     "signature visual motifs."},
-            "musicPrompt": {"type": S, "description": "Instrumental 30-second gentle acoustic storybook chamber music "
-                                                      "prompt for Lyria (no vocals)."},
+            "characterBible": {"type": S},
+            "styleNotes": {"type": S},
+            "musicPrompt": {"type": S},
             "musicCuePrompts": {
                 "type": O,
-                "description": "Three cohesive instrumental Lyria prompts sharing the same core storybook acoustic "
-                               "ensemble for warm/adventurous beats, somber/tense beats, and joyful/uplifting finale beats.",
                 "properties": {"heroicWarm": {"type": S}, "somberTense": {"type": S}, "joyfulFinale": {"type": S}},
                 "required": ["heroicWarm", "somberTense", "joyfulFinale"],
             },
@@ -254,9 +268,7 @@ Break the provided story into as many poetic, visually distinct beats as needed 
             "scenes": {"type": A, "items": {"type": O, "properties": {
                 "title": {"type": S},
                 "narrationText": {"type": S},
-                "translationText": {"type": S, "description": (
-                    "Natural English translation of narrationText for bilingual subtitles." if language == "zh" else
-                    "Natural Simplified Chinese translation of narrationText for bilingual subtitles.")},
+                "translationText": {"type": S},
                 "visualPrompt": {"type": S},
                 "motionPrompt": {"type": S},
                 "backgroundTone": {"type": S, "description": "One of: daylight-paper, moonlit-indigo, warm-dusk"},
@@ -298,7 +310,9 @@ Break the provided story into as many poetic, visually distinct beats as needed 
     for scene in parsed.get("scenes") or []:
         ids = scene.get("characterIds")
         clean = list(dict.fromkeys(k for k in (kebab(x) for x in ids) if k in valid_ids)) if isinstance(ids, list) else []
-        raw_scenes.append({**scene, "characterIds": clean, "referenceMode": "full" if clean else "style-only"})
+        dur = _js_number(scene.get("durationSec"))  # Number(scene.durationSec) || 7
+        raw_scenes.append({**scene, "characterIds": clean, "referenceMode": "full" if clean else "style-only",
+                           "durationSec": max(3, min(15, dur if dur == dur and dur else 7))})
 
     # Automatically enforce the 15s single-shot ceiling right in Stage 1
     normalized = []
@@ -306,9 +320,9 @@ Break the provided story into as many poetic, visually distinct beats as needed 
         est = estimate_speech_seconds_server(scene.get("narrationText") or "", language)
         if est > 13.8:
             try:
-                parts = max(2, min(5, math.ceil(est / 10)))
+                parts = max(2, min(5, math.ceil(est / 9.5)))
                 split = split_story_beat(ai, story_title=title, language=language,
-                                         character_bible=parsed.get("characterBible") or "",
+                                         character_bible=str(parsed.get("characterBible") or ""),
                                          characters=parsed_characters, target_parts=parts, scene={
                         "title": scene.get("title"), "narrationText": scene.get("narrationText"),
                         "translationText": scene.get("translationText") or "",
@@ -318,15 +332,19 @@ Break the provided story into as many poetic, visually distinct beats as needed 
                         "musicMood": scene.get("musicMood") if scene.get("musicMood") in (
                             "somber-tense", "joyful-finale") else "heroic-warm",
                         "characterIds": scene.get("characterIds")})
-                normalized.extend(split["beats"])
-                continue
+                if isinstance(split.get("beats"), list) and split["beats"]:
+                    normalized.extend(split["beats"])
+                    continue
             except StopRun:
                 raise
             except Exception:
                 pass  # keep the original scene if splitting fails
-        normalized.append(scene)
+        normalized.append({**scene, "durationSec": max(3, min(15, math.ceil(est + 0.8)))})
 
-    return {**parsed, "characters": parsed_characters, "scenes": normalized, "groundingNotes": verified_facts,
+    return {"characterBible": str(parsed.get("characterBible") or ""), "styleNotes": str(parsed.get("styleNotes") or ""),
+            "musicPrompt": str(parsed.get("musicPrompt") or ""), "musicCuePrompts": parsed.get("musicCuePrompts"),
+            "palette": parsed["palette"] if isinstance(parsed.get("palette"), list) else [],
+            "characters": parsed_characters, "scenes": normalized, "groundingNotes": verified_facts,
             "groundingSources": grounding_sources, "promptBeforeGrounding": prompt_before,
             "promptAfterGrounding": prompt_after}
 
@@ -532,7 +550,7 @@ def generate_scene_keyframe(ai: Client, story_title: str, scene_title: str, visu
             ref_instr = " ".join(x for x in [
                 (f"STRICT PER-CHARACTER IDENTITY LOCK: {' '.join(sheet_lines)} Every tagged subject MUST match their "
                  "dedicated reference sheet exactly: preserve their exact species/anatomy, proportions, apparent age, "
-                 "facial structure, surface markings/colors, hair or headwear, attire, and signature props without "
+                 "facial features, surface markings/colors, hair or headwear, attire, and signature props without "
                  "drifting or inventing unmentioned features.") if sheet_lines else
                 ("STRICT PER-CHARACTER IDENTITY LOCK: Follow the exact Active Scene Cast Specifications below for every "
                  "tagged subject’s anatomy, proportions, apparent age, facial features, markings/colors, attire, and props."),
@@ -814,14 +832,18 @@ def apply_pronunciation_guide(text: str, guide: str | None) -> dict:
 
 def build_storyteller_style_cue(language: str, mood: str | None = None, is_one_take: bool = False,
                                 phonetic_hint: str = "") -> str:
+    # ONE steady, unified warm bedtime storyteller timbre across the whole film (Illuminated Films pacing)
     base = ("One steady, warm, articulate standard Mandarin Chinese children’s picture-book storyteller with consistent "
-            "vocal timbre, natural unhurried pacing, and accurate standard tones (pay careful attention to polyphones and "
-            "literary characters)" if language == "zh" else
-            "One steady, warm, articulate children’s picture-book storyteller in classic animated film style with "
-            "consistent vocal timbre and natural unhurried pacing")
+            "vocal timbre, a gently unhurried bedtime read-aloud cadence (relaxed, expressive, never rushed), subtle warmth "
+            "on dialogue, and accurate standard tones (pay careful attention to polyphones and literary characters)"
+            if language == "zh" else
+            "One steady, warm, articulate children’s picture-book storyteller in classic Illuminated Films style with "
+            "consistent vocal timbre, a gently unhurried bedtime read-aloud cadence (relaxed, expressive, never rushed), and "
+            "subtle warmth on dialogue")
     if is_one_take:
-        nuance = ("Read the entire story continuously from start to finish as one unbroken, cohesive storybook performance "
-                  "with natural breathing and sentence rhythm—do not insert artificial long pauses between sentences or beats")
+        nuance = ("Read this chapter continuously from start to finish as one unbroken, cohesive storybook performance "
+                  "with natural breathing and expressive sentence rhythm—do not insert artificial dead-air gaps between "
+                  "sentences")
     elif mood == "somber-tense":
         nuance = "with gently softer, tender emotional restraint while preserving the exact same baseline storyteller voice and pace"
     elif mood == "joyful-finale":
@@ -1001,15 +1023,15 @@ def generate_one_take_story_narration(ai: Client, scenes: list[dict], language: 
     if not active:
         raise GeminiError("At least one scene with narration text is required.")
 
-    # chapters of <= ~65 s estimated speech and <= 6 scenes
+    # chapters of <= 55 s estimated speech and <= 6 scenes, so each One-Take read stays natural and crisp
     chapters, cur, est_sum = [], [], 0.0
     for s in active:
         est = estimate_speech_seconds_server(s["narrationText"], language)
-        if cur and (est_sum + est > 65 or len(cur) >= 6):
+        if cur and (est_sum + est > 55 or len(cur) >= 6):
             chapters.append(cur)
             cur, est_sum = [], 0.0
         cur.append(s)
-        est_sum += est + 1.0
+        est_sum += est + 0.8
     if cur:
         chapters.append(cur)
 

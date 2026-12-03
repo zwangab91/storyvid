@@ -37,6 +37,8 @@ def test_speech_estimates_and_target_durations():
     assert P.estimate_speech_seconds_server("w " * 30, "en") == math.ceil(30 / 2.15 + 0.6)
     assert P.estimate_speech_seconds_server("精" * 31, "zh") == math.ceil(31 / 3.1 + 0.6)
     assert compute_target_video_duration_sec({"narrationDurationSec": 7.3}, "auto", "en") == 9
+    assert compute_target_video_duration_sec({"narrationDurationSec": 9.1}, "auto", "en") == 10  # ceil(9.1 + 0.9)
+    assert compute_target_video_duration_sec({"durationSec": 6.2, "narrationText": "a b"}, "auto", "en") == 7
     assert compute_target_video_duration_sec({"narrationDurationSec": 14.5}, "auto", "en") == 15
     assert compute_target_video_duration_sec({"durationSec": 6, "narrationText": "a b"}, "8s", "en") == 8
     assert P.normalize_omni_duration_sec(2) == 3 and P.normalize_omni_duration_sec("12s") == 12
@@ -125,12 +127,12 @@ def test_studio_end_to_end(made):
     assert len(sliced) >= len(p["scenes"]) - 1
     for s in p["scenes"]:
         assert s["narrationAudio"] and os.path.isfile(os.path.join(out, s["narrationAudio"]))
-        assert s["durationSec"] == max(3, min(15, math.ceil(s["narrationDurationSec"] + 1.0)))
+        assert s["durationSec"] == max(3, min(15, math.ceil(s["narrationDurationSec"] + 0.9)))
     # Stage 2: one sheet per character; the second is anchored on the first
     sheet_calls = [c for c in fake.calls if "banana" in c[0] and "reference sheet strictly for ONE" in json.dumps(c[2])]
     assert len(sheet_calls) == 2
     assert "inlineData" in json.dumps(sheet_calls[1][2]["contents"][0]["parts"][0])
-    # Stage 3 and 4: every beat has a keyframe and a clip as long as its voice + 1 s
+    # Stage 3 and 4: every beat has a keyframe and a clip as long as its voice + 0.9 s, rounded up
     for s in p["scenes"]:
         assert s["keyframeImage"] and s["videoClipUrl"] and s["motionMode"] == "ai-video"
         assert s["videoDurationSec"] == compute_target_video_duration_sec(s, "auto", "en")
@@ -194,3 +196,63 @@ def test_manifest_dry_run(tmp_path):
     for name in ("pw_jingwei", "pw_kuafu", "pw_red", "pw_tortoise"):
         r = run_manifest(os.path.join(here, name + ".json"), str(tmp_path / name), dry_run=True, log=lambda *a: None)
         assert 3 < r["estimated_usd"] < 16 and r["spent_usd"] == 0
+
+
+def test_fresh_rebuild_redirects_a_pilot_once(tmp_path):
+    """Auto Produce "Fresh rebuild" re-runs the Director on the pilot's manuscript; a resumed manifest run does not."""
+    from paperwing_fake import FakeGemini
+    from paperwing import manifest as M
+    fake = FakeGemini()
+    ai = Client(api_key="test", ledger=Ledger(str(tmp_path / "spend.json")), session=fake, log=lambda *a: None)
+    st = Studio(pilot_project("pilot-kuafu"), str(tmp_path), ai, log=lambda *a: None)
+    old_ids = [s["id"] for s in st.p["scenes"]]
+    run(st, mode="fresh-rebuild")
+    p = st.p
+    director = [c for c in fake.calls if "master children's picture-book director" in json.dumps(c[2])]
+    assert len(director) == 1
+    body = director[0][2]
+    assert "5 to 8 cohesive visual beats" in body["systemInstruction"]["parts"][0]["text"]
+    assert body["contents"][0]["parts"][0]["text"].startswith("Story Title: Kuafu Chases the Sun (夸父逐日)\nNative Language: Chinese (Mandarin)\nSource Story:\n远古时候")
+    assert not set(old_ids) & {s["id"] for s in p["scenes"]}
+    assert all(s["id"].startswith("pilot-kuafu-s-") for s in p["scenes"])
+    assert p["autoProduce"]["mode"] == "fresh-rebuild"
+    assert all(s.get("videoClipUrl") and s.get("keyframeImage") and not s["keyframeImage"].startswith("/src/")
+               for s in p["scenes"])
+    # the manifest's second pass continues as "Complete Missing Steps" and finds nothing to do
+    assert M.run_mode({"mode": "fresh-rebuild"}, p) == "smart-complete"
+    n = len(fake.calls)
+    run(Studio.open(str(tmp_path), ai, log=lambda *a: None), mode=M.run_mode({"mode": "fresh-rebuild"}, p))
+    assert len(fake.calls) == n
+
+
+def test_locked_cast_is_sent_and_kept(tmp_path):
+    from paperwing_fake import FakeGemini
+    fake = FakeGemini()
+    ai = Client(api_key="test", ledger=Ledger(str(tmp_path / "spend.json")), session=fake, log=lambda *a: None)
+    proj = custom_project("The Tortoise and the Hare", "龟兔赛跑", "en", STORY)
+    proj["castLocked"] = True
+    proj["characters"] = [{"id": "hare", "name": "Hare", "role": "Boaster", "description": "A grey hare in a red scarf.",
+                           "referenceSheetImage": "media/sheet-hare.jpg", "referenceSheetStatus": "ready"}]
+    st = Studio(proj, str(tmp_path), ai, log=lambda *a: None)
+    st.stage1_storyboard()
+    director = next(c for c in fake.calls if "master children's picture-book director" in json.dumps(c[2]))
+    text = director[2]["contents"][0]["parts"][0]["text"]
+    assert 'LOCKED RECURRING CHARACTER CAST' in text and 'id="hare" | name="Hare"' in text
+    assert "CRITICAL LOCKED CAST CONTINUITY" in director[2]["systemInstruction"]["parts"][0]["text"]
+    hare = next(c for c in st.p["characters"] if c["id"] == "hare")
+    assert hare["description"] == "A grey hare in a red scarf." and hare["referenceSheetImage"] == "media/sheet-hare.jpg"
+    assert st.p["styleProfile"]["characterBible"] == proj["styleProfile"]["characterBible"]
+
+
+def test_fresh_rebuild_manifest_estimate(tmp_path):
+    from paperwing import manifest as M
+    mf = tmp_path / "pw_kuafu_fresh.json"
+    mf.write_text(json.dumps({"kind": "paperwing", "pilot": "pilot-kuafu", "mode": "fresh-rebuild", "budget_usd": 9}))
+    r = M.run(str(mf), str(tmp_path / "out"), dry_run=True, log=lambda *a: None)
+    keep = M.estimate(pilot_project("pilot-kuafu"))
+    fresh = M.estimate(pilot_project("pilot-kuafu"), "fresh-rebuild")
+    assert fresh["beats"] >= 5 and r["estimated_usd"] == fresh["usd"] and keep["beats"] == 5
+    with pytest.raises(M.ManifestError):
+        bad = tmp_path / "bad.json"
+        bad.write_text(json.dumps({"kind": "paperwing", "pilot": "pilot-kuafu", "mode": "rebuild"}))
+        M.load(str(bad))

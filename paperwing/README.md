@@ -1,6 +1,6 @@
 # Paperwing Studio, in Python
 
-A port of [Paperwing Studio](https://github.com/zwangab91/paperwing-studio) (at `81fb295`): the same models, prompts,
+A port of [Paperwing Studio](https://github.com/zwangab91/paperwing-studio) (at `32bc637`): the same models, prompts,
 request bodies and post-processing, and the same sequence of steps a person runs by pressing the studio's buttons.
 
 | Paperwing (TypeScript)                                   | here                     |
@@ -28,4 +28,8 @@ In GitHub Actions, run "Generate assets" with a manifest from `runs/` (`"kind": 
 
 Parity with Paperwing itself: `python paperwing/parity/compare.py --paperwing <checkout> --project <finished project>`
 runs Paperwing's own TypeScript server functions and this port side by side on the same inputs and compares every HTTP
-request they send (URL, body, key headers). All 13 request types match exactly.
+request they send (URL, body, key headers). All 14 request types match exactly.
+
+Auto Produce has Paperwing's two modes: `"smart-complete"` (default; keeps what is done and a pilot's own storyboard)
+and `"fresh-rebuild"` (re-runs the Director on the manuscript, even for a pilot, and remakes everything). Give a
+manifest `"mode": "fresh-rebuild"`; a resumed run of it continues without remaking what the first run made.

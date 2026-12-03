@@ -8,7 +8,7 @@ what to do and what not to do. Owner: Paperwing Animation Studios (YouTube @Pape
 Two pipelines that turn a story into a narrated painted-paper picture-book film:
 
 - **`paperwing/` — the current one.** A Python port of Paperwing Studio
-  (zwangab91/paperwing-studio, pinned at `81fb295`): Gemini storyboard, One-Take TTS, per-character sheets, keyframes,
+  (zwangab91/paperwing-studio, pinned at `32bc637`): Gemini storyboard, One-Take TTS, per-character sheets, keyframes,
   one Omni clip per beat, Lyria mood cues, Paperwing's Screening Room export. ARCHITECTURE.md section 8.
 - **`storyvid/` + `hybrid/` — the earlier procedural and hybrid pipeline** (rigged paper puppets, local TTS). Kept and
   tested; not where new work goes unless asked.
@@ -42,7 +42,7 @@ a clip; if that fails, export locally with the command above.
   before dispatching. Report each film's actual cost from its `spend.json` when it finishes. Never retry a paid step in
   a loop; a re-run of the manifest is the retry.
 - **Parity with Paperwing.** `paperwing/pipeline.py` and `genai.py` must keep sending exactly what Paperwing sends.
-  After touching them (or when Paperwing changes upstream), run the parity check; all 13 cases must say IDENTICAL.
+  After touching them (or when Paperwing changes upstream), run the parity check; all 14 cases must say IDENTICAL.
   Improvements that change requests or orchestration (identity checks, shorter clips, pilot fixes) go behind an
   explicit option that defaults to Paperwing's behaviour, and are documented as deviations.
 - **Docs move with the code.** Any commit that changes the architecture updates `docs/ARCHITECTURE.md` in the same
@@ -64,6 +64,9 @@ a clip; if that fails, export locally with the command above.
 - libvpx-vp9 with only `-b:v` overshoots ~7× on full films; the export passes `-qmin 4 -qmax 56`.
 - GitHub rejects files over 100 MB; the workflow's save step drops them with a warning so paid media still lands.
 - Skia on GitHub runners needs `libegl1 libgl1 libfontconfig1` (installed by the workflow).
+- A pilot manifest without `"mode": "fresh-rebuild"` keeps the pilot's own five-beat storyboard (old prompts, Kuafu in
+  only three beats). Paperwing's current films come from a fresh rebuild (the Director re-run on the manuscript with
+  search grounding); use the `*_r3` manifests, which do that, to match them.
 - Omni sometimes ignores the keyframe as frame 0 and drifts off-model late in long multi-character clips. Inspect
   every clip (keyframe vs frames at 0/35/65/97 %) before calling a film done.
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
@@ -77,5 +80,6 @@ a clip; if that fails, export locally with the command above.
 2. Vertical 9:16 Shorts export of each film (60–90 s around its best moment), from the same project.
 3. Caption files (`.srt`, English and Chinese) for YouTube tracks, and an export option without burned-in captions.
 4. English narration for the Chinese films (a second audio track timed to the same beats).
-5. Pilot data fixes as opt-in overrides: redraw 精卫 beat 5 from the generated sheet; put Kuafu in 夸父 beat 4.
+5. Pilot data fixes as opt-in overrides: redraw 精卫 beat 5 from the generated sheet; put Kuafu in 夸父 beat 4. (A
+   fresh rebuild replaces both beats, so this only matters for "smart-complete" pilot runs.)
 6. New films from public-domain stories that English-speaking audiences know (custom-story manifests in `runs/`).

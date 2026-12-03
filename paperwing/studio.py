@@ -25,8 +25,8 @@ import time
 from . import pipeline as P
 from .genai import Client, GeminiError, StopRun
 from .measure import compute_target_video_duration_sec, measure_audio_duration, measure_video_duration
-from .moods import get_active_project_moods, get_mood_cue_track, normalize_pronunciation_guide, \
-    normalize_scene_music_mood, preview_scene_pronunciation
+from .moods import get_active_project_moods, get_mood_cue_track, is_scene_pronunciation_outdated, \
+    normalize_pronunciation_guide, normalize_scene_music_mood, preview_scene_pronunciation
 
 MAX_SINGLE_SHOT_VOICE_SEC = 13.8
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +90,11 @@ def custom_project(title: str, native_title: str, language: str, source_text: st
             "motionMode": "cutout-2d", "narrationStatus": "idle",
         }],
     }
+
+
+def _js_int(x):
+    """A JS number that is whole prints without a decimal point; keep it an int in project.json."""
+    return int(x) if isinstance(x, float) and x.is_integer() else x
 
 
 def _tone(v) -> str:
@@ -182,25 +187,36 @@ class Studio:
 
     # ----------------------------------------------------------------- Stage 1
 
-    def stage1_storyboard(self):
+    def stage1_storyboard(self, auto_mode: str | None = None):
+        """StageStoryBeats.handleGenerateStoryboard ("Generate Storyboard"), or, with auto_mode, Auto Produce's
+        storyboard step (autoPipelineRunner.ts): "smart-complete" keeps sheets and music whose inputs are unchanged,
+        "fresh-rebuild" redraws everything. Auto Produce never sends the locked cast; the button does when
+        the project's cast is locked."""
         p = self.p
-        self.log(f"[stage 1] storyboard for {p['title']} ({p['nativeTitle']})")
-        result = P.generate_storyboard(self.ai, p["title"], p["nativeTitle"], p["language"], p["sourceText"],
-                                       p.get("useSearchGrounding") is not False)
+        fresh = auto_mode == "fresh-rebuild"
+        lock = auto_mode is None and bool(p.get("castLocked") and p.get("characters"))
+        self.log(f"[stage 1] storyboard for {p['title']} ({p['nativeTitle']})"
+                 + (f", {auto_mode}" if auto_mode else "") + (", cast locked" if lock else ""))
+        result = P.generate_storyboard(
+            self.ai, p["title"], p["nativeTitle"], p["language"], p["sourceText"],
+            p.get("useSearchGrounding") is not False if auto_mode is None else bool(p.get("useSearchGrounding")),
+            preserve_locked_cast=lock,
+            locked_characters=[{k: c.get(k) for k in ("id", "name", "role", "description")}
+                               for c in p.get("characters") or []] if lock else None)
+        if not isinstance(result.get("scenes"), list) or not result["scenes"]:
+            raise P.GeminiError("Storyboard generation returned no scenes. Please try again.")
         stamp = now_ms()
         scenes = []
         for idx, s in enumerate(result["scenes"]):
-            try:
-                dur = int(float(s.get("durationSec") or 0)) or 6
-            except (TypeError, ValueError):
-                dur = 6
+            dur = P._js_number(s.get("durationSec"))  # Number(scene.durationSec) || 6
             scene = {
                 "id": f"{p['id']}-s-{stamp}-{idx + 1}", "index": idx + 1, "title": s.get("title"),
                 "narrationText": s.get("narrationText"), "translationText": s.get("translationText") or "",
                 "visualPrompt": s.get("visualPrompt"), "motionPrompt": s.get("motionPrompt"),
                 "backgroundTone": _tone(s.get("backgroundTone")), "musicMood": normalize_scene_music_mood(s.get("musicMood")),
                 "referenceMode": s.get("referenceMode") if s.get("referenceMode") in ("full", "style-only") else "auto",
-                "durationSec": max(3, min(15, dur)), "keyframeStatus": "idle", "videoStatus": "idle",
+                "durationSec": _js_int(max(3, min(15, dur if dur == dur and dur else 6))),
+                "keyframeStatus": "idle", "videoStatus": "idle",
                 "motionMode": "cutout-2d", "narrationStatus": "idle",
             }
             if isinstance(s.get("characterIds"), list):
@@ -208,16 +224,22 @@ class Studio:
             scenes.append(scene)
 
         prev = p
-        next_bible = result.get("characterBible") or prev["styleProfile"].get("characterBible", "")
-        bible_changed = next_bible.strip() != (prev["styleProfile"].get("characterBible") or "").strip()
+        keep_locked = lock
+        prev_bible = prev["styleProfile"].get("characterBible") or ""
+        next_bible = prev_bible if keep_locked else (result.get("characterBible") or prev_bible)
+        bible_changed = not keep_locked and next_bible.strip() != prev_bible.strip()
         has_trace = bool(result.get("groundingNotes") or result.get("groundingSources")
                          or (result.get("promptBeforeGrounding") and result.get("promptAfterGrounding")))
         existing = {c["id"]: c for c in prev.get("characters") or []}
-        if isinstance(result.get("characters"), list) and result["characters"]:
+        if keep_locked:  # every locked character verbatim with its sheet, plus any brand-new cast members
+            chars = list(prev.get("characters") or []) + [
+                {"id": c["id"], "name": c["name"], "role": c["role"], "description": c["description"],
+                 "referenceSheetStatus": "idle"} for c in result.get("characters") or [] if c["id"] not in existing]
+        elif isinstance(result.get("characters"), list) and result["characters"]:
             chars = []
             for c in result["characters"]:
                 pc = existing.get(c["id"])
-                same = pc and pc["description"].strip() == c["description"].strip()
+                same = bool(pc and pc["description"].strip() == c["description"].strip()) and not fresh
                 ch = {"id": c["id"], "name": c["name"], "role": c["role"], "description": c["description"],
                       "referenceSheetStatus": "ready" if same and pc.get("referenceSheetImage") else "idle"}
                 if same and pc.get("referenceSheetImage"):
@@ -230,7 +252,7 @@ class Studio:
             old = prev.get("musicCues") or {}
 
             def cue(key, prompt):
-                o = old.get(key) or {}
+                o = {} if fresh else (old.get(key) or {})
                 c = {"prompt": prompt, "status": "ready" if o.get("audio") else "idle"}
                 if o.get("audio"):
                     c["audio"] = o["audio"]
@@ -241,10 +263,13 @@ class Studio:
                 "joyful-finale": cue("joyful-finale", cues_in.get("joyfulFinale") or (old.get("joyful-finale") or {}).get("prompt") or ""),
             }
         else:
-            cues = prev.get("musicCues")
+            cues = None if fresh else prev.get("musicCues")
         p["characters"] = chars
         p["musicPrompt"] = result.get("musicPrompt") or prev.get("musicPrompt")
-        p["musicCues"] = cues
+        if cues is None:
+            p.pop("musicCues", None)
+        else:
+            p["musicCues"] = cues
         p["groundingSources"] = result.get("groundingSources") or []
         if has_trace:
             p["groundingTrace"] = {"notes": result.get("groundingNotes") or "", "sources": result.get("groundingSources") or [],
@@ -254,13 +279,22 @@ class Studio:
                                    "characterBibleAfter": next_bible, "generatedAt": now_ms()}
         else:
             p.pop("groundingTrace", None)
-        if bible_changed:
+        if auto_mode:
+            p.pop("masterNarrationTracks", None)
+            p.pop("referenceSheetError", None)
+            if fresh:
+                for k in ("musicAudio", "referenceSheetImage"):
+                    p.pop(k, None)
+                p["musicStatus"] = "idle"
+                p["referenceSheetStatus"] = "idle"
+        elif bible_changed:
             for k in ("referenceSheetImage", "referenceSheetError"):
                 p.pop(k, None)
             p["referenceSheetStatus"] = "idle"
-        p["styleProfile"] = {**p["styleProfile"], "characterBible": next_bible,
-                             "styleNotes": result.get("styleNotes") or p["styleProfile"].get("styleNotes"),
-                             "palette": result["palette"][:5] if result.get("palette") else p["styleProfile"].get("palette")}
+        if not keep_locked:
+            p["styleProfile"] = {**p["styleProfile"], "characterBible": next_bible,
+                                 "styleNotes": result.get("styleNotes") or p["styleProfile"].get("styleNotes"),
+                                 "palette": result["palette"][:5] if result.get("palette") else p["styleProfile"].get("palette")}
         p["scenes"] = scenes
         p["storyboardRaw"] = {k: v for k, v in result.items() if k != "scenes"}
         self.save()
@@ -351,7 +385,7 @@ class Studio:
         self.update_scene(scene["id"], {
             "narrationAudio": rel, "narrationDurationSec": duration, "recordedNarrationText": scene["narrationText"],
             "recordedPronunciationGuide": guide, "oneTakeTrackId": None, "oneTakeStartSec": None, "oneTakeEndSec": None,
-            "durationSec": max(3, min(15, math.ceil(duration + 1.0))), "narrationStatus": "ready", "narrationError": None})
+            "durationSec": max(3, min(15, math.ceil(duration + 0.9))), "narrationStatus": "ready", "narrationError": None})
         self.log(f"  voice {scene['index']:>2} {duration:5.1f}s  {scene['title']}")
 
     def stage1_auto_split(self, scene: dict, measured: float, depth: int = 0):
@@ -361,6 +395,8 @@ class Studio:
         self.update_scene(scene["id"], {"narrationStatus": "generating", "narrationError": None})
         try:
             beats = self._split_beats(scene, parts)
+            if not beats:
+                raise P.GeminiError("Beat split returned no sub-beats. Please try again.")
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
@@ -388,6 +424,8 @@ class Studio:
             {"id": s["id"], "title": s["title"], "narrationText": s["narrationText"], "musicMood": s.get("musicMood"),
              "pronunciationNotes": s.get("pronunciationNotes")} for s in active],
             p["language"], p["voiceName"], (p.get("pronunciationGuide") or "").strip() or None)
+        if not isinstance(res.get("segments"), list) or not res["segments"]:
+            raise GeminiError("One-Take narration session returned no voiceover segments. Please try again.")
         measured = {}
         for seg in res["segments"]:
             has_master = bool(seg.get("masterTrackId")) and isinstance(seg.get("masterStartSec"), (int, float)) \
@@ -412,7 +450,7 @@ class Studio:
             s.update({"narrationAudio": self.media(item["audioDataUrl"], f"voice-{s['id']}"),
                       "narrationDurationSec": item["durationSec"], "recordedNarrationText": s["narrationText"],
                       "recordedPronunciationGuide": self._guide(s),
-                      "durationSec": max(3, min(15, math.ceil(item["durationSec"] + 1.0))),
+                      "durationSec": max(3, min(15, math.ceil(item["durationSec"] + 0.9))),
                       "narrationStatus": "ready"})
             s.pop("narrationError", None)
             for k, v in (("oneTakeTrackId", item.get("masterTrackId") if item["hasMaster"] else None),
@@ -455,7 +493,7 @@ class Studio:
         """StageStyleBible.handleBatchGenerateCastSheets, or the master sheet when the story has no cast list."""
         chars = self.characters()
         if not chars:
-            if not self.p.get("referenceSheetImage"):
+            if not only_missing or not self.p.get("referenceSheetImage"):
                 self.log("[stage 2] master reference sheet")
                 res = P.generate_style_sheet(self.ai, self.p["title"], self.p["styleProfile"], self.p["imageQuality"])
                 self.p["referenceSheetImage"] = self.media(res["imageDataUrl"], "sheet-master")
@@ -464,7 +502,8 @@ class Studio:
             return
         targets = [c for c in chars if not c.get("referenceSheetImage")] if only_missing else chars
         self.log(f"[stage 2] cast sheets: {len(targets)} to draw of {len(chars)}")
-        anchor = next((c.get("referenceSheetImage") for c in chars if c.get("referenceSheetImage")), None)
+        anchor = (next((c.get("referenceSheetImage") for c in chars if c.get("referenceSheetImage")), None)
+                  if only_missing else None)
         for c in targets:
             got = self._sheet(c, anchor if anchor and anchor != c.get("referenceSheetImage") else None)
             if got and not anchor:
@@ -744,9 +783,10 @@ class Studio:
             return
         self.render_single_shot_video(self.scene(scene["id"]), kf, measured)
 
-    def stage4_videos(self):
-        """StageMotionAudio.handleBatchVideos."""
-        targets = [dict(s) for s in self.p["scenes"] if not s.get("videoClipUrl")]
+    def stage4_videos(self, only_stale: bool = True):
+        """StageMotionAudio.handleBatchVideos; Auto Produce re-renders clips whose narration changed since (or all of
+        them in a fresh rebuild)."""
+        targets = [dict(s) for s in self.p["scenes"] if not only_stale or not is_scene_video_fresh(s)]
         est = sum(compute_target_video_duration_sec(s, self.p.get("videoClipDuration") or "auto", self.p["language"])
                   for s in targets)
         self.log(f"[stage 4] AI clips: {len(targets)} to render, about {est}s of video (~${est * 0.0695:.2f})")
@@ -794,6 +834,7 @@ class Studio:
 
 
 STAGES = ("storyboard", "voices", "sheets", "keyframes", "videos", "music")
+MODES = ("smart-complete", "fresh-rebuild")  # Auto Produce: "Complete Missing Steps" / "Fresh rebuild"
 
 
 def is_placeholder_custom_storyboard(p: dict) -> bool:
@@ -802,25 +843,59 @@ def is_placeholder_custom_storyboard(p: dict) -> bool:
             and not sc[0].get("narrationAudio") and not sc[0].get("keyframeImage"))
 
 
-def run(studio: Studio, stages=STAGES):
-    """Paperwing's Auto Produce ("Complete Missing Steps"), src/utils/autoPipelineRunner.ts @ 81fb295."""
+def is_scene_voice_fresh(p: dict, s: dict) -> bool:
+    """autoPipelineRunner.isSceneVoiceFresh."""
+    if not s.get("narrationAudio"):
+        return False
+    if not s.get("narrationDurationSec") or s["narrationDurationSec"] > MAX_SINGLE_SHOT_VOICE_SEC:
+        return False
+    if s.get("recordedNarrationText") is not None and s["recordedNarrationText"] != s["narrationText"]:
+        return False
+    guide = normalize_pronunciation_guide(p.get("pronunciationGuide"), s.get("pronunciationNotes"))
+    return not is_scene_pronunciation_outdated(s["narrationText"], True, s.get("recordedPronunciationGuide"), guide)
+
+
+def is_scene_video_fresh(s: dict) -> bool:
+    """autoPipelineRunner.isSceneVideoFresh."""
+    if not s.get("videoClipUrl"):
+        return False
+    return s.get("videoRenderedNarrationText") is None or s["videoRenderedNarrationText"] == s["narrationText"]
+
+
+def run(studio: Studio, stages=STAGES, mode: str = "smart-complete"):
+    """Paperwing's Auto Produce, src/utils/autoPipelineRunner.ts @ 32bc637.
+
+    mode "smart-complete" ("Complete Missing Steps") keeps every finished asset whose inputs are unchanged;
+    "fresh-rebuild" ("Fresh rebuild") re-runs the Director on the manuscript, even for a pilot, and redraws, re-voices,
+    re-animates and re-scores everything."""
+    if mode not in MODES:
+        raise ValueError(f"mode must be one of {MODES}")
+    fresh = mode == "fresh-rebuild"
     p = studio.p
     if p.get("useSearchGrounding") is None:  # resolveAutoParameters: grounding on unless the project says otherwise
         p["useSearchGrounding"] = True
         studio.save()
     if "storyboard" in stages:
-        if not p["scenes"] or is_placeholder_custom_storyboard(p):
-            studio.stage1_storyboard()
+        if fresh or not p["scenes"] or is_placeholder_custom_storyboard(p):
+            if not (p.get("sourceText") or "").strip():
+                raise P.GeminiError("Source Story Manuscript is empty. Paste a story first.")
+            studio.stage1_storyboard(auto_mode=mode)
+            p = studio.p
+            if fresh:  # a resumed run (manifest re-run) continues with "Complete Missing Steps"
+                p["autoProduce"] = {"mode": mode, "storyboardAt": now_ms()}
+                studio.save()
         elif not p.get("characters"):
             studio.stage1_extract_cast()
-    if "voices" in stages and any(s["narrationText"].strip() and not s.get("narrationAudio") for s in p["scenes"]):
-        studio.stage1_voices()
+    if "voices" in stages:
+        active = [s for s in p["scenes"] if (s.get("narrationText") or "").strip()]
+        if active and (fresh or not all(is_scene_voice_fresh(p, s) for s in active)):
+            studio.stage1_voices()
     if "sheets" in stages:
-        studio.stage2_cast_sheets()
+        studio.stage2_cast_sheets(only_missing=not fresh)
     if "keyframes" in stages:
-        studio.stage3_keyframes()
+        studio.stage3_keyframes(only_missing=not fresh)
     if "videos" in stages:
-        studio.stage4_videos()
+        studio.stage4_videos(only_stale=not fresh)
     if "music" in stages:
-        studio.stage5_music()
+        studio.stage5_music(only_missing=not fresh)
     studio.log(f"[done] spent ${studio.ai.ledger.total:.2f}")

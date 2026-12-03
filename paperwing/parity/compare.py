@@ -121,12 +121,12 @@ def run_ts(fn, args, replies):
 def run_py(call, replies):
     cap = Capture(replies)
     ai = Client(api_key="test-key", ledger=Ledger(), session=cap, log=lambda *a: None)
-    err = None
+    err = res = None
     try:
-        call(ai)
+        res = call(ai)
     except Exception as e:  # noqa: BLE001
         err = str(e)
-    return {"requests": cap.requests, "error": err}
+    return {"requests": cap.requests, "error": err, "result": res}
 
 
 def diff(a, b, path="$", out=None, limit=12):
@@ -170,14 +170,23 @@ def norm(req):
             "headers": {k: h.get(k) for k in HEADER_KEYS}}
 
 
-def compare(name, fn, ts_args, py_call, replies):
+def beats_of(result):
+    """What the port must return the same way as Paperwing: each beat's timing, cast tags and reference mode."""
+    return [{k: s.get(k) for k in ("durationSec", "characterIds", "referenceMode")}
+            for s in (result or {}).get("scenes") or (result or {}).get("beats") or []]
+
+
+def compare(name, fn, ts_args, py_call, replies, check_beats=False):
     ts = run_ts(fn, ts_args, replies)
     py = run_py(py_call, replies)
     a = [norm(r) for r in ts["requests"]]
     b = [norm(r) for r in py["requests"]]
     d = diff(a, b)
+    if check_beats:
+        d += diff(beats_of(ts.get("result")), beats_of(py.get("result")), "$result.beats")
     status = "IDENTICAL" if not d else f"{len(d)}+ differences"
-    print(f"\n== {name}: {len(a)} Paperwing request(s), {len(b)} Python request(s): {status}")
+    extra = f", returned beats {[x['durationSec'] for x in beats_of(ts.get('result'))]}" if check_beats else ""
+    print(f"\n== {name}: {len(a)} Paperwing request(s), {len(b)} Python request(s){extra}: {status}")
     if ts.get("error") or py.get("error"):
         print(f"   errors: Paperwing={ts.get('error')!r} Python={py.get('error')!r}")
     for line in d:
@@ -271,7 +280,21 @@ for grounding in (False, True):
         {"title": proj["title"], "nativeTitle": proj["nativeTitle"], "language": "en", "sourceText": src,
          "useSearchGrounding": grounding},
         lambda ai, g=grounding: P.generate_storyboard(ai, proj["title"], proj["nativeTitle"], "en", src, g),
-        canned(storyboard=sb, split=split))
+        canned(storyboard=sb, split=split), check_beats=True)
+
+# Story Beats with "Keep cast locked": the locked cast goes into the prompt and the system instruction (a Chinese
+# manuscript, so beats are timed with the Chinese estimate)
+locked = [{k: c[k] for k in ("id", "name", "role", "description")} for c in proj["characters"]]
+zh_src = "远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，便决心追上太阳。"
+sb_zh = {**sb, "scenes": [{**sb["scenes"][0], "narrationText": "夸父迈开大步跨过高山与峡谷，一路向西奔跑。", "durationSec": 9.6},
+                          {**sb["scenes"][0], "narrationText": "桃林", "characterIds": [], "durationSec": "x"}]}
+results["storyboard-locked"] = compare(
+    "Storyboard with a locked cast (Chinese, search grounding on)", "generateStoryboard",
+    {"title": "Kuafu Chases the Sun", "nativeTitle": "夸父逐日", "language": "zh", "sourceText": zh_src,
+     "useSearchGrounding": True, "preserveLockedCast": True, "lockedCharacters": locked},
+    lambda ai: P.generate_storyboard(ai, "Kuafu Chases the Sun", "夸父逐日", "zh", zh_src, True,
+                                     preserve_locked_cast=True, locked_characters=locked),
+    canned(storyboard=sb_zh, split=split), check_beats=True)
 
 results["split"] = compare(
     "Split beat", "splitStoryBeat",

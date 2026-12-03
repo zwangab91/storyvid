@@ -331,24 +331,27 @@ Details and the proof of concept: [hybrid/README.md](../hybrid/README.md).
 ## 8. Paperwing pipeline, ported to Python (`paperwing/`)
 
 Since 2026-11-30 the films are made with a Python port of Paperwing Studio
-([zwangab91/paperwing-studio](https://github.com/zwangab91/paperwing-studio), port pinned at `81fb295`). It sends
+([zwangab91/paperwing-studio](https://github.com/zwangab91/paperwing-studio), port pinned at `32bc637`). It sends
 Gemini exactly the requests Paperwing's own server sends: `paperwing/parity/compare.py` runs Paperwing's TypeScript
 server functions (with the real `@google/genai` SDK) and the port side by side on the same inputs and canned replies,
-and all 13 request types match byte for byte (URL, JSON body, key headers).
+and all 14 request types match byte for byte (URL, JSON body, key headers), as do the beat timings the storyboard
+returns.
 
 ```text
- pilot storyboard ──or── story text ─► [storyboard: gemini-4-hydrogen, with Google Search grounding]
-        │                                   beats of 6–11 s; any beat over 13.8 s split by the model
+ pilot storyboard ──or── manuscript ─► [Director: gemini-4-hydrogen, with Google Search grounding]
+        │                                   5–8 beats of 6–10 s (more for a long manuscript), each beat
+        │                                   ceil(estimate + 0.8 s); any beat over 13.8 s split by the model
         ▼
- [One-Take narration: gemini-3.8-flash-tts reads chapters of ≤ 6 beats / ~65 s; silence valleys + a Gemini
-  alignment pass slice each take into beats; beats still over 13.8 s are split again and re-voiced]
+ [One-Take narration: gemini-3.8-flash-tts reads chapters of ≤ 6 beats / ~55 s in a bedtime read-aloud cadence;
+  silence valleys + a Gemini alignment pass slice each take into beats; beats still over 13.8 s are split again
+  and re-voiced]
         ▼
  [cast sheets: gemini-nano-banana-2.1, one per character, each anchored on the first sheet's paper craft]
         ▼
  [keyframes: one full-frame illustration per beat from the tagged characters' sheets + the latest earlier
   keyframe that shares a character]
         ▼
- [clips: gemini-omni-1.2-flash, one per beat, keyframe as frame 0 + up to 4 sheets, length ceil(voice + 1 s), 3–15 s]
+ [clips: gemini-omni-1.2-flash, one per beat, keyframe as frame 0 + up to 4 sheets, length ceil(voice + 0.9 s), 3–15 s]
         ▼
  [mood cues: lyria-3-clip-preview, one loop per mood the story uses]
         ▼
@@ -360,11 +363,27 @@ and all 13 request types match byte for byte (URL, JSON body, key headers).
 |---|---|
 | `pipeline.py` | `server/geminiPipeline.ts`: prompts, schemas, request bodies, One-Take DSP (WAV parsing, silence valleys, slicing with fades) |
 | `genai.py` | the `@google/genai` calls over REST, plus a spend ledger with a budget and a time limit (`StopRun`) |
-| `studio.py` | the stage handlers, run in the order of Paperwing's Auto Produce (`src/utils/autoPipelineRunner.ts`); `project.json` + `media/` files, saved after every step so a run resumes where it stopped |
+| `studio.py` | the stage handlers, run as Paperwing's Auto Produce runs them (`src/utils/autoPipelineRunner.ts`), in either of its modes; `project.json` + `media/` files, saved after every step so a run resumes where it stopped |
 | `moods.py`, `measure.py` | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`, the estimates and media measuring in `apiClient.ts` |
 | `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` | `src/utils/cinemaEngine.ts`: a CanvasRenderingContext2D stand-in on Skia (HarfBuzz shaping, per-character font fallback, the web fonts the page loads with Chrome's weight matching and optical sizing), and Web Audio `AudioParam` automation rendered incrementally |
 | `manifest.py` | `"kind": "paperwing"` manifests for the "Generate assets" workflow (`paperwing/runs/`) |
 | `pilots.json`, `pilot_assets/` | `src/data/pilotStories.ts` and the pilot art Paperwing ships |
+
+**Auto Produce modes.** `studio.run(..., mode=)` and a manifest's `"mode"` take Paperwing's two Auto Produce modes.
+`"smart-complete"` ("Complete Missing Steps", the default) keeps every finished asset whose inputs are unchanged, so a
+pilot keeps the storyboard it ships with. `"fresh-rebuild"` re-runs the Director on the manuscript even for a pilot,
+with search grounding, and redraws, re-voices, re-animates and re-scores everything. Paperwing's newest 夸父 (Dec 2,
+2026, on YouTube) was made this way, and so are the `*_r3` manifests. A fresh rebuild happens once per output folder:
+the project records it (`autoProduce`), and a resumed run of the same manifest continues as "smart-complete", so
+nothing is paid for twice. Story Beats' "Keep cast locked" (`castLocked`) sends the existing cast to the Director, which
+keeps it verbatim with its sheets; Auto Produce never sends it, as in Paperwing.
+
+**What Paperwing's own film shows.** Paperwing's Dec 2 夸父 (the Drive archive `shanhaijing/kuafu`) has six beats from a
+fresh rebuild: the canonical Kuafu the grounding pass finds (topknot, two snake ear ornaments, a snake on each wrist,
+a hemp tunic, a staff) appears in five of them, every visual prompt repeats those anchors, and the clips are 10–11 s.
+The port's Nov 30 and Dec 3 runs kept the pilot's five-beat storyboard (Kuafu in three beats, clips of 12–13 s, a
+different, ungrounded design). That storyboard, not the image or video requests, is most of the difference in
+identity and look between the two films.
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has

@@ -30,10 +30,10 @@ def compute_target_video_duration_sec(scene: dict, mode: str, language: str) -> 
             return max(3, min(15, int(digits)))
     nd = scene.get("narrationDurationSec")
     if nd and nd > 0:
-        # strictly single-shot 3–15 s clip with 0.25 s pre-roll + live outgoing dissolve tail
-        return max(3, min(15, math.ceil(nd + 1.0)))
+        # strictly single-shot 3–15 s Omni Flash clip covering narration + dissolve tail
+        return max(3, min(15, math.ceil(nd + 0.9)))
     est = estimate_speech_seconds(scene.get("narrationText") or "", language)
-    return max(3, min(15, max(scene.get("durationSec") or 6, est)))
+    return max(3, min(15, math.ceil(max(scene.get("durationSec") or 6, est))))
 
 
 def measure_audio_duration(url: str) -> float:
