@@ -1,0 +1,553 @@
+{
+ "id": "pilot-jingwei",
+ "slug": "jingwei-fills-the-sea",
+ "title": "Jingwei Fills the Sea",
+ "nativeTitle": "精卫填海",
+ "subtitle": "Chinese myth — crow-like patterned bird with white beak & red feet",
+ "language": "zh",
+ "isPilot": true,
+ "coverImage": "/src/assets/images/pilot_jingwei_crow_collage_1795700804897.jpg",
+ "sourceText": "《山海经·北山经》记载：炎帝的小女儿女娃非常喜爱大海。有一天，她去东海游玩，不幸溺水再也没有回来。女娃化作一只居住在发鸠山上的小鸟，名叫“精卫”——它形似乌鸦，头上有精致的花纹，长着洁白的尖喙和赤红的双足（其状如乌，文首，白喙，赤足），常发出清脆的“精卫、精卫”鸣声。为了不让东海再吞噬生灵，精卫每日飞往西山，用白喙衔起树枝与小石子，飞越辽阔海面投进东海。无论风浪多大，它始终振翅不息，立志将东海填平。",
+ "voiceName": "Kore",
+ "imageQuality": "high",
+ "videoClipDuration": "auto",
+ "styleProfile": {
+  "paperTexture": "rich-acrylic",
+  "edgeStyle": "crisp-scissor",
+  "backdropStyle": "archival-cream",
+  "characterBible": "Nüwa (女娃): Slim young girl around nine years old with a gentle oval face, clean forehead, and black ink-painted eyes; jet-black hair in two neat looped buns tied with vermilion-red silk ribbons; wearing a layered coral-red and ivory-cream short-sleeved ancient paper-cut tunic over a flowing seafoam-jade pleated skirt, and simple cloth shoes. Jingwei (精卫): Medium crow-sized mythical bird with layered charcoal-black hand-painted tissue-paper body, wings, and tail feathers, distinctive swirling indigo-and-ochre patterned head plumage, solid matte paper-white beak, and bright vermilion-red feet and claws.",
+  "palette": [
+   {
+    "name": "Charcoal Ink",
+    "hex": "#26292E",
+    "usage": "Jingwei's crow-like body plumage, mountain shadows, and stormy wave outlines"
+   },
+   {
+    "name": "Vermilion Silk",
+    "hex": "#D94436",
+    "usage": "Jingwei's red feet, Nüwa's hair ribbons, and coral tunic accents"
+   },
+   {
+    "name": "Jade Seafoam",
+    "hex": "#4B9B8E",
+    "usage": "Zhe mulberry foliage, Nüwa's pleated skirt, and sunlit coastal shallows"
+   },
+   {
+    "name": "Prussian Indigo",
+    "hex": "#1D4E73",
+    "usage": "Eastern Sea swells, storm clouds, and head plumage swirl patterns"
+   },
+   {
+    "name": "Warm Parchment",
+    "hex": "#F5EBD6",
+    "usage": "Daylight paper skies, Jingwei's white beak, and coastal sand bluffs"
+   }
+  ],
+  "styleNotes": "Full-bleed 16:9 edge-to-edge hand-painted acrylic tissue-paper collage in the exact artistic spirit of Eric Carle, featuring visible dry-brush paint streaks, crisp scissor-cut edges, translucent overlapping paper layers, and subtle fiber grain with zero borders or margins. Classical Chinese mountain-and-sea motifs built from tactile cut paper: Mount Fajiu ridges layered in misty jade and ochre, scalloped Zhe mulberry foliage, swirling Prussian-blue and turquoise sea waves topped with torn white-paper foam, and warm parchment or luminous dusk skies."
+ },
+ "characters": [
+  {
+   "id": "nuwa",
+   "name": "女娃 (Nüwa)",
+   "role": "Youngest daughter of Emperor Yan, pre-transformation human protagonist",
+   "description": "Slim young girl around nine years old with a gentle oval face, clean forehead, and black ink-painted eyes; jet-black hair tied into two neat looped buns fastened with vermilion-red silk ribbons; wearing a layered coral-red and ivory-cream short-sleeved ancient paper-cut tunic over a flowing seafoam-jade pleated skirt, with simple cloth shoes.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-nuwa.jpg"
+  },
+  {
+   "id": "jingwei",
+   "name": "精卫 (Jingwei)",
+   "role": "Mythical crow-sized bird transformed from Nüwa, resolute filler of the Eastern Sea",
+   "description": "Medium crow-sized mythical bird crafted from layered charcoal-black hand-painted tissue paper across body, wings, and fanned tail; distinctive swirling indigo-and-ochre patterned head plumage; solid matte paper-white beak; and bright vermilion-red feet and claws.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-jingwei.jpg"
+  }
+ ],
+ "referenceSheetStatus": "ready",
+ "musicPrompt": "Gentle 30-second instrumental children's storybook chamber piece for traditional Chinese acoustic ensemble: warm bamboo dizi flute, delicate plucked guzheng arpeggios, lyrical soft erhu, wooden chimes, and supportive chamber cello, evoking wonder, quiet sorrow, and enduring courage. Instrumental only, no vocals.",
+ "musicCues": {
+  "heroic-warm": {
+   "prompt": "Playful, curious traditional Chinese acoustic storybook chamber cue with bright bamboo dizi flute melody, gentle rippling plucked guzheng arpeggios, light wooden percussion taps, and warm pizzicato cello. Instrumental only, no vocals.",
+   "status": "ready",
+   "audio": "media/music-heroic-warm.mp3"
+  },
+  "somber-tense": {
+   "prompt": "Deeply poignant, suspenseful traditional Chinese acoustic chamber cue led by plaintive solo erhu, low brooding cello drones, sparse resonant guzheng plucks, and soft muted frame-drum tension. Instrumental only, no vocals.",
+   "status": "ready",
+   "audio": "media/music-somber-tense.mp3"
+  },
+  "joyful-finale": {
+   "prompt": "Luminous, uplifting traditional Chinese acoustic storybook finale with soaring lyrical bamboo dizi flute, radiant sweeping guzheng chords, warm sustained strings, and gentle chime accents celebrating unyielding spirit. Instrumental only, no vocals.",
+   "status": "ready",
+   "audio": "media/music-joyful-finale.mp3"
+  }
+ },
+ "musicStatus": "ready",
+ "musicVolume": 0.28,
+ "captionMode": "bilingual",
+ "updatedAt": 1796340911803,
+ "scenes": [
+  {
+   "id": "pilot-jingwei-s-1796340480247-1",
+   "index": 1,
+   "title": "东海启程",
+   "narrationText": "很久以前，炎帝的小女儿女娃，迎着晨光前往东海游玩。",
+   "translationText": "Long ago, Nüwa, the youngest daughter of Emperor Yan, traveled to the Eastern Sea in the morning light.",
+   "visualPrompt": "Full-bleed 16:9 hand-painted tissue-paper collage against a warm parchment daylight sky. On the left, layered moss-green hills dotted with scalloped jade Zhe mulberry trees slope down to an ochre coastal bluff; on the right stretches a sparkling sea of layered turquoise and Prussian-indigo painted paper waves. Standing on the coastal bluff at left-center facing right toward the ocean, Nüwa—a slim young girl with a gentle oval face, black hair in two neat looped buns tied with vermilion-red silk ribbons, wearing a layered coral-red and ivory-cream short-sleeved ancient tunic over a flowing seafoam-jade pleated skirt and simple cloth shoes—pauses with one hand raised lightly near her brow, gazing toward the bright horizon.",
+   "motionPrompt": "Start: Nüwa stands poised on the golden-ochre bluff looking out across the sunlit sea. Middle: Her jointed cut-paper legs step smoothly forward along the coastal path as her coral tunic and seafoam-jade skirt sway gently; her raised arm lowers to point toward the shimmering horizon while layered turquoise paper waves rise and fall rhythmically. End: She reaches the grassy cliff edge overlooking the open water, smiling with quiet curiosity.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 8,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "nuwa"
+   ],
+   "narrationAudio": "media/voice-pilot-jingwei-s-1796340480247-1.wav",
+   "narrationDurationSec": 6.64,
+   "recordedNarrationText": "很久以前，炎帝的小女儿女娃，迎着晨光前往东海游玩。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340480250-ch1",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 6.64,
+   "pauseAfterSec": 0.6,
+   "keyframeImage": "media/keyframe-pilot-jingwei-s-1796340480247-1.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-jingwei-s-1796340480247-1.mp4",
+   "videoDurationSec": 8,
+   "videoRenderedNarrationText": "很久以前，炎帝的小女儿女娃，迎着晨光前往东海游玩。"
+  },
+  {
+   "id": "pilot-jingwei-s-1796340480247-2",
+   "index": 2,
+   "title": "狂澜骤起",
+   "narrationText": "不料东海骤起狂风，漆黑的巨浪翻滚着涌向岸边。",
+   "translationText": "Suddenly a fierce gale swept across the Eastern Sea, and towering dark waves surged toward the shore.",
+   "visualPrompt": "Full-bleed 16:9 hand-painted tissue-paper collage under a dark storm-swept moonlit-indigo sky streaked with charcoal clouds. At left in shallow Prussian-indigo surf stands Nüwa—slim young girl with black hair in two looped buns tied with vermilion-red silk ribbons, wearing her coral-red and ivory-cream ancient tunic over a seafoam-jade pleated skirt and cloth shoes—turning her head upward in alarm as a towering wall of dark Prussian-blue and charcoal-ink painted waves begins to swell high on the right.",
+   "motionPrompt": "Start: Nüwa stands ankle-deep at the edge of the dark shallows looking up at the gathering swell. Middle: Gale-force gusts whip her vermilion hair ribbons and seafoam-jade skirt sideways while overlapping layers of dark Prussian-indigo and torn white-foam paper curl rapidly higher and rush leftward across the sea. End: The massive indigo wave crests darkly above her, casting deep shadow over the trembling shore.",
+   "backgroundTone": "moonlit-indigo",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 7,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "nuwa"
+   ],
+   "narrationAudio": "media/voice-pilot-jingwei-s-1796340480247-2.wav",
+   "narrationDurationSec": 5.51,
+   "recordedNarrationText": "不料东海骤起狂风，漆黑的巨浪翻滚着涌向岸边。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340480250-ch1",
+   "oneTakeStartSec": 6.64,
+   "oneTakeEndSec": 12.15,
+   "pauseAfterSec": 0.62,
+   "keyframeImage": "media/keyframe-pilot-jingwei-s-1796340480247-2.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-jingwei-s-1796340480247-2.mp4",
+   "videoDurationSec": 7,
+   "videoRenderedNarrationText": "不料东海骤起狂风，漆黑的巨浪翻滚着涌向岸边。"
+  },
+  {
+   "id": "pilot-jingwei-s-1796340480247-3",
+   "index": 3,
+   "title": "溺而不返",
+   "narrationText": "冰冷的浪涛无情地将女娃吞没，她再也没有回来。",
+   "translationText": "The cold surging waves mercilessly swallowed Nüwa, and she never returned.",
+   "visualPrompt": "Full-bleed 16:9 hand-painted tissue-paper collage beneath a heavy moonlit-indigo storm sky. At center frame, caught inside the curling crest of a giant Prussian-indigo and torn-white-foam paper wave, Nüwa—slim young girl with two black looped buns tied with vermilion-red silk ribbons, coral-red and ivory-cream tunic, and seafoam-jade pleated skirt—is tilted backward with outstretched arms as swirling translucent blue paper layers encircle her.",
+   "motionPrompt": "Start: Nüwa is suspended inside the curling indigo wave crest at center frame. Middle: Heavy multi-layered Prussian-blue and charcoal paper swells fold smoothly inward and downward over her, carrying her beneath the foaming surface as concentric rings of torn white-paper spray scatter across the water. End: Only an unbroken expanse of dark, heaving indigo waves rolls beneath the silent stormy sky.",
+   "backgroundTone": "moonlit-indigo",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 7,
+   "keyframeStatus": "ready",
+   "videoStatus": "error",
+   "motionMode": "cutout-2d",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "nuwa"
+   ],
+   "narrationAudio": "media/voice-pilot-jingwei-s-1796340480247-3.wav",
+   "narrationDurationSec": 5.7,
+   "recordedNarrationText": "冰冷的浪涛无情地将女娃吞没，她再也没有回来。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340480250-ch1",
+   "oneTakeStartSec": 12.15,
+   "oneTakeEndSec": 17.85,
+   "pauseAfterSec": 1.06,
+   "keyframeImage": "media/keyframe-pilot-jingwei-s-1796340480247-3.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoError": "400 : Unable to show the generated video. The video was filtered out because it violated Google's [Generative AI Prohibited Use policy](https://policies.google.com/terms/generative-ai/use-policy). Try rephrasing the prompt. If you think this was an error, [send feedback](https://aistudio.google.com/docs/troubleshooting). Please modify input and try again."
+  },
+  {
+   "id": "pilot-jingwei-s-1796340480247-4",
+   "index": 4,
+   "title": "发鸠化鸟",
+   "narrationText": "后来，她在发鸠山化作花头、白喙、赤足的鸟，鸣声呼唤着“精卫”。",
+   "translationText": "Later, on Mount Fajiu, she transformed into a bird with a patterned head, white beak, and red feet, calling out \"Jingwei.\"",
+   "visualPrompt": "Full-bleed 16:9 hand-painted tissue-paper collage set in a glowing warm-dusk sky of coral, amber, and soft ochre above the misty silhouettes of Mount Fajiu, framed by cut-paper Zhe mulberry branches bursting with scalloped jade leaves. Perched calmly on a gnarled brown-paper Zhe branch at center-left facing right is Jingwei—a medium crow-sized mythical bird with layered charcoal-black tissue-paper body and folded wings, swirling indigo-and-ochre patterned head plumage, a solid matte paper-white beak, and bright vermilion-red feet gripping the bark—head slightly bowed in stillness.",
+   "motionPrompt": "Start: Jingwei perches motionless with folded charcoal wings on the Zhe mulberry branch at dusk. Middle: Her patterned head lifts resolutely toward the distant eastern horizon, her solid white beak opens wide in a plaintive call, and her wide charcoal-black wings unfurl sharply as her vermilion-red claws push off the bark. End: She launches smoothly upward from the branch, soaring clear above the misty Mount Fajiu treetops.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "jingwei"
+   ],
+   "narrationAudio": "media/voice-pilot-jingwei-s-1796340480247-4.wav",
+   "narrationDurationSec": 8.23,
+   "recordedNarrationText": "后来，她在发鸠山化作花头、白喙、赤足的鸟，鸣声呼唤着“精卫”。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340480250-ch1",
+   "oneTakeStartSec": 17.85,
+   "oneTakeEndSec": 26.08,
+   "pauseAfterSec": 0.88,
+   "keyframeImage": "media/keyframe-pilot-jingwei-s-1796340480247-4.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-jingwei-s-1796340480247-4.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "后来，她在发鸠山化作花头、白喙、赤足的鸟，鸣声呼唤着“精卫”。"
+  },
+  {
+   "id": "pilot-jingwei-s-1796340480247-5",
+   "index": 5,
+   "title": "西山衔石",
+   "narrationText": "她不甘溺水之恨，常常飞往西山，用白喙衔起树枝与石块。",
+   "translationText": "Unyielding in her grief over drowning, she often flew to the Western Mountains to gather twigs and stones in her white beak.",
+   "visualPrompt": "Full-bleed 16:9 hand-painted tissue-paper collage under a bright warm parchment daylight sky above rugged ochre and moss-green cut-paper ridges of the Western Mountains. On a textured mossy rock ledge at center-right, Jingwei—a medium crow-sized mythical bird with charcoal-black painted tissue-paper body and wings, swirling indigo-and-ochre patterned head plumage, solid matte paper-white beak, and bright vermilion-red feet—crouches low beside scattered cut-paper brown twigs and smooth grey river stones, her open white beak poised directly over a twig and stone.",
+   "motionPrompt": "Start: Jingwei crouches alertly on the Western Mountain rock ledge with her white beak hovering above the twigs and stones. Middle: Her jointed neck dips briskly as her solid white beak snaps shut around a small brown twig and grey stone; her bright vermilion-red feet spring off the ledge and her charcoal-black wings beat downward in powerful cutout strokes. End: She climbs diagonally leftward into the bright daylight sky, clutching the twig and stone firmly in her beak.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 8,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "jingwei"
+   ],
+   "narrationAudio": "media/voice-pilot-jingwei-s-1796340480247-5.wav",
+   "narrationDurationSec": 6.49,
+   "recordedNarrationText": "她不甘溺水之恨，常常飞往西山，用白喙衔起树枝与石块。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340480250-ch1",
+   "oneTakeStartSec": 26.08,
+   "oneTakeEndSec": 32.57,
+   "keyframeImage": "media/keyframe-pilot-jingwei-s-1796340480247-5.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-jingwei-s-1796340480247-5.mp4",
+   "videoDurationSec": 8,
+   "videoRenderedNarrationText": "她不甘溺水之恨，常常飞往西山，用白喙衔起树枝与石块。"
+  },
+  {
+   "id": "pilot-jingwei-s-1796340480247-6",
+   "index": 6,
+   "title": "投石填海",
+   "narrationText": "无论东海风浪多么汹涌，精卫总是一次次将木石投入大海。",
+   "translationText": "No matter how fiercely the Eastern Sea raged, Jingwei cast twigs and stones into the waves again and again.",
+   "visualPrompt": "Full-bleed 16:9 hand-painted tissue-paper collage under a windswept pale daylight sky above towering choppy turquoise and Prussian-indigo paper waves topped with white foam. High at upper-left flying rightward across the ocean is Jingwei—a medium crow-sized mythical bird with charcoal-black painted tissue-paper body and fanned tail, swirling indigo-and-ochre patterned head plumage, solid matte paper-white beak tightly gripping a brown twig and grey pebble, and vermilion-red feet tucked neatly beneath her body—wings raised high at the start of a strong downstroke.",
+   "motionPrompt": "Start: Jingwei glides high at upper-left over the churning sea holding the twig and pebble in her white beak. Middle: Her charcoal wings sweep downward in steady, forceful strokes against curling sea spray; over center frame she tilts her patterned head down and opens her white beak, releasing the twig and stone to drop cleanly into a rising turquoise wave with a crisp splash of white paper droplets. End: With empty beak and steadfast gaze, she banks upward to fly back toward the western peaks.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "jingwei"
+   ],
+   "narrationAudio": "media/voice-pilot-jingwei-s-1796340480247-6.wav",
+   "narrationDurationSec": 8.86,
+   "recordedNarrationText": "无论东海风浪多么汹涌，精卫总是一次次将木石投入大海。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340480250-ch2",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 8.86,
+   "pauseAfterSec": 1.2,
+   "keyframeImage": "media/keyframe-pilot-jingwei-s-1796340480247-6.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-jingwei-s-1796340480247-6.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "无论东海风浪多么汹涌，精卫总是一次次将木石投入大海。"
+  },
+  {
+   "id": "pilot-jingwei-s-1796340480247-7",
+   "index": 7,
+   "title": "志填沧海",
+   "narrationText": "纵使东海浩瀚无边，精卫振翅填海的身影，却在霞光中永不停歇。",
+   "translationText": "Even though the Eastern Sea stretched without end, Jingwei's winged silhouette never ceased flying through the evening glow.",
+   "visualPrompt": "Full-bleed 16:9 hand-painted tissue-paper collage bathed in a luminous warm-dusk sky of glowing gold, coral, and rose-amber clouds above the boundless shimmering Eastern Sea. Flying steadily rightward at center-left toward the radiant horizon is Jingwei—a medium crow-sized mythical bird with charcoal-black painted tissue-paper body and tail, swirling indigo-and-ochre patterned head plumage, solid matte paper-white beak holding a smooth grey pebble, and bright vermilion-red feet tucked close—her wide charcoal wings arched high at the start of a graceful forward beat.",
+   "motionPrompt": "Start: Jingwei flies steadily eastward against the glowing golden-coral sky carrying a pebble in her white beak. Middle: Her wide charcoal-black wings beat in smooth, tireless arcs while sunlit paper waves shimmer below; she drops the pebble cleanly into the glittering sea and rises gracefully into the warm sunset glow. End: Her resolute winged silhouette soars onward across the vast luminous horizon.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "joyful-finale",
+   "referenceMode": "full",
+   "durationSec": 11,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "jingwei"
+   ],
+   "narrationAudio": "media/voice-pilot-jingwei-s-1796340480247-7.wav",
+   "narrationDurationSec": 9.62,
+   "recordedNarrationText": "纵使东海浩瀚无边，精卫振翅填海的身影，却在霞光中永不停歇。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340480250-ch2",
+   "oneTakeStartSec": 8.86,
+   "oneTakeEndSec": 18.484,
+   "keyframeImage": "media/keyframe-pilot-jingwei-s-1796340480247-7.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-jingwei-s-1796340480247-7.mp4",
+   "videoDurationSec": 11,
+   "videoRenderedNarrationText": "纵使东海浩瀚无边，精卫振翅填海的身影，却在霞光中永不停歇。"
+  }
+ ],
+ "useSearchGrounding": true,
+ "groundingSources": [
+  {
+   "title": "5000yan.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-b6-ssJUPL0fwzIDmhj1rvZ8Yecye9nHvzE9cBgR9FZXoMxND_v6gGWsFmWO58VjMYxck7olwUg1FS6n-Y4wMczPZcdEzrwuqJXtWzjRrCGaO3WgAp_BaLf4okgR0KQ=="
+  },
+  {
+   "title": "gushiwen.cn",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKk8ArGLFMIDUHwHjmUU3yAvtS_6ySgMhl_ShoTVAcErfrru5nbCMr02dqu9RnfW_K5988swlgOmWBQc1SWKj6HCkbKmMm98KyTB8_n9316N7qECzX1w0T-yHxw8g9WaiLU1YiAw=="
+  },
+  {
+   "title": "wikisource.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_631zzUhu8VqQutRTnmVUOruwBqDb4QgB2jT_nT4h8erQct_BnnsLttyvo5tq4WKjx1oscptOtnX-t7-ykOcmVr6_pKJh7CAgyexZbwP7_bgq9Z-6O4ix5ffV1u1kyDJp_uK6Id1L9VaDg4tbjfJqwKmP3Qm_fG6qC3K-kC6K6U2vBi_jzMKeHuoLD-wzrNBR7E4iHvLaduqpA5lVidvCKQCS-XKTXS8fUxIujNhYCRAdSsa2_Ag="
+  },
+  {
+   "title": "gkfz.net",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHqcH95m-2-iX4srlFq5rnU6K36i3AlFnJUvYxW6xRUgNLzPaPMyBcF0_Ok2FWTsGBVdXXMW_0PNnzEOBdCEe2C0UPRoox1DQL0N3rJ59AgmLIvvHxXsO3Yq_ZxGjtoYnfkI6qRzuj7Eox1xS3JXbDNq5O4As06ABpk"
+  },
+  {
+   "title": "ctext.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcixQlM7bYnzif4E0HFeGrrO3gkM6orCj1rRZO3ndfjJ0ng3n1uzwMWmqNAW6xxbvejKBtfhJPqUQveaGkYPRrl_JEYGgBjCEHViLthlEAXsXW9JM5jsHqR1B57iK4wnHv"
+  },
+  {
+   "title": "xdf.cn",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEucIqr8GH3ct7KVtWJHUMuaJ6I9_4IPJOZOY2BEOXlM6q0dKLcElZZxd33lVm-808KHyRtNRVsC8lJ6QexBvSn9FMdnAe9FdcIeIQdX3emJnGGJ6EM4JVQM0OGFpJ929QviJ02W_7FqfTXAwAMtg29X3WsrQe69Q8pD1F_Wg=="
+  },
+  {
+   "title": "baidu.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfVEkpgkqWwSeDqQduxPSk8aMwtk3xOSh-Ni8zL3QHF7uF5AXSBDwMKCCQTMdG9oTQ-y4fGsf2G-HSBawQ_sxuMUGqT8UAsFu1YR-OD4lMecauxV6o5XPDZSf5IwmE3KTkqdK0JRGopFEWyjJxNdpBxymlMstpJBVQr2oHJEE="
+  },
+  {
+   "title": "classicalchineseliterature.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECHS_CecdHtm6KNh70pf9ZS9axtfYNkwaveemRQZd-xnDmMhDz9TUyI3KHIKkAcTDqPvlXxPm1gf4wl25BTtuLmwt0wfnrd02VP9090vEuPh9815o4FJ2PDoSp-YKPMC1JS_Oekka0iSDSYAVM34FQGnj2CL4H8bG3bmAMcmg3KfpggNMTyepZQ5J2Hf78Po77iNtliKBWYX0="
+  },
+  {
+   "title": "shicile.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFyGogMzWNfM3u4bpEvYBckmwKNHXti-xuXV1KC70JbsOtdsbW-0MNM6-uqh_7jpWmZm4z-VIeFPEJAkZyal3Cc9XGwPMK8-JvSBfAn2TKT4gSuL4XsO-6Bm1-7X7WM9VDRcg=="
+  },
+  {
+   "title": "sohu.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFteiMFEdqnS8J_TPA3ljJdAB7tZLOZWYt8okEHHRVMjpHdLVC1mn-nnjIKJte0xfan6M7n-XgICSmpaAWjk6c-b-uODDNBP6QJedizNUJUYld7A-RdLWcS6YFtvE2Rjw=="
+  },
+  {
+   "title": "tianqi.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_YTP5MsXNsVpcCnl5BD5LwhGwmny7W4Sv98TNMm_Ee0jYbHGUwij_0T1J1NEeGQBm8KX7VMhTjeBDc_lBzzKpHxsxvX3WLAxlkMHWACTkmw9wO5iBHks_YB4_zk7TNWnSbQygHg=="
+  },
+  {
+   "title": "sohu.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEK0gHCh9rWtOdR76MKPmkOeOHsIH35fiTjuzeenurSDkWN0fW8geauvA_8ZryH2DYh5HJN4_EdssgY5776PQar8mvR6jmuCq3Qclr2RHulzOoDHNFqt8phFh86ZRcIBSk="
+  },
+  {
+   "title": "suyang123.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEl3wW01xgYeSpV-8YcwTHaoGVuMEIa4gEvu3bplVCh6OrGYXWmeg77d7pflkMsVnH_LcRnJYZ450YwINyjDTpZEISj31HzwxdVj8uf5S8bF583vWBAI0qyQbiRil4flnCQ4Sk8XQs3NiwDHpSnlA=="
+  }
+ ],
+ "groundingTrace": {
+  "notes": "### 1. Canonical Source & Original Classical Quotes (经典出处与原文)\n\n* **Primary Source:** 《山海经·北山经》（《北次三经》）\n  > 「又北二百里，曰发鸠之山，其上多柘木，有鸟焉，其状如乌，文首，白喙，赤足，名曰：『精卫』，其鸣自詨。是炎帝之少女，名曰女娃。女娃游于东海，溺而不返，故为精卫，常衔西山之木石，以堙于东海。漳水出焉，东流注于河。」\n* **Early Commentary & Key Classical Extension:**\n  * **晋·郭璞《山海经注》：** 「炎帝，神农也。」「堙，塞也。」（注发鸠山在今山西长子县西）。\n  * **南朝梁·任昉（题名）《述异记》：** 「昔炎帝女溺死东海中，化为精卫。其鸣自呼。每衔西山木石，以填东海，怨溺死故也……今东海畔精卫誓水处犹存，溺死此川，誓不饮其水。一名誓鸟，一名怨禽，又名志鸟，俗名为帝女雀。」\n\n---\n\n### 2. Character Details: Species, Anatomy, Colors & Clothing (形象与物种细节)\n\n* **Pre-transformation Identity (女娃):**\n  * **Identity:** Youngest daughter (少女 = 小女儿) of Emperor Yan (炎帝/神农氏).\n  * **Appearance / Clothing:** **Unspecified.** Neither 《山海经》 nor 《述异记》 records Nüwa's age, facial features, hair, or clothing.\n* **Post-transformation Form (精卫):**\n  * **Species / Body Shape:** A mythical bird resembling a crow in shape/size (`其状如乌`)；后世俗称「帝女雀」，或称「誓鸟」「冤禽/怨禽」「志鸟」。\n  * **Head (`文首`):** Patterned head plumage (`文`通「纹」，即头部有花纹). Exact pattern shapes and colors are unspecified.\n  * **Beak (`白喙`):** White beak. Beak shape (e.g., sharp/pointed) is unspecified.\n  * **Feet (`赤足`):** Red feet/claws.\n  * **Body Color:** **Not explicitly named**, though `其状如乌` (crow-like) implies dark/black body plumage in standard interpretations（三色对比常被概括为乌身、花头、白喙、赤足）。\n  * **Voice (`其鸣自詨`):** Its cry sounds like it is calling its own name (\"精卫\"). Tone/timbre is unspecified in 《山海经》.\n  * **Habitat & Flora:** Mount Fajiu (发鸠之山), which is rich in Zhe trees (`柘木`, cudrania/mulberry-family trees).\n\n---\n\n### 3. Canonical Plot & Motivation (原典情节与动机)\n\n1. Nüwa went to the Eastern Sea (`游于东海`—either traveling/playing or swimming), drowned, and did not return (`溺而不返`).\n2. She transformed into the Jingwei bird (`故为精卫`).\n3. She constantly carried wood and stones from the Western Mountains in her beak to fill/block up the Eastern Sea (`常衔西山之木石，以堙于东海`).\n4. **Motivation:** 《山海经》 states no explicit inner thought beyond her drowning causing the transformation (`溺而不返，故为精卫`). Early classical texts (such as 《述异记》 and 陶渊明《读山海经》) explain her motive as **grief, resentment, and vengeance over her own drowning** (`怨溺死故也`、`誓不饮其水`)—never altruism for other living beings.\n\n---\n\n### 4. Inaccuracies & Embellishments in Draft to Correct (草稿核查与修正建议)\n\n| Draft Text (草稿表述) | Verification / Issue (核查结论) | Canonical Correction (修正建议) |\n| :--- | :--- | :--- |\n| **「女娃非常喜爱大海」** | **无原典依据（主观增饰）** | 《山海经》仅记「女娃游于东海」，未提及她是否喜爱大海；应删去或改为客观叙述她前往东海游玩。 |\n| **「小鸟」** | **体型表述略偏小** | 原文为「其状如乌」（形似乌鸦，属中等体型鸟类），而非单纯的「小鸟」；可改为「形似乌鸦的鸟」。 |\n| **「头上有精致的花纹，长着洁白的尖喙」** | **修饰词无依据** | 原文仅作「文首，白喙」，并未说明花纹「精致」、喙「洁白」或「尖锐」；严格按原典应为「头上有花纹，长着白色的喙、红色的脚」。 |\n| **「常发出清脆的‘精卫、精卫’鸣声」** | **音色无依据（与传统基调不符）** | 原文仅言「其鸣自詨」（鸣声如呼唤自己名字），并未形容为「清脆」；后世文献（如《述异记》）多将其归为含冤悲鸣的「怨禽」。建议删去「清脆的」。 |\n| **「为了不让东海再吞噬生灵」** | **现代改写误植（非原典动机）** | 此为现代儿童文学/普及改写（如袁珂等现代叙事中的「不让大海再害人」）的演绎。原典《山海经》未明写动机，早期典籍《述异记》明言为「怨溺死故也」（因含冤溺亡而立誓填海）。应删去此句，或改为表现其不甘溺亡之恨与不屈之志。 |\n| **「每日飞往西山」「衔起树枝与小石子」「无论风浪多大，它始终振翅不息」** | **文学化扩写** | 原文为「常衔西山之木石，以堙于东海」，「常」（经常）被改写为「每日」，「木石」（树木/树枝与石块）被细化为「树枝与小石子」，「无论风浪多大」亦属画面扩写。若需严守原典事实，应标注或精简为「常常从西山衔来树枝与石块投入东海，立志将其填塞」。 |",
+  "sources": [
+   {
+    "title": "5000yan.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-b6-ssJUPL0fwzIDmhj1rvZ8Yecye9nHvzE9cBgR9FZXoMxND_v6gGWsFmWO58VjMYxck7olwUg1FS6n-Y4wMczPZcdEzrwuqJXtWzjRrCGaO3WgAp_BaLf4okgR0KQ=="
+   },
+   {
+    "title": "gushiwen.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKk8ArGLFMIDUHwHjmUU3yAvtS_6ySgMhl_ShoTVAcErfrru5nbCMr02dqu9RnfW_K5988swlgOmWBQc1SWKj6HCkbKmMm98KyTB8_n9316N7qECzX1w0T-yHxw8g9WaiLU1YiAw=="
+   },
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_631zzUhu8VqQutRTnmVUOruwBqDb4QgB2jT_nT4h8erQct_BnnsLttyvo5tq4WKjx1oscptOtnX-t7-ykOcmVr6_pKJh7CAgyexZbwP7_bgq9Z-6O4ix5ffV1u1kyDJp_uK6Id1L9VaDg4tbjfJqwKmP3Qm_fG6qC3K-kC6K6U2vBi_jzMKeHuoLD-wzrNBR7E4iHvLaduqpA5lVidvCKQCS-XKTXS8fUxIujNhYCRAdSsa2_Ag="
+   },
+   {
+    "title": "gkfz.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHqcH95m-2-iX4srlFq5rnU6K36i3AlFnJUvYxW6xRUgNLzPaPMyBcF0_Ok2FWTsGBVdXXMW_0PNnzEOBdCEe2C0UPRoox1DQL0N3rJ59AgmLIvvHxXsO3Yq_ZxGjtoYnfkI6qRzuj7Eox1xS3JXbDNq5O4As06ABpk"
+   },
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcixQlM7bYnzif4E0HFeGrrO3gkM6orCj1rRZO3ndfjJ0ng3n1uzwMWmqNAW6xxbvejKBtfhJPqUQveaGkYPRrl_JEYGgBjCEHViLthlEAXsXW9JM5jsHqR1B57iK4wnHv"
+   },
+   {
+    "title": "xdf.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEucIqr8GH3ct7KVtWJHUMuaJ6I9_4IPJOZOY2BEOXlM6q0dKLcElZZxd33lVm-808KHyRtNRVsC8lJ6QexBvSn9FMdnAe9FdcIeIQdX3emJnGGJ6EM4JVQM0OGFpJ929QviJ02W_7FqfTXAwAMtg29X3WsrQe69Q8pD1F_Wg=="
+   },
+   {
+    "title": "baidu.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfVEkpgkqWwSeDqQduxPSk8aMwtk3xOSh-Ni8zL3QHF7uF5AXSBDwMKCCQTMdG9oTQ-y4fGsf2G-HSBawQ_sxuMUGqT8UAsFu1YR-OD4lMecauxV6o5XPDZSf5IwmE3KTkqdK0JRGopFEWyjJxNdpBxymlMstpJBVQr2oHJEE="
+   },
+   {
+    "title": "classicalchineseliterature.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECHS_CecdHtm6KNh70pf9ZS9axtfYNkwaveemRQZd-xnDmMhDz9TUyI3KHIKkAcTDqPvlXxPm1gf4wl25BTtuLmwt0wfnrd02VP9090vEuPh9815o4FJ2PDoSp-YKPMC1JS_Oekka0iSDSYAVM34FQGnj2CL4H8bG3bmAMcmg3KfpggNMTyepZQ5J2Hf78Po77iNtliKBWYX0="
+   },
+   {
+    "title": "shicile.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFyGogMzWNfM3u4bpEvYBckmwKNHXti-xuXV1KC70JbsOtdsbW-0MNM6-uqh_7jpWmZm4z-VIeFPEJAkZyal3Cc9XGwPMK8-JvSBfAn2TKT4gSuL4XsO-6Bm1-7X7WM9VDRcg=="
+   },
+   {
+    "title": "sohu.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFteiMFEdqnS8J_TPA3ljJdAB7tZLOZWYt8okEHHRVMjpHdLVC1mn-nnjIKJte0xfan6M7n-XgICSmpaAWjk6c-b-uODDNBP6QJedizNUJUYld7A-RdLWcS6YFtvE2Rjw=="
+   },
+   {
+    "title": "tianqi.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_YTP5MsXNsVpcCnl5BD5LwhGwmny7W4Sv98TNMm_Ee0jYbHGUwij_0T1J1NEeGQBm8KX7VMhTjeBDc_lBzzKpHxsxvX3WLAxlkMHWACTkmw9wO5iBHks_YB4_zk7TNWnSbQygHg=="
+   },
+   {
+    "title": "sohu.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEK0gHCh9rWtOdR76MKPmkOeOHsIH35fiTjuzeenurSDkWN0fW8geauvA_8ZryH2DYh5HJN4_EdssgY5776PQar8mvR6jmuCq3Qclr2RHulzOoDHNFqt8phFh86ZRcIBSk="
+   },
+   {
+    "title": "suyang123.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEl3wW01xgYeSpV-8YcwTHaoGVuMEIa4gEvu3bplVCh6OrGYXWmeg77d7pflkMsVnH_LcRnJYZ450YwINyjDTpZEISj31HzwxdVj8uf5S8bF583vWBAI0qyQbiRil4flnCQ4Sk8XQs3NiwDHpSnlA=="
+   }
+  ],
+  "promptBeforeGrounding": "Story Title: Jingwei Fills the Sea (精卫填海)\nNative Language: Chinese (Mandarin)\nSource Story:\n《山海经·北山经》记载：炎帝的小女儿女娃非常喜爱大海。有一天，她去东海游玩，不幸溺水再也没有回来。女娃化作一只居住在发鸠山上的小鸟，名叫“精卫”——它形似乌鸦，头上有精致的花纹，长着洁白的尖喙和赤红的双足（其状如乌，文首，白喙，赤足），常发出清脆的“精卫、精卫”鸣声。为了不让东海再吞噬生灵，精卫每日飞往西山，用白喙衔起树枝与小石子，飞越辽阔海面投进东海。无论风浪多大，它始终振翅不息，立志将东海填平。",
+  "promptAfterGrounding": "Story Title: Jingwei Fills the Sea (精卫填海)\nNative Language: Chinese (Mandarin)\nSource Story:\n《山海经·北山经》记载：炎帝的小女儿女娃非常喜爱大海。有一天，她去东海游玩，不幸溺水再也没有回来。女娃化作一只居住在发鸠山上的小鸟，名叫“精卫”——它形似乌鸦，头上有精致的花纹，长着洁白的尖喙和赤红的双足（其状如乌，文首，白喙，赤足），常发出清脆的“精卫、精卫”鸣声。为了不让东海再吞噬生灵，精卫每日飞往西山，用白喙衔起树枝与小石子，飞越辽阔海面投进东海。无论风浪多大，它始终振翅不息，立志将东海填平。\n\nVerified Canonical Fact Sheet (from Google Search):\n### 1. Canonical Source & Original Classical Quotes (经典出处与原文)\n\n* **Primary Source:** 《山海经·北山经》（《北次三经》）\n  > 「又北二百里，曰发鸠之山，其上多柘木，有鸟焉，其状如乌，文首，白喙，赤足，名曰：『精卫』，其鸣自詨。是炎帝之少女，名曰女娃。女娃游于东海，溺而不返，故为精卫，常衔西山之木石，以堙于东海。漳水出焉，东流注于河。」\n* **Early Commentary & Key Classical Extension:**\n  * **晋·郭璞《山海经注》：** 「炎帝，神农也。」「堙，塞也。」（注发鸠山在今山西长子县西）。\n  * **南朝梁·任昉（题名）《述异记》：** 「昔炎帝女溺死东海中，化为精卫。其鸣自呼。每衔西山木石，以填东海，怨溺死故也……今东海畔精卫誓水处犹存，溺死此川，誓不饮其水。一名誓鸟，一名怨禽，又名志鸟，俗名为帝女雀。」\n\n---\n\n### 2. Character Details: Species, Anatomy, Colors & Clothing (形象与物种细节)\n\n* **Pre-transformation Identity (女娃):**\n  * **Identity:** Youngest daughter (少女 = 小女儿) of Emperor Yan (炎帝/神农氏).\n  * **Appearance / Clothing:** **Unspecified.** Neither 《山海经》 nor 《述异记》 records Nüwa's age, facial features, hair, or clothing.\n* **Post-transformation Form (精卫):**\n  * **Species / Body Shape:** A mythical bird resembling a crow in shape/size (`其状如乌`)；后世俗称「帝女雀」，或称「誓鸟」「冤禽/怨禽」「志鸟」。\n  * **Head (`文首`):** Patterned head plumage (`文`通「纹」，即头部有花纹). Exact pattern shapes and colors are unspecified.\n  * **Beak (`白喙`):** White beak. Beak shape (e.g., sharp/pointed) is unspecified.\n  * **Feet (`赤足`):** Red feet/claws.\n  * **Body Color:** **Not explicitly named**, though `其状如乌` (crow-like) implies dark/black body plumage in standard interpretations（三色对比常被概括为乌身、花头、白喙、赤足）。\n  * **Voice (`其鸣自詨`):** Its cry sounds like it is calling its own name (\"精卫\"). Tone/timbre is unspecified in 《山海经》.\n  * **Habitat & Flora:** Mount Fajiu (发鸠之山), which is rich in Zhe trees (`柘木`, cudrania/mulberry-family trees).\n\n---\n\n### 3. Canonical Plot & Motivation (原典情节与动机)\n\n1. Nüwa went to the Eastern Sea (`游于东海`—either traveling/playing or swimming), drowned, and did not return (`溺而不返`).\n2. She transformed into the Jingwei bird (`故为精卫`).\n3. She constantly carried wood and stones from the Western Mountains in her beak to fill/block up the Eastern Sea (`常衔西山之木石，以堙于东海`).\n4. **Motivation:** 《山海经》 states no explicit inner thought beyond her drowning causing the transformation (`溺而不返，故为精卫`). Early classical texts (such as 《述异记》 and 陶渊明《读山海经》) explain her motive as **grief, resentment, and vengeance over her own drowning** (`怨溺死故也`、`誓不饮其水`)—never altruism for other living beings.\n\n---\n\n### 4. Inaccuracies & Embellishments in Draft to Correct (草稿核查与修正建议)\n\n| Draft Text (草稿表述) | Verification / Issue (核查结论) | Canonical Correction (修正建议) |\n| :--- | :--- | :--- |\n| **「女娃非常喜爱大海」** | **无原典依据（主观增饰）** | 《山海经》仅记「女娃游于东海」，未提及她是否喜爱大海；应删去或改为客观叙述她前往东海游玩。 |\n| **「小鸟」** | **体型表述略偏小** | 原文为「其状如乌」（形似乌鸦，属中等体型鸟类），而非单纯的「小鸟」；可改为「形似乌鸦的鸟」。 |\n| **「头上有精致的花纹，长着洁白的尖喙」** | **修饰词无依据** | 原文仅作「文首，白喙」，并未说明花纹「精致」、喙「洁白」或「尖锐」；严格按原典应为「头上有花纹，长着白色的喙、红色的脚」。 |\n| **「常发出清脆的‘精卫、精卫’鸣声」** | **音色无依据（与传统基调不符）** | 原文仅言「其鸣自詨」（鸣声如呼唤自己名字），并未形容为「清脆」；后世文献（如《述异记》）多将其归为含冤悲鸣的「怨禽」。建议删去「清脆的」。 |\n| **「为了不让东海再吞噬生灵」** | **现代改写误植（非原典动机）** | 此为现代儿童文学/普及改写（如袁珂等现代叙事中的「不让大海再害人」）的演绎。原典《山海经》未明写动机，早期典籍《述异记》明言为「怨溺死故也」（因含冤溺亡而立誓填海）。应删去此句，或改为表现其不甘溺亡之恨与不屈之志。 |\n| **「每日飞往西山」「衔起树枝与小石子」「无论风浪多大，它始终振翅不息」** | **文学化扩写** | 原文为「常衔西山之木石，以堙于东海」，「常」（经常）被改写为「每日」，「木石」（树木/树枝与石块）被细化为「树枝与小石子」，「无论风浪多大」亦属画面扩写。若需严守原典事实，应标注或精简为「常常从西山衔来树枝与石块投入东海，立志将其填塞」。 |",
+  "characterBibleBefore": "Faithful to the Classic of Mountains and Seas (\"shaped like a crow, patterned head, white beak, red feet\"): Jingwei is a noble crow-shaped mythical bird built from layered hand-painted acrylic tissue-paper cutouts—sleek ink-black, deep charcoal, and midnight-indigo crow body, wings, and tail feathers with subtle sponge mottling; an ornate patterned head decorated with cream, golden-ochre, and umber geometric feather markings; a crisp pure ivory-white pointed beak (NEVER red); an expressive dark round eye; and vivid cinnabar-red feet and talons carrying a brown cut-paper twig and speckled pebble.",
+  "characterBibleAfter": "Nüwa (女娃): Slim young girl around nine years old with a gentle oval face, clean forehead, and black ink-painted eyes; jet-black hair in two neat looped buns tied with vermilion-red silk ribbons; wearing a layered coral-red and ivory-cream short-sleeved ancient paper-cut tunic over a flowing seafoam-jade pleated skirt, and simple cloth shoes. Jingwei (精卫): Medium crow-sized mythical bird with layered charcoal-black hand-painted tissue-paper body, wings, and tail feathers, distinctive swirling indigo-and-ochre patterned head plumage, solid matte paper-white beak, and bright vermilion-red feet and claws.",
+  "generatedAt": 1796340480248
+ },
+ "storyboardRaw": {
+  "characterBible": "Nüwa (女娃): Slim young girl around nine years old with a gentle oval face, clean forehead, and black ink-painted eyes; jet-black hair in two neat looped buns tied with vermilion-red silk ribbons; wearing a layered coral-red and ivory-cream short-sleeved ancient paper-cut tunic over a flowing seafoam-jade pleated skirt, and simple cloth shoes. Jingwei (精卫): Medium crow-sized mythical bird with layered charcoal-black hand-painted tissue-paper body, wings, and tail feathers, distinctive swirling indigo-and-ochre patterned head plumage, solid matte paper-white beak, and bright vermilion-red feet and claws.",
+  "styleNotes": "Full-bleed 16:9 edge-to-edge hand-painted acrylic tissue-paper collage in the exact artistic spirit of Eric Carle, featuring visible dry-brush paint streaks, crisp scissor-cut edges, translucent overlapping paper layers, and subtle fiber grain with zero borders or margins. Classical Chinese mountain-and-sea motifs built from tactile cut paper: Mount Fajiu ridges layered in misty jade and ochre, scalloped Zhe mulberry foliage, swirling Prussian-blue and turquoise sea waves topped with torn white-paper foam, and warm parchment or luminous dusk skies.",
+  "musicPrompt": "Gentle 30-second instrumental children's storybook chamber piece for traditional Chinese acoustic ensemble: warm bamboo dizi flute, delicate plucked guzheng arpeggios, lyrical soft erhu, wooden chimes, and supportive chamber cello, evoking wonder, quiet sorrow, and enduring courage. Instrumental only, no vocals.",
+  "musicCuePrompts": {
+   "heroicWarm": "Playful, curious traditional Chinese acoustic storybook chamber cue with bright bamboo dizi flute melody, gentle rippling plucked guzheng arpeggios, light wooden percussion taps, and warm pizzicato cello. Instrumental only, no vocals.",
+   "somberTense": "Deeply poignant, suspenseful traditional Chinese acoustic chamber cue led by plaintive solo erhu, low brooding cello drones, sparse resonant guzheng plucks, and soft muted frame-drum tension. Instrumental only, no vocals.",
+   "joyfulFinale": "Luminous, uplifting traditional Chinese acoustic storybook finale with soaring lyrical bamboo dizi flute, radiant sweeping guzheng chords, warm sustained strings, and gentle chime accents celebrating unyielding spirit. Instrumental only, no vocals."
+  },
+  "palette": [
+   {
+    "name": "Charcoal Ink",
+    "hex": "#26292E",
+    "usage": "Jingwei's crow-like body plumage, mountain shadows, and stormy wave outlines"
+   },
+   {
+    "name": "Vermilion Silk",
+    "hex": "#D94436",
+    "usage": "Jingwei's red feet, Nüwa's hair ribbons, and coral tunic accents"
+   },
+   {
+    "name": "Jade Seafoam",
+    "hex": "#4B9B8E",
+    "usage": "Zhe mulberry foliage, Nüwa's pleated skirt, and sunlit coastal shallows"
+   },
+   {
+    "name": "Prussian Indigo",
+    "hex": "#1D4E73",
+    "usage": "Eastern Sea swells, storm clouds, and head plumage swirl patterns"
+   },
+   {
+    "name": "Warm Parchment",
+    "hex": "#F5EBD6",
+    "usage": "Daylight paper skies, Jingwei's white beak, and coastal sand bluffs"
+   }
+  ],
+  "characters": [
+   {
+    "id": "nuwa",
+    "name": "女娃 (Nüwa)",
+    "role": "Youngest daughter of Emperor Yan, pre-transformation human protagonist",
+    "description": "Slim young girl around nine years old with a gentle oval face, clean forehead, and black ink-painted eyes; jet-black hair tied into two neat looped buns fastened with vermilion-red silk ribbons; wearing a layered coral-red and ivory-cream short-sleeved ancient paper-cut tunic over a flowing seafoam-jade pleated skirt, with simple cloth shoes."
+   },
+   {
+    "id": "jingwei",
+    "name": "精卫 (Jingwei)",
+    "role": "Mythical crow-sized bird transformed from Nüwa, resolute filler of the Eastern Sea",
+    "description": "Medium crow-sized mythical bird crafted from layered charcoal-black hand-painted tissue paper across body, wings, and fanned tail; distinctive swirling indigo-and-ochre patterned head plumage; solid matte paper-white beak; and bright vermilion-red feet and claws."
+   }
+  ],
+  "groundingNotes": "### 1. Canonical Source & Original Classical Quotes (经典出处与原文)\n\n* **Primary Source:** 《山海经·北山经》（《北次三经》）\n  > 「又北二百里，曰发鸠之山，其上多柘木，有鸟焉，其状如乌，文首，白喙，赤足，名曰：『精卫』，其鸣自詨。是炎帝之少女，名曰女娃。女娃游于东海，溺而不返，故为精卫，常衔西山之木石，以堙于东海。漳水出焉，东流注于河。」\n* **Early Commentary & Key Classical Extension:**\n  * **晋·郭璞《山海经注》：** 「炎帝，神农也。」「堙，塞也。」（注发鸠山在今山西长子县西）。\n  * **南朝梁·任昉（题名）《述异记》：** 「昔炎帝女溺死东海中，化为精卫。其鸣自呼。每衔西山木石，以填东海，怨溺死故也……今东海畔精卫誓水处犹存，溺死此川，誓不饮其水。一名誓鸟，一名怨禽，又名志鸟，俗名为帝女雀。」\n\n---\n\n### 2. Character Details: Species, Anatomy, Colors & Clothing (形象与物种细节)\n\n* **Pre-transformation Identity (女娃):**\n  * **Identity:** Youngest daughter (少女 = 小女儿) of Emperor Yan (炎帝/神农氏).\n  * **Appearance / Clothing:** **Unspecified.** Neither 《山海经》 nor 《述异记》 records Nüwa's age, facial features, hair, or clothing.\n* **Post-transformation Form (精卫):**\n  * **Species / Body Shape:** A mythical bird resembling a crow in shape/size (`其状如乌`)；后世俗称「帝女雀」，或称「誓鸟」「冤禽/怨禽」「志鸟」。\n  * **Head (`文首`):** Patterned head plumage (`文`通「纹」，即头部有花纹). Exact pattern shapes and colors are unspecified.\n  * **Beak (`白喙`):** White beak. Beak shape (e.g., sharp/pointed) is unspecified.\n  * **Feet (`赤足`):** Red feet/claws.\n  * **Body Color:** **Not explicitly named**, though `其状如乌` (crow-like) implies dark/black body plumage in standard interpretations（三色对比常被概括为乌身、花头、白喙、赤足）。\n  * **Voice (`其鸣自詨`):** Its cry sounds like it is calling its own name (\"精卫\"). Tone/timbre is unspecified in 《山海经》.\n  * **Habitat & Flora:** Mount Fajiu (发鸠之山), which is rich in Zhe trees (`柘木`, cudrania/mulberry-family trees).\n\n---\n\n### 3. Canonical Plot & Motivation (原典情节与动机)\n\n1. Nüwa went to the Eastern Sea (`游于东海`—either traveling/playing or swimming), drowned, and did not return (`溺而不返`).\n2. She transformed into the Jingwei bird (`故为精卫`).\n3. She constantly carried wood and stones from the Western Mountains in her beak to fill/block up the Eastern Sea (`常衔西山之木石，以堙于东海`).\n4. **Motivation:** 《山海经》 states no explicit inner thought beyond her drowning causing the transformation (`溺而不返，故为精卫`). Early classical texts (such as 《述异记》 and 陶渊明《读山海经》) explain her motive as **grief, resentment, and vengeance over her own drowning** (`怨溺死故也`、`誓不饮其水`)—never altruism for other living beings.\n\n---\n\n### 4. Inaccuracies & Embellishments in Draft to Correct (草稿核查与修正建议)\n\n| Draft Text (草稿表述) | Verification / Issue (核查结论) | Canonical Correction (修正建议) |\n| :--- | :--- | :--- |\n| **「女娃非常喜爱大海」** | **无原典依据（主观增饰）** | 《山海经》仅记「女娃游于东海」，未提及她是否喜爱大海；应删去或改为客观叙述她前往东海游玩。 |\n| **「小鸟」** | **体型表述略偏小** | 原文为「其状如乌」（形似乌鸦，属中等体型鸟类），而非单纯的「小鸟」；可改为「形似乌鸦的鸟」。 |\n| **「头上有精致的花纹，长着洁白的尖喙」** | **修饰词无依据** | 原文仅作「文首，白喙」，并未说明花纹「精致」、喙「洁白」或「尖锐」；严格按原典应为「头上有花纹，长着白色的喙、红色的脚」。 |\n| **「常发出清脆的‘精卫、精卫’鸣声」** | **音色无依据（与传统基调不符）** | 原文仅言「其鸣自詨」（鸣声如呼唤自己名字），并未形容为「清脆」；后世文献（如《述异记》）多将其归为含冤悲鸣的「怨禽」。建议删去「清脆的」。 |\n| **「为了不让东海再吞噬生灵」** | **现代改写误植（非原典动机）** | 此为现代儿童文学/普及改写（如袁珂等现代叙事中的「不让大海再害人」）的演绎。原典《山海经》未明写动机，早期典籍《述异记》明言为「怨溺死故也」（因含冤溺亡而立誓填海）。应删去此句，或改为表现其不甘溺亡之恨与不屈之志。 |\n| **「每日飞往西山」「衔起树枝与小石子」「无论风浪多大，它始终振翅不息」** | **文学化扩写** | 原文为「常衔西山之木石，以堙于东海」，「常」（经常）被改写为「每日」，「木石」（树木/树枝与石块）被细化为「树枝与小石子」，「无论风浪多大」亦属画面扩写。若需严守原典事实，应标注或精简为「常常从西山衔来树枝与石块投入东海，立志将其填塞」。 |",
+  "groundingSources": [
+   {
+    "title": "5000yan.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-b6-ssJUPL0fwzIDmhj1rvZ8Yecye9nHvzE9cBgR9FZXoMxND_v6gGWsFmWO58VjMYxck7olwUg1FS6n-Y4wMczPZcdEzrwuqJXtWzjRrCGaO3WgAp_BaLf4okgR0KQ=="
+   },
+   {
+    "title": "gushiwen.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKk8ArGLFMIDUHwHjmUU3yAvtS_6ySgMhl_ShoTVAcErfrru5nbCMr02dqu9RnfW_K5988swlgOmWBQc1SWKj6HCkbKmMm98KyTB8_n9316N7qECzX1w0T-yHxw8g9WaiLU1YiAw=="
+   },
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_631zzUhu8VqQutRTnmVUOruwBqDb4QgB2jT_nT4h8erQct_BnnsLttyvo5tq4WKjx1oscptOtnX-t7-ykOcmVr6_pKJh7CAgyexZbwP7_bgq9Z-6O4ix5ffV1u1kyDJp_uK6Id1L9VaDg4tbjfJqwKmP3Qm_fG6qC3K-kC6K6U2vBi_jzMKeHuoLD-wzrNBR7E4iHvLaduqpA5lVidvCKQCS-XKTXS8fUxIujNhYCRAdSsa2_Ag="
+   },
+   {
+    "title": "gkfz.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHqcH95m-2-iX4srlFq5rnU6K36i3AlFnJUvYxW6xRUgNLzPaPMyBcF0_Ok2FWTsGBVdXXMW_0PNnzEOBdCEe2C0UPRoox1DQL0N3rJ59AgmLIvvHxXsO3Yq_ZxGjtoYnfkI6qRzuj7Eox1xS3JXbDNq5O4As06ABpk"
+   },
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcixQlM7bYnzif4E0HFeGrrO3gkM6orCj1rRZO3ndfjJ0ng3n1uzwMWmqNAW6xxbvejKBtfhJPqUQveaGkYPRrl_JEYGgBjCEHViLthlEAXsXW9JM5jsHqR1B57iK4wnHv"
+   },
+   {
+    "title": "xdf.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEucIqr8GH3ct7KVtWJHUMuaJ6I9_4IPJOZOY2BEOXlM6q0dKLcElZZxd33lVm-808KHyRtNRVsC8lJ6QexBvSn9FMdnAe9FdcIeIQdX3emJnGGJ6EM4JVQM0OGFpJ929QviJ02W_7FqfTXAwAMtg29X3WsrQe69Q8pD1F_Wg=="
+   },
+   {
+    "title": "baidu.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfVEkpgkqWwSeDqQduxPSk8aMwtk3xOSh-Ni8zL3QHF7uF5AXSBDwMKCCQTMdG9oTQ-y4fGsf2G-HSBawQ_sxuMUGqT8UAsFu1YR-OD4lMecauxV6o5XPDZSf5IwmE3KTkqdK0JRGopFEWyjJxNdpBxymlMstpJBVQr2oHJEE="
+   },
+   {
+    "title": "classicalchineseliterature.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQECHS_CecdHtm6KNh70pf9ZS9axtfYNkwaveemRQZd-xnDmMhDz9TUyI3KHIKkAcTDqPvlXxPm1gf4wl25BTtuLmwt0wfnrd02VP9090vEuPh9815o4FJ2PDoSp-YKPMC1JS_Oekka0iSDSYAVM34FQGnj2CL4H8bG3bmAMcmg3KfpggNMTyepZQ5J2Hf78Po77iNtliKBWYX0="
+   },
+   {
+    "title": "shicile.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFyGogMzWNfM3u4bpEvYBckmwKNHXti-xuXV1KC70JbsOtdsbW-0MNM6-uqh_7jpWmZm4z-VIeFPEJAkZyal3Cc9XGwPMK8-JvSBfAn2TKT4gSuL4XsO-6Bm1-7X7WM9VDRcg=="
+   },
+   {
+    "title": "sohu.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFteiMFEdqnS8J_TPA3ljJdAB7tZLOZWYt8okEHHRVMjpHdLVC1mn-nnjIKJte0xfan6M7n-XgICSmpaAWjk6c-b-uODDNBP6QJedizNUJUYld7A-RdLWcS6YFtvE2Rjw=="
+   },
+   {
+    "title": "tianqi.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF_YTP5MsXNsVpcCnl5BD5LwhGwmny7W4Sv98TNMm_Ee0jYbHGUwij_0T1J1NEeGQBm8KX7VMhTjeBDc_lBzzKpHxsxvX3WLAxlkMHWACTkmw9wO5iBHks_YB4_zk7TNWnSbQygHg=="
+   },
+   {
+    "title": "sohu.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEK0gHCh9rWtOdR76MKPmkOeOHsIH35fiTjuzeenurSDkWN0fW8geauvA_8ZryH2DYh5HJN4_EdssgY5776PQar8mvR6jmuCq3Qclr2RHulzOoDHNFqt8phFh86ZRcIBSk="
+   },
+   {
+    "title": "suyang123.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEl3wW01xgYeSpV-8YcwTHaoGVuMEIa4gEvu3bplVCh6OrGYXWmeg77d7pflkMsVnH_LcRnJYZ450YwINyjDTpZEISj31HzwxdVj8uf5S8bF583vWBAI0qyQbiRil4flnCQ4Sk8XQs3NiwDHpSnlA=="
+   }
+  ],
+  "promptBeforeGrounding": "Story Title: Jingwei Fills the Sea (精卫填海)\nNative Language: Chinese (Mandarin)\nSource Story:\n《山海经·北山经》记载：炎帝的小女儿女娃非常喜爱大海。有一天，她去东海游玩，不幸溺水再也没有回来。女娃化作一只居住在发鸠山上的小鸟，名叫“精卫”——它形似乌鸦，头上有精致的花纹，长着洁白的尖喙和赤红的双足（其状如乌，文首，白喙，赤足），常发出清脆的“精卫、精卫”鸣声。为了不让东海再吞噬生灵，精卫每日飞往西山，用白喙衔起树枝与小石子，飞越辽阔海面投进东海。无论风浪多大，它始终振翅不息，立志将东海填平。",
+  "promptAfterGrounding": "Story Title: Jingwei Fills the Sea (精卫填海)\nNative Language: Chinese (Mandarin)\nSource Story:\n《山海经·北山经》记载：炎帝的小女儿女娃非常喜爱大海。有一天，她去东海游玩，不幸溺水再也没有回来。女娃化作一只居住在发鸠山上的小鸟，名叫“精卫”——它形似乌鸦，头上有精致的花纹，长着洁白的尖喙和赤红的双足（其状如乌，文首，白喙，赤足），常发出清脆的“精卫、精卫”鸣声。为了不让东海再吞噬生灵，精卫每日飞往西山，用白喙衔起树枝与小石子，飞越辽阔海面投进东海。无论风浪多大，它始终振翅不息，立志将东海填平。\n\nVerified Canonical Fact Sheet (from Google Search):\n### 1. Canonical Source & Original Classical Quotes (经典出处与原文)\n\n* **Primary Source:** 《山海经·北山经》（《北次三经》）\n  > 「又北二百里，曰发鸠之山，其上多柘木，有鸟焉，其状如乌，文首，白喙，赤足，名曰：『精卫』，其鸣自詨。是炎帝之少女，名曰女娃。女娃游于东海，溺而不返，故为精卫，常衔西山之木石，以堙于东海。漳水出焉，东流注于河。」\n* **Early Commentary & Key Classical Extension:**\n  * **晋·郭璞《山海经注》：** 「炎帝，神农也。」「堙，塞也。」（注发鸠山在今山西长子县西）。\n  * **南朝梁·任昉（题名）《述异记》：** 「昔炎帝女溺死东海中，化为精卫。其鸣自呼。每衔西山木石，以填东海，怨溺死故也……今东海畔精卫誓水处犹存，溺死此川，誓不饮其水。一名誓鸟，一名怨禽，又名志鸟，俗名为帝女雀。」\n\n---\n\n### 2. Character Details: Species, Anatomy, Colors & Clothing (形象与物种细节)\n\n* **Pre-transformation Identity (女娃):**\n  * **Identity:** Youngest daughter (少女 = 小女儿) of Emperor Yan (炎帝/神农氏).\n  * **Appearance / Clothing:** **Unspecified.** Neither 《山海经》 nor 《述异记》 records Nüwa's age, facial features, hair, or clothing.\n* **Post-transformation Form (精卫):**\n  * **Species / Body Shape:** A mythical bird resembling a crow in shape/size (`其状如乌`)；后世俗称「帝女雀」，或称「誓鸟」「冤禽/怨禽」「志鸟」。\n  * **Head (`文首`):** Patterned head plumage (`文`通「纹」，即头部有花纹). Exact pattern shapes and colors are unspecified.\n  * **Beak (`白喙`):** White beak. Beak shape (e.g., sharp/pointed) is unspecified.\n  * **Feet (`赤足`):** Red feet/claws.\n  * **Body Color:** **Not explicitly named**, though `其状如乌` (crow-like) implies dark/black body plumage in standard interpretations（三色对比常被概括为乌身、花头、白喙、赤足）。\n  * **Voice (`其鸣自詨`):** Its cry sounds like it is calling its own name (\"精卫\"). Tone/timbre is unspecified in 《山海经》.\n  * **Habitat & Flora:** Mount Fajiu (发鸠之山), which is rich in Zhe trees (`柘木`, cudrania/mulberry-family trees).\n\n---\n\n### 3. Canonical Plot & Motivation (原典情节与动机)\n\n1. Nüwa went to the Eastern Sea (`游于东海`—either traveling/playing or swimming), drowned, and did not return (`溺而不返`).\n2. She transformed into the Jingwei bird (`故为精卫`).\n3. She constantly carried wood and stones from the Western Mountains in her beak to fill/block up the Eastern Sea (`常衔西山之木石，以堙于东海`).\n4. **Motivation:** 《山海经》 states no explicit inner thought beyond her drowning causing the transformation (`溺而不返，故为精卫`). Early classical texts (such as 《述异记》 and 陶渊明《读山海经》) explain her motive as **grief, resentment, and vengeance over her own drowning** (`怨溺死故也`、`誓不饮其水`)—never altruism for other living beings.\n\n---\n\n### 4. Inaccuracies & Embellishments in Draft to Correct (草稿核查与修正建议)\n\n| Draft Text (草稿表述) | Verification / Issue (核查结论) | Canonical Correction (修正建议) |\n| :--- | :--- | :--- |\n| **「女娃非常喜爱大海」** | **无原典依据（主观增饰）** | 《山海经》仅记「女娃游于东海」，未提及她是否喜爱大海；应删去或改为客观叙述她前往东海游玩。 |\n| **「小鸟」** | **体型表述略偏小** | 原文为「其状如乌」（形似乌鸦，属中等体型鸟类），而非单纯的「小鸟」；可改为「形似乌鸦的鸟」。 |\n| **「头上有精致的花纹，长着洁白的尖喙」** | **修饰词无依据** | 原文仅作「文首，白喙」，并未说明花纹「精致」、喙「洁白」或「尖锐」；严格按原典应为「头上有花纹，长着白色的喙、红色的脚」。 |\n| **「常发出清脆的‘精卫、精卫’鸣声」** | **音色无依据（与传统基调不符）** | 原文仅言「其鸣自詨」（鸣声如呼唤自己名字），并未形容为「清脆」；后世文献（如《述异记》）多将其归为含冤悲鸣的「怨禽」。建议删去「清脆的」。 |\n| **「为了不让东海再吞噬生灵」** | **现代改写误植（非原典动机）** | 此为现代儿童文学/普及改写（如袁珂等现代叙事中的「不让大海再害人」）的演绎。原典《山海经》未明写动机，早期典籍《述异记》明言为「怨溺死故也」（因含冤溺亡而立誓填海）。应删去此句，或改为表现其不甘溺亡之恨与不屈之志。 |\n| **「每日飞往西山」「衔起树枝与小石子」「无论风浪多大，它始终振翅不息」** | **文学化扩写** | 原文为「常衔西山之木石，以堙于东海」，「常」（经常）被改写为「每日」，「木石」（树木/树枝与石块）被细化为「树枝与小石子」，「无论风浪多大」亦属画面扩写。若需严守原典事实，应标注或精简为「常常从西山衔来树枝与石块投入东海，立志将其填塞」。 |"
+ },
+ "autoProduce": {
+  "mode": "fresh-rebuild",
+  "storyboardAt": 1796340480248
+ },
+ "masterNarrationTracks": {
+  "onetake-1796340480250-ch1": "media/master-onetake-1796340480250-ch1.wav",
+  "onetake-1796340480250-ch2": "media/master-onetake-1796340480250-ch2.wav"
+ },
+ "referenceSheetImage": "media/sheet-nuwa.jpg",
+ "musicAudio": "media/music-heroic-warm.mp3"
+}
