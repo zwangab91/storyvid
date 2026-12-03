@@ -1,0 +1,389 @@
+{
+ "total_usd": 9.6893,
+ "by_model": {
+  "gemini-4-hydrogen": 0.2056,
+  "gemini-3.8-flash-tts": 0.0237,
+  "gemini-nano-banana-2.1": 0.687,
+  "gemini-omni-1.2-flash": 8.653,
+  "lyria-3-clip-preview": 0.12
+ },
+ "calls": [
+  {
+   "t": "2026-12-03T22:00:22Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "storyboard: search grounding",
+   "usd": 0.07961,
+   "tokens": {
+    "in": 684,
+    "image_out": 0,
+    "other_out": 6520
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T22:00:59Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "storyboard",
+   "usd": 0.09133,
+   "tokens": {
+    "in": 4641,
+    "image_out": 0,
+    "other_out": 6837
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T22:01:10Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "one-take chapter 1",
+   "usd": 0.00981,
+   "tokens": {
+    "in": 121,
+    "image_out": 0,
+    "other_out": 1083
+   }
+  },
+  {
+   "t": "2026-12-03T22:01:14Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "align one-take",
+   "usd": 0.01576,
+   "tokens": {
+    "in": 2912,
+    "image_out": 0,
+    "other_out": 828
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T22:01:26Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "one-take chapter 2",
+   "usd": 0.01111,
+   "tokens": {
+    "in": 128,
+    "image_out": 0,
+    "other_out": 1227
+   }
+  },
+  {
+   "t": "2026-12-03T22:01:32Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "align one-take",
+   "usd": 0.01892,
+   "tokens": {
+    "in": 3454,
+    "image_out": 0,
+    "other_out": 1001
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T22:01:36Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "narration (pickup)",
+   "usd": 0.00277,
+   "tokens": {
+    "in": 27,
+    "image_out": 0,
+    "other_out": 306
+   }
+  },
+  {
+   "t": "2026-12-03T22:01:53Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: hare",
+   "usd": 0.05118,
+   "tokens": {
+    "in": 586,
+    "image_out": 1120,
+    "other_out": 2227
+   }
+  },
+  {
+   "t": "2026-12-03T22:02:06Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: tortoise",
+   "usd": 0.04234,
+   "tokens": {
+    "in": 1779,
+    "image_out": 1120,
+    "other_out": 810
+   }
+  },
+  {
+   "t": "2026-12-03T22:02:20Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: fox",
+   "usd": 0.04486,
+   "tokens": {
+    "in": 1786,
+    "image_out": 1120,
+    "other_out": 1144
+   }
+  },
+  {
+   "t": "2026-12-03T22:02:29Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: The Boastful Hare",
+   "usd": 0.04013,
+   "tokens": {
+    "in": 1811,
+    "image_out": 1120,
+    "other_out": 508
+   }
+  },
+  {
+   "t": "2026-12-03T22:02:46Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Mocking the Tortoise",
+   "usd": 0.04875,
+   "tokens": {
+    "in": 4206,
+    "image_out": 1120,
+    "other_out": 1179
+   }
+  },
+  {
+   "t": "2026-12-03T22:03:12Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: The Brave Challenge",
+   "usd": 0.05298,
+   "tokens": {
+    "in": 4197,
+    "image_out": 1120,
+    "other_out": 1745
+   }
+  },
+  {
+   "t": "2026-12-03T22:03:28Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: The Wise Fox Sets the Course",
+   "usd": 0.05429,
+   "tokens": {
+    "in": 5433,
+    "image_out": 1120,
+    "other_out": 1672
+   }
+  },
+  {
+   "t": "2026-12-03T22:03:56Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Off They Go",
+   "usd": 0.05643,
+   "tokens": {
+    "in": 5427,
+    "image_out": 1120,
+    "other_out": 1958
+   }
+  },
+  {
+   "t": "2026-12-03T22:04:11Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: A Proud Nap",
+   "usd": 0.04725,
+   "tokens": {
+    "in": 2964,
+    "image_out": 1120,
+    "other_out": 1227
+   }
+  },
+  {
+   "t": "2026-12-03T22:04:21Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Slow and Steady",
+   "usd": 0.04269,
+   "tokens": {
+    "in": 2966,
+    "image_out": 1120,
+    "other_out": 619
+   }
+  },
+  {
+   "t": "2026-12-03T22:04:46Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Passing the Sleeping Hare",
+   "usd": 0.05418,
+   "tokens": {
+    "in": 4197,
+    "image_out": 1120,
+    "other_out": 1904
+   }
+  },
+  {
+   "t": "2026-12-03T22:05:02Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Waking at Dusk",
+   "usd": 0.05334,
+   "tokens": {
+    "in": 2968,
+    "image_out": 1120,
+    "other_out": 2038
+   }
+  },
+  {
+   "t": "2026-12-03T22:05:15Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Already at the Goal",
+   "usd": 0.04585,
+   "tokens": {
+    "in": 5426,
+    "image_out": 1120,
+    "other_out": 548
+   }
+  },
+  {
+   "t": "2026-12-03T22:05:30Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: The Moral",
+   "usd": 0.05274,
+   "tokens": {
+    "in": 5422,
+    "image_out": 1120,
+    "other_out": 1467
+   }
+  },
+  {
+   "t": "2026-12-03T22:06:16Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.77673,
+   "tokens": {
+    "in": 2920,
+    "video_out": 63712,
+    "other_out": 867
+   }
+  },
+  {
+   "t": "2026-12-03T22:06:53Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.70846,
+   "tokens": {
+    "in": 4153,
+    "video_out": 57920,
+    "other_out": 799
+   }
+  },
+  {
+   "t": "2026-12-03T22:07:35Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.7143,
+   "tokens": {
+    "in": 4158,
+    "video_out": 57920,
+    "other_out": 1447
+   }
+  },
+  {
+   "t": "2026-12-03T22:08:16Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.70975,
+   "tokens": {
+    "in": 5394,
+    "video_out": 57920,
+    "other_out": 735
+   }
+  },
+  {
+   "t": "2026-12-03T22:09:03Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.7217,
+   "tokens": {
+    "in": 5406,
+    "video_out": 57920,
+    "other_out": 2061
+   }
+  },
+  {
+   "t": "2026-12-03T22:09:42Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.70735,
+   "tokens": {
+    "in": 2930,
+    "video_out": 57920,
+    "other_out": 880
+   }
+  },
+  {
+   "t": "2026-12-03T22:10:33Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (14s)",
+   "usd": 0.98295,
+   "tokens": {
+    "in": 2925,
+    "video_out": 81088,
+    "other_out": 612
+   }
+  },
+  {
+   "t": "2026-12-03T22:11:20Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.78112,
+   "tokens": {
+    "in": 4165,
+    "video_out": 63712,
+    "other_out": 1148
+   }
+  },
+  {
+   "t": "2026-12-03T22:12:08Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.78372,
+   "tokens": {
+    "in": 2937,
+    "video_out": 63712,
+    "other_out": 1641
+   }
+  },
+  {
+   "t": "2026-12-03T22:13:00Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.78012,
+   "tokens": {
+    "in": 5397,
+    "video_out": 63712,
+    "other_out": 831
+   }
+  },
+  {
+   "t": "2026-12-03T22:13:53Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (14s)",
+   "usd": 0.98678,
+   "tokens": {
+    "in": 5398,
+    "video_out": 81088,
+    "other_out": 625
+   }
+  },
+  {
+   "t": "2026-12-03T22:14:00Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: heroic-warm",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-12-03T22:14:09Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: somber-tense",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-12-03T22:14:17Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: joyful-finale",
+   "usd": 0.04,
+   "tokens": {}
+  }
+ ]
+}
