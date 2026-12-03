@@ -1,10 +1,10 @@
 {
- "total_usd": 3.9843,
+ "total_usd": 4.8293,
  "by_model": {
   "gemini-3.8-flash-tts": 0.0126,
   "gemini-4-hydrogen": 0.0171,
   "gemini-nano-banana-2.1": 0.2399,
-  "gemini-omni-1.2-flash": 3.5947,
+  "gemini-omni-1.2-flash": 4.4397,
   "lyria-3-clip-preview": 0.12
  },
  "calls": [
@@ -161,6 +161,17 @@
    "purpose": "music: joyful-finale",
    "usd": 0.04,
    "tokens": {}
+  },
+  {
+   "t": "2026-12-03T22:25:40Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (12s)",
+   "usd": 0.84495,
+   "tokens": {
+    "in": 2952,
+    "video_out": 69504,
+    "other_out": 719
+   }
   }
  ]
 }

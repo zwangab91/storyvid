@@ -77,7 +77,7 @@
  "musicStatus": "ready",
  "musicVolume": 0.28,
  "captionMode": "bilingual",
- "updatedAt": 1796335671674,
+ "updatedAt": 1796336740406,
  "scenes": [
   {
    "id": "kf-s1",
@@ -160,8 +160,8 @@
    "referenceMode": "full",
    "durationSec": 12,
    "keyframeStatus": "ready",
-   "videoStatus": "error",
-   "motionMode": "cutout-2d",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
    "narrationStatus": "ready",
    "narrationAudio": "media/voice-kf-s3.wav",
    "narrationDurationSec": 10.65,
@@ -173,7 +173,9 @@
    "pauseAfterSec": 1.2,
    "keyframeImage": "media/keyframe-kf-s3.jpg",
    "lastResolvedReferenceMode": "full",
-   "videoError": "400 : Interpolation duration 12 seconds exceeds maximum duration 10 seconds."
+   "videoClipUrl": "media/video-kf-s3.mp4",
+   "videoDurationSec": 12,
+   "videoRenderedNarrationText": "漫长的奔跑让夸父口渴难耐，他俯下身去，大口喝干了奔腾的黄河与渭河之水。"
   },
   {
    "id": "kf-s4",
