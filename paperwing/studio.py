@@ -199,7 +199,8 @@ class Studio:
                  + (f", {auto_mode}" if auto_mode else "") + (", cast locked" if lock else ""))
         result = P.generate_storyboard(
             self.ai, p["title"], p["nativeTitle"], p["language"], p["sourceText"],
-            p.get("useSearchGrounding") is not False if auto_mode is None else bool(p.get("useSearchGrounding")),
+            bool(p.get("useSearchGrounding")),  # StageStoryBeats: Boolean(project.useSearchGrounding); run() resolves
+            # an unset value to True first, as resolveAutoParameters does
             preserve_locked_cast=lock,
             locked_characters=[{k: c.get(k) for k in ("id", "name", "role", "description")}
                                for c in p.get("characters") or []] if lock else None)

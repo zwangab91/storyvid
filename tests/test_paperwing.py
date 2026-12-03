@@ -225,6 +225,27 @@ def test_fresh_rebuild_redirects_a_pilot_once(tmp_path):
     assert len(fake.calls) == n
 
 
+def test_grounding_default_differs_between_button_and_auto_produce(tmp_path):
+    """Unset useSearchGrounding: the Story Beats button sends Boolean(undefined) = no grounding; Auto Produce's
+    resolveAutoParameters turns it on."""
+    from paperwing_fake import FakeGemini
+
+    def grounding_calls(mode):
+        fake = FakeGemini()
+        ai = Client(api_key="test", ledger=Ledger(str(tmp_path / f"{mode}.json")), session=fake, log=lambda *a: None)
+        proj = custom_project("The Tortoise and the Hare", "龟兔赛跑", "en", STORY)
+        assert proj.get("useSearchGrounding") is None
+        st = Studio(proj, str(tmp_path / mode), ai, log=lambda *a: None)
+        if mode == "button":
+            st.stage1_storyboard()
+        else:
+            run(st, stages=("storyboard",), mode="fresh-rebuild")
+        return [c[2].get("tools") for c in fake.calls if "Verify the canonical source text" in json.dumps(c[2])]
+
+    assert grounding_calls("button") == []
+    assert grounding_calls("auto") == [[{"googleSearch": {}}]]
+
+
 def test_locked_cast_is_sent_and_kept(tmp_path):
     from paperwing_fake import FakeGemini
     fake = FakeGemini()
