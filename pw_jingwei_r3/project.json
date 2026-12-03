@@ -85,7 +85,7 @@
  "musicStatus": "ready",
  "musicVolume": 0.28,
  "captionMode": "bilingual",
- "updatedAt": 1796340911803,
+ "updatedAt": 1796341374770,
  "scenes": [
   {
    "id": "pilot-jingwei-s-1796340480247-1",
@@ -182,7 +182,7 @@
    "pauseAfterSec": 1.06,
    "keyframeImage": "media/keyframe-pilot-jingwei-s-1796340480247-3.jpg",
    "lastResolvedReferenceMode": "full",
-   "videoError": "400 : Unable to show the generated video. The video was filtered out because it violated Google's [Generative AI Prohibited Use policy](https://policies.google.com/terms/generative-ai/use-policy). Try rephrasing the prompt. If you think this was an error, [send feedback](https://aistudio.google.com/docs/troubleshooting). Please modify input and try again."
+   "videoError": "402 : Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. "
   },
   {
    "id": "pilot-jingwei-s-1796340480247-4",
