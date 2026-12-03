@@ -245,6 +245,7 @@ GitHub Actions, the only place with access to Google's APIs.
 Paperwing Studio (a sibling project) generates one painted keyframe per beat with an image model and plays it with
 a 2D cutout drift or a short AI video clip. Its frames are richer, but holding one still per scene makes motion feel
 repetitive. storyvid's frames are simpler, but its motion is continuous. The hybrid direction combines the two.
+Since 2026-11-30 the films are made with a Python port of Paperwing itself (section 8).
 
 ---
 
@@ -327,7 +328,63 @@ Details and the proof of concept: [hybrid/README.md](../hybrid/README.md).
 
 ---
 
-## 8. Repository layout
+## 8. Paperwing pipeline, ported to Python (`paperwing/`)
+
+Since 2026-11-30 the films are made with a Python port of Paperwing Studio
+([zwangab91/paperwing-studio](https://github.com/zwangab91/paperwing-studio), port pinned at `81fb295`). It sends
+Gemini exactly the requests Paperwing's own server sends: `paperwing/parity/compare.py` runs Paperwing's TypeScript
+server functions (with the real `@google/genai` SDK) and the port side by side on the same inputs and canned replies,
+and all 13 request types match byte for byte (URL, JSON body, key headers).
+
+```text
+ pilot storyboard ──or── story text ─► [storyboard: gemini-4-hydrogen, with Google Search grounding]
+        │                                   beats of 6–11 s; any beat over 13.8 s split by the model
+        ▼
+ [One-Take narration: gemini-3.8-flash-tts reads chapters of ≤ 6 beats / ~65 s; silence valleys + a Gemini
+  alignment pass slice each take into beats; beats still over 13.8 s are split again and re-voiced]
+        ▼
+ [cast sheets: gemini-nano-banana-2.1, one per character, each anchored on the first sheet's paper craft]
+        ▼
+ [keyframes: one full-frame illustration per beat from the tagged characters' sheets + the latest earlier
+  keyframe that shares a character]
+        ▼
+ [clips: gemini-omni-1.2-flash, one per beat, keyframe as frame 0 + up to 4 sheets, length ceil(voice + 1 s), 3–15 s]
+        ▼
+ [mood cues: lyria-3-clip-preview, one loop per mood the story uses]
+        ▼
+ [export: Paperwing's Screening Room, drawn on Skia at exact 1/30 s steps, Web Audio graph mixed offline]
+        ─► WebM (VP9 4.5 Mbps + Opus, as Paperwing exports) + H.264 MP4
+```
+
+| Module | Ports |
+|---|---|
+| `pipeline.py` | `server/geminiPipeline.ts`: prompts, schemas, request bodies, One-Take DSP (WAV parsing, silence valleys, slicing with fades) |
+| `genai.py` | the `@google/genai` calls over REST, plus a spend ledger with a budget and a time limit (`StopRun`) |
+| `studio.py` | the stage handlers, run in the order of Paperwing's Auto Produce (`src/utils/autoPipelineRunner.ts`); `project.json` + `media/` files, saved after every step so a run resumes where it stopped |
+| `moods.py`, `measure.py` | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`, the estimates and media measuring in `apiClient.ts` |
+| `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` | `src/utils/cinemaEngine.ts`: a CanvasRenderingContext2D stand-in on Skia (HarfBuzz shaping, per-character font fallback, the web fonts the page loads with Chrome's weight matching and optical sizing), and Web Audio `AudioParam` automation rendered incrementally |
+| `manifest.py` | `"kind": "paperwing"` manifests for the "Generate assets" workflow (`paperwing/runs/`) |
+| `pilots.json`, `pilot_assets/` | `src/data/pilotStories.ts` and the pilot art Paperwing ships |
+
+**Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
+with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
+and the next run of the same manifest continues. Different manifests run in parallel (one concurrency group per
+manifest); the push to `generated-assets` retries on races and leaves out any file over 95 MB. The workflow also
+renders the film when every beat has a clip.
+
+**Measured (2026-11-30, four films).** 精卫 $4.92 (5 beats), 夸父 $4.60 (5), Little Red Riding Hood $5.29 (5; one clip
+paid twice), The Tortoise and the Hare $10.55 (12, custom story). Costs are the ledger's estimates from token usage at
+list prices; the Omni and hydrogen prices in `genai.PRICES` are estimates.
+
+**Known limits.** Omni clips can drift off-model in the second half of long multi-character clips (a tortoise grows a
+hare's head; a second grandmother appears) and do not always start on the keyframe. Paperwing has no check or retry
+after a clip, so the port has none either; a deviation from Paperwing has to be opt-in. Two pilots carry their own
+data problems: 精卫 beat 5 ships Paperwing's cover art as its keyframe (a different bird design from the generated
+sheet), and 夸父 beat 4 is tagged scenery-only although the narration has Kuafu lie down.
+
+---
+
+## 9. Repository layout
 
 ```text
 storyvid/
@@ -344,9 +401,11 @@ storyvid/
 │   ├── assets.py       # asset manifests -> generated images (Gemini), cache, cost cap and log
 │   ├── cutout.py       # cut pieces off a plain board -> RGBA crops and a cuttability report
 │   └── rig.py          # joints, figure assembly, prop/strip actors, rig adoption, storyboard swap, joint check
+├── paperwing/          # Python port of Paperwing Studio (section 8); runs/ holds its manifests, parity/ the check
 ├── stories/            # four pilot storyboards
 ├── docs/               # this document and the storyboard spec
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
+├── tests/              # pytest; test_paperwing.py runs the port offline against tests/paperwing_fake.py
 ├── .github/workflows/  # assets.yml: the "Generate assets" workflow
 ├── scripts/fetch_models.py
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)
@@ -358,7 +417,7 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 
 ---
 
-## 9. Configuration
+## 10. Configuration
 
 | Variable | Purpose |
 |---|---|
@@ -367,6 +426,8 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 | `STORYVID_MODELS` | Voice model directory (default `models/`) |
 | `STORYVID_CACHE` | Texture and TTS cache directory (default `.cache/`) |
 | `STORYVID_FONT_ZH`, `STORYVID_FONT_ZH_TITLE` | Override the Chinese caption and title fonts |
+| `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
+| `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` |
 
 Style dials in code: `PRESETS` (paints) in `paper.py`, `EDGE_AMP` (cut roughness) and `SHADOW` in `render.py`,
 `XFADE`, `LEAD` and `TAIL` (timing) in `pipeline.py`.

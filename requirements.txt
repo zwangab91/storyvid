@@ -9,3 +9,4 @@ sherpa-onnx>=1.10
 # anthropic>=0.40
 # asset generation (storyvid.assets)
 requests>=2.31
+skia-python          # paperwing export (Canvas stand-in)

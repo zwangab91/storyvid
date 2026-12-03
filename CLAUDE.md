@@ -1,0 +1,78 @@
+# CLAUDE.md
+
+Working notes for Claude Code in this repo. Read `docs/ARCHITECTURE.md` for how everything works; this file is
+what to do and what not to do. Owner: Paperwing Animation Studios (YouTube @PaperwingAnimation).
+
+## What this repo is now
+
+Two pipelines that turn a story into a narrated painted-paper picture-book film:
+
+- **`paperwing/` — the current one.** A Python port of Paperwing Studio
+  (zwangab91/paperwing-studio, pinned at `81fb295`): Gemini storyboard, One-Take TTS, per-character sheets, keyframes,
+  one Omni clip per beat, Lyria mood cues, Paperwing's Screening Room export. ARCHITECTURE.md section 8.
+- **`storyvid/` + `hybrid/` — the earlier procedural and hybrid pipeline** (rigged paper puppets, local TTS). Kept and
+  tested; not where new work goes unless asked.
+
+## Commands
+
+```bash
+pip install -r requirements.txt                 # plus ffmpeg on PATH
+python -m pytest -q tests/                       # all offline; test_paperwing.py uses tests/paperwing_fake.py
+python -m storyvid.assets paperwing/runs/pw_tortoise.json --out /tmp/x --dry-run   # plan + cost estimate, no calls
+python -m paperwing status <project dir>         # beats, voices, sheets, keyframes, clips, cues, errors
+PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir> --webm film.webm --mp4 film.mp4
+python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
+```
+
+Paid generation runs only in GitHub Actions, never from the sandbox (it cannot reach Gemini; the key is the repo
+secret `GEMINI_API_KEY`):
+
+```bash
+gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f max_images=12 -f dry_run=false
+git fetch origin generated-assets && git archive FETCH_HEAD pw_<name> | tar -x -C <dir>   # get the outputs
+```
+
+A Paperwing manifest has `budget_usd` and `minutes`; a run that hits either saves what it has, and running the same
+manifest again continues from `project.json` without paying twice. The workflow renders the film when every beat has
+a clip; if that fails, export locally with the command above.
+
+## Rules
+
+- **Spending.** Every paid call goes through a manifest with a budget. Dry-run first and tell the owner the estimate
+  before dispatching. Report each film's actual cost from its `spend.json` when it finishes. Never retry a paid step in
+  a loop; a re-run of the manifest is the retry.
+- **Parity with Paperwing.** `paperwing/pipeline.py` and `genai.py` must keep sending exactly what Paperwing sends.
+  After touching them (or when Paperwing changes upstream), run the parity check; all 13 cases must say IDENTICAL.
+  Improvements that change requests or orchestration (identity checks, shorter clips, pilot fixes) go behind an
+  explicit option that defaults to Paperwing's behaviour, and are documented as deviations.
+- **Docs move with the code.** Any commit that changes the architecture updates `docs/ARCHITECTURE.md` in the same
+  commit.
+- **Commits** are authored `Claude <noreply@anthropic.com>` and end with a `Co-Authored-By: Claude ...` trailer: the
+  owner wants Claude listed as a contributor.
+- **Branches.** `main` is what the owner looks at; `generated-assets` holds paid outputs written by the workflow and is
+  never merged into `main`. Ask before merging or force-pushing anything to `main`.
+- **Stories must be free to use.** Public-domain tales only (Aesop, Grimm, Andersen, Perrault, Kipling's *Just So
+  Stories*, Chinese myths), from translations published before 1931 or retold in our own words. No modern characters
+  or franchises (e.g. Llama Llama), and nothing from studio versions (Disney names, designs, songs, plot changes).
+  Paperwing's `pilot-caterpillar` retells Eric Carle's *The Very Hungry Caterpillar*: never publish it. Keep Eric Carle's
+  name and book titles out of anything public (titles, descriptions, thumbnails).
+
+## Gotchas
+
+- skia-python: keep `FontArguments.VariationPosition` coordinates referenced until `makeClone` returns, or the font
+  silently stays at its default weight (`canvas.FontBook` checks this).
+- libvpx-vp9 with only `-b:v` overshoots ~7× on full films; the export passes `-qmin 4 -qmax 56`.
+- GitHub rejects files over 100 MB; the workflow's save step drops them with a warning so paid media still lands.
+- Skia on GitHub runners needs `libegl1 libgl1 libfontconfig1` (installed by the workflow).
+- Omni sometimes ignores the keyframe as frame 0 and drifts off-model late in long multi-character clips. Inspect
+  every clip (keyframe vs frames at 0/35/65/97 %) before calling a film done.
+
+## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
+
+1. Identity safeguards, opt-in: cap clips near 8 s by splitting longer beats; after each clip, compare sampled frames
+   with the character sheets (Gemini) and re-render failures within the budget.
+2. Vertical 9:16 Shorts export of each film (60–90 s around its best moment), from the same project.
+3. Caption files (`.srt`, English and Chinese) for YouTube tracks, and an export option without burned-in captions.
+4. English narration for the Chinese films (a second audio track timed to the same beats).
+5. Pilot data fixes as opt-in overrides: redraw 精卫 beat 5 from the generated sheet; put Kuafu in 夸父 beat 4.
+6. New films from public-domain stories that English-speaking audiences know (custom-story manifests in `runs/`).
