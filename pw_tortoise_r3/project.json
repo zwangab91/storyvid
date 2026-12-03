@@ -1,0 +1,689 @@
+{
+ "id": "custom-1796340406786",
+ "slug": "the-tortoise-and-the-hare",
+ "title": "The Tortoise and the Hare",
+ "nativeTitle": "龟兔赛跑",
+ "subtitle": "Custom story pipeline",
+ "language": "en",
+ "isPilot": false,
+ "coverImage": "",
+ "sourceText": "In a green meadow at the edge of the woods, there lived a hare. He was quick, he was clever, and he was very, very proud.\n\nEvery morning he raced the wind across the grass. \"Nobody in the whole wide world,\" he boasted, \"is as fast as me!\"\n\nOne day, the hare met a tortoise plodding slowly along the path. \"Ha!\" he laughed. \"You are so slow, you will never get anywhere at all!\"\n\nThe tortoise blinked her old, wise eyes. \"Slow I may be,\" she said, \"but I will race you, if you like.\"\n\nNews of the race spread through the woods. All the animals came to watch, and the fox waved the flag: ready, steady, go!\n\nWhoosh! Off shot the hare, so fast that the flowers bent over in the wind. And off went the tortoise too: step, step, step.\n\nSoon the hare was far, far ahead. He looked back, and he could not even see the tortoise. \"I have plenty of time,\" he yawned. \"I think I'll take a little nap.\"\n\nThe sun climbed high into the sky. The hare snored, and dreamed of winning. But the tortoise kept on walking: step, step, step.\n\nPast the pond, up the hill, and right past the sleeping hare she went. Step, step, step.\n\nWhen at last the hare woke up, the sun was going down. He leapt to his feet and ran as fast as he could!\n\nBut it was too late. The tortoise was already crossing the finish line, and all the animals cheered and cheered.\n\nThe hare hung his head. And the tortoise smiled a slow, kind smile. \"Slow and steady,\" she said, \"wins the race.\"",
+ "voiceName": "Zephyr",
+ "imageQuality": "high",
+ "videoClipDuration": "auto",
+ "styleProfile": {
+  "paperTexture": "rich-acrylic",
+  "edgeStyle": "crisp-scissor",
+  "backdropStyle": "archival-cream",
+  "characterBible": "The cast consists strictly of unclothed wild woodland animals rendered in layered, hand-painted acrylic tissue-paper collage with crisp scissor-cut edges. The Hare is a lean European hare with long black-tipped ears, tawny-chestnut mottled fur, cream belly, and strong hind legs. The Tortoise is a land-dwelling chelonian with a high olive-and-moss patterned domed shell, sage-olive wrinkled skin, and short sturdy clawed feet. The Fox is a slender russet-orange wild fox with pointed ears, a white chest ruff, dark paws, and a white-tipped bushy tail.",
+  "palette": [
+   {
+    "name": "Meadow Moss",
+    "hex": "#6E9A44",
+    "usage": "Layered tissue-paper grasses, hillside slopes, and tortoise shell accents"
+   },
+   {
+    "name": "Tawny Ochre",
+    "hex": "#C98541",
+    "usage": "European hare fur, sun-warmed dirt path, and late afternoon glow"
+   },
+   {
+    "name": "Olive Carapace",
+    "hex": "#6B5E3A",
+    "usage": "Tortoise domed shell plates, tree bark, and shadowed earth"
+   },
+   {
+    "name": "Russet Fox",
+    "hex": "#D45B2A",
+    "usage": "Fox coat, wildflowers, and warm sunset horizon washes"
+   },
+   {
+    "name": "Sunlit Sky",
+    "hex": "#CFE6EE",
+    "usage": "Morning sky backdrop, bright clouds, and cool pond reflections"
+   }
+  ],
+  "styleNotes": "Full-bleed edge-to-edge 16:9 picture-book collage in the spirit of Eric Carle, built from layered translucent tissue papers textured with dry-brush acrylic strokes, stippled sponges, and visible paper grain. Rolling sunlit meadows, scalloped woodland tree crowns, rippled cobalt pond paper, and winding dirt paths feature crisp hand-cut edges and soft layered paper shadows, shifting seamlessly from bright morning cream-and-sky paper to golden-amber sunset washes."
+ },
+ "referenceSheetStatus": "ready",
+ "musicPrompt": "A gentle 30-second instrumental storybook chamber piece featuring plucked acoustic guitar, warm wooden marimba, pizzicato cello, and airy woodwind flute melodies, evoking playful woodland curiosity and timeless fable warmth with no vocals.",
+ "musicStatus": "ready",
+ "musicVolume": 0.28,
+ "captionMode": "bilingual",
+ "updatedAt": 1796340937571,
+ "scenes": [
+  {
+   "id": "custom-1796340406786-s-1796340466801-1",
+   "index": 1,
+   "title": "The Boastful Sprinter",
+   "narrationText": "In a bright green meadow, a proud young hare loved to race the morning wind across the grass.",
+   "translationText": "在碧绿的草地上，一只骄傲的野兔最喜欢在清晨迎着风奔跑。",
+   "visualPrompt": "Full-bleed 16:9 hand-painted cut-paper collage under a bright sunlit-sky paper backdrop with layered meadow-moss grass blades and distant scalloped woodland trees. On the left side of a winding ochre dirt path, the unclothed wild European hare—lean build, long black-tipped ears, mottled tawny-ochre fur, cream belly, and strong hind legs—crouches low in a coiled starting stance, chest puffed proudly and chin tilted up before the open meadow.",
+   "motionPrompt": "Start: The hare holds his coiled, proud crouch at the left of the sunlit meadow as paper grass blades lean gently. Middle: He springs forward in quick articulated cutout leaps across the meadow, long ears streaming back and hind legs kicking up tiny cut-paper dust tufts. End: He skids to a confident halt on the right, brushing his chest with one paw and grinning skyward.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 9,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "hare"
+   ],
+   "narrationAudio": "media/voice-custom-1796340406786-s-1796340466801-1.wav",
+   "narrationDurationSec": 7.52,
+   "recordedNarrationText": "In a bright green meadow, a proud young hare loved to race the morning wind across the grass.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340466803-ch1",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 7.52,
+   "pauseAfterSec": 0.72,
+   "keyframeImage": "media/keyframe-custom-1796340406786-s-1796340466801-1.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-custom-1796340406786-s-1796340466801-1.mp4",
+   "videoDurationSec": 9,
+   "videoRenderedNarrationText": "In a bright green meadow, a proud young hare loved to race the morning wind across the grass."
+  },
+  {
+   "id": "custom-1796340406786-s-1796340466801-2",
+   "index": 2,
+   "title": "A Quiet Challenge",
+   "narrationText": "One morning he laughed at a slow tortoise, yet she calmly offered to race him down the path.",
+   "translationText": "一天早上，他嘲笑一只慢吞吞的乌龟，可乌龟却平静地提出要和他比一场。",
+   "visualPrompt": "Full-bleed 16:9 cut-paper woodland path under the same bright morning sunlit-sky paper backdrop and lush green meadow collage. On the left, the unclothed tawny-ochre wild European hare stands upright with long black-tipped ears perked and one paw resting near his hip, leaning forward smugly. Facing him on the right, the unclothed land tortoise with a high olive-and-moss patterned domed shell, wrinkled sage-olive skin, and four short sturdy clawed feet rests calmly on the path.",
+   "motionPrompt": "Start: The hare leans over laughing at the tortoise's short feet while the tortoise stands planted calmly. Middle: The hare points and throws his head back in silent laughter, ears bobbing, while the tortoise blinks slowly and lifts her head with quiet resolve. End: The tortoise gives a firm, steady nod of her head, prompting the surprised hare to tilt his long ears forward.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 9,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "hare",
+    "tortoise"
+   ],
+   "narrationAudio": "media/voice-custom-1796340406786-s-1796340466801-2.wav",
+   "narrationDurationSec": 7.32,
+   "recordedNarrationText": "One morning he laughed at a slow tortoise, yet she calmly offered to race him down the path.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340466803-ch1",
+   "oneTakeStartSec": 7.52,
+   "oneTakeEndSec": 14.84,
+   "pauseAfterSec": 0.84,
+   "keyframeImage": "media/keyframe-custom-1796340406786-s-1796340466801-2.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-custom-1796340406786-s-1796340466801-2.mp4",
+   "videoDurationSec": 9,
+   "videoRenderedNarrationText": "One morning he laughed at a slow tortoise, yet she calmly offered to race him down the path."
+  },
+  {
+   "id": "custom-1796340406786-s-1796340466801-3",
+   "index": 3,
+   "title": "Setting the Course",
+   "narrationText": "The clever fox marked out the woodland trail and raised a paw to start the race.",
+   "translationText": "聪明的狐狸标好了林间赛道，高高举起爪子宣布比赛开始。",
+   "visualPrompt": "Full-bleed 16:9 cut-paper collage along a clear woodland starting line etched into the ochre dirt path under a bright morning sunlit-sky backdrop. In the center background stands the unclothed wild red fox—russet-orange tissue-paper fur, white chest ruff, pointed dark-backed ears, and white-tipped bushy tail—with one dark paw poised upright. At the line on the left crouches the unclothed tawny-ochre European hare with black-tipped ears, beside the unclothed olive-shelled land tortoise on her short sturdy feet.",
+   "motionPrompt": "Start: Both racers wait behind the etched dirt line as the fox holds one dark paw high in the center. Middle: The fox sweeps his raised paw downward cleanly while leaning forward, his bushy tail curling slightly. End: The hare coils his hind legs tightly to burst forward as the tortoise lifts her front foot to take her first step.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 8,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "hare",
+    "tortoise",
+    "fox"
+   ],
+   "narrationAudio": "media/voice-custom-1796340406786-s-1796340466801-3.wav",
+   "narrationDurationSec": 6.16,
+   "recordedNarrationText": "The clever fox marked out the woodland trail and raised a paw to start the race.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340466803-ch1",
+   "oneTakeStartSec": 14.84,
+   "oneTakeEndSec": 21.0,
+   "pauseAfterSec": 0.56,
+   "keyframeImage": "media/keyframe-custom-1796340406786-s-1796340466801-3.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-custom-1796340406786-s-1796340466801-3.mp4",
+   "videoDurationSec": 8,
+   "videoRenderedNarrationText": "The clever fox marked out the woodland trail and raised a paw to start the race."
+  },
+  {
+   "id": "custom-1796340406786-s-1796340466801-4",
+   "index": 4,
+   "title": "Wind and Footsteps",
+   "narrationText": "Off bolted the hare like a rushing gust, while the tortoise followed with steady, patient steps.",
+   "translationText": "野兔像一阵风似的冲了出去，而乌龟则迈着沉稳耐心的步子紧随其后。",
+   "visualPrompt": "Full-bleed 16:9 cut-paper meadow trail under a bright daylight-paper sky with scalloped wildflowers and tall grass layers. Near the left foreground, the unclothed olive-and-moss domed tortoise lifts one short sturdy clawed foot to begin plodding along the path. Farther down the curving ochre trail to the right, the unclothed tawny-ochre European hare with long black-tipped ears is poised mid-launch at the start of a huge bounding stride.",
+   "motionPrompt": "Start: The tortoise begins her first slow step on the left while the hare springs off in the middle distance. Middle: Cut-paper wildflowers bend sideways in the hare's rushing wake as he bounds off the right edge in rapid articulated leaps, while the tortoise steadily rocks side to side taking rhythmic steps. End: The path stretches open ahead as the tortoise plods onward alone with calm determination.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 8,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "hare",
+    "tortoise"
+   ],
+   "narrationAudio": "media/voice-custom-1796340406786-s-1796340466801-4.wav",
+   "narrationDurationSec": 6.73,
+   "recordedNarrationText": "Off bolted the hare like a rushing gust, while the tortoise followed with steady, patient steps.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340466803-ch1",
+   "oneTakeStartSec": 21.0,
+   "oneTakeEndSec": 27.73,
+   "pauseAfterSec": 0.86,
+   "keyframeImage": "media/keyframe-custom-1796340406786-s-1796340466801-4.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-custom-1796340406786-s-1796340466801-4.mp4",
+   "videoDurationSec": 8,
+   "videoRenderedNarrationText": "Off bolted the hare like a rushing gust, while the tortoise followed with steady, patient steps."
+  },
+  {
+   "id": "custom-1796340406786-s-1796340466801-5",
+   "index": 5,
+   "title": "A Proud Nap",
+   "narrationText": "Far ahead with no rival in sight, the sleepy hare curled up beside a shady tree to rest.",
+   "translationText": "遥遥领先的野兔看不见对手的影子，便在一棵阴凉的大树旁蜷起身子打起了盹。",
+   "visualPrompt": "Full-bleed 16:9 cut-paper collage under the bright daylight-paper sky, featuring a broad painted-paper oak tree casting dappled sage-green shadows beside the ochre path. Standing near the tree trunk, the unclothed tawny-ochre wild European hare with long black-tipped ears and cream belly stretches his arms upward in a wide yawn, glancing back along an empty curving trail.",
+   "motionPrompt": "Start: The hare stands yawning beside the oak tree and looking back down the empty path. Middle: He shrugs carefree, drops slowly to the soft cut-paper grass, and curls his lean body into a cozy ball. End: His eyelids droop shut, his long ears relax flat over his back, and his chest rises and falls in deep rhythmic sleep.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 9,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "hare"
+   ],
+   "narrationAudio": "media/voice-custom-1796340406786-s-1796340466801-5.wav",
+   "narrationDurationSec": 7.76,
+   "recordedNarrationText": "Far ahead with no rival in sight, the sleepy hare curled up beside a shady tree to rest.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340466803-ch1",
+   "oneTakeStartSec": 27.73,
+   "oneTakeEndSec": 35.486,
+   "keyframeImage": "media/keyframe-custom-1796340406786-s-1796340466801-5.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-custom-1796340406786-s-1796340466801-5.mp4",
+   "videoDurationSec": 9,
+   "videoRenderedNarrationText": "Far ahead with no rival in sight, the sleepy hare curled up beside a shady tree to rest."
+  },
+  {
+   "id": "custom-1796340406786-s-1796340466801-6",
+   "index": 6,
+   "title": "Step After Step",
+   "narrationText": "Past the rippling pond and over the grassy rise, the tortoise crept right past the snoring hare.",
+   "translationText": "越过波光粼粼的池塘和青草山坡，乌龟一步一步从呼呼大睡的野兔身旁走了过去。",
+   "visualPrompt": "Full-bleed 16:9 cut-paper landscape under a bright midday daylight-paper sky, showing a rippled cobalt-blue paper pond in the background and a grassy hill sloping down to the shady oak tree. On the grass beside the tree trunk, the unclothed tawny-ochre European hare lies fast asleep, long black-tipped ears tucked down. Approaching from the left along the dirt path, the unclothed olive-and-moss domed tortoise advances steadily on her short sturdy feet.",
+   "motionPrompt": "Start: The tortoise enters from the left along the path while the hare sleeps deeply beside the tree. Middle: With steady, articulated lifts of her four short clawed legs, the tortoise plods smoothly right past the snoring hare, whose belly softly rises and falls. End: The tortoise passes well beyond the sleeping hare toward the right side of the frame without once looking back.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 9,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "hare",
+    "tortoise"
+   ],
+   "narrationAudio": "media/voice-custom-1796340406786-s-1796340466801-6.wav",
+   "narrationDurationSec": 8.08,
+   "recordedNarrationText": "Past the rippling pond and over the grassy rise, the tortoise crept right past the snoring hare.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340466803-ch2",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 8.08,
+   "pauseAfterSec": 0.76,
+   "keyframeImage": "media/keyframe-custom-1796340406786-s-1796340466801-6.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-custom-1796340406786-s-1796340466801-6.mp4",
+   "videoDurationSec": 9,
+   "videoRenderedNarrationText": "Past the rippling pond and over the grassy rise, the tortoise crept right past the snoring hare."
+  },
+  {
+   "id": "custom-1796340406786-s-1796340466801-7",
+   "index": 7,
+   "title": "The Late Awakening",
+   "narrationText": "As golden dusk painted the sky, the hare woke with a start and sprinted with all his might.",
+   "translationText": "当金色的晚霞染红天空时，野兔猛然惊醒，拼尽全力向前狂奔。",
+   "visualPrompt": "Full-bleed 16:9 cut-paper collage bathed in a warm-dusk painted sky of glowing apricot, amber, and deep coral paper washes. Beneath the oak tree on the left, the unclothed tawny-ochre wild European hare—long black-tipped ears suddenly bolt upright and golden eyes wide open—is caught in the instant of waking from his curled sleeping posture, staring toward the distant glowing horizon.",
+   "motionPrompt": "Start: The hare jerks upright beside the tree in wide-eyed shock under the warm sunset sky. Middle: He scrambles onto his strong hind legs, spins toward the right, and bursts into frantic, low-slung articulated leaps across the darkening meadow. End: He streaks furiously across the frame toward the right edge, ears pinned flat against the amber glow.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 9,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "hare"
+   ],
+   "narrationAudio": "media/voice-custom-1796340406786-s-1796340466801-7.wav",
+   "narrationDurationSec": 7.4,
+   "recordedNarrationText": "As golden dusk painted the sky, the hare woke with a start and sprinted with all his might.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340466803-ch2",
+   "oneTakeStartSec": 8.08,
+   "oneTakeEndSec": 15.48,
+   "pauseAfterSec": 0.76,
+   "keyframeImage": "media/keyframe-custom-1796340406786-s-1796340466801-7.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-custom-1796340406786-s-1796340466801-7.mp4",
+   "videoDurationSec": 9,
+   "videoRenderedNarrationText": "As golden dusk painted the sky, the hare woke with a start and sprinted with all his might."
+  },
+  {
+   "id": "custom-1796340406786-s-1796340466801-8",
+   "index": 8,
+   "title": "Steady Wins the Day",
+   "narrationText": "Waiting beside the wise fox at the finish stone, the quiet tortoise had already won the race.",
+   "translationText": "当野兔赶到终点石旁时，稳重的乌龟早已在狐狸的见证下赢得了这场比赛。",
+   "visualPrompt": "Full-bleed 16:9 cut-paper collage under the glowing warm-dusk sky of amber and soft rose tissue paper, with a smooth mossy finish stone beside the woodland path. Just beyond the finish stone on the right, the unclothed olive-and-moss domed tortoise rests calmly on her short sturdy feet beside the unclothed russet-orange wild fox, whose white-tipped tail curves neatly. On the left path, the unclothed tawny-ochre European hare skids upright to a breathless stop.",
+   "motionPrompt": "Start: The tortoise rests calmly past the finish stone beside the fox as the hare skids to a halt on the left. Middle: The hare lowers his long black-tipped ears and hangs his head in quiet humility while the fox nods approvingly toward the tortoise. End: The tortoise blinks gently and turns a warm, peaceful gaze back toward the hare beneath the soft twilight sky.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "joyful-finale",
+   "referenceMode": "full",
+   "durationSec": 9,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "hare",
+    "tortoise",
+    "fox"
+   ],
+   "narrationAudio": "media/voice-custom-1796340406786-s-1796340466801-8.wav",
+   "narrationDurationSec": 7.51,
+   "recordedNarrationText": "Waiting beside the wise fox at the finish stone, the quiet tortoise had already won the race.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340466803-ch2",
+   "oneTakeStartSec": 15.48,
+   "oneTakeEndSec": 22.991,
+   "keyframeImage": "media/keyframe-custom-1796340406786-s-1796340466801-8.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-custom-1796340406786-s-1796340466801-8.mp4",
+   "videoDurationSec": 9,
+   "videoRenderedNarrationText": "Waiting beside the wise fox at the finish stone, the quiet tortoise had already won the race."
+  }
+ ],
+ "useSearchGrounding": true,
+ "characters": [
+  {
+   "id": "hare",
+   "name": "The Hare",
+   "role": "Fast, boastful protagonist",
+   "description": "An unclothed wild European hare with a lean, athletic build, long tall ears tipped in dark espresso-brown, golden-amber eyes, twitching whiskers, and powerful long hind legs. Covered in hand-painted tawny-ochre and mottled chestnut fur with a cream-white belly and fluffy pale tail; wears no clothing or accessories.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-hare.jpg"
+  },
+  {
+   "id": "tortoise",
+   "name": "The Tortoise",
+   "role": "Steady, determined challenger",
+   "description": "An unclothed land-dwelling tortoise with a high, rounded domed carapace painted in warm olive-brown and moss-green geometric scutes. Features wrinkled sage-olive skin, calm dark eyes, a gentle rounded beak, and four short, sturdy, blunt-clawed legs suited for slow plodding; wears no clothing or accessories.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-tortoise.jpg"
+  },
+  {
+   "id": "fox",
+   "name": "The Fox",
+   "role": "Course-setter and impartial judge",
+   "description": "An unclothed wild red fox with a slender, poised silhouette, pointed dark-backed ears, sharp amber eyes, and a long bushy tail with a crisp cream-white tip. Painted in vibrant russet-orange tissue-paper fur with a snowy-white chest ruff and dark espresso paws; wears no clothing or accessories.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-fox.jpg"
+  }
+ ],
+ "musicCues": {
+  "heroic-warm": {
+   "prompt": "Playful, curious instrumental storybook chamber music with bouncy pizzicato cello, light wooden marimba, rhythmic acoustic guitar strums, and a bright wooden flute melody celebrating energetic morning wonder, no vocals.",
+   "status": "ready",
+   "audio": "media/music-heroic-warm.mp3"
+  },
+  "somber-tense": {
+   "prompt": "Quiet, suspenseful instrumental storybook chamber music using the same acoustic guitar, muted cello sustained tones, soft wooden marimba ticking like footsteps, and hushed breathy flute notes conveying midday heat and urgent realization, no vocals.",
+   "status": "ready",
+   "audio": "media/music-somber-tense.mp3"
+  },
+  "joyful-finale": {
+   "prompt": "Warm, radiant instrumental storybook chamber resolution with soaring wooden flute, gentle harp-like acoustic guitar arpeggios, resonant cello harmonies, and cheerful marimba flourishes celebrating steady perseverance, no vocals.",
+   "status": "ready",
+   "audio": "media/music-joyful-finale.mp3"
+  }
+ },
+ "groundingSources": [
+  {
+   "title": "wikipedia.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7Lv0MPwB2eMgMb9aGUjF2VbOTLvYsVY3miZLCKKs_G18aqyztrKQElOdiULwTE_xvu6Y7T0S_g_kK-BclH2qqSaeM3SW475gA83XXCs9MnvBUiqYw4nPL8eUtMRcaFagUT7lxDkXs-f9KVv7-"
+  },
+  {
+   "title": "earliesttext.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJwwSs_7_vRSRGs74PuBe7v6kb9WAK8hdt9ma2yZ-KW3Nba6L-LL-Zq2YTa0lASgirKj2vfeROJZFz4XcLg42hPZbqdizIW7fmrHPMBUaFod--4sZZ03Xn1sxR3CBXUa9eSa8UBa4TSy0="
+  },
+  {
+   "title": "humy.ai",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1yHpJ8YFiZnJid7OQmgPW26r0x3sQMkpvLYnfmdh0o7f7yYuIlXLDyd_JqdeSLUIbGCSdPygMs9lD1hsDF5wUxzEAi7pS34ottkLG7VKjHAyZVD2KdcShDb0Hf-GstVv_qH6oaZdSERIbTGsxGWxgeku2Oqyz0DzkTA=="
+  },
+  {
+   "title": "wordpress.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0a3UHs-8gxXsUcQkTvr3BBLdvtsZJtUNW6pkUr41l2hjew0vJn2o1Edbw9Wx3bsc9qbP7B5W9qe8MP552qKcA1ySSRnWFZDJvSTQcNVW7AhQqA_3IC5fK6avKdGJ-T7cF8jYYAox02VR6CDL1dN0s1q7AsXAZG_Q0W6McHeUXUPUT1yT9Ro0REV_mHi1C_s70rwN70Gf2w-UqfDxGcJopjGJJmGjDCF671RWuYT1vXCmdjYI6zfY9xCIbHoZsfBAB86FQjxmCLhTDH7zlFUB9LH68ruiFa_nB"
+  },
+  {
+   "title": "amazingtalker.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfQSbxINd95khFMq6FmpcwZacN5WSxZUG9ONOWNYCS0UjHTP72hGBhbdpoOZWg3frjahpfWXHP89LlYqcR2XIZkhnE7DztQshaaqBCQPyCw20NcC2LaXKyKjOniRcl75utZfp7cEyiY_dYb3r4e7SI7LAJxh8nvdvrF7X0"
+  },
+  {
+   "title": "dokumen.pub",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHG6Ioiray2mZ6BcP-4YNDEzADxBs57Q4gDqVLRIjJ38ddMtHIItub-TWjH_eaeVLUvPLdbYPLpO2SHKT5p9yFZ76xj8N9qydgFWY99hMsqyu1FkPnGWbcGkG431VpLNtpHPsRgPc7HP0hcOve5PqeHRH_J2JeohzLxScWpMtdrVFuBgArWTavvPLsg4ln6WT12Bi58P9Z2nWHC"
+  },
+  {
+   "title": "earliesttext.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhWyFjYR4yrnQxLh82g1kK3kt1qU2_d6E2pZEtE92Be9hqi9bcgcdLc-_N6iTiaaraLHIMcYgrxGISSMIZKztdjIpxIoasYNXkqEXzczdxXxTErskHn8aXkvtNzO5_vi6dS35j1TVoMD8="
+  },
+  {
+   "title": "adam-mccune.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXN4uI2yGZYivDPoFsRBaZ4O2v8FoB9Ef-ugVQck3hFOKW8AQdLnbnzlUhWlE0o9ipNiclhTZzsn7rN6zj43R7JuiuaicZ7wfsF11WCNZQWeYL-q_x7Nbi89lRmIWpBpypTFcEu0cBmg7o_j-d3oVJBrOFeAXBgadaYZl7EdSExjtg"
+  },
+  {
+   "title": "mythfolklore.net",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbw3MOuh6qMMR6fHSL2sc5uii6vqHu2aDVY9Hq0LnBFRcqdECTL3-HjbG7_5xWmylgt8VaGXuYKcyvJbILYKpJ883u-ER0sElo47hJ3xBeHLRD-bZNPN0O1BpoPKVYIKIS1ByetfrCvti3"
+  },
+  {
+   "title": "talerie.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBvaNwS9hIjU4qzg1eHoXH85tKgNi04C1Siv8SLyRRDcolpqV4FARAYgwBE19W8Hgpv4kavdq9z3OAX0Bi9mS6nDEFeOdCSePpphwA3KAOp-SGTnKm5isC6Qitokt445FlkgaAGPGyrStI8ZI="
+  },
+  {
+   "title": "mythfolklore.net",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9-zc8RyZLIIA9Zd2LOVZdnpcg8W17hgINX13uCZqWrxZ9Cei9p7PHjHAcJDgvhcSJPfPevjmya0GTcSogz0eqTE7T2IX26CwlS1J73_HMFQSsReMzvKei23eeP6-XRImwI-_ydJc="
+  },
+  {
+   "title": "lingohouse.app",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4p9aEkBSzeoVOXPtvlIPgyeycRYqwkr4w-X359ds0s2qHbyg87EyOatOlHjsybfWOb6jik5M_7SUXBcbziX5f6tZCb5_g-UpKReIhFjOsSRIoV6yzEbnZ3HxpqLYVXLwf-9LQ1EvISbN1qNp8IBIj"
+  },
+  {
+   "title": "medium.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEDLj5fF377P7aViLU2v1Y0QmLC2ap_9g4B3-TwMbamFq253TS_0R41qrD0LuKr_jyqs3gSOFHvbrVCqI_fi0F09PHCiFx-QSEqJ07qeOwRDHQ-9HJyqbg8ic0dBXNMntnYQaKIgPBJDiaLkScYBm-K5NYbEj5U3p85q1WjnlJj93LAZfz4lMIpw=="
+  },
+  {
+   "title": "wordpress.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEWpxl8OhIj416xmCLE88pi77GZNWFVPPaNgS8k4FbGmzvLE74tpTGtY_pLjyNcm-tiv43g5uMb16PdCv9xVKTWvbSLIs40Amqf-yGRZ9ggyL7NpFiZfxaCDVI-bTyWDqjpgohKFjM3_Se1M29xkpxmxUt4PUMc7Z0PM3qAuXn044EjnZEy3sBBFFiteU="
+  },
+  {
+   "title": "readinginlevels.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHiQ96qNiGSwxVFEeutDVsJYCQtkC_u3Of9-rklLlrj1d_Ruy5scPnPtk1E_A5bZbeBGOdPV7XjILUNck7U5dMZMfe-CZRmdKXEaYeGYWAhaNxc-395tvVocQ=="
+  },
+  {
+   "title": "mythfolklore.net",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoUUi0VnGojhfKu6dAmQUC_sQBZBgLDF9miZjlI6V2tw8Kbv69EV_cc1S1RJTgeJBKUh7OYUAAXWhhOEYPh6LBJzMALLMPVRtT24EA4wPvIJdp_bE3Xoren2dB8K4VrLDW3zci63qj5A=="
+  },
+  {
+   "title": "textkit.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGY8fa31Gbeyj0iDf2VVfsRhTKAGLPBgEcnpQvsnu-EG36ookIXyXndpoaGxpHOwpgB5Qa7i_1BQsMiZSIDfi8pz5uJ7gtraZEyf_AUbN9Y5rRfkJi7bw2KGSPxDGbCjRxAyPtEXGExx46O8jFJ038DVSh4m647bloJQ71eI1jMspF9mBLOstvbCw=="
+  },
+  {
+   "title": "earliesttext.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiVhBW5YTbcPJ7-9Z1ctQSZ8QIGsR4IyUgxs6Du1M5tpHze_t6bSU82pwy4TypUgtGB4mI2dTopo9XsEemyAWzSlnaKFEY9m7LgkD0Kxeg_29U-Bk1gC1TSxWNl1FcrJ2XuWZ1oxF7frU="
+  },
+  {
+   "title": "lingohouse.app",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwYCHftRfDY3vdlRXQnIfwkPNXM1C11XTqLN1L2j-zFVoc5y3piXdPgSQWMho4p_GiMZNd0PvxyuYJWhmAZTx7SdGTk-i0yQChp9mVc7yxndBe0IeJuWUojQgzHL_LAbtIuG1OOTmauJ-V2r2n0kTkK8RT-9kwly3hw69L"
+  },
+  {
+   "title": "read.gov",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpTzMQObSs8lNsKenPy732IndzxvM89XWptVcso8nPL-6A8Ox7DrWRZVhcaVVAA2NNTvbzgGrSk0B-mx9XM6VRVR6dG5pTVo7-U1cwt4ixMncIjdf0"
+  }
+ ],
+ "groundingTrace": {
+  "notes": "### Canonical Source Overview\n* **Primary Source:** *Aesop’s Fables* (*Αἰσώπου Μῦθοι*), **Perry Index 226** (*Χελώνη καὶ λαγωός* / *Chelṓnē kaì lagōós*). The Chinese title *《龟兔赛跑》* (*Guī tù sàipǎo*) is a modern translation of this Aesopic fable.\n* **Earliest Classical Texts:**\n  * **Augustana Prose Recension (Chambry 352):** A four-sentence Greek prose fable with no fox and no spectators.\n  * **Greek Variant / Verse Recension (Chambry 352 variant / 353.2):** Adds the hare mocking the tortoise’s feet and the fox serving as course-setter and umpire.\n* **Major Later Benchmarks:** Jean de La Fontaine’s *Fables* VI.10 (*Le Lièvre et la Tortue*, 1668); English translations/adaptations by Samuel Croxall (1722), George Fyler Townsend (1867), Joseph Jacobs (1894), V. S. Vernon Jones (1912), and *The Aesop for Children* (1919, illustrated by Milo Winter).\n\n---\n\n### Original Classical Quotes (Greek)\n* **Opening (Chambry 352):**\n  > «Χελώνη καὶ λαγωὸς περὶ ὀξύτητος ἤριζον. Καὶ δὴ προθεσμίαν στήσαντες καὶ τόπον ἀπηλλάγησαν.»\n  > (\"A tortoise and a hare were arguing about speed. Having set a time and a place, they parted.\")\n* **Challenge & Judge (Chambry 352 variant):**\n  > «Ποδῶν χελώνης κατεγέλα λαγωός. Ἡ δὲ ἔφη· Ἐγώ σε τὸν ταχύπουν νικήσω... – Τίς δὲ τὸν τόπον ὁρίσει, ἔφη, καὶ βραβεύσει τὴν νίκην; – Ἀλώπηξ, ἔφη, ἡ δικαία καὶ σοφωτάτη.»\n  > (\"A hare laughed at a tortoise's feet. She said: 'I will beat you, swift-foot!' ... 'Who will mark out the course,' he asked, 'and award the victory?' 'The fox,' she said, 'who is just and wisest.'\")\n* **Canonical Morals (Epimythia):**\n  * **Chambry 352:** «Ὁ λόγος δηλοῖ ὅτι πολλάκις φύσιν ἀμελοῦσαν πόνος ἐνίκησεν.» (\"The story shows that often toil/effort defeats a neglectful nature.\")\n  * **Chambry 352 variant:** «Ὅτι πολλαὶ φύσεις ἀνθρώπων εὐφυεῖς εἰσιν, ἀλλ' ἐκ τῆς ῥᾳθυμίας ἀπώλοντο, ἐκ δὲ νήψεως καὶ σπουδῆς καὶ μακροθυμίας τινὲς καὶ φύσεως ἀργῆς περιεγένοντο.» (\"Many people have good natural abilities, yet are ruined by idleness; whereas through sobriety, zeal, and perseverance, some overcome even a slothful nature.\")\n\n---\n\n### Species, Anatomy, Colors & Clothing\n* **Species:**\n  * **Hare** (*λαγωός* / *lagōós*), not a domestic rabbit.\n  * **Tortoise** (*χελώνη* / *chelṓnē*; land-dwelling chelonian), not a sea turtle.\n  * **Fox** (*ἀλώπηξ* / *alṓpēx*), appearing only in the Chambry variant and later retellings.\n* **Grammatical Gender:** In Greek, *tortoise* and *fox* are feminine (\"she\") and *hare* is masculine (\"he\")—matching the draft’s pronoun usage (also preserved in Townsend’s 1867 English version).\n* **Anatomy, Colors, Clothing:**\n  * The canonical Greek texts give **no colors, no clothing, and no age** for any character.\n  * The **only anatomical detail** in the classical text is the tortoise’s **feet** (*ποδῶν*), which the hare ridicules (rendered as \"short feet\" in Townsend).\n  * Classical/Victorian illustrations (e.g., Harrison Weir 1867, Arthur Rackham 1912, Milo Winter 1919) depict natural, **unclothed** wild animals (brown/tawny European hare; brown/olive-shelled tortoise). Clothing and racing gear are modern cartoon/picture-book additions.\n\n---\n\n### Draft Inaccuracies & Non-Canonical Deviations\n1. **Unverified Setting & Scenery:** The \"green meadow at the edge of the woods,\" \"flowers,\" \"pond,\" \"hill,\" and the morning-to-sunset time arc do not appear in the Greek texts, which state only that a time and place/roadside (*παρὰ τὴν ὁδὸν*) were set. (La Fontaine VI.10 mentions a distant goal at a hill/tree, not a pond or meadow.)\n2. **Prologue Boasting:** The hare racing the wind every morning and boasting \"Nobody in the whole wide world is as fast as me!\" is a modern/children's addition (closest to Joseph Jacobs 1894, where the hare boasts before other animals). In Aesop, the story opens directly with an argument over speed or the hare mocking the tortoise’s feet.\n3. **Tortoise’s Age & Demeanor:** Describing \"her old, wise eyes\" and \"a slow, kind smile\" is non-canonical. The Greek texts give no age and depict the tortoise either laughing back (*γελῶσα*) when issuing the challenge or simply knowing her own slowness and refusing to stop.\n4. **Spectators & Finish-Line Crowd:** \"All the animals came to watch\" and \"all the animals cheered and cheered\" are modern embellishments absent from the classical Greek texts, Townsend, Vernon Jones, and Milo Winter.\n5. **The Fox’s Role & Starting Flag:** In the Greek variant and classic English versions, the fox is chosen specifically to **mark out the track, fix the goal, and act as umpire/judge**—not merely to wave a flag and shout \"ready, steady, go!\" (Racing flags are modern sporting anachronisms.)\n6. **Moment of Victory:** In the draft, the hare wakes up to see the tortoise *already crossing* the finish line. In the Greek texts (and Townsend/Vernon Jones), the tortoise **has already reached the finish line/won** (and in Townsend is already resting) by the time the hare arrives; in Milo Winter (1919), the hare wakes while the tortoise is near the goal and fails to overtake him.\n7. **Closing Quote (\"Slow and steady wins the race\"):** The Greek tortoise **never speaks at the end** and never says \"Slow and steady wins the race\". That phrase is an 18th–20th-century English proverb placed at the end as a narrator’s moral in Vernon Jones (1912) and Townsend (1867, \"Slow but steady wins the race\"), or spoken by the tortoise in Jacobs (1894, \"Plodding wins the race\"). The canonical Greek moral attributes the result to **effort/labor (*πόνος*) overcoming laziness/neglect (*ῥᾳθυμία* / *ἀμέλεια*)**.",
+  "sources": [
+   {
+    "title": "wikipedia.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7Lv0MPwB2eMgMb9aGUjF2VbOTLvYsVY3miZLCKKs_G18aqyztrKQElOdiULwTE_xvu6Y7T0S_g_kK-BclH2qqSaeM3SW475gA83XXCs9MnvBUiqYw4nPL8eUtMRcaFagUT7lxDkXs-f9KVv7-"
+   },
+   {
+    "title": "earliesttext.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJwwSs_7_vRSRGs74PuBe7v6kb9WAK8hdt9ma2yZ-KW3Nba6L-LL-Zq2YTa0lASgirKj2vfeROJZFz4XcLg42hPZbqdizIW7fmrHPMBUaFod--4sZZ03Xn1sxR3CBXUa9eSa8UBa4TSy0="
+   },
+   {
+    "title": "humy.ai",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1yHpJ8YFiZnJid7OQmgPW26r0x3sQMkpvLYnfmdh0o7f7yYuIlXLDyd_JqdeSLUIbGCSdPygMs9lD1hsDF5wUxzEAi7pS34ottkLG7VKjHAyZVD2KdcShDb0Hf-GstVv_qH6oaZdSERIbTGsxGWxgeku2Oqyz0DzkTA=="
+   },
+   {
+    "title": "wordpress.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0a3UHs-8gxXsUcQkTvr3BBLdvtsZJtUNW6pkUr41l2hjew0vJn2o1Edbw9Wx3bsc9qbP7B5W9qe8MP552qKcA1ySSRnWFZDJvSTQcNVW7AhQqA_3IC5fK6avKdGJ-T7cF8jYYAox02VR6CDL1dN0s1q7AsXAZG_Q0W6McHeUXUPUT1yT9Ro0REV_mHi1C_s70rwN70Gf2w-UqfDxGcJopjGJJmGjDCF671RWuYT1vXCmdjYI6zfY9xCIbHoZsfBAB86FQjxmCLhTDH7zlFUB9LH68ruiFa_nB"
+   },
+   {
+    "title": "amazingtalker.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfQSbxINd95khFMq6FmpcwZacN5WSxZUG9ONOWNYCS0UjHTP72hGBhbdpoOZWg3frjahpfWXHP89LlYqcR2XIZkhnE7DztQshaaqBCQPyCw20NcC2LaXKyKjOniRcl75utZfp7cEyiY_dYb3r4e7SI7LAJxh8nvdvrF7X0"
+   },
+   {
+    "title": "dokumen.pub",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHG6Ioiray2mZ6BcP-4YNDEzADxBs57Q4gDqVLRIjJ38ddMtHIItub-TWjH_eaeVLUvPLdbYPLpO2SHKT5p9yFZ76xj8N9qydgFWY99hMsqyu1FkPnGWbcGkG431VpLNtpHPsRgPc7HP0hcOve5PqeHRH_J2JeohzLxScWpMtdrVFuBgArWTavvPLsg4ln6WT12Bi58P9Z2nWHC"
+   },
+   {
+    "title": "earliesttext.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhWyFjYR4yrnQxLh82g1kK3kt1qU2_d6E2pZEtE92Be9hqi9bcgcdLc-_N6iTiaaraLHIMcYgrxGISSMIZKztdjIpxIoasYNXkqEXzczdxXxTErskHn8aXkvtNzO5_vi6dS35j1TVoMD8="
+   },
+   {
+    "title": "adam-mccune.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXN4uI2yGZYivDPoFsRBaZ4O2v8FoB9Ef-ugVQck3hFOKW8AQdLnbnzlUhWlE0o9ipNiclhTZzsn7rN6zj43R7JuiuaicZ7wfsF11WCNZQWeYL-q_x7Nbi89lRmIWpBpypTFcEu0cBmg7o_j-d3oVJBrOFeAXBgadaYZl7EdSExjtg"
+   },
+   {
+    "title": "mythfolklore.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbw3MOuh6qMMR6fHSL2sc5uii6vqHu2aDVY9Hq0LnBFRcqdECTL3-HjbG7_5xWmylgt8VaGXuYKcyvJbILYKpJ883u-ER0sElo47hJ3xBeHLRD-bZNPN0O1BpoPKVYIKIS1ByetfrCvti3"
+   },
+   {
+    "title": "talerie.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBvaNwS9hIjU4qzg1eHoXH85tKgNi04C1Siv8SLyRRDcolpqV4FARAYgwBE19W8Hgpv4kavdq9z3OAX0Bi9mS6nDEFeOdCSePpphwA3KAOp-SGTnKm5isC6Qitokt445FlkgaAGPGyrStI8ZI="
+   },
+   {
+    "title": "mythfolklore.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9-zc8RyZLIIA9Zd2LOVZdnpcg8W17hgINX13uCZqWrxZ9Cei9p7PHjHAcJDgvhcSJPfPevjmya0GTcSogz0eqTE7T2IX26CwlS1J73_HMFQSsReMzvKei23eeP6-XRImwI-_ydJc="
+   },
+   {
+    "title": "lingohouse.app",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4p9aEkBSzeoVOXPtvlIPgyeycRYqwkr4w-X359ds0s2qHbyg87EyOatOlHjsybfWOb6jik5M_7SUXBcbziX5f6tZCb5_g-UpKReIhFjOsSRIoV6yzEbnZ3HxpqLYVXLwf-9LQ1EvISbN1qNp8IBIj"
+   },
+   {
+    "title": "medium.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEDLj5fF377P7aViLU2v1Y0QmLC2ap_9g4B3-TwMbamFq253TS_0R41qrD0LuKr_jyqs3gSOFHvbrVCqI_fi0F09PHCiFx-QSEqJ07qeOwRDHQ-9HJyqbg8ic0dBXNMntnYQaKIgPBJDiaLkScYBm-K5NYbEj5U3p85q1WjnlJj93LAZfz4lMIpw=="
+   },
+   {
+    "title": "wordpress.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEWpxl8OhIj416xmCLE88pi77GZNWFVPPaNgS8k4FbGmzvLE74tpTGtY_pLjyNcm-tiv43g5uMb16PdCv9xVKTWvbSLIs40Amqf-yGRZ9ggyL7NpFiZfxaCDVI-bTyWDqjpgohKFjM3_Se1M29xkpxmxUt4PUMc7Z0PM3qAuXn044EjnZEy3sBBFFiteU="
+   },
+   {
+    "title": "readinginlevels.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHiQ96qNiGSwxVFEeutDVsJYCQtkC_u3Of9-rklLlrj1d_Ruy5scPnPtk1E_A5bZbeBGOdPV7XjILUNck7U5dMZMfe-CZRmdKXEaYeGYWAhaNxc-395tvVocQ=="
+   },
+   {
+    "title": "mythfolklore.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoUUi0VnGojhfKu6dAmQUC_sQBZBgLDF9miZjlI6V2tw8Kbv69EV_cc1S1RJTgeJBKUh7OYUAAXWhhOEYPh6LBJzMALLMPVRtT24EA4wPvIJdp_bE3Xoren2dB8K4VrLDW3zci63qj5A=="
+   },
+   {
+    "title": "textkit.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGY8fa31Gbeyj0iDf2VVfsRhTKAGLPBgEcnpQvsnu-EG36ookIXyXndpoaGxpHOwpgB5Qa7i_1BQsMiZSIDfi8pz5uJ7gtraZEyf_AUbN9Y5rRfkJi7bw2KGSPxDGbCjRxAyPtEXGExx46O8jFJ038DVSh4m647bloJQ71eI1jMspF9mBLOstvbCw=="
+   },
+   {
+    "title": "earliesttext.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiVhBW5YTbcPJ7-9Z1ctQSZ8QIGsR4IyUgxs6Du1M5tpHze_t6bSU82pwy4TypUgtGB4mI2dTopo9XsEemyAWzSlnaKFEY9m7LgkD0Kxeg_29U-Bk1gC1TSxWNl1FcrJ2XuWZ1oxF7frU="
+   },
+   {
+    "title": "lingohouse.app",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwYCHftRfDY3vdlRXQnIfwkPNXM1C11XTqLN1L2j-zFVoc5y3piXdPgSQWMho4p_GiMZNd0PvxyuYJWhmAZTx7SdGTk-i0yQChp9mVc7yxndBe0IeJuWUojQgzHL_LAbtIuG1OOTmauJ-V2r2n0kTkK8RT-9kwly3hw69L"
+   },
+   {
+    "title": "read.gov",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpTzMQObSs8lNsKenPy732IndzxvM89XWptVcso8nPL-6A8Ox7DrWRZVhcaVVAA2NNTvbzgGrSk0B-mx9XM6VRVR6dG5pTVo7-U1cwt4ixMncIjdf0"
+   }
+  ],
+  "promptBeforeGrounding": "Story Title: The Tortoise and the Hare (龟兔赛跑)\nNative Language: English\nSource Story:\nIn a green meadow at the edge of the woods, there lived a hare. He was quick, he was clever, and he was very, very proud.\n\nEvery morning he raced the wind across the grass. \"Nobody in the whole wide world,\" he boasted, \"is as fast as me!\"\n\nOne day, the hare met a tortoise plodding slowly along the path. \"Ha!\" he laughed. \"You are so slow, you will never get anywhere at all!\"\n\nThe tortoise blinked her old, wise eyes. \"Slow I may be,\" she said, \"but I will race you, if you like.\"\n\nNews of the race spread through the woods. All the animals came to watch, and the fox waved the flag: ready, steady, go!\n\nWhoosh! Off shot the hare, so fast that the flowers bent over in the wind. And off went the tortoise too: step, step, step.\n\nSoon the hare was far, far ahead. He looked back, and he could not even see the tortoise. \"I have plenty of time,\" he yawned. \"I think I'll take a little nap.\"\n\nThe sun climbed high into the sky. The hare snored, and dreamed of winning. But the tortoise kept on walking: step, step, step.\n\nPast the pond, up the hill, and right past the sleeping hare she went. Step, step, step.\n\nWhen at last the hare woke up, the sun was going down. He leapt to his feet and ran as fast as he could!\n\nBut it was too late. The tortoise was already crossing the finish line, and all the animals cheered and cheered.\n\nThe hare hung his head. And the tortoise smiled a slow, kind smile. \"Slow and steady,\" she said, \"wins the race.\"",
+  "promptAfterGrounding": "Story Title: The Tortoise and the Hare (龟兔赛跑)\nNative Language: English\nSource Story:\nIn a green meadow at the edge of the woods, there lived a hare. He was quick, he was clever, and he was very, very proud.\n\nEvery morning he raced the wind across the grass. \"Nobody in the whole wide world,\" he boasted, \"is as fast as me!\"\n\nOne day, the hare met a tortoise plodding slowly along the path. \"Ha!\" he laughed. \"You are so slow, you will never get anywhere at all!\"\n\nThe tortoise blinked her old, wise eyes. \"Slow I may be,\" she said, \"but I will race you, if you like.\"\n\nNews of the race spread through the woods. All the animals came to watch, and the fox waved the flag: ready, steady, go!\n\nWhoosh! Off shot the hare, so fast that the flowers bent over in the wind. And off went the tortoise too: step, step, step.\n\nSoon the hare was far, far ahead. He looked back, and he could not even see the tortoise. \"I have plenty of time,\" he yawned. \"I think I'll take a little nap.\"\n\nThe sun climbed high into the sky. The hare snored, and dreamed of winning. But the tortoise kept on walking: step, step, step.\n\nPast the pond, up the hill, and right past the sleeping hare she went. Step, step, step.\n\nWhen at last the hare woke up, the sun was going down. He leapt to his feet and ran as fast as he could!\n\nBut it was too late. The tortoise was already crossing the finish line, and all the animals cheered and cheered.\n\nThe hare hung his head. And the tortoise smiled a slow, kind smile. \"Slow and steady,\" she said, \"wins the race.\"\n\nVerified Canonical Fact Sheet (from Google Search):\n### Canonical Source Overview\n* **Primary Source:** *Aesop’s Fables* (*Αἰσώπου Μῦθοι*), **Perry Index 226** (*Χελώνη καὶ λαγωός* / *Chelṓnē kaì lagōós*). The Chinese title *《龟兔赛跑》* (*Guī tù sàipǎo*) is a modern translation of this Aesopic fable.\n* **Earliest Classical Texts:**\n  * **Augustana Prose Recension (Chambry 352):** A four-sentence Greek prose fable with no fox and no spectators.\n  * **Greek Variant / Verse Recension (Chambry 352 variant / 353.2):** Adds the hare mocking the tortoise’s feet and the fox serving as course-setter and umpire.\n* **Major Later Benchmarks:** Jean de La Fontaine’s *Fables* VI.10 (*Le Lièvre et la Tortue*, 1668); English translations/adaptations by Samuel Croxall (1722), George Fyler Townsend (1867), Joseph Jacobs (1894), V. S. Vernon Jones (1912), and *The Aesop for Children* (1919, illustrated by Milo Winter).\n\n---\n\n### Original Classical Quotes (Greek)\n* **Opening (Chambry 352):**\n  > «Χελώνη καὶ λαγωὸς περὶ ὀξύτητος ἤριζον. Καὶ δὴ προθεσμίαν στήσαντες καὶ τόπον ἀπηλλάγησαν.»\n  > (\"A tortoise and a hare were arguing about speed. Having set a time and a place, they parted.\")\n* **Challenge & Judge (Chambry 352 variant):**\n  > «Ποδῶν χελώνης κατεγέλα λαγωός. Ἡ δὲ ἔφη· Ἐγώ σε τὸν ταχύπουν νικήσω... – Τίς δὲ τὸν τόπον ὁρίσει, ἔφη, καὶ βραβεύσει τὴν νίκην; – Ἀλώπηξ, ἔφη, ἡ δικαία καὶ σοφωτάτη.»\n  > (\"A hare laughed at a tortoise's feet. She said: 'I will beat you, swift-foot!' ... 'Who will mark out the course,' he asked, 'and award the victory?' 'The fox,' she said, 'who is just and wisest.'\")\n* **Canonical Morals (Epimythia):**\n  * **Chambry 352:** «Ὁ λόγος δηλοῖ ὅτι πολλάκις φύσιν ἀμελοῦσαν πόνος ἐνίκησεν.» (\"The story shows that often toil/effort defeats a neglectful nature.\")\n  * **Chambry 352 variant:** «Ὅτι πολλαὶ φύσεις ἀνθρώπων εὐφυεῖς εἰσιν, ἀλλ' ἐκ τῆς ῥᾳθυμίας ἀπώλοντο, ἐκ δὲ νήψεως καὶ σπουδῆς καὶ μακροθυμίας τινὲς καὶ φύσεως ἀργῆς περιεγένοντο.» (\"Many people have good natural abilities, yet are ruined by idleness; whereas through sobriety, zeal, and perseverance, some overcome even a slothful nature.\")\n\n---\n\n### Species, Anatomy, Colors & Clothing\n* **Species:**\n  * **Hare** (*λαγωός* / *lagōós*), not a domestic rabbit.\n  * **Tortoise** (*χελώνη* / *chelṓnē*; land-dwelling chelonian), not a sea turtle.\n  * **Fox** (*ἀλώπηξ* / *alṓpēx*), appearing only in the Chambry variant and later retellings.\n* **Grammatical Gender:** In Greek, *tortoise* and *fox* are feminine (\"she\") and *hare* is masculine (\"he\")—matching the draft’s pronoun usage (also preserved in Townsend’s 1867 English version).\n* **Anatomy, Colors, Clothing:**\n  * The canonical Greek texts give **no colors, no clothing, and no age** for any character.\n  * The **only anatomical detail** in the classical text is the tortoise’s **feet** (*ποδῶν*), which the hare ridicules (rendered as \"short feet\" in Townsend).\n  * Classical/Victorian illustrations (e.g., Harrison Weir 1867, Arthur Rackham 1912, Milo Winter 1919) depict natural, **unclothed** wild animals (brown/tawny European hare; brown/olive-shelled tortoise). Clothing and racing gear are modern cartoon/picture-book additions.\n\n---\n\n### Draft Inaccuracies & Non-Canonical Deviations\n1. **Unverified Setting & Scenery:** The \"green meadow at the edge of the woods,\" \"flowers,\" \"pond,\" \"hill,\" and the morning-to-sunset time arc do not appear in the Greek texts, which state only that a time and place/roadside (*παρὰ τὴν ὁδὸν*) were set. (La Fontaine VI.10 mentions a distant goal at a hill/tree, not a pond or meadow.)\n2. **Prologue Boasting:** The hare racing the wind every morning and boasting \"Nobody in the whole wide world is as fast as me!\" is a modern/children's addition (closest to Joseph Jacobs 1894, where the hare boasts before other animals). In Aesop, the story opens directly with an argument over speed or the hare mocking the tortoise’s feet.\n3. **Tortoise’s Age & Demeanor:** Describing \"her old, wise eyes\" and \"a slow, kind smile\" is non-canonical. The Greek texts give no age and depict the tortoise either laughing back (*γελῶσα*) when issuing the challenge or simply knowing her own slowness and refusing to stop.\n4. **Spectators & Finish-Line Crowd:** \"All the animals came to watch\" and \"all the animals cheered and cheered\" are modern embellishments absent from the classical Greek texts, Townsend, Vernon Jones, and Milo Winter.\n5. **The Fox’s Role & Starting Flag:** In the Greek variant and classic English versions, the fox is chosen specifically to **mark out the track, fix the goal, and act as umpire/judge**—not merely to wave a flag and shout \"ready, steady, go!\" (Racing flags are modern sporting anachronisms.)\n6. **Moment of Victory:** In the draft, the hare wakes up to see the tortoise *already crossing* the finish line. In the Greek texts (and Townsend/Vernon Jones), the tortoise **has already reached the finish line/won** (and in Townsend is already resting) by the time the hare arrives; in Milo Winter (1919), the hare wakes while the tortoise is near the goal and fails to overtake him.\n7. **Closing Quote (\"Slow and steady wins the race\"):** The Greek tortoise **never speaks at the end** and never says \"Slow and steady wins the race\". That phrase is an 18th–20th-century English proverb placed at the end as a narrator’s moral in Vernon Jones (1912) and Townsend (1867, \"Slow but steady wins the race\"), or spoken by the tortoise in Jacobs (1894, \"Plodding wins the race\"). The canonical Greek moral attributes the result to **effort/labor (*πόνος*) overcoming laziness/neglect (*ῥᾳθυμία* / *ἀμέλεια*)**.",
+  "characterBibleBefore": "Characters constructed from bold, overlapping hand-painted acrylic tissue-paper cutouts with visible brush grain, sponge mottling, and crisp scissor-cut paper silhouettes.",
+  "characterBibleAfter": "The cast consists strictly of unclothed wild woodland animals rendered in layered, hand-painted acrylic tissue-paper collage with crisp scissor-cut edges. The Hare is a lean European hare with long black-tipped ears, tawny-chestnut mottled fur, cream belly, and strong hind legs. The Tortoise is a land-dwelling chelonian with a high olive-and-moss patterned domed shell, sage-olive wrinkled skin, and short sturdy clawed feet. The Fox is a slender russet-orange wild fox with pointed ears, a white chest ruff, dark paws, and a white-tipped bushy tail.",
+  "generatedAt": 1796340466801
+ },
+ "storyboardRaw": {
+  "characterBible": "The cast consists strictly of unclothed wild woodland animals rendered in layered, hand-painted acrylic tissue-paper collage with crisp scissor-cut edges. The Hare is a lean European hare with long black-tipped ears, tawny-chestnut mottled fur, cream belly, and strong hind legs. The Tortoise is a land-dwelling chelonian with a high olive-and-moss patterned domed shell, sage-olive wrinkled skin, and short sturdy clawed feet. The Fox is a slender russet-orange wild fox with pointed ears, a white chest ruff, dark paws, and a white-tipped bushy tail.",
+  "styleNotes": "Full-bleed edge-to-edge 16:9 picture-book collage in the spirit of Eric Carle, built from layered translucent tissue papers textured with dry-brush acrylic strokes, stippled sponges, and visible paper grain. Rolling sunlit meadows, scalloped woodland tree crowns, rippled cobalt pond paper, and winding dirt paths feature crisp hand-cut edges and soft layered paper shadows, shifting seamlessly from bright morning cream-and-sky paper to golden-amber sunset washes.",
+  "musicPrompt": "A gentle 30-second instrumental storybook chamber piece featuring plucked acoustic guitar, warm wooden marimba, pizzicato cello, and airy woodwind flute melodies, evoking playful woodland curiosity and timeless fable warmth with no vocals.",
+  "musicCuePrompts": {
+   "heroicWarm": "Playful, curious instrumental storybook chamber music with bouncy pizzicato cello, light wooden marimba, rhythmic acoustic guitar strums, and a bright wooden flute melody celebrating energetic morning wonder, no vocals.",
+   "somberTense": "Quiet, suspenseful instrumental storybook chamber music using the same acoustic guitar, muted cello sustained tones, soft wooden marimba ticking like footsteps, and hushed breathy flute notes conveying midday heat and urgent realization, no vocals.",
+   "joyfulFinale": "Warm, radiant instrumental storybook chamber resolution with soaring wooden flute, gentle harp-like acoustic guitar arpeggios, resonant cello harmonies, and cheerful marimba flourishes celebrating steady perseverance, no vocals."
+  },
+  "palette": [
+   {
+    "name": "Meadow Moss",
+    "hex": "#6E9A44",
+    "usage": "Layered tissue-paper grasses, hillside slopes, and tortoise shell accents"
+   },
+   {
+    "name": "Tawny Ochre",
+    "hex": "#C98541",
+    "usage": "European hare fur, sun-warmed dirt path, and late afternoon glow"
+   },
+   {
+    "name": "Olive Carapace",
+    "hex": "#6B5E3A",
+    "usage": "Tortoise domed shell plates, tree bark, and shadowed earth"
+   },
+   {
+    "name": "Russet Fox",
+    "hex": "#D45B2A",
+    "usage": "Fox coat, wildflowers, and warm sunset horizon washes"
+   },
+   {
+    "name": "Sunlit Sky",
+    "hex": "#CFE6EE",
+    "usage": "Morning sky backdrop, bright clouds, and cool pond reflections"
+   }
+  ],
+  "characters": [
+   {
+    "id": "hare",
+    "name": "The Hare",
+    "role": "Fast, boastful protagonist",
+    "description": "An unclothed wild European hare with a lean, athletic build, long tall ears tipped in dark espresso-brown, golden-amber eyes, twitching whiskers, and powerful long hind legs. Covered in hand-painted tawny-ochre and mottled chestnut fur with a cream-white belly and fluffy pale tail; wears no clothing or accessories."
+   },
+   {
+    "id": "tortoise",
+    "name": "The Tortoise",
+    "role": "Steady, determined challenger",
+    "description": "An unclothed land-dwelling tortoise with a high, rounded domed carapace painted in warm olive-brown and moss-green geometric scutes. Features wrinkled sage-olive skin, calm dark eyes, a gentle rounded beak, and four short, sturdy, blunt-clawed legs suited for slow plodding; wears no clothing or accessories."
+   },
+   {
+    "id": "fox",
+    "name": "The Fox",
+    "role": "Course-setter and impartial judge",
+    "description": "An unclothed wild red fox with a slender, poised silhouette, pointed dark-backed ears, sharp amber eyes, and a long bushy tail with a crisp cream-white tip. Painted in vibrant russet-orange tissue-paper fur with a snowy-white chest ruff and dark espresso paws; wears no clothing or accessories."
+   }
+  ],
+  "groundingNotes": "### Canonical Source Overview\n* **Primary Source:** *Aesop’s Fables* (*Αἰσώπου Μῦθοι*), **Perry Index 226** (*Χελώνη καὶ λαγωός* / *Chelṓnē kaì lagōós*). The Chinese title *《龟兔赛跑》* (*Guī tù sàipǎo*) is a modern translation of this Aesopic fable.\n* **Earliest Classical Texts:**\n  * **Augustana Prose Recension (Chambry 352):** A four-sentence Greek prose fable with no fox and no spectators.\n  * **Greek Variant / Verse Recension (Chambry 352 variant / 353.2):** Adds the hare mocking the tortoise’s feet and the fox serving as course-setter and umpire.\n* **Major Later Benchmarks:** Jean de La Fontaine’s *Fables* VI.10 (*Le Lièvre et la Tortue*, 1668); English translations/adaptations by Samuel Croxall (1722), George Fyler Townsend (1867), Joseph Jacobs (1894), V. S. Vernon Jones (1912), and *The Aesop for Children* (1919, illustrated by Milo Winter).\n\n---\n\n### Original Classical Quotes (Greek)\n* **Opening (Chambry 352):**\n  > «Χελώνη καὶ λαγωὸς περὶ ὀξύτητος ἤριζον. Καὶ δὴ προθεσμίαν στήσαντες καὶ τόπον ἀπηλλάγησαν.»\n  > (\"A tortoise and a hare were arguing about speed. Having set a time and a place, they parted.\")\n* **Challenge & Judge (Chambry 352 variant):**\n  > «Ποδῶν χελώνης κατεγέλα λαγωός. Ἡ δὲ ἔφη· Ἐγώ σε τὸν ταχύπουν νικήσω... – Τίς δὲ τὸν τόπον ὁρίσει, ἔφη, καὶ βραβεύσει τὴν νίκην; – Ἀλώπηξ, ἔφη, ἡ δικαία καὶ σοφωτάτη.»\n  > (\"A hare laughed at a tortoise's feet. She said: 'I will beat you, swift-foot!' ... 'Who will mark out the course,' he asked, 'and award the victory?' 'The fox,' she said, 'who is just and wisest.'\")\n* **Canonical Morals (Epimythia):**\n  * **Chambry 352:** «Ὁ λόγος δηλοῖ ὅτι πολλάκις φύσιν ἀμελοῦσαν πόνος ἐνίκησεν.» (\"The story shows that often toil/effort defeats a neglectful nature.\")\n  * **Chambry 352 variant:** «Ὅτι πολλαὶ φύσεις ἀνθρώπων εὐφυεῖς εἰσιν, ἀλλ' ἐκ τῆς ῥᾳθυμίας ἀπώλοντο, ἐκ δὲ νήψεως καὶ σπουδῆς καὶ μακροθυμίας τινὲς καὶ φύσεως ἀργῆς περιεγένοντο.» (\"Many people have good natural abilities, yet are ruined by idleness; whereas through sobriety, zeal, and perseverance, some overcome even a slothful nature.\")\n\n---\n\n### Species, Anatomy, Colors & Clothing\n* **Species:**\n  * **Hare** (*λαγωός* / *lagōós*), not a domestic rabbit.\n  * **Tortoise** (*χελώνη* / *chelṓnē*; land-dwelling chelonian), not a sea turtle.\n  * **Fox** (*ἀλώπηξ* / *alṓpēx*), appearing only in the Chambry variant and later retellings.\n* **Grammatical Gender:** In Greek, *tortoise* and *fox* are feminine (\"she\") and *hare* is masculine (\"he\")—matching the draft’s pronoun usage (also preserved in Townsend’s 1867 English version).\n* **Anatomy, Colors, Clothing:**\n  * The canonical Greek texts give **no colors, no clothing, and no age** for any character.\n  * The **only anatomical detail** in the classical text is the tortoise’s **feet** (*ποδῶν*), which the hare ridicules (rendered as \"short feet\" in Townsend).\n  * Classical/Victorian illustrations (e.g., Harrison Weir 1867, Arthur Rackham 1912, Milo Winter 1919) depict natural, **unclothed** wild animals (brown/tawny European hare; brown/olive-shelled tortoise). Clothing and racing gear are modern cartoon/picture-book additions.\n\n---\n\n### Draft Inaccuracies & Non-Canonical Deviations\n1. **Unverified Setting & Scenery:** The \"green meadow at the edge of the woods,\" \"flowers,\" \"pond,\" \"hill,\" and the morning-to-sunset time arc do not appear in the Greek texts, which state only that a time and place/roadside (*παρὰ τὴν ὁδὸν*) were set. (La Fontaine VI.10 mentions a distant goal at a hill/tree, not a pond or meadow.)\n2. **Prologue Boasting:** The hare racing the wind every morning and boasting \"Nobody in the whole wide world is as fast as me!\" is a modern/children's addition (closest to Joseph Jacobs 1894, where the hare boasts before other animals). In Aesop, the story opens directly with an argument over speed or the hare mocking the tortoise’s feet.\n3. **Tortoise’s Age & Demeanor:** Describing \"her old, wise eyes\" and \"a slow, kind smile\" is non-canonical. The Greek texts give no age and depict the tortoise either laughing back (*γελῶσα*) when issuing the challenge or simply knowing her own slowness and refusing to stop.\n4. **Spectators & Finish-Line Crowd:** \"All the animals came to watch\" and \"all the animals cheered and cheered\" are modern embellishments absent from the classical Greek texts, Townsend, Vernon Jones, and Milo Winter.\n5. **The Fox’s Role & Starting Flag:** In the Greek variant and classic English versions, the fox is chosen specifically to **mark out the track, fix the goal, and act as umpire/judge**—not merely to wave a flag and shout \"ready, steady, go!\" (Racing flags are modern sporting anachronisms.)\n6. **Moment of Victory:** In the draft, the hare wakes up to see the tortoise *already crossing* the finish line. In the Greek texts (and Townsend/Vernon Jones), the tortoise **has already reached the finish line/won** (and in Townsend is already resting) by the time the hare arrives; in Milo Winter (1919), the hare wakes while the tortoise is near the goal and fails to overtake him.\n7. **Closing Quote (\"Slow and steady wins the race\"):** The Greek tortoise **never speaks at the end** and never says \"Slow and steady wins the race\". That phrase is an 18th–20th-century English proverb placed at the end as a narrator’s moral in Vernon Jones (1912) and Townsend (1867, \"Slow but steady wins the race\"), or spoken by the tortoise in Jacobs (1894, \"Plodding wins the race\"). The canonical Greek moral attributes the result to **effort/labor (*πόνος*) overcoming laziness/neglect (*ῥᾳθυμία* / *ἀμέλεια*)**.",
+  "groundingSources": [
+   {
+    "title": "wikipedia.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7Lv0MPwB2eMgMb9aGUjF2VbOTLvYsVY3miZLCKKs_G18aqyztrKQElOdiULwTE_xvu6Y7T0S_g_kK-BclH2qqSaeM3SW475gA83XXCs9MnvBUiqYw4nPL8eUtMRcaFagUT7lxDkXs-f9KVv7-"
+   },
+   {
+    "title": "earliesttext.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJwwSs_7_vRSRGs74PuBe7v6kb9WAK8hdt9ma2yZ-KW3Nba6L-LL-Zq2YTa0lASgirKj2vfeROJZFz4XcLg42hPZbqdizIW7fmrHPMBUaFod--4sZZ03Xn1sxR3CBXUa9eSa8UBa4TSy0="
+   },
+   {
+    "title": "humy.ai",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1yHpJ8YFiZnJid7OQmgPW26r0x3sQMkpvLYnfmdh0o7f7yYuIlXLDyd_JqdeSLUIbGCSdPygMs9lD1hsDF5wUxzEAi7pS34ottkLG7VKjHAyZVD2KdcShDb0Hf-GstVv_qH6oaZdSERIbTGsxGWxgeku2Oqyz0DzkTA=="
+   },
+   {
+    "title": "wordpress.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0a3UHs-8gxXsUcQkTvr3BBLdvtsZJtUNW6pkUr41l2hjew0vJn2o1Edbw9Wx3bsc9qbP7B5W9qe8MP552qKcA1ySSRnWFZDJvSTQcNVW7AhQqA_3IC5fK6avKdGJ-T7cF8jYYAox02VR6CDL1dN0s1q7AsXAZG_Q0W6McHeUXUPUT1yT9Ro0REV_mHi1C_s70rwN70Gf2w-UqfDxGcJopjGJJmGjDCF671RWuYT1vXCmdjYI6zfY9xCIbHoZsfBAB86FQjxmCLhTDH7zlFUB9LH68ruiFa_nB"
+   },
+   {
+    "title": "amazingtalker.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfQSbxINd95khFMq6FmpcwZacN5WSxZUG9ONOWNYCS0UjHTP72hGBhbdpoOZWg3frjahpfWXHP89LlYqcR2XIZkhnE7DztQshaaqBCQPyCw20NcC2LaXKyKjOniRcl75utZfp7cEyiY_dYb3r4e7SI7LAJxh8nvdvrF7X0"
+   },
+   {
+    "title": "dokumen.pub",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHG6Ioiray2mZ6BcP-4YNDEzADxBs57Q4gDqVLRIjJ38ddMtHIItub-TWjH_eaeVLUvPLdbYPLpO2SHKT5p9yFZ76xj8N9qydgFWY99hMsqyu1FkPnGWbcGkG431VpLNtpHPsRgPc7HP0hcOve5PqeHRH_J2JeohzLxScWpMtdrVFuBgArWTavvPLsg4ln6WT12Bi58P9Z2nWHC"
+   },
+   {
+    "title": "earliesttext.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhWyFjYR4yrnQxLh82g1kK3kt1qU2_d6E2pZEtE92Be9hqi9bcgcdLc-_N6iTiaaraLHIMcYgrxGISSMIZKztdjIpxIoasYNXkqEXzczdxXxTErskHn8aXkvtNzO5_vi6dS35j1TVoMD8="
+   },
+   {
+    "title": "adam-mccune.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXN4uI2yGZYivDPoFsRBaZ4O2v8FoB9Ef-ugVQck3hFOKW8AQdLnbnzlUhWlE0o9ipNiclhTZzsn7rN6zj43R7JuiuaicZ7wfsF11WCNZQWeYL-q_x7Nbi89lRmIWpBpypTFcEu0cBmg7o_j-d3oVJBrOFeAXBgadaYZl7EdSExjtg"
+   },
+   {
+    "title": "mythfolklore.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbw3MOuh6qMMR6fHSL2sc5uii6vqHu2aDVY9Hq0LnBFRcqdECTL3-HjbG7_5xWmylgt8VaGXuYKcyvJbILYKpJ883u-ER0sElo47hJ3xBeHLRD-bZNPN0O1BpoPKVYIKIS1ByetfrCvti3"
+   },
+   {
+    "title": "talerie.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBvaNwS9hIjU4qzg1eHoXH85tKgNi04C1Siv8SLyRRDcolpqV4FARAYgwBE19W8Hgpv4kavdq9z3OAX0Bi9mS6nDEFeOdCSePpphwA3KAOp-SGTnKm5isC6Qitokt445FlkgaAGPGyrStI8ZI="
+   },
+   {
+    "title": "mythfolklore.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9-zc8RyZLIIA9Zd2LOVZdnpcg8W17hgINX13uCZqWrxZ9Cei9p7PHjHAcJDgvhcSJPfPevjmya0GTcSogz0eqTE7T2IX26CwlS1J73_HMFQSsReMzvKei23eeP6-XRImwI-_ydJc="
+   },
+   {
+    "title": "lingohouse.app",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF4p9aEkBSzeoVOXPtvlIPgyeycRYqwkr4w-X359ds0s2qHbyg87EyOatOlHjsybfWOb6jik5M_7SUXBcbziX5f6tZCb5_g-UpKReIhFjOsSRIoV6yzEbnZ3HxpqLYVXLwf-9LQ1EvISbN1qNp8IBIj"
+   },
+   {
+    "title": "medium.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGEDLj5fF377P7aViLU2v1Y0QmLC2ap_9g4B3-TwMbamFq253TS_0R41qrD0LuKr_jyqs3gSOFHvbrVCqI_fi0F09PHCiFx-QSEqJ07qeOwRDHQ-9HJyqbg8ic0dBXNMntnYQaKIgPBJDiaLkScYBm-K5NYbEj5U3p85q1WjnlJj93LAZfz4lMIpw=="
+   },
+   {
+    "title": "wordpress.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEWpxl8OhIj416xmCLE88pi77GZNWFVPPaNgS8k4FbGmzvLE74tpTGtY_pLjyNcm-tiv43g5uMb16PdCv9xVKTWvbSLIs40Amqf-yGRZ9ggyL7NpFiZfxaCDVI-bTyWDqjpgohKFjM3_Se1M29xkpxmxUt4PUMc7Z0PM3qAuXn044EjnZEy3sBBFFiteU="
+   },
+   {
+    "title": "readinginlevels.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHiQ96qNiGSwxVFEeutDVsJYCQtkC_u3Of9-rklLlrj1d_Ruy5scPnPtk1E_A5bZbeBGOdPV7XjILUNck7U5dMZMfe-CZRmdKXEaYeGYWAhaNxc-395tvVocQ=="
+   },
+   {
+    "title": "mythfolklore.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoUUi0VnGojhfKu6dAmQUC_sQBZBgLDF9miZjlI6V2tw8Kbv69EV_cc1S1RJTgeJBKUh7OYUAAXWhhOEYPh6LBJzMALLMPVRtT24EA4wPvIJdp_bE3Xoren2dB8K4VrLDW3zci63qj5A=="
+   },
+   {
+    "title": "textkit.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGY8fa31Gbeyj0iDf2VVfsRhTKAGLPBgEcnpQvsnu-EG36ookIXyXndpoaGxpHOwpgB5Qa7i_1BQsMiZSIDfi8pz5uJ7gtraZEyf_AUbN9Y5rRfkJi7bw2KGSPxDGbCjRxAyPtEXGExx46O8jFJ038DVSh4m647bloJQ71eI1jMspF9mBLOstvbCw=="
+   },
+   {
+    "title": "earliesttext.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEiVhBW5YTbcPJ7-9Z1ctQSZ8QIGsR4IyUgxs6Du1M5tpHze_t6bSU82pwy4TypUgtGB4mI2dTopo9XsEemyAWzSlnaKFEY9m7LgkD0Kxeg_29U-Bk1gC1TSxWNl1FcrJ2XuWZ1oxF7frU="
+   },
+   {
+    "title": "lingohouse.app",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwYCHftRfDY3vdlRXQnIfwkPNXM1C11XTqLN1L2j-zFVoc5y3piXdPgSQWMho4p_GiMZNd0PvxyuYJWhmAZTx7SdGTk-i0yQChp9mVc7yxndBe0IeJuWUojQgzHL_LAbtIuG1OOTmauJ-V2r2n0kTkK8RT-9kwly3hw69L"
+   },
+   {
+    "title": "read.gov",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpTzMQObSs8lNsKenPy732IndzxvM89XWptVcso8nPL-6A8Ox7DrWRZVhcaVVAA2NNTvbzgGrSk0B-mx9XM6VRVR6dG5pTVo7-U1cwt4ixMncIjdf0"
+   }
+  ],
+  "promptBeforeGrounding": "Story Title: The Tortoise and the Hare (龟兔赛跑)\nNative Language: English\nSource Story:\nIn a green meadow at the edge of the woods, there lived a hare. He was quick, he was clever, and he was very, very proud.\n\nEvery morning he raced the wind across the grass. \"Nobody in the whole wide world,\" he boasted, \"is as fast as me!\"\n\nOne day, the hare met a tortoise plodding slowly along the path. \"Ha!\" he laughed. \"You are so slow, you will never get anywhere at all!\"\n\nThe tortoise blinked her old, wise eyes. \"Slow I may be,\" she said, \"but I will race you, if you like.\"\n\nNews of the race spread through the woods. All the animals came to watch, and the fox waved the flag: ready, steady, go!\n\nWhoosh! Off shot the hare, so fast that the flowers bent over in the wind. And off went the tortoise too: step, step, step.\n\nSoon the hare was far, far ahead. He looked back, and he could not even see the tortoise. \"I have plenty of time,\" he yawned. \"I think I'll take a little nap.\"\n\nThe sun climbed high into the sky. The hare snored, and dreamed of winning. But the tortoise kept on walking: step, step, step.\n\nPast the pond, up the hill, and right past the sleeping hare she went. Step, step, step.\n\nWhen at last the hare woke up, the sun was going down. He leapt to his feet and ran as fast as he could!\n\nBut it was too late. The tortoise was already crossing the finish line, and all the animals cheered and cheered.\n\nThe hare hung his head. And the tortoise smiled a slow, kind smile. \"Slow and steady,\" she said, \"wins the race.\"",
+  "promptAfterGrounding": "Story Title: The Tortoise and the Hare (龟兔赛跑)\nNative Language: English\nSource Story:\nIn a green meadow at the edge of the woods, there lived a hare. He was quick, he was clever, and he was very, very proud.\n\nEvery morning he raced the wind across the grass. \"Nobody in the whole wide world,\" he boasted, \"is as fast as me!\"\n\nOne day, the hare met a tortoise plodding slowly along the path. \"Ha!\" he laughed. \"You are so slow, you will never get anywhere at all!\"\n\nThe tortoise blinked her old, wise eyes. \"Slow I may be,\" she said, \"but I will race you, if you like.\"\n\nNews of the race spread through the woods. All the animals came to watch, and the fox waved the flag: ready, steady, go!\n\nWhoosh! Off shot the hare, so fast that the flowers bent over in the wind. And off went the tortoise too: step, step, step.\n\nSoon the hare was far, far ahead. He looked back, and he could not even see the tortoise. \"I have plenty of time,\" he yawned. \"I think I'll take a little nap.\"\n\nThe sun climbed high into the sky. The hare snored, and dreamed of winning. But the tortoise kept on walking: step, step, step.\n\nPast the pond, up the hill, and right past the sleeping hare she went. Step, step, step.\n\nWhen at last the hare woke up, the sun was going down. He leapt to his feet and ran as fast as he could!\n\nBut it was too late. The tortoise was already crossing the finish line, and all the animals cheered and cheered.\n\nThe hare hung his head. And the tortoise smiled a slow, kind smile. \"Slow and steady,\" she said, \"wins the race.\"\n\nVerified Canonical Fact Sheet (from Google Search):\n### Canonical Source Overview\n* **Primary Source:** *Aesop’s Fables* (*Αἰσώπου Μῦθοι*), **Perry Index 226** (*Χελώνη καὶ λαγωός* / *Chelṓnē kaì lagōós*). The Chinese title *《龟兔赛跑》* (*Guī tù sàipǎo*) is a modern translation of this Aesopic fable.\n* **Earliest Classical Texts:**\n  * **Augustana Prose Recension (Chambry 352):** A four-sentence Greek prose fable with no fox and no spectators.\n  * **Greek Variant / Verse Recension (Chambry 352 variant / 353.2):** Adds the hare mocking the tortoise’s feet and the fox serving as course-setter and umpire.\n* **Major Later Benchmarks:** Jean de La Fontaine’s *Fables* VI.10 (*Le Lièvre et la Tortue*, 1668); English translations/adaptations by Samuel Croxall (1722), George Fyler Townsend (1867), Joseph Jacobs (1894), V. S. Vernon Jones (1912), and *The Aesop for Children* (1919, illustrated by Milo Winter).\n\n---\n\n### Original Classical Quotes (Greek)\n* **Opening (Chambry 352):**\n  > «Χελώνη καὶ λαγωὸς περὶ ὀξύτητος ἤριζον. Καὶ δὴ προθεσμίαν στήσαντες καὶ τόπον ἀπηλλάγησαν.»\n  > (\"A tortoise and a hare were arguing about speed. Having set a time and a place, they parted.\")\n* **Challenge & Judge (Chambry 352 variant):**\n  > «Ποδῶν χελώνης κατεγέλα λαγωός. Ἡ δὲ ἔφη· Ἐγώ σε τὸν ταχύπουν νικήσω... – Τίς δὲ τὸν τόπον ὁρίσει, ἔφη, καὶ βραβεύσει τὴν νίκην; – Ἀλώπηξ, ἔφη, ἡ δικαία καὶ σοφωτάτη.»\n  > (\"A hare laughed at a tortoise's feet. She said: 'I will beat you, swift-foot!' ... 'Who will mark out the course,' he asked, 'and award the victory?' 'The fox,' she said, 'who is just and wisest.'\")\n* **Canonical Morals (Epimythia):**\n  * **Chambry 352:** «Ὁ λόγος δηλοῖ ὅτι πολλάκις φύσιν ἀμελοῦσαν πόνος ἐνίκησεν.» (\"The story shows that often toil/effort defeats a neglectful nature.\")\n  * **Chambry 352 variant:** «Ὅτι πολλαὶ φύσεις ἀνθρώπων εὐφυεῖς εἰσιν, ἀλλ' ἐκ τῆς ῥᾳθυμίας ἀπώλοντο, ἐκ δὲ νήψεως καὶ σπουδῆς καὶ μακροθυμίας τινὲς καὶ φύσεως ἀργῆς περιεγένοντο.» (\"Many people have good natural abilities, yet are ruined by idleness; whereas through sobriety, zeal, and perseverance, some overcome even a slothful nature.\")\n\n---\n\n### Species, Anatomy, Colors & Clothing\n* **Species:**\n  * **Hare** (*λαγωός* / *lagōós*), not a domestic rabbit.\n  * **Tortoise** (*χελώνη* / *chelṓnē*; land-dwelling chelonian), not a sea turtle.\n  * **Fox** (*ἀλώπηξ* / *alṓpēx*), appearing only in the Chambry variant and later retellings.\n* **Grammatical Gender:** In Greek, *tortoise* and *fox* are feminine (\"she\") and *hare* is masculine (\"he\")—matching the draft’s pronoun usage (also preserved in Townsend’s 1867 English version).\n* **Anatomy, Colors, Clothing:**\n  * The canonical Greek texts give **no colors, no clothing, and no age** for any character.\n  * The **only anatomical detail** in the classical text is the tortoise’s **feet** (*ποδῶν*), which the hare ridicules (rendered as \"short feet\" in Townsend).\n  * Classical/Victorian illustrations (e.g., Harrison Weir 1867, Arthur Rackham 1912, Milo Winter 1919) depict natural, **unclothed** wild animals (brown/tawny European hare; brown/olive-shelled tortoise). Clothing and racing gear are modern cartoon/picture-book additions.\n\n---\n\n### Draft Inaccuracies & Non-Canonical Deviations\n1. **Unverified Setting & Scenery:** The \"green meadow at the edge of the woods,\" \"flowers,\" \"pond,\" \"hill,\" and the morning-to-sunset time arc do not appear in the Greek texts, which state only that a time and place/roadside (*παρὰ τὴν ὁδὸν*) were set. (La Fontaine VI.10 mentions a distant goal at a hill/tree, not a pond or meadow.)\n2. **Prologue Boasting:** The hare racing the wind every morning and boasting \"Nobody in the whole wide world is as fast as me!\" is a modern/children's addition (closest to Joseph Jacobs 1894, where the hare boasts before other animals). In Aesop, the story opens directly with an argument over speed or the hare mocking the tortoise’s feet.\n3. **Tortoise’s Age & Demeanor:** Describing \"her old, wise eyes\" and \"a slow, kind smile\" is non-canonical. The Greek texts give no age and depict the tortoise either laughing back (*γελῶσα*) when issuing the challenge or simply knowing her own slowness and refusing to stop.\n4. **Spectators & Finish-Line Crowd:** \"All the animals came to watch\" and \"all the animals cheered and cheered\" are modern embellishments absent from the classical Greek texts, Townsend, Vernon Jones, and Milo Winter.\n5. **The Fox’s Role & Starting Flag:** In the Greek variant and classic English versions, the fox is chosen specifically to **mark out the track, fix the goal, and act as umpire/judge**—not merely to wave a flag and shout \"ready, steady, go!\" (Racing flags are modern sporting anachronisms.)\n6. **Moment of Victory:** In the draft, the hare wakes up to see the tortoise *already crossing* the finish line. In the Greek texts (and Townsend/Vernon Jones), the tortoise **has already reached the finish line/won** (and in Townsend is already resting) by the time the hare arrives; in Milo Winter (1919), the hare wakes while the tortoise is near the goal and fails to overtake him.\n7. **Closing Quote (\"Slow and steady wins the race\"):** The Greek tortoise **never speaks at the end** and never says \"Slow and steady wins the race\". That phrase is an 18th–20th-century English proverb placed at the end as a narrator’s moral in Vernon Jones (1912) and Townsend (1867, \"Slow but steady wins the race\"), or spoken by the tortoise in Jacobs (1894, \"Plodding wins the race\"). The canonical Greek moral attributes the result to **effort/labor (*πόνος*) overcoming laziness/neglect (*ῥᾳθυμία* / *ἀμέλεια*)**."
+ },
+ "masterNarrationTracks": {
+  "onetake-1796340466803-ch1": "media/master-onetake-1796340466803-ch1.wav",
+  "onetake-1796340466803-ch2": "media/master-onetake-1796340466803-ch2.wav"
+ },
+ "referenceSheetImage": "media/sheet-hare.jpg",
+ "musicAudio": "media/music-heroic-warm.mp3"
+}
