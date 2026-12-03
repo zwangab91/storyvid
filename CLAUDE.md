@@ -22,6 +22,8 @@ python -m storyvid.assets paperwing/runs/pw_tortoise.json --out /tmp/x --dry-run
 python -m paperwing status <project dir>         # beats, voices, sheets, keyframes, clips, cues, errors
 PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir> --webm film.webm --mp4 film.mp4
 python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
+python -m paperwing studio --projects <dirs>      # web app: every stage + knobs, http://127.0.0.1:8765
+python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-only copy for sharing
 ```
 
 Paid generation runs only in GitHub Actions, never from the sandbox (it cannot reach Gemini; the key is the repo

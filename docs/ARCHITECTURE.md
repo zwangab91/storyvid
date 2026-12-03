@@ -385,6 +385,29 @@ The port's Nov 30 and Dec 3 runs kept the pilot's five-beat storyboard (Kuafu in
 different, ungrounded design). That storyboard, not the image or video requests, is most of the difference in
 identity and look between the two films.
 
+**The studio web app (`paperwing/webapp/`).** `python -m paperwing studio --projects <folders>` serves Paperwing's
+stage-by-stage view of any project folders on `http://127.0.0.1:8765`. It has the same rail as Paperwing: Story &
+Beats, Voiceover, Collage Style, Scene Keyframes, AI Animation, Music Cues and Screening & Mix, plus a Drift check view
+and Auto Produce. Each view shows what the stage made (grounding trace, takes with beat boundaries, sheets, keyframes
+with the sheets sent, each clip with frames at 0/35/65/97 %, cues, the film with its timeline and spend) next to the
+knobs Paperwing exposes, and those knobs can be edited.
+
+- `model.py` holds the edit whitelist. Edits are written atomically to `project.json`, with a `.bak` copy, and logged
+  in `<project>/studio.json`.
+- Each asset gets a badge:
+  - **Redo** when Paperwing's own `is_scene_voice_fresh` / `is_scene_video_fresh` fail, so the next run remakes it.
+  - **Out of date** when an input was edited after the asset was made. Paperwing keeps such assets until they are
+    cleared, and so does the port.
+- `jobs.py` runs the free export in the background. With `GEMINI_API_KEY` in the server's environment it also runs
+  paid stages through `studio.run(stages, mode)`, behind a spend cap and time limit that the page asks for. Without a
+  key, the page shows the "Generate assets" manifests and commands instead.
+- `server.py` uses only the standard library. It serves media with Range support, serves files only from inside a
+  project folder, and refuses any write that is not same-origin JSON on a loopback Host, so other sites cannot edit or
+  spend. It has no authentication, so keep it on 127.0.0.1.
+- `--snapshot OUT` (`snapshot.py`) writes a static, read-only copy of the app with the projects' media. It works from
+  `file://` and as a web page; films over `--fit-mb` are re-encoded.
+- The app changes no request or orchestration: it calls the same stage handlers. Tests are in `tests/test_webapp.py`.
+
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
 and the next run of the same manifest continues. Different manifests run in parallel (one concurrency group per
@@ -420,11 +443,12 @@ storyvid/
 │   ├── assets.py       # asset manifests -> generated images (Gemini), cache, cost cap and log
 │   ├── cutout.py       # cut pieces off a plain board -> RGBA crops and a cuttability report
 │   └── rig.py          # joints, figure assembly, prop/strip actors, rig adoption, storyboard swap, joint check
-├── paperwing/          # Python port of Paperwing Studio (section 8); runs/ holds its manifests, parity/ the check
+├── paperwing/          # Python port of Paperwing Studio (section 8); runs/ holds its manifests, parity/ the check,
+│                       # webapp/ the studio web app
 ├── stories/            # four pilot storyboards
 ├── docs/               # this document and the storyboard spec
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
-├── tests/              # pytest; test_paperwing.py runs the port offline against tests/paperwing_fake.py
+├── tests/              # pytest; test_paperwing.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
 ├── .github/workflows/  # assets.yml: the "Generate assets" workflow
 ├── scripts/fetch_models.py
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)

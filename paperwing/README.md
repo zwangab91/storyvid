@@ -33,3 +33,14 @@ request they send (URL, body, key headers). All 14 request types match exactly.
 Auto Produce has Paperwing's two modes: `"smart-complete"` (default; keeps what is done and a pilot's own storyboard)
 and `"fresh-rebuild"` (re-runs the Director on the manuscript, even for a pilot, and remakes everything). Give a
 manifest `"mode": "fresh-rebuild"`; a resumed run of it continues without remaking what the first run made.
+
+The studio web app shows every stage of one or more project folders, with Paperwing's knobs:
+
+```sh
+python -m paperwing studio --projects out/                 # http://127.0.0.1:8765
+python -m paperwing studio --snapshot site/ --projects out/  # static, read-only copy (works from file://)
+```
+
+You can edit story, beat, cast, voice, music and export settings there, and badges mark what the next run will redo.
+The export is free. Paid stage runs need `GEMINI_API_KEY` in the server's environment and ask for a spend cap;
+without a key, the page shows the "Generate assets" command for each manifest.
