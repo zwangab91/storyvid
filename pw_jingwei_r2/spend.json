@@ -1,0 +1,188 @@
+{
+ "total_usd": 4.7239,
+ "by_model": {
+  "gemini-3.8-flash-tts": 0.0123,
+  "gemini-4-hydrogen": 0.0148,
+  "gemini-nano-banana-2.1": 0.2828,
+  "gemini-omni-1.2-flash": 4.2941,
+  "lyria-3-clip-preview": 0.12
+ },
+ "calls": [
+  {
+   "t": "2026-12-03T22:00:48Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "one-take chapter 1",
+   "usd": 0.00969,
+   "tokens": {
+    "in": 136,
+    "image_out": 0,
+    "other_out": 1069
+   }
+  },
+  {
+   "t": "2026-12-03T22:00:51Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "align one-take",
+   "usd": 0.01479,
+   "tokens": {
+    "in": 2668,
+    "image_out": 0,
+    "other_out": 788
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T22:00:55Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "narration (pickup)",
+   "usd": 0.00256,
+   "tokens": {
+    "in": 32,
+    "image_out": 0,
+    "other_out": 283
+   }
+  },
+  {
+   "t": "2026-12-03T22:01:10Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: nuwa-girl",
+   "usd": 0.04608,
+   "tokens": {
+    "in": 605,
+    "image_out": 1120,
+    "other_out": 1543
+   }
+  },
+  {
+   "t": "2026-12-03T22:01:34Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: jingwei-bird",
+   "usd": 0.05446,
+   "tokens": {
+    "in": 1850,
+    "image_out": 1120,
+    "other_out": 2412
+   }
+  },
+  {
+   "t": "2026-12-03T22:01:49Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u4e1c\u6d77\u4e0a\u7684\u5c0f\u8239 \u00b7 Boat on the Eastern Sea",
+   "usd": 0.04305,
+   "tokens": {
+    "in": 1815,
+    "image_out": 1120,
+    "other_out": 897
+   }
+  },
+  {
+   "t": "2026-12-03T22:02:01Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u72c2\u98ce\u4e0e\u5de8\u6d6a \u00b7 The Rising Storm",
+   "usd": 0.04473,
+   "tokens": {
+    "in": 478,
+    "image_out": 1120,
+    "other_out": 1389
+   }
+  },
+  {
+   "t": "2026-12-03T22:02:17Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u5316\u4f5c\u7cbe\u536b\u9e1f \u00b7 Reborn as Jingwei",
+   "usd": 0.04557,
+   "tokens": {
+    "in": 1877,
+    "image_out": 1120,
+    "other_out": 1220
+   }
+  },
+  {
+   "t": "2026-12-03T22:02:30Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u897f\u5c71\u8854\u6728\u77f3 \u00b7 Twigs from West Mountain",
+   "usd": 0.04892,
+   "tokens": {
+    "in": 3056,
+    "image_out": 1120,
+    "other_out": 1431
+   }
+  },
+  {
+   "t": "2026-12-03T22:03:20Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (13s)",
+   "usd": 0.91559,
+   "tokens": {
+    "in": 2917,
+    "video_out": 75296,
+    "other_out": 851
+   }
+  },
+  {
+   "t": "2026-12-03T22:04:09Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (12s)",
+   "usd": 0.84572,
+   "tokens": {
+    "in": 1584,
+    "video_out": 69504,
+    "other_out": 1033
+   }
+  },
+  {
+   "t": "2026-12-03T22:04:58Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.77566,
+   "tokens": {
+    "in": 2970,
+    "video_out": 63712,
+    "other_out": 740
+   }
+  },
+  {
+   "t": "2026-12-03T22:05:43Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (12s)",
+   "usd": 0.84302,
+   "tokens": {
+    "in": 2969,
+    "video_out": 69504,
+    "other_out": 502
+   }
+  },
+  {
+   "t": "2026-12-03T22:06:32Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (13s)",
+   "usd": 0.91406,
+   "tokens": {
+    "in": 2965,
+    "video_out": 75296,
+    "other_out": 673
+   }
+  },
+  {
+   "t": "2026-12-03T22:06:40Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: heroic-warm",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-12-03T22:06:56Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: somber-tense",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-12-03T22:07:04Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: joyful-finale",
+   "usd": 0.04,
+   "tokens": {}
+  }
+ ]
+}
