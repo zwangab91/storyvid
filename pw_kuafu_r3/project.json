@@ -1,0 +1,587 @@
+{
+ "id": "pilot-kuafu",
+ "slug": "kuafu-chases-the-sun",
+ "title": "Kuafu Chases the Sun",
+ "nativeTitle": "夸父逐日",
+ "subtitle": "Chinese myth — racing the blazing sun into a peach grove",
+ "language": "zh",
+ "isPilot": true,
+ "coverImage": "/src/assets/images/pilot_kuafu_collage_1795424786895.jpg",
+ "sourceText": "远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们。夸父手握木杖，迈开大步跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑。跑得口渴难耐时，他一口气喝干了奔腾的黄河与渭河，仍未解渴，便继续向北方大泽前行。最终夸父力竭倒下，但他手中落地的木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望。",
+ "voiceName": "Charon",
+ "imageQuality": "high",
+ "videoClipDuration": "auto",
+ "styleProfile": {
+  "paperTexture": "rich-acrylic",
+  "edgeStyle": "crisp-scissor",
+  "backdropStyle": "archival-cream",
+  "characterBible": "Kuafu is a towering humanoid giant rendered in layered hand-painted cut-paper collage: warm terracotta-ochre skin with subtle mottled brush textures, charcoal-black hair bound in a high topknot, clean-shaven jaw, thick dark brows, two curled golden-yellow snakes adorning both ears, a cyan-green snake coiled on his right forearm and a golden-yellow snake on his left forearm, wearing a knee-length raw-ochre and bark-brown tunic with a hemp rope belt, and always accompanied by his tall gnarled dark-brown staff.",
+  "palette": [
+   {
+    "name": "Terracotta Ochre",
+    "hex": "#C86D44",
+    "usage": "Kuafu's painted paper skin and warm canyon cliff cutouts"
+   },
+   {
+    "name": "Blazing Sun Gold",
+    "hex": "#F49D2A",
+    "usage": "The radiant sun orb, golden ear-snakes, and warm sunlit highlights"
+   },
+   {
+    "name": "Northern Indigo",
+    "hex": "#2B3D5B",
+    "usage": "Distant mountain silhouettes, deep dusk shadows, and moonlit night sky"
+   },
+   {
+    "name": "River Cerulean",
+    "hex": "#3B7A8C",
+    "usage": "Swirling paper currents of the Yellow and Wei rivers and cyan forearm snake"
+   },
+   {
+    "name": "Peach Blossom Coral",
+    "hex": "#E87A88",
+    "usage": "Denglin peach forest blossoms and joyful sunrise sky accents"
+   }
+  ],
+  "styleNotes": "Full-bleed 16:9 edge-to-edge animated 2D paper-collage art in the spirit of Eric Carle, crafted from hand-painted acrylic tissue paper with visible dry-brush streaks, marbled pigment textures, and crisp scissor-cut paper edges. Layered mountain ridges, curling river ribbons, arid cracked plains, and blooming canopies are built from overlapping translucent and opaque paper cutouts with subtle paper-grain depth and soft directional lighting. Never include picture-frame borders, white margins, or blank studio cutouts."
+ },
+ "characters": [
+  {
+   "id": "kuafu",
+   "name": "Kuafu (夸父)",
+   "role": "Protagonist — Giant of the Northern Mountains",
+   "description": "A towering humanoid giant with warm terracotta-ochre hand-painted paper skin, thick charcoal-black hair tied in a high topknot, a clean-shaven strong jaw, and thick dark expressive eyebrows. He wears two small curled golden-yellow snakes as ear ornaments on his ears, with a cyan-green snake coiled around his right forearm and a golden-yellow snake coiled around his left forearm. He is dressed in a rugged knee-length raw-ochre and bark-brown cut-paper tunic tied with a woven hemp belt, and carries a tall gnarled dark-brown staff.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-kuafu.jpg"
+  }
+ ],
+ "referenceSheetStatus": "ready",
+ "musicPrompt": "Gentle 30-second acoustic storybook chamber music, instrumental only with no vocals, featuring a lyrical bamboo dizi flute, warm plucked guzheng, resonant cello, and soft wooden percussion, evoking ancient northern Chinese myth with wonder, heartfelt determination, and peaceful resolution.",
+ "musicCues": {
+  "heroic-warm": {
+   "prompt": "Acoustic storybook chamber score, instrumental only, featuring bright bamboo dizi flute, rhythmic plucked guzheng, warm supporting cello, and light wooden frame drum, steady uplifting tempo full of mythic wonder and determined forward motion.",
+   "status": "ready",
+   "audio": "media/music-heroic-warm.mp3"
+  },
+  "somber-tense": {
+   "prompt": "Acoustic storybook chamber score, instrumental only, featuring breathy low bamboo dizi flute, sparse melancholic guzheng notes, deep sustained cello bowed slowly, and quiet hollow woodblock pulse, poignant and suspenseful mood conveying scorching thirst and exhaustion.",
+   "status": "ready",
+   "audio": "media/music-somber-tense.mp3"
+  },
+  "joyful-finale": {
+   "prompt": "Acoustic storybook chamber score, instrumental only, featuring soaring warm bamboo dizi flute, cascading arpeggiated guzheng strings, rich radiant cello harmonies, and gentle chime accents, blossoming into a serene, hopeful picture-book finale.",
+   "status": "ready",
+   "audio": "media/music-joyful-finale.mp3"
+  }
+ },
+ "musicStatus": "ready",
+ "musicVolume": 0.28,
+ "captionMode": "bilingual",
+ "updatedAt": 1796340932045,
+ "scenes": [
+  {
+   "id": "pilot-kuafu-s-1796340498385-1",
+   "index": 1,
+   "title": "北方巨人",
+   "narrationText": "远古北方住着巨人夸父，耳戴双黄蛇，想把光明留给大地。",
+   "translationText": "In the ancient north lived the giant Kuafu, wearing two yellow snakes on his ears, wishing to keep the sun's light upon the earth.",
+   "visualPrompt": "Full-bleed 16:9 Eric Carle hand-painted tissue-paper collage on a daylight-paper sky of pale cream and brushed sky-blue. Standing tall atop layered sage-green and slate-indigo cut-paper northern mountains on the left is Kuafu, a towering humanoid giant with warm terracotta-ochre paper skin, charcoal-black hair in a high topknot, a clean-shaven jaw, thick dark brows, two curled golden-yellow snakes worn on his ears, a cyan-green snake coiled around his right forearm and a yellow snake on his left forearm, wearing a knee-length raw-ochre and bark-brown tunic with a hemp belt, holding a tall gnarled dark-brown staff upright in his right hand as he gazes up toward a blazing golden-orange cut-paper sun rising on the upper right.",
+   "motionPrompt": "Start: Kuafu stands tall on the mountain ridge gripping his upright staff and gazing at the rising sun. Middle: He lifts his heavy gnarled staff high toward the sky, his chest swelling with resolve while the yellow snakes on his ears sway gently and painted cloud strips drift across the paper sky. End: He pivots his shoulders westward and points his staff decisively toward the bright solar arc.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "kuafu"
+   ],
+   "narrationAudio": "media/voice-pilot-kuafu-s-1796340498385-1.wav",
+   "narrationDurationSec": 8.69,
+   "recordedNarrationText": "远古北方住着巨人夸父，耳戴双黄蛇，想把光明留给大地。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340498388-ch1",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 8.69,
+   "pauseAfterSec": 1.3,
+   "keyframeImage": "media/keyframe-pilot-kuafu-s-1796340498385-1.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-kuafu-s-1796340498385-1.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "远古北方住着巨人夸父，耳戴双黄蛇，想把光明留给大地。"
+  },
+  {
+   "id": "pilot-kuafu-s-1796340498385-2",
+   "index": 2,
+   "title": "迈步逐日",
+   "narrationText": "他紧握长杖迈开大步，迎着灿烂的阳光向西一路狂奔。",
+   "translationText": "Gripping his long staff, he took giant strides and raced westward toward the blazing sunlight.",
+   "visualPrompt": "Full-bleed 16:9 Eric Carle hand-painted tissue-paper collage under a bright daylight-paper sky with streaks of brushed gold and pale azure over jagged layered ochre and indigo mountain ridges. Positioned on the left in a crouched ready-to-sprint pose is Kuafu, a towering humanoid giant with warm terracotta-ochre skin, black topknot hair, clean-shaven jaw, thick dark brows, two curled golden-yellow snakes on his ears, a cyan-green snake on his right forearm and a yellow snake on his left forearm, wearing a raw-ochre and bark-brown tunic with a hemp belt, gripping his tall gnarled dark-brown staff diagonally across his chest as the glowing golden-orange sun shines ahead on the right.",
+   "motionPrompt": "Start: Kuafu braces his feet on a layered paper mountain ridge in a deep runner's crouch. Middle: His jointed cut-paper legs pump in sweeping giant strides across valleys and peaks, his tunic hem fluttering and the snakes winding smoothly around his forearms while jagged mountain layers slide swiftly past. End: He bounds off a peak into an extended mid-air leap chasing the bright sun westward.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "kuafu"
+   ],
+   "narrationAudio": "media/voice-pilot-kuafu-s-1796340498385-2.wav",
+   "narrationDurationSec": 8.27,
+   "recordedNarrationText": "他紧握长杖迈开大步，迎着灿烂的阳光向西一路狂奔。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340498388-ch1",
+   "oneTakeStartSec": 8.69,
+   "oneTakeEndSec": 16.96,
+   "pauseAfterSec": 1.5,
+   "keyframeImage": "media/keyframe-pilot-kuafu-s-1796340498385-2.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-kuafu-s-1796340498385-2.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "他紧握长杖迈开大步，迎着灿烂的阳光向西一路狂奔。"
+  },
+  {
+   "id": "pilot-kuafu-s-1796340498385-3",
+   "index": 3,
+   "title": "炽热西追",
+   "narrationText": "太阳越飞越低，夸父踏过层层峡谷，浑身热汗仍不肯停歇。",
+   "translationText": "As the sun sank lower, Kuafu crossed canyon after canyon, drenched in heat yet refusing to stop.",
+   "visualPrompt": "Full-bleed 16:9 Eric Carle hand-painted tissue-paper collage set against a warm-dusk sky painted in blazing apricot, vermilion, and deep amber above layered red-ochre canyon cliffs. Balanced mid-stride on a canyon ledge in the center-left is Kuafu, a towering humanoid giant with warm terracotta-ochre skin, black topknot hair, clean-shaven jaw, thick dark brows, two curled golden-yellow snakes at his ears, a cyan-green snake on his right forearm and a yellow snake on his left forearm, dressed in a raw-ochre and bark-brown tunic with a hemp belt, leaning forward with his tall gnarled dark-brown staff planted ahead while the huge fiery orange sun hovers near the western rim on the right.",
+   "motionPrompt": "Start: Kuafu leans forward on the canyon ledge facing the fierce golden heat. Middle: He drives his gnarled staff hard against the red-ochre paper stone and vaults across the chasm, wiping sweat from his brow with one forearm as wavy translucent heat-shimmer paper ribbons rise around him. End: He lands hard on the far ridge and stretches one hand longingly toward the sinking vermilion sun.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "kuafu"
+   ],
+   "narrationAudio": "media/voice-pilot-kuafu-s-1796340498385-3.wav",
+   "narrationDurationSec": 8.97,
+   "recordedNarrationText": "太阳越飞越低，夸父踏过层层峡谷，浑身热汗仍不肯停歇。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340498388-ch1",
+   "oneTakeStartSec": 16.96,
+   "oneTakeEndSec": 25.93,
+   "pauseAfterSec": 1.38,
+   "keyframeImage": "media/keyframe-pilot-kuafu-s-1796340498385-3.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-kuafu-s-1796340498385-3.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "太阳越飞越低，夸父踏过层层峡谷，浑身热汗仍不肯停歇。"
+  },
+  {
+   "id": "pilot-kuafu-s-1796340498385-4",
+   "index": 4,
+   "title": "饮尽河渭",
+   "narrationText": "跑得口渴难耐时，他俯身一口气喝干了奔腾的黄河与渭河。",
+   "translationText": "Parched with unbearable thirst, he bent down and drank the rushing Yellow and Wei rivers dry in one breath.",
+   "visualPrompt": "Full-bleed 16:9 Eric Carle hand-painted tissue-paper collage under the same warm-dusk painted apricot and dusky plum sky. Across the foreground curve two wide, rushing cut-paper rivers made of swirling cerulean-blue, foam-white, and muddy-ochre tissue strips. Kneeling at the riverbank on the left before taking a sip is Kuafu, a towering humanoid giant with warm terracotta-ochre skin, black topknot hair, clean-shaven jaw, thick dark brows, two curled golden-yellow snakes on his ears, a cyan-green snake on his right forearm and a yellow snake on his left forearm, in a raw-ochre and bark-brown tunic with a hemp belt, holding his tall gnarled dark-brown staff resting across his knee as he leans toward the brimming water.",
+   "motionPrompt": "Start: Kuafu kneels upright beside the full, surging Yellow and Wei rivers with his staff resting across his knee. Middle: He sets his staff down, leans low over the riverbank, and cups both giant hands to gulp rapidly as the swirling cerulean and ochre river strips shrink inward and vanish toward his mouth. End: Only dry cracked clay riverbed paper remains beneath his knees as he lifts his still-parched face.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "kuafu"
+   ],
+   "narrationAudio": "media/voice-pilot-kuafu-s-1796340498385-4.wav",
+   "narrationDurationSec": 8.3,
+   "recordedNarrationText": "跑得口渴难耐时，他俯身一口气喝干了奔腾的黄河与渭河。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340498388-ch1",
+   "oneTakeStartSec": 25.93,
+   "oneTakeEndSec": 34.23,
+   "pauseAfterSec": 1.5,
+   "keyframeImage": "media/keyframe-pilot-kuafu-s-1796340498385-4.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-kuafu-s-1796340498385-4.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "跑得口渴难耐时，他俯身一口气喝干了奔腾的黄河与渭河。"
+  },
+  {
+   "id": "pilot-kuafu-s-1796340498385-5",
+   "index": 5,
+   "title": "北奔大泽",
+   "narrationText": "河水仍未解渴，夸父咬紧牙关，转身朝北方的大泽艰难赶去。",
+   "translationText": "Still unquenched, Kuafu clenched his jaw and turned north, struggling onward toward the Great Marsh.",
+   "visualPrompt": "Full-bleed 16:9 Eric Carle hand-painted tissue-paper collage with a warm-dusk fading horizon of dusty violet, burnt orange, and pale mist stretching over flat cracked-ochre northern plains. Standing hunched forward in the center-left is Kuafu, a towering humanoid giant with warm terracotta-ochre skin, black topknot hair, clean-shaven jaw, thick dark brows, two curled golden-yellow snakes at his ears, a cyan-green snake on his right forearm and a yellow snake on his left forearm, wearing a raw-ochre and bark-brown tunic with a hemp belt, leaning heavily with both hands atop his tall gnarled dark-brown staff.",
+   "motionPrompt": "Start: Kuafu steadies his trembling weight on both hands gripping his upright staff on the parched northern plain. Middle: He lifts one heavy foot and drags himself forward step by slow step across cracked earth cutouts, shoulders slumped and the ear-snakes drooping beside his cheeks while dry dust puffs softly at his heels. End: He presses onward toward a thin ribbon of distant pale-blue marsh mist on the horizon.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "kuafu"
+   ],
+   "narrationAudio": "media/voice-pilot-kuafu-s-1796340498385-5.wav",
+   "narrationDurationSec": 9.08,
+   "recordedNarrationText": "河水仍未解渴，夸父咬紧牙关，转身朝北方的大泽艰难赶去。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340498388-ch1",
+   "oneTakeStartSec": 34.23,
+   "oneTakeEndSec": 43.305,
+   "keyframeImage": "media/keyframe-pilot-kuafu-s-1796340498385-5.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-kuafu-s-1796340498385-5.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "河水仍未解渴，夸父咬紧牙关，转身朝北方的大泽艰难赶去。"
+  },
+  {
+   "id": "pilot-kuafu-s-1796340498385-6",
+   "index": 6,
+   "title": "道渴而逝",
+   "narrationText": "还没走到大泽，夸父终于在途中渴极倒下，长杖落在尘土里。",
+   "translationText": "Before reaching the Great Marsh, Kuafu finally collapsed of thirst along the way, his staff falling into the dust.",
+   "visualPrompt": "Full-bleed 16:9 Eric Carle hand-painted tissue-paper collage beneath a deep moonlit-indigo night sky brushed with velvety Prussian blue and scattered tiny pale cream star cutouts over the quiet dark-ochre plain. On one knee in the center is Kuafu, a towering humanoid giant with warm terracotta-ochre skin, black topknot hair, clean-shaven jaw, thick dark brows, two curled golden-yellow snakes on his ears, a cyan-green snake on his right forearm and a yellow snake on his left forearm, dressed in a raw-ochre and bark-brown tunic with a hemp belt, swaying weakly while still gripping his tall gnarled dark-brown staff upright.",
+   "motionPrompt": "Start: Kuafu sways weakly on one knee beneath the quiet indigo sky, clutching his upright staff. Middle: His eyes close gently, his fingers uncurl one by one from the dark-brown wood, and his massive figure lowers peacefully onto the moonlit earth. End: His tall gnarled staff slips from his hand and settles softly into the foreground dust beside his resting silhouette.",
+   "backgroundTone": "moonlit-indigo",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "kuafu"
+   ],
+   "narrationAudio": "media/voice-pilot-kuafu-s-1796340498385-6.wav",
+   "narrationDurationSec": 8.29,
+   "recordedNarrationText": "还没走到大泽，夸父终于在途中渴极倒下，长杖落在尘土里。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340498388-ch2",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 8.29,
+   "pauseAfterSec": 1.06,
+   "keyframeImage": "media/keyframe-pilot-kuafu-s-1796340498385-6.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-kuafu-s-1796340498385-6.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "还没走到大泽，夸父终于在途中渴极倒下，长杖落在尘土里。"
+  },
+  {
+   "id": "pilot-kuafu-s-1796340498385-7",
+   "index": 7,
+   "title": "杖化桃林",
+   "narrationText": "谁知那根长杖生根发芽，化作绵延千里的绚丽桃林，庇佑着后来人。",
+   "translationText": "Yet that staff took root and sprouted, transforming into a sprawling peach forest stretching for miles, sheltering travelers to come.",
+   "visualPrompt": "Full-bleed 16:9 Eric Carle hand-painted tissue-paper collage bathed in fresh daylight-paper morning light with soft rose-cream clouds and warm golden sunrise streaks over rolling ochre hills. Resting horizontally in the foreground center on warm soil cutouts is Kuafu's lone gnarled dark-brown staff, with two tiny bright emerald-green cut-paper buds just peeking from its bark, with no giant figure present.",
+   "motionPrompt": "Start: The gnarled dark-brown staff rests quietly on warm ochre soil with tiny emerald buds peeking out. Middle: Vibrant green shoots burst upward and twine into sweeping dark-brown peach branches that unfurl lush clouds of coral-pink tissue-paper blossoms and ripe golden-peach fruits across the rolling hills. End: Tiny distant cut-paper travelers walk happily beneath the vast sunlit canopy as soft pink petals drift across the breeze.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "joyful-finale",
+   "referenceMode": "style-only",
+   "durationSec": 11,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [],
+   "narrationAudio": "media/voice-pilot-kuafu-s-1796340498385-7.wav",
+   "narrationDurationSec": 10.02,
+   "recordedNarrationText": "谁知那根长杖生根发芽，化作绵延千里的绚丽桃林，庇佑着后来人。",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340498388-ch2",
+   "oneTakeStartSec": 8.29,
+   "oneTakeEndSec": 18.313,
+   "keyframeImage": "media/keyframe-pilot-kuafu-s-1796340498385-7.jpg",
+   "lastResolvedReferenceMode": "style-only",
+   "videoClipUrl": "media/video-pilot-kuafu-s-1796340498385-7.mp4",
+   "videoDurationSec": 11,
+   "videoRenderedNarrationText": "谁知那根长杖生根发芽，化作绵延千里的绚丽桃林，庇佑着后来人。"
+  }
+ ],
+ "useSearchGrounding": true,
+ "groundingSources": [
+  {
+   "title": "ctext.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEFsBYU_nzltCOPz-5uM3WFFt3v72XX9ak12nUpIr7sTRGcgWeAzJK--xKxQPcZlQSkTsrvkQ9dF84p17oE9qXttGaEmW2mwxh4oGfzuHXmeRU0LSCqzRbDScQLYI73IOkwMtV_gPgVg=="
+  },
+  {
+   "title": "guwendao.net",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0hIcaZ6-RfZViBDY1Del6OOl8wLmnJ_-i9_C2LGi6-j_uoVACAhQApeOjj5zU91_II8vK8YTl4IPvwpy1oZBDIuIteRidBFTJAh_HKQAa1ETIEQldG4m8N6trI0cR0soHn1is6aAq0lU="
+  },
+  {
+   "title": "wangyurui.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEx0--B8nWS_4TRwEh83MBb7jtVy4qhci-cm_VYQxJ5x1gpKiOKvBmqoCScUEQs8I5nUag9hmAESuoluhijw6DAHvD7TJm09oIFHmFBes81sWfRfVMJRL3Bey-xclL6ohDxA8jgJdmj9I30dX7kE0DiueI-owZTA=="
+  },
+  {
+   "title": "scribd.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHI-3tgXVShdY711nNAPgXG5rgQIKfufiiCbXAKlXKOORiN3BrUECKNAWV29AD6Is38TfgqBfsGjYVE4p3Mp7LCjrPWMP9yq0YC3th2VFzprWKDceW9yX1yDi5aYVlCeFxKdhsbIspsS0p99zDz6pO4F_VeBLwNweLoNM39i30uoESqhLM="
+  },
+  {
+   "title": "wikisource.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRVrDAFS5m9wZ8ilx_dDSUOpEN6sp6xSb7s7_xwAJtZQJirAynNYkMws6YRCcC7qmPjPVYFMlICSJWU37qGvTMTdKLEIwaoEIV7lJF_pBmBwNMaOxxHkZeVBvRxELgWHQWP4cmTkh_lkhH-x_JRGSbOXlafQ_9rzZCsCb3GimWni-ixdpxtr-FLYln1y-EKT4fuf1w"
+  },
+  {
+   "title": "quanxue.cn",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4hwRaqjlJmtsBSlBvtaVCqoiR9NQTmBMkg_PSZHycJlv8n-Jzr_wWLA2Q7y4fD3W_4LoZOrTL2YjOk1y344lsZBnd8sZiQlitShuw0vOCKFXLk6E98OpQIRbousgvUvm1FLnyXwwZtM6qg5Y="
+  },
+  {
+   "title": "ctext.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8aGRILah3_esU16Mj1xO4P5RStGGUl0NLTAP7GDszAKI76zYV2k1mctwyQY7RMD8tPdqmzahfHHK26miewIArKrWaXJOo_E5KIk9Mm7ssu63UniuWVQ6IAwjITKMO_UGLkDUBmUe7OEsWDBnoHg=="
+  },
+  {
+   "title": "gushiwen.cn",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAnIwW1vmgfXK6kk9fskdTGhJuXf01uCOFNypDXtxcwtqYgFLQPokdS-NSCGQEkEhz1479vtvTnpvkYOd7rvB-rnB-7YADQirvgWU3Ktw116U4QYEXeNP4ItukBg0atFQ9D5Ob"
+  },
+  {
+   "title": "xinfajia.net",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFh6qUZnUyXRQ2GdAlQrsIV6emHCgrTMv89oRKSDJjTNfYZlvDMOQyO9dIKnJCO3_cpS98HkZYep4q2LqrD67YlMMSwPwlxH21RbGwseMu6fmdj2z3EXPUFTjpytti3XRl7Jtsqz0A="
+  },
+  {
+   "title": "sohu.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLUi1yRKSC2DIoDL30oWGLMXo47YL6yf-_ACoSg4uOv9pNxr3mKIgmxf6lrhJssGQMVZaXdR5FAgDGnsWDlPiVq0Jwtwkid93emKszR2AwFnYfT1c8vlXU_imxN7eHfX4="
+  },
+  {
+   "title": "ctext.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIvOBhvpvb03nyu1J12Z-cyqa4onP5pqCML4JOlo2Cg9-p_gfAa_rjVogH-ph8XExcMIiL-2K3nvCnVKapwbe8MQaTUSAYwpxyjQ-OSKCVpEK4IdEw8VOC1-4Fnbe8rkUTscIK"
+  },
+  {
+   "title": "ziyexing.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG058Byql1k_OEIlFyzYHwXQhEN1wAgDYeuFpchMjjg-YQBZDB_zEcO59lNDpD0LSHS5w_65Hg_IPGXstqNGsuD1QIigo9Li9kXUsb-QRR6EzVNrhC2YI6cL00yjeDaakKcwBSOT11ANQ=="
+  },
+  {
+   "title": "sina.com.cn",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHClCKBzBe0FdFZhiyuCy3llJ_D95O4A5XuIG6GyEh8KXhC3JnWh-gEp159LXQn4yws7Vq7W8TUa_hnF4jEhhGY_DxVsT5gM0LF48SMyn7quLFwMAM-j--lAcMmOGe1b3UteEFq6xDuNM1mjQ=="
+  },
+  {
+   "title": "udn.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfp4LWLx6EkZHt6Gp0UhCSp3E_qMXtO189hi9gU7qv_7UNegicG_Rln9qAn1674XoMcuIzNxa0_OUjxdJ9SLiOg7lx-gV2Nlv69YLyhElgz8DS_GMH1q9iTRHHq8aoe-HzynCESR5t"
+  },
+  {
+   "title": "ctext.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdeN4-UPhlnVfG_Eo5DkYyM7u52lYKDU7wAuZt8mVbYIM8mTN5KHHGorFp3L_jwrYQhG6movyW_hY11TenyA7T488U6EjTrHz4Z248j9bwmb4m3JiNx93IreZGstGwDmLRGwPT"
+  },
+  {
+   "title": "duguwen.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmGMXXQKXISYaKcZkcFvPqMxJwdJ2hdXtWHpmwq6ATWUi_KZeJMrd3cTAkPS6N0FmjMNkO0HCaK25rmoCNMpCcU4lEpdpTXbvoEpNOyQkoQatjZItuKQClbuQ="
+  },
+  {
+   "title": "5000yan.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWVhh7S8OKkAuKeBUPOEmU4_OY98wvXoMG6ljqYhkwO9RLhbuQ6dSki7AiflDDA5ckzO0x-NMZgS740NO_7l4OwtDKriFWAu01MMj7jgVz1rYOi8PPYB4rKBJMqaMelA=="
+  }
+ ],
+ "groundingTrace": {
+  "notes": "### Canonical Fact Sheet: \"Kuafu Chases the Sun\" (夸父逐日)\n\n#### 1. Canonical Source Texts & Classical Quotes\n* **Earliest Core Source — *Shan Hai Jing: Haiwai Beijing* (《山海经·海外北经》):**\n  * > 「夸父與日逐走，入日。渴，欲得飲，飲於河、渭；河、渭不足，北飲大澤。未至，道渴而死。棄其杖，化為鄧林。」\n  * Adjacent entry (*Bofu Guo* / Kuafu's tribe):\n    > 「博父國在聶耳東，其為人大，右手操青蛇，左手操黃蛇。鄧林在其東，二樹木。一曰博父。」 *(Scholars and commentators note \"Bofu\" [博父] is an orthographic variant of \"Kuafu\" [夸父].)*\n* **Lineage, Appearance & Variant Ending — *Shan Hai Jing: Dahuang Beijing* (《山海经·大荒北经》):**\n  * > 「大荒之中，有山名曰成都載天。有人珥兩黃蛇，把兩黃蛇，名曰夸父。后土生信，信生夸父。夸父不量力，欲追日景，逮之于禺谷。將飲河而不足也，將走大澤，未至，死于此。應龍已殺蚩尤，又殺夸父，乃去南方處之，故南方多雨。」\n* **Variant Reference — *Shan Hai Jing: Dahuang Dongjing* (《山海经·大荒东经》):**\n  * > 「應龍處南極，殺蚩尤與夸父，不得復上，故下數旱。」\n* **Geographic Peach Forest Link — *Shan Hai Jing: Zhongshan Jing* (《山海经·中山经》):**\n  * > 「又西九十里，曰夸父之山……其北有林焉，名曰桃林，是廣員三百里，其中多馬。」\n* **Literary Expansion — *Liezi: Tangwen* (《列子·汤问》):**\n  * > 「夸父不量力，欲追日影，逐之于隅谷之际。渴欲得饮，赴饮河、渭。河、渭不足，将走北饮大泽。未至，道渴而死。弃其杖，尸膏肉所浸，生邓林。邓林弥广数千里焉。」\n* **Early Geographical Reference — *Huainanzi: Dixingxun* (《淮南子·地形训》):**\n  * > 「夸父、耽耳在其北方。夸父棄其策，是為鄧林。」\n\n---\n\n#### 2. Species, Lineage, Physical Description, Colors & Gear\n* **Species & Lineage:** Described as a divine person/giant (「蓋神人之名也」 per Guo Pu's commentary; 「神獸也」 per Gao You's *Huainanzi* commentary) and a descendant of the earth deity Houtu (「后土生信，信生夸父」). Associated with the northern mountain **Chengdu Zaitian** (成都載天) and the giant-people state **Bofu/Kuafu Guo**. *(Note: A separate entry in 《山海经·西次三经》 mentions a monkey-like rock-throwing beast named Jufu [舉父], which Guo Pu notes was also written as Kuafu; however, the sun-chaser is depicted as a humanoid giant.)*\n* **Anatomy & Stature:** Humanoid giant (「有人…名曰夸父」; 「其為人大」), large enough to race the sun and drain the Yellow and Wei rivers. Hair, eye, and skin colors are **unspecified** in canonical texts.\n* **Snakes & Colors (Canonical):**\n  * *Dahuang Beijing*: Wears **two yellow snakes** as ear ornaments and holds **two yellow snakes** in his hands (「珥兩黃蛇，把兩黃蛇」).\n  * *Haiwai Beijing* (under Bofu Guo): Holds a **blue-green/cyan snake (青蛇)** in his right hand and a **yellow snake (黃蛇)** in his left hand (「右手操青蛇，左手操黃蛇」).\n* **Staff:** Carries a staff/cane (**「杖」** in *Shan Hai Jing* and *Liezi*; **「策」** in *Huainanzi*). Its material (e.g., wood) is **unspecified**.\n* **Clothing:** **Completely unspecified** in all canonical sources.\n* **The Resulting Forest (鄧林 / 桃林):** Called **Denglin (鄧林)** in *Shan Hai Jing*, *Liezi*, and *Huainanzi*. Described as \"two trees\" (「二樹木」—vast enough that two trees form a forest) in *Haiwai Beijing* and stretching \"several thousand *li*\" (「弥广数千里」) in *Liezi*. Later commentators (Zhang Zhan on *Liezi*; Bi Yuan on *Shan Hai Jing*) identify *Denglin* as a **peach forest (桃林)** based on phonetic similarity and the peach forest north of Mount Kuafu in *Zhongshan Jing*.\n\n---\n\n#### 3. Inaccuracies & Non-Canonical Embellishments in the Draft Manuscript\n1. **\"心地善良\" (Kind-hearted) & Altruistic Motive (\"看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们\"):**\n   * **Inaccurate/Non-canonical.** Classical sources give no altruistic motive (nothing about cold nights or bringing eternal light to humanity). *Haiwai Beijing* gives no motive beyond racing the sun (「與日逐走」); *Dahuang Beijing* and *Liezi* explicitly frame his act as reckless overreach: **「不量力，欲追日景（影）」** (\"not measuring his own strength, he wanted to chase the sun's shadow/light\").\n2. **Omission of Iconic Physical Features & Invented Staff Material (\"手握木杖\"):**\n   * **Omission / Minor embellishment.** The texts say 「杖」 or 「策」 without specifying it was wooden (木杖). More importantly, the draft omits his sole canonical visual traits: wearing two yellow snakes on his ears and holding yellow (or blue-green and yellow) snakes in his hands.\n3. **Direction & Scenery (\"跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑\"):**\n   * Westward pursuit aligns canonically with **「入日」** / **「逮之于禺谷」** (catching up to the sun at Yugu / Yuyuan, the western sunset valley) and his subsequent turn northward after drinking at the Yellow and Wei rivers. However, \"mountains and valleys\" and \"scorching golden light\" are modern descriptive additions.\n4. **Cause of Death (\"力竭倒下\"):**\n   * **Imprecise.** Canonical sources specify that he **died of thirst on the way** (**「未至，道渴而死」**), rather than simply collapsing from physical exhaustion. *(A separate canonical strand in Dahuang Beijing / Dahuang Dongjing states he was slain by the dragon Yinglong.)*\n5. **Transformation & Description of the Peach Forest (\"木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望\"):**\n   * **Partly non-canonical.** First, classical texts name the forest **鄧林 (Denglin)**; \"peach forest\" (桃林) comes from later commentary rather than the primary narrative. Second, *Liezi* specifies the forest grew because the discarded staff was **soaked by the fat and flesh of his corpse** (「弃其杖，尸膏肉所浸，生邓林」). Third, **\"四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望\"** is a modern literary/textbook invention with no basis in the classical sources (and peach trees are deciduous, not evergreen).",
+  "sources": [
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEFsBYU_nzltCOPz-5uM3WFFt3v72XX9ak12nUpIr7sTRGcgWeAzJK--xKxQPcZlQSkTsrvkQ9dF84p17oE9qXttGaEmW2mwxh4oGfzuHXmeRU0LSCqzRbDScQLYI73IOkwMtV_gPgVg=="
+   },
+   {
+    "title": "guwendao.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0hIcaZ6-RfZViBDY1Del6OOl8wLmnJ_-i9_C2LGi6-j_uoVACAhQApeOjj5zU91_II8vK8YTl4IPvwpy1oZBDIuIteRidBFTJAh_HKQAa1ETIEQldG4m8N6trI0cR0soHn1is6aAq0lU="
+   },
+   {
+    "title": "wangyurui.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEx0--B8nWS_4TRwEh83MBb7jtVy4qhci-cm_VYQxJ5x1gpKiOKvBmqoCScUEQs8I5nUag9hmAESuoluhijw6DAHvD7TJm09oIFHmFBes81sWfRfVMJRL3Bey-xclL6ohDxA8jgJdmj9I30dX7kE0DiueI-owZTA=="
+   },
+   {
+    "title": "scribd.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHI-3tgXVShdY711nNAPgXG5rgQIKfufiiCbXAKlXKOORiN3BrUECKNAWV29AD6Is38TfgqBfsGjYVE4p3Mp7LCjrPWMP9yq0YC3th2VFzprWKDceW9yX1yDi5aYVlCeFxKdhsbIspsS0p99zDz6pO4F_VeBLwNweLoNM39i30uoESqhLM="
+   },
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRVrDAFS5m9wZ8ilx_dDSUOpEN6sp6xSb7s7_xwAJtZQJirAynNYkMws6YRCcC7qmPjPVYFMlICSJWU37qGvTMTdKLEIwaoEIV7lJF_pBmBwNMaOxxHkZeVBvRxELgWHQWP4cmTkh_lkhH-x_JRGSbOXlafQ_9rzZCsCb3GimWni-ixdpxtr-FLYln1y-EKT4fuf1w"
+   },
+   {
+    "title": "quanxue.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4hwRaqjlJmtsBSlBvtaVCqoiR9NQTmBMkg_PSZHycJlv8n-Jzr_wWLA2Q7y4fD3W_4LoZOrTL2YjOk1y344lsZBnd8sZiQlitShuw0vOCKFXLk6E98OpQIRbousgvUvm1FLnyXwwZtM6qg5Y="
+   },
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8aGRILah3_esU16Mj1xO4P5RStGGUl0NLTAP7GDszAKI76zYV2k1mctwyQY7RMD8tPdqmzahfHHK26miewIArKrWaXJOo_E5KIk9Mm7ssu63UniuWVQ6IAwjITKMO_UGLkDUBmUe7OEsWDBnoHg=="
+   },
+   {
+    "title": "gushiwen.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAnIwW1vmgfXK6kk9fskdTGhJuXf01uCOFNypDXtxcwtqYgFLQPokdS-NSCGQEkEhz1479vtvTnpvkYOd7rvB-rnB-7YADQirvgWU3Ktw116U4QYEXeNP4ItukBg0atFQ9D5Ob"
+   },
+   {
+    "title": "xinfajia.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFh6qUZnUyXRQ2GdAlQrsIV6emHCgrTMv89oRKSDJjTNfYZlvDMOQyO9dIKnJCO3_cpS98HkZYep4q2LqrD67YlMMSwPwlxH21RbGwseMu6fmdj2z3EXPUFTjpytti3XRl7Jtsqz0A="
+   },
+   {
+    "title": "sohu.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLUi1yRKSC2DIoDL30oWGLMXo47YL6yf-_ACoSg4uOv9pNxr3mKIgmxf6lrhJssGQMVZaXdR5FAgDGnsWDlPiVq0Jwtwkid93emKszR2AwFnYfT1c8vlXU_imxN7eHfX4="
+   },
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIvOBhvpvb03nyu1J12Z-cyqa4onP5pqCML4JOlo2Cg9-p_gfAa_rjVogH-ph8XExcMIiL-2K3nvCnVKapwbe8MQaTUSAYwpxyjQ-OSKCVpEK4IdEw8VOC1-4Fnbe8rkUTscIK"
+   },
+   {
+    "title": "ziyexing.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG058Byql1k_OEIlFyzYHwXQhEN1wAgDYeuFpchMjjg-YQBZDB_zEcO59lNDpD0LSHS5w_65Hg_IPGXstqNGsuD1QIigo9Li9kXUsb-QRR6EzVNrhC2YI6cL00yjeDaakKcwBSOT11ANQ=="
+   },
+   {
+    "title": "sina.com.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHClCKBzBe0FdFZhiyuCy3llJ_D95O4A5XuIG6GyEh8KXhC3JnWh-gEp159LXQn4yws7Vq7W8TUa_hnF4jEhhGY_DxVsT5gM0LF48SMyn7quLFwMAM-j--lAcMmOGe1b3UteEFq6xDuNM1mjQ=="
+   },
+   {
+    "title": "udn.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfp4LWLx6EkZHt6Gp0UhCSp3E_qMXtO189hi9gU7qv_7UNegicG_Rln9qAn1674XoMcuIzNxa0_OUjxdJ9SLiOg7lx-gV2Nlv69YLyhElgz8DS_GMH1q9iTRHHq8aoe-HzynCESR5t"
+   },
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdeN4-UPhlnVfG_Eo5DkYyM7u52lYKDU7wAuZt8mVbYIM8mTN5KHHGorFp3L_jwrYQhG6movyW_hY11TenyA7T488U6EjTrHz4Z248j9bwmb4m3JiNx93IreZGstGwDmLRGwPT"
+   },
+   {
+    "title": "duguwen.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmGMXXQKXISYaKcZkcFvPqMxJwdJ2hdXtWHpmwq6ATWUi_KZeJMrd3cTAkPS6N0FmjMNkO0HCaK25rmoCNMpCcU4lEpdpTXbvoEpNOyQkoQatjZItuKQClbuQ="
+   },
+   {
+    "title": "5000yan.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWVhh7S8OKkAuKeBUPOEmU4_OY98wvXoMG6ljqYhkwO9RLhbuQ6dSki7AiflDDA5ckzO0x-NMZgS740NO_7l4OwtDKriFWAu01MMj7jgVz1rYOi8PPYB4rKBJMqaMelA=="
+   }
+  ],
+  "promptBeforeGrounding": "Story Title: Kuafu Chases the Sun (夸父逐日)\nNative Language: Chinese (Mandarin)\nSource Story:\n远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们。夸父手握木杖，迈开大步跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑。跑得口渴难耐时，他一口气喝干了奔腾的黄河与渭河，仍未解渴，便继续向北方大泽前行。最终夸父力竭倒下，但他手中落地的木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望。",
+  "promptAfterGrounding": "Story Title: Kuafu Chases the Sun (夸父逐日)\nNative Language: Chinese (Mandarin)\nSource Story:\n远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们。夸父手握木杖，迈开大步跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑。跑得口渴难耐时，他一口气喝干了奔腾的黄河与渭河，仍未解渴，便继续向北方大泽前行。最终夸父力竭倒下，但他手中落地的木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望。\n\nVerified Canonical Fact Sheet (from Google Search):\n### Canonical Fact Sheet: \"Kuafu Chases the Sun\" (夸父逐日)\n\n#### 1. Canonical Source Texts & Classical Quotes\n* **Earliest Core Source — *Shan Hai Jing: Haiwai Beijing* (《山海经·海外北经》):**\n  * > 「夸父與日逐走，入日。渴，欲得飲，飲於河、渭；河、渭不足，北飲大澤。未至，道渴而死。棄其杖，化為鄧林。」\n  * Adjacent entry (*Bofu Guo* / Kuafu's tribe):\n    > 「博父國在聶耳東，其為人大，右手操青蛇，左手操黃蛇。鄧林在其東，二樹木。一曰博父。」 *(Scholars and commentators note \"Bofu\" [博父] is an orthographic variant of \"Kuafu\" [夸父].)*\n* **Lineage, Appearance & Variant Ending — *Shan Hai Jing: Dahuang Beijing* (《山海经·大荒北经》):**\n  * > 「大荒之中，有山名曰成都載天。有人珥兩黃蛇，把兩黃蛇，名曰夸父。后土生信，信生夸父。夸父不量力，欲追日景，逮之于禺谷。將飲河而不足也，將走大澤，未至，死于此。應龍已殺蚩尤，又殺夸父，乃去南方處之，故南方多雨。」\n* **Variant Reference — *Shan Hai Jing: Dahuang Dongjing* (《山海经·大荒东经》):**\n  * > 「應龍處南極，殺蚩尤與夸父，不得復上，故下數旱。」\n* **Geographic Peach Forest Link — *Shan Hai Jing: Zhongshan Jing* (《山海经·中山经》):**\n  * > 「又西九十里，曰夸父之山……其北有林焉，名曰桃林，是廣員三百里，其中多馬。」\n* **Literary Expansion — *Liezi: Tangwen* (《列子·汤问》):**\n  * > 「夸父不量力，欲追日影，逐之于隅谷之际。渴欲得饮，赴饮河、渭。河、渭不足，将走北饮大泽。未至，道渴而死。弃其杖，尸膏肉所浸，生邓林。邓林弥广数千里焉。」\n* **Early Geographical Reference — *Huainanzi: Dixingxun* (《淮南子·地形训》):**\n  * > 「夸父、耽耳在其北方。夸父棄其策，是為鄧林。」\n\n---\n\n#### 2. Species, Lineage, Physical Description, Colors & Gear\n* **Species & Lineage:** Described as a divine person/giant (「蓋神人之名也」 per Guo Pu's commentary; 「神獸也」 per Gao You's *Huainanzi* commentary) and a descendant of the earth deity Houtu (「后土生信，信生夸父」). Associated with the northern mountain **Chengdu Zaitian** (成都載天) and the giant-people state **Bofu/Kuafu Guo**. *(Note: A separate entry in 《山海经·西次三经》 mentions a monkey-like rock-throwing beast named Jufu [舉父], which Guo Pu notes was also written as Kuafu; however, the sun-chaser is depicted as a humanoid giant.)*\n* **Anatomy & Stature:** Humanoid giant (「有人…名曰夸父」; 「其為人大」), large enough to race the sun and drain the Yellow and Wei rivers. Hair, eye, and skin colors are **unspecified** in canonical texts.\n* **Snakes & Colors (Canonical):**\n  * *Dahuang Beijing*: Wears **two yellow snakes** as ear ornaments and holds **two yellow snakes** in his hands (「珥兩黃蛇，把兩黃蛇」).\n  * *Haiwai Beijing* (under Bofu Guo): Holds a **blue-green/cyan snake (青蛇)** in his right hand and a **yellow snake (黃蛇)** in his left hand (「右手操青蛇，左手操黃蛇」).\n* **Staff:** Carries a staff/cane (**「杖」** in *Shan Hai Jing* and *Liezi*; **「策」** in *Huainanzi*). Its material (e.g., wood) is **unspecified**.\n* **Clothing:** **Completely unspecified** in all canonical sources.\n* **The Resulting Forest (鄧林 / 桃林):** Called **Denglin (鄧林)** in *Shan Hai Jing*, *Liezi*, and *Huainanzi*. Described as \"two trees\" (「二樹木」—vast enough that two trees form a forest) in *Haiwai Beijing* and stretching \"several thousand *li*\" (「弥广数千里」) in *Liezi*. Later commentators (Zhang Zhan on *Liezi*; Bi Yuan on *Shan Hai Jing*) identify *Denglin* as a **peach forest (桃林)** based on phonetic similarity and the peach forest north of Mount Kuafu in *Zhongshan Jing*.\n\n---\n\n#### 3. Inaccuracies & Non-Canonical Embellishments in the Draft Manuscript\n1. **\"心地善良\" (Kind-hearted) & Altruistic Motive (\"看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们\"):**\n   * **Inaccurate/Non-canonical.** Classical sources give no altruistic motive (nothing about cold nights or bringing eternal light to humanity). *Haiwai Beijing* gives no motive beyond racing the sun (「與日逐走」); *Dahuang Beijing* and *Liezi* explicitly frame his act as reckless overreach: **「不量力，欲追日景（影）」** (\"not measuring his own strength, he wanted to chase the sun's shadow/light\").\n2. **Omission of Iconic Physical Features & Invented Staff Material (\"手握木杖\"):**\n   * **Omission / Minor embellishment.** The texts say 「杖」 or 「策」 without specifying it was wooden (木杖). More importantly, the draft omits his sole canonical visual traits: wearing two yellow snakes on his ears and holding yellow (or blue-green and yellow) snakes in his hands.\n3. **Direction & Scenery (\"跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑\"):**\n   * Westward pursuit aligns canonically with **「入日」** / **「逮之于禺谷」** (catching up to the sun at Yugu / Yuyuan, the western sunset valley) and his subsequent turn northward after drinking at the Yellow and Wei rivers. However, \"mountains and valleys\" and \"scorching golden light\" are modern descriptive additions.\n4. **Cause of Death (\"力竭倒下\"):**\n   * **Imprecise.** Canonical sources specify that he **died of thirst on the way** (**「未至，道渴而死」**), rather than simply collapsing from physical exhaustion. *(A separate canonical strand in Dahuang Beijing / Dahuang Dongjing states he was slain by the dragon Yinglong.)*\n5. **Transformation & Description of the Peach Forest (\"木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望\"):**\n   * **Partly non-canonical.** First, classical texts name the forest **鄧林 (Denglin)**; \"peach forest\" (桃林) comes from later commentary rather than the primary narrative. Second, *Liezi* specifies the forest grew because the discarded staff was **soaked by the fat and flesh of his corpse** (「弃其杖，尸膏肉所浸，生邓林」). Third, **\"四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望\"** is a modern literary/textbook invention with no basis in the classical sources (and peach trees are deciduous, not evergreen).",
+  "characterBibleBefore": "Kuafu is a heroic, youthful-prime folkloric giant (always clean-shaven with smooth jawline, dark expressive eyes, bold black brows—never a beard, mustache, goatee, stubble, or elderly wrinkles) crafted from layered terracotta-sienna, burnt-umber, and indigo hand-painted tissue paper with thick wild dark-indigo cut-paper hair, a draped ochre tunic, and a tall wood-grain painted staff. The Sun is an oversized blazing disc of layered vermilion, tangerine, and cadmium-yellow painted tissue-paper strips.",
+  "characterBibleAfter": "Kuafu is a towering humanoid giant rendered in layered hand-painted cut-paper collage: warm terracotta-ochre skin with subtle mottled brush textures, charcoal-black hair bound in a high topknot, clean-shaven jaw, thick dark brows, two curled golden-yellow snakes adorning both ears, a cyan-green snake coiled on his right forearm and a golden-yellow snake on his left forearm, wearing a knee-length raw-ochre and bark-brown tunic with a hemp rope belt, and always accompanied by his tall gnarled dark-brown staff.",
+  "generatedAt": 1796340498385
+ },
+ "storyboardRaw": {
+  "characterBible": "Kuafu is a towering humanoid giant rendered in layered hand-painted cut-paper collage: warm terracotta-ochre skin with subtle mottled brush textures, charcoal-black hair bound in a high topknot, clean-shaven jaw, thick dark brows, two curled golden-yellow snakes adorning both ears, a cyan-green snake coiled on his right forearm and a golden-yellow snake on his left forearm, wearing a knee-length raw-ochre and bark-brown tunic with a hemp rope belt, and always accompanied by his tall gnarled dark-brown staff.",
+  "styleNotes": "Full-bleed 16:9 edge-to-edge animated 2D paper-collage art in the spirit of Eric Carle, crafted from hand-painted acrylic tissue paper with visible dry-brush streaks, marbled pigment textures, and crisp scissor-cut paper edges. Layered mountain ridges, curling river ribbons, arid cracked plains, and blooming canopies are built from overlapping translucent and opaque paper cutouts with subtle paper-grain depth and soft directional lighting. Never include picture-frame borders, white margins, or blank studio cutouts.",
+  "musicPrompt": "Gentle 30-second acoustic storybook chamber music, instrumental only with no vocals, featuring a lyrical bamboo dizi flute, warm plucked guzheng, resonant cello, and soft wooden percussion, evoking ancient northern Chinese myth with wonder, heartfelt determination, and peaceful resolution.",
+  "musicCuePrompts": {
+   "heroicWarm": "Acoustic storybook chamber score, instrumental only, featuring bright bamboo dizi flute, rhythmic plucked guzheng, warm supporting cello, and light wooden frame drum, steady uplifting tempo full of mythic wonder and determined forward motion.",
+   "somberTense": "Acoustic storybook chamber score, instrumental only, featuring breathy low bamboo dizi flute, sparse melancholic guzheng notes, deep sustained cello bowed slowly, and quiet hollow woodblock pulse, poignant and suspenseful mood conveying scorching thirst and exhaustion.",
+   "joyfulFinale": "Acoustic storybook chamber score, instrumental only, featuring soaring warm bamboo dizi flute, cascading arpeggiated guzheng strings, rich radiant cello harmonies, and gentle chime accents, blossoming into a serene, hopeful picture-book finale."
+  },
+  "palette": [
+   {
+    "name": "Terracotta Ochre",
+    "hex": "#C86D44",
+    "usage": "Kuafu's painted paper skin and warm canyon cliff cutouts"
+   },
+   {
+    "name": "Blazing Sun Gold",
+    "hex": "#F49D2A",
+    "usage": "The radiant sun orb, golden ear-snakes, and warm sunlit highlights"
+   },
+   {
+    "name": "Northern Indigo",
+    "hex": "#2B3D5B",
+    "usage": "Distant mountain silhouettes, deep dusk shadows, and moonlit night sky"
+   },
+   {
+    "name": "River Cerulean",
+    "hex": "#3B7A8C",
+    "usage": "Swirling paper currents of the Yellow and Wei rivers and cyan forearm snake"
+   },
+   {
+    "name": "Peach Blossom Coral",
+    "hex": "#E87A88",
+    "usage": "Denglin peach forest blossoms and joyful sunrise sky accents"
+   }
+  ],
+  "characters": [
+   {
+    "id": "kuafu",
+    "name": "Kuafu (夸父)",
+    "role": "Protagonist — Giant of the Northern Mountains",
+    "description": "A towering humanoid giant with warm terracotta-ochre hand-painted paper skin, thick charcoal-black hair tied in a high topknot, a clean-shaven strong jaw, and thick dark expressive eyebrows. He wears two small curled golden-yellow snakes as ear ornaments on his ears, with a cyan-green snake coiled around his right forearm and a golden-yellow snake coiled around his left forearm. He is dressed in a rugged knee-length raw-ochre and bark-brown cut-paper tunic tied with a woven hemp belt, and carries a tall gnarled dark-brown staff."
+   }
+  ],
+  "groundingNotes": "### Canonical Fact Sheet: \"Kuafu Chases the Sun\" (夸父逐日)\n\n#### 1. Canonical Source Texts & Classical Quotes\n* **Earliest Core Source — *Shan Hai Jing: Haiwai Beijing* (《山海经·海外北经》):**\n  * > 「夸父與日逐走，入日。渴，欲得飲，飲於河、渭；河、渭不足，北飲大澤。未至，道渴而死。棄其杖，化為鄧林。」\n  * Adjacent entry (*Bofu Guo* / Kuafu's tribe):\n    > 「博父國在聶耳東，其為人大，右手操青蛇，左手操黃蛇。鄧林在其東，二樹木。一曰博父。」 *(Scholars and commentators note \"Bofu\" [博父] is an orthographic variant of \"Kuafu\" [夸父].)*\n* **Lineage, Appearance & Variant Ending — *Shan Hai Jing: Dahuang Beijing* (《山海经·大荒北经》):**\n  * > 「大荒之中，有山名曰成都載天。有人珥兩黃蛇，把兩黃蛇，名曰夸父。后土生信，信生夸父。夸父不量力，欲追日景，逮之于禺谷。將飲河而不足也，將走大澤，未至，死于此。應龍已殺蚩尤，又殺夸父，乃去南方處之，故南方多雨。」\n* **Variant Reference — *Shan Hai Jing: Dahuang Dongjing* (《山海经·大荒东经》):**\n  * > 「應龍處南極，殺蚩尤與夸父，不得復上，故下數旱。」\n* **Geographic Peach Forest Link — *Shan Hai Jing: Zhongshan Jing* (《山海经·中山经》):**\n  * > 「又西九十里，曰夸父之山……其北有林焉，名曰桃林，是廣員三百里，其中多馬。」\n* **Literary Expansion — *Liezi: Tangwen* (《列子·汤问》):**\n  * > 「夸父不量力，欲追日影，逐之于隅谷之际。渴欲得饮，赴饮河、渭。河、渭不足，将走北饮大泽。未至，道渴而死。弃其杖，尸膏肉所浸，生邓林。邓林弥广数千里焉。」\n* **Early Geographical Reference — *Huainanzi: Dixingxun* (《淮南子·地形训》):**\n  * > 「夸父、耽耳在其北方。夸父棄其策，是為鄧林。」\n\n---\n\n#### 2. Species, Lineage, Physical Description, Colors & Gear\n* **Species & Lineage:** Described as a divine person/giant (「蓋神人之名也」 per Guo Pu's commentary; 「神獸也」 per Gao You's *Huainanzi* commentary) and a descendant of the earth deity Houtu (「后土生信，信生夸父」). Associated with the northern mountain **Chengdu Zaitian** (成都載天) and the giant-people state **Bofu/Kuafu Guo**. *(Note: A separate entry in 《山海经·西次三经》 mentions a monkey-like rock-throwing beast named Jufu [舉父], which Guo Pu notes was also written as Kuafu; however, the sun-chaser is depicted as a humanoid giant.)*\n* **Anatomy & Stature:** Humanoid giant (「有人…名曰夸父」; 「其為人大」), large enough to race the sun and drain the Yellow and Wei rivers. Hair, eye, and skin colors are **unspecified** in canonical texts.\n* **Snakes & Colors (Canonical):**\n  * *Dahuang Beijing*: Wears **two yellow snakes** as ear ornaments and holds **two yellow snakes** in his hands (「珥兩黃蛇，把兩黃蛇」).\n  * *Haiwai Beijing* (under Bofu Guo): Holds a **blue-green/cyan snake (青蛇)** in his right hand and a **yellow snake (黃蛇)** in his left hand (「右手操青蛇，左手操黃蛇」).\n* **Staff:** Carries a staff/cane (**「杖」** in *Shan Hai Jing* and *Liezi*; **「策」** in *Huainanzi*). Its material (e.g., wood) is **unspecified**.\n* **Clothing:** **Completely unspecified** in all canonical sources.\n* **The Resulting Forest (鄧林 / 桃林):** Called **Denglin (鄧林)** in *Shan Hai Jing*, *Liezi*, and *Huainanzi*. Described as \"two trees\" (「二樹木」—vast enough that two trees form a forest) in *Haiwai Beijing* and stretching \"several thousand *li*\" (「弥广数千里」) in *Liezi*. Later commentators (Zhang Zhan on *Liezi*; Bi Yuan on *Shan Hai Jing*) identify *Denglin* as a **peach forest (桃林)** based on phonetic similarity and the peach forest north of Mount Kuafu in *Zhongshan Jing*.\n\n---\n\n#### 3. Inaccuracies & Non-Canonical Embellishments in the Draft Manuscript\n1. **\"心地善良\" (Kind-hearted) & Altruistic Motive (\"看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们\"):**\n   * **Inaccurate/Non-canonical.** Classical sources give no altruistic motive (nothing about cold nights or bringing eternal light to humanity). *Haiwai Beijing* gives no motive beyond racing the sun (「與日逐走」); *Dahuang Beijing* and *Liezi* explicitly frame his act as reckless overreach: **「不量力，欲追日景（影）」** (\"not measuring his own strength, he wanted to chase the sun's shadow/light\").\n2. **Omission of Iconic Physical Features & Invented Staff Material (\"手握木杖\"):**\n   * **Omission / Minor embellishment.** The texts say 「杖」 or 「策」 without specifying it was wooden (木杖). More importantly, the draft omits his sole canonical visual traits: wearing two yellow snakes on his ears and holding yellow (or blue-green and yellow) snakes in his hands.\n3. **Direction & Scenery (\"跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑\"):**\n   * Westward pursuit aligns canonically with **「入日」** / **「逮之于禺谷」** (catching up to the sun at Yugu / Yuyuan, the western sunset valley) and his subsequent turn northward after drinking at the Yellow and Wei rivers. However, \"mountains and valleys\" and \"scorching golden light\" are modern descriptive additions.\n4. **Cause of Death (\"力竭倒下\"):**\n   * **Imprecise.** Canonical sources specify that he **died of thirst on the way** (**「未至，道渴而死」**), rather than simply collapsing from physical exhaustion. *(A separate canonical strand in Dahuang Beijing / Dahuang Dongjing states he was slain by the dragon Yinglong.)*\n5. **Transformation & Description of the Peach Forest (\"木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望\"):**\n   * **Partly non-canonical.** First, classical texts name the forest **鄧林 (Denglin)**; \"peach forest\" (桃林) comes from later commentary rather than the primary narrative. Second, *Liezi* specifies the forest grew because the discarded staff was **soaked by the fat and flesh of his corpse** (「弃其杖，尸膏肉所浸，生邓林」). Third, **\"四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望\"** is a modern literary/textbook invention with no basis in the classical sources (and peach trees are deciduous, not evergreen).",
+  "groundingSources": [
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEFsBYU_nzltCOPz-5uM3WFFt3v72XX9ak12nUpIr7sTRGcgWeAzJK--xKxQPcZlQSkTsrvkQ9dF84p17oE9qXttGaEmW2mwxh4oGfzuHXmeRU0LSCqzRbDScQLYI73IOkwMtV_gPgVg=="
+   },
+   {
+    "title": "guwendao.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0hIcaZ6-RfZViBDY1Del6OOl8wLmnJ_-i9_C2LGi6-j_uoVACAhQApeOjj5zU91_II8vK8YTl4IPvwpy1oZBDIuIteRidBFTJAh_HKQAa1ETIEQldG4m8N6trI0cR0soHn1is6aAq0lU="
+   },
+   {
+    "title": "wangyurui.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEx0--B8nWS_4TRwEh83MBb7jtVy4qhci-cm_VYQxJ5x1gpKiOKvBmqoCScUEQs8I5nUag9hmAESuoluhijw6DAHvD7TJm09oIFHmFBes81sWfRfVMJRL3Bey-xclL6ohDxA8jgJdmj9I30dX7kE0DiueI-owZTA=="
+   },
+   {
+    "title": "scribd.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHI-3tgXVShdY711nNAPgXG5rgQIKfufiiCbXAKlXKOORiN3BrUECKNAWV29AD6Is38TfgqBfsGjYVE4p3Mp7LCjrPWMP9yq0YC3th2VFzprWKDceW9yX1yDi5aYVlCeFxKdhsbIspsS0p99zDz6pO4F_VeBLwNweLoNM39i30uoESqhLM="
+   },
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRVrDAFS5m9wZ8ilx_dDSUOpEN6sp6xSb7s7_xwAJtZQJirAynNYkMws6YRCcC7qmPjPVYFMlICSJWU37qGvTMTdKLEIwaoEIV7lJF_pBmBwNMaOxxHkZeVBvRxELgWHQWP4cmTkh_lkhH-x_JRGSbOXlafQ_9rzZCsCb3GimWni-ixdpxtr-FLYln1y-EKT4fuf1w"
+   },
+   {
+    "title": "quanxue.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4hwRaqjlJmtsBSlBvtaVCqoiR9NQTmBMkg_PSZHycJlv8n-Jzr_wWLA2Q7y4fD3W_4LoZOrTL2YjOk1y344lsZBnd8sZiQlitShuw0vOCKFXLk6E98OpQIRbousgvUvm1FLnyXwwZtM6qg5Y="
+   },
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8aGRILah3_esU16Mj1xO4P5RStGGUl0NLTAP7GDszAKI76zYV2k1mctwyQY7RMD8tPdqmzahfHHK26miewIArKrWaXJOo_E5KIk9Mm7ssu63UniuWVQ6IAwjITKMO_UGLkDUBmUe7OEsWDBnoHg=="
+   },
+   {
+    "title": "gushiwen.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAnIwW1vmgfXK6kk9fskdTGhJuXf01uCOFNypDXtxcwtqYgFLQPokdS-NSCGQEkEhz1479vtvTnpvkYOd7rvB-rnB-7YADQirvgWU3Ktw116U4QYEXeNP4ItukBg0atFQ9D5Ob"
+   },
+   {
+    "title": "xinfajia.net",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFh6qUZnUyXRQ2GdAlQrsIV6emHCgrTMv89oRKSDJjTNfYZlvDMOQyO9dIKnJCO3_cpS98HkZYep4q2LqrD67YlMMSwPwlxH21RbGwseMu6fmdj2z3EXPUFTjpytti3XRl7Jtsqz0A="
+   },
+   {
+    "title": "sohu.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLUi1yRKSC2DIoDL30oWGLMXo47YL6yf-_ACoSg4uOv9pNxr3mKIgmxf6lrhJssGQMVZaXdR5FAgDGnsWDlPiVq0Jwtwkid93emKszR2AwFnYfT1c8vlXU_imxN7eHfX4="
+   },
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIvOBhvpvb03nyu1J12Z-cyqa4onP5pqCML4JOlo2Cg9-p_gfAa_rjVogH-ph8XExcMIiL-2K3nvCnVKapwbe8MQaTUSAYwpxyjQ-OSKCVpEK4IdEw8VOC1-4Fnbe8rkUTscIK"
+   },
+   {
+    "title": "ziyexing.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG058Byql1k_OEIlFyzYHwXQhEN1wAgDYeuFpchMjjg-YQBZDB_zEcO59lNDpD0LSHS5w_65Hg_IPGXstqNGsuD1QIigo9Li9kXUsb-QRR6EzVNrhC2YI6cL00yjeDaakKcwBSOT11ANQ=="
+   },
+   {
+    "title": "sina.com.cn",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHClCKBzBe0FdFZhiyuCy3llJ_D95O4A5XuIG6GyEh8KXhC3JnWh-gEp159LXQn4yws7Vq7W8TUa_hnF4jEhhGY_DxVsT5gM0LF48SMyn7quLFwMAM-j--lAcMmOGe1b3UteEFq6xDuNM1mjQ=="
+   },
+   {
+    "title": "udn.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEfp4LWLx6EkZHt6Gp0UhCSp3E_qMXtO189hi9gU7qv_7UNegicG_Rln9qAn1674XoMcuIzNxa0_OUjxdJ9SLiOg7lx-gV2Nlv69YLyhElgz8DS_GMH1q9iTRHHq8aoe-HzynCESR5t"
+   },
+   {
+    "title": "ctext.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdeN4-UPhlnVfG_Eo5DkYyM7u52lYKDU7wAuZt8mVbYIM8mTN5KHHGorFp3L_jwrYQhG6movyW_hY11TenyA7T488U6EjTrHz4Z248j9bwmb4m3JiNx93IreZGstGwDmLRGwPT"
+   },
+   {
+    "title": "duguwen.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmGMXXQKXISYaKcZkcFvPqMxJwdJ2hdXtWHpmwq6ATWUi_KZeJMrd3cTAkPS6N0FmjMNkO0HCaK25rmoCNMpCcU4lEpdpTXbvoEpNOyQkoQatjZItuKQClbuQ="
+   },
+   {
+    "title": "5000yan.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWVhh7S8OKkAuKeBUPOEmU4_OY98wvXoMG6ljqYhkwO9RLhbuQ6dSki7AiflDDA5ckzO0x-NMZgS740NO_7l4OwtDKriFWAu01MMj7jgVz1rYOi8PPYB4rKBJMqaMelA=="
+   }
+  ],
+  "promptBeforeGrounding": "Story Title: Kuafu Chases the Sun (夸父逐日)\nNative Language: Chinese (Mandarin)\nSource Story:\n远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们。夸父手握木杖，迈开大步跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑。跑得口渴难耐时，他一口气喝干了奔腾的黄河与渭河，仍未解渴，便继续向北方大泽前行。最终夸父力竭倒下，但他手中落地的木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望。",
+  "promptAfterGrounding": "Story Title: Kuafu Chases the Sun (夸父逐日)\nNative Language: Chinese (Mandarin)\nSource Story:\n远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们。夸父手握木杖，迈开大步跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑。跑得口渴难耐时，他一口气喝干了奔腾的黄河与渭河，仍未解渴，便继续向北方大泽前行。最终夸父力竭倒下，但他手中落地的木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望。\n\nVerified Canonical Fact Sheet (from Google Search):\n### Canonical Fact Sheet: \"Kuafu Chases the Sun\" (夸父逐日)\n\n#### 1. Canonical Source Texts & Classical Quotes\n* **Earliest Core Source — *Shan Hai Jing: Haiwai Beijing* (《山海经·海外北经》):**\n  * > 「夸父與日逐走，入日。渴，欲得飲，飲於河、渭；河、渭不足，北飲大澤。未至，道渴而死。棄其杖，化為鄧林。」\n  * Adjacent entry (*Bofu Guo* / Kuafu's tribe):\n    > 「博父國在聶耳東，其為人大，右手操青蛇，左手操黃蛇。鄧林在其東，二樹木。一曰博父。」 *(Scholars and commentators note \"Bofu\" [博父] is an orthographic variant of \"Kuafu\" [夸父].)*\n* **Lineage, Appearance & Variant Ending — *Shan Hai Jing: Dahuang Beijing* (《山海经·大荒北经》):**\n  * > 「大荒之中，有山名曰成都載天。有人珥兩黃蛇，把兩黃蛇，名曰夸父。后土生信，信生夸父。夸父不量力，欲追日景，逮之于禺谷。將飲河而不足也，將走大澤，未至，死于此。應龍已殺蚩尤，又殺夸父，乃去南方處之，故南方多雨。」\n* **Variant Reference — *Shan Hai Jing: Dahuang Dongjing* (《山海经·大荒东经》):**\n  * > 「應龍處南極，殺蚩尤與夸父，不得復上，故下數旱。」\n* **Geographic Peach Forest Link — *Shan Hai Jing: Zhongshan Jing* (《山海经·中山经》):**\n  * > 「又西九十里，曰夸父之山……其北有林焉，名曰桃林，是廣員三百里，其中多馬。」\n* **Literary Expansion — *Liezi: Tangwen* (《列子·汤问》):**\n  * > 「夸父不量力，欲追日影，逐之于隅谷之际。渴欲得饮，赴饮河、渭。河、渭不足，将走北饮大泽。未至，道渴而死。弃其杖，尸膏肉所浸，生邓林。邓林弥广数千里焉。」\n* **Early Geographical Reference — *Huainanzi: Dixingxun* (《淮南子·地形训》):**\n  * > 「夸父、耽耳在其北方。夸父棄其策，是為鄧林。」\n\n---\n\n#### 2. Species, Lineage, Physical Description, Colors & Gear\n* **Species & Lineage:** Described as a divine person/giant (「蓋神人之名也」 per Guo Pu's commentary; 「神獸也」 per Gao You's *Huainanzi* commentary) and a descendant of the earth deity Houtu (「后土生信，信生夸父」). Associated with the northern mountain **Chengdu Zaitian** (成都載天) and the giant-people state **Bofu/Kuafu Guo**. *(Note: A separate entry in 《山海经·西次三经》 mentions a monkey-like rock-throwing beast named Jufu [舉父], which Guo Pu notes was also written as Kuafu; however, the sun-chaser is depicted as a humanoid giant.)*\n* **Anatomy & Stature:** Humanoid giant (「有人…名曰夸父」; 「其為人大」), large enough to race the sun and drain the Yellow and Wei rivers. Hair, eye, and skin colors are **unspecified** in canonical texts.\n* **Snakes & Colors (Canonical):**\n  * *Dahuang Beijing*: Wears **two yellow snakes** as ear ornaments and holds **two yellow snakes** in his hands (「珥兩黃蛇，把兩黃蛇」).\n  * *Haiwai Beijing* (under Bofu Guo): Holds a **blue-green/cyan snake (青蛇)** in his right hand and a **yellow snake (黃蛇)** in his left hand (「右手操青蛇，左手操黃蛇」).\n* **Staff:** Carries a staff/cane (**「杖」** in *Shan Hai Jing* and *Liezi*; **「策」** in *Huainanzi*). Its material (e.g., wood) is **unspecified**.\n* **Clothing:** **Completely unspecified** in all canonical sources.\n* **The Resulting Forest (鄧林 / 桃林):** Called **Denglin (鄧林)** in *Shan Hai Jing*, *Liezi*, and *Huainanzi*. Described as \"two trees\" (「二樹木」—vast enough that two trees form a forest) in *Haiwai Beijing* and stretching \"several thousand *li*\" (「弥广数千里」) in *Liezi*. Later commentators (Zhang Zhan on *Liezi*; Bi Yuan on *Shan Hai Jing*) identify *Denglin* as a **peach forest (桃林)** based on phonetic similarity and the peach forest north of Mount Kuafu in *Zhongshan Jing*.\n\n---\n\n#### 3. Inaccuracies & Non-Canonical Embellishments in the Draft Manuscript\n1. **\"心地善良\" (Kind-hearted) & Altruistic Motive (\"看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们\"):**\n   * **Inaccurate/Non-canonical.** Classical sources give no altruistic motive (nothing about cold nights or bringing eternal light to humanity). *Haiwai Beijing* gives no motive beyond racing the sun (「與日逐走」); *Dahuang Beijing* and *Liezi* explicitly frame his act as reckless overreach: **「不量力，欲追日景（影）」** (\"not measuring his own strength, he wanted to chase the sun's shadow/light\").\n2. **Omission of Iconic Physical Features & Invented Staff Material (\"手握木杖\"):**\n   * **Omission / Minor embellishment.** The texts say 「杖」 or 「策」 without specifying it was wooden (木杖). More importantly, the draft omits his sole canonical visual traits: wearing two yellow snakes on his ears and holding yellow (or blue-green and yellow) snakes in his hands.\n3. **Direction & Scenery (\"跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑\"):**\n   * Westward pursuit aligns canonically with **「入日」** / **「逮之于禺谷」** (catching up to the sun at Yugu / Yuyuan, the western sunset valley) and his subsequent turn northward after drinking at the Yellow and Wei rivers. However, \"mountains and valleys\" and \"scorching golden light\" are modern descriptive additions.\n4. **Cause of Death (\"力竭倒下\"):**\n   * **Imprecise.** Canonical sources specify that he **died of thirst on the way** (**「未至，道渴而死」**), rather than simply collapsing from physical exhaustion. *(A separate canonical strand in Dahuang Beijing / Dahuang Dongjing states he was slain by the dragon Yinglong.)*\n5. **Transformation & Description of the Peach Forest (\"木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望\"):**\n   * **Partly non-canonical.** First, classical texts name the forest **鄧林 (Denglin)**; \"peach forest\" (桃林) comes from later commentary rather than the primary narrative. Second, *Liezi* specifies the forest grew because the discarded staff was **soaked by the fat and flesh of his corpse** (「弃其杖，尸膏肉所浸，生邓林」). Third, **\"四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望\"** is a modern literary/textbook invention with no basis in the classical sources (and peach trees are deciduous, not evergreen)."
+ },
+ "autoProduce": {
+  "mode": "fresh-rebuild",
+  "storyboardAt": 1796340498386
+ },
+ "masterNarrationTracks": {
+  "onetake-1796340498388-ch1": "media/master-onetake-1796340498388-ch1.wav",
+  "onetake-1796340498388-ch2": "media/master-onetake-1796340498388-ch2.wav"
+ },
+ "referenceSheetImage": "media/sheet-kuafu.jpg",
+ "musicAudio": "media/music-heroic-warm.mp3"
+}

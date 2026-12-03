@@ -1,0 +1,268 @@
+{
+ "total_usd": 5.7683,
+ "by_model": {
+  "gemini-4-hydrogen": 0.2157,
+  "gemini-3.8-flash-tts": 0.014,
+  "gemini-nano-banana-2.1": 0.3945,
+  "gemini-omni-1.2-flash": 5.0244,
+  "lyria-3-clip-preview": 0.12
+ },
+ "calls": [
+  {
+   "t": "2026-12-03T23:27:22Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "storyboard: search grounding",
+   "usd": 0.08082,
+   "tokens": {
+    "in": 476,
+    "image_out": 0,
+    "other_out": 6656
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T23:28:18Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "storyboard",
+   "usd": 0.11106,
+   "tokens": {
+    "in": 3976,
+    "image_out": 0,
+    "other_out": 8592
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T23:28:29Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "one-take chapter 1",
+   "usd": 0.00983,
+   "tokens": {
+    "in": 122,
+    "image_out": 0,
+    "other_out": 1086
+   }
+  },
+  {
+   "t": "2026-12-03T23:28:32Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "align one-take",
+   "usd": 0.01348,
+   "tokens": {
+    "in": 2888,
+    "image_out": 0,
+    "other_out": 642
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T23:28:38Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "one-take chapter 2",
+   "usd": 0.00418,
+   "tokens": {
+    "in": 52,
+    "image_out": 0,
+    "other_out": 462
+   }
+  },
+  {
+   "t": "2026-12-03T23:28:41Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "align one-take",
+   "usd": 0.01027,
+   "tokens": {
+    "in": 1441,
+    "image_out": 0,
+    "other_out": 616
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T23:29:00Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: kuafu",
+   "usd": 0.0551,
+   "tokens": {
+    "in": 641,
+    "image_out": 1120,
+    "other_out": 2739
+   }
+  },
+  {
+   "t": "2026-12-03T23:29:22Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u5317\u65b9\u5de8\u4eba",
+   "usd": 0.04827,
+   "tokens": {
+    "in": 1947,
+    "image_out": 1120,
+    "other_out": 1567
+   }
+  },
+  {
+   "t": "2026-12-03T23:29:33Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u8fc8\u6b65\u9010\u65e5",
+   "usd": 0.04248,
+   "tokens": {
+    "in": 3101,
+    "image_out": 1120,
+    "other_out": 564
+   }
+  },
+  {
+   "t": "2026-12-03T23:29:49Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u70bd\u70ed\u897f\u8ffd",
+   "usd": 0.05027,
+   "tokens": {
+    "in": 3104,
+    "image_out": 1120,
+    "other_out": 1602
+   }
+  },
+  {
+   "t": "2026-12-03T23:30:06Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u996e\u5c3d\u6cb3\u6e2d",
+   "usd": 0.05166,
+   "tokens": {
+    "in": 3114,
+    "image_out": 1120,
+    "other_out": 1785
+   }
+  },
+  {
+   "t": "2026-12-03T23:30:23Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u5317\u5954\u5927\u6cfd",
+   "usd": 0.05389,
+   "tokens": {
+    "in": 3085,
+    "image_out": 1120,
+    "other_out": 2089
+   }
+  },
+  {
+   "t": "2026-12-03T23:30:40Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u9053\u6e34\u800c\u901d",
+   "usd": 0.05139,
+   "tokens": {
+    "in": 3092,
+    "image_out": 1120,
+    "other_out": 1753
+   }
+  },
+  {
+   "t": "2026-12-03T23:30:51Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: \u6756\u5316\u6843\u6797",
+   "usd": 0.04131,
+   "tokens": {
+    "in": 503,
+    "image_out": 1120,
+    "other_out": 928
+   }
+  },
+  {
+   "t": "2026-12-03T23:31:25Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.7065,
+   "tokens": {
+    "in": 2988,
+    "video_out": 57920,
+    "other_out": 775
+   }
+  },
+  {
+   "t": "2026-12-03T23:32:01Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.70528,
+   "tokens": {
+    "in": 2980,
+    "video_out": 57920,
+    "other_out": 641
+   }
+  },
+  {
+   "t": "2026-12-03T23:32:32Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.70627,
+   "tokens": {
+    "in": 2985,
+    "video_out": 57920,
+    "other_out": 750
+   }
+  },
+  {
+   "t": "2026-12-03T23:33:06Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.7072,
+   "tokens": {
+    "in": 2991,
+    "video_out": 57920,
+    "other_out": 853
+   }
+  },
+  {
+   "t": "2026-12-03T23:33:50Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.71288,
+   "tokens": {
+    "in": 2986,
+    "video_out": 57920,
+    "other_out": 1484
+   }
+  },
+  {
+   "t": "2026-12-03T23:34:22Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.70863,
+   "tokens": {
+    "in": 2981,
+    "video_out": 57920,
+    "other_out": 1013
+   }
+  },
+  {
+   "t": "2026-12-03T23:35:07Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.77756,
+   "tokens": {
+    "in": 1675,
+    "video_out": 63712,
+    "other_out": 1167
+   }
+  },
+  {
+   "t": "2026-12-03T23:35:16Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: heroic-warm",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-12-03T23:35:24Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: somber-tense",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-12-03T23:35:32Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: joyful-finale",
+   "usd": 0.04,
+   "tokens": {}
+  }
+ ]
+}
