@@ -1,0 +1,334 @@
+{
+ "total_usd": 6.7703,
+ "by_model": {
+  "gemini-4-hydrogen": 0.1947,
+  "gemini-3.8-flash-tts": 0.0163,
+  "gemini-nano-banana-2.1": 0.6334,
+  "gemini-omni-1.2-flash": 5.806,
+  "lyria-3-clip-preview": 0.12
+ },
+ "calls": [
+  {
+   "t": "2026-12-03T23:27:32Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "storyboard: search grounding",
+   "usd": 0.06604,
+   "tokens": {
+    "in": 426,
+    "image_out": 0,
+    "other_out": 5432
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T23:28:11Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "storyboard",
+   "usd": 0.1005,
+   "tokens": {
+    "in": 3619,
+    "image_out": 0,
+    "other_out": 7772
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T23:28:20Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "one-take chapter 1",
+   "usd": 0.0088,
+   "tokens": {
+    "in": 102,
+    "image_out": 0,
+    "other_out": 972
+   }
+  },
+  {
+   "t": "2026-12-03T23:28:24Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "align one-take",
+   "usd": 0.01338,
+   "tokens": {
+    "in": 2531,
+    "image_out": 0,
+    "other_out": 693
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T23:28:32Z",
+   "model": "gemini-3.8-flash-tts",
+   "purpose": "one-take chapter 2",
+   "usd": 0.00753,
+   "tokens": {
+    "in": 80,
+    "image_out": 0,
+    "other_out": 832
+   }
+  },
+  {
+   "t": "2026-12-03T23:28:37Z",
+   "model": "gemini-4-hydrogen",
+   "purpose": "align one-take",
+   "usd": 0.01481,
+   "tokens": {
+    "in": 2295,
+    "image_out": 0,
+    "other_out": 852
+   },
+   "price_is_estimate": true
+  },
+  {
+   "t": "2026-12-03T23:28:53Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: red-riding-hood",
+   "usd": 0.04869,
+   "tokens": {
+    "in": 583,
+    "image_out": 1120,
+    "other_out": 1895
+   }
+  },
+  {
+   "t": "2026-12-03T23:29:09Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: mother",
+   "usd": 0.0494,
+   "tokens": {
+    "in": 1758,
+    "image_out": 1120,
+    "other_out": 1755
+   }
+  },
+  {
+   "t": "2026-12-03T23:29:26Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: sly-wolf",
+   "usd": 0.00264,
+   "tokens": {
+    "in": 1758,
+    "image_out": 0,
+    "other_out": 0
+   }
+  },
+  {
+   "t": "2026-12-03T23:29:40Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: disguised-wolf",
+   "usd": 0.04637,
+   "tokens": {
+    "in": 1780,
+    "image_out": 1120,
+    "other_out": 1347
+   }
+  },
+  {
+   "t": "2026-12-03T23:29:54Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: grandmother",
+   "usd": 0.04625,
+   "tokens": {
+    "in": 1752,
+    "image_out": 1120,
+    "other_out": 1336
+   }
+  },
+  {
+   "t": "2026-12-03T23:30:06Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: huntsman",
+   "usd": 0.046,
+   "tokens": {
+    "in": 1761,
+    "image_out": 1120,
+    "other_out": 1301
+   }
+  },
+  {
+   "t": "2026-12-03T23:30:21Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "style sheet: sly-wolf",
+   "usd": 0.04563,
+   "tokens": {
+    "in": 1758,
+    "image_out": 1120,
+    "other_out": 1253
+   }
+  },
+  {
+   "t": "2026-12-03T23:30:35Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: The Red Velvet Cap",
+   "usd": 0.04559,
+   "tokens": {
+    "in": 3042,
+    "image_out": 1120,
+    "other_out": 990
+   }
+  },
+  {
+   "t": "2026-12-03T23:30:55Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Under the Three Great Oaks",
+   "usd": 0.05354,
+   "tokens": {
+    "in": 4201,
+    "image_out": 1120,
+    "other_out": 1819
+   }
+  },
+  {
+   "t": "2026-12-03T23:31:12Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: The Open Cottage Door",
+   "usd": 0.04975,
+   "tokens": {
+    "in": 2987,
+    "image_out": 1120,
+    "other_out": 1556
+   }
+  },
+  {
+   "t": "2026-12-03T23:31:29Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Inside the Curtained Bedroom",
+   "usd": 0.05279,
+   "tokens": {
+    "in": 4251,
+    "image_out": 1120,
+    "other_out": 1708
+   }
+  },
+  {
+   "t": "2026-12-03T23:31:49Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: The Huntsman Hears a Snore",
+   "usd": 0.05178,
+   "tokens": {
+    "in": 4222,
+    "image_out": 1120,
+    "other_out": 1579
+   }
+  },
+  {
+   "t": "2026-12-03T23:32:02Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Saved Safe and Sound",
+   "usd": 0.0465,
+   "tokens": {
+    "in": 5396,
+    "image_out": 1120,
+    "other_out": 641
+   }
+  },
+  {
+   "t": "2026-12-03T23:32:14Z",
+   "model": "gemini-nano-banana-2.1",
+   "purpose": "keyframe: Cake and Warmth Together",
+   "usd": 0.04837,
+   "tokens": {
+    "in": 5408,
+    "image_out": 1120,
+    "other_out": 888
+   }
+  },
+  {
+   "t": "2026-12-03T23:33:03Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.779,
+   "tokens": {
+    "in": 4111,
+    "video_out": 63712,
+    "other_out": 921
+   }
+  },
+  {
+   "t": "2026-12-03T23:33:44Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.71156,
+   "tokens": {
+    "in": 4111,
+    "video_out": 57920,
+    "other_out": 1150
+   }
+  },
+  {
+   "t": "2026-12-03T23:34:18Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (10s)",
+   "usd": 0.70659,
+   "tokens": {
+    "in": 2897,
+    "video_out": 57920,
+    "other_out": 800
+   }
+  },
+  {
+   "t": "2026-12-03T23:35:06Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (13s)",
+   "usd": 0.91875,
+   "tokens": {
+    "in": 4151,
+    "video_out": 75296,
+    "other_out": 997
+   }
+  },
+  {
+   "t": "2026-12-03T23:36:05Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (14s)",
+   "usd": 0.9913,
+   "tokens": {
+    "in": 4125,
+    "video_out": 81088,
+    "other_out": 1340
+   }
+  },
+  {
+   "t": "2026-12-03T23:36:54Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (13s)",
+   "usd": 0.92102,
+   "tokens": {
+    "in": 5316,
+    "video_out": 75296,
+    "other_out": 1055
+   }
+  },
+  {
+   "t": "2026-12-03T23:37:41Z",
+   "model": "gemini-omni-1.2-flash",
+   "purpose": "video (11s)",
+   "usd": 0.77776,
+   "tokens": {
+    "in": 5315,
+    "video_out": 63712,
+    "other_out": 583
+   }
+  },
+  {
+   "t": "2026-12-03T23:37:55Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: heroic-warm",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-12-03T23:38:12Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: somber-tense",
+   "usd": 0.04,
+   "tokens": {}
+  },
+  {
+   "t": "2026-12-03T23:38:20Z",
+   "model": "lyria-3-clip-preview",
+   "purpose": "music: joyful-finale",
+   "usd": 0.04,
+   "tokens": {}
+  }
+ ]
+}

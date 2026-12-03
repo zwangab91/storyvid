@@ -1,0 +1,643 @@
+{
+ "id": "pilot-red-riding-hood",
+ "slug": "little-red-riding-hood",
+ "title": "Little Red Riding Hood",
+ "nativeTitle": "Little Red Riding Hood",
+ "subtitle": "Grimm fable — scarlet cloak, pine forest & cottage",
+ "language": "en",
+ "isPilot": true,
+ "coverImage": "/src/assets/images/pilot_red_riding_hood_collage_1795424787023.jpg",
+ "sourceText": "Once upon a time a cheerful little girl wore a bright scarlet hooded cloak stitched by her grandmother. One sunny morning her mother packed a woven basket of warm bread and honey for Grandmother’s woodland cottage. Along the winding pine path, Red Riding Hood met a clever grey wolf who raced ahead to the cottage. Reaching the porch, Red Riding Hood noticed Grandmother’s surprisingly large ears, bright eyes, and wide smile—just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest, leaving Grandmother and Red Riding Hood to share tea and cakes together.",
+ "voiceName": "Zephyr",
+ "imageQuality": "high",
+ "videoClipDuration": "auto",
+ "styleProfile": {
+  "paperTexture": "rich-acrylic",
+  "edgeStyle": "crisp-scissor",
+  "backdropStyle": "archival-cream",
+  "characterBible": "CAST IDENTITY SHEET: Little Red Riding Hood (red-riding-hood) is a young girl with braided chestnut hair, rosy cheeks, a bright crimson-red velvet cap, cobalt-blue dress, and crisp white apron hiding cake and a small bottle of wine underneath. Mother (mother) wears a cream kerchief, ochre blouse, olive skirt, and striped apron. The Sly Wolf (sly-wolf) has shaggy dark-umber and soot-black fur, pointed ears, amber eyes, sharp white teeth, and clawed paws. In the cottage bed, The Wolf in Grandmother's Disguise (disguised-wolf) wears Grandmother's lacy lavender-white nightgown and ruffled white nightcap over his dark-umber fur, oversized ears, amber eyes, large clawed hands, and terribly big mouth. Grandmother (grandmother) is an elderly woman with silver hair, a ruffled white nightcap, and a lacy lavender-white nightgown. The Huntsman (huntsman) has a neat brown beard, feathered dark-green hat, moss-green coat, brown boots, and gleaming silver scissors.",
+  "palette": [
+   {
+    "name": "Crimson Velvet Red",
+    "hex": "#C8232C",
+    "usage": "Red Riding Hood's velvet cap, wild berries, and cottage bed-curtains"
+   },
+   {
+    "name": "Sunlit Oak Green",
+    "hex": "#4E7A42",
+    "usage": "Three towering oak canopies, hazel hedges, and the huntsman's coat"
+   },
+   {
+    "name": "Soot-Umber Fur",
+    "hex": "#3B2F2A",
+    "usage": "The sly wolf's shaggy painted tissue-paper fur and oak tree bark"
+   },
+   {
+    "name": "Warm Cream Paper",
+    "hex": "#F7F1E3",
+    "usage": "Crisp daylight backdrops, white cotton aprons, and ruffled nightcaps"
+   },
+   {
+    "name": "Amber Cottage Glow",
+    "hex": "#D98A3A",
+    "usage": "Dusk bedroom lamplight, wolf eyes, and golden autumn path highlights"
+   }
+  ],
+  "styleNotes": "Hand-painted acrylic tissue-paper collage in the exact tactile picture-book aesthetic of Eric Carle, with visible brush-stroked paint textures, layered translucent tissue overlaps, and crisp hand-cut scissor edges across a full-bleed 16:9 composition. Forest exteriors feature towering layered oak canopies, scalloped hazel hedges, dappled sunlit meadow paths, and crisp paper-grain daylight skies; cottage interiors glow with warm amber dusk shadows, checkered quilts, crimson bed-curtains, and textured timber walls."
+ },
+ "characters": [
+  {
+   "id": "red-riding-hood",
+   "name": "Little Red Riding Hood",
+   "role": "protagonist",
+   "description": "A sweet village girl around seven years old with rosy peach paper cheeks, clean smooth face, braided chestnut-brown hair, wearing a bright crimson-red velvet cap stitched by her grandmother, a cobalt-blue bodice dress, black shoes, and a crisp white cotton apron with a wrapped slice of cake and a small dark bottle of wine tucked securely beneath the apron.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-red-riding-hood.jpg"
+  },
+  {
+   "id": "mother",
+   "name": "Mother",
+   "role": "supporting",
+   "description": "A warm village woman around thirty-five years old with gentle eyes, rosy cheeks, auburn hair gathered under a cream linen kerchief, wearing an ochre-yellow long-sleeved blouse, an olive-green skirt, and a striped cream apron.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-mother.jpg"
+  },
+  {
+   "id": "sly-wolf",
+   "name": "The Sly Wolf",
+   "role": "antagonist",
+   "description": "A tall, lean forest wolf with shaggy dark-umber and soot-black painted tissue-paper fur, pointed triangular ears, piercing amber-gold eyes, a long narrow snout with sharp white paper teeth, and long dark clawed paws.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-sly-wolf.jpg"
+  },
+  {
+   "id": "disguised-wolf",
+   "name": "The Wolf in Grandmother's Disguise",
+   "role": "antagonist-disguised",
+   "description": "The shaggy dark-umber and soot-black wolf disguised in Grandmother's lacy lavender-white nightgown and a ruffled white nightcap pulled low over his pointed ears, exposing oversized hairy ears, glowing amber eyes, large clawed hands, and a terribly big mouth full of sharp white teeth.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-disguised-wolf.jpg"
+  },
+  {
+   "id": "grandmother",
+   "name": "Grandmother",
+   "role": "supporting",
+   "description": "A gentle elderly woman around seventy years old with silver-white hair neatly tucked under a ruffled white cotton nightcap, soft wrinkled paper cheeks, kind eyes, wearing a long lacy lavender-white nightgown and knitted slippers.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-grandmother.jpg"
+  },
+  {
+   "id": "huntsman",
+   "name": "The Huntsman",
+   "role": "rescuer",
+   "description": "A sturdy woodland huntsman around forty years old with a neat brown beard, wearing a dark-green felt hat with a small red feather, a moss-green belted wool coat, brown trousers, tall leather boots, and carrying a gleaming pair of silver scissors.",
+   "referenceSheetStatus": "ready",
+   "referenceSheetImage": "media/sheet-huntsman.jpg"
+  }
+ ],
+ "referenceSheetStatus": "ready",
+ "musicPrompt": "Gentle 30-second acoustic storybook chamber piece led by a wooden concert flute, plucked Celtic harp, warm cello, and delicate glockenspiel chimes, evoking an enchanted European woodland fairy tale. Instrumental only, no vocals.",
+ "musicCues": {
+  "heroic-warm": {
+   "prompt": "Warm, lively acoustic storybook chamber music featuring a playful wooden flute melody over plucked harp arpeggios, light pizzicato cello, and soft glockenspiel sparkles, steady walking tempo, cheerful woodland wonder. Instrumental only, no vocals.",
+   "status": "ready",
+   "audio": "media/music-heroic-warm.mp3"
+  },
+  "somber-tense": {
+   "prompt": "Suspenseful, shadowy acoustic storybook chamber score using the same wooden flute in a low mysterious register, slow bowed cello drones, hesitant plucked harp notes, and hushed woodblock ticks to convey looming forest danger. Instrumental only, no vocals.",
+   "status": "ready",
+   "audio": "media/music-somber-tense.mp3"
+  },
+  "joyful-finale": {
+   "prompt": "Radiant, heartwarming acoustic storybook chamber finale with soaring wooden flute, bright sweeping harp chords, warm lyrical cello harmonies, and celebratory glockenspiel flourishes, peaceful and triumphant. Instrumental only, no vocals.",
+   "status": "ready",
+   "audio": "media/music-joyful-finale.mp3"
+  }
+ },
+ "musicStatus": "ready",
+ "musicVolume": 0.28,
+ "captionMode": "bilingual",
+ "updatedAt": 1796341100233,
+ "scenes": [
+  {
+   "id": "pilot-red-riding-hood-s-1796340491377-1",
+   "index": 1,
+   "title": "The Red Velvet Cap",
+   "narrationText": "Long ago, a sweet little girl wore a red velvet cap. One morning, Mother tucked cake and wine under her apron.",
+   "translationText": "很久以前，有个可爱的小女孩戴着一顶红丝绒小帽。一天清晨，妈妈把蛋糕和一瓶酒掖在她的围裙下。",
+   "visualPrompt": "Full-bleed 16:9 Eric Carle painted tissue-paper collage against a crisp sunlit cream-paper morning sky and garden hedge. On the left in an open cottage doorway, Mother—with auburn hair under a cream kerchief, ochre-yellow blouse, olive-green skirt, and striped apron—leans slightly forward holding a paper-wrapped slice of cake and a small dark glass bottle of wine. Facing her on the right stands Little Red Riding Hood—with braided chestnut hair, rosy cheeks, bright crimson-red velvet cap, cobalt-blue dress, and crisp white apron lifted gently at one corner.",
+   "motionPrompt": "Mother bends smoothly to tuck the wrapped cake and small bottle beneath Little Red Riding Hood's lifted white apron, Little Red Riding Hood lowers her apron securely, pats her crimson velvet cap with a bright smile, and turns cheerfully toward the sunlit garden gate.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 11,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "red-riding-hood",
+    "mother"
+   ],
+   "narrationAudio": "media/voice-pilot-red-riding-hood-s-1796340491377-1.wav",
+   "narrationDurationSec": 9.86,
+   "recordedNarrationText": "Long ago, a sweet little girl wore a red velvet cap. One morning, Mother tucked cake and wine under her apron.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340491380-ch1",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 9.86,
+   "pauseAfterSec": 1.0,
+   "keyframeImage": "media/keyframe-pilot-red-riding-hood-s-1796340491377-1.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-red-riding-hood-s-1796340491377-1.mp4",
+   "videoDurationSec": 11,
+   "videoRenderedNarrationText": "Long ago, a sweet little girl wore a red velvet cap. One morning, Mother tucked cake and wine under her apron."
+  },
+  {
+   "id": "pilot-red-riding-hood-s-1796340491377-2",
+   "index": 2,
+   "title": "Under the Three Great Oaks",
+   "narrationText": "Along the path beneath three tall oak trees and hazel hedges, a sly wolf stepped out to block her way.",
+   "translationText": "沿着三棵大橡树和榛树篱笆下的小路，一只狡猾的狼走了出来，挡住了她的去路。",
+   "visualPrompt": "Full-bleed 16:9 painted tissue-paper woodland collage under crisp morning daylight peeking through three towering layered-green oak trees and scalloped hazel hedges. On the left along a golden ochre dirt path stands Little Red Riding Hood in her crimson-red velvet cap, braided chestnut hair, cobalt-blue dress, and crisp white apron hiding her bundle. Stepping out from behind a thick umber oak trunk on the right is The Sly Wolf with shaggy dark-umber and soot-black fur, pointed ears, glowing amber eyes, and sharp white teeth.",
+   "motionPrompt": "The Sly Wolf lowers his snout into a smooth bow, lifting one long dark clawed paw to point toward a patch of painted wildflowers beside the hazel hedge; Little Red Riding Hood tilts her head curiously toward the flowers, hugs her apron bundle, and steps cautiously onward.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "heroic-warm",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "red-riding-hood",
+    "sly-wolf"
+   ],
+   "narrationAudio": "media/voice-pilot-red-riding-hood-s-1796340491377-2.wav",
+   "narrationDurationSec": 8.71,
+   "recordedNarrationText": "Along the path beneath three tall oak trees and hazel hedges, a sly wolf stepped out to block her way.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340491380-ch1",
+   "oneTakeStartSec": 9.86,
+   "oneTakeEndSec": 18.57,
+   "pauseAfterSec": 1.1,
+   "keyframeImage": "media/keyframe-pilot-red-riding-hood-s-1796340491377-2.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-red-riding-hood-s-1796340491377-2.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "Along the path beneath three tall oak trees and hazel hedges, a sly wolf stepped out to block her way."
+  },
+  {
+   "id": "pilot-red-riding-hood-s-1796340491377-3",
+   "index": 3,
+   "title": "The Open Cottage Door",
+   "narrationText": "While the wolf raced ahead, Red Riding Hood reached Grandmother's cottage under the oaks and found the door standing wide open.",
+   "translationText": "恶狼抢先跑到了前头，小红帽来到橡树下的外婆家小屋，却发现木门半掩着敞开了一道缝。",
+   "visualPrompt": "Full-bleed 16:9 hand-painted tissue-paper collage under bright filtered daylight beneath three massive oak trees and leafy hazel hedges. A cozy timber-and-plaster woodland cottage occupies the center-right with its heavy wooden door standing ajar into a shadowy hallway. On the stone path at left stands Little Red Riding Hood in her crimson-red velvet cap, braided chestnut hair, cobalt-blue dress, and crisp white apron concealing her cake and bottle, peering forward with raised eyebrows.",
+   "motionPrompt": "Little Red Riding Hood takes two careful tiptoe steps onto the threshold, pushes the hinged cut-paper cottage door open slightly wider with one small hand, glances hesitantly into the dim hallway, and steps inside.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 10,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "red-riding-hood"
+   ],
+   "narrationAudio": "media/voice-pilot-red-riding-hood-s-1796340491377-3.wav",
+   "narrationDurationSec": 8.69,
+   "recordedNarrationText": "While the wolf raced ahead, Red Riding Hood reached Grandmother's cottage under the oaks and found the door standing wide open.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340491380-ch1",
+   "oneTakeStartSec": 18.57,
+   "oneTakeEndSec": 27.26,
+   "pauseAfterSec": 1.12,
+   "keyframeImage": "media/keyframe-pilot-red-riding-hood-s-1796340491377-3.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-red-riding-hood-s-1796340491377-3.mp4",
+   "videoDurationSec": 10,
+   "videoRenderedNarrationText": "While the wolf raced ahead, Red Riding Hood reached Grandmother's cottage under the oaks and found the door standing wide open."
+  },
+  {
+   "id": "pilot-red-riding-hood-s-1796340491377-4",
+   "index": 4,
+   "title": "Inside the Curtained Bedroom",
+   "narrationText": "Inside the dim bedroom, she drew back the curtains. Oh, Grandmother, what big ears, bright eyes, and terrible big mouth you have!",
+   "translationText": "在昏暗的卧室里，她拉开床帘惊呼道：外婆，你的耳朵、眼睛怎么这么大，嘴巴怎么这么可怕！",
+   "visualPrompt": "Full-bleed 16:9 painted tissue-paper collage inside a dim cottage bedroom glowing with warm amber dusk shadows. On the left beside a wooden four-poster bed stands Little Red Riding Hood in her crimson-red velvet cap, cobalt-blue dress, and crisp white apron, clutching the edge of heavy crimson bed-curtains. Propped on white pillows beneath a checkered quilt is The Wolf in Grandmother's Disguise—shaggy dark-umber and soot-black fur wearing Grandmother's lacy lavender-white nightgown and ruffled white nightcap pulled low over oversized pointed ears, glowing amber eyes, large clawed hands, and a terribly big mouth.",
+   "motionPrompt": "Little Red Riding Hood pulls the crimson bed-curtain wide open and steps closer in wide-eyed alarm; The Wolf in Grandmother's Disguise twitches his oversized hairy ears, widens his glowing amber eyes, and lifts his large clawed paws above the quilt while opening his terribly big jaw.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 13,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "red-riding-hood",
+    "disguised-wolf"
+   ],
+   "narrationAudio": "media/voice-pilot-red-riding-hood-s-1796340491377-4.wav",
+   "narrationDurationSec": 11.34,
+   "recordedNarrationText": "Inside the dim bedroom, she drew back the curtains. Oh, Grandmother, what big ears, bright eyes, and terrible big mouth you have!",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340491380-ch1",
+   "oneTakeStartSec": 27.26,
+   "oneTakeEndSec": 38.598,
+   "keyframeImage": "media/keyframe-pilot-red-riding-hood-s-1796340491377-4.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-red-riding-hood-s-1796340491377-4.mp4",
+   "videoDurationSec": 13,
+   "videoRenderedNarrationText": "Inside the dim bedroom, she drew back the curtains. Oh, Grandmother, what big ears, bright eyes, and terrible big mouth you have!"
+  },
+  {
+   "id": "pilot-red-riding-hood-s-1796340491377-5",
+   "index": 5,
+   "title": "The Huntsman Hears a Snore",
+   "narrationText": "Swallowing them whole, the wolf fell fast asleep. Passing the window, a keen huntsman heard loud snores and raised his silver scissors.",
+   "translationText": "恶狼一口吞下她们后呼呼大睡。路过窗边的猎人听见如雷的鼾声，进屋举起了银剪刀。",
+   "visualPrompt": "Full-bleed 16:9 painted tissue-paper collage in the same warm amber-lit dusk cottage bedroom with crimson bed-curtains parted. Sprawled atop the bed quilt lies The Wolf in Grandmother's Disguise—dark-umber and soot-black fur in the crooked ruffled white nightcap and lacy lavender-white nightgown—fast asleep with eyes shut and an enormous round swollen belly. Standing silently beside the bed on the left is The Huntsman with a neat brown beard, feathered dark-green felt hat, moss-green coat, and brown boots, holding a gleaming pair of silver paper scissors.",
+   "motionPrompt": "The sleeping wolf's round cut-paper belly rises and falls heavily with each rhythmic snore as tiny paper Z-shapes drift upward; The Huntsman leans carefully over the bed, opens his gleaming silver scissors wide, and begins to snip cleanly along the wolf's belly seam.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "somber-tense",
+   "referenceMode": "full",
+   "durationSec": 14,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "huntsman",
+    "disguised-wolf"
+   ],
+   "narrationAudio": "media/voice-pilot-red-riding-hood-s-1796340491377-5.wav",
+   "narrationDurationSec": 12.29,
+   "recordedNarrationText": "Swallowing them whole, the wolf fell fast asleep. Passing the window, a keen huntsman heard loud snores and raised his silver scissors.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340491380-ch2",
+   "oneTakeStartSec": 0.0,
+   "oneTakeEndSec": 12.29,
+   "pauseAfterSec": 0.54,
+   "keyframeImage": "media/keyframe-pilot-red-riding-hood-s-1796340491377-5.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-red-riding-hood-s-1796340491377-5.mp4",
+   "videoDurationSec": 14,
+   "videoRenderedNarrationText": "Swallowing them whole, the wolf fell fast asleep. Passing the window, a keen huntsman heard loud snores and raised his silver scissors."
+  },
+  {
+   "id": "pilot-red-riding-hood-s-1796340491377-6",
+   "index": 6,
+   "title": "Saved Safe and Sound",
+   "narrationText": "Snip, snip! Out stepped Red Riding Hood and dear Grandmother, safe and sound, while the heavy wolf tumbled down outside.",
+   "translationText": "咔嚓两声！小红帽和亲爱的外婆安然无恙地走了出来，沉甸甸的恶狼滚倒在了门外。",
+   "visualPrompt": "Full-bleed 16:9 painted tissue-paper collage in the warm amber-lit cottage bedroom as brighter golden light pours through the lattice window. Standing happily on the rug beside the wooden bed are Grandmother—silver hair tucked under her ruffled white nightcap and lacy lavender-white nightgown—and Little Red Riding Hood in her crimson-red velvet cap, braided chestnut hair, cobalt-blue dress, and crisp white apron. Beside them on the right stands The Huntsman in his feathered dark-green hat, brown beard, moss-green coat, and boots, holding his silver scissors.",
+   "motionPrompt": "Little Red Riding Hood leaps joyfully into Grandmother's outstretched arms for a tight hug, Grandmother pats her crimson velvet cap with tears of relief, and The Huntsman tips his feathered green hat warmly as golden dust motes swirl in the window beam.",
+   "backgroundTone": "warm-dusk",
+   "musicMood": "joyful-finale",
+   "referenceMode": "full",
+   "durationSec": 13,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "red-riding-hood",
+    "grandmother",
+    "huntsman"
+   ],
+   "narrationAudio": "media/voice-pilot-red-riding-hood-s-1796340491377-6.wav",
+   "narrationDurationSec": 11.29,
+   "recordedNarrationText": "Snip, snip! Out stepped Red Riding Hood and dear Grandmother, safe and sound, while the heavy wolf tumbled down outside.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340491380-ch2",
+   "oneTakeStartSec": 12.29,
+   "oneTakeEndSec": 23.58,
+   "pauseAfterSec": 1.0,
+   "keyframeImage": "media/keyframe-pilot-red-riding-hood-s-1796340491377-6.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-red-riding-hood-s-1796340491377-6.mp4",
+   "videoDurationSec": 13,
+   "videoRenderedNarrationText": "Snip, snip! Out stepped Red Riding Hood and dear Grandmother, safe and sound, while the heavy wolf tumbled down outside."
+  },
+  {
+   "id": "pilot-red-riding-hood-s-1796340491377-7",
+   "index": 7,
+   "title": "Cake and Warmth Together",
+   "narrationText": "Grandmother enjoyed the sweet cake and wine, and Red Riding Hood promised never to stray from the sunlit path again.",
+   "translationText": "外婆吃着香甜的蛋糕、喝着美酒恢复了精神，小红帽也牢牢记住，再也不独自偏离阳光照耀的小路。",
+   "visualPrompt": "Full-bleed 16:9 painted tissue-paper collage inside the bright sunlit cottage dining nook beside a wide-open window framing the three green oak trees and hazel hedges under a crisp morning sky. Seated at a wooden table on the left is Grandmother in her ruffled white nightcap and lacy lavender-white nightgown. Standing beside the table in the center is Little Red Riding Hood in her crimson-red velvet cap, cobalt-blue dress, and crisp white apron placing the slice of cake and small wine bottle on the cloth, while The Huntsman in his feathered dark-green hat and moss-green coat smiles near the doorway.",
+   "motionPrompt": "Little Red Riding Hood slides the plate of sweet cake toward Grandmother and pours a gentle drop from the bottle into a cup; Grandmother lifts her cup with a radiant smile, The Huntsman nods approvingly, and sunlit paper oak leaves flutter outside the open window.",
+   "backgroundTone": "daylight-paper",
+   "musicMood": "joyful-finale",
+   "referenceMode": "full",
+   "durationSec": 11,
+   "keyframeStatus": "ready",
+   "videoStatus": "ready",
+   "motionMode": "ai-video",
+   "narrationStatus": "ready",
+   "characterIds": [
+    "red-riding-hood",
+    "grandmother",
+    "huntsman"
+   ],
+   "narrationAudio": "media/voice-pilot-red-riding-hood-s-1796340491377-7.wav",
+   "narrationDurationSec": 9.44,
+   "recordedNarrationText": "Grandmother enjoyed the sweet cake and wine, and Red Riding Hood promised never to stray from the sunlit path again.",
+   "recordedPronunciationGuide": "",
+   "oneTakeTrackId": "onetake-1796340491380-ch2",
+   "oneTakeStartSec": 23.58,
+   "oneTakeEndSec": 33.023,
+   "keyframeImage": "media/keyframe-pilot-red-riding-hood-s-1796340491377-7.jpg",
+   "lastResolvedReferenceMode": "full",
+   "videoClipUrl": "media/video-pilot-red-riding-hood-s-1796340491377-7.mp4",
+   "videoDurationSec": 11,
+   "videoRenderedNarrationText": "Grandmother enjoyed the sweet cake and wine, and Red Riding Hood promised never to stray from the sunlit path again."
+  }
+ ],
+ "useSearchGrounding": true,
+ "groundingSources": [
+  {
+   "title": "wikisource.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnQrCshl5psf2arLboCvPx-O5GcLDAdcjA046JiWmDrfznvkw_QawZm5n21QPC5brA3e05cMrMUdqqC9MomrucFzr31N-XbBFPjYwffiq-zeSd6Imdc8KbliCu-1CPZHg8kqt_vvYtz3QIKn_7jH8WpwgWM6DR0CdPzlJ9sMxyoLlA9qQd8f5Kqd5H0SXSMd2UXU18NrUZA6eDvEmO-jdRZO_P"
+  },
+  {
+   "title": "fairytalez.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFrg2ZccWg3YjBs56LmkrSfZ2uLhY5lV5feJ1OeJiTJlOofui5C5TPcHpK3R-nMHEGN08N15NYVpYwDZAo-7pj8W_Xa7Y7KEkc37Rx9WvHNny7MaPrPU3PvMA-EhBvSOJWsKzcz-gwhcMKrMOxkneF3BooANxlmhARhctU="
+  },
+  {
+   "title": "pitt.edu",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPhLF2qZDjUxlpKde8D7P6jIztc03jpUi9S4p0GGxaKSfnLCrCqT2vpjYumN0eBguK9CKdgLivOWaDj9avhjFA5HX8L_EkfOPZ9-t0beAeA9zP-VQuPWF-yVx9RjFEcOs="
+  },
+  {
+   "title": "talerie.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYkatu2FiFVo-kx-4JBE-6VC_tGOUGGBwqTbkaHnhR7zqwRxSiayjj0-S5But1odBcEgFkZxsLp8Ym50r2TKE2Z6KVtmCKrVYJwHc1tR_TsfgbCwWWPmaEZSc26GW2jB76MbyODpVthynG"
+  },
+  {
+   "title": "papytane.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoveBT7_46RTyfQxzEs_NiOUOkZ1cNXoSjcE05mq6SveTxlGlXInHuh-yq_3sZq34uxThm4-igOO8uCaXMYC4ObsbVsr0JU9jYNv7YftBrdz1HhQ9gdDj1FGw="
+  },
+  {
+   "title": "pitt.edu",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0BaYErxxjGppy27CHo_7aUaGfCY-Rr79X4KK1rVIaq5l-OmsVCsZN6-_OuVUvpfjlQGs6ZGWd2gnUIxlR7_OyGJpF-wC3HBe3n_ZT9f2vV90bRrBBJZW_vWEl8pspwbOaYg=="
+  },
+  {
+   "title": "wikisource.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlxr4bCkvE6S94-5K8pH0jFn2l1aKTXCE4R-HDnLbUccDrzetcPO8GOtbvmwDTtdqSm_DY0uw464dwL8O9JDpTCESwwkPb-We3s8AjlNZ7NDThEmF78VnEmixFfTEEbf2AXz45pOmB_82RKoE8qWx_ASDG6-BZQM1vWSorHgGv7gJ4hlCnF1g="
+  },
+  {
+   "title": "storyplayr.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHItmOErvpuMhImniGdzZslmnnPFoPMMzOBwRPN2txfQpiDel1O14nOzxPGJzgxTaLofZV-_AdqOUQnx76yqq5tA77vBut5AniinL48OAMTU8vYXRkmvIhVTkAScIZkZ1cSmSGjbUA0B1xiPB9syeQmjKY="
+  },
+  {
+   "title": "wikisource.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF73Hw8og-nkw6idBDXeyWAPG0xQyG0Q-Av9SqYD7WWA3a61bERRd9WJ07Z5cv0WZ07NO4QEIjQB7GqKyUGFfsI4ZbRwab-jTQpo1keEC9nOSMUQdZv0p7IiHO1Z_joDr8QIEY5DDTU0yRqaaMjsAcVaa7Dgp8gzL8v6MO0F93hlvhWJNZAngA6AWZR3ow6"
+  },
+  {
+   "title": "grimmstories.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVARwF4ieFBblnMTK5ifHDPgVAFB9RYGU1csfEMa8gf7tS1JF7RuZWC3KIscMY1jBLjKnBnH-pvK7WyI4oeqUz3bAwxPdPY27kFaugog4TXA6eCAVABMHPtDl1PaumcLhZLwBmIkDymRomD6B9IgxhBg=="
+  },
+  {
+   "title": "pitt.edu",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtsqnqNVedGFZFs0tV-vw4-r2mV_8vY57e6G40nKDNc_LAZ4qg02hzRxmhoa9XEZFUxNjq0uwMp4qqf7rZj0voGLU8IRnUfecBqzdkWC8AXpTtpenC3JcBcQfUcG4yusQi"
+  },
+  {
+   "title": "commonlit.org",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKKJUhkRLtqCpSHn0gX6y3N8F-_yZEfNxzb-K_2QzZsujWdqDHQ9KQ-icayGXFFwLLK9cfuoFHqb2wNKldFl7OEiTiU5V3pohdYQfUpMj-Hq_J9TR1dMgTqVYslX3NVMLiQLvlBtXxJda_oG0="
+  },
+  {
+   "title": "grimmstories.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxq_i3aujTgrlv4D2UZ6Pcv-zam_lmCYvbJi8Dbb4bS2Kjag-l4FLBaKumgKqrY-E_KAuybPOpC1_JaGN5dqLSzEtAME33j9YB2lnHmm02sVS6wSK1h8e9c6ZvaY6ELOmB8Kf_iaT4LWluyMwVPso2_xwE5gH9"
+  },
+  {
+   "title": "steppingstones.lancs.sch.uk",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXay_p9OVegurLL8y0X1LY9RTOtvXhxc2i5wgNkWa3AlcvMu9Ggn8SOEIUgakvU8yO0HKjazojsEnmVhrwWHKhOuKpqCCfGOKZIAnRTBJ9DiSo7yRoTWzylSakomett4OJrl38U8DDE0KRgmkuC6KmKi3tRqu1QYh79nSPzIk6WyjvLnpwta0vqKZQS2l99zmqQKs-WC4="
+  },
+  {
+   "title": "fairytalechannel.com",
+   "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgcscCTeLjzNIYPQVUHwVia6K8TnsqasSa3gcHXrn4y49mjxt5dDCEpxgDkYpkPCnFl-lQURNSlFezZ6qUi_QsoNcHch_p1HAYbBt2eQuUhXolPg5dMPg6cAi3s_zLM52jUjxH7zGvNT6tLQWwZ2ls4qOZuc76LvVmxyZaTqzhibUCYRRacQ=="
+  }
+ ],
+ "groundingTrace": {
+  "notes": "### Canonical Source Texts\n* **Charles Perrault (1697):** *Le Petit Chaperon rouge* (\"Little Red Riding Hood\"), published in *Histoires ou contes du temps passé*.\n* **Brothers Grimm (1812 / 1857):** *Rotkäppchen* (\"Little Red-Cap\"), Tale No. 26 in *Kinder- und Hausmärchen* (*Grimm's Fairy Tales*).\n* **Folklore Classification:** Both literary versions stem from the European oral tradition categorized as Aarne-Thompson-Uther (ATU) tale type 333.\n\n---\n\n### Character Descriptions, Colors, Species & Items\n\n* **Little Red Riding Hood / Little Red-Cap:**\n  * **Appearance:** An unnamed young village girl described as *\"the prettiest creature who was ever seen\"* (Perrault) or *\"a dear/sweet little girl\"* (Grimm). Neither source specifies her exact age, hair color, or eye color.\n  * **Garment & Color:** Red (*rouge* / *rot*). In Perrault, her grandmother has *\"a little red riding hood\"* (*un petit chaperon rouge*) made for her. In Grimm, her grandmother gives her *\"a little cap of red velvet\"* (*ein Käppchen von rotem Samt*).\n  * **Provisions & Carrying Method:** Perrault specifies **a cake (*galette*) and a little pot of butter**. Grimm specifies **a piece of cake and a bottle of wine**, carried **under her apron** (*unter der Schürze*). Neither original text mentions a basket.\n* **The Wolf:**\n  * **Species & Color:** A talking wolf (*compère le Loup* / *der Wolf*). Neither canonical text specifies the color of his fur.\n  * **Anatomy & Disguise:** Noted for oversized arms and legs (Perrault), large hands (Grimm), big ears, big eyes, and big teeth / a terribly big mouth. In Grimm, he puts on the grandmother's nightclothes and cap, pulling the cap far over his face while lying behind bed-curtains.\n* **The Grandmother:**\n  * An elderly woman who is sick and weak, confined to her bed. No physical description is given beyond her frailty and nightclothes.\n* **The Rescuer / Forest Figures:**\n  * **Perrault:** Woodcutters (*bûcherons*) are working in the woods early in the story, which keeps the wolf from eating the girl on the path—but **no one rescues her** at the cottage.\n  * **Grimm:** A **huntsman** (*Jäger*) carrying a rifle and a pair of scissors passes the house, rescues the pair, and later skins the wolf for its pelt.\n\n---\n\n### Classical Canonical Quotes\n\n* **Grandmother's door instruction (Perrault, 1697):**\n  > *\"Tire la chevillette, la bobinette cherra.\"* (\"Pull the bobbin, and the latch will go up.\")\n* **The bedroom recognition dialogue (Perrault, trans. Andrew Lang):**\n  > *\"Grandmother, what big arms you have!\" — \"All the better to hug you with, my dear.\"*\n  > *(Followed by big legs/to run, big ears/to hear, big eyes/to see, and finally:)*\n  > *\"Grandmother, what big teeth you have got!\" — \"All the better to eat you up with.\"*\n* **The bedroom recognition dialogue (Grimm, trans. Margaret Hunt):**\n  > *\"Oh, grandmother, what big ears you have.\" — \"The better to hear you with, my child.\"*\n  > *(Followed by big eyes/to see, large hands/to hug or grab, and finally:)*\n  > *\"Oh, but, grandmother, what a terrible big mouth you have.\" — \"The better to eat you with.\"*\n* **Grimm's rescue & moral resolution:**\n  > *\"Ah, how frightened I have been! How dark it was inside the wolf.\"*\n  > *\"As long as I live, I will never leave the path and run off into the woods by myself if mother tells me not to.\"*\n\n---\n\n### Inaccuracies in User Draft Manuscript to Correct\n\n1. **\"scarlet hooded cloak\"**: Neither text specifies the shade \"scarlet\" or a full cloak. Perrault specifies a *red riding hood* (*chaperon*); Grimm specifies a *red velvet cap* (*Käppchen von rotem Samt*).\n2. **\"woven basket of warm bread and honey\"**:\n   * **Container:** No basket appears in Perrault or Grimm; Grimm explicitly states she carries the items *under her apron*.\n   * **Food:** It is *never* bread and honey. Use **a cake and a little pot of butter** (Perrault) or **a piece of cake and a bottle of wine** (Grimm).\n3. **\"Grandmother's woodland cottage\" & \"winding pine path\"**:\n   * In Perrault, Grandmother lives in the first house of a **neighboring village**, beyond a mill.\n   * In Grimm, the cottage stands in the woods under **three large oak trees** with **hazel/nut hedges** below—no pine trees are mentioned.\n4. **\"clever grey wolf\"**: Neither text specifies the wolf's fur color as \"grey,\" and he is characterized as wicked, sly, and predatory rather than merely \"mischievous\".\n5. **\"Reaching the porch... bright eyes, and wide smile\"**:\n   * She does not stay on a porch; she **enters the cottage bedroom** and approaches the bed (in Perrault, she undresses and climbs into bed; in Grimm, she draws back the bed-curtains).\n   * The canonical dialogue focuses on big **ears, eyes, arms/legs or hands**, and **big teeth / a terribly big mouth**—never a \"wide smile\".\n6. **\"just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest\"**:\n   * **Perrault ending:** There is no rescue; the wolf devours both the grandmother and Little Red Riding Hood, and the story ends.\n   * **Grimm ending:** The wolf swallows both the grandmother and the girl whole and falls asleep snoring. The rescuer is a **huntsman** (not a woodcutter), who cuts open the wolf's belly with **scissors** to free them alive, then fills the wolf's stomach with **heavy stones** so he collapses and dies when he tries to flee.\n7. **\"share tea and cakes together\"**: Tea is absent from both canons. In Grimm, Grandmother recovers by consuming the **cake and wine** (while the huntsman takes the wolf's pelt). *(Note: Grimm also includes a brief epilogue where Red encounters and helps drown a second wolf in a stone trough.)*",
+  "sources": [
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnQrCshl5psf2arLboCvPx-O5GcLDAdcjA046JiWmDrfznvkw_QawZm5n21QPC5brA3e05cMrMUdqqC9MomrucFzr31N-XbBFPjYwffiq-zeSd6Imdc8KbliCu-1CPZHg8kqt_vvYtz3QIKn_7jH8WpwgWM6DR0CdPzlJ9sMxyoLlA9qQd8f5Kqd5H0SXSMd2UXU18NrUZA6eDvEmO-jdRZO_P"
+   },
+   {
+    "title": "fairytalez.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFrg2ZccWg3YjBs56LmkrSfZ2uLhY5lV5feJ1OeJiTJlOofui5C5TPcHpK3R-nMHEGN08N15NYVpYwDZAo-7pj8W_Xa7Y7KEkc37Rx9WvHNny7MaPrPU3PvMA-EhBvSOJWsKzcz-gwhcMKrMOxkneF3BooANxlmhARhctU="
+   },
+   {
+    "title": "pitt.edu",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPhLF2qZDjUxlpKde8D7P6jIztc03jpUi9S4p0GGxaKSfnLCrCqT2vpjYumN0eBguK9CKdgLivOWaDj9avhjFA5HX8L_EkfOPZ9-t0beAeA9zP-VQuPWF-yVx9RjFEcOs="
+   },
+   {
+    "title": "talerie.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYkatu2FiFVo-kx-4JBE-6VC_tGOUGGBwqTbkaHnhR7zqwRxSiayjj0-S5But1odBcEgFkZxsLp8Ym50r2TKE2Z6KVtmCKrVYJwHc1tR_TsfgbCwWWPmaEZSc26GW2jB76MbyODpVthynG"
+   },
+   {
+    "title": "papytane.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoveBT7_46RTyfQxzEs_NiOUOkZ1cNXoSjcE05mq6SveTxlGlXInHuh-yq_3sZq34uxThm4-igOO8uCaXMYC4ObsbVsr0JU9jYNv7YftBrdz1HhQ9gdDj1FGw="
+   },
+   {
+    "title": "pitt.edu",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0BaYErxxjGppy27CHo_7aUaGfCY-Rr79X4KK1rVIaq5l-OmsVCsZN6-_OuVUvpfjlQGs6ZGWd2gnUIxlR7_OyGJpF-wC3HBe3n_ZT9f2vV90bRrBBJZW_vWEl8pspwbOaYg=="
+   },
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlxr4bCkvE6S94-5K8pH0jFn2l1aKTXCE4R-HDnLbUccDrzetcPO8GOtbvmwDTtdqSm_DY0uw464dwL8O9JDpTCESwwkPb-We3s8AjlNZ7NDThEmF78VnEmixFfTEEbf2AXz45pOmB_82RKoE8qWx_ASDG6-BZQM1vWSorHgGv7gJ4hlCnF1g="
+   },
+   {
+    "title": "storyplayr.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHItmOErvpuMhImniGdzZslmnnPFoPMMzOBwRPN2txfQpiDel1O14nOzxPGJzgxTaLofZV-_AdqOUQnx76yqq5tA77vBut5AniinL48OAMTU8vYXRkmvIhVTkAScIZkZ1cSmSGjbUA0B1xiPB9syeQmjKY="
+   },
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF73Hw8og-nkw6idBDXeyWAPG0xQyG0Q-Av9SqYD7WWA3a61bERRd9WJ07Z5cv0WZ07NO4QEIjQB7GqKyUGFfsI4ZbRwab-jTQpo1keEC9nOSMUQdZv0p7IiHO1Z_joDr8QIEY5DDTU0yRqaaMjsAcVaa7Dgp8gzL8v6MO0F93hlvhWJNZAngA6AWZR3ow6"
+   },
+   {
+    "title": "grimmstories.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVARwF4ieFBblnMTK5ifHDPgVAFB9RYGU1csfEMa8gf7tS1JF7RuZWC3KIscMY1jBLjKnBnH-pvK7WyI4oeqUz3bAwxPdPY27kFaugog4TXA6eCAVABMHPtDl1PaumcLhZLwBmIkDymRomD6B9IgxhBg=="
+   },
+   {
+    "title": "pitt.edu",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtsqnqNVedGFZFs0tV-vw4-r2mV_8vY57e6G40nKDNc_LAZ4qg02hzRxmhoa9XEZFUxNjq0uwMp4qqf7rZj0voGLU8IRnUfecBqzdkWC8AXpTtpenC3JcBcQfUcG4yusQi"
+   },
+   {
+    "title": "commonlit.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKKJUhkRLtqCpSHn0gX6y3N8F-_yZEfNxzb-K_2QzZsujWdqDHQ9KQ-icayGXFFwLLK9cfuoFHqb2wNKldFl7OEiTiU5V3pohdYQfUpMj-Hq_J9TR1dMgTqVYslX3NVMLiQLvlBtXxJda_oG0="
+   },
+   {
+    "title": "grimmstories.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxq_i3aujTgrlv4D2UZ6Pcv-zam_lmCYvbJi8Dbb4bS2Kjag-l4FLBaKumgKqrY-E_KAuybPOpC1_JaGN5dqLSzEtAME33j9YB2lnHmm02sVS6wSK1h8e9c6ZvaY6ELOmB8Kf_iaT4LWluyMwVPso2_xwE5gH9"
+   },
+   {
+    "title": "steppingstones.lancs.sch.uk",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXay_p9OVegurLL8y0X1LY9RTOtvXhxc2i5wgNkWa3AlcvMu9Ggn8SOEIUgakvU8yO0HKjazojsEnmVhrwWHKhOuKpqCCfGOKZIAnRTBJ9DiSo7yRoTWzylSakomett4OJrl38U8DDE0KRgmkuC6KmKi3tRqu1QYh79nSPzIk6WyjvLnpwta0vqKZQS2l99zmqQKs-WC4="
+   },
+   {
+    "title": "fairytalechannel.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgcscCTeLjzNIYPQVUHwVia6K8TnsqasSa3gcHXrn4y49mjxt5dDCEpxgDkYpkPCnFl-lQURNSlFezZ6qUi_QsoNcHch_p1HAYbBt2eQuUhXolPg5dMPg6cAi3s_zLM52jUjxH7zGvNT6tLQWwZ2ls4qOZuc76LvVmxyZaTqzhibUCYRRacQ=="
+   }
+  ],
+  "promptBeforeGrounding": "Story Title: Little Red Riding Hood (Little Red Riding Hood)\nNative Language: English\nSource Story:\nOnce upon a time a cheerful little girl wore a bright scarlet hooded cloak stitched by her grandmother. One sunny morning her mother packed a woven basket of warm bread and honey for Grandmother’s woodland cottage. Along the winding pine path, Red Riding Hood met a clever grey wolf who raced ahead to the cottage. Reaching the porch, Red Riding Hood noticed Grandmother’s surprisingly large ears, bright eyes, and wide smile—just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest, leaving Grandmother and Red Riding Hood to share tea and cakes together.",
+  "promptAfterGrounding": "Story Title: Little Red Riding Hood (Little Red Riding Hood)\nNative Language: English\nSource Story:\nOnce upon a time a cheerful little girl wore a bright scarlet hooded cloak stitched by her grandmother. One sunny morning her mother packed a woven basket of warm bread and honey for Grandmother’s woodland cottage. Along the winding pine path, Red Riding Hood met a clever grey wolf who raced ahead to the cottage. Reaching the porch, Red Riding Hood noticed Grandmother’s surprisingly large ears, bright eyes, and wide smile—just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest, leaving Grandmother and Red Riding Hood to share tea and cakes together.\n\nVerified Canonical Fact Sheet (from Google Search):\n### Canonical Source Texts\n* **Charles Perrault (1697):** *Le Petit Chaperon rouge* (\"Little Red Riding Hood\"), published in *Histoires ou contes du temps passé*.\n* **Brothers Grimm (1812 / 1857):** *Rotkäppchen* (\"Little Red-Cap\"), Tale No. 26 in *Kinder- und Hausmärchen* (*Grimm's Fairy Tales*).\n* **Folklore Classification:** Both literary versions stem from the European oral tradition categorized as Aarne-Thompson-Uther (ATU) tale type 333.\n\n---\n\n### Character Descriptions, Colors, Species & Items\n\n* **Little Red Riding Hood / Little Red-Cap:**\n  * **Appearance:** An unnamed young village girl described as *\"the prettiest creature who was ever seen\"* (Perrault) or *\"a dear/sweet little girl\"* (Grimm). Neither source specifies her exact age, hair color, or eye color.\n  * **Garment & Color:** Red (*rouge* / *rot*). In Perrault, her grandmother has *\"a little red riding hood\"* (*un petit chaperon rouge*) made for her. In Grimm, her grandmother gives her *\"a little cap of red velvet\"* (*ein Käppchen von rotem Samt*).\n  * **Provisions & Carrying Method:** Perrault specifies **a cake (*galette*) and a little pot of butter**. Grimm specifies **a piece of cake and a bottle of wine**, carried **under her apron** (*unter der Schürze*). Neither original text mentions a basket.\n* **The Wolf:**\n  * **Species & Color:** A talking wolf (*compère le Loup* / *der Wolf*). Neither canonical text specifies the color of his fur.\n  * **Anatomy & Disguise:** Noted for oversized arms and legs (Perrault), large hands (Grimm), big ears, big eyes, and big teeth / a terribly big mouth. In Grimm, he puts on the grandmother's nightclothes and cap, pulling the cap far over his face while lying behind bed-curtains.\n* **The Grandmother:**\n  * An elderly woman who is sick and weak, confined to her bed. No physical description is given beyond her frailty and nightclothes.\n* **The Rescuer / Forest Figures:**\n  * **Perrault:** Woodcutters (*bûcherons*) are working in the woods early in the story, which keeps the wolf from eating the girl on the path—but **no one rescues her** at the cottage.\n  * **Grimm:** A **huntsman** (*Jäger*) carrying a rifle and a pair of scissors passes the house, rescues the pair, and later skins the wolf for its pelt.\n\n---\n\n### Classical Canonical Quotes\n\n* **Grandmother's door instruction (Perrault, 1697):**\n  > *\"Tire la chevillette, la bobinette cherra.\"* (\"Pull the bobbin, and the latch will go up.\")\n* **The bedroom recognition dialogue (Perrault, trans. Andrew Lang):**\n  > *\"Grandmother, what big arms you have!\" — \"All the better to hug you with, my dear.\"*\n  > *(Followed by big legs/to run, big ears/to hear, big eyes/to see, and finally:)*\n  > *\"Grandmother, what big teeth you have got!\" — \"All the better to eat you up with.\"*\n* **The bedroom recognition dialogue (Grimm, trans. Margaret Hunt):**\n  > *\"Oh, grandmother, what big ears you have.\" — \"The better to hear you with, my child.\"*\n  > *(Followed by big eyes/to see, large hands/to hug or grab, and finally:)*\n  > *\"Oh, but, grandmother, what a terrible big mouth you have.\" — \"The better to eat you with.\"*\n* **Grimm's rescue & moral resolution:**\n  > *\"Ah, how frightened I have been! How dark it was inside the wolf.\"*\n  > *\"As long as I live, I will never leave the path and run off into the woods by myself if mother tells me not to.\"*\n\n---\n\n### Inaccuracies in User Draft Manuscript to Correct\n\n1. **\"scarlet hooded cloak\"**: Neither text specifies the shade \"scarlet\" or a full cloak. Perrault specifies a *red riding hood* (*chaperon*); Grimm specifies a *red velvet cap* (*Käppchen von rotem Samt*).\n2. **\"woven basket of warm bread and honey\"**:\n   * **Container:** No basket appears in Perrault or Grimm; Grimm explicitly states she carries the items *under her apron*.\n   * **Food:** It is *never* bread and honey. Use **a cake and a little pot of butter** (Perrault) or **a piece of cake and a bottle of wine** (Grimm).\n3. **\"Grandmother's woodland cottage\" & \"winding pine path\"**:\n   * In Perrault, Grandmother lives in the first house of a **neighboring village**, beyond a mill.\n   * In Grimm, the cottage stands in the woods under **three large oak trees** with **hazel/nut hedges** below—no pine trees are mentioned.\n4. **\"clever grey wolf\"**: Neither text specifies the wolf's fur color as \"grey,\" and he is characterized as wicked, sly, and predatory rather than merely \"mischievous\".\n5. **\"Reaching the porch... bright eyes, and wide smile\"**:\n   * She does not stay on a porch; she **enters the cottage bedroom** and approaches the bed (in Perrault, she undresses and climbs into bed; in Grimm, she draws back the bed-curtains).\n   * The canonical dialogue focuses on big **ears, eyes, arms/legs or hands**, and **big teeth / a terribly big mouth**—never a \"wide smile\".\n6. **\"just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest\"**:\n   * **Perrault ending:** There is no rescue; the wolf devours both the grandmother and Little Red Riding Hood, and the story ends.\n   * **Grimm ending:** The wolf swallows both the grandmother and the girl whole and falls asleep snoring. The rescuer is a **huntsman** (not a woodcutter), who cuts open the wolf's belly with **scissors** to free them alive, then fills the wolf's stomach with **heavy stones** so he collapses and dies when he tries to flee.\n7. **\"share tea and cakes together\"**: Tea is absent from both canons. In Grimm, Grandmother recovers by consuming the **cake and wine** (while the huntsman takes the wolf's pelt). *(Note: Grimm also includes a brief epilogue where Red encounters and helps drown a second wolf in a stone trough.)*",
+  "characterBibleBefore": "Little Red Riding Hood constructed from layered scarlet and vermilion hand-painted tissue-paper cloak triangles, warm peach paper face in profile, chestnut cutout hair, ochre woven paper basket, and brown boots. The Wolf built from jagged slate-grey, charcoal, and cream sponge-textured paper cutouts with bright amber oval eyes.",
+  "characterBibleAfter": "CAST IDENTITY SHEET: Little Red Riding Hood (red-riding-hood) is a young girl with braided chestnut hair, rosy cheeks, a bright crimson-red velvet cap, cobalt-blue dress, and crisp white apron hiding cake and a small bottle of wine underneath. Mother (mother) wears a cream kerchief, ochre blouse, olive skirt, and striped apron. The Sly Wolf (sly-wolf) has shaggy dark-umber and soot-black fur, pointed ears, amber eyes, sharp white teeth, and clawed paws. In the cottage bed, The Wolf in Grandmother's Disguise (disguised-wolf) wears Grandmother's lacy lavender-white nightgown and ruffled white nightcap over his dark-umber fur, oversized ears, amber eyes, large clawed hands, and terribly big mouth. Grandmother (grandmother) is an elderly woman with silver hair, a ruffled white nightcap, and a lacy lavender-white nightgown. The Huntsman (huntsman) has a neat brown beard, feathered dark-green hat, moss-green coat, brown boots, and gleaming silver scissors.",
+  "generatedAt": 1796340491377
+ },
+ "storyboardRaw": {
+  "characterBible": "CAST IDENTITY SHEET: Little Red Riding Hood (red-riding-hood) is a young girl with braided chestnut hair, rosy cheeks, a bright crimson-red velvet cap, cobalt-blue dress, and crisp white apron hiding cake and a small bottle of wine underneath. Mother (mother) wears a cream kerchief, ochre blouse, olive skirt, and striped apron. The Sly Wolf (sly-wolf) has shaggy dark-umber and soot-black fur, pointed ears, amber eyes, sharp white teeth, and clawed paws. In the cottage bed, The Wolf in Grandmother's Disguise (disguised-wolf) wears Grandmother's lacy lavender-white nightgown and ruffled white nightcap over his dark-umber fur, oversized ears, amber eyes, large clawed hands, and terribly big mouth. Grandmother (grandmother) is an elderly woman with silver hair, a ruffled white nightcap, and a lacy lavender-white nightgown. The Huntsman (huntsman) has a neat brown beard, feathered dark-green hat, moss-green coat, brown boots, and gleaming silver scissors.",
+  "styleNotes": "Hand-painted acrylic tissue-paper collage in the exact tactile picture-book aesthetic of Eric Carle, with visible brush-stroked paint textures, layered translucent tissue overlaps, and crisp hand-cut scissor edges across a full-bleed 16:9 composition. Forest exteriors feature towering layered oak canopies, scalloped hazel hedges, dappled sunlit meadow paths, and crisp paper-grain daylight skies; cottage interiors glow with warm amber dusk shadows, checkered quilts, crimson bed-curtains, and textured timber walls.",
+  "musicPrompt": "Gentle 30-second acoustic storybook chamber piece led by a wooden concert flute, plucked Celtic harp, warm cello, and delicate glockenspiel chimes, evoking an enchanted European woodland fairy tale. Instrumental only, no vocals.",
+  "musicCuePrompts": {
+   "heroicWarm": "Warm, lively acoustic storybook chamber music featuring a playful wooden flute melody over plucked harp arpeggios, light pizzicato cello, and soft glockenspiel sparkles, steady walking tempo, cheerful woodland wonder. Instrumental only, no vocals.",
+   "somberTense": "Suspenseful, shadowy acoustic storybook chamber score using the same wooden flute in a low mysterious register, slow bowed cello drones, hesitant plucked harp notes, and hushed woodblock ticks to convey looming forest danger. Instrumental only, no vocals.",
+   "joyfulFinale": "Radiant, heartwarming acoustic storybook chamber finale with soaring wooden flute, bright sweeping harp chords, warm lyrical cello harmonies, and celebratory glockenspiel flourishes, peaceful and triumphant. Instrumental only, no vocals."
+  },
+  "palette": [
+   {
+    "name": "Crimson Velvet Red",
+    "hex": "#C8232C",
+    "usage": "Red Riding Hood's velvet cap, wild berries, and cottage bed-curtains"
+   },
+   {
+    "name": "Sunlit Oak Green",
+    "hex": "#4E7A42",
+    "usage": "Three towering oak canopies, hazel hedges, and the huntsman's coat"
+   },
+   {
+    "name": "Soot-Umber Fur",
+    "hex": "#3B2F2A",
+    "usage": "The sly wolf's shaggy painted tissue-paper fur and oak tree bark"
+   },
+   {
+    "name": "Warm Cream Paper",
+    "hex": "#F7F1E3",
+    "usage": "Crisp daylight backdrops, white cotton aprons, and ruffled nightcaps"
+   },
+   {
+    "name": "Amber Cottage Glow",
+    "hex": "#D98A3A",
+    "usage": "Dusk bedroom lamplight, wolf eyes, and golden autumn path highlights"
+   }
+  ],
+  "characters": [
+   {
+    "id": "red-riding-hood",
+    "name": "Little Red Riding Hood",
+    "role": "protagonist",
+    "description": "A sweet village girl around seven years old with rosy peach paper cheeks, clean smooth face, braided chestnut-brown hair, wearing a bright crimson-red velvet cap stitched by her grandmother, a cobalt-blue bodice dress, black shoes, and a crisp white cotton apron with a wrapped slice of cake and a small dark bottle of wine tucked securely beneath the apron."
+   },
+   {
+    "id": "mother",
+    "name": "Mother",
+    "role": "supporting",
+    "description": "A warm village woman around thirty-five years old with gentle eyes, rosy cheeks, auburn hair gathered under a cream linen kerchief, wearing an ochre-yellow long-sleeved blouse, an olive-green skirt, and a striped cream apron."
+   },
+   {
+    "id": "sly-wolf",
+    "name": "The Sly Wolf",
+    "role": "antagonist",
+    "description": "A tall, lean forest wolf with shaggy dark-umber and soot-black painted tissue-paper fur, pointed triangular ears, piercing amber-gold eyes, a long narrow snout with sharp white paper teeth, and long dark clawed paws."
+   },
+   {
+    "id": "disguised-wolf",
+    "name": "The Wolf in Grandmother's Disguise",
+    "role": "antagonist-disguised",
+    "description": "The shaggy dark-umber and soot-black wolf disguised in Grandmother's lacy lavender-white nightgown and a ruffled white nightcap pulled low over his pointed ears, exposing oversized hairy ears, glowing amber eyes, large clawed hands, and a terribly big mouth full of sharp white teeth."
+   },
+   {
+    "id": "grandmother",
+    "name": "Grandmother",
+    "role": "supporting",
+    "description": "A gentle elderly woman around seventy years old with silver-white hair neatly tucked under a ruffled white cotton nightcap, soft wrinkled paper cheeks, kind eyes, wearing a long lacy lavender-white nightgown and knitted slippers."
+   },
+   {
+    "id": "huntsman",
+    "name": "The Huntsman",
+    "role": "rescuer",
+    "description": "A sturdy woodland huntsman around forty years old with a neat brown beard, wearing a dark-green felt hat with a small red feather, a moss-green belted wool coat, brown trousers, tall leather boots, and carrying a gleaming pair of silver scissors."
+   }
+  ],
+  "groundingNotes": "### Canonical Source Texts\n* **Charles Perrault (1697):** *Le Petit Chaperon rouge* (\"Little Red Riding Hood\"), published in *Histoires ou contes du temps passé*.\n* **Brothers Grimm (1812 / 1857):** *Rotkäppchen* (\"Little Red-Cap\"), Tale No. 26 in *Kinder- und Hausmärchen* (*Grimm's Fairy Tales*).\n* **Folklore Classification:** Both literary versions stem from the European oral tradition categorized as Aarne-Thompson-Uther (ATU) tale type 333.\n\n---\n\n### Character Descriptions, Colors, Species & Items\n\n* **Little Red Riding Hood / Little Red-Cap:**\n  * **Appearance:** An unnamed young village girl described as *\"the prettiest creature who was ever seen\"* (Perrault) or *\"a dear/sweet little girl\"* (Grimm). Neither source specifies her exact age, hair color, or eye color.\n  * **Garment & Color:** Red (*rouge* / *rot*). In Perrault, her grandmother has *\"a little red riding hood\"* (*un petit chaperon rouge*) made for her. In Grimm, her grandmother gives her *\"a little cap of red velvet\"* (*ein Käppchen von rotem Samt*).\n  * **Provisions & Carrying Method:** Perrault specifies **a cake (*galette*) and a little pot of butter**. Grimm specifies **a piece of cake and a bottle of wine**, carried **under her apron** (*unter der Schürze*). Neither original text mentions a basket.\n* **The Wolf:**\n  * **Species & Color:** A talking wolf (*compère le Loup* / *der Wolf*). Neither canonical text specifies the color of his fur.\n  * **Anatomy & Disguise:** Noted for oversized arms and legs (Perrault), large hands (Grimm), big ears, big eyes, and big teeth / a terribly big mouth. In Grimm, he puts on the grandmother's nightclothes and cap, pulling the cap far over his face while lying behind bed-curtains.\n* **The Grandmother:**\n  * An elderly woman who is sick and weak, confined to her bed. No physical description is given beyond her frailty and nightclothes.\n* **The Rescuer / Forest Figures:**\n  * **Perrault:** Woodcutters (*bûcherons*) are working in the woods early in the story, which keeps the wolf from eating the girl on the path—but **no one rescues her** at the cottage.\n  * **Grimm:** A **huntsman** (*Jäger*) carrying a rifle and a pair of scissors passes the house, rescues the pair, and later skins the wolf for its pelt.\n\n---\n\n### Classical Canonical Quotes\n\n* **Grandmother's door instruction (Perrault, 1697):**\n  > *\"Tire la chevillette, la bobinette cherra.\"* (\"Pull the bobbin, and the latch will go up.\")\n* **The bedroom recognition dialogue (Perrault, trans. Andrew Lang):**\n  > *\"Grandmother, what big arms you have!\" — \"All the better to hug you with, my dear.\"*\n  > *(Followed by big legs/to run, big ears/to hear, big eyes/to see, and finally:)*\n  > *\"Grandmother, what big teeth you have got!\" — \"All the better to eat you up with.\"*\n* **The bedroom recognition dialogue (Grimm, trans. Margaret Hunt):**\n  > *\"Oh, grandmother, what big ears you have.\" — \"The better to hear you with, my child.\"*\n  > *(Followed by big eyes/to see, large hands/to hug or grab, and finally:)*\n  > *\"Oh, but, grandmother, what a terrible big mouth you have.\" — \"The better to eat you with.\"*\n* **Grimm's rescue & moral resolution:**\n  > *\"Ah, how frightened I have been! How dark it was inside the wolf.\"*\n  > *\"As long as I live, I will never leave the path and run off into the woods by myself if mother tells me not to.\"*\n\n---\n\n### Inaccuracies in User Draft Manuscript to Correct\n\n1. **\"scarlet hooded cloak\"**: Neither text specifies the shade \"scarlet\" or a full cloak. Perrault specifies a *red riding hood* (*chaperon*); Grimm specifies a *red velvet cap* (*Käppchen von rotem Samt*).\n2. **\"woven basket of warm bread and honey\"**:\n   * **Container:** No basket appears in Perrault or Grimm; Grimm explicitly states she carries the items *under her apron*.\n   * **Food:** It is *never* bread and honey. Use **a cake and a little pot of butter** (Perrault) or **a piece of cake and a bottle of wine** (Grimm).\n3. **\"Grandmother's woodland cottage\" & \"winding pine path\"**:\n   * In Perrault, Grandmother lives in the first house of a **neighboring village**, beyond a mill.\n   * In Grimm, the cottage stands in the woods under **three large oak trees** with **hazel/nut hedges** below—no pine trees are mentioned.\n4. **\"clever grey wolf\"**: Neither text specifies the wolf's fur color as \"grey,\" and he is characterized as wicked, sly, and predatory rather than merely \"mischievous\".\n5. **\"Reaching the porch... bright eyes, and wide smile\"**:\n   * She does not stay on a porch; she **enters the cottage bedroom** and approaches the bed (in Perrault, she undresses and climbs into bed; in Grimm, she draws back the bed-curtains).\n   * The canonical dialogue focuses on big **ears, eyes, arms/legs or hands**, and **big teeth / a terribly big mouth**—never a \"wide smile\".\n6. **\"just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest\"**:\n   * **Perrault ending:** There is no rescue; the wolf devours both the grandmother and Little Red Riding Hood, and the story ends.\n   * **Grimm ending:** The wolf swallows both the grandmother and the girl whole and falls asleep snoring. The rescuer is a **huntsman** (not a woodcutter), who cuts open the wolf's belly with **scissors** to free them alive, then fills the wolf's stomach with **heavy stones** so he collapses and dies when he tries to flee.\n7. **\"share tea and cakes together\"**: Tea is absent from both canons. In Grimm, Grandmother recovers by consuming the **cake and wine** (while the huntsman takes the wolf's pelt). *(Note: Grimm also includes a brief epilogue where Red encounters and helps drown a second wolf in a stone trough.)*",
+  "groundingSources": [
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnQrCshl5psf2arLboCvPx-O5GcLDAdcjA046JiWmDrfznvkw_QawZm5n21QPC5brA3e05cMrMUdqqC9MomrucFzr31N-XbBFPjYwffiq-zeSd6Imdc8KbliCu-1CPZHg8kqt_vvYtz3QIKn_7jH8WpwgWM6DR0CdPzlJ9sMxyoLlA9qQd8f5Kqd5H0SXSMd2UXU18NrUZA6eDvEmO-jdRZO_P"
+   },
+   {
+    "title": "fairytalez.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFrg2ZccWg3YjBs56LmkrSfZ2uLhY5lV5feJ1OeJiTJlOofui5C5TPcHpK3R-nMHEGN08N15NYVpYwDZAo-7pj8W_Xa7Y7KEkc37Rx9WvHNny7MaPrPU3PvMA-EhBvSOJWsKzcz-gwhcMKrMOxkneF3BooANxlmhARhctU="
+   },
+   {
+    "title": "pitt.edu",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPhLF2qZDjUxlpKde8D7P6jIztc03jpUi9S4p0GGxaKSfnLCrCqT2vpjYumN0eBguK9CKdgLivOWaDj9avhjFA5HX8L_EkfOPZ9-t0beAeA9zP-VQuPWF-yVx9RjFEcOs="
+   },
+   {
+    "title": "talerie.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEYkatu2FiFVo-kx-4JBE-6VC_tGOUGGBwqTbkaHnhR7zqwRxSiayjj0-S5But1odBcEgFkZxsLp8Ym50r2TKE2Z6KVtmCKrVYJwHc1tR_TsfgbCwWWPmaEZSc26GW2jB76MbyODpVthynG"
+   },
+   {
+    "title": "papytane.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFoveBT7_46RTyfQxzEs_NiOUOkZ1cNXoSjcE05mq6SveTxlGlXInHuh-yq_3sZq34uxThm4-igOO8uCaXMYC4ObsbVsr0JU9jYNv7YftBrdz1HhQ9gdDj1FGw="
+   },
+   {
+    "title": "pitt.edu",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0BaYErxxjGppy27CHo_7aUaGfCY-Rr79X4KK1rVIaq5l-OmsVCsZN6-_OuVUvpfjlQGs6ZGWd2gnUIxlR7_OyGJpF-wC3HBe3n_ZT9f2vV90bRrBBJZW_vWEl8pspwbOaYg=="
+   },
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlxr4bCkvE6S94-5K8pH0jFn2l1aKTXCE4R-HDnLbUccDrzetcPO8GOtbvmwDTtdqSm_DY0uw464dwL8O9JDpTCESwwkPb-We3s8AjlNZ7NDThEmF78VnEmixFfTEEbf2AXz45pOmB_82RKoE8qWx_ASDG6-BZQM1vWSorHgGv7gJ4hlCnF1g="
+   },
+   {
+    "title": "storyplayr.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHItmOErvpuMhImniGdzZslmnnPFoPMMzOBwRPN2txfQpiDel1O14nOzxPGJzgxTaLofZV-_AdqOUQnx76yqq5tA77vBut5AniinL48OAMTU8vYXRkmvIhVTkAScIZkZ1cSmSGjbUA0B1xiPB9syeQmjKY="
+   },
+   {
+    "title": "wikisource.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF73Hw8og-nkw6idBDXeyWAPG0xQyG0Q-Av9SqYD7WWA3a61bERRd9WJ07Z5cv0WZ07NO4QEIjQB7GqKyUGFfsI4ZbRwab-jTQpo1keEC9nOSMUQdZv0p7IiHO1Z_joDr8QIEY5DDTU0yRqaaMjsAcVaa7Dgp8gzL8v6MO0F93hlvhWJNZAngA6AWZR3ow6"
+   },
+   {
+    "title": "grimmstories.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVARwF4ieFBblnMTK5ifHDPgVAFB9RYGU1csfEMa8gf7tS1JF7RuZWC3KIscMY1jBLjKnBnH-pvK7WyI4oeqUz3bAwxPdPY27kFaugog4TXA6eCAVABMHPtDl1PaumcLhZLwBmIkDymRomD6B9IgxhBg=="
+   },
+   {
+    "title": "pitt.edu",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtsqnqNVedGFZFs0tV-vw4-r2mV_8vY57e6G40nKDNc_LAZ4qg02hzRxmhoa9XEZFUxNjq0uwMp4qqf7rZj0voGLU8IRnUfecBqzdkWC8AXpTtpenC3JcBcQfUcG4yusQi"
+   },
+   {
+    "title": "commonlit.org",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFKKJUhkRLtqCpSHn0gX6y3N8F-_yZEfNxzb-K_2QzZsujWdqDHQ9KQ-icayGXFFwLLK9cfuoFHqb2wNKldFl7OEiTiU5V3pohdYQfUpMj-Hq_J9TR1dMgTqVYslX3NVMLiQLvlBtXxJda_oG0="
+   },
+   {
+    "title": "grimmstories.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxq_i3aujTgrlv4D2UZ6Pcv-zam_lmCYvbJi8Dbb4bS2Kjag-l4FLBaKumgKqrY-E_KAuybPOpC1_JaGN5dqLSzEtAME33j9YB2lnHmm02sVS6wSK1h8e9c6ZvaY6ELOmB8Kf_iaT4LWluyMwVPso2_xwE5gH9"
+   },
+   {
+    "title": "steppingstones.lancs.sch.uk",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXay_p9OVegurLL8y0X1LY9RTOtvXhxc2i5wgNkWa3AlcvMu9Ggn8SOEIUgakvU8yO0HKjazojsEnmVhrwWHKhOuKpqCCfGOKZIAnRTBJ9DiSo7yRoTWzylSakomett4OJrl38U8DDE0KRgmkuC6KmKi3tRqu1QYh79nSPzIk6WyjvLnpwta0vqKZQS2l99zmqQKs-WC4="
+   },
+   {
+    "title": "fairytalechannel.com",
+    "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGgcscCTeLjzNIYPQVUHwVia6K8TnsqasSa3gcHXrn4y49mjxt5dDCEpxgDkYpkPCnFl-lQURNSlFezZ6qUi_QsoNcHch_p1HAYbBt2eQuUhXolPg5dMPg6cAi3s_zLM52jUjxH7zGvNT6tLQWwZ2ls4qOZuc76LvVmxyZaTqzhibUCYRRacQ=="
+   }
+  ],
+  "promptBeforeGrounding": "Story Title: Little Red Riding Hood (Little Red Riding Hood)\nNative Language: English\nSource Story:\nOnce upon a time a cheerful little girl wore a bright scarlet hooded cloak stitched by her grandmother. One sunny morning her mother packed a woven basket of warm bread and honey for Grandmother’s woodland cottage. Along the winding pine path, Red Riding Hood met a clever grey wolf who raced ahead to the cottage. Reaching the porch, Red Riding Hood noticed Grandmother’s surprisingly large ears, bright eyes, and wide smile—just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest, leaving Grandmother and Red Riding Hood to share tea and cakes together.",
+  "promptAfterGrounding": "Story Title: Little Red Riding Hood (Little Red Riding Hood)\nNative Language: English\nSource Story:\nOnce upon a time a cheerful little girl wore a bright scarlet hooded cloak stitched by her grandmother. One sunny morning her mother packed a woven basket of warm bread and honey for Grandmother’s woodland cottage. Along the winding pine path, Red Riding Hood met a clever grey wolf who raced ahead to the cottage. Reaching the porch, Red Riding Hood noticed Grandmother’s surprisingly large ears, bright eyes, and wide smile—just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest, leaving Grandmother and Red Riding Hood to share tea and cakes together.\n\nVerified Canonical Fact Sheet (from Google Search):\n### Canonical Source Texts\n* **Charles Perrault (1697):** *Le Petit Chaperon rouge* (\"Little Red Riding Hood\"), published in *Histoires ou contes du temps passé*.\n* **Brothers Grimm (1812 / 1857):** *Rotkäppchen* (\"Little Red-Cap\"), Tale No. 26 in *Kinder- und Hausmärchen* (*Grimm's Fairy Tales*).\n* **Folklore Classification:** Both literary versions stem from the European oral tradition categorized as Aarne-Thompson-Uther (ATU) tale type 333.\n\n---\n\n### Character Descriptions, Colors, Species & Items\n\n* **Little Red Riding Hood / Little Red-Cap:**\n  * **Appearance:** An unnamed young village girl described as *\"the prettiest creature who was ever seen\"* (Perrault) or *\"a dear/sweet little girl\"* (Grimm). Neither source specifies her exact age, hair color, or eye color.\n  * **Garment & Color:** Red (*rouge* / *rot*). In Perrault, her grandmother has *\"a little red riding hood\"* (*un petit chaperon rouge*) made for her. In Grimm, her grandmother gives her *\"a little cap of red velvet\"* (*ein Käppchen von rotem Samt*).\n  * **Provisions & Carrying Method:** Perrault specifies **a cake (*galette*) and a little pot of butter**. Grimm specifies **a piece of cake and a bottle of wine**, carried **under her apron** (*unter der Schürze*). Neither original text mentions a basket.\n* **The Wolf:**\n  * **Species & Color:** A talking wolf (*compère le Loup* / *der Wolf*). Neither canonical text specifies the color of his fur.\n  * **Anatomy & Disguise:** Noted for oversized arms and legs (Perrault), large hands (Grimm), big ears, big eyes, and big teeth / a terribly big mouth. In Grimm, he puts on the grandmother's nightclothes and cap, pulling the cap far over his face while lying behind bed-curtains.\n* **The Grandmother:**\n  * An elderly woman who is sick and weak, confined to her bed. No physical description is given beyond her frailty and nightclothes.\n* **The Rescuer / Forest Figures:**\n  * **Perrault:** Woodcutters (*bûcherons*) are working in the woods early in the story, which keeps the wolf from eating the girl on the path—but **no one rescues her** at the cottage.\n  * **Grimm:** A **huntsman** (*Jäger*) carrying a rifle and a pair of scissors passes the house, rescues the pair, and later skins the wolf for its pelt.\n\n---\n\n### Classical Canonical Quotes\n\n* **Grandmother's door instruction (Perrault, 1697):**\n  > *\"Tire la chevillette, la bobinette cherra.\"* (\"Pull the bobbin, and the latch will go up.\")\n* **The bedroom recognition dialogue (Perrault, trans. Andrew Lang):**\n  > *\"Grandmother, what big arms you have!\" — \"All the better to hug you with, my dear.\"*\n  > *(Followed by big legs/to run, big ears/to hear, big eyes/to see, and finally:)*\n  > *\"Grandmother, what big teeth you have got!\" — \"All the better to eat you up with.\"*\n* **The bedroom recognition dialogue (Grimm, trans. Margaret Hunt):**\n  > *\"Oh, grandmother, what big ears you have.\" — \"The better to hear you with, my child.\"*\n  > *(Followed by big eyes/to see, large hands/to hug or grab, and finally:)*\n  > *\"Oh, but, grandmother, what a terrible big mouth you have.\" — \"The better to eat you with.\"*\n* **Grimm's rescue & moral resolution:**\n  > *\"Ah, how frightened I have been! How dark it was inside the wolf.\"*\n  > *\"As long as I live, I will never leave the path and run off into the woods by myself if mother tells me not to.\"*\n\n---\n\n### Inaccuracies in User Draft Manuscript to Correct\n\n1. **\"scarlet hooded cloak\"**: Neither text specifies the shade \"scarlet\" or a full cloak. Perrault specifies a *red riding hood* (*chaperon*); Grimm specifies a *red velvet cap* (*Käppchen von rotem Samt*).\n2. **\"woven basket of warm bread and honey\"**:\n   * **Container:** No basket appears in Perrault or Grimm; Grimm explicitly states she carries the items *under her apron*.\n   * **Food:** It is *never* bread and honey. Use **a cake and a little pot of butter** (Perrault) or **a piece of cake and a bottle of wine** (Grimm).\n3. **\"Grandmother's woodland cottage\" & \"winding pine path\"**:\n   * In Perrault, Grandmother lives in the first house of a **neighboring village**, beyond a mill.\n   * In Grimm, the cottage stands in the woods under **three large oak trees** with **hazel/nut hedges** below—no pine trees are mentioned.\n4. **\"clever grey wolf\"**: Neither text specifies the wolf's fur color as \"grey,\" and he is characterized as wicked, sly, and predatory rather than merely \"mischievous\".\n5. **\"Reaching the porch... bright eyes, and wide smile\"**:\n   * She does not stay on a porch; she **enters the cottage bedroom** and approaches the bed (in Perrault, she undresses and climbs into bed; in Grimm, she draws back the bed-curtains).\n   * The canonical dialogue focuses on big **ears, eyes, arms/legs or hands**, and **big teeth / a terribly big mouth**—never a \"wide smile\".\n6. **\"just in time for a kind woodcutter passing by to chase the mischievous wolf back into the deep forest\"**:\n   * **Perrault ending:** There is no rescue; the wolf devours both the grandmother and Little Red Riding Hood, and the story ends.\n   * **Grimm ending:** The wolf swallows both the grandmother and the girl whole and falls asleep snoring. The rescuer is a **huntsman** (not a woodcutter), who cuts open the wolf's belly with **scissors** to free them alive, then fills the wolf's stomach with **heavy stones** so he collapses and dies when he tries to flee.\n7. **\"share tea and cakes together\"**: Tea is absent from both canons. In Grimm, Grandmother recovers by consuming the **cake and wine** (while the huntsman takes the wolf's pelt). *(Note: Grimm also includes a brief epilogue where Red encounters and helps drown a second wolf in a stone trough.)*"
+ },
+ "autoProduce": {
+  "mode": "fresh-rebuild",
+  "storyboardAt": 1796340491378
+ },
+ "masterNarrationTracks": {
+  "onetake-1796340491380-ch1": "media/master-onetake-1796340491380-ch1.wav",
+  "onetake-1796340491380-ch2": "media/master-onetake-1796340491380-ch2.wav"
+ },
+ "referenceSheetImage": "media/sheet-red-riding-hood.jpg",
+ "musicAudio": "media/music-heroic-warm.mp3"
+}
