@@ -66,6 +66,9 @@ a clip; if that fails, export locally with the command above.
 - Skia on GitHub runners needs `libegl1 libgl1 libfontconfig1` (installed by the workflow).
 - Omni sometimes ignores the keyframe as frame 0 and drifts off-model late in long multi-character clips. Inspect
   every clip (keyframe vs frames at 0/35/65/97 %) before calling a film done.
+- Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
+  duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
+  run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it.
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 
