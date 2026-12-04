@@ -1,8 +1,14 @@
 # Paperwing Studio on Vercel
 
-The studio web app, hosted. It reads the project folders on the `generated-assets` branch. An edit is a commit to
-that branch, and Run, Export and Dry run start the "Generate assets" workflow. The code is `api/studio.py`,
-`paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8 describes how it works.
+The studio web app, hosted. It reads the project folders on the `generated-assets` branch. The site has two front
+ends over one API:
+
+- **`/`: Paperwing Studio's own screens** (`paperwing/ui`), showing the newest run of each story. Read-only for now.
+- **`/classic/`: this repo's studio page** (`paperwing/webapp/static`). An edit is a commit to `generated-assets`,
+  and Run, Export and Dry run start the "Generate assets" workflow.
+
+The API is `api/studio.py`, `paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8
+describes how it works.
 
 ## The live deployment
 
@@ -12,8 +18,8 @@ that branch, and Run, Export and Dry run start the "Generate assets" workflow. T
 - **Production branch:** `claude/stoic-cerf-qloxr6`, set in Settings → Git, because this code is not on `main` yet.
   Runs start on that branch too (`STUDIO_WORKFLOW_REF` defaults to the deployed branch), and its `assets.yml` already
   has the `run-name` line. After the owner merges into `main`, set the production branch back to `main`.
-- **Set:** `STUDIO_SESSION_SECRET` (random, type Secret). **Still to set by the owner:** `STUDIO_PASSWORD` and
-  `GITHUB_TOKEN` (see below), then redeploy. Until then the app is read-only.
+- **Set:** `STUDIO_SESSION_SECRET` (random, type Secret), and by the owner `STUDIO_PASSWORD` and `GITHUB_TOKEN`
+  (type Secret; the token expires 2027-03-04).
 - Vercel Authentication protects preview and deployment URLs. Only the production domain is open, and it is
   read-only without the password.
 
@@ -48,14 +54,17 @@ Create a new project in the team, separate from any other project there. Use the
 | Project name | `paperwing-studio` |
 | Root Directory | leave empty (the repository root: `vercel.json` and `api/` are there) |
 | Framework Preset | Other |
-| Build Command | leave empty (no override) |
-| Install Command | leave empty (no override; the Python runtime installs `api/requirements.txt`, which is only `requests`) |
-| Output Directory | `paperwing/webapp/static` (also set in `vercel.json`) |
+| Build Command | leave empty (`vercel.json` sets `bash scripts/build_site.sh`) |
+| Install Command | leave empty (`vercel.json` sets `npm ci` in `paperwing/ui`; the Python runtime installs `api/requirements.txt`, which is only `requests`) |
+| Output Directory | leave empty (`vercel.json` sets `paperwing/ui/dist`) |
 | Production Branch | `main` |
 
 `vercel.json` sets everything else:
-- the function `api/studio.py`: Python, 60 s maximum. Its bundle leaves out the media pipeline, tests and docs.
-- rewrites: `/api/*` goes to the function, and `/static/*` to the page's files.
+- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist` and copies the classic page
+  into `dist/classic/`.
+- the function `api/studio.py`: Python, 60 s maximum. Its bundle leaves out the media pipeline, `paperwing/ui`,
+  tests and docs.
+- rewrites: `/api/*` and `/classic/api/*` go to the function, and `/classic/static/*` to the classic page's files.
 - security headers.
 
 Keep the defaults for Fluid compute and the Python version (3.12).
@@ -80,7 +89,8 @@ changing a variable.
 
 ## After the deploy
 
-1. Open the production URL. The stories should be listed, with a "Read-only" banner.
+1. Open the production URL: Paperwing's gallery shows the stories. Open `/classic/` for the page with the
+   "Read-only" banner.
 2. Sign in with the studio password.
 3. In Auto Produce, press **Dry run**. It is free and makes no Gemini calls. The drawer at the bottom follows the
    Actions run and links to it.
@@ -109,4 +119,5 @@ use the workflow's own token, not this one). Paid generation never uses this tok
   STUDIO_PASSWORD=… GITHUB_TOKEN=… python -m paperwing studio --github
   ```
 
-  Without the two variables it is read-only.
+  Without the two variables it is read-only. It serves Paperwing's screens at `/` once they are built
+  (`bash scripts/build_site.sh`), else the classic page; `/classic/` is always the classic page.

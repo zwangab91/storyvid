@@ -381,6 +381,43 @@ def media_refs(p: dict) -> list[str]:
     return out
 
 
+def with_media_urls(p: dict, url_for) -> dict:
+    """A copy of the project with every media reference (media_refs) replaced by url_for(ref); None if missing."""
+    refs = set(media_refs(p))
+
+    def walk(v):
+        if isinstance(v, str):
+            return url_for(v) if v in refs else v
+        if isinstance(v, list):
+            return [walk(x) for x in v]
+        if isinstance(v, dict):
+            return {k: walk(x) for k, x in v.items()}
+        return v
+    return walk(p)
+
+
+def run_number(key: str) -> int:
+    """A folder's run: pw_kuafu_r3 is run 3; a folder without an _rN suffix is run 1."""
+    m = re.search(r"_r(\d+)$", key)
+    return int(m.group(1)) if m else 1
+
+
+def newest_runs(items: list[dict]) -> list[dict]:
+    """One project summary per story (same title and native title): the highest _rN, then the latest updatedAt."""
+    best: dict[tuple, dict] = {}
+    order: list[tuple] = []
+    for it in items:
+        if it.get("error"):
+            continue
+        story = (it.get("title") or it["key"], it.get("nativeTitle") or "")
+        rank = (run_number(it["key"]), it.get("updatedAt") or 0, it["key"])
+        if story not in best:
+            order.append(story)
+        if story not in best or rank > best[story][0]:
+            best[story] = (rank, it)
+    return [best[s][1] for s in order]
+
+
 def discover(dirs: list[str]) -> dict[str, Folder]:
     """Project folders: each given dir that holds project.json, else every subfolder that does."""
     found: dict[str, Folder] = {}

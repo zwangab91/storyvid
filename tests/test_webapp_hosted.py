@@ -387,6 +387,48 @@ def test_media_urls_follow_the_hosting_rules(hosted, fake):
     assert f.media_url("media/missing.jpg") is None and f.media_url("../pw_other/project.json") is None
 
 
+def test_paperwing_screens_get_the_newest_run_of_each_story_with_media_urls(hosted, fake):
+    """GET /api/ui/projects feeds Paperwing's own screens (paperwing/ui): whole projects, one per story, media as URLs."""
+    mine = json.loads(fake.file(f"{KEY}/project.json"))
+    fake.put({"pw_tortoise/project.json": json.dumps(dict(mine, scenes=[])),           # run 1 of the same story
+              "pw_tortoise_r2/project.json": json.dumps(dict(mine, scenes=[])),        # run 2
+              "pw_third/project.json": json.dumps(dict(mine, title="Third Story", scenes=[], characters=[])),
+              "pw_broken/project.json": "{not json"}, time.time() - 60)
+    code, data = hosted()["json"]("GET", "/api/ui/projects")
+    assert code == 200 and data["readOnly"] is True and data["commit"] == fake.head
+    by = {p["storyvidFolder"]: p for p in data["projects"]}
+    assert sorted(by) == ["pw_other", "pw_third", KEY]  # older runs and the unreadable folder are left out
+    ids = sorted(p["id"] for p in data["projects"])  # pw_third shares the id custom-1: the second one gets its folder
+    assert ids == ["custom-1", f"custom-1-{KEY}", "custom-2"]
+    p, c = by[KEY], fake.head
+    s1 = p["scenes"][0]
+    assert s1["keyframeImage"] == f"{RAW}{c}/{KEY}/media/kf-1.jpg"
+    assert s1["narrationAudio"] == f"{RAW}{c}/{KEY}/media/voice-1.wav"
+    assert s1["videoClipUrl"] == f"https://cdn.jsdelivr.net/gh/{REPO}@{c}/{KEY}/media/clip-1.mp4"
+    assert p["characters"][0]["referenceSheetImage"] == f"{RAW}{c}/{KEY}/media/sheet-tortoise.jpg"
+    assert p["referenceSheetImage"] == f"{RAW}main/paperwing/pilot_assets/pilot_kuafu_collage_1795424786895.jpg"
+    assert s1["narrationText"] == mine["scenes"][0]["narrationText"] and p["title"] == "Fake Story"
+    # the media proxy's relative path is made absolute: the screens live at the site root
+    assert H._absolute("api/media/k/f.mp4?ref=x") == "/api/media/k/f.mp4?ref=x" and H._absolute(None) is None
+    assert model.run_number("pw_kuafu_r3") == 3 and model.run_number("pw_kuafu") == 1
+
+
+def test_paperwing_screens_are_read_only_for_now(hosted, fake):
+    h = hosted()
+    h["login"]()
+    for path in ("/api/pipeline/storyboard", "/api/pipeline/keyframe", "/api/archive/save", "/api/export/mp4"):
+        code, err = h["json"]("POST", path, {"x": 1})
+        assert code == 403 and "read-only" in err["error"], path
+    assert h["json"]("GET", "/api/archive/cast-library") == (200, {"entries": []})
+    assert h["json"]("GET", "/api/archive/list") == (200, {"archives": []})
+    assert not fake.dispatched and not [c for c in fake.calls if c[0] != "GET"]
+    # with a view password the projects need a sign-in like everything else
+    h = hosted(STUDIO_VIEW_PASSWORD="view-pass")
+    code, err = h["json"]("GET", "/api/ui/projects")
+    assert code == 401 and err["login"] is True
+    assert h["login"]("view-pass")[0] == 200 and h["json"]("GET", "/api/ui/projects")[0] == 200
+
+
 def test_staleness_from_commit_history_and_the_edit_log(hosted, fake):
     h = hosted()
     # a later run re-made beat 2's clip but not the film: the film is out of date
@@ -696,12 +738,26 @@ def test_media_proxy_serves_ranges_with_a_video_type(hosted, fake):
         assert h["call"]("GET", bad, headers={"Range": "bytes=0-9"})[0] == 404, bad
 
 
-def test_local_preview_serves_the_page_with_the_site_headers(hosted):
+def test_local_preview_serves_the_pages_with_the_site_headers(hosted, monkeypatch, tmp_path):
     h = hosted()
-    code, hd, raw = h["call"]("GET", "/")
+    # as on Vercel: the classic page at /classic/, calling the API by relative paths
+    code, hd, raw = h["call"]("GET", "/classic/")
     assert code == 200 and b"Paperwing Studio" in raw and b'id="lbVid"' in raw
     assert hd["X-Frame-Options"] == "DENY" and "frame-ancestors 'none'" in hd["Content-Security-Policy"]
-    assert h["call"]("GET", "/static/app.js")[0] == 200
+    assert h["call"]("GET", "/classic/static/app.js")[0] == 200
+    assert h["call"]("GET", "/classic")[1]["Location"] == "/classic/"
+    assert h["json"]("GET", "/classic/api/state")[1]["mode"] == "hosted"
+    # Paperwing's screens at / once paperwing/ui is built; until then the classic page
+    monkeypatch.setattr(H, "UI_DIST", str(tmp_path / "missing"))
+    assert b'id="lbVid"' in h["call"]("GET", "/")[2] and h["call"]("GET", "/static/app.js")[0] == 200
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "index.html").write_text("<div id=root></div>")
+    (tmp_path / "assets" / "index-abc.js").write_text("console.log(1)")
+    monkeypatch.setattr(H, "UI_DIST", str(tmp_path))
+    assert h["call"]("GET", "/")[2] == b"<div id=root></div>"
+    code, hd, raw = h["call"]("GET", "/assets/index-abc.js")
+    assert code == 200 and raw == b"console.log(1)" and hd["Content-Type"].startswith("text/javascript")
+    assert h["call"]("GET", "/assets/../../etc/passwd")[0] == 404 and h["call"]("GET", "/nope.js")[0] == 404
 
 
 # ---------------------------------------------------------------------------------------------------------- packaging
@@ -733,7 +789,13 @@ print('ok')
         assert [ln.split(">")[0].strip() for ln in f if ln.strip() and not ln.startswith("#")] == ["requests"]
     with open(os.path.join(ROOT, "vercel.json"), encoding="utf-8") as f:
         vc = json.load(f)
-    assert vc["outputDirectory"] == "paperwing/webapp/static" and "api/studio.py" in vc["functions"]
+    assert vc["outputDirectory"] == "paperwing/ui/dist" and vc["buildCommand"] == "bash scripts/build_site.sh"
+    excluded = vc["functions"]["api/studio.py"]["excludeFiles"]
+    assert "paperwing/ui/**" in excluded  # its node_modules must stay out of the function's bundle
+    dests = {r["source"]: r["destination"] for r in vc["rewrites"]}
+    assert dests["/api/(.*)"] == dests["/classic/api/(.*)"] == "/api/studio?__p=$1"
+    with open(os.path.join(ROOT, "scripts", "build_site.sh"), encoding="utf-8") as f:
+        assert "paperwing/webapp/static/. dist/classic/" in f.read()
 
 
 def test_model_fallbacks_match_the_port(monkeypatch):

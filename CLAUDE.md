@@ -25,6 +25,9 @@ python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --pro
 python -m paperwing studio --projects <dirs>      # web app: every stage + knobs, http://127.0.0.1:8765
 python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-only copy for sharing
 # hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
+#   /  = Paperwing's own screens (paperwing/ui, read-only); /classic/ = the studio page above (edits, runs)
+bash scripts/build_site.sh                       # build the hosted site's pages into paperwing/ui/dist (npm)
+scripts/sync_paperwing_ui.sh <paperwing-studio checkout> <commit>   # re-copy Paperwing's screens when upstream moves
 ```
 
 Paid generation runs only in GitHub Actions, never from the sandbox (it cannot reach Gemini; the key is the repo

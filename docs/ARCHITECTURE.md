@@ -529,13 +529,44 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
     `requirements.txt` (numpy, skia, opencv, the TTS engines) never reaches the bundle.
   - The function's import path needs none of them: `measure.py` imports numpy inside the one function that decodes
     audio, and `model.py` falls back to its own copies of cinema's duration rules when skia is missing.
-  - Vercel serves `paperwing/webapp/static` itself.
-- **Trying it locally.** `python -m paperwing studio --github` serves the hosted app locally, with the page and the
-  headers from `vercel.json`.
+  - Vercel builds and serves the pages itself (`scripts/build_site.sh`, run by `vercel.json`): Paperwing's screens
+    (below) at `/`, and this app's page, `paperwing/webapp/static`, at `/classic/`. `/api/*` and `/classic/api/*` go to
+    the function. `paperwing/ui/**` (with its `node_modules`) is left out of the function's bundle.
+- **Trying it locally.** `python -m paperwing studio --github` serves the hosted app locally, laid out as on Vercel
+  (Paperwing's screens at `/` once `paperwing/ui` is built, else the classic page), with the headers from
+  `vercel.json`.
 - **Tests.** `tests/test_webapp_hosted.py` runs offline against a fake GitHub (a `requests` session stand-in). It
   covers the folder list and reads, the media URL rules, staleness from commit history, edit commits and the conflict
-  retry, the edit lock, dispatch and run status, sign-in and the rate limit, view-only mode and the media proxy. It
-  also checks that the function imports with the heavy packages blocked.
+  retry, the edit lock, dispatch and run status, sign-in and the rate limit, view-only mode, the media proxy, the
+  projects for Paperwing's screens and their read-only refusals, and the page layout. It also checks that the function
+  imports with the heavy packages blocked, and the `vercel.json` layout.
+
+**Paperwing's own screens (`paperwing/ui`; hosted at `/`).** The hosted site's front page is Paperwing Studio's React
+app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), showing the
+production projects on `generated-assets` instead of Paperwing's bundled pilots. It is milestone 1 of "Option A"
+(Paperwing's screens over this backend): read-only. Milestone 2 adds scene-level fixes that call Gemini from the
+function under each film's budget.
+
+- `scripts/sync_paperwing_ui.sh <paperwing-studio checkout> [commit]` copies upstream's `index.html`, `tsconfig.json`
+  and `src/` into `paperwing/ui/upstream/` unchanged and records the commit in `paperwing/ui/UPSTREAM` (now
+  `32bc637`, the same pin as the port). It leaves out the server, `public/`, and the caterpillar pilot
+  (`src/data/pilotStories.ts` and its cover), which must never be published.
+- `paperwing/ui/vite.config.ts` builds it. Everything that differs from upstream is there or in `overrides/`, so a
+  re-sync needs no hand edits:
+  - three modules are swapped: `pilotStories.ts` (the projects come from `GET /api/ui/projects`; a sign-in form first
+    when the site has a view password; a message instead of the app if they cannot be loaded), `projectStorage.ts`
+    (no IndexedDB projects: every visit starts from the branch) and `googleAuth.ts` (no Drive sign-in);
+  - a few strings are patched to keep Eric Carle's name and the caterpillar out of the page. Each patch must match
+    exactly as often as stated, so an upstream change stops the build; the built files are then searched for both
+    names and the build fails on a hit.
+- `GET /api/ui/projects` (`HostedApp.ui_projects`) returns the newest run of each story (`model.newest_runs`: one per
+  title and native title; the highest `_rN`, then the latest `updatedAt`), whole, with every media reference turned
+  into the URL the classic page would use (`model.with_media_urls`; the media proxy's path made absolute). Each
+  carries its folder as `storyvidFolder`; a repeated project id gets the folder appended.
+- Their generate, save and export calls (`POST /api/pipeline/*`, `/api/archive/*`, `/api/export/*`) answer 403 with a
+  note pointing to `/classic/`; the archive lists answer empty.
+- `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
+  `http://127.0.0.1:8765`, i.e. `python -m paperwing studio --github`).
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
@@ -574,6 +605,7 @@ storyvid/
 │   └── rig.py          # joints, figure assembly, prop/strip actors, rig adoption, storyboard swap, joint check
 ├── paperwing/          # Python port of Paperwing Studio (section 8); runs/ holds its manifests, parity/ the check,
 │                       # webapp/ the studio web app (local, snapshot and hosted)
+│                       # ui/ Paperwing's own React screens for the hosted site (upstream/ copied unchanged)
 ├── api/studio.py       # the hosted studio's Vercel function (api/requirements.txt: requests only)
 ├── vercel.json         # Vercel project config for the hosted studio (docs/VERCEL.md)
 ├── stories/            # four pilot storyboards
@@ -582,7 +614,7 @@ storyvid/
 ├── tests/              # pytest; test_paperwing*.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
 │                       # test_webapp_hosted.py runs the hosted app against a fake GitHub
 ├── .github/workflows/  # assets.yml: the "Generate assets" workflow
-├── scripts/fetch_models.py
+├── scripts/            # fetch_models.py; build_site.sh (the Vercel build); sync_paperwing_ui.sh (copy upstream screens)
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)
 └── requirements.txt
 ```

@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F2F0EB;
+  --color-border-hairline: #E4E1DA;
+  --color-ink: #18181B;
+  --color-ink-muted: #57534E;
+  --color-cinnabar: #D63A2A;
+  --color-cinnabar-hover: #B92E20;
+  --color-leaf: #2B7A4B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle archival paper grain texture for artwork mattes */
+.paper-matte {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(24, 24, 27, 0.03) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,25 +1,56 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "paperwing/webapp/static",
+  "installCommand": "cd paperwing/ui && npm ci --no-audit --no-fund",
+  "buildCommand": "bash scripts/build_site.sh",
+  "outputDirectory": "paperwing/ui/dist",
   "functions": {
     "api/studio.py": {
       "maxDuration": 60,
-      "excludeFiles": "{.github/**,assets/**,docs/**,hybrid/**,scripts/**,stories/**,storyvid/**,tests/**,paperwing/parity/**,paperwing/webapp/static/**,**/__pycache__/**,**/*.md}"
+      "excludeFiles": "{.github/**,assets/**,docs/**,hybrid/**,scripts/**,stories/**,storyvid/**,tests/**,paperwing/parity/**,paperwing/webapp/static/**,paperwing/ui/**,**/__pycache__/**,**/*.md}"
     }
   },
+  "redirects": [
+    {
+      "source": "/classic",
+      "destination": "/classic/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/static/:file", "destination": "/:file" },
-    { "source": "/api/(.*)", "destination": "/api/studio?__p=$1" }
+    {
+      "source": "/classic/static/:file",
+      "destination": "/classic/:file"
+    },
+    {
+      "source": "/classic/api/(.*)",
+      "destination": "/api/studio?__p=$1"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/studio?__p=$1"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
-        { "key": "Referrer-Policy", "value": "same-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        }
       ]
     }
   ]

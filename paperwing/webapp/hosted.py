@@ -4,8 +4,11 @@
     python -m paperwing studio --github [--port N]   the same app served locally with the page, for trying it out
                                                      (also: python -m paperwing.webapp.hosted [--port N])
 
-Vercel serves the page (static/) itself; this module is only the JSON API. It builds every payload with the same
-model.py code as the local server, over `github.GitHubFolder` instead of a directory. What differs:
+Vercel serves the pages itself (vercel.json, scripts/build_site.sh): Paperwing Studio's own screens, built from
+paperwing/ui, at the site root, and this studio's page (static/) at /classic/. This module is only the JSON API (the
+local preview serves both pages the same way). For the classic page it builds every payload with the same model.py
+code as the local server, over `github.GitHubFolder` instead of a directory; for Paperwing's screens it serves the
+projects themselves (GET /api/ui/projects) and, for now, refuses their generate/save/export calls. What differs:
 
   frames   no ffmpeg: the page shows the clip itself at 0/35/65/97 % (<video> elements seeked in the browser).
   edits    a PATCH or clear is one commit to generated-assets/<folder>/ (project.json, project.json.bak, studio.json).
@@ -67,7 +70,9 @@ from .model import (
     clear_asset,
     derive,
     media_refs,
+    newest_runs,
     summary,
+    with_media_urls,
 )
 from .server import REPO, STATIC, TYPES, _stages_mode, manifests_for
 
@@ -82,6 +87,16 @@ JOB_POLL_MS = 10_000
 LOG_KEEP = re.compile(r"\[(paperwing|studio|stopped|error)\]|::(error|warning)::|estimated|spent|budget|Traceback",
                       re.IGNORECASE)
 LOG_STAMP = re.compile(r"^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ")
+
+
+UI_DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui", "dist")
+UI_READ_ONLY = ("These screens are read-only for now: generating, saving and exporting from them come in the next "
+                "update. The classic studio at /classic/ can edit and run.")
+
+
+def _absolute(url: str | None) -> str | None:
+    """media_url gives the media proxy as a relative path (api/media/...); Paperwing's screens need it from the root."""
+    return "/" + url if url and url.startswith("api/") else url
 
 
 class Settings:
@@ -268,6 +283,30 @@ class HostedApp:
         return {"mode": "hosted", "readOnly": not can, "hasKey": False, "canRun": can, "projects": items,
                 "moods": list(MOODS), "branch": self.s.workflow_ref, "repo": self.s.repo,
                 "assetsBranch": self.s.branch, "commit": snap.commit, "auth": self.auth_info(role)}
+
+    def ui_projects(self) -> dict:
+        """The projects Paperwing's own screens start from (paperwing/ui): the newest run of every story, whole, with
+        media references turned into URLs the browser can load. Each carries its folder as storyvidFolder."""
+        snap = self.gh.snapshot()
+        folders = {k: GitHubFolder(self.gh, snap, k, self.s.code_ref) for k in self.keys(snap)}
+
+        def one(f):
+            try:
+                return summary(f)
+            except (OSError, ValueError, KeyError, GitHubError) as e:
+                return {"key": f.key, "error": str(e)}
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            items = list(ex.map(one, folders.values()))
+        out, ids = [], set()
+        for it in newest_runs(items):
+            f = folders[it["key"]]
+            p = with_media_urls(f.load(), lambda rel, f=f: _absolute(f.media_url(rel)))
+            if not p.get("id") or p["id"] in ids:
+                p["id"] = f"{p.get('id') or 'project'}-{f.key}"
+            ids.add(p["id"])
+            p["storyvidFolder"] = f.key
+            out.append(p)
+        return {"projects": out, "commit": snap.commit, "readOnly": True}
 
     # ------------------------------------------------------------------ runs
     def runs_for(self, key: str, fresh: bool = False) -> list[dict]:
@@ -509,7 +548,10 @@ class HostedHandler(BaseHTTPRequestHandler):
         path = u.path
         if "__p" in q and path.rstrip("/") in ("/api/studio", "/api/studio.py"):
             path = "/api/" + q.pop("__p")[0]  # vercel.json rewrites /api/<path> to the function with ?__p=<path>
-        return [urllib.parse.unquote(p) for p in path.split("/") if p], q
+        parts = [urllib.parse.unquote(p) for p in path.split("/") if p]
+        if parts[:2] == ["classic", "api"]:  # the classic page at /classic/ calls the API by relative paths
+            parts = parts[1:]
+        return parts, q
 
     def _host(self) -> str:
         return (self.headers.get("Host") or "").strip().lower()
@@ -556,9 +598,29 @@ class HostedHandler(BaseHTTPRequestHandler):
         secure = "" if _loopback(self._host()) else "; Secure"  # browsers keep Secure cookies only over https
         return f"{COOKIE}={value}; Path=/; Max-Age={max_age}; HttpOnly; SameSite=Strict{secure}"
 
+    def _page(self, parts):
+        """The local preview's pages, laid out as on Vercel: Paperwing's screens (paperwing/ui/dist, once built) at /,
+        the classic page at /classic/ (and at / when the screens are not built)."""
+        if parts[:1] == ["classic"]:
+            if parts == ["classic"] and not urllib.parse.urlsplit(self.path).path.endswith("/"):
+                return self._send(302, b"", "text/plain", {"Location": "/classic/"})
+            return self._static(parts[1:])
+        if not os.path.isfile(os.path.join(UI_DIST, "index.html")):
+            return self._static(parts)
+        name = "/".join(parts) or "index.html"
+        path = os.path.realpath(os.path.join(UI_DIST, name))
+        if not re.fullmatch(r"[A-Za-z0-9_./-]+", name) or not path.startswith(os.path.realpath(UI_DIST) + os.sep):
+            return self._error(404, "not found")
+        return self._file(path)
+
     def _static(self, parts):
+        if parts and parts[0] != "static":
+            return self._error(404, "not found")
         name = "index.html" if not parts else parts[1] if len(parts) == 2 else ""
         path = os.path.join(STATIC, name) if re.fullmatch(r"[A-Za-z0-9_.-]+", name or "") else None
+        return self._file(path)
+
+    def _file(self, path):
         if not path or not os.path.isfile(path):
             return self._error(404, "not found")
         with open(path, "rb") as fh:
@@ -585,8 +647,8 @@ class HostedHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parts, q = self._route()
-        if self.serve_static and (not parts or parts[0] == "static"):
-            return self._static(parts)
+        if self.serve_static and parts[:1] != ["api"]:
+            return self._page(parts)
         if not parts or parts[0] != "api":
             return self._error(404, "not found")
         return self._guard(self._get, parts[1:], q)
@@ -597,6 +659,12 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._json(401, {"error": "Sign in to open the studio.", "login": True, "auth": app.auth_info(role)})
         if parts == ["state"]:
             return self._json(200, app.state(role))
+        if parts == ["ui", "projects"]:
+            return self._json(200, app.ui_projects())
+        if parts == ["archive", "list"]:  # Paperwing's own screens: no Drive or disk archives on this site
+            return self._json(200, {"archives": []})
+        if parts == ["archive", "cast-library"]:
+            return self._json(200, {"entries": []})
         if len(parts) == 2 and parts[0] == "projects":
             f = app.folder(parts[1], fresh=(q.get("fresh") or [""])[0] == "1")
             if not f:
@@ -674,6 +742,8 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._guard(self._login)
         if parts == ["api", "logout"]:
             return self._json(200, {"ok": True}, {"Set-Cookie": self._cookie("", 0)})
+        if parts[:2] in (["api", "pipeline"], ["api", "archive"], ["api", "export"]):  # Paperwing's own screens
+            return self._error(403, UI_READ_ONLY)
         if len(parts) != 4 or parts[:2] != ["api", "projects"]:
             return self._error(404, "not found")
         return self._guard(self._post, parts[2], parts[3])
