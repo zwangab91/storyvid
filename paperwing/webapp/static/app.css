@@ -139,6 +139,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--muted);
   font-weight: 600;
 }
+.run-row { display: flex; align-items: center; gap: 8px; }
+.run-row[hidden] { display: none; }
+.story-select .run-row select { flex: 1; min-width: 0; padding: 6px 8px; font-weight: 500; font-size: 13px; }
 
 .auto-card {
   display: grid; text-decoration: none; color: #fff; border-radius: 14px; padding: 12px 14px;
@@ -488,6 +491,8 @@ dialog.modal h2 { font-family: var(--font-display); font-weight: 600; margin: 0 
   .brand-text { font-size: 16px; }
   .story-select { flex: 1; min-width: 150px; }
   .story-select .eyebrow { display: none; }
+  .story-select { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .story-select > select { flex: 1 1 150px; }
   .story-select select { padding: 6px 8px; }
   .auto-card { padding: 6px 10px; border-radius: 10px; }
   .auto-kicker, .auto-sub { display: none; }

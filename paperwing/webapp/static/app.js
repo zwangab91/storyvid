@@ -314,9 +314,32 @@
     const btns = authButtons();
     return `Hosted · ${a.canEdit ? 'signed in · edits and runs on' : 'read-only'}<br><code>${esc(S.key)}</code> @ <code title="generated-assets commit">${esc(String(S.data.commit || '').slice(0, 7))}</code>${btns ? `<div class="row tight" style="margin-top:6px">${btns}</div>` : ''}`;
   }
+  // One entry per story; a story made more than once (pw_kuafu, pw_kuafu_r2, pw_kuafu_r3) gets a second menu for its
+  // runs, newest first. Runs are told apart by the folder's _rN suffix (none = r1), then by when they last changed.
+  function runNum(p) { const m = /_r(\d+)$/.exec(p.key); return m ? +m[1] : 1; }
+  function storyName(p) { const t = p.title || p.key; return p.nativeTitle && p.nativeTitle !== t ? `${t} · ${p.nativeTitle}` : t; }
+  function storyGroups() {
+    const groups = new Map();
+    for (const p of S.state.projects) {
+      const k = `${p.title || p.key}\u0000${p.nativeTitle || ''}`;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(p);
+    }
+    const out = [...groups.values()];
+    for (const g of out) g.sort((a, b) => runNum(b) - runNum(a) || (b.updatedAt || 0) - (a.updatedAt || 0) || b.key.localeCompare(a.key));
+    return out;
+  }
+  function runLabel(p, newest) {
+    const day = p.updatedAt ? new Date(p.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+    return [`r${runNum(p)}${newest ? ' (latest)' : ''}`, day, `${p.beats} beats`, `${p.clips}/${p.beats} clips`].filter(Boolean).join(' · ');
+  }
   function renderStorySelect() {
-    const sel = $('#storySelect');
-    sel.innerHTML = S.state.projects.map((p) => `<option value="${esc(p.key)}"${p.key === S.key ? ' selected' : ''}>${esc(p.title || p.key)}${p.nativeTitle ? ' · ' + esc(p.nativeTitle) : ''}</option>`).join('');
+    const groups = storyGroups();
+    const cur = groups.find((g) => g.some((p) => p.key === S.key)) || groups[0];
+    $('#storySelect').innerHTML = groups.map((g) => `<option value="${esc(g[0].key)}"${g === cur ? ' selected' : ''}>${esc(storyName(g[0]))}</option>`).join('');
+    const row = $('#runRow');
+    row.hidden = !cur || cur.length < 2;
+    $('#runSelect').innerHTML = row.hidden ? '' : cur.map((p, i) => `<option value="${esc(p.key)}" title="${esc(p.key)}"${p.key === S.key ? ' selected' : ''}>${esc(runLabel(p, i === 0))}</option>`).join('');
   }
   function renderHead(metricsOnly) {
     const V = VIEWS[S.view];
@@ -999,7 +1022,7 @@
     if (el.matches('[data-auto="mode"]')) { S.autoMode = el.value; updateEstimate(); return; }
     if (el.matches('[data-auto="stage"]')) { S.autoStages = $$('[data-auto="stage"]').filter((x) => x.checked).map((x) => x.value); updateEstimate(); return; }
     if (el.id === 'autoBudget') el.dataset.touched = '1';
-    if (el.id === 'storySelect') { go(el.value, S.view); }
+    if (el.id === 'storySelect' || el.id === 'runSelect') { go(el.value, S.view); }
   });
   document.addEventListener('input', (e) => {
     const el = e.target;
@@ -1220,7 +1243,7 @@
         : '<div class="empty-state">No project folders found. Start the studio with <span class="mono">--projects DIR</span> pointing at folders that hold project.json (or folders of them).</div>';
       return;
     }
-    const key = h.key && projects.some((p) => p.key === h.key) ? h.key : projects[0].key;
+    const key = h.key && projects.some((p) => p.key === h.key) ? h.key : storyGroups()[0][0].key;
     const view = RENDER[h.view] ? h.view : 'story';
     if (h.key !== key || h.view !== view) { history.replaceState(null, '', `#/${enc(key)}/${view}${h.anchor ? '/' + enc(h.anchor) : ''}`); }
     const changed = key !== S.key;

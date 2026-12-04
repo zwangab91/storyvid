@@ -456,7 +456,9 @@ stage-by-stage view of any project folders on `http://127.0.0.1:8765`. It has th
 Beats, Voiceover, Collage Style, Scene Keyframes, AI Animation, Music Cues and Screening & Mix, plus a Drift check view
 and Auto Produce. Each view shows what the stage made (grounding trace, takes with beat boundaries, sheets, keyframes
 with the sheets sent, each clip with frames at 0/35/65/97 %, cues, the film with its timeline and spend) next to the
-knobs Paperwing exposes, and those knobs can be edited.
+knobs Paperwing exposes, and those knobs can be edited. The rail's story menu lists each story once. When a story
+has several folders (`pw_kuafu`, `pw_kuafu_r2`, `pw_kuafu_r3`), a Run menu below it picks the folder, newest
+`_rN` first (no suffix counts as r1). A story opens at its newest run.
 
 - `model.py` holds the edit whitelist. Edits are written atomically to `project.json`, with a `.bak` copy, and logged
   in `<project>/studio.json`.

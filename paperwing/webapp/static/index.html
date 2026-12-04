@@ -27,10 +27,14 @@
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
       </button>
     </div>
-    <label class="story-select">
-      <span class="eyebrow">Active story</span>
-      <select id="storySelect" aria-label="Active story"></select>
-    </label>
+    <div class="story-select">
+      <label class="eyebrow" for="storySelect">Active story</label>
+      <select id="storySelect"></select>
+      <div class="run-row" id="runRow" hidden>
+        <label class="eyebrow" for="runSelect">Run</label>
+        <select id="runSelect" title="Each run is its own project folder"></select>
+      </div>
+    </div>
     <a class="auto-card" id="autoLink" href="#">
       <span class="auto-kicker">1-Click</span>
       <span class="auto-title">Auto Produce</span>
