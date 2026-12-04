@@ -4,7 +4,21 @@ The studio web app, hosted. It reads the project folders on the `generated-asset
 that branch, and Run, Export and Dry run start the "Generate assets" workflow. The code is `api/studio.py`,
 `paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8 describes how it works.
 
+## The live deployment
+
+- **URL:** https://paperwing-studio.vercel.app/
+- **Vercel project:** `paperwing-studio` in the ZTW team, linked to `zwangab91/storyvid`. A push to the production
+  branch deploys it.
+- **Production branch:** `claude/stoic-cerf-qloxr6`, set in Settings → Git, because this code is not on `main` yet.
+  Runs start on that branch too (`STUDIO_WORKFLOW_REF` defaults to the deployed branch), and its `assets.yml` already
+  has the `run-name` line. After the owner merges into `main`, set the production branch back to `main`.
+- **Set:** `STUDIO_SESSION_SECRET` (random, Sensitive). **Still to set by the owner:** `STUDIO_PASSWORD` and
+  `GITHUB_TOKEN` (see below), then redeploy. Until then the app is read-only.
+- Vercel Authentication protects preview and deployment URLs. Only the production domain is open, and it is
+  read-only without the password.
+
 ## Before the first deploy
+
 
 1. Merge the branch with this code into `main`. The production deployment and the workflow both need:
    - `api/` and `vercel.json` (for the deployment);

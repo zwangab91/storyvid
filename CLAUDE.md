@@ -24,6 +24,7 @@ PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir
 python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
 python -m paperwing studio --projects <dirs>      # web app: every stage + knobs, http://127.0.0.1:8765
 python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-only copy for sharing
+# hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
 ```
 
 Paid generation runs only in GitHub Actions, never from the sandbox (it cannot reach Gemini; the key is the repo
