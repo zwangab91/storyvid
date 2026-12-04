@@ -1,11 +1,14 @@
 /* Paperwing Studio web app. Vanilla JS, no build step.
    Live: talks to `python -m paperwing studio` (api/…, files/…, pilot/…).
+   Hosted: talks to the Vercel function (paperwing/webapp/hosted.py) over the generated-assets branch; media URLs come
+   from the payload, clip frames are the clips themselves seeked in the browser, runs are GitHub Actions dispatches,
+   and edits need a sign-in.
    Snapshot: reads window.__STUDIO_SNAPSHOT__ from data.js and relative media paths; everything is read-only. */
 (() => {
   'use strict';
 
   const SNAP = window.__STUDIO_SNAPSHOT__ || null;
-  const READONLY = !!SNAP;
+  let READONLY = !!SNAP; // hosted: true until signed in (syncAccess sets it from the server's answer)
   const PILOT = '/src/assets/images/';
   const FRAME_PCTS = [0, 35, 65, 97];
   const MOODS = ['heroic-warm', 'somber-tense', 'joyful-finale'];
@@ -71,6 +74,11 @@
     job: null, jobSince: 0, pollT: 0, queue: Promise.resolve(),
     autoMode: 'smart-complete', autoStages: null, estSeq: 0,
   };
+  const HOSTED = () => !!(S.state && S.state.mode === 'hosted');
+  const AUTH = () => ((S.data || S.state || {}).auth || {});
+  function syncAccess() { READONLY = !!SNAP || !!(S.data || S.state || {}).readOnly; }
+  const roWhy = () => (SNAP ? 'Read-only snapshot' : AUTH().reason || 'Read-only');
+  const onBranch = () => (HOSTED() ? 'on the generated-assets branch' : 'on disk');
 
   // ------------------------------------------------------------------------------------------ data access
   async function http(method, url, body) {
@@ -79,20 +87,27 @@
     const r = await fetch(url, opt);
     let data = null;
     try { data = await r.json(); } catch (e) { data = null; }
-    if (!r.ok) throw new Error((data && data.error) || `${r.status} ${r.statusText}`);
+    if (!r.ok) {
+      const err = new Error((data && data.error) || `${r.status} ${r.statusText}`);
+      err.status = r.status; err.data = data;
+      throw err;
+    }
     return data;
   }
   const api = {
     state: () => (SNAP ? Promise.resolve(SNAP.state) : http('GET', 'api/state')),
-    project: (k) => (SNAP ? Promise.resolve(SNAP.projects[k]) : http('GET', `api/projects/${enc(k)}`)),
+    project: (k, fresh) => (SNAP ? Promise.resolve(SNAP.projects[k]) : http('GET', `api/projects/${enc(k)}${fresh ? '?fresh=1' : ''}`)),
     patch: (k, changes) => http('PATCH', `api/projects/${enc(k)}`, { changes }),
     post: (k, action, body) => http('POST', `api/projects/${enc(k)}/${action}`, body || {}),
     job: (id, since) => http('GET', `api/jobs/${enc(id)}?since=${since}`),
+    login: (password) => http('POST', 'api/login', { password }),
+    logout: () => http('POST', 'api/logout', {}),
   };
 
   function mediaUrl(rel) {
     if (!rel || typeof rel !== 'string') return null;
     if (rel.startsWith('data:')) return rel;
+    if (HOSTED()) return ((S.data && S.data.media) || {})[rel] || null;
     if (SNAP) {
       const m = (SNAP.media[S.key] || {})[rel];
       if (m) return m;
@@ -102,6 +117,7 @@
     if (rel.startsWith(PILOT)) return 'pilot/' + enc(rel.slice(PILOT.length).split('?')[0]);
     return 'files/' + enc(S.key) + '/' + rel.split('/').map(enc).join('/');
   }
+  const downloadUrl = (rel) => (HOSTED() ? ((S.data && S.data.downloads) || {})[rel] || mediaUrl(rel) : mediaUrl(rel));
   function frameUrl(rel, pct) {
     if (!rel) return null;
     if (SNAP) return (((SNAP.frames || {})[S.key] || {})[rel] || {})[pct] || null;
@@ -112,8 +128,9 @@
   const sceneD = (sid) => D().scenes.find((x) => x.id === sid);
   const sceneP = (sid) => (P().scenes || []).find((x) => x.id === sid);
   const charP = (cid) => (P().characters || []).find((x) => x.id === cid);
-  const jobRunning = () => !!(S.job && S.job.status === 'running');
-  const canRun = () => !READONLY && S.data && S.data.hasKey;
+  // a running job blocks edits here; a dry run (saves nothing) or a run writing another folder does not
+  const jobRunning = () => !!(S.job && S.job.status === 'running' && !S.job.dryRun && (!S.job.key || S.job.key === S.key));
+  const canRun = () => !READONLY && !!S.data && !!(S.data.canRun ?? S.data.hasKey);
   const disText = () => (READONLY ? 'readonly' : jobRunning() ? 'disabled' : '');
   const disCtl = () => (READONLY || jobRunning() ? 'disabled' : '');
   const safeHref = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '#');
@@ -158,7 +175,7 @@
   }
   function clearBtn(asset, id, has, what) {
     const dis = READONLY || jobRunning() || !has;
-    const why = READONLY ? 'Read-only snapshot' : !has ? 'Nothing to clear' : 'Drop the reference so the next run makes it again (the file stays on disk)';
+    const why = READONLY ? roWhy() : !has ? 'Nothing to clear' : `Drop the reference so the next run makes it again (the file stays ${onBranch()})`;
     return `<button class="btn small" type="button" data-action="clear" data-asset="${asset}" data-id="${esc(id ?? '')}" data-what="${esc(what || asset)}" title="${esc(why)}" ${dis ? 'disabled' : ''}>↺ Clear &amp; regenerate</button>`;
   }
   function audio(url, o = {}) {
@@ -277,12 +294,25 @@
     const auto = $('#autoLink');
     auto.href = `#/${enc(S.key)}/auto`;
     if (S.view === 'auto') auto.setAttribute('aria-current', 'page'); else auto.removeAttribute('aria-current');
-    $('#autoSub').textContent = jobRunning() ? `Running: ${S.job.label}` : READONLY ? 'One-click end-to-end studio' : (S.data.hasKey ? 'One-click end-to-end studio' : 'Runs in GitHub Actions');
+    $('#autoSub').textContent = jobRunning() ? `Running: ${S.job.label}` : SNAP ? 'One-click end-to-end studio' : HOSTED() || !S.data.hasKey ? 'Runs in GitHub Actions' : 'One-click end-to-end studio';
     const pal = ((P().styleProfile || {}).palette || []).slice(0, 6);
     $('#railPalette').innerHTML = pal.map((sw) => `<span style="background:#${esc(String(sw.hex || '').replace('#', ''))}" title="${esc(sw.name)}"></span>`).join('');
-    $('#railFoot').innerHTML = READONLY
+    $('#railFoot').innerHTML = SNAP
       ? `Read-only snapshot<br>${esc(when(SNAP.builtAt))}`
-      : `Live · ${S.data.hasKey ? 'paid runs on' : 'paid runs off (no key)'}<br><code>${esc(S.key)}</code>`;
+      : HOSTED() ? hostedFoot()
+        : `Live · ${S.data.hasKey ? 'paid runs on' : 'paid runs off (no key)'}<br><code>${esc(S.key)}</code>`;
+  }
+  function authButtons(cls = 'small') {
+    const a = AUTH();
+    let h = '';
+    if (a.role !== 'edit' && a.editConfigured) h += `<button class="btn ${cls}" type="button" data-action="login">Sign in</button>`;
+    if (a.role === 'edit' || a.role === 'view') h += `<button class="btn ${cls} ghost" type="button" data-action="logout">Sign out</button>`;
+    return h;
+  }
+  function hostedFoot() {
+    const a = AUTH();
+    const btns = authButtons();
+    return `Hosted · ${a.canEdit ? 'signed in · edits and runs on' : 'read-only'}<br><code>${esc(S.key)}</code> @ <code title="generated-assets commit">${esc(String(S.data.commit || '').slice(0, 7))}</code>${btns ? `<div class="row tight" style="margin-top:6px">${btns}</div>` : ''}`;
   }
   function renderStorySelect() {
     const sel = $('#storySelect');
@@ -298,12 +328,20 @@
     const idx = ORDER.indexOf(S.view);
     const next = idx >= 0 && idx < ORDER.length - 1 ? ORDER[idx + 1] : S.view === 'screening' ? 'drift' : null;
     let actions = '<span class="saving" id="saving" aria-live="polite"></span>';
-    if (V.pipe) {
-      const why = READONLY ? 'Read-only snapshot' : !S.data.hasKey ? 'Paid runs need GEMINI_API_KEY in the server’s environment; see Auto Produce for the workflow command' : jobRunning() ? 'A job is running' : `Make what is missing or out of date in this stage (paid; asks for a spend cap first)`;
+    if (V.pipe && HOSTED()) {
+      const ok = canRun() && !!S.data.runManifest;
+      const why = READONLY ? roWhy() : !ok ? 'No manifest in paperwing/runs/ writes this folder' : jobRunning() ? 'A run of this folder is in progress' : 'Run this folder’s manifest in GitHub Actions: it makes whatever is missing in every stage (paid; shows the estimate and budget first)';
+      actions += `<button class="btn" type="button" data-action="dispatch" data-kind="run" data-manifest="${esc(S.data.runManifest || '')}" title="${esc(why)}" ${ok && !jobRunning() ? '' : 'disabled'}>▶ Run in Actions <span class="cost">paid</span></button>`;
+    } else if (V.pipe) {
+      const why = READONLY ? roWhy() : !S.data.hasKey ? 'Paid runs need GEMINI_API_KEY in the server’s environment; see Auto Produce for the workflow command' : jobRunning() ? 'A job is running' : `Make what is missing or out of date in this stage (paid; asks for a spend cap first)`;
       actions += `<button class="btn" type="button" data-action="run-stage" data-pipe="${V.pipe}" title="${esc(why)}" ${canRun() && !jobRunning() ? '' : 'disabled'}>▶ Run ${esc(PIPE_LABEL[V.pipe].toLowerCase())} <span class="cost">paid</span></button>`;
     }
-    if (S.view === 'screening') {
-      actions += `<button class="btn primary" type="button" data-action="export" title="${READONLY ? 'Read-only snapshot' : 'Render the WebM and MP4 locally (free)'}" ${READONLY || jobRunning() ? 'disabled' : ''}>⤓ Export film <span class="cost">free</span></button>`;
+    if (S.view === 'screening' && HOSTED()) {
+      const ok = canRun() && !!S.data.runManifest;
+      const why = READONLY ? roWhy() : !ok ? 'No manifest in paperwing/runs/ writes this folder' : 'Export runs this folder’s manifest in GitHub Actions: it makes anything still missing (paid), then renders the WebM and MP4';
+      actions += `<button class="btn primary" type="button" data-action="dispatch" data-kind="export" title="${esc(why)}" ${ok && !jobRunning() ? '' : 'disabled'}>⤓ Export film <span class="cost">in Actions</span></button>`;
+    } else if (S.view === 'screening') {
+      actions += `<button class="btn primary" type="button" data-action="export" title="${READONLY ? esc(roWhy()) : 'Render the WebM and MP4 locally (free)'}" ${READONLY || jobRunning() ? 'disabled' : ''}>⤓ Export film <span class="cost">free</span></button>`;
     }
     if (next) actions += `<a class="btn dark" href="#/${enc(S.key)}/${next}">Next: ${esc(VIEWS[next].rail)} →</a>`;
     head.innerHTML = `<div><div class="stage-kicker">${esc(kicker)}<span class="sep">·</span><span class="k-muted">${esc(metrics)}</span></div>
@@ -313,7 +351,14 @@
   function renderBanner() {
     const b = $('#banner');
     let h = '';
-    if (READONLY) {
+    if (HOSTED()) {
+      const a = AUTH();
+      const bits = [];
+      if (jobRunning()) bits.push(`<b>${esc(S.job.label)}</b> is ${S.job.queued ? 'queued' : 'running'} in GitHub Actions. Edits to this folder wait until it has saved; the log is at the bottom of the page.`);
+      else if (READONLY) bits.push(`<b>Read-only.</b> ${esc(a.reason || '')} ${a.editConfigured && a.role !== 'edit' ? authButtons() : ''}`);
+      ((S.data && S.data.notes) || []).forEach((n) => bits.push(esc(n)));
+      h = bits.join('<br>');
+    } else if (SNAP) {
       h = `<b>Read-only snapshot</b> of ${S.state.projects.length} project folder${S.state.projects.length === 1 ? '' : 's'}, built ${esc(when(SNAP.builtAt))}. Every knob shows its value; to edit, clear or run stages, start the live studio: <code class="mono">python -m paperwing studio --projects &lt;folders&gt;</code>`;
     } else if (jobRunning()) {
       h = `<b>${esc(S.job.label)}</b> is running. Edits wait until it finishes; the log is at the bottom of the page.`;
@@ -342,8 +387,8 @@
         <div class="grid g2">
           ${fSelect('Language', 'project', null, 'language', p.language, OPT.language)}
           ${fSelect('Narrator voice', 'project', null, 'voiceName', p.voiceName, OPT.voiceName)}
-          ${fSelect('Image quality', 'project', null, 'imageQuality', p.imageQuality, OPT.imageQuality)}
-          ${fSelect('Clip length', 'project', null, 'videoClipDuration', p.videoClipDuration || 'auto', OPT.videoClipDuration)}
+          ${fSelect('Image quality', 'project', null, 'imageQuality', p.imageQuality, OPT.imageQuality, { hint: 'Auto Produce always uses High: every run sets it back' })}
+          ${fSelect('Clip length', 'project', null, 'videoClipDuration', p.videoClipDuration || 'auto', OPT.videoClipDuration, { hint: 'Auto Produce always uses Auto: every run sets it back' })}
           ${fSelect('Captions', 'project', null, 'captionMode', p.captionMode || 'bilingual', OPT.captionMode)}
           ${fRange('Music volume', 'project', null, 'musicVolume', p.musicVolume ?? 0.28)}
         </div>
@@ -536,7 +581,30 @@
     const kf = mediaUrl(s.keyframeImage);
     const ref = `<figure class="ref">${thumb(kf, `Beat ${n} · keyframe`, { group, ph: 'No keyframe' })}<figcaption>keyframe</figcaption></figure>`;
     if (!s.videoClipUrl) return `<div class="${cls}">${ref}${FRAME_PCTS.map((pc) => `<figure>${thumb(null, '', { ph: '—' })}<figcaption>${pc}%</figcaption></figure>`).join('')}</div>`;
-    return `<div class="${cls}">${ref}${FRAME_PCTS.map((pc) => `<figure>${thumb(frameUrl(s.videoClipUrl, pc), `Beat ${n} · clip at ${pc}%`, { group, ph: 'No frame' })}<figcaption>${pc}%</figcaption></figure>`).join('')}</div>`;
+    return `<div class="${cls}">${ref}${FRAME_PCTS.map((pc) => `<figure>${frameThumb(s, n, pc, group)}<figcaption>${pc}%</figcaption></figure>`).join('')}</div>`;
+  }
+  function frameThumb(s, n, pc, group) {
+    const cap = `Beat ${n} · clip at ${pc}%`;
+    if (!(S.data && S.data.frames === 'video')) return thumb(frameUrl(s.videoClipUrl, pc), cap, { group, ph: 'No frame' });
+    // hosted: no ffmpeg, so the frame is the clip itself, loaded when it scrolls into view and seeked to pc %
+    const url = mediaUrl(s.videoClipUrl);
+    if (!url) return thumb(null, '', { ph: 'Clip file missing' });
+    return `<div class="thumb"><video class="frame" muted playsinline preload="none" data-frame="${esc(url)}" data-pct="${pc}" aria-label="${esc(cap)}"></video><button class="zoom" type="button" data-zoom="${esc(url)}" data-kind="video" data-pct="${pc}" data-cap="${esc(cap)}" data-group="${esc(group)}" aria-label="Enlarge: ${esc(cap)}"></button></div>`;
+  }
+  const seekTo = (v, pct) => { const d = v.duration; if (isFinite(d) && d > 0) v.currentTime = Math.max(0.01, Math.min(d - 0.05, (d * pct) / 100)); };
+  function loadFrame(v) {
+    const pct = Number(v.dataset.pct) || 0;
+    v.addEventListener('loadedmetadata', () => seekTo(v, pct), { once: true });
+    v.addEventListener('error', () => { const t = v.closest('.thumb'); if (t && !t.querySelector('.ph')) t.insertAdjacentHTML('beforeend', '<div class="ph">Frame unavailable</div>'); }, { once: true });
+    v.preload = 'metadata';
+    v.src = v.dataset.frame;
+  }
+  const frameObs = 'IntersectionObserver' in window
+    ? new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { frameObs.unobserve(e.target); loadFrame(e.target); } }), { rootMargin: '400px 0px' })
+    : null;
+  function wireFrames() {
+    if (frameObs) frameObs.disconnect();
+    $$('video[data-frame]', $('#view')).forEach((v) => { if (!v.getAttribute('src')) { if (frameObs) frameObs.observe(v); else loadFrame(v); } });
   }
   function vClips() {
     const p = P(); const d = D();
@@ -588,6 +656,9 @@
     return h + '</div>';
   }
 
+  const LOCALE_NAME = { en: 'English', zh: 'Chinese' };
+  // a dub's film (manifest "dub", Paperwing's audio locales): master_<locale>.webm/.mp4 next to the main film
+  const filmNote = (file) => { const m = /^master_([a-z]{2})\.(mp4|webm)$/.exec(file); return m ? `${LOCALE_NAME[m[1]] || m[1]} narration` : 'other'; };
   function vScreening() {
     const p = P(); const d = D();
     const films = d.films || [];
@@ -615,7 +686,7 @@
           <div data-st="film">${statusHTML('film')}</div>
           <div class="kpis"><div class="kpi"><span class="eyebrow">Runtime</span><span class="v">${fmtSec(d.runtime)}</span></div><div class="kpi"><span class="eyebrow">Clips</span><span class="v">${d.stages.clips.done}/${d.stages.clips.total}</span></div></div>
           <div class="note">Captions: ${esc(label('captionMode', p.captionMode || 'bilingual'))} · music at ${Math.round((p.musicVolume ?? 0.28) * 100)}% · voice ${esc(p.voiceName || '')}</div>
-          ${films.length ? `<table class="ledger"><thead><tr><th>File</th><th class="r">Size</th><th>Made</th></tr></thead><tbody>${films.map((f) => { const u = mediaUrl(f.file); return `<tr><td>${u ? `<a href="${esc(u)}" download>${esc(f.file)}</a>` : esc(f.file)}${f.main ? '' : ' <span class="note">(other)</span>'}</td><td class="r">${mb(f.bytes)}</td><td class="note">${esc(when(f.mtime))}</td></tr>`; }).join('')}</tbody></table>` : ''}
+          ${films.length ? `<table class="ledger"><thead><tr><th>File</th><th class="r">Size</th><th>Made</th></tr></thead><tbody>${films.map((f) => { const u = downloadUrl(f.file); const play = mediaUrl(f.file); return `<tr><td>${u ? `<a href="${esc(u)}" download>${esc(f.file)}</a>` : esc(f.file)}${f.main ? '' : ` <span class="note">(${esc(filmNote(f.file))})</span>`}${play ? ` <button class="btn small ghost" type="button" data-action="play-film" data-src="${esc(play)}" title="Play this file above">▶</button>` : ''}</td><td class="r">${mb(f.bytes)}</td><td class="note">${esc(when(f.mtime))}</td></tr>`; }).join('')}</tbody></table>` : ''}
         </section>
       </div>
     </div>
@@ -671,24 +742,27 @@
     const st = d.stages;
     const stInfo = { storyboard: st.story, voices: st.voice, sheets: st.cast, keyframes: st.keyframes, videos: st.clips, music: st.music };
     const dis = READONLY || jobRunning() ? 'disabled' : '';
+    const lock = HOSTED() ? 'disabled' : ''; // hosted: the manifest decides the mode, and a run makes every stage
     const manifests = S.data.manifests || [];
     let h = `<div class="grid g2" style="align-items:start">
       <div class="stack">
         <section class="card stack"><h3>Mode</h3>
           <div class="mode-cards" role="radiogroup" aria-label="Auto Produce mode">
-            <label class="mode-card"><input type="radio" name="automode" value="smart-complete" data-auto="mode" ${S.autoMode === 'smart-complete' ? 'checked' : ''} ${jobRunning() ? 'disabled' : ''}><span><b>Complete Missing Steps</b><small>Keeps what is done and fresh; makes what is missing, failed or marked to redo. Running it again continues a stopped run.</small></span></label>
-            <label class="mode-card"><input type="radio" name="automode" value="fresh-rebuild" data-auto="mode" ${S.autoMode === 'fresh-rebuild' ? 'checked' : ''} ${jobRunning() ? 'disabled' : ''}><span><b>Fresh rebuild</b><small>Re-runs the Director on the manuscript${p.castLocked ? ' (cast locked)' : ''} and remakes every voice, sheet, keyframe, clip and cue. Old files stay on disk.</small></span></label>
+            <label class="mode-card"><input type="radio" name="automode" value="smart-complete" data-auto="mode" ${S.autoMode === 'smart-complete' ? 'checked' : ''} ${jobRunning() || lock ? 'disabled' : ''}><span><b>Complete Missing Steps</b><small>Keeps what is done and fresh; makes what is missing, failed or marked to redo. Running it again continues a stopped run.</small></span></label>
+            <label class="mode-card"><input type="radio" name="automode" value="fresh-rebuild" data-auto="mode" ${S.autoMode === 'fresh-rebuild' ? 'checked' : ''} ${jobRunning() || lock ? 'disabled' : ''}><span><b>Fresh rebuild</b><small>Re-runs the Director on the manuscript${p.castLocked ? ' (cast locked)' : ''} and remakes every voice, sheet, keyframe, clip and cue. Old files stay on disk.</small></span></label>
           </div>
+          ${HOSTED() ? `<p class="note" style="margin:0">In the hosted studio a run is the folder’s manifest: its mode for the next run is ${S.data.runMode === 'fresh-rebuild' ? '<b>Fresh rebuild</b> (a manifest rebuilds once per folder)' : '<b>Complete Missing Steps</b>'}.</p>` : ''}
         </section>
         <section class="card stack"><h3>Stages</h3>
-          <div class="stage-checks">${PIPE.map((k) => { const x = stInfo[k]; return `<label class="stage-check"><input type="checkbox" data-auto="stage" value="${k}" ${S.autoStages.includes(k) ? 'checked' : ''} ${dis}><span><b>${esc(PIPE_LABEL[k])}</b><small>${x ? `${x.done}/${x.total}${x.redo ? ` · ${x.redo} redo` : ''}${x.outdated ? ` · ${x.outdated} out of date` : ''}` : ''}</small></span></label>`; }).join('')}</div>
+          <div class="stage-checks">${PIPE.map((k) => { const x = stInfo[k]; return `<label class="stage-check"><input type="checkbox" data-auto="stage" value="${k}" ${S.autoStages.includes(k) ? 'checked' : ''} ${dis || lock}><span><b>${esc(PIPE_LABEL[k])}</b><small>${x ? `${x.done}/${x.total}${x.redo ? ` · ${x.redo} redo` : ''}${x.outdated ? ` · ${x.outdated} out of date` : ''}` : ''}</small></span></label>`; }).join('')}</div>
           <p class="note" style="margin:0">Stages run in pipeline order. Out-of-date assets (an input edited after they were made) are kept by Paperwing until you clear them; “redo” ones are remade.</p>
         </section>
       </div>
       <div class="stack">
         <section class="card estimate" id="estBox"><h3>Estimate</h3><div class="loading" style="padding:10px">…</div></section>
-        <section class="card stack"><h3>Run here <small>paid · Gemini</small></h3>
-          ${READONLY ? '<p class="note" style="margin:0">Read-only snapshot: runs happen in the live studio or the workflow.</p>'
+        <section class="card stack"><h3>${HOSTED() ? 'Run in GitHub Actions' : 'Run here'} <small>paid · Gemini</small></h3>
+          ${SNAP ? '<p class="note" style="margin:0">Read-only snapshot: runs happen in the live studio or the workflow.</p>'
+            : HOSTED() ? hostedRunCard()
             : S.data.hasKey ? `<div class="grid g2">
               <div class="field"><label for="autoBudget" class="lbl">Spend cap for this run (USD)</label><input id="autoBudget" type="number" min="0.5" step="0.5" ${dis}></div>
               <div class="field"><label for="autoMinutes" class="lbl">Time limit (minutes)</label><input id="autoMinutes" type="number" min="5" step="5" value="150" ${dis}></div></div>
@@ -701,10 +775,18 @@
     h += manifests.length ? `<div class="grid g2">${manifests.map((m) => manifestCard(m)).join('')}</div>` : '<div class="empty-state">No manifest in paperwing/runs/ matches this folder. Copy one (pilot or custom story, with budget_usd and minutes) to dispatch a run.</div>';
     return h;
   }
+  function hostedRunCard() {
+    const m = (S.data.manifests || []).find((x) => x.continues);
+    if (!m) return '<div class="callout info">No manifest in <span class="mono">paperwing/runs/</span> writes this folder, so there is nothing to run for it here. A manifest below can start a new folder.</div>';
+    const dis = canRun() && !jobRunning() ? '' : 'disabled';
+    return `<p class="note" style="margin:0">Runs <span class="mono">${esc(m.path)}</span> with the Generate assets workflow on <span class="mono">${esc(S.state.branch)}</span>: every stage, up to 12 new images, within the manifest’s budget (${m.budget_usd != null ? `${usd(m.budget_usd)} for the folder in all` : 'none set'}${m.minutes ? `, ${m.minutes} min` : ''}). It saves to generated-assets/${esc(m.name)} and renders the film once every beat has a clip.</p>
+      <div class="row"><button class="btn primary" type="button" data-action="dispatch" data-kind="run" data-manifest="${esc(m.path)}" ${dis}>▶ Run in Actions…</button><button class="btn" type="button" data-action="dispatch" data-kind="dry" data-manifest="${esc(m.path)}" ${dis}>Dry run</button><span class="note">${READONLY ? esc(roWhy()) : 'Shows the estimate and budget first.'}</span></div>`;
+  }
   function manifestCard(m) {
     const cmd = (c, lbl) => `<div><div class="note" style="margin-bottom:4px">${esc(lbl)}</div><pre class="cmd"><button type="button" class="copy" data-action="copy" data-text="${esc(c)}">Copy</button>${esc(c)}</pre></div>`;
     return `<section class="manifest"><h4><span class="mono">${esc(m.path)}</span>${m.continues ? '<span class="badge fresh">this folder</span>' : '<span class="badge plain">new folder</span>'}<span class="badge info">${esc(m.mode === 'fresh-rebuild' ? 'Fresh rebuild' : 'Complete Missing Steps')}</span></h4>
       <div class="note">${m.budget_usd != null ? `Budget ${usd(m.budget_usd)}` : 'No budget set'}${m.minutes ? ` · ${m.minutes} min` : ''}${m.continues ? ' · a re-run continues this folder without paying twice' : ` · writes generated-assets/${esc(m.name)}`}</div>
+      ${HOSTED() ? `<div class="row"><button class="btn small primary" type="button" data-action="dispatch" data-kind="run" data-manifest="${esc(m.path)}" ${canRun() && !jobRunning() ? '' : 'disabled'} title="${esc(READONLY ? roWhy() : 'Shows the estimate and budget first')}">▶ Run in Actions…</button><button class="btn small" type="button" data-action="dispatch" data-kind="dry" data-manifest="${esc(m.path)}" ${canRun() ? '' : 'disabled'}>Dry run in Actions</button></div>` : ''}
       ${cmd(m.dryRun, 'Dry run first (plan and estimate, no calls)')}
       ${cmd(m.dispatch, 'Then dispatch the workflow')}
       ${cmd(m.fetch, 'Get the outputs')}</section>`;
@@ -738,6 +820,7 @@
     window.scrollTo(0, y);
     if (S.view === 'auto') updateEstimate();
     if (S.view === 'screening') wireFilm();
+    wireFrames();
   }
   function renderAll() {
     document.title = `${VIEWS[S.view].rail} · ${P().title || S.key} · Paperwing Studio`;
@@ -769,6 +852,7 @@
       try {
         const res = await api.patch(S.key, changes);
         S.data = res;
+        syncAccess();
         setSaving(res.changed ? 'Saved ✓' : 'No change');
         if (el && el.isConnected) { el.classList.remove('saved-flash'); void el.offsetWidth; el.classList.add('saved-flash'); }
         refreshStatus();
@@ -794,12 +878,13 @@
     const asset = btn.dataset.asset; const id = btn.dataset.id || null;
     const ok = await ask({
       title: 'Clear & regenerate?',
-      html: `<p>This drops the reference to ${esc(btn.dataset.what)} so the next run makes a new one. That run is paid.</p><p class="note">The file itself stays on disk; nothing is deleted.</p>`,
+      html: `<p>This drops the reference to ${esc(btn.dataset.what)} so the next run makes a new one. That run is paid.</p><p class="note">The file itself stays ${onBranch()}; nothing is deleted.</p>`,
       ok: 'Clear it',
     });
     if (!ok) return;
     try {
       S.data = await api.post(S.key, 'clear', { asset, id });
+      syncAccess();
       toast('Cleared. The next run of this stage makes it again.');
       renderAll();
     } catch (e) { toast(e.message, 'error'); }
@@ -828,6 +913,83 @@
   }
   async function doExport() {
     try { startJob(await api.post(S.key, 'export', {})); } catch (e) { toast(e.message, 'error'); }
+  }
+  // hosted: a run, an export or a dry run is a "Generate assets" dispatch of a manifest, confirmed against its plan
+  async function openDispatch(kind, manifest) {
+    if (!canRun()) return;
+    let plan;
+    try { plan = await api.post(S.key, 'plan', { manifest: kind === 'export' ? null : manifest }); } catch (e) { toast(e.message, 'error'); return; }
+    const m = plan.manifest; const est = plan.estimate; const full = plan.dryRunEstimate;
+    const left = plan.budgetLeft;
+    const intro = kind === 'dry' ? 'A dry run prints the plan and the estimate in GitHub Actions. It makes no paid calls and saves nothing.'
+      : kind === 'export' ? 'In the hosted studio, exporting runs this folder’s manifest in GitHub Actions: it first makes anything still missing (paid), then renders the WebM and MP4 once every beat has a clip.'
+        : 'This runs the manifest in GitHub Actions with the repository’s Gemini key. It makes what is missing or marked to redo, saves to generated-assets, and renders the film once every beat has a clip.';
+    const html = `<p style="margin-top:0">${intro}</p>
+      <table class="ledger"><tbody>
+        <tr><td>Manifest</td><td class="mono">${esc(m.path)}</td></tr>
+        <tr><td>Saves to</td><td class="mono">generated-assets/${esc(plan.target)}${plan.continues ? '' : plan.targetExists ? ' (another folder)' : ' (a new folder)'}</td></tr>
+        <tr><td>Mode</td><td>${plan.mode === 'fresh-rebuild' ? 'Fresh rebuild' : 'Complete Missing Steps'}</td></tr>
+        <tr><td>Workflow on</td><td class="mono">${esc(plan.ref)}</td></tr>
+        <tr><td>Budget</td><td>${plan.budget != null ? `${usd(plan.budget)} for the folder in all · ${usd(plan.spent)} spent · <b>${usd(Math.max(0, left))} left</b>` : 'none set in the manifest'}</td></tr>
+        ${plan.minutes ? `<tr><td>Time limit</td><td>${esc(plan.minutes)} min</td></tr>` : ''}
+        ${plan.clips ? `<tr><td>Clips</td><td>${plan.clips[0]} of ${plan.clips[1]} beats</td></tr>` : ''}
+      </tbody></table>
+      ${est ? `<div class="estimate"><div class="usd">≈ ${usd(est.usd)}</div><ul>${est.items.map((x) => `<li>${esc(x)}</li>`).join('') || '<li>Nothing is missing: the run would only re-render the film.</li>'}</ul><div class="note">${esc(est.note || 'What this folder is missing, at list prices.')}</div></div>` : ''}
+      ${full ? `<p class="note">The workflow prints its own figure first: ≈ ${usd(full.usd)} for the whole film (${full.beats} beats, ${full.video_seconds} s of video, ${full.images} images${full.dub_usd ? `, ${usd(full.dub_usd)} of dub` : ''}). A run makes only what is missing.</p>` : ''}
+      ${plan.activeRun ? `<div class="callout warn">A run of this manifest is already ${plan.activeRun.queued ? 'queued' : 'running'} (<a href="${esc(safeHref(plan.activeRun.url))}" target="_blank" rel="noopener">open it</a>). ${kind === 'dry' ? 'This dry run will wait for it.' : 'Wait for it to finish.'}</div>` : ''}
+      ${left != null && left <= 0 && kind !== 'dry' ? '<div class="callout warn">The budget is spent: the run would stop before its first paid call. Raise budget_usd in the manifest first.</div>' : ''}
+      ${kind === 'dry' ? '' : '<p class="note" style="margin:0">The run stops at the budget or the time limit and saves what it made; running it again continues from there. Nothing is retried in a loop.</p>'}`;
+    const ok = await ask({
+      title: kind === 'dry' ? 'Dry run in GitHub Actions?' : kind === 'export' ? 'Export the film in GitHub Actions?' : 'Run in GitHub Actions?',
+      html, ok: kind === 'dry' ? 'Start the dry run' : left != null ? `Run, up to ${usd(Math.max(0, left))}` : 'Run it',
+    });
+    if (!ok) return;
+    try {
+      const job = await api.post(S.key, kind === 'export' ? 'export' : 'run', kind === 'export' ? {} : { manifest: m.path, dry_run: kind === 'dry' });
+      startJob(job);
+      toast(kind === 'dry' ? 'Dry run dispatched.' : 'Run dispatched.');
+    } catch (e) {
+      if (e.data && e.data.job) startJob(e.data.job);
+      toast(e.message, 'error');
+    }
+  }
+  async function reload() {
+    try { S.state = await api.state(); } catch (e) {
+      if (e.status === 401 && e.data && e.data.login) { showGate(); return; }
+      toast(e.message, 'error'); return;
+    }
+    S.data = null;
+    syncAccess();
+    await route();
+  }
+  async function doLogin() {
+    const res = await ask({
+      title: 'Sign in',
+      html: '<p class="note" style="margin-top:0">Edits and runs need the studio password.</p><div class="field"><label for="pwField" class="lbl">Password</label><input id="pwField" type="password" autocomplete="current-password"></div>',
+      ok: 'Sign in', read: () => ({ password: $('#pwField').value }), focus: '#pwField',
+    });
+    if (!res || !res.password) return;
+    try { await api.login(res.password); toast('Signed in.'); await reload(); } catch (e) { toast(e.message, 'error'); }
+  }
+  async function doLogout() {
+    try { await api.logout(); toast('Signed out.'); } catch (e) { toast(e.message, 'error'); }
+    await reload();
+  }
+  function showGate() {
+    READONLY = true;
+    $('#drawer').hidden = true;
+    $('#stageList').innerHTML = ''; $('#toolList').innerHTML = ''; $('#railFoot').innerHTML = '';
+    $('#banner').hidden = true;
+    $('#stageHead').innerHTML = '<div><div class="stage-kicker">Paperwing Studio</div><h1>Sign in</h1><p class="desc">This studio is private. Sign in with the viewing or the studio password.</p></div>';
+    $('#view').innerHTML = '<section class="card stack" style="max-width:420px"><div class="field"><label for="gatePw" class="lbl">Password</label><input id="gatePw" type="password" autocomplete="current-password"></div><div class="row"><button class="btn primary" type="button" data-action="gate-login">Sign in</button></div></section>';
+    const f = $('#gatePw');
+    f.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); gateLogin(); } });
+    f.focus();
+  }
+  async function gateLogin() {
+    const pw = ($('#gatePw') || {}).value;
+    if (!pw) return;
+    try { await api.login(pw); await reload(); } catch (e) { toast(e.message, 'error'); }
   }
 
   document.addEventListener('change', (e) => {
@@ -871,6 +1033,11 @@
     } else if (act === 'run-stage') openRun([a.dataset.pipe], 'smart-complete');
     else if (act === 'auto-run') openRun(S.autoStages, S.autoMode);
     else if (act === 'export') doExport();
+    else if (act === 'dispatch') openDispatch(a.dataset.kind, a.dataset.manifest || null);
+    else if (act === 'login') doLogin();
+    else if (act === 'logout') doLogout();
+    else if (act === 'gate-login') gateLogin();
+    else if (act === 'play-film') { const v = $('#filmPlayer'); if (v) { v.src = a.dataset.src; v.play().catch(() => {}); v.scrollIntoView({ block: 'nearest' }); } }
     else if (act === 'seek') { const v = $('#filmPlayer'); if (v) { v.currentTime = Number(a.dataset.t) + 0.05; v.play().catch(() => {}); } }
     else if (act === 'copy') { copyText(a.dataset.text).then(() => { a.textContent = 'Copied'; setTimeout(() => { a.textContent = 'Copy'; }, 1500); }); }
     else if (act === 'drift') {
@@ -899,7 +1066,7 @@
     showDrawer(true);
     appendJob(view);
     renderAll();
-    if (view.status === 'running') schedulePoll(800);
+    if (view.status === 'running') schedulePoll(view.pollMs ? 3000 : 800);
   }
   function schedulePoll(ms) { clearTimeout(S.pollT); S.pollT = setTimeout(poll, ms); }
   async function poll() {
@@ -910,20 +1077,23 @@
       appendJob(v);
       const wasRunning = S.job.status === 'running';
       S.job = v;
-      if (v.status === 'running') { schedulePoll(1000); return; }
+      if (v.status === 'running') { schedulePoll(v.pollMs || 1000); return; }
       if (wasRunning) {
         toast(`${v.label}: ${v.status}${v.result && v.result.spent_usd != null ? ` · spent ${usd(v.result.spent_usd)}` : ''}`, v.status === 'done' ? '' : 'error');
-        if (key === S.key) { S.data = await api.project(S.key); renderAll(); }
-      }
-    } catch (e) { schedulePoll(3000); }
+        if (key === S.key) { S.data = await api.project(S.key, HOSTED()); syncAccess(); renderAll(); }
+      } else renderBanner();
+    } catch (e) { schedulePoll(HOSTED() ? 20000 : 3000); }
   }
   function appendJob(v) {
     const log = $('#jobLog');
     const near = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
-    if (v.lines && v.lines.length) log.textContent += (log.textContent ? '\n' : '') + v.lines.join('\n');
+    if (v.replace) log.textContent = (v.lines || []).join('\n'); // hosted: the whole view of the Actions run each time
+    else if (v.lines && v.lines.length) log.textContent += (log.textContent ? '\n' : '') + v.lines.join('\n');
     S.jobSince = v.total;
     const pill = $('#jobPill');
-    pill.textContent = v.status; pill.className = `pill ${v.status}`;
+    pill.textContent = v.queued ? 'queued' : v.status; pill.className = `pill ${v.status}`;
+    const link = $('#jobLink');
+    if (link) { link.hidden = !v.url; if (v.url) link.href = safeHref(v.url); }
     $('#jobLabel').textContent = v.label;
     const end = v.finished || Date.now() / 1000;
     $('#jobTime').textContent = fmtSec(end - v.started);
@@ -942,8 +1112,9 @@
   const LB = { items: [], i: 0, back: null };
   function openLightbox(el) {
     const group = el.dataset.group || 'g';
-    LB.items = $$(`[data-zoom][data-group="${CSS.escape(group)}"]`, $('#view')).map((x) => ({ src: x.dataset.zoom, cap: x.dataset.cap }));
-    if (!LB.items.length) LB.items = [{ src: el.dataset.zoom, cap: el.dataset.cap }];
+    const item = (x) => ({ src: x.dataset.zoom, cap: x.dataset.cap, kind: x.dataset.kind || 'img', pct: Number(x.dataset.pct) || 0 });
+    LB.items = $$(`[data-zoom][data-group="${CSS.escape(group)}"]`, $('#view')).map(item);
+    if (!LB.items.length) LB.items = [item(el)];
     LB.i = Math.max(0, LB.items.findIndex((x) => x.src === el.dataset.zoom && x.cap === el.dataset.cap));
     LB.back = el;
     $('#lightbox').hidden = false;
@@ -952,18 +1123,28 @@
   }
   function showLb() {
     const it = LB.items[LB.i];
-    $('#lbImg').src = it.src; $('#lbImg').alt = it.cap || ''; $('#lbCap').textContent = `${it.cap || ''}${LB.items.length > 1 ? `  ·  ${LB.i + 1} / ${LB.items.length}` : ''}`;
+    const img = $('#lbImg'); const vid = $('#lbVid');
+    if (it.kind === 'video') { // a clip frame (hosted): the clip itself, paused at that point, with controls
+      img.hidden = true; img.removeAttribute('src');
+      vid.hidden = false; vid.pause();
+      if (vid.getAttribute('src') !== it.src) { vid.addEventListener('loadedmetadata', () => seekTo(vid, it.pct), { once: true }); vid.src = it.src; }
+      else if (vid.readyState >= 1) seekTo(vid, it.pct);
+    } else {
+      vid.pause(); vid.hidden = true; vid.removeAttribute('src');
+      img.hidden = false; img.src = it.src; img.alt = it.cap || '';
+    }
+    $('#lbCap').textContent = `${it.cap || ''}${LB.items.length > 1 ? `  ·  ${LB.i + 1} / ${LB.items.length}` : ''}`;
     $('#lbPrev').style.visibility = LB.items.length > 1 ? 'visible' : 'hidden';
     $('#lbNext').style.visibility = LB.items.length > 1 ? 'visible' : 'hidden';
   }
-  function closeLb() { $('#lightbox').hidden = true; $('#lbImg').removeAttribute('src'); if (LB.back && LB.back.isConnected) LB.back.focus(); }
+  function closeLb() { $('#lightbox').hidden = true; $('#lbImg').removeAttribute('src'); $('#lbVid').pause(); $('#lbVid').removeAttribute('src'); if (LB.back && LB.back.isConnected) LB.back.focus(); }
   const lbStep = (k) => { LB.i = (LB.i + k + LB.items.length) % LB.items.length; showLb(); };
   $('#lbClose').addEventListener('click', closeLb);
   $('#lbPrev').addEventListener('click', () => lbStep(-1));
   $('#lbNext').addEventListener('click', () => lbStep(1));
   $('#lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') closeLb(); });
 
-  function ask({ title, html, ok = 'OK', cancel = 'Cancel', read }) {
+  function ask({ title, html, ok = 'OK', cancel = 'Cancel', read, focus }) {
     const dlg = $('#modal');
     $('#modalTitle').textContent = title;
     $('#modalBody').innerHTML = html;
@@ -979,7 +1160,8 @@
       }, { once: true });
       dlg.returnValue = '';
       dlg.showModal();
-      $('#modalOk').focus();
+      const f = focus && $(focus);
+      if (f) { f.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#modalOk').click(); } }); f.focus(); } else $('#modalOk').focus();
     });
   }
   function toast(msg, kind) {
@@ -1033,7 +1215,9 @@
     const projects = S.state.projects;
     if (!projects.length) {
       $('#stageHead').innerHTML = '<div><div class="stage-kicker">Paperwing Studio</div><h1>No projects</h1></div>';
-      $('#view').innerHTML = '<div class="empty-state">No project folders found. Start the studio with <span class="mono">--projects DIR</span> pointing at folders that hold project.json (or folders of them).</div>';
+      $('#view').innerHTML = HOSTED()
+        ? `<div class="empty-state">No project folders on <span class="mono">${esc(S.state.assetsBranch || 'generated-assets')}</span>${S.state.repo ? ` of <span class="mono">${esc(S.state.repo)}</span>` : ''} match. A folder appears once a Generate assets run has saved its project.json.</div>`
+        : '<div class="empty-state">No project folders found. Start the studio with <span class="mono">--projects DIR</span> pointing at folders that hold project.json (or folders of them).</div>';
       return;
     }
     const key = h.key && projects.some((p) => p.key === h.key) ? h.key : projects[0].key;
@@ -1043,8 +1227,13 @@
     if (changed || !S.data) {
       S.key = key;
       $('#view').innerHTML = '<div class="loading">Loading…</div>';
-      try { S.data = await api.project(key); } catch (e) { $('#view').innerHTML = `<div class="empty-state err">${esc(e.message)}</div>`; return; }
+      try { S.data = await api.project(key); } catch (e) {
+        if (e.status === 401 && e.data && e.data.login) { showGate(); return; }
+        $('#view').innerHTML = `<div class="empty-state err">${esc(e.message)}</div>`; return;
+      }
+      syncAccess();
       S.autoStages = null; S.autoMode = 'smart-complete';
+      if (HOSTED()) { S.autoStages = PIPE.slice(); S.autoMode = S.data.runMode || 'smart-complete'; }
       clearTimeout(S.pollT);
       S.job = null;
       if (S.data.job) {
@@ -1052,7 +1241,7 @@
         $('#jobLog').textContent = '';
         appendJob(S.data.job);
         showDrawer(S.data.job.status === 'running');
-        if (S.data.job.status === 'running') schedulePoll(1000);
+        if (S.data.job.status === 'running') schedulePoll(S.data.job.pollMs || 1000);
       } else { $('#drawer').hidden = true; }
     }
     const viewChanged = view !== S.view || changed;
@@ -1067,9 +1256,11 @@
 
   async function init() {
     try { S.state = await api.state(); } catch (e) {
+      if (e.status === 401 && e.data && e.data.login) { showGate(); return; }
       $('#view').innerHTML = `<div class="empty-state err">Could not reach the studio server: ${esc(e.message)}</div>`;
       return;
     }
+    syncAccess();
     await route();
   }
   init();

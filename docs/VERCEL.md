@@ -1,0 +1,86 @@
+# Paperwing Studio on Vercel
+
+The studio web app, hosted. It reads the project folders on the `generated-assets` branch. An edit is a commit to
+that branch, and Run, Export and Dry run start the "Generate assets" workflow. The code is `api/studio.py`,
+`paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8 describes how it works.
+
+## Before the first deploy
+
+1. Merge the branch with this code into `main`. The production deployment and the workflow both need:
+   - `api/` and `vercel.json` (for the deployment);
+   - the `run-name` line in `.github/workflows/assets.yml`. The app reads each run's manifest from its title, so it
+     can show the run's status and hold edits to that folder until the run has saved. Runs started before the merge
+     have no such title, so the app does not show them.
+2. Create a fine-grained personal access token at github.com → Settings → Developer settings → Fine-grained tokens:
+   - **Resource owner:** `zwangab91`.
+   - **Repository access:** Only select repositories → `zwangab91/storyvid`.
+   - **Repository permissions:**
+     - Contents: Read and write (to commit edits to `generated-assets`).
+     - Actions: Read and write (to start runs and read their status and logs).
+     - Metadata: Read-only (GitHub adds it).
+   - **Expiration:** 90 days. Put a reminder in your calendar to replace it.
+
+   A fine-grained token cannot be limited to one branch. If you want `main` safe from it, add a branch ruleset on `main`
+   (Settings → Rules → Rulesets) that blocks direct pushes.
+3. Choose a studio password. It must be long and must not be used anywhere else.
+
+## Vercel project
+
+Create a new project in the team, separate from any other project there. Use these settings:
+
+| Setting | Value |
+|---|---|
+| Git repository | `zwangab91/storyvid` |
+| Project name | `paperwing-studio` |
+| Root Directory | leave empty (the repository root: `vercel.json` and `api/` are there) |
+| Framework Preset | Other |
+| Build Command | leave empty (no override) |
+| Install Command | leave empty (no override; the Python runtime installs `api/requirements.txt`, which is only `requests`) |
+| Output Directory | `paperwing/webapp/static` (also set in `vercel.json`) |
+| Production Branch | `main` |
+
+`vercel.json` sets everything else:
+- the function `api/studio.py`: Python, 60 s maximum. Its bundle leaves out the media pipeline, tests and docs.
+- rewrites: `/api/*` goes to the function, and `/static/*` to the page's files.
+- security headers.
+
+Keep the defaults for Fluid compute and the Python version (3.12).
+
+### Environment variables (Production)
+
+| Name | Value | Required |
+|---|---|---|
+| `STUDIO_PASSWORD` | the studio password (mark it Sensitive) | yes, for edits and runs; without it the app is read-only |
+| `GITHUB_TOKEN` | the fine-grained token (Sensitive) | yes, for edits and runs, and for GitHub's higher API limit |
+| `STUDIO_SESSION_SECRET` | 32 or more random characters (Sensitive), e.g. from `openssl rand -hex 32` | recommended |
+| `STUDIO_REPO` | `zwangab91/storyvid` | optional (default: the project's Git repository) |
+| `STUDIO_VIEW_PASSWORD` | a second password for viewing only | optional: set it if viewing should need a password too |
+| `STUDIO_FOLDERS` | e.g. `pw_*` (comma-separated patterns) | optional: which folders to list (default: every folder with a `project.json`) |
+| `STUDIO_WORKFLOW_REF` | e.g. `main` | optional: the branch runs start on (default: the deployed branch) |
+
+Changing `STUDIO_PASSWORD`, `STUDIO_VIEW_PASSWORD` or `STUDIO_SESSION_SECRET` signs everyone out. Redeploy after
+changing a variable.
+
+## After the deploy
+
+1. Open the production URL. The stories should be listed, with a "Read-only" banner.
+2. Sign in with the studio password.
+3. In Auto Produce, press **Dry run**. It is free and makes no Gemini calls. The drawer at the bottom follows the
+   Actions run and links to it.
+4. A paid **Run** shows the manifest, the folder it saves to, the estimate, and the budget left (`budget_usd` minus
+   what `spend.json` already records) before it starts. Report each film's cost from its `spend.json` as usual.
+
+## What to know
+
+- The repository is public, so the media files are public too. `STUDIO_VIEW_PASSWORD` hides the app, not the files.
+- Clip frames are the clips themselves, paused at 0, 35, 65 and 97 % in the browser.
+- Videos up to 20 MB play from cdn.jsdelivr.net. Films over 20 MB play through the app's own `/api/media` proxy, in
+  4 MB pieces. GitHub's raw host labels video as a download, which Safari may refuse.
+- Runs and exports use GitHub Actions minutes and, when not a dry run, Gemini spend up to the manifest's budget.
+- To try the hosted app without deploying:
+
+  ```sh
+  STUDIO_PASSWORD=… GITHUB_TOKEN=… python -m paperwing studio --github
+  ```
+
+  Without the two variables it is read-only.

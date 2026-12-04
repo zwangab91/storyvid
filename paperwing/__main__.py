@@ -9,6 +9,7 @@
     python -m paperwing status OUT
     python -m paperwing studio [--projects DIR ...] [--port 8765] [--host 127.0.0.1]
     python -m paperwing studio --snapshot OUT_DIR --projects DIR ... [--fit-mb 30] [--video-kbps N]
+    python -m paperwing studio --github [--port 8765]   the hosted (Vercel) app over generated-assets, served locally
 
 `run` needs GEMINI_API_KEY. It runs the studio's stages in order, as Paperwing's Auto Produce does. With
 --mode smart-complete (the default, "Complete Missing Steps") it skips what is already done, so running it again
@@ -126,6 +127,9 @@ def cmd_dub(a):
 
 
 def cmd_studio(a):
+    if a.github:  # the hosted app (paperwing/webapp/hosted.py): GitHub backend, STUDIO_* and GITHUB_TOKEN from env
+        from .webapp.hosted import serve as serve_hosted
+        return serve_hosted(a.host, a.port)
     dirs = a.projects or ["."]
     if a.snapshot:
         from .webapp.snapshot import build
@@ -176,6 +180,10 @@ def main(argv=None):
     w.add_argument("--port", type=int, default=8765)
     w.add_argument("--host", default="127.0.0.1")
     w.add_argument("--snapshot", metavar="OUT_DIR", help="write a static read-only build instead of serving")
+    w.add_argument("--github", action="store_true",
+                   help="serve the hosted app: the project folders on the generated-assets branch, edits as commits "
+                        "and runs as workflow dispatches (needs STUDIO_PASSWORD and GITHUB_TOKEN to edit; see "
+                        "docs/VERCEL.md)")
     w.add_argument("--fit-mb", type=float, default=30.0,
                    help="snapshot: re-encode any video over this many MB to fit (default 30; 0 keeps every file)")
     w.add_argument("--video-kbps", type=int, default=0,

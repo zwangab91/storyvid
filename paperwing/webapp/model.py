@@ -5,6 +5,11 @@ films. This module never touches media files. Edits go through `apply_changes` (
 own editors change), are written atomically with a .bak copy, and are logged with their time in <project>/studio.json,
 so the app can tell which assets were made before an edit to one of their inputs.
 
+Where the folder lives is behind `ProjectFolder`'s few storage methods (read a top-level file, stat a media reference,
+list the top level, store an edit). `Folder` is a directory on disk; `github.GitHubFolder` is a folder on the
+generated-assets branch, where a file's time is the date of the last commit that changed it. Everything else here
+(edits, staleness, the payload) is the same code for both.
+
 Two kinds of "out of date" are reported, and kept apart because they behave differently:
 
   redo     Paperwing's Auto Produce itself treats the asset as not fresh and makes it again on the next
@@ -161,93 +166,90 @@ def _set_path(obj: dict, field: str, value):
 # ----------------------------------------------------------------------------------------------- folders
 
 
-class Folder:
-    """One project folder on disk."""
+class ProjectFolder:
+    """One project folder: project.json, studio.json (the edit log), spend.json, media/ and the exported films.
 
-    def __init__(self, path: str, key: str | None = None):
-        self.path = os.path.abspath(path)
-        self.key = key or os.path.basename(self.path.rstrip(os.sep))
+    Subclasses say where the files are, through five storage methods; the rest is shared."""
 
-    @property
-    def project_path(self) -> str:
-        return os.path.join(self.path, "project.json")
+    key: str
 
-    @property
-    def sidecar_path(self) -> str:
-        return os.path.join(self.path, "studio.json")
+    # ---- storage (subclasses)
+    def read_text(self, name: str) -> str | None:
+        """A file at the folder's top level (project.json, studio.json, spend.json), or None if there is none."""
+        raise NotImplementedError
 
+    def stat(self, rel: str | None) -> dict | None:
+        """{"bytes", "mtime"} of a media reference if the file is there, else None. mtime may be None (not known)."""
+        raise NotImplementedError
+
+    def top_files(self) -> list[dict]:
+        """[{"name", "bytes", "mtime"}] for the files at the folder's top level."""
+        raise NotImplementedError
+
+    def _store(self, project_text: str, sidecar_text: str | None, edits: list[dict]):
+        """Write project.json (keeping the previous one as project.json.bak) and, if given, studio.json."""
+        raise NotImplementedError
+
+    # ---- shared
     def load(self) -> dict:
-        with open(self.project_path, encoding="utf-8") as f:
-            return json.load(f)
+        text = self.read_text("project.json")
+        if text is None:
+            raise FileNotFoundError(f"{self.key}/project.json")
+        return json.loads(text)
 
     def sidecar(self) -> dict:
-        if os.path.isfile(self.sidecar_path):
+        text = self.read_text("studio.json")
+        if text:
             try:
-                with open(self.sidecar_path, encoding="utf-8") as f:
-                    data = json.load(f)
+                data = json.loads(text)
                 if isinstance(data, dict):
                     data.setdefault("edits", [])
                     return data
-            except (OSError, ValueError):
+            except ValueError:
                 pass
         return {"edits": []}
 
     def save(self, project: dict, edits: list[dict] | None = None):
-        """Atomic write in the port's own format, keeping the previous version as project.json.bak."""
+        """Write project.json in the port's own format, keeping the previous version as project.json.bak, and log the
+        edits in studio.json."""
         project["updatedAt"] = int(time.time() * 1000)
-        if os.path.isfile(self.project_path):
-            shutil.copy2(self.project_path, self.project_path + ".bak")
-        tmp = self.project_path + ".studio.tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(project, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, self.project_path)
+        side = None
         if edits:
             side = self.sidecar()
             side["edits"].extend(edits)
             side["edits"] = side["edits"][-2000:]
-            tmp = self.sidecar_path + ".tmp"
-            with open(tmp, "w", encoding="utf-8") as f:
-                json.dump(side, f, ensure_ascii=False, indent=1)
-            os.replace(tmp, self.sidecar_path)
+        self._store(json.dumps(project, ensure_ascii=False, indent=1),
+                    json.dumps(side, ensure_ascii=False, indent=1) if side is not None else None, edits or [])
 
-    def file(self, rel: str | None) -> str | None:
-        """Absolute path of a media reference, or None if it is not a file we can serve."""
-        if not rel or not isinstance(rel, str) or rel.startswith("data:"):
-            return None
-        if rel.startswith(PILOT_PREFIX):
-            p = os.path.join(PILOT_ASSETS, os.path.basename(rel.split("?")[0]))
-            return p if os.path.isfile(p) else None
-        p = os.path.abspath(os.path.join(self.path, rel))
-        if not p.startswith(self.path + os.sep) or not os.path.isfile(p):
-            return None
-        return p
+    def exists(self, rel: str | None) -> bool:
+        return self.stat(rel) is not None
 
     def mtime(self, rel: str | None) -> float | None:
-        p = self.file(rel)
-        return os.path.getmtime(p) if p else None
+        st = self.stat(rel)
+        return st["mtime"] if st else None
 
     def films(self, project: dict) -> list[dict]:
         out = []
         slug = project.get("slug") or ""
-        for name in sorted(os.listdir(self.path)):
+        for f in sorted(self.top_files(), key=lambda f: f["name"]):
+            name = f["name"]
             low = name.lower()
-            if not (low.endswith(".mp4") or low.endswith(".webm")) or not os.path.isfile(os.path.join(self.path, name)):
+            if not (low.endswith(".mp4") or low.endswith(".webm")):
                 continue
-            full = os.path.join(self.path, name)
-            out.append({"file": name, "format": low.rsplit(".", 1)[1], "bytes": os.path.getsize(full),
-                        "mtime": os.path.getmtime(full), "main": name.startswith(slug) if slug else False})
+            out.append({"file": name, "format": low.rsplit(".", 1)[1], "bytes": f["bytes"], "mtime": f["mtime"],
+                        "main": name.startswith(slug) if slug else False})
         out.sort(key=lambda f: (not f["main"], f["format"] != "mp4", f["file"]))
         return out
 
     def spend(self) -> dict:
-        p = os.path.join(self.path, "spend.json")
-        if not os.path.isfile(p):
-            return {"total_usd": 0.0, "calls": 0, "by_model": [], "by_purpose": []}
+        empty = {"total_usd": 0.0, "calls": 0, "by_model": [], "by_purpose": []}
+        text = self.read_text("spend.json")
+        if not text:
+            return empty
         try:
-            with open(p, encoding="utf-8") as f:
-                data = json.load(f)
-        except (OSError, ValueError):
-            return {"total_usd": 0.0, "calls": 0, "by_model": [], "by_purpose": []}
+            data = json.loads(text)
+        except ValueError:
+            return empty
         calls = data.get("calls") or []
         by_model: dict[str, list] = {}
         by_purpose: dict[str, list] = {}
@@ -275,6 +277,83 @@ class Folder:
         }
 
 
+def pilot_asset(rel: str) -> str | None:
+    """The bundled file for a reference to Paperwing's pilot art (/src/assets/images/...), if there is one."""
+    p = os.path.join(PILOT_ASSETS, os.path.basename(rel.split("?")[0]))
+    return p if os.path.isfile(p) else None
+
+
+class Folder(ProjectFolder):
+    """One project folder on disk."""
+
+    def __init__(self, path: str, key: str | None = None):
+        self.path = os.path.abspath(path)
+        self.key = key or os.path.basename(self.path.rstrip(os.sep))
+
+    @property
+    def project_path(self) -> str:
+        return os.path.join(self.path, "project.json")
+
+    @property
+    def sidecar_path(self) -> str:
+        return os.path.join(self.path, "studio.json")
+
+    def read_text(self, name: str) -> str | None:
+        p = os.path.join(self.path, name)
+        if not os.path.isfile(p):
+            return None
+        try:
+            with open(p, encoding="utf-8") as f:
+                return f.read()
+        except OSError:
+            return None
+
+    def load(self) -> dict:
+        with open(self.project_path, encoding="utf-8") as f:
+            return json.load(f)
+
+    def _store(self, project_text: str, sidecar_text: str | None, edits: list[dict]):
+        """Atomic writes; the previous project.json becomes project.json.bak."""
+        if os.path.isfile(self.project_path):
+            shutil.copy2(self.project_path, self.project_path + ".bak")
+        tmp = self.project_path + ".studio.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(project_text)
+        os.replace(tmp, self.project_path)
+        if sidecar_text is not None:
+            tmp = self.sidecar_path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(sidecar_text)
+            os.replace(tmp, self.sidecar_path)
+
+    def file(self, rel: str | None) -> str | None:
+        """Absolute path of a media reference, or None if it is not a file we can serve."""
+        if not rel or not isinstance(rel, str) or rel.startswith("data:"):
+            return None
+        if rel.startswith(PILOT_PREFIX):
+            return pilot_asset(rel)
+        p = os.path.abspath(os.path.join(self.path, rel))
+        if not p.startswith(self.path + os.sep) or not os.path.isfile(p):
+            return None
+        return p
+
+    def stat(self, rel: str | None) -> dict | None:
+        p = self.file(rel)
+        if not p:
+            return None
+        st = os.stat(p)
+        return {"bytes": st.st_size, "mtime": st.st_mtime}
+
+    def top_files(self) -> list[dict]:
+        out = []
+        for name in os.listdir(self.path):
+            full = os.path.join(self.path, name)
+            if os.path.isfile(full):
+                st = os.stat(full)
+                out.append({"name": name, "bytes": st.st_size, "mtime": st.st_mtime})
+        return out
+
+
 def _purpose_group(purpose: str) -> str:
     """'video (12s)' -> 'video', 'keyframe: <beat title>' -> 'keyframe', 'one-take chapter 2' -> 'one-take chapter'."""
     head, sep, _ = purpose.partition(":")
@@ -283,6 +362,23 @@ def _purpose_group(purpose: str) -> str:
     purpose = re.sub(r"\s*\([^)]*\)\s*$", "", purpose)
     purpose = re.sub(r"\s+\d+$", "", purpose.strip())
     return purpose.strip() or "?"
+
+
+def media_refs(p: dict) -> list[str]:
+    """Every media reference in a project (sheets, cover, voices, masters, keyframes, clips, cues)."""
+    refs = [p.get("referenceSheetImage"), p.get("coverImage"), p.get("musicAudio")]
+    refs += list((p.get("masterNarrationTracks") or {}).values())
+    for c in p.get("characters") or []:
+        refs.append(c.get("referenceSheetImage"))
+    for s in p.get("scenes") or []:
+        refs += [s.get("narrationAudio"), s.get("keyframeImage"), s.get("videoClipUrl")]
+    for cue in (p.get("musicCues") or {}).values():
+        refs.append((cue or {}).get("audio"))
+    out = []
+    for r in refs:
+        if isinstance(r, str) and r and not r.startswith("data:") and r not in out:
+            out.append(r)
+    return out
 
 
 def discover(dirs: list[str]) -> dict[str, Folder]:
@@ -442,7 +538,7 @@ def target_clip_seconds(scene: dict, mode: str, language: str) -> int:
                 return max(3, min(15, int(digits)))
         nd = scene.get("narrationDurationSec")
         if nd and nd > 0:
-            return max(3, min(15, math.ceil(nd + 1.0)))
+            return max(3, min(15, math.ceil(nd + 0.9)))
         return max(3, min(15, max(scene.get("durationSec") or 6, estimate_speech_seconds(scene.get("narrationText") or "", language))))
 
 
@@ -558,7 +654,7 @@ def _reason_edits(edits: list[dict], what: str) -> list[str]:
     return out
 
 
-def derive(folder: Folder, project: dict) -> dict:
+def derive(folder: ProjectFolder, project: dict) -> dict:
     """Per-stage status for the app: counts, freshness, reasons, durations, and media file facts."""
     lang = project.get("language") or "en"
     scenes = project.get("scenes") or []
@@ -577,7 +673,7 @@ def derive(folder: Folder, project: dict) -> dict:
             reasons += _reason_edits(edits.latest("project", None, SHEET_PROJECT_INPUTS, mt), "sheet")
         sheet_info[c["id"]] = {
             "state": "missing" if not rel else ("outdated" if reasons else "fresh"),
-            "reasons": reasons, "mtime": mt, "exists": bool(folder.file(rel)) if rel else False,
+            "reasons": reasons, "mtime": mt, "exists": folder.exists(rel) if rel else False,
             "error": c.get("referenceSheetError"),
         }
 
@@ -690,11 +786,11 @@ def derive(folder: Folder, project: dict) -> dict:
         for s in scenes:
             for k, label in (("narrationAudio", "voice"), ("keyframeImage", "keyframe"), ("videoClipUrl", "clip")):
                 mt = folder.mtime(s.get(k))
-                if mt and mt > fm + TOLERANCE:
+                if mt and fm and mt > fm + TOLERANCE:
                     newer.append(f"beat {s.get('index')} {label}")
         for m in MOODS:
             mt = folder.mtime(_cue_track(project, m).get("audio"))
-            if mt and mt > fm + TOLERANCE:
+            if mt and fm and mt > fm + TOLERANCE:
                 newer.append(f"{m} cue")
         if newer:
             reasons.append("made after the film: " + ", ".join(newer[:6]) + (" …" if len(newer) > 6 else ""))
@@ -733,7 +829,7 @@ def derive(folder: Folder, project: dict) -> dict:
     runtime = 2.6 + sum(x["effective"] for x in out_scenes) + 3.5 if scenes else 0
     return {"scenes": out_scenes, "sheets": sheet_info, "cues": cues, "usedMoods": used_moods, "film": film_state,
             "films": films, "stages": stages, "runtime": round(runtime, 2), "spend": folder.spend(),
-            "legacySheet": {"exists": bool(folder.file(project.get("referenceSheetImage")))},
+            "legacySheet": {"exists": folder.exists(project.get("referenceSheetImage"))},
             "edits": len(edits.edits)}
 
 
@@ -754,7 +850,7 @@ def _stage_counts(out_scenes: list[dict], key: str, total: int) -> dict:
             "errors": sum(1 for s in out_scenes if s[key].get("error"))}
 
 
-def summary(folder: Folder) -> dict:
+def summary(folder: ProjectFolder) -> dict:
     p = folder.load()
     scenes = p.get("scenes") or []
     cover = p.get("coverImage") or next((s.get("keyframeImage") for s in scenes if s.get("keyframeImage")), None)

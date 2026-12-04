@@ -8,6 +8,9 @@
 # have their own budget_usd and stop starting new calls after "minutes", so a long film can be finished by re-running.
 # Different manifests run in parallel; runs of the same manifest queue.
 name: Generate assets
+# The run's title names its manifest, so the studio web app (paperwing/webapp/hosted.py) can tell which output folder a
+# run writes, show its status, and hold edits to that folder while the run's save step is pending.
+run-name: "Generate assets: ${{ inputs.manifest }}${{ inputs.dry_run && ' (dry run)' || '' }}"
 
 on:
   workflow_dispatch:

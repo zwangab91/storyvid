@@ -55,6 +55,7 @@
       <span id="jobLabel">Job</span>
       <span class="muted mono" id="jobTime"></span>
     </button>
+    <a class="job-link" id="jobLink" href="#" target="_blank" rel="noopener" hidden>Open the run in GitHub ↗</a>
     <button class="icon-btn" id="drawerClose" type="button" aria-label="Hide the job log">✕</button>
   </div>
   <pre class="drawer-log" id="jobLog" tabindex="0"></pre>
@@ -63,7 +64,7 @@
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="icon-btn lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
   <button class="icon-btn lb-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
-  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <figure><img id="lbImg" alt=""><video id="lbVid" controls muted playsinline preload="metadata" hidden></video><figcaption id="lbCap"></figcaption></figure>
   <button class="icon-btn lb-next" id="lbNext" type="button" aria-label="Next">›</button>
 </div>
 

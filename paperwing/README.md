@@ -59,3 +59,15 @@ python -m paperwing studio --snapshot site/ --projects out/  # static, read-only
 You can edit story, beat, cast, voice, music and export settings there, and badges mark what the next run will redo.
 The export is free. Paid stage runs need `GEMINI_API_KEY` in the server's environment and ask for a spend cap;
 without a key, the page shows the "Generate assets" command for each manifest.
+
+Hosted mode serves the same app from the `generated-assets` branch on GitHub, with no local folders, so it can run
+on Vercel (`api/studio.py`, `vercel.json`; setup in [docs/VERCEL.md](../docs/VERCEL.md)):
+
+```sh
+python -m paperwing studio --github                        # read-only without the two variables below
+STUDIO_PASSWORD=… GITHUB_TOKEN=… python -m paperwing studio --github
+```
+
+An edit is one commit to `generated-assets`. Run, Export and Dry run start the "Generate assets" workflow for the
+folder's manifest (`max_images` 12) after showing its estimate and the budget left, and the drawer follows the
+Actions run. Clip frames are the clips themselves, paused in the browser. ARCHITECTURE.md §8 has the details.

@@ -474,6 +474,64 @@ knobs Paperwing exposes, and those knobs can be edited.
   `file://` and as a web page; films over `--fit-mb` are re-encoded.
 - The app changes no request or orchestration: it calls the same stage handlers. Tests are in `tests/test_webapp.py`.
 
+**Hosted mode (Vercel; `hosted.py`, `github.py`, `api/studio.py`, `vercel.json`; setup in `docs/VERCEL.md`).** The same
+page and the same payloads, built by the same `model.py` code. Folder storage is an interface: `model.ProjectFolder`
+has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `generated-assets` at one commit).
+
+- **Reads.**
+  - The function lists folders from the branch's recursive git tree (one API call, cached by the tree's sha).
+  - It reads `project.json`, `studio.json` and `spend.json` from raw.githubusercontent.com at that commit, cached by
+    blob sha, so they cost no API calls.
+  - A file's "mtime" is the date of the last commit that changed it, from the folder's commit history. If that history
+    cannot be read, times are unknown: the time-based badges are left off and the page says so. Paperwing's own
+    freshness rules and the edit log still apply.
+  - Media URLs name the commit:
+    - images and audio come from raw.githubusercontent.com (correct types, CORS, ranges);
+    - videos up to 20 MB come from cdn.jsdelivr.net, because raw serves video as `application/octet-stream`, which
+      Safari may refuse;
+    - larger films come through the function's `/api/media` range proxy, in pieces under Vercel's 4.5 MB response
+      limit;
+    - Paperwing's bundled pilot art comes from the code branch.
+- **Frames.** There is no ffmpeg in the function. The page shows each clip at 0/35/65/97 % as a paused `<video>`,
+  loaded when it scrolls into view. The lightbox shows the clip at that point, with controls.
+- **Edits.** A PATCH or clear is one commit through the Git data API: a tree with `project.json`, `project.json.bak`
+  (the version it replaces) and `studio.json`, committed on the commit it was read from. The branch then moves without
+  force. If the branch moved meanwhile, the edit is read again, applied again and committed once more; a second clash
+  is a 409. Edits to a folder wait while a non-dry run of its manifest is queued or running, because the workflow's
+  save step (`rsync --delete`) replaces the folder.
+- **Runs.**
+  - "Run", "Export" and "Dry run" dispatch `assets.yml`. The inputs are the manifest that writes the folder,
+    `max_images=12`, and `dry_run` false or true. Each is dispatched only after a dialog shows:
+    - the folder's missing-asset estimate (`jobs.estimate_run`);
+    - the figure `manifest.estimate` prints;
+    - the manifest's budget minus `spend.json`.
+  - A job is the Actions run. The app finds it from the dispatch reply, or else from its title: the workflow's
+    `run-name` is `Generate assets: <manifest>[ (dry run)]`. The app polls the runs API and shows the run's steps,
+    then the `[paperwing]` lines of its log, with a link to the run.
+  - The manifest, not the page, decides the run's mode and stages. Like every Auto Produce run, it resets image quality
+    to High and clip length to Auto.
+- **Access.**
+  - `STUDIO_PASSWORD` unlocks edits and runs; without it the app is read-only. `STUDIO_VIEW_PASSWORD` (optional) is
+    needed for viewing too.
+  - A sign-in sets an HMAC-signed cookie (role and expiry). It is HttpOnly, Secure and SameSite=Strict, lasts 14 days,
+    and its key includes the passwords and `STUDIO_SESSION_SECRET`.
+  - Passwords are compared in constant time. After 5 failed sign-ins a client waits 15 minutes; an instance also stops
+    taking sign-ins after 30 failures in 15 minutes.
+  - Writes must be JSON with an `Origin` naming the host, as in the local server.
+  - `GITHUB_TOKEN` is a fine-grained token for this repository only, with Contents and Actions read/write.
+- **Packaging.**
+  - `api/requirements.txt` holds only `requests`. It is the nearest dependency file to the function, so the root
+    `requirements.txt` (numpy, skia, opencv, the TTS engines) never reaches the bundle.
+  - The function's import path needs none of them: `measure.py` imports numpy inside the one function that decodes
+    audio, and `model.py` falls back to its own copies of cinema's duration rules when skia is missing.
+  - Vercel serves `paperwing/webapp/static` itself.
+- **Trying it locally.** `python -m paperwing studio --github` serves the hosted app locally, with the page and the
+  headers from `vercel.json`.
+- **Tests.** `tests/test_webapp_hosted.py` runs offline against a fake GitHub (a `requests` session stand-in). It
+  covers the folder list and reads, the media URL rules, staleness from commit history, edit commits and the conflict
+  retry, the edit lock, dispatch and run status, sign-in and the rate limit, view-only mode and the media proxy. It
+  also checks that the function imports with the heavy packages blocked.
+
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
 and the next run of the same manifest continues. Different manifests run in parallel (one concurrency group per
@@ -510,11 +568,14 @@ storyvid/
 │   ├── cutout.py       # cut pieces off a plain board -> RGBA crops and a cuttability report
 │   └── rig.py          # joints, figure assembly, prop/strip actors, rig adoption, storyboard swap, joint check
 ├── paperwing/          # Python port of Paperwing Studio (section 8); runs/ holds its manifests, parity/ the check,
-│                       # webapp/ the studio web app
+│                       # webapp/ the studio web app (local, snapshot and hosted)
+├── api/studio.py       # the hosted studio's Vercel function (api/requirements.txt: requests only)
+├── vercel.json         # Vercel project config for the hosted studio (docs/VERCEL.md)
 ├── stories/            # four pilot storyboards
-├── docs/               # this document and the storyboard spec
+├── docs/               # this document, the storyboard spec, VERCEL.md (hosted studio setup)
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
 ├── tests/              # pytest; test_paperwing*.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
+│                       # test_webapp_hosted.py runs the hosted app against a fake GitHub
 ├── .github/workflows/  # assets.yml: the "Generate assets" workflow
 ├── scripts/fetch_models.py
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)
@@ -537,6 +598,11 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 | `STORYVID_FONT_ZH`, `STORYVID_FONT_ZH_TITLE` | Override the Chinese caption and title fonts |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` |
+| `STUDIO_PASSWORD` | Hosted studio: the sign-in for edits and runs (unset: read-only) |
+| `STUDIO_VIEW_PASSWORD` | Hosted studio, optional: viewing needs a sign-in too |
+| `GITHUB_TOKEN` | Hosted studio: fine-grained token for `zwangab91/storyvid` only, Contents and Actions read/write |
+| `STUDIO_SESSION_SECRET` | Hosted studio, optional: extra key for the session cookie |
+| `STUDIO_REPO`, `STUDIO_ASSETS_BRANCH`, `STUDIO_WORKFLOW_REF`, `STUDIO_FOLDERS` | Hosted studio, optional: repository (default: the Vercel project's), outputs branch (`generated-assets`), branch runs are dispatched on (default: the deployed branch, else `main`), folder patterns to list |
 
 Style dials in code: `PRESETS` (paints) in `paper.py`, `EDGE_AMP` (cut roughness) and `SHADOW` in `render.py`,
 `XFADE`, `LEAD` and `TAIL` (timing) in `pipeline.py`.

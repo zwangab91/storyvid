@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "paperwing/webapp/static",
+  "functions": {
+    "api/studio.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.github/**,assets/**,docs/**,hybrid/**,scripts/**,stories/**,storyvid/**,tests/**,paperwing/parity/**,paperwing/webapp/static/**,**/__pycache__/**,**/*.md}"
+    }
+  },
+  "rewrites": [
+    { "source": "/static/:file", "destination": "/:file" },
+    { "source": "/api/(.*)", "destination": "/api/studio?__p=$1" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+        { "key": "Referrer-Policy", "value": "same-origin" }
+      ]
+    }
+  ]
+}

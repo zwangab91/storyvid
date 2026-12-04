@@ -9,8 +9,6 @@ import math
 import re
 import struct
 
-import numpy as np
-
 from .pipeline import data_url_bytes, js_round, parse_wav_pcm16
 
 
@@ -38,6 +36,7 @@ def compute_target_video_duration_sec(scene: dict, mode: str, language: str) -> 
 
 def measure_audio_duration(url: str) -> float:
     """The browser decodes the WAV and trims trailing silence (threshold 0.008 ≈ -42 dB) before adding 0.25 s."""
+    import numpy as np  # here, not at the top: the studio web app's hosted function imports this module without numpy
     raw, _ = data_url_bytes(url)
     try:
         pcm = parse_wav_pcm16(raw)

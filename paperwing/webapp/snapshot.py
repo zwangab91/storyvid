@@ -22,7 +22,7 @@ import subprocess
 import time
 
 from . import jobs as J
-from .model import PILOT_ASSETS, PILOT_PREFIX, Folder, derive, discover, summary
+from .model import PILOT_ASSETS, PILOT_PREFIX, Folder, derive, discover, media_refs, summary
 from .server import FRAME_PCTS, STATIC, _branch, _duration, extract_frame, manifests_for
 
 CACHE = os.path.join(os.path.expanduser("~"), ".cache", "paperwing", "studio-snapshot")
@@ -111,21 +111,7 @@ def _image(src: str, dst: str) -> None:
     _place(cached, dst)
 
 
-def _refs(p: dict) -> list[str]:
-    """Every media reference in a project."""
-    refs = [p.get("referenceSheetImage"), p.get("coverImage"), p.get("musicAudio")]
-    refs += list((p.get("masterNarrationTracks") or {}).values())
-    for c in p.get("characters") or []:
-        refs.append(c.get("referenceSheetImage"))
-    for s in p.get("scenes") or []:
-        refs += [s.get("narrationAudio"), s.get("keyframeImage"), s.get("videoClipUrl")]
-    for cue in (p.get("musicCues") or {}).values():
-        refs.append((cue or {}).get("audio"))
-    out = []
-    for r in refs:
-        if isinstance(r, str) and r and not r.startswith("data:") and r not in out:
-            out.append(r)
-    return out
+_refs = media_refs
 
 
 def _safe_rel(rel: str) -> str:

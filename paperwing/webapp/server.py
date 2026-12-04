@@ -57,7 +57,7 @@ def _branch() -> str:
         return "main"
 
 
-def _manifest(stem: str) -> dict | None:
+def _manifest(stem: str, ref: str | None = None) -> dict | None:
     path = os.path.join(RUNS, f"{stem}.json")
     if not os.path.isfile(path):
         return None
@@ -70,14 +70,16 @@ def _manifest(stem: str) -> dict | None:
     return {"name": stem, "path": rel, "budget_usd": m.get("budget_usd"), "minutes": m.get("minutes"),
             "mode": m.get("mode") or "smart-complete",
             "story": m.get("pilot") or (m.get("custom") or {}).get("title"),
-            "dispatch": f"gh workflow run assets.yml --ref {_branch()} -f manifest={rel} -f max_images=12 -f dry_run=false",
+            "dispatch": f"gh workflow run assets.yml --ref {ref or _branch()} -f manifest={rel} -f max_images=12 "
+                        "-f dry_run=false",
             "dryRun": f"python -m storyvid.assets {rel} --out /tmp/{stem} --dry-run",
             "fetch": f"git fetch origin generated-assets && git archive FETCH_HEAD {stem} | tar -x -C <dir>"}
 
 
-def manifests_for(key: str) -> list[dict]:
+def manifests_for(key: str, ref: str | None = None) -> list[dict]:
     """Manifests in paperwing/runs/ for this folder's story: the one whose outputs this folder is (the workflow names
-    the output folder after the manifest, so a re-run of it continues this folder), then other rounds, newest first."""
+    the output folder after the manifest, so a re-run of it continues this folder), then other rounds, newest first.
+    `ref` is the branch the dispatch command names (default: this checkout's branch)."""
     if not os.path.isdir(RUNS):
         return []
     base = re.sub(r"_r\d+$", "", key)
@@ -89,7 +91,7 @@ def manifests_for(key: str) -> list[dict]:
         return (stem != key, -(int(m.group(1)) if m else 1))
     out = []
     for stem in sorted(stems, key=rank):
-        m = _manifest(stem)
+        m = _manifest(stem, ref)
         if m:
             m["continues"] = stem == key
             out.append(m)
@@ -165,7 +167,7 @@ class App:
                 items.append(summary(f))
             except (OSError, ValueError, KeyError) as e:
                 items.append({"key": f.key, "title": f.key, "error": str(e)})
-        return {"mode": "live", "readOnly": False, "hasKey": J.has_key(), "projects": items,
+        return {"mode": "live", "readOnly": False, "hasKey": J.has_key(), "canRun": J.has_key(), "projects": items,
                 "moods": list(J.MOODS), "branch": _branch()}
 
     def payload(self, f: Folder) -> dict:
@@ -174,7 +176,7 @@ class App:
         running = self.jobs.running_for(f.key)
         latest = self.jobs.latest_for(f.key)
         return {"key": f.key, "project": p, "derived": d, "manifests": manifests_for(f.key),
-                "hasKey": J.has_key(), "readOnly": False,
+                "hasKey": J.has_key(), "canRun": J.has_key(), "readOnly": False,
                 "job": (running or latest).view(max(0, len((running or latest).lines) - 200)) if (running or latest) else None}
 
 
