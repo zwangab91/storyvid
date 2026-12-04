@@ -12,7 +12,7 @@ that branch, and Run, Export and Dry run start the "Generate assets" workflow. T
 - **Production branch:** `claude/stoic-cerf-qloxr6`, set in Settings → Git, because this code is not on `main` yet.
   Runs start on that branch too (`STUDIO_WORKFLOW_REF` defaults to the deployed branch), and its `assets.yml` already
   has the `run-name` line. After the owner merges into `main`, set the production branch back to `main`.
-- **Set:** `STUDIO_SESSION_SECRET` (random, Sensitive). **Still to set by the owner:** `STUDIO_PASSWORD` and
+- **Set:** `STUDIO_SESSION_SECRET` (random, type Secret). **Still to set by the owner:** `STUDIO_PASSWORD` and
   `GITHUB_TOKEN` (see below), then redeploy. Until then the app is read-only.
 - Vercel Authentication protects preview and deployment URLs. Only the production domain is open, and it is
   read-only without the password.
@@ -62,11 +62,14 @@ Keep the defaults for Fluid compute and the Python version (3.12).
 
 ### Environment variables (Production)
 
+Add each with type **Secret** (Vercel's current name for what it used to call Sensitive: the value cannot be read back
+after saving) and the Production environment.
+
 | Name | Value | Required |
 |---|---|---|
-| `STUDIO_PASSWORD` | the studio password (mark it Sensitive) | yes, for edits and runs; without it the app is read-only |
-| `GITHUB_TOKEN` | the fine-grained token (Sensitive) | yes, for edits and runs, and for GitHub's higher API limit |
-| `STUDIO_SESSION_SECRET` | 32 or more random characters (Sensitive), e.g. from `openssl rand -hex 32` | recommended |
+| `STUDIO_PASSWORD` | the studio password (type Secret) | yes, for edits and runs; without it the app is read-only |
+| `GITHUB_TOKEN` | the fine-grained token (type Secret) | yes, for edits and runs, and for GitHub's higher API limit |
+| `STUDIO_SESSION_SECRET` | 32 or more random characters (type Secret), e.g. from `openssl rand -hex 32` | recommended |
 | `STUDIO_REPO` | `zwangab91/storyvid` | optional (default: the project's Git repository) |
 | `STUDIO_VIEW_PASSWORD` | a second password for viewing only | optional: set it if viewing should need a password too |
 | `STUDIO_FOLDERS` | e.g. `pw_*` (comma-separated patterns) | optional: which folders to list (default: every folder with a `project.json`) |
