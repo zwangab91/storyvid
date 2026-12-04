@@ -84,6 +84,15 @@ changing a variable.
 4. A paid **Run** shows the manifest, the folder it saves to, the estimate, and the budget left (`budget_usd` minus
    what `spend.json` already records) before it starts. Report each film's cost from its `spend.json` as usual.
 
+## When the token expires
+
+The app shows a banner from 14 days before the token expires (it reads the date from GitHub's replies). To renew:
+open the token on GitHub (Settings → Developer settings → Fine-grained tokens → paperwing-studio), press **Regenerate
+token**, paste the new value into `GITHUB_TOKEN` in Vercel, and redeploy. If it does expire first, nothing is lost: the
+app stays viewable, edits and runs turn off with a banner saying why, and runs already started in Actions finish (they
+use the workflow's own token, not this one). Paid generation never uses this token; its key is the repository secret
+`GEMINI_API_KEY`.
+
 ## What to know
 
 - The repository is public, so the media files are public too. `STUDIO_VIEW_PASSWORD` hides the app, not the files.

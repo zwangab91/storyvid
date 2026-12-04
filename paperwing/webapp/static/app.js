@@ -379,6 +379,11 @@
       const bits = [];
       if (jobRunning()) bits.push(`<b>${esc(S.job.label)}</b> is ${S.job.queued ? 'queued' : 'running'} in GitHub Actions. Edits to this folder wait until it has saved; the log is at the bottom of the page.`);
       else if (READONLY) bits.push(`<b>Read-only.</b> ${esc(a.reason || '')} ${a.editConfigured && a.role !== 'edit' ? authButtons() : ''}`);
+      const days = a.tokenExpiresAt ? Math.floor((a.tokenExpiresAt - Date.now()) / 86400000) : null;
+      if (days !== null && days <= 14 && !a.tokenRefused) {
+        const on = new Date(a.tokenExpiresAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        bits.push(`<b>GITHUB_TOKEN expires ${days < 1 ? 'today' : `on ${esc(on)} (in ${days} day${days === 1 ? '' : 's'})`}.</b> Regenerate it on GitHub (Settings → Developer settings → Fine-grained tokens → paperwing-studio → Regenerate token), replace GITHUB_TOKEN in Vercel and redeploy. Until then the app stays viewable, read-only.`);
+      }
       ((S.data && S.data.notes) || []).forEach((n) => bits.push(esc(n)));
       h = bits.join('<br>');
     } else if (SNAP) {

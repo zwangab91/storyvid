@@ -213,13 +213,16 @@ class HostedApp:
         return not self.auth.view or role in ("view", "edit")
 
     def can_edit(self, role: str | None) -> bool:
-        return role == "edit" and bool(self.s.edit_password) and bool(self.s.token)
+        return role == "edit" and bool(self.s.edit_password) and bool(self.s.token) and not self.gh.token_refused
 
     def read_only_reason(self, role: str | None) -> str | None:
         if not self.s.edit_password:
             return "STUDIO_PASSWORD is not set, so edits and runs are off."
         if not self.s.token:
             return "GITHUB_TOKEN is not set, so the app cannot commit edits or start runs."
+        if self.gh.token_refused:
+            return ("GitHub refused GITHUB_TOKEN (expired or revoked?), so edits and runs are off. Regenerate the token "
+                    "on GitHub, replace GITHUB_TOKEN in Vercel and redeploy.")
         if role != "edit":
             return "Sign in with the studio password to edit and run."
         return None
@@ -227,6 +230,8 @@ class HostedApp:
     def auth_info(self, role: str | None) -> dict:
         return {"role": role or "none", "editConfigured": bool(self.s.edit_password),
                 "viewRequired": bool(self.auth.view), "tokenConfigured": bool(self.s.token),
+                "tokenRefused": bool(self.gh.token_refused),
+                "tokenExpiresAt": int(self.gh.token_expires * 1000) if self.gh.token_expires else None,
                 "canEdit": self.can_edit(role), "reason": self.read_only_reason(role)}
 
     # ------------------------------------------------------------------ folders

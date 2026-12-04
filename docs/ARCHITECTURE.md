@@ -521,6 +521,9 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
     taking sign-ins after 30 failures in 15 minutes.
   - Writes must be JSON with an `Origin` naming the host, as in the local server.
   - `GITHUB_TOKEN` is a fine-grained token for this repository only, with Contents and Actions read/write.
+    If GitHub refuses it (expired or revoked), the client stops sending it and reads without it, so the app stays
+    viewable and turns edits and runs off. GitHub's token-expiration header reaches the page, which warns from 14
+    days before the token expires.
 - **Packaging.**
   - `api/requirements.txt` holds only `requests`. It is the nearest dependency file to the function, so the root
     `requirements.txt` (numpy, skia, opencv, the TTS engines) never reaches the bundle.

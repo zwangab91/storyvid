@@ -31,7 +31,7 @@ import time
 import urllib.parse
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timezone
 
 from .model import PILOT_PREFIX, ProjectFolder, pilot_asset
 
@@ -66,6 +66,18 @@ def iso_epoch(s: str | None) -> float | None:
         return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
     except ValueError:
         return None
+
+
+def parse_expiration(s: str) -> float | None:
+    """GitHub's GitHub-Authentication-Token-Expiration header ("2027-03-04 12:00:00 UTC", or with an offset)."""
+    s = s.strip()
+    for fmt, text in (("%Y-%m-%d %H:%M:%S %z", s.replace(" UTC", " +0000")), ("%Y-%m-%d %H:%M:%S", s)):
+        try:
+            d = datetime.strptime(text, fmt)
+        except ValueError:
+            continue
+        return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).timestamp()
+    return None
 
 
 def blob_sha(text: str) -> str:
@@ -127,6 +139,8 @@ class GitHub:
         self.repo = repo
         self.branch = branch
         self.token = (token or "").strip() or None
+        self.token_refused: str | None = None    # GitHub answered 401 to the token: expired or revoked
+        self.token_expires: float | None = None  # epoch seconds, from GitHub's token expiration header
         self._session = session
         self.api_base = api.rstrip("/")
         self.raw_base = raw.rstrip("/")
@@ -168,8 +182,21 @@ class GitHub:
             headers["If-None-Match"] = cached[0]
         try:
             r = self.session.request(method, url, headers=headers, json=json, params=params, timeout=self.timeout)
+            if r.status_code == 401 and self.token:
+                # An expired or revoked token makes GitHub refuse even public reads. Stop sending it (edits and runs
+                # turn off), and read this once more without it, so the app stays viewable.
+                self.token_refused = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+                self.token = None
+                if method != "GET":
+                    raise GitHubError(502, "GitHub refused GITHUB_TOKEN (expired or revoked?)")
+                headers.pop("Authorization", None)
+                r = self.session.request(method, url, headers=headers, json=json, params=params, timeout=self.timeout)
+        except GitHubError:
+            raise
         except Exception as e:  # network trouble: report it, never retry in a loop
             raise GitHubError(502, f"could not reach GitHub: {e}") from e
+        if self.token and r.headers.get("GitHub-Authentication-Token-Expiration"):
+            self.token_expires = parse_expiration(r.headers["GitHub-Authentication-Token-Expiration"])
         if r.status_code == 304 and cached:
             return 200, cached[1], r.headers
         body = None

@@ -69,6 +69,8 @@ class FakeGitHub:
         self.before_ref_update = None  # another writer, moving the branch just before a studio commit lands
         self.dispatch_details = True   # False: answer 204 as GitHub did before return_run_details
         self.next_run = 9000
+        self.refuse_token = None      # a token GitHub answers 401 to (expired or revoked)
+        self.token_expiration = None  # the GitHub-Authentication-Token-Expiration header on token requests
 
     # ---- the repository
     def _tree(self, files: dict[str, str]) -> str:
@@ -115,6 +117,15 @@ class FakeGitHub:
     def request(self, method, url, headers=None, json=None, params=None, timeout=None, **_):
         headers = headers or {}
         self.calls.append((method, url, dict(headers), json, dict(params or {})))
+        auth = headers.get("Authorization")
+        if self.refuse_token and auth == f"Bearer {self.refuse_token}":
+            return Resp(401, {"message": "Bad credentials"})
+        r = self._request(method, url, headers, json, params)
+        if auth and self.token_expiration and url.startswith(API):
+            r.headers = dict(r.headers, **{"GitHub-Authentication-Token-Expiration": self.token_expiration})
+        return r
+
+    def _request(self, method, url, headers, json, params):
         if url.startswith(RAW):
             return self._raw(url[len(RAW):], headers)
         if not url.startswith(API):
@@ -600,6 +611,30 @@ def test_read_only_without_a_password_or_a_token(hosted, fake):
     assert not fake.dispatched and not [c for c in fake.calls if c[0] != "GET"]
     reads = [c for c in fake.calls if c[1].startswith("https://api.github.com")]
     assert all("Authorization" not in c[2] for c in reads[-5:])  # no token: plain unauthenticated reads
+
+
+def test_an_expired_token_keeps_the_app_viewable_and_turns_edits_off(hosted, fake):
+    fake.refuse_token = "test-token"
+    h = hosted()
+    state = h["json"]("GET", "/api/state")[1]
+    assert KEY in [p["key"] for p in state["projects"]]  # read again without the token
+    assert h["login"]()[0] == 200
+    data = h["json"]("GET", f"/api/projects/{KEY}")[1]
+    assert data["readOnly"] is True and data["auth"]["tokenRefused"] is True
+    assert "refused GITHUB_TOKEN" in data["auth"]["reason"]
+    assert h["json"]("PATCH", f"/api/projects/{KEY}", _change())[0] == 403
+    assert not fake.dispatched and not [c for c in fake.calls if c[0] != "GET"]
+    with_token = [c for c in fake.calls if c[2].get("Authorization")]
+    assert len(with_token) == 1  # refused once, then never sent again
+
+
+def test_the_token_expiry_date_reaches_the_page(hosted, fake):
+    fake.token_expiration = "2027-03-04 12:00:00 UTC"
+    h = hosted()
+    h["login"]()
+    auth = h["json"]("GET", f"/api/projects/{KEY}")[1]["auth"]
+    assert auth["tokenExpiresAt"] == 1804161600000 and auth["tokenRefused"] is False and auth["canEdit"] is True
+    assert G.parse_expiration("2027-03-04 04:00:00 -0800") == 1804161600
 
 
 def test_view_password_protects_reading(hosted):
