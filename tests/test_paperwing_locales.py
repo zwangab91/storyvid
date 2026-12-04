@@ -1,0 +1,191 @@
+"""Audio locales (src/utils/audioLocales.ts and AudioLocaleSwitcher's One-Take dub), offline against the fake."""
+import copy
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from paperwing import cinema, manifest as M  # noqa: E402
+from paperwing import locales as L  # noqa: E402
+from paperwing.genai import Client, Ledger  # noqa: E402
+from paperwing.studio import Studio, custom_project, pilot_project, run  # noqa: E402
+from paperwing_fake import FakeGemini  # noqa: E402
+
+STORY = ("Once a quick brown hare laughed at a slow green tortoise. The tortoise only smiled. "
+         "She said they should race to the old oak. The hare agreed at once.")
+VOICED = {"narrationAudio": "media/voice-x.wav", "narrationDurationSec": 4.2, "recordedNarrationText": None,
+          "recordedPronunciationGuide": "", "oneTakeTrackId": "onetake-1-ch1", "oneTakeStartSec": 0.1,
+          "oneTakeEndSec": 4.3, "pauseAfterSec": 0.6, "narrationStatus": "ready"}
+
+
+def voiced_pilot():
+    p = pilot_project("pilot-jingwei")
+    for i, s in enumerate(p["scenes"]):
+        s.update({**VOICED, "narrationAudio": f"media/voice-{s['id']}.wav", "recordedNarrationText": s["narrationText"],
+                  "keyframeImage": f"media/keyframe-{s['id']}.png", "videoClipUrl": f"media/video-{s['id']}.mp4"})
+    p["scenes"][0]["pronunciationNotes"] = "精卫=jīng wèi"
+    p["masterNarrationTracks"] = {"onetake-1-ch1": "media/master-onetake-1-ch1.wav"}
+    p["pronunciationGuide"] = "炎帝=yán dì"
+    return p
+
+
+def test_switching_locale_keeps_the_picture_and_round_trips_the_narration():
+    p = voiced_pilot()
+    before = copy.deepcopy(p)
+    en = L.switch_project_audio_locale(p, "en")
+    assert p == before  # pure
+    assert (en["language"], en["activeAudioLocale"], en["voiceName"], en["pronunciationGuide"]) == ("en", "en", "Zephyr", "")
+    assert "masterNarrationTracks" not in en
+    for old, new in zip(before["scenes"], en["scenes"]):
+        assert new["narrationText"] == old["translationText"].strip() and new["translationText"] == old["narrationText"]
+        assert not any(k in new for k in L.AUDIO_FIELDS) and new["narrationStatus"] == "idle"
+        for k in ("keyframeImage", "videoClipUrl", "durationSec", "id", "characterIds"):
+            assert new.get(k) == old.get(k)
+    zh_bundle = en["audioLocales"]["zh"]
+    assert zh_bundle["voiceName"] == before["voiceName"] and zh_bundle["masterNarrationTracks"] == before["masterNarrationTracks"]
+    assert L.count_locale_recorded_beats(en, "zh") == len(p["scenes"]) and L.count_locale_recorded_beats(en, "en") == 0
+    assert L.has_locale_audio_recorded(en, "zh") and not L.has_locale_audio_recorded(en, "en")
+    back = L.switch_project_audio_locale(en, "zh")
+    assert (back["language"], back["voiceName"], back["pronunciationGuide"]) == ("zh", before["voiceName"], "炎帝=yán dì")
+    assert back["masterNarrationTracks"] == before["masterNarrationTracks"]
+    for old, new in zip(before["scenes"], back["scenes"]):
+        assert {k: new.get(k) for k in L.SCENE_FIELDS} == {k: old.get(k) for k in L.SCENE_FIELDS}
+        assert new["narrationStatus"] == "ready"
+    assert set(back["audioLocales"]) == {"zh", "en"}  # en's (empty) script is kept for next time
+    again = L.switch_project_audio_locale(back, "en", "Puck")
+    assert again["voiceName"] == "Zephyr"  # the saved locale's voice wins over the default for a new one
+
+
+def test_archive_refs():
+    assert L.sanitize_archive_segment("  Hare & Tortoise!! ", "x") == "hare-tortoise"
+    assert L.sanitize_archive_segment("精卫", "story") == "story"
+    assert L.get_default_archive_ref(pilot_project("pilot-kuafu")) == {"series": "shanhaijing", "project": "kuafu",
+                                                                       "autoSave": False}
+    assert L.get_default_archive_ref({"id": "custom-1", "slug": "The Hare"}) == {"series": "custom",
+                                                                                "project": "the-hare", "autoSave": False}
+
+
+def voiced_custom(tmp_path, fake=None):
+    fake = fake or FakeGemini()
+    ai = Client(api_key="test", ledger=Ledger(str(tmp_path / "spend.json")), session=fake, log=lambda *a: None)
+    p = custom_project("The Tortoise and the Hare", "龟兔赛跑", "en", STORY)
+    lines = [("The hare laughed at the tortoise.", "兔子嘲笑乌龟。"), ("The tortoise only smiled.", "乌龟只是笑了笑。"),
+             ("They raced to the old oak.", "它们赛跑到老橡树。")]
+    p["scenes"] = [{"id": f"{p['id']}-b{i + 1}", "index": i + 1, "title": f"Beat {i + 1}", "narrationText": en,
+                    "translationText": zh, "visualPrompt": "v", "motionPrompt": "m", "backgroundTone": "daylight-paper",
+                    "musicMood": "heroic-warm", "referenceMode": "full", "durationSec": 8, "keyframeStatus": "idle",
+                    "videoStatus": "idle", "motionMode": "cutout-2d", "narrationStatus": "idle"}
+                   for i, (en, zh) in enumerate(lines)]
+    st = Studio(p, str(tmp_path), ai, log=lambda *a: None)
+    run(st, stages=("voices",))
+    for s in st.p["scenes"]:  # stand-ins for the picture, which the dub must not touch
+        s.update({"keyframeImage": f"media/keyframe-{s['id']}.png", "videoClipUrl": f"media/video-{s['id']}.mp4",
+                  "videoRenderedNarrationText": s["narrationText"]})
+    st.save()
+    return st, fake
+
+
+def test_one_take_dub_records_the_other_locale_without_touching_the_picture(tmp_path):
+    st, fake = voiced_custom(tmp_path)
+    en_before = copy.deepcopy(st.p["scenes"])
+    n = len(fake.calls)
+    assert st.dub("zh", voice="Puck") is True
+    dub_calls = fake.calls[n:]
+    assert dub_calls and all("tts" in c[0] or c[0] == "gemini-4-hydrogen" for c in dub_calls)
+    tts = [c for c in dub_calls if "tts" in c[0]]
+    assert "兔子嘲笑乌龟" in json.dumps(tts[0][2], ensure_ascii=False)
+    assert tts[0][2]["generationConfig"]["speechConfig"]["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Puck"
+    # back in English with the English takes, the picture and the scene lengths exactly as they were
+    p = st.p
+    assert (p["language"], p["activeAudioLocale"], p["voiceName"]) == ("en", "en", "Zephyr")
+    assert p["scenes"] == en_before
+    zh = p["audioLocales"]["zh"]
+    assert zh["voiceName"] == "Puck" and zh["language"] == "zh"
+    for s in p["scenes"]:
+        z = zh["scenes"][s["id"]]
+        assert z["narrationText"] == s["translationText"] and z["translationText"] == s["narrationText"]
+        assert z["narrationAudio"].endswith("-zh.wav") and os.path.isfile(os.path.join(st.out, z["narrationAudio"]))
+        assert os.path.isfile(os.path.join(st.out, s["narrationAudio"])) and z["narrationAudio"] != s["narrationAudio"]
+    assert all(t.endswith("-zh.wav") for t in zh["masterNarrationTracks"].values())
+    # nothing for Auto Produce to redo in English, and a second dub finds every beat recorded
+    n = len(fake.calls)
+    run(st, stages=("voices", "videos"))
+    assert st.dub("zh") is False and len(fake.calls) == n
+    assert st.dub("zh", force=True) is True and len(fake.calls) > n
+
+
+def test_the_dub_is_exported_as_its_own_film_with_its_captions_first(tmp_path):
+    """Export renders the active locale: its narration, its line first in bilingual captions; same scene lengths."""
+    st, _ = voiced_custom(tmp_path)
+    lengths = [s["durationSec"] for s in st.p["scenes"]]
+    st.dub("zh", restore=False)
+    p = st.p
+    assert p["language"] == "zh" and [s["durationSec"] for s in p["scenes"]] == lengths
+    assert cinema.get_scene_caption_lines(p["scenes"][0], "bilingual", p["language"]) == [
+        "兔子嘲笑乌龟。", "The hare laughed at the tortoise."]
+    assert all(s["narrationAudio"].endswith("-zh.wav") for s in p["scenes"])
+
+
+def test_manifest_dub_runs_after_the_film_and_exports_master_locale(tmp_path, monkeypatch):
+    fake = FakeGemini()
+    made = []
+
+    def client(**kw):
+        made.append(kw)
+        return Client(session=fake, **{**kw, "api_key": "test"})
+    monkeypatch.setattr(M, "Client", client)
+    exported = []
+
+    def export(project_dir, webm, mp4, log):
+        with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
+            p = json.load(f)
+        exported.append((os.path.basename(webm), p["language"], p["voiceName"], p["scenes"][0]["narrationText"]))
+    monkeypatch.setattr(cinema, "export_story_film", export)
+    (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
+    mf = tmp_path / "pw_test.json"
+    mf.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "dub": [{"locale": "zh", "voice": "Puck"}],
+                              "custom": {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑",
+                                         "language": "en", "source": "story.txt"}}))
+    out = tmp_path / "out"
+    r = M.run(str(mf), str(out), log=lambda *a: None)
+    assert r["dubbed"] == ["zh"] and not r["stopped"]
+    assert all("retries" not in kw for kw in made)  # CI makes one attempt per call, as Paperwing
+    p = json.load(open(out / "project.json", encoding="utf-8"))
+    assert [e[:3] for e in exported] == [("the-tortoise-and-the-hare.webm", "en", "Zephyr"), ("master_zh.webm", "zh", "Puck")]
+    assert exported[1][3] == p["scenes"][0]["translationText"]
+    assert p["language"] == "en" and L.count_locale_recorded_beats(p, "zh") == len(p["scenes"])
+    n = len(fake.calls)
+    r2 = M.run(str(mf), str(out), log=lambda *a: None)
+    assert len(fake.calls) == n and r2["dubbed"] == ["zh"] and len(exported) == 4
+
+
+def test_manifest_dub_validation_and_estimate(tmp_path):
+    def manifest(**kw):
+        mf = tmp_path / "m.json"
+        mf.write_text(json.dumps({"kind": "paperwing", "pilot": "pilot-kuafu", **kw}))
+        return str(mf)
+    for bad in (["zh"], ["fr"], ["en", "en"], "en"):
+        with pytest.raises(M.ManifestError):
+            M.load(manifest(dub=bad))
+    plain = M.run(manifest(), str(tmp_path / "a"), dry_run=True, log=lambda *a: None)["estimated_usd"]
+    dubbed = M.run(manifest(dub=["en"]), str(tmp_path / "b"), dry_run=True, log=lambda *a: None)["estimated_usd"]
+    assert 0.05 < dubbed - plain < 0.5
+
+
+def test_cli_dub_and_locale_export(tmp_path, monkeypatch):
+    from paperwing import __main__ as cli
+    st, fake = voiced_custom(tmp_path)
+    monkeypatch.setattr(cli, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    seen = []
+    monkeypatch.setattr(cinema, "export_story_film",
+                        lambda d, webm, mp4, log: seen.append((os.path.basename(webm),
+                                                               json.load(open(os.path.join(d, "project.json")))["language"])))
+    cli.main(["dub", str(tmp_path), "--locale", "zh"])
+    p = json.load(open(tmp_path / "project.json", encoding="utf-8"))
+    assert p["language"] == "en" and L.count_locale_recorded_beats(p, "zh") == len(p["scenes"])
+    cli.main(["export", str(tmp_path), "--locale", "zh"])
+    assert seen == [("master_zh.webm", "zh")]
+    assert json.load(open(tmp_path / "project.json", encoding="utf-8"))["language"] == "en"

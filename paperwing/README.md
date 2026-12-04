@@ -10,18 +10,26 @@ request bodies and post-processing, and the same sequence of steps a person runs
 | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`        | `moods.py`               |
 | `src/utils/apiClient.ts` (estimates, measuring audio and video) | `measure.py`       |
 | `src/data/pilotStories.ts`, `App.handleCreateCustomStory` | `pilots.json`, `pilot_assets/`, `studio.py` |
-| Stage components' handlers (One-Take with auto-split, cast sheets, keyframes, clips, mood cues) | `studio.py` |
+| Stage components' handlers (One-Take with auto-split, cast sheets, keyframes, clips, mood cues) | `studio.py` (`stage*`) |
+| `src/utils/autoPipelineRunner.ts` (Auto Produce, its own version of each step) | `studio.py` (`run`, `auto_*`) |
+| `src/utils/audioLocales.ts`, `AudioLocaleSwitcher` (a narration per language, One-Take dub) | `locales.py`, `studio.py` |
 | `src/utils/cinemaEngine.ts` (Export Story Film)           | `cinema.py`, drawn with `canvas.py` (Skia), audio automation in `audio_param.py`, fonts in `fonts.py` |
 
 Media are files under the project folder rather than data URLs; `project.json` keeps Paperwing's `StoryProject` fields.
 The export draws frames at exact 1/30 s steps instead of wall-clock time and mixes the Web Audio graph offline; it
-writes WebM (VP9 4.5 Mbps + Opus) as Paperwing does, plus an H.264 MP4.
+writes WebM (VP9 4.5 Mbps + Opus) as Paperwing does, plus an H.264 MP4 (encoded from the frames at CRF 17, where
+Paperwing transcodes its WebM at CRF 19: a deliberate deviation).
 
 ```sh
 python -m paperwing new out/jingwei --pilot pilot-jingwei
 GEMINI_API_KEY=... python -m paperwing run out/jingwei --budget 9      # resumable
 python -m paperwing export out/jingwei --webm jingwei.webm --mp4 jingwei.mp4
+GEMINI_API_KEY=... python -m paperwing dub out/jingwei --locale en      # English narration, same picture
+python -m paperwing export out/jingwei --locale en                       # -> master_en.webm
 ```
+
+Calls are made once, as Paperwing makes them (no retries; running again is the retry). `run --retries N` opts in to
+retrying failed calls; that is a deviation, and the workflow never uses it.
 
 In GitHub Actions, run "Generate assets" with a manifest from `runs/` (`"kind": "paperwing"`). Tests:
 `python -m pytest tests/test_paperwing.py` (offline, against a stand-in for the Gemini API in `tests/paperwing_fake.py`).
@@ -33,6 +41,13 @@ request they send (URL, body, key headers). All 14 request types match exactly.
 Auto Produce has Paperwing's two modes: `"smart-complete"` (default; keeps what is done and a pilot's own storyboard)
 and `"fresh-rebuild"` (re-runs the Director on the manuscript, even for a pilot, and remakes everything). Give a
 manifest `"mode": "fresh-rebuild"`; a resumed run of it continues without remaking what the first run made.
+`run` uses Auto Produce's own steps, which differ from the stage buttons' (they split deeper, never draw a sheet on the
+side, clip only keyframed beats, and leave nothing marked "generating" when a run stops); see ARCHITECTURE.md §8.
+
+Audio locales, as Paperwing's language switcher: a film keeps its picture and gets a narration per language. `dub`
+switches to the other language (the first time, each beat's translation becomes its line), records a One-Take session
+of it (TTS and alignment only: no split, no clip or beat length changes), and switches back. A manifest's
+`"dub": ["en"]` does the same after the main film and exports `master_en.webm/.mp4`.
 
 The studio web app shows every stage of one or more project folders, with Paperwing's knobs:
 

@@ -9,12 +9,17 @@
                                                       # manuscript and makes everything new (first run only)
       "budget_usd": 12,                               # stop starting paid calls past this spend
       "minutes": 150,                                 # ... or after this long, so the run can save and be resumed
-      "export": true                                  # render the film (WebM as Paperwing exports it, plus MP4)
+      "export": true,                                 # render the film (WebM as Paperwing exports it, plus MP4)
+      "dub": ["en"]                                   # optional: after the main stages, record each listed audio
+                                                      # locale's One-Take narration over the same picture and export
+                                                      # it as master_<locale>.webm/.mp4; an entry may also be
+                                                      # {"locale": "en", "voice": "Puck"}
     }
 
 Give either "pilot" or "custom" ("source" is relative to the manifest). The output folder holds project.json, media/,
 spend.json and the film; running the manifest again resumes and pays only for what is missing (a fresh rebuild that
-stopped part-way continues as "smart-complete", so nothing already made is paid for twice).
+stopped part-way continues as "smart-complete", so nothing already made is paid for twice; a dub whose every beat is
+already recorded is not recorded again).
 """
 from __future__ import annotations
 
@@ -22,7 +27,10 @@ import json
 import os
 import time
 
+import math
+
 from .genai import Client, Ledger, StopRun
+from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
 from .measure import estimate_speech_seconds
 from .studio import MODES, Studio, custom_project, pilot_project, run as run_studio
 
@@ -41,7 +49,32 @@ def load(path: str) -> dict:
     if m.get("mode", "smart-complete") not in MODES:
         raise ManifestError(f'"mode" must be one of {list(MODES)}')
     m["_dir"] = os.path.dirname(os.path.abspath(path))
+    m["_dub"] = dubs(m)
     return m
+
+
+def base_locale(m: dict) -> str:
+    """The language the film's picture is made in: the pilot's, or the custom story's."""
+    return pilot_project(m["pilot"])["language"] if m.get("pilot") else m["custom"].get("language", "en")
+
+
+def dubs(m: dict) -> list[dict]:
+    """The manifest's "dub" entries as [{"locale", "voice"}]."""
+    raw = m.get("dub") or []
+    if not isinstance(raw, list):
+        raise ManifestError('"dub" must be a list of locales, e.g. ["en"]')
+    out, base = [], base_locale(m)
+    for d in raw:
+        d = {"locale": d} if isinstance(d, str) else dict(d) if isinstance(d, dict) else {}
+        loc = d.get("locale")
+        if loc not in LOCALES:
+            raise ManifestError(f'"dub" locales must be among {list(LOCALES)}')
+        if loc == base:
+            raise ManifestError(f'"dub": {loc} is the language the film is made in')
+        if any(o["locale"] == loc for o in out):
+            raise ManifestError(f'"dub": {loc} is listed twice')
+        out.append({"locale": loc, "voice": d.get("voice")})
+    return out
 
 
 def new_project(m: dict) -> dict:
@@ -61,7 +94,11 @@ def run_mode(m: dict, project: dict) -> str:
     return mode
 
 
-def estimate(project: dict, mode: str = "smart-complete") -> dict:
+DUB_CHAPTER_USD = 0.11  # one One-Take chapter: a TTS take (~$0.01 seen) and its alignment pass (~$0.015), with room
+                       # for pickups; no image or video calls
+
+
+def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()) -> dict:
     lang = project["language"]
     storyboard = mode == "fresh-rebuild" or not project.get("isPilot")
     if not storyboard:
@@ -72,7 +109,11 @@ def estimate(project: dict, mode: str = "smart-complete") -> dict:
     video = sum(min(15, s + 1) for s in secs)
     images = len(secs) + len(project.get("characters") or []) + (3 if storyboard else 0)
     usd = video * 12.0 * 5792 / 1e6 + images * 0.045 + 0.6 + 0.12
-    return {"beats": len(secs), "video_seconds": round(video), "images": images, "usd": round(usd, 2)}
+    # a dub is one One-Take session per locale: chapters of <= 6 beats / ~55 s, TTS + alignment only
+    chapters = max(math.ceil(len(secs) / 6), math.ceil(sum(secs) / 55), 1)
+    dub_usd = len(dub) * chapters * DUB_CHAPTER_USD
+    return {"beats": len(secs), "video_seconds": round(video), "images": images, "dub_usd": round(dub_usd, 2),
+            "usd": round(usd + dub_usd, 2)}
 
 
 def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | None = None, log=print) -> dict:
@@ -82,18 +123,23 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     fresh = not os.path.isfile(pj)
     project = new_project(m) if fresh else json.load(open(pj, encoding="utf-8"))
     mode = run_mode(m, project)
-    est = estimate(project, mode)
+    est = estimate(project, mode, m["_dub"])
     budget = m.get("budget_usd")
     log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {'pilot ' + project['id'] if project.get('isPilot') else 'custom story'}, {mode}: "
-        f"about {est['beats']} beats, {est['video_seconds']} s of Omni video, {est['images']} images; "
-        f"estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else ""))
+        f"about {est['beats']} beats, {est['video_seconds']} s of Omni video, {est['images']} images"
+        + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
+        + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else ""))
     if dry_run:
         return {"estimated_usd": est["usd"], "spent_usd": 0.0}
     minutes = float(os.environ.get("PAPERWING_MINUTES") or m.get("minutes") or 0) or None
     ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60 if minutes else None)
     before = ledger.total
-    ai = Client(api_key=api_key, ledger=ledger, log=log)
+    ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
     studio = Studio(project, out_dir, ai, log) if fresh else Studio.open(out_dir, ai, log)
+    base = base_locale(m)
+    if get_project_audio_locale(studio.p) != base:  # a run that stopped mid-dub: the picture's own locale first
+        log(f"[paperwing] switching audio back to {base}")
+        studio.switch_audio_locale(base)
     stopped = None
     try:
         run_studio(studio, mode=mode)
@@ -104,11 +150,41 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     done = all(s.get("videoClipUrl") for s in p["scenes"])
     log(f"[paperwing] {len(p['scenes'])} beats, {sum(1 for s in p['scenes'] if s.get('videoClipUrl'))} clips; "
         f"spent ${ledger.total - before:.2f} this run, ${ledger.total:.2f} in all")
+    slug = p["slug"]
     if m.get("export", True) and done and not stopped:
-        slug = p["slug"]
-        try:
-            from .cinema import export_story_film
-            export_story_film(out_dir, os.path.join(out_dir, f"{slug}.webm"), os.path.join(out_dir, f"{slug}.mp4"), log)
-        except Exception as e:  # the paid work is saved either way; the film can be exported again locally
-            log(f"[paperwing] export failed: {e}")
-    return {"estimated_usd": est["usd"], "spent_usd": round(ledger.total - before, 4), "stopped": stopped}
+        _export(studio, None, f"{slug}.webm", f"{slug}.mp4", log)
+    dubbed = []
+    for d in m["_dub"] if not stopped else []:
+        try:  # AudioLocaleSwitcher: the dub's One-Take only (TTS + alignment); the picture stays as it is
+            studio.dub(d["locale"], voice=d["voice"])
+        except StopRun as e:
+            stopped = str(e)
+            log(f"[paperwing] stopped during the {d['locale']} dub: {e}. Run the manifest again to continue.")
+            break
+        dubbed.append(d["locale"])
+        if m.get("export", True) and done:
+            _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log)
+    if dubbed:
+        log(f"[paperwing] dub {', '.join(dubbed)}: spent ${ledger.total - before:.2f} this run in all")
+    return {"estimated_usd": est["usd"], "spent_usd": round(ledger.total - before, 4), "stopped": stopped,
+            "dubbed": dubbed}
+
+
+def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log):
+    """Export Story Film for one audio locale (StageScreeningRoom names a locale's film master_<locale>), leaving the
+    project in the locale it was in. An export failure is logged, not raised: the paid work is saved either way and
+    the film can be exported again locally."""
+    from . import cinema
+    base = get_project_audio_locale(studio.p)
+    try:
+        if locale and locale != base:
+            studio.switch_audio_locale(locale)
+            if not is_locale_recorded(studio.p):
+                log(f"[paperwing] {locale}: not every beat is recorded; no master_{locale} film")
+                return
+        cinema.export_story_film(studio.out, os.path.join(studio.out, webm), os.path.join(studio.out, mp4), log)
+    except Exception as e:
+        log(f"[paperwing] export failed: {e}")
+    finally:
+        if get_project_audio_locale(studio.p) != base:
+            studio.switch_audio_locale(base)

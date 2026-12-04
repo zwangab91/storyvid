@@ -4,7 +4,8 @@
     python -m paperwing new  OUT --title "The Tortoise and the Hare" --language en --source story.txt
     python -m paperwing run  OUT [--stages storyboard,voices,sheets,keyframes,videos,music] [--budget 12] [--minutes 160]
                                  [--mode smart-complete|fresh-rebuild]
-    python -m paperwing export OUT [--webm film.webm] [--mp4 film.mp4]
+    python -m paperwing export OUT [--webm film.webm] [--mp4 film.mp4] [--locale en]
+    python -m paperwing dub  OUT --locale en [--voice Puck] [--force] [--stay] [--budget 1] [--minutes 20]
     python -m paperwing status OUT
     python -m paperwing studio [--projects DIR ...] [--port 8765] [--host 127.0.0.1]
     python -m paperwing studio --snapshot OUT_DIR --projects DIR ... [--fit-mb 30] [--video-kbps N]
@@ -13,6 +14,13 @@
 --mode smart-complete (the default, "Complete Missing Steps") it skips what is already done, so running it again
 after a stop (budget, time limit, an error) carries on where it left off; --mode fresh-rebuild ("Fresh rebuild")
 re-runs the Director on the manuscript, even for a pilot, and remakes every asset. Spend is logged to OUT/spend.json.
+Calls are not retried, as in Paperwing (a re-run is the retry); `--retries N` opts in to retrying failed calls.
+
+`dub` records a second narration over the same picture, as Paperwing's audio-locale switcher does: it switches the
+project to --locale (the first time, each beat's translation becomes its line and its old line the caption), records
+one One-Take session in that language (TTS and alignment only; no beat is split, no clip or scene length changes),
+and switches back, so the project stays in the language its picture was made in (--stay keeps the dub active).
+`export --locale en` exports that locale's film (Paperwing names it master_en) and switches back.
 
 `studio` opens the web app (paperwing/webapp/): every stage of each project folder on one page, with its knobs.
 A project folder is a folder holding project.json; --projects takes such folders or folders of them (default: the
@@ -29,6 +37,7 @@ import sys
 import time
 
 from .genai import Client, Ledger, StopRun
+from .locales import LOCALES, count_locale_recorded_beats, get_project_audio_locale
 from .studio import MODES, STAGES, Studio, custom_project, pilot_project, run
 
 
@@ -54,7 +63,7 @@ def cmd_new(a):
 def cmd_run(a):
     ledger = Ledger(os.path.join(a.out, "spend.json"), a.budget,
                     time.time() + a.minutes * 60 if a.minutes else None)
-    studio = Studio.open(a.out, Client(ledger=ledger, log=_log), _log)
+    studio = Studio.open(a.out, Client(ledger=ledger, log=_log, retries=a.retries), _log)
     stages = tuple(s.strip() for s in a.stages.split(",")) if a.stages else STAGES
     try:
         run(studio, stages, mode=a.mode)
@@ -71,6 +80,11 @@ def _status(p, ledger=None):
          f"keyframes {sum(1 for s in sc if s.get('keyframeImage'))}, videos {sum(1 for s in sc if s.get('videoClipUrl'))}, "
          f"cues {sum(1 for c in (p.get('musicCues') or {}).values() if c and c.get('audio'))}"
          + (f"; spent ${ledger.total:.2f}" if ledger else ""))
+    if p.get("audioLocales"):
+        active = get_project_audio_locale(p)
+        _log("  audio locales: " + ", ".join(
+            f"{loc}{' (active)' if loc == active else ''} {count_locale_recorded_beats(p, loc)}/{len(sc)} beats"
+            for loc in LOCALES if loc == active or loc in p["audioLocales"]))
     errs = [(s["index"], s.get(k)) for s in sc for k in ("narrationError", "keyframeError", "videoError") if s.get(k)]
     for i, e in errs[:10]:
         _log(f"  beat {i}: {e}")
@@ -84,7 +98,31 @@ def cmd_status(a):
 
 def cmd_export(a):
     from .cinema import export_story_film
-    export_story_film(a.out, a.webm, a.mp4, _log)
+    if not a.locale:
+        export_story_film(a.out, a.webm, a.mp4, _log)
+        return
+    studio = Studio.open(a.out, Client(api_key="", ledger=Ledger()), _log)
+    base = get_project_audio_locale(studio.p)
+    studio.switch_audio_locale(a.locale)
+    try:
+        export_story_film(a.out, a.webm or os.path.join(a.out, f"master_{a.locale}.webm"), a.mp4, _log)
+    finally:
+        if base != a.locale:
+            studio.switch_audio_locale(base)
+
+
+def cmd_dub(a):
+    ledger = Ledger(os.path.join(a.out, "spend.json"), a.budget,
+                    time.time() + a.minutes * 60 if a.minutes else None)
+    before = ledger.total
+    studio = Studio.open(a.out, Client(ledger=ledger, log=_log, retries=a.retries), _log)
+    try:
+        studio.dub(a.locale, voice=a.voice, force=a.force, restore=not a.stay)
+    except StopRun as e:
+        _log(f"[stopped] {e}")
+    _log(f"[dub] spent ${ledger.total - before:.2f}; export it with: python -m paperwing export {a.out} "
+         f"--locale {a.locale} --webm master_{a.locale}.webm --mp4 master_{a.locale}.mp4")
+    _status(studio.p, ledger)
 
 
 def cmd_studio(a):
@@ -115,10 +153,22 @@ def main(argv=None):
     r.add_argument("--minutes", type=float)
     r.add_argument("--mode", choices=MODES, default="smart-complete",
                    help="Auto Produce mode: smart-complete (Complete Missing Steps) or fresh-rebuild")
+    r.add_argument("--retries", type=int, default=0,
+                   help="retry a failed call up to N times (default 0, as Paperwing; a deviation when set)")
     e = sub.add_parser("export")
     e.add_argument("out")
     e.add_argument("--webm")
     e.add_argument("--mp4")
+    e.add_argument("--locale", choices=LOCALES, help="export this audio locale's film, then switch back")
+    d = sub.add_parser("dub", help="record a second narration (audio locale) over the same picture")
+    d.add_argument("out")
+    d.add_argument("--locale", choices=LOCALES, required=True)
+    d.add_argument("--voice", help="the narrator for this locale (default: its saved voice, else Zephyr/Kore)")
+    d.add_argument("--force", action="store_true", help="record again even if every beat has a take")
+    d.add_argument("--stay", action="store_true", help="leave the dub as the active locale")
+    d.add_argument("--budget", type=float)
+    d.add_argument("--minutes", type=float)
+    d.add_argument("--retries", type=int, default=0)
     s = sub.add_parser("status")
     s.add_argument("out")
     w = sub.add_parser("studio", help="the web app: every stage of a film, with its knobs")
@@ -133,7 +183,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "new" and not a.pilot and not (a.title and a.source):
         ap.error("new needs --pilot, or --title and --source")
-    return {"new": cmd_new, "run": cmd_run, "export": cmd_export, "status": cmd_status,
+    return {"new": cmd_new, "run": cmd_run, "export": cmd_export, "dub": cmd_dub, "status": cmd_status,
             "studio": cmd_studio}[a.cmd](a)
 
 

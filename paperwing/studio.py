@@ -1,13 +1,17 @@
-"""The studio: Paperwing's five stages as its React components run them, one button press after another.
+"""The studio: Paperwing's five stages, as its stage buttons run them and as Auto Produce runs them.
 
-Each function ports a component handler:
+The stage buttons (each method ports a component handler):
   stage1_storyboard   StageStoryBeats.handleGenerateStoryboard        ("Generate Storyboard")
   stage1_voices       StageStoryBeats.handleOneTakeSession             ("Record One-Take Session", with auto-split)
   stage2_cast_sheets  StageStyleBible.handleBatchGenerateCastSheets   ("Generate missing cast sheets")
   stage3_keyframes    StageKeyframes.handleBatchGenerate(onlyMissing)  ("Generate Missing")
   stage4_videos       StageMotionAudio.handleBatchVideos              ("Render all AI clips")
   stage5_music        StageScreeningRoom.handleBatchComposeMoodCues    ("Compose missing mood cues")
-and the film is exported by cinema.export_story_film (Stage 5 "Export Story Film").
+  switch_audio_locale, record_one_take_dub   AudioLocaleSwitcher ("English" / "中文", "Record One-Take dub")
+Auto Produce (`run`, src/utils/autoPipelineRunner.ts) has its own versions of steps 2-6 (auto_narration,
+auto_cast_sheets, auto_keyframes, auto_clips, auto_music): they differ from the buttons in what they retry, split,
+draw on the side and tolerate, so they are kept apart. The film is exported by cinema.export_story_film
+(Stage 5 "Export Story Film").
 
 The project lives in <out>/project.json with Paperwing's StoryProject fields; images, audio and video are files under
 <out>/media/ (Paperwing keeps them as data URLs in IndexedDB). Every update is saved at once, so a run that stops
@@ -24,6 +28,8 @@ import time
 
 from . import pipeline as P
 from .genai import Client, GeminiError, StopRun
+from .locales import get_project_audio_locale, is_locale_recorded, sanitize_archive_segment, \
+    snapshot_current_audio_locale, switch_project_audio_locale
 from .measure import compute_target_video_duration_sec, measure_audio_duration, measure_video_duration
 from .moods import get_active_project_moods, get_mood_cue_track, is_scene_pronunciation_outdated, \
     normalize_pronunciation_guide, normalize_scene_music_mood, preview_scene_pronunciation
@@ -57,7 +63,9 @@ def custom_project(title: str, native_title: str, language: str, source_text: st
     slug = re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", title.lower())) or "custom-story"
     return {
         "id": pid, "slug": slug, "title": title, "nativeTitle": native_title or title,
-        "subtitle": "Custom story pipeline", "language": language, "isPilot": False, "coverImage": "",
+        "subtitle": "Custom story pipeline", "language": language, "activeAudioLocale": language,
+        "archiveRef": {"series": "custom", "project": sanitize_archive_segment(slug, "custom-story"), "autoSave": False},
+        "castLocked": False, "isPilot": False, "coverImage": "",
         "sourceText": source_text, "voiceName": "Kore" if language == "zh" else "Zephyr", "imageQuality": "high",
         "videoClipDuration": "auto",
         "styleProfile": {
@@ -86,7 +94,8 @@ def custom_project(title: str, native_title: str, language: str, source_text: st
             "visualPrompt": f'Opening picture-book collage scene introducing "{title}" in hand-painted acrylic '
                             f"tissue-paper cutouts on clean archival cream paper.",
             "motionPrompt": "Gentle 2D paper-cutout stop-motion animation.", "backgroundTone": "daylight-paper",
-            "musicMood": "heroic-warm", "durationSec": 6, "keyframeStatus": "idle", "videoStatus": "idle",
+            "musicMood": "heroic-warm", "referenceMode": "auto", "durationSec": 6, "keyframeStatus": "idle",
+            "videoStatus": "idle",
             "motionMode": "cutout-2d", "narrationStatus": "idle",
         }],
     }
@@ -143,6 +152,19 @@ class Studio:
             return P.local_asset(rel)
         return os.path.join(self.out, rel)
 
+    def data_url(self, rel: str | None) -> str | None:
+        """The image as a data URL, as Paperwing holds it: a batch that reads a sheet or keyframe it captured before
+        the batch began keeps those bytes even if the file is redrawn meanwhile."""
+        data = P.resolve_image_to_inline_data(self.path(rel))
+        return f"data:{data['mimeType']};base64,{data['data']}" if data else None
+
+    def audio_name(self, base: str) -> str:
+        """Media name for narration. Once a project has audio locales, every new take carries its locale
+        (voice-<scene>-en), so recording one locale never overwrites another's files."""
+        if self.p.get("audioLocales"):
+            return f"{base}-{get_project_audio_locale(self.p)}"
+        return base
+
     def scene(self, sid: str) -> dict | None:
         return next((s for s in self.p["scenes"] if s["id"] == sid), None)
 
@@ -170,7 +192,7 @@ class Studio:
     def characters(self) -> list[dict]:
         return self.p.get("characters") or []
 
-    def update_character(self, cid: str, patch: dict):
+    def update_character(self, cid: str, patch: dict, mirror: bool = True):
         for c in self.characters():
             if c["id"] == cid:
                 for k, v in patch.items():
@@ -178,9 +200,10 @@ class Studio:
                         c.pop(k, None)
                     else:
                         c[k] = v
-        # StageKeyframes.updateCharacterSheet also mirrors the first ready sheet as the project reference sheet
+        # the stage buttons (StageStyleBible.updateCharacter, StageKeyframes.updateCharacterSheet) mirror the first
+        # ready sheet as the project reference sheet on every update; Auto Produce only when a sheet lands
         first = next((c.get("referenceSheetImage") for c in self.characters() if c.get("referenceSheetImage")), None)
-        if first:
+        if first and mirror:
             self.p["referenceSheetImage"] = first
             self.p["referenceSheetStatus"] = "ready"
         self.save()
@@ -336,28 +359,38 @@ class Studio:
                                      "characterIds": scene.get("characterIds")})
         return res["beats"]
 
-    def _new_scenes_from_beats(self, beats, scene, prefix, default_dur, extra) -> list[dict]:
-        """Sub-beats replacing an over-long beat; missing fields fall back to the parent beat's (Auto Produce)."""
+    def _sub_scenes(self, beats: list[dict], scene: dict, rule: str, also_render_video: bool = False) -> list[dict]:
+        """The sub-beats that replace an over-long beat. Paperwing builds them three slightly different ways:
+          "auto"        Auto Produce (autoPipelineRunner.ts:862-885): missing tone and reference mode fall back to the
+                        parent beat's, the mood is `b.musicMood ?? parent's`, length `Number(b.durationSec) || 6`;
+          "story-beats" StageStoryBeats.autoSplitOverLengthVoiceBeat (376-401) and
+          "motion"      StageMotionAudio.autoSplitAndProduceSubBeats (326-353): tone falls back to daylight-paper,
+                        reference mode to auto, the mood is `b.musicMood || parent's`, length `|| 8`."""
         stamp = now_ms()
+        auto = rule == "auto"
         out = []
         for i, b in enumerate(beats):
-            try:
-                dur = int(float(b.get("durationSec") or 0)) or default_dur
-            except (TypeError, ValueError):
-                dur = default_dur
+            dur = P._js_number(b.get("durationSec"))
+            dur = dur if dur == dur and dur else (6 if auto else 8)  # Number(...) || default
             tone = b.get("backgroundTone")
+            if tone not in ("moonlit-indigo", "warm-dusk"):
+                tone = scene.get("backgroundTone") if auto else "daylight-paper"
             mode = b.get("referenceMode")
-            s = {"id": f"{self.p['id']}-{prefix}-{stamp}-{i + 1}", "index": scene["index"] + i, "title": b.get("title"),
+            if mode not in ("full", "style-only"):
+                mode = (scene.get("referenceMode") or "auto") if auto else "auto"
+            mood = (b.get("musicMood") if b.get("musicMood") is not None else scene.get("musicMood")) if auto \
+                else (b.get("musicMood") or scene.get("musicMood"))
+            ids = b.get("characterIds") if isinstance(b.get("characterIds"), list) else scene.get("characterIds")
+            s = {"id": f"{self.p['id']}-{'auto' if rule == 'motion' else 'split'}-{stamp}-{i + 1}",
+                 "index": 0 if auto else scene["index"] + i, "title": b.get("title"),
                  "narrationText": b.get("narrationText"), "translationText": b.get("translationText") or "",
                  "visualPrompt": b.get("visualPrompt"), "motionPrompt": b.get("motionPrompt"),
-                 "backgroundTone": tone if tone in ("moonlit-indigo", "warm-dusk") else scene.get("backgroundTone", "daylight-paper"),
-                 "musicMood": normalize_scene_music_mood(b.get("musicMood") or scene.get("musicMood")),
-                 "referenceMode": mode if mode in ("full", "style-only") else (scene.get("referenceMode") or "auto"),
-                 "durationSec": max(3, min(15, dur)), "motionMode": "cutout-2d", **extra}
-            ids = b.get("characterIds") if isinstance(b.get("characterIds"), list) else scene.get("characterIds")
-            if ids is not None:
-                s["characterIds"] = ids
-            out.append(s)
+                 "backgroundTone": tone, "musicMood": normalize_scene_music_mood(mood), "characterIds": ids,
+                 "referenceMode": mode, "durationSec": _js_int(max(3, min(15, dur))),
+                 "keyframeStatus": "generating" if rule == "motion" else "idle",
+                 "videoStatus": "generating" if rule == "motion" and also_render_video else "idle",
+                 "motionMode": "cutout-2d", "narrationStatus": "generating"}
+            out.append({k: v for k, v in s.items() if v is not None})
         return out
 
     def _guide(self, scene) -> str:
@@ -382,7 +415,7 @@ class Studio:
         if duration > MAX_SINGLE_SHOT_VOICE_SEC and depth < 2:
             self.stage1_auto_split(scene, duration, depth)
             return
-        rel = self.media(res["audioDataUrl"], f"voice-{scene['id']}")
+        rel = self.media(res["audioDataUrl"], self.audio_name(f"voice-{scene['id']}"))
         self.update_scene(scene["id"], {
             "narrationAudio": rel, "narrationDurationSec": duration, "recordedNarrationText": scene["narrationText"],
             "recordedPronunciationGuide": guide, "oneTakeTrackId": None, "oneTakeStartSec": None, "oneTakeEndSec": None,
@@ -390,31 +423,28 @@ class Studio:
         self.log(f"  voice {scene['index']:>2} {duration:5.1f}s  {scene['title']}")
 
     def stage1_auto_split(self, scene: dict, measured: float, depth: int = 0):
-        """StageStoryBeats.autoSplitOverLengthVoiceBeat."""
+        """StageStoryBeats.autoSplitOverLengthVoiceBeat: a failed or empty split marks the beat as an error."""
         parts = max(2, min(6, math.ceil(measured / 10)))
         self.log(f"  beat {scene['index']} recorded {measured:.1f}s (>15s limit) — auto-splitting into {parts} beats")
         self.update_scene(scene["id"], {"narrationStatus": "generating", "narrationError": None})
         try:
             beats = self._split_beats(scene, parts)
-            if not beats:
+            if not isinstance(beats, list) or not beats:
                 raise P.GeminiError("Beat split returned no sub-beats. Please try again.")
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
             self.update_scene(scene["id"], {"narrationStatus": "error", "narrationError": str(e)})
             return
-        subs = self._new_scenes_from_beats(beats, scene, "split", 6, {
-            "keyframeStatus": "idle", "videoStatus": "idle", "narrationStatus": "generating"})
+        subs = self._sub_scenes(beats, scene, "story-beats")
         self.replace_scene(scene["id"], subs)
         for sub in subs:
             self.stage1_voice_for_scene(sub, depth + 1)
 
-    def stage1_voices(self):
-        """StageStoryBeats.handleOneTakeSession."""
+    def _one_take(self, active: list[dict]) -> list[tuple[dict, float]]:
+        """The One-Take session and its write-back, as StageStoryBeats.handleOneTakeSession (536-683) and Auto
+        Produce's narration step (autoPipelineRunner.ts:706-815) both do it; -> the beats still over 13.8 s."""
         p = self.p
-        active = [s for s in p["scenes"] if s["narrationText"].strip()]
-        if not active:
-            return
         self.log(f"[stage 1] One-Take narration session ({p['voiceName']}), {len(active)} beats")
         for s in p["scenes"]:
             if s["narrationText"].strip():
@@ -436,7 +466,8 @@ class Studio:
             measured[seg["sceneId"]] = {**seg, "durationSec": dur, "hasMaster": has_master}
         masters = {}
         for t in res.get("masterTracks") or []:
-            masters[t["id"]] = self.media(t["audioDataUrl"], f"master-{t['id']}")
+            if t.get("id") and t.get("audioDataUrl"):
+                masters[t["id"]] = self.media(t["audioDataUrl"], self.audio_name(f"master-{t['id']}"))
         if masters:
             p["masterNarrationTracks"] = masters
         else:
@@ -448,7 +479,7 @@ class Studio:
                 if s.get("narrationStatus") == "generating":
                     s["narrationStatus"] = "ready" if s.get("narrationAudio") else "idle"
                 continue
-            s.update({"narrationAudio": self.media(item["audioDataUrl"], f"voice-{s['id']}"),
+            s.update({"narrationAudio": self.media(item["audioDataUrl"], self.audio_name(f"voice-{s['id']}")),
                       "narrationDurationSec": item["durationSec"], "recordedNarrationText": s["narrationText"],
                       "recordedPronunciationGuide": self._guide(s),
                       "durationSec": max(3, min(15, math.ceil(item["durationSec"] + 0.9))),
@@ -468,20 +499,191 @@ class Studio:
         n_one = sum(1 for v in measured.values() if v["hasMaster"])
         self.log(f"[stage 1] {res['chaptersCount']} chapter(s); {n_one}/{len(measured)} beats sliced from the one take; "
                  f"{len(over)} over {MAX_SINGLE_SHOT_VOICE_SEC}s")
+        return over
+
+    def stage1_voices(self):
+        """StageStoryBeats.handleOneTakeSession ("Record One-Take Session"). A failed session puts the beats back as
+        they were (and is raised here, where Paperwing shows it); a failed split marks only that beat."""
+        active = [s for s in self.p["scenes"] if s["narrationText"].strip()]
+        if not active:
+            return
+        try:
+            over = self._one_take(active)
+        except BaseException:
+            for s in self.p["scenes"]:
+                if s.get("narrationStatus") == "generating":
+                    s["narrationStatus"] = "ready" if s.get("narrationAudio") else "idle"
+            self.save()
+            raise
         for s, d in over:
             self.stage1_auto_split(s, d, 0)
 
+    # ----------------------------------------------------------------- Auto Produce (autoPipelineRunner.ts)
+
+    def auto_narration(self, fresh: bool):
+        """Step 2: One-Take voiceover, then every beat over 13.8 s split and re-voiced (autoPipelineRunner.ts:686-969).
+        Nothing here is caught: a failed session, split or sub-beat voice ends the run, as it ends Paperwing's."""
+        p = self.p
+        active = [s for s in p["scenes"] if (s.get("narrationText") or "").strip()]
+        if not active:
+            self.log("[stage 1] no narration text found")
+            return
+        if not fresh and all(is_scene_voice_fresh(p, s) for s in active):
+            self.log(f"[stage 1] all {len(active)} voiceovers already locked")
+            return
+        for s, d in self._one_take(active):
+            self._auto_split_over_length_beat(s, d, 0)
+
+    def _auto_split_over_length_beat(self, scene: dict, measured: float, depth: int = 0):
+        """splitOverLengthBeat (autoPipelineRunner.ts:817-948)."""
+        p = self.p
+        parts = max(2, min(6, math.ceil(measured / 10)))
+        self.log(f"  beat \"{scene['title']}\" measured {measured:.1f}s — auto-splitting into {parts} shots")
+        beats = self._split_beats(scene, parts)
+        if not isinstance(beats, list) or not beats:
+            return  # the long beat stays as recorded
+        subs = self._sub_scenes(beats, scene, "auto")
+        self.replace_scene(scene["id"], subs)
+        for sub in subs:
+            guide = self._guide(sub)
+            res = P.generate_scene_narration(self.ai, sub["narrationText"], p["language"], p["voiceName"],
+                                             sub.get("musicMood"), guide or None)
+            d = measure_audio_duration(res["audioDataUrl"])
+            self.update_scene(sub["id"], {
+                "narrationAudio": self.media(res["audioDataUrl"], self.audio_name(f"voice-{sub['id']}")),
+                "narrationDurationSec": d, "recordedNarrationText": sub["narrationText"],
+                "recordedPronunciationGuide": guide, "oneTakeTrackId": None, "oneTakeStartSec": None,
+                "oneTakeEndSec": None, "durationSec": max(3, min(15, math.ceil(d + 1.0))), "narrationStatus": "ready",
+                "narrationError": None})
+            self.log(f"  voice {sub['title']}: {d:.1f}s")
+            if d > MAX_SINGLE_SHOT_VOICE_SEC and depth < 2:
+                updated = self.scene(sub["id"])
+                if updated:
+                    self._auto_split_over_length_beat(dict(updated), d, depth + 1)
+
+    def auto_cast_sheets(self, fresh: bool):
+        """Step 3 (autoPipelineRunner.ts:976-1152): the missing sheets (all of them in a fresh rebuild), each anchored
+        on the first ready sheet's paper craft (in a fresh rebuild, the first sheet drawn now); with no cast, the one
+        project sheet. A failed sheet is marked and the run goes on."""
+        p = self.p
+        chars = copy.deepcopy(self.characters())
+        if chars:
+            targets = chars if fresh else [c for c in chars if not c.get("referenceSheetImage")]
+            self.log(f"[stage 2] cast sheets: {len(targets)} to draw of {len(chars)}")
+            anchor = None if fresh else next((c["referenceSheetImage"] for c in chars if c.get("referenceSheetImage")),
+                                             None)
+            for c in targets:
+                got = self._sheet(c, anchor, mirror=False)
+                if got and not anchor:
+                    anchor = got
+            return
+        if not fresh and p.get("referenceSheetImage"):
+            return
+        self._legacy_sheet()
+
+    def auto_keyframes(self, fresh: bool):
+        """Step 4 (autoPipelineRunner.ts:1159-1337): every beat without a keyframe (all in a fresh rebuild), from the
+        cast as it stands, without drawing any sheet: a character whose sheet failed is described in words only."""
+        p = self.p
+        targets = list(p["scenes"]) if fresh else [s for s in p["scenes"] if not s.get("keyframeImage")]
+        self.log(f"[stage 3] keyframes: {len(targets)} to draw of {len(p['scenes'])}")
+        if not targets:
+            return
+        chars = copy.deepcopy(self.characters())
+        cover_ok = bool(p.get("isPilot") and not p.get("groundingTrace") and p.get("coverImage"))
+        legacy_ref = p.get("referenceSheetImage") or (p.get("coverImage") if cover_ok else None)
+        for t in targets:
+            scene = self.scene(t["id"]) or t
+            prev = self._previous_keyframe(p["scenes"], scene, bool(chars))
+            tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
+            self._draw_keyframe(scene, cast=bool(chars), refs=self._refs(tagged, chars), prev=prev,
+                                legacy_ref=legacy_ref, cover=True)
+
+    def auto_clips(self, fresh: bool):
+        """Step 5 (autoPipelineRunner.ts:1344-1481): one clip request per beat that has a keyframe and no current clip
+        (all of them in a fresh rebuild), in 'auto' length. It never voices, splits or draws."""
+        p = self.p
+        animatable = [s for s in p["scenes"] if s.get("keyframeImage")]
+        targets = animatable if fresh else [s for s in animatable if not is_scene_video_fresh(s)]
+        est = sum(compute_target_video_duration_sec(s, "auto", p["language"]) for s in targets)
+        self.log(f"[stage 4] AI clips: {len(targets)} to render, about {est}s of video (~${est * 0.0695:.2f})"
+                 + ("" if animatable else "; no keyframes available to animate"))
+        chars = copy.deepcopy(self.characters())
+        for t in targets:
+            scene = self.scene(t["id"]) or t
+            if not scene.get("keyframeImage"):
+                continue
+            self.render_single_shot_video(scene, scene["keyframeImage"], scene.get("narrationDurationSec"),
+                                          duration_mode="auto", characters=chars)
+
+    def auto_music(self, fresh: bool):
+        """Step 6 (autoPipelineRunner.ts:1488-1588): a cue per active mood without one (all in a fresh rebuild). A
+        new cue becomes the project's musicAudio when it is heroic-warm or there is none yet."""
+        p = self.p
+        moods = get_active_project_moods(p)
+        targets = moods if fresh else [m for m in moods if not get_mood_cue_track(p, m).get("audio")]
+        self.log(f"[stage 5] mood cues: {', '.join(targets) or 'none missing'}")
+        for mood in targets:
+            track = get_mood_cue_track(p, mood)
+            if mood == "heroic-warm":
+                p["musicStatus"] = "generating"
+            cues = p.setdefault("musicCues", {})
+            cues[mood] = _defined({**get_mood_cue_track(p, mood), "status": "generating", "error": None})
+            self.save()
+            try:
+                res = P.generate_acoustic_music(self.ai, track["prompt"], mood)
+            except Exception as e:
+                if isinstance(e, StopRun):
+                    raise
+                cues[mood] = _defined({**get_mood_cue_track(p, mood), "status": "error", "error": str(e)})
+                self.save()
+                self.log(f"  cue {mood} failed: {e}")
+                continue
+            audio = self.media(res["audioDataUrl"], f"music-{mood}")
+            prompt = get_mood_cue_track(p, mood)["prompt"]
+            if mood == "heroic-warm" or not p.get("musicAudio"):
+                p["musicAudio"] = audio
+                p["musicStatus"] = "ready"
+            p.pop("musicError", None)
+            cues[mood] = {"prompt": prompt, "audio": audio, "status": "ready"}
+            self.save()
+            self.log(f"  cue {mood}")
+
+    def cleanup_generating_flags(self):
+        """cleanupGeneratingFlags (autoPipelineRunner.ts:370-422), when a run stops or fails part-way."""
+        p = self.p
+
+        def settle(status, has):
+            return ("ready" if has else "idle") if status == "generating" else status
+        if p.get("referenceSheetStatus") == "generating":
+            p["referenceSheetStatus"] = settle("generating", p.get("referenceSheetImage"))
+        if p.get("musicStatus") == "generating":
+            p["musicStatus"] = settle("generating", p.get("musicAudio"))
+        for track in (p.get("musicCues") or {}).values():
+            if track and track.get("status") == "generating":
+                track["status"] = settle("generating", track.get("audio"))
+        for c in self.characters():
+            if c.get("referenceSheetStatus") == "generating":
+                c["referenceSheetStatus"] = settle("generating", c.get("referenceSheetImage"))
+        for s in p["scenes"]:
+            for status, asset in (("narrationStatus", "narrationAudio"), ("keyframeStatus", "keyframeImage"),
+                                  ("videoStatus", "videoClipUrl")):
+                if s.get(status) == "generating":
+                    s[status] = settle("generating", s.get(asset))
+        self.save()
+
     # ----------------------------------------------------------------- Stage 2
 
-    def _sheet(self, char: dict, anchor: str | None) -> str | None:
-        self.update_character(char["id"], {"referenceSheetStatus": "generating", "referenceSheetError": None})
+    def _sheet(self, char: dict, anchor: str | None, mirror: bool = True) -> str | None:
+        """requestStyleSheet for one character, with its status updates."""
+        self.update_character(char["id"], {"referenceSheetStatus": "generating", "referenceSheetError": None}, mirror)
         try:
             res = P.generate_style_sheet(self.ai, self.p["title"], self.p["styleProfile"], self.p["imageQuality"],
                                          {k: char[k] for k in ("id", "name", "role", "description")}, self.path(anchor))
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
-            self.update_character(char["id"], {"referenceSheetStatus": "error", "referenceSheetError": str(e)})
+            self.update_character(char["id"], {"referenceSheetStatus": "error", "referenceSheetError": str(e)}, mirror)
             self.log(f"  sheet failed for {char['name']}: {e}")
             return None
         rel = self.media(res["imageDataUrl"], f"sheet-{char['id']}")
@@ -490,25 +692,54 @@ class Studio:
         self.log(f"  sheet {char['id']}{' (anchored)' if anchor else ''}")
         return rel
 
+    def _legacy_sheet(self) -> str | None:
+        """The one project reference sheet for a story with no cast list (StageStyleBible
+        .handleGenerateLegacyReferenceSheet, StageKeyframes' batch, Auto Produce step 3). A failure is marked, not
+        raised: keyframes go on without a reference."""
+        p = self.p
+        self.log("[stage 2] master reference sheet")
+        p["referenceSheetStatus"] = "generating"
+        p.pop("referenceSheetError", None)
+        self.save()
+        try:
+            res = P.generate_style_sheet(self.ai, p["title"], p["styleProfile"], p["imageQuality"])
+        except Exception as e:
+            if isinstance(e, StopRun):
+                raise
+            p["referenceSheetStatus"] = "error"
+            p["referenceSheetError"] = str(e)
+            self.save()
+            self.log(f"  reference sheet failed: {e}")
+            return None
+        p["referenceSheetImage"] = self.media(res["imageDataUrl"], "sheet-master")
+        p["referenceSheetStatus"] = "ready"
+        p.pop("referenceSheetError", None)
+        self.save()
+        return p["referenceSheetImage"]
+
     def stage2_cast_sheets(self, only_missing: bool = True):
-        """StageStyleBible.handleBatchGenerateCastSheets, or the master sheet when the story has no cast list."""
-        chars = self.characters()
-        if not chars:
+        """StageStyleBible.handleBatchGenerateCastSheets ("Generate missing" / "Regenerate all"), or the master sheet
+        when the story has no cast list. Each sheet is anchored on the first sheet that existed when the batch began
+        (or, for that sheet's own character, on another character's), else on the first one drawn now."""
+        stale = copy.deepcopy(self.characters())
+        if not stale:
             if not only_missing or not self.p.get("referenceSheetImage"):
-                self.log("[stage 2] master reference sheet")
-                res = P.generate_style_sheet(self.ai, self.p["title"], self.p["styleProfile"], self.p["imageQuality"])
-                self.p["referenceSheetImage"] = self.media(res["imageDataUrl"], "sheet-master")
-                self.p["referenceSheetStatus"] = "ready"
-                self.save()
+                self._legacy_sheet()
             return
-        targets = [c for c in chars if not c.get("referenceSheetImage")] if only_missing else chars
-        self.log(f"[stage 2] cast sheets: {len(targets)} to draw of {len(chars)}")
-        anchor = (next((c.get("referenceSheetImage") for c in chars if c.get("referenceSheetImage")), None)
-                  if only_missing else None)
+        targets = [c for c in stale if not c.get("referenceSheetImage")] if only_missing else stale
+        self.log(f"[stage 2] cast sheets: {len(targets)} to draw of {len(stale)}")
+        # Paperwing holds the sheets it started with in memory; "Regenerate all" redraws files they live in
+        held = {} if only_missing else {c["referenceSheetImage"]: self.data_url(c["referenceSheetImage"])
+                                         for c in stale if c.get("referenceSheetImage")}
+        craft = next((c["referenceSheetImage"] for c in stale if c.get("referenceSheetImage")), None)
         for c in targets:
-            got = self._sheet(c, anchor if anchor and anchor != c.get("referenceSheetImage") else None)
-            if got and not anchor:
-                anchor = got
+            anchor = craft if craft and craft != c.get("referenceSheetImage") else None
+            if anchor is None:  # handleGenerateCharacterSheet: styleAnchorOverride ?? another character's sheet
+                anchor = next((o["referenceSheetImage"] for o in stale
+                               if o["id"] != c["id"] and o.get("referenceSheetImage")), None)
+            got = self._sheet(c, held.get(anchor) or anchor)
+            if got and not craft:
+                craft = got
 
     # ----------------------------------------------------------------- Stage 3
 
@@ -528,64 +759,67 @@ class Studio:
                 anchor = anchor or got
         return sheets
 
-    def _prev_shared_cast_keyframe(self, sid: str, tagged: list[str]) -> str | None:
-        if not tagged:
-            return None
-        idx = next(i for i, s in enumerate(self.p["scenes"]) if s["id"] == sid)
-        for i in range(idx - 1, -1, -1):
-            cand = self.p["scenes"][i]
-            if not cand.get("keyframeImage"):
-                continue
-            if any(x in tagged for x in cand.get("characterIds") or []):
-                return cand["keyframeImage"]
-        return None
-
-    def _prev_legacy_keyframe(self, sid: str, mode: str) -> str | None:
-        idx = next(i for i, s in enumerate(self.p["scenes"]) if s["id"] == sid)
+    @staticmethod
+    def _previous_keyframe(scenes: list[dict], scene: dict, has_cast: bool) -> str | None:
+        """The earlier keyframe Paperwing sends with a beat's keyframe request, looked up in `scenes`: with a cast,
+        the latest one sharing a tagged character; without, for a style-only beat the beat just before if it is
+        style-only too, else the latest non-style-only one (autoPipelineRunner.ts:1211-1249,
+        StageKeyframes.findPreviousSharedCastKeyframe / findPreviousLegacyMatchingKeyframe,
+        StageMotionAudio.ensureSceneKeyframe 96-133). A beat missing from `scenes` gets none."""
+        idx = next((i for i, s in enumerate(scenes) if s["id"] == scene["id"]), -1)
         if idx <= 0:
             return None
-        if mode == "style-only":
-            prev = self.p["scenes"][idx - 1]
+        if has_cast:
+            tagged = set(scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else [])
+            if not tagged:
+                return None
+            for i in range(idx - 1, -1, -1):
+                cand = scenes[i]
+                ids = cand.get("characterIds") if isinstance(cand.get("characterIds"), list) else []
+                if cand.get("keyframeImage") and any(x in tagged for x in ids):
+                    return cand["keyframeImage"]
+            return None
+        if scene.get("referenceMode") == "style-only":
+            prev = scenes[idx - 1]
             if prev.get("keyframeImage") and (prev.get("referenceMode") == "style-only"
                                               or prev.get("lastResolvedReferenceMode") == "style-only"):
                 return prev["keyframeImage"]
             return None
         for i in range(idx - 1, -1, -1):
-            s = self.p["scenes"][i]
+            s = scenes[i]
             if s.get("keyframeImage") and s.get("referenceMode") != "style-only" \
                     and s.get("lastResolvedReferenceMode") != "style-only":
                 return s["keyframeImage"]
         return None
 
-    def keyframe(self, scene: dict, sheets: dict | None = None, prev_override: str | None = None,
-                 legacy_ref: str | None = None) -> str | None:
-        """StageKeyframes.generateSingleKeyframe (and StageMotionAudio.ensureSceneKeyframe's request)."""
+    def _refs(self, tagged: list[str], characters: list[dict], sheets: dict | None = None) -> list[dict]:
+        refs = []
+        for cid in tagged:
+            c = next((c for c in characters if c["id"] == cid), None)
+            if c:
+                refs.append({"id": c["id"], "name": c["name"], "description": c["description"],
+                             "image": self.path((sheets or {}).get(c["id"]) or c.get("referenceSheetImage"))})
+        return refs
+
+    def _draw_keyframe(self, scene: dict, cast: bool, refs: list[dict] | None = None, prev: str | None = None,
+                       legacy_ref: str | None = None, cover: bool = False) -> str | None:
+        """requestSceneKeyframe and its write-back (shared by StageKeyframes.generateSingleKeyframe,
+        StageMotionAudio.ensureSceneKeyframe and Auto Produce, which also makes the first keyframe the cover)."""
         p = self.p
         self.update_scene(scene["id"], {"keyframeStatus": "generating", "keyframeError": None})
         try:
-            if self.characters():
-                tagged = scene.get("characterIds") or []
-                if sheets is None and tagged:
-                    sheets = self._ensure_cast_sheets(tagged)
-                refs = []
-                for cid in tagged:
-                    c = next((c for c in self.characters() if c["id"] == cid), None)
-                    if c:
-                        refs.append({"id": c["id"], "name": c["name"], "description": c["description"],
-                                     "image": self.path((sheets or {}).get(c["id"]) or c.get("referenceSheetImage"))})
-                prev = prev_override if prev_override is not None else self._prev_shared_cast_keyframe(scene["id"], tagged)
+            if cast:
+                tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
                 res = P.generate_scene_keyframe(self.ai, p["title"], scene["title"], scene["visualPrompt"],
                                                 scene["backgroundTone"], p["styleProfile"], p["imageQuality"],
-                                                use_cast_mode=True, character_references=refs,
+                                                use_cast_mode=True, character_references=refs or [],
                                                 previous_keyframe_image=self.path(prev),
                                                 reference_mode="full" if tagged else "style-only")
             else:
                 mode = scene.get("referenceMode") if scene.get("referenceMode") in ("full", "style-only") else "auto"
-                ref = legacy_ref or self._legacy_reference()
-                prev = prev_override if prev_override is not None else self._prev_legacy_keyframe(scene["id"], mode)
                 res = P.generate_scene_keyframe(self.ai, p["title"], scene["title"], scene["visualPrompt"],
                                                 scene["backgroundTone"], p["styleProfile"], p["imageQuality"],
-                                                reference_sheet_image=None if mode == "style-only" else self.path(ref),
+                                                reference_sheet_image=None if mode == "style-only" else self.path(legacy_ref),
                                                 previous_keyframe_image=self.path(prev), reference_mode=mode)
         except Exception as e:
             if isinstance(e, StopRun):
@@ -594,11 +828,30 @@ class Studio:
             self.log(f"  keyframe failed for {scene['title']}: {e}")
             return None
         rel = self.media(res["imageDataUrl"], f"keyframe-{scene['id']}")
+        if cover and not p.get("coverImage"):
+            p["coverImage"] = rel
         self.update_scene(scene["id"], {"keyframeImage": rel, "lastResolvedReferenceMode": res["resolvedReferenceMode"],
                                         "keyframeStatus": "ready", "keyframeError": None})
-        self.log(f"  keyframe {scene['index']:>2} [{', '.join(scene.get('characterIds') or []) or 'scenery'}]"
+        self.log(f"  keyframe {scene.get('index', 0):>2} [{', '.join(scene.get('characterIds') or []) or 'scenery'}]"
                  f"{' + previous frame' if prev else ''}  {scene['title']}")
         return rel
+
+    def keyframe(self, scene: dict, sheets: dict | None = None, prev_override: str | None = None,
+                 legacy_ref: str | None = None, lookup: list[dict] | None = None) -> str | None:
+        """StageKeyframes.generateSingleKeyframe ("Generate" on one beat): draws the tagged characters' missing
+        sheets first. prev_override None means "look it up" (in `lookup`, the scenes as the batch saw them; default
+        the current ones)."""
+        if self.characters():
+            tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
+            if sheets is None and tagged:
+                sheets = self._ensure_cast_sheets(tagged)
+            prev = prev_override if prev_override is not None else \
+                self._previous_keyframe(lookup or self.p["scenes"], scene, True)
+            return self._draw_keyframe(scene, True, self._refs(tagged, self.characters(), sheets), prev or None)
+        prev = prev_override if prev_override is not None else \
+            self._previous_keyframe(lookup or self.p["scenes"], scene, False)
+        return self._draw_keyframe(scene, False, prev=prev or None,
+                                   legacy_ref=legacy_ref if legacy_ref is not None else self._legacy_reference())
 
     def _legacy_reference(self) -> str | None:
         p = self.p
@@ -606,8 +859,8 @@ class Studio:
         return p.get("referenceSheetImage") or (p.get("coverImage") if cover_ok else None)
 
     def stage3_keyframes(self, only_missing: bool = True):
-        """StageKeyframes.handleBatchGenerate."""
-        scenes = list(self.p["scenes"])
+        """StageKeyframes.handleBatchGenerate ("Generate Missing" / "Regenerate all")."""
+        scenes = [dict(s) for s in self.p["scenes"]]  # the batch's view of the project
         targets = [s for s in scenes if not s.get("keyframeImage")] if only_missing else scenes
         self.log(f"[stage 3] keyframes: {len(targets)} to draw of {len(scenes)}")
         if not targets:
@@ -618,14 +871,11 @@ class Studio:
             for s in scenes:
                 if only_missing and s.get("keyframeImage"):
                     continue
-                self.keyframe(self.scene(s["id"]), sheets)
+                self.keyframe(self.scene(s["id"]) or s, sheets)
             return
         ref = self._legacy_reference()
         if not ref:
-            res = P.generate_style_sheet(self.ai, self.p["title"], self.p["styleProfile"], self.p["imageQuality"])
-            ref = self.p["referenceSheetImage"] = self.media(res["imageDataUrl"], "sheet-master")
-            self.p["referenceSheetStatus"] = "ready"
-            self.save()
+            ref = self._legacy_sheet()
         last_full = last_style = None
         for s in scenes:
             mode = s.get("referenceMode") if s.get("referenceMode") in ("full", "style-only") else "auto"
@@ -635,8 +885,10 @@ class Studio:
                 else:
                     last_full, last_style = s["keyframeImage"], None
                 continue
-            got = self.keyframe(s, prev_override=(last_style if mode == "style-only" else last_full) or "",
-                                legacy_ref=ref)
+            running = last_style if mode == "style-only" else last_full
+            # no running keyframe: generateSingleKeyframe looks one up in the project as the batch began
+            prev = running if running is not None else self._previous_keyframe(scenes, s, False)
+            got = self.keyframe(s, prev_override=prev or "", legacy_ref=ref)
             if got:
                 if self.scene(s["id"]).get("lastResolvedReferenceMode") == "style-only":
                     last_style = got
@@ -645,39 +897,33 @@ class Studio:
 
     # ----------------------------------------------------------------- Stage 4
 
-    def _ensure_keyframe(self, scene: dict, prev_override: str | None = None) -> str | None:
-        """StageMotionAudio.ensureSceneKeyframe."""
+    def _ensure_keyframe(self, scene: dict, prev_override: str | None = None,
+                         lookup: list[dict] | None = None) -> str | None:
+        """StageMotionAudio.ensureSceneKeyframe: draws nothing but the keyframe (no sheets). Without an override it
+        looks the previous keyframe up in `lookup`, the project as the button press saw it, where a sub-beat made
+        since is not found."""
         if scene.get("keyframeImage"):
             return scene["keyframeImage"]
-        tagged = scene.get("characterIds") or []
-        prev = prev_override
-        if not prev:
-            if self.characters():
-                prev = self._prev_shared_cast_keyframe(scene["id"], tagged)
-            else:
-                prev = self._prev_legacy_keyframe(scene["id"], scene.get("referenceMode") or "auto")
-        sheets = {c["id"]: c.get("referenceSheetImage") for c in self.characters()}
-        return self.keyframe(scene, sheets=sheets, prev_override=prev or "")
+        chars = self.characters()
+        prev = prev_override or self._previous_keyframe(lookup if lookup is not None else self.p["scenes"], scene,
+                                                        bool(chars))
+        tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
+        return self._draw_keyframe(scene, bool(chars), refs=self._refs(tagged, chars), prev=prev,
+                                   legacy_ref=self._legacy_reference())
 
-    def _character_refs(self, scene: dict) -> list[dict]:
-        refs = []
-        for cid in scene.get("characterIds") or []:
-            c = next((c for c in self.characters() if c["id"] == cid), None)
-            if c:
-                refs.append({"id": c["id"], "name": c["name"], "description": c["description"],
-                             "image": self.path(c.get("referenceSheetImage"))})
-        return refs
-
-    def render_single_shot_video(self, scene: dict, keyframe: str, measured_voice: float | None):
-        """StageMotionAudio.renderSingleShotVideo."""
+    def render_single_shot_video(self, scene: dict, keyframe: str, measured_voice: float | None,
+                                 duration_mode: str | None = None, characters: list[dict] | None = None):
+        """StageMotionAudio.renderSingleShotVideo (the project's clip-length mode) and Auto Produce's clip request
+        (duration_mode="auto")."""
         p = self.p
+        mode = duration_mode or p.get("videoClipDuration") or "auto"
         target = compute_target_video_duration_sec({"durationSec": scene.get("durationSec"),
                                                     "narrationDurationSec": measured_voice,
-                                                    "narrationText": scene["narrationText"]},
-                                                   p.get("videoClipDuration") or "auto", p["language"])
-        refs = self._character_refs(scene)
+                                                    "narrationText": scene["narrationText"]}, mode, p["language"])
+        tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
+        refs = self._refs(tagged, characters if characters is not None else self.characters())
         self.update_scene(scene["id"], {"videoStatus": "generating", "videoError": None})
-        self.log(f"  video {scene['index']:>2} {target:>2}s  {scene['title']}")
+        self.log(f"  video {scene.get('index', 0):>2} {target:>2}s  {scene['title']}")
         try:
             res = P.generate_scene_video(self.ai, self.path(keyframe), scene["motionPrompt"], target, p["styleProfile"],
                                          visual_prompt=scene["visualPrompt"], narration_text=scene["narrationText"],
@@ -696,7 +942,8 @@ class Studio:
                                         "videoInteractionId": res.get("interactionId"), "motionMode": "ai-video",
                                         "videoStatus": "ready", "videoError": None})
 
-    def stage4_voice_for_scene(self, scene: dict, also_render_video: bool = False) -> dict:
+    def stage4_voice_for_scene(self, scene: dict, also_render_video: bool = False,
+                               lookup: list[dict] | None = None) -> dict:
         """StageMotionAudio.generateVoiceForScene."""
         if not scene["narrationText"].strip():
             return {"split": False, "duration": None}
@@ -712,29 +959,35 @@ class Studio:
             return {"split": False, "duration": None}
         duration = measure_audio_duration(res["audioDataUrl"])
         if duration > MAX_SINGLE_SHOT_VOICE_SEC:
-            self.stage4_auto_split(scene, duration, also_render_video or bool(scene.get("videoClipUrl")))
+            taken = {**scene, "narrationAudio": res["audioDataUrl"], "narrationDurationSec": duration,
+                     "recordedNarrationText": scene["narrationText"], "recordedPronunciationGuide": guide}
+            self.stage4_auto_split(taken, duration, also_render_video or bool(scene.get("videoClipUrl")), lookup=lookup)
             return {"split": True, "duration": duration}
-        self.update_scene(scene["id"], {"narrationAudio": self.media(res["audioDataUrl"], f"voice-{scene['id']}"),
-                                        "narrationDurationSec": duration, "recordedNarrationText": scene["narrationText"],
-                                        "recordedPronunciationGuide": guide, "oneTakeTrackId": None,
-                                        "oneTakeStartSec": None, "oneTakeEndSec": None, "narrationStatus": "ready",
-                                        "narrationError": None})
+        self.update_scene(scene["id"], {
+            "narrationAudio": self.media(res["audioDataUrl"], self.audio_name(f"voice-{scene['id']}")),
+            "narrationDurationSec": duration, "recordedNarrationText": scene["narrationText"],
+            "recordedPronunciationGuide": guide, "oneTakeTrackId": None, "oneTakeStartSec": None, "oneTakeEndSec": None,
+            "narrationStatus": "ready", "narrationError": None})
         return {"split": False, "duration": duration}
 
-    def stage4_auto_split(self, scene: dict, measured: float, also_render_video: bool, depth: int = 0):
-        """StageMotionAudio.autoSplitAndProduceSubBeats."""
+    def stage4_auto_split(self, scene: dict, measured: float, also_render_video: bool, depth: int = 0,
+                          lookup: list[dict] | None = None):
+        """StageMotionAudio.autoSplitAndProduceSubBeats: split, then voice, draw and (when animating) clip each
+        sub-beat; one more split level at most."""
         parts = max(2, min(6, math.ceil(measured / 10)))
         self.log(f"  beat {scene['index']} voiceover {measured:.1f}s (>15s) — auto-splitting into {parts} beats")
+        self.update_scene(scene["id"], {"narrationStatus": "generating", "narrationError": None, "videoError": None,
+                                        **({"videoStatus": "generating"} if also_render_video else {})})
         try:
             beats = self._split_beats(scene, parts)
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
-            self.update_scene(scene["id"], {"videoError": str(e)})
+            self.update_scene(scene["id"], {"narrationStatus": "ready" if scene.get("narrationAudio") else "error",
+                                            "videoStatus": "ready" if scene.get("videoClipUrl") else "idle",
+                                            "videoError": str(e)})
             return
-        subs = self._new_scenes_from_beats(beats, scene, "auto", 8, {
-            "keyframeStatus": "generating", "videoStatus": "generating" if also_render_video else "idle",
-            "narrationStatus": "generating"})
+        subs = self._sub_scenes(beats, scene, "motion", also_render_video)
         self.replace_scene(scene["id"], subs)
         last_kf = None
         for sub in subs:
@@ -744,62 +997,69 @@ class Studio:
                 res = P.generate_scene_narration(self.ai, sub["narrationText"], self.p["language"], self.p["voiceName"],
                                                  sub.get("musicMood"), guide or None)
                 voice_sec = measure_audio_duration(res["audioDataUrl"])
-                self.update_scene(sub["id"], {"narrationAudio": self.media(res["audioDataUrl"], f"voice-{sub['id']}"),
-                                              "narrationDurationSec": voice_sec, "recordedNarrationText": sub["narrationText"],
-                                              "recordedPronunciationGuide": guide, "narrationStatus": "ready"})
+                self.update_scene(sub["id"], {
+                    "narrationAudio": self.media(res["audioDataUrl"], self.audio_name(f"voice-{sub['id']}")),
+                    "narrationDurationSec": voice_sec, "recordedNarrationText": sub["narrationText"],
+                    "recordedPronunciationGuide": guide, "oneTakeTrackId": None, "oneTakeStartSec": None,
+                    "oneTakeEndSec": None, "narrationStatus": "ready", "narrationError": None})
                 if voice_sec > MAX_SINGLE_SHOT_VOICE_SEC and depth < 1:
-                    self.stage4_auto_split(self.scene(sub["id"]), voice_sec, also_render_video, depth + 1)
+                    self.stage4_auto_split({**sub, "narrationAudio": res["audioDataUrl"], "narrationStatus": "ready",
+                                            "narrationDurationSec": voice_sec,
+                                            "recordedNarrationText": sub["narrationText"],
+                                            "recordedPronunciationGuide": guide},
+                                           voice_sec, also_render_video, depth + 1, lookup)
                     continue
             except Exception as e:
                 if isinstance(e, StopRun):
                     raise
                 self.update_scene(sub["id"], {"narrationStatus": "error", "narrationError": str(e)})
-            kf = self._ensure_keyframe(self.scene(sub["id"]), last_kf)
+            kf = self._ensure_keyframe(sub, last_kf, lookup)
             if kf and sub.get("referenceMode") != "style-only":
                 last_kf = kf
             if also_render_video and kf:
-                self.render_single_shot_video(self.scene(sub["id"]), kf, voice_sec)
+                self.render_single_shot_video(sub, kf, voice_sec)
             elif also_render_video:
                 self.update_scene(sub["id"], {"videoStatus": "error",
                                               "videoError": "Keyframe illustration failed before video render."})
 
-    def render_video_for_scene(self, scene: dict):
-        """StageMotionAudio.renderVideoForScene."""
+    def render_video_for_scene(self, scene: dict, lookup: list[dict] | None = None):
+        """StageMotionAudio.renderVideoForScene ("Render clip" on one beat): in 'auto' length mode it records a
+        missing or stale voice first, splits an over-long beat, and draws a missing keyframe."""
+        if lookup is None:
+            lookup = [dict(s) for s in self.p["scenes"]]
         measured = scene.get("narrationDurationSec")
         needs_voice = ((self.p.get("videoClipDuration") or "auto") == "auto" and scene["narrationText"].strip()
                        and (not scene.get("narrationAudio") or not scene.get("narrationDurationSec")
                             or (scene.get("recordedNarrationText") is not None
                                 and scene["recordedNarrationText"] != scene["narrationText"])))
         if needs_voice:
-            r = self.stage4_voice_for_scene(scene, True)
+            r = self.stage4_voice_for_scene(scene, True, lookup)
             if r["split"]:
                 return
             if r["duration"] is not None:
                 measured = r["duration"]
         elif measured and measured > MAX_SINGLE_SHOT_VOICE_SEC:
-            self.stage4_auto_split(scene, measured, True)
+            self.stage4_auto_split(scene, measured, True, lookup=lookup)
             return
-        kf = self._ensure_keyframe(self.scene(scene["id"]))
+        kf = self._ensure_keyframe(scene, None, lookup)
         if not kf:
             return
-        self.render_single_shot_video(self.scene(scene["id"]), kf, measured)
+        self.render_single_shot_video(scene, kf, measured)
 
-    def stage4_videos(self, only_stale: bool = True):
-        """StageMotionAudio.handleBatchVideos; Auto Produce re-renders clips whose narration changed since (or all of
-        them in a fresh rebuild)."""
-        targets = [dict(s) for s in self.p["scenes"] if not only_stale or not is_scene_video_fresh(s)]
+    def stage4_videos(self):
+        """StageMotionAudio.handleBatchVideos ("Render all AI clips"): every beat without a clip."""
+        lookup = [dict(s) for s in self.p["scenes"]]
+        targets = [s for s in lookup if not s.get("videoClipUrl")]
         est = sum(compute_target_video_duration_sec(s, self.p.get("videoClipDuration") or "auto", self.p["language"])
                   for s in targets)
         self.log(f"[stage 4] AI clips: {len(targets)} to render, about {est}s of video (~${est * 0.0695:.2f})")
         for s in targets:
-            if self.scene(s["id"]) is None:
-                continue
-            self.render_video_for_scene(s)
+            self.render_video_for_scene(s, lookup)
 
     # ----------------------------------------------------------------- Stage 5
 
     def stage5_music(self, only_missing: bool = True):
-        """StageScreeningRoom.handleBatchComposeMoodCues."""
+        """StageScreeningRoom.handleBatchComposeMoodCues ("Compose missing mood cues" / "Recompose all")."""
         moods = get_active_project_moods(self.p)
         targets = [m for m in moods if not get_mood_cue_track(self.p, m).get("audio")] if only_missing else moods
         self.log(f"[stage 5] mood cues: {', '.join(targets) or 'none missing'}")
@@ -807,31 +1067,115 @@ class Studio:
             track = get_mood_cue_track(self.p, mood)
             if not track["prompt"].strip():
                 continue
+            self._cue(mood, {"status": "generating", "error": None})
             try:
                 res = P.generate_acoustic_music(self.ai, track["prompt"], mood)
             except Exception as e:
                 if isinstance(e, StopRun):
+                    self._cue(mood, {"status": "ready" if track.get("audio") else "idle"})
                     raise
                 self._cue(mood, {"status": "error", "error": str(e)})
                 self.log(f"  cue {mood} failed: {e}")
-                if isinstance(e, GeminiError) and "budget" in str(e):
-                    raise
                 continue
             self._cue(mood, {"audio": self.media(res["audioDataUrl"], f"music-{mood}"), "status": "ready", "error": None})
             self.log(f"  cue {mood}")
 
     def _cue(self, mood: str, patch: dict):
-        """StageScreeningRoom.updateMoodCue."""
+        """StageScreeningRoom.updateMoodCue: the cue as getMoodCueTrack sees it (a derived prompt when none is stored),
+        patched; a heroic-warm cue also becomes the project's musicAudio."""
         cues = self.p.setdefault("musicCues", {})
-        track = get_mood_cue_track(self.p, mood)
-        nxt = {**(cues.get(mood) or {"prompt": track["prompt"], "status": "idle"}), **patch}
-        nxt = {k: v for k, v in nxt.items() if v is not None}
-        cues[mood] = nxt
+        cues[mood] = _defined({**get_mood_cue_track(self.p, mood), **patch})
         if mood == "heroic-warm" and patch.get("audio"):
             self.p["musicAudio"] = patch["audio"]
             self.p["musicStatus"] = "ready"
             self.p.pop("musicError", None)
         self.save()
+
+    # ----------------------------------------------------------------- audio locales (AudioLocaleSwitcher)
+
+    def switch_audio_locale(self, locale: str, default_voice: str | None = None):
+        """AudioLocaleSwitcher.handleSelectLocale: snapshot this locale's script and narration, bring up the other's.
+        The picture (sheets, keyframes, clips, scene lengths) is untouched."""
+        if locale not in ("en", "zh"):
+            raise ValueError("locale must be 'en' or 'zh'")
+        self.p = switch_project_audio_locale(self.p, locale, default_voice)
+        self.save()
+
+    def set_voice(self, voice: str):
+        """The switcher's voice menu: the active locale's narrator."""
+        self.p = snapshot_current_audio_locale({**self.p, "voiceName": voice})
+        self.save()
+
+    def record_one_take_dub(self):
+        """AudioLocaleSwitcher.handleRecordOneTakeDub ("Record One-Take dub"): one One-Take session of every beat in
+        the active locale. It keeps the picture locked: no beat is split and no scene length changes, so the clips
+        stay as they are (a beat's narration may run longer or shorter than its clip)."""
+        p = self.p
+        if not p["scenes"]:
+            return
+        loc = get_project_audio_locale(p)
+        self.log(f"[dub] One-Take {'English' if loc == 'en' else 'Mandarin Chinese'} dub ({p.get('voiceName')}), "
+                 f"{len(p['scenes'])} beats")
+        res = P.generate_one_take_story_narration(self.ai, [
+            {"id": s["id"], "title": s["title"], "narrationText": s.get("narrationText") or "",
+             "musicMood": s.get("musicMood"), "pronunciationNotes": s.get("pronunciationNotes")} for s in p["scenes"]],
+            loc, p.get("voiceName") or "Kore", (p.get("pronunciationGuide") or "").strip() or None)
+        segs = res.get("segments") or []
+        by_id = {seg["sceneId"]: seg for seg in segs}
+        durs = {}
+        for seg in segs:
+            if seg.get("durationSec") and seg["durationSec"] > 0:
+                durs[seg["sceneId"]] = seg["durationSec"]
+            elif seg.get("audioDataUrl"):
+                durs[seg["sceneId"]] = measure_audio_duration(seg["audioDataUrl"])
+        masters = {t["id"]: self.media(t["audioDataUrl"], self.audio_name(f"master-{t['id']}"))
+                   for t in res.get("masterTracks") or [] if t.get("audioDataUrl")}
+        p["activeAudioLocale"] = loc
+        p["language"] = loc
+        if masters:
+            p["masterNarrationTracks"] = masters
+        else:
+            p.pop("masterNarrationTracks", None)
+        for s in p["scenes"]:
+            seg = by_id.get(s["id"])
+            if not seg:
+                continue
+            dur = durs.get(s["id"], seg.get("durationSec"))
+            patch = {"narrationAudio": self.media(seg["audioDataUrl"], self.audio_name(f"voice-{s['id']}")),
+                     "narrationDurationSec": dur, "recordedNarrationText": s["narrationText"],
+                     "recordedPronunciationGuide": self._guide(s), "oneTakeTrackId": seg.get("masterTrackId"),
+                     "oneTakeStartSec": seg.get("masterStartSec"), "oneTakeEndSec": seg.get("masterEndSec"),
+                     "pauseAfterSec": seg.get("pauseAfterSec"), "narrationStatus": "ready", "narrationError": None}
+            for k, v in patch.items():
+                if v is None:
+                    s.pop(k, None)
+                else:
+                    s[k] = v
+        self.p = snapshot_current_audio_locale(p)
+        self.save()
+        self.log(f"[dub] {loc} locked ({len(segs)}/{len(p['scenes'])} beats); visuals untouched")
+
+    def dub(self, locale: str, voice: str | None = None, force: bool = False, restore: bool = True) -> bool:
+        """Port-only convenience: switch to `locale`, record its One-Take dub unless every beat already has a take of
+        its line (or `force`), and (with `restore`) switch back, so the project stays in the locale its picture was
+        made in and Auto Produce finds nothing to redo. -> True if a dub was recorded."""
+        base = get_project_audio_locale(self.p)
+        self.switch_audio_locale(locale)
+        try:
+            if voice and voice != self.p.get("voiceName"):
+                self.set_voice(voice)
+            if not force and is_locale_recorded(self.p):
+                self.log(f"[dub] {locale}: every beat already recorded")
+                return False
+            self.record_one_take_dub()
+            return True
+        finally:
+            if restore and base != locale:
+                self.switch_audio_locale(base)
+
+
+def _defined(d: dict) -> dict:
+    return {k: v for k, v in d.items() if v is not None}
 
 
 STAGES = ("storyboard", "voices", "sheets", "keyframes", "videos", "music")
@@ -863,40 +1207,52 @@ def is_scene_video_fresh(s: dict) -> bool:
     return s.get("videoRenderedNarrationText") is None or s["videoRenderedNarrationText"] == s["narrationText"]
 
 
+def resolve_auto_parameters(p: dict) -> dict:
+    """resolveAutoParameters (autoPipelineRunner.ts:89-103): Auto Produce always draws at 'high' quality and cuts
+    clips to the voice ('auto'); grounding is on unless the project says otherwise (`!== undefined`: a stored
+    null stays off)."""
+    return {"voiceName": p.get("voiceName") or ("Kore" if p.get("language") == "zh" else "Zephyr"),
+            "imageQuality": "high", "videoClipDuration": "auto",
+            "useSearchGrounding": p["useSearchGrounding"] if "useSearchGrounding" in p else True}
+
+
 def run(studio: Studio, stages=STAGES, mode: str = "smart-complete"):
     """Paperwing's Auto Produce, src/utils/autoPipelineRunner.ts @ 32bc637.
 
     mode "smart-complete" ("Complete Missing Steps") keeps every finished asset whose inputs are unchanged;
     "fresh-rebuild" ("Fresh rebuild") re-runs the Director on the manuscript, even for a pilot, and redraws, re-voices,
-    re-animates and re-scores everything."""
+    re-animates and re-scores everything. Each step is Auto Produce's own (Studio.auto_*), not the stage buttons'.
+    A failed sheet, keyframe, clip or cue is marked and the run goes on; any other failure (storyboard, One-Take,
+    a split or a split beat's voice) ends the run, raised here. Either way, and on a budget or time stop, nothing is
+    left marked "generating"."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
     fresh = mode == "fresh-rebuild"
-    p = studio.p
-    if p.get("useSearchGrounding") is None:  # resolveAutoParameters: grounding on unless the project says otherwise
-        p["useSearchGrounding"] = True
-        studio.save()
-    if "storyboard" in stages:
-        if fresh or not p["scenes"] or is_placeholder_custom_storyboard(p):
-            if not (p.get("sourceText") or "").strip():
-                raise P.GeminiError("Source Story Manuscript is empty. Paste a story first.")
-            studio.stage1_storyboard(auto_mode=mode)
-            p = studio.p
-            if fresh:  # a resumed run (manifest re-run) continues with "Complete Missing Steps"
-                p["autoProduce"] = {"mode": mode, "storyboardAt": now_ms()}
-                studio.save()
-        elif not p.get("characters"):
-            studio.stage1_extract_cast()
-    if "voices" in stages:
-        active = [s for s in p["scenes"] if (s.get("narrationText") or "").strip()]
-        if active and (fresh or not all(is_scene_voice_fresh(p, s) for s in active)):
-            studio.stage1_voices()
-    if "sheets" in stages:
-        studio.stage2_cast_sheets(only_missing=not fresh)
-    if "keyframes" in stages:
-        studio.stage3_keyframes(only_missing=not fresh)
-    if "videos" in stages:
-        studio.stage4_videos(only_stale=not fresh)
-    if "music" in stages:
-        studio.stage5_music(only_missing=not fresh)
+    studio.p.update(resolve_auto_parameters(studio.p))
+    studio.save()
+    try:
+        p = studio.p
+        if "storyboard" in stages:
+            if fresh or not p["scenes"] or is_placeholder_custom_storyboard(p):
+                if not (p.get("sourceText") or "").strip():
+                    raise P.GeminiError("Source Story Manuscript is empty. Paste a story first.")
+                studio.stage1_storyboard(auto_mode=mode)
+                if fresh:  # a resumed run (manifest re-run) continues with "Complete Missing Steps"
+                    studio.p["autoProduce"] = {"mode": mode, "storyboardAt": now_ms()}
+                    studio.save()
+            elif not p.get("characters"):
+                studio.stage1_extract_cast()
+        if "voices" in stages:
+            studio.auto_narration(fresh)
+        if "sheets" in stages:
+            studio.auto_cast_sheets(fresh)
+        if "keyframes" in stages:
+            studio.auto_keyframes(fresh)
+        if "videos" in stages:
+            studio.auto_clips(fresh)
+        if "music" in stages:
+            studio.auto_music(fresh)
+    except BaseException:
+        studio.cleanup_generating_flags()
+        raise
     studio.log(f"[done] spent ${studio.ai.ledger.total:.2f}")

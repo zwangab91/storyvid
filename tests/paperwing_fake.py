@@ -105,16 +105,24 @@ def _gen(parts, usage=None):
 
 
 class FakeGemini:
-    def __init__(self, long_first_beat=True):
+    """`fail(model, url, body)`, when given, picks calls to answer with an HTTP error instead (`fail_status`, default
+    500), so tests can follow Paperwing's failure paths."""
+
+    def __init__(self, long_first_beat=True, fail=None, fail_status=500):
         self.calls = []
         self.long_first_beat = long_first_beat
         self.n_img = 0
+        self.fail = fail
+        self.fail_status = fail_status
 
     # -------------------------------------------------------------- endpoints
     def post(self, url, headers=None, json=None, timeout=None, stream=False):
         body = json
         model = re.search(r"models/([^:]+):", url).group(1) if "models/" in url else body.get("model")
         self.calls.append((model, url, body))
+        if self.fail and self.fail(model, url, body):
+            return Resp({"error": {"code": self.fail_status, "status": "INTERNAL", "message": f"fake failure ({model})"}},
+                        status=self.fail_status)
         if url.endswith("/interactions"):
             dur = int(body["response_format"]["duration"].rstrip("s"))
             data = base64.b64encode(mp4(dur)).decode()

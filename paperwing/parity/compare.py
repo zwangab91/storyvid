@@ -25,7 +25,7 @@ from paperwing_fake import png, speech_wav  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--paperwing", required=True, help="a checkout of zwangab91/paperwing-studio")
-ap.add_argument("--project", required=True, help="a finished port project folder with at least 8 beats and a cast")
+ap.add_argument("--project", required=True, help="a finished port project folder with at least 9 beats and a cast (e.g. the Tortoise)")
 ap.add_argument("--work", default=os.path.expanduser("~/.cache/paperwing/parity"))
 cli = ap.parse_args()
 WORK = cli.work

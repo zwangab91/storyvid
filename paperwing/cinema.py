@@ -667,7 +667,8 @@ class Film:
                    "-map", "0:v", "-map", "1:a", "-c:v", "libvpx-vp9", "-b:v", "4500k", "-qmin", "4", "-qmax", "56", "-deadline", "good",
                    "-cpu-used", "4", "-row-mt", "1", "-pix_fmt", "yuv420p", "-c:a", "libopus", "-b:a", "128k",
                    "-shortest", out_webm]
-            if out_mp4:
+            if out_mp4:  # deliberate deviation: Paperwing transcodes its WebM (server.ts:400-470, libx264 veryfast
+                # crf 19 high@4.0, cfr 30, aac 48 kHz); the port encodes the same frames directly, at higher quality
                 cmd += ["-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                         "-shortest", out_mp4]

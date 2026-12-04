@@ -357,13 +357,17 @@ returns.
         ▼
  [export: Paperwing's Screening Room, drawn on Skia at exact 1/30 s steps, Web Audio graph mixed offline]
         ─► WebM (VP9 4.5 Mbps + Opus, as Paperwing exports) + H.264 MP4
+        ▼ (optional, manifest "dub")
+ [audio locale dub: the other language's One-Take over the same picture (TTS + alignment only)]
+        ─► master_<locale>.webm / .mp4
 ```
 
 | Module | Ports |
 |---|---|
 | `pipeline.py` | `server/geminiPipeline.ts`: prompts, schemas, request bodies, One-Take DSP (WAV parsing, silence valleys, slicing with fades) |
-| `genai.py` | the `@google/genai` calls over REST, plus a spend ledger with a budget and a time limit (`StopRun`) |
-| `studio.py` | the stage handlers, run as Paperwing's Auto Produce runs them (`src/utils/autoPipelineRunner.ts`), in either of its modes; `project.json` + `media/` files, saved after every step so a run resumes where it stopped |
+| `genai.py` | the `@google/genai` calls over REST (one attempt per call, as the SDK makes without `retryOptions`), plus a spend ledger with a budget and a time limit (`StopRun`) |
+| `studio.py` | the stage buttons' handlers (`Stage*.tsx`), Auto Produce's own steps (`src/utils/autoPipelineRunner.ts`, both modes) and the audio-locale switcher's dub (`AudioLocaleSwitcher.tsx`); `project.json` + `media/` files, saved after every step so a run resumes where it stopped |
+| `locales.py` | `src/utils/audioLocales.ts`: one picture, a script and narration per language (`audioLocales`, `activeAudioLocale`), archive refs |
 | `moods.py`, `measure.py` | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`, the estimates and media measuring in `apiClient.ts` |
 | `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` | `src/utils/cinemaEngine.ts`: a CanvasRenderingContext2D stand-in on Skia (HarfBuzz shaping, per-character font fallback, the web fonts the page loads with Chrome's weight matching and optical sizing), and Web Audio `AudioParam` automation rendered incrementally |
 | `manifest.py` | `"kind": "paperwing"` manifests for the "Generate assets" workflow (`paperwing/runs/`) |
@@ -377,6 +381,68 @@ with search grounding, and redraws, re-voices, re-animates and re-scores everyth
 the project records it (`autoProduce`), and a resumed run of the same manifest continues as "smart-complete", so
 nothing is paid for twice. Story Beats' "Keep cast locked" (`castLocked`) sends the existing cast to the Director, which
 keeps it verbatim with its sheets; Auto Produce never sends it, as in Paperwing.
+
+**Auto Produce and the stage buttons are different code paths.** Paperwing's Auto Produce (`autoPipelineRunner.ts`)
+does not call the stage components' handlers; it has its own copy of each step, and the two differ. `studio.run` runs
+Auto Produce's steps (`Studio.auto_narration`, `auto_cast_sheets`, `auto_keyframes`, `auto_clips`, `auto_music`); the
+`stage*` methods are the buttons, used by the web app's per-stage actions. What Auto Produce does that the buttons
+do not:
+
+- It first writes its fixed parameters into the project (`resolveAutoParameters`, lines 89-103): images at `high`
+  quality, clip length `auto` (from the voice), the language's default narrator if none is set, and search grounding
+  on unless the project stores a value (a stored `null` stays off). A paid run therefore overrides those knobs.
+- Narration: the One-Take session, then every beat still over 13.8 s is split by the model and its parts re-voiced,
+  up to three levels deep (`depth < 2`), each part's clip locked to `ceil(voice + 1.0)`. A failed split or part voice
+  ends the run (no try in Paperwing); a split that returns no beats keeps the beat. The buttons split one level fewer
+  in Stage 4, mark a failed split as an error on the beat, and fill missing beat fields differently.
+- Sheets: a failed sheet (and, without a cast, a failed master sheet) is marked and the run goes on; the keyframe
+  step never draws a missing sheet, it sends the beat's characters as words only. The Keyframes button draws missing
+  sheets first.
+- Keyframes: the previous frame sent with a beat is the latest earlier keyframe sharing a character (cast mode), or,
+  for a style-only beat, only the immediately preceding beat's frame. The first keyframe drawn becomes the project's
+  `coverImage` if it has none.
+- Clips: only beats with a keyframe are animated, each from its own keyframe with the length mode `auto`; a beat whose
+  keyframe failed is skipped, and no keyframe or voice is made on the side. Auto Produce also re-renders a clip whose
+  narration changed since it was rendered; the "Render all AI clips" button renders only beats without a clip, and
+  draws a missing keyframe first.
+- Cues: each cue is marked `generating` while composed; the project's `musicAudio` is set from `heroic-warm`, or from
+  the first cue composed when it has none.
+- However the run ends (an error, the budget or time limit), every `generating` flag is reset to `ready` if its asset
+  exists, else `idle` (`cleanupGeneratingFlags`), so a resumed run and the web app see the true state.
+
+Calls are not retried: `@google/genai` 3.7.0 makes one attempt when `retryOptions` is not given, and Paperwing does not
+give it. A re-run of the manifest is the retry. `Client(retries=N)` (CLI `--retries N`) opts in to retrying after a
+network error, 429 or 5xx (a deviation); the workflow and manifests never set it.
+
+**Audio locales (a second language over the same picture).** Paperwing keeps the active language's script and
+narration on the beats and every language's own copy in `audioLocales[<locale>]`. Switching (`locales.py`,
+`Studio.switch_audio_locale`) saves the outgoing language and brings up the other. The first time, each beat's
+translation becomes its line and its old line the caption, and the audio is cleared. Keyframes, clips, cues and beat
+lengths are never touched. "Record One-Take dub" (`Studio.record_one_take_dub`) records one One-Take session of every
+beat in the active language: TTS and alignment only, no split, no clip re-render, no change to `durationSec`, so a
+dubbed line can run longer or shorter than its clip. Once a project has `audioLocales`, its narration files carry the
+locale (`voice-<beat>-zh.wav`), so the two languages' takes do not overwrite each other. Export renders the active
+language: its narration, its kicker, and its line first in bilingual captions. Paperwing names a language's film
+`master_<locale>`.
+
+- CLI: `python -m paperwing dub OUT --locale en [--voice Puck]` switches, records the dub unless every beat already
+  has a take of its line (`--force` records again), and switches back (`--stay` keeps it active).
+  `python -m paperwing export OUT --locale en` exports that language's film as `master_en.webm`.
+- Manifest: `"dub": ["en"]` (or `[{"locale": "en", "voice": "Puck"}]`) records each listed language after the main
+  stages and the main film, and exports `master_<locale>.webm/.mp4`. Its dry-run estimate adds about $0.11 per
+  One-Take chapter (≤ 6 beats / ~55 s) per language. A re-run does not record a dub again.
+- Port conveniences, not Paperwing behaviour: the CLI and manifest leave the project in the language its picture was
+  made in (they switch back after a dub or export, and a manifest run that stopped mid-dub switches back before the
+  main stages), so Auto Produce never sees the dub's lines as changed narration and re-renders clips.
+
+**Deliberate deviations.** Everything above that changes a request or the order of steps matches Paperwing by default.
+The differences are:
+
+- The MP4. Paperwing records WebM in the browser and transcodes it on the server (`server.ts:400-470`: libx264
+  `veryfast` CRF 19, High@4.0, CFR 30 fps, AAC 192k at 48 kHz). The port encodes the same rendered frames straight
+  to H.264 (`slow`, CRF 17, AAC 192k), alongside the WebM; it is a little larger and sharper. The WebM matches
+  Paperwing's.
+- `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 
 **What Paperwing's own film shows.** Paperwing's Dec 2 夸父 (the Drive archive `shanhaijing/kuafu`) has six beats from a
 fresh rebuild: the canonical Kuafu the grounding pass finds (topknot, two snake ear ornaments, a snake on each wrist,
@@ -412,7 +478,7 @@ knobs Paperwing exposes, and those knobs can be edited.
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
 and the next run of the same manifest continues. Different manifests run in parallel (one concurrency group per
 manifest); the push to `generated-assets` retries on races and leaves out any file over 95 MB. The workflow also
-renders the film when every beat has a clip.
+renders the film when every beat has a clip, and then records and exports any `"dub"` languages the manifest lists.
 
 **Measured (2026-11-30, four films).** 精卫 $4.92 (5 beats), 夸父 $4.60 (5), Little Red Riding Hood $5.29 (5; one clip
 paid twice), The Tortoise and the Hare $10.55 (12, custom story). Costs are the ledger's estimates from token usage at
@@ -448,7 +514,7 @@ storyvid/
 ├── stories/            # four pilot storyboards
 ├── docs/               # this document and the storyboard spec
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
-├── tests/              # pytest; test_paperwing.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
+├── tests/              # pytest; test_paperwing*.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
 ├── .github/workflows/  # assets.yml: the "Generate assets" workflow
 ├── scripts/fetch_models.py
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)

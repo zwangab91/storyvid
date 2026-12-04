@@ -6,6 +6,11 @@ with `parts` becomes a user turn), and `config` is split into `generationConfig`
 `generateContentStream` is `streamGenerateContent?alt=sse`, and `ai.interactions.create` is `POST /v1beta/interactions`.
 
 Every call is recorded in a spend ledger (`Ledger`), priced from the response's usage metadata where it has one.
+
+Like Paperwing (whose SDK client is built without `retryOptions`, so @google/genai 3.7.0 never retries), a failed call
+is not retried: the error goes to the caller at once. `Client(retries=N)` opts in to retrying 429/5xx answers and
+network errors up to N more times (waits of 15, 30, 45 s and 10, 20, 30 s) and to polling a video URI until it can be
+downloaded; that is a deviation from Paperwing and is off by default, including in the manifest runs in CI.
 """
 from __future__ import annotations
 
@@ -168,10 +173,12 @@ def inline_parts(data: dict) -> list[dict]:
 # --------------------------------------------------------------------------- client
 
 class Client:
-    def __init__(self, api_key: str | None = None, ledger: Ledger | None = None, session=None, log=print):
+    def __init__(self, api_key: str | None = None, ledger: Ledger | None = None, session=None, log=print,
+                 retries: int = 0):
         self.api_key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")
         self.ledger = ledger or Ledger()
         self.log = log
+        self.retries = max(0, int(retries or 0))  # 0: one attempt per call, as Paperwing makes
         if session is None:
             import requests
             session = requests.Session()
@@ -184,13 +191,18 @@ class Client:
 
     def _post(self, url: str, body: dict, timeout: float = 600, stream: bool = False):
         last = ""
-        for k in range(4):
+        headers = self._headers()  # no key: fail at once, not as a network error
+        attempts = 1 + self.retries
+        for k in range(attempts):
+            more = k < attempts - 1
             try:
-                r = self.http.post(url, headers=self._headers(), json=body, timeout=timeout, stream=stream)
-            except Exception as e:  # network trouble: retry like the SDK's transport would surface it
+                r = self.http.post(url, headers=headers, json=body, timeout=timeout, stream=stream)
+            except Exception as e:  # network trouble: the SDK's fetch would throw
                 last = f"network error: {e}"
-                time.sleep(10 * (k + 1))
-                continue
+                if more:  # opt-in retries only (Client(retries=N)); Paperwing has none
+                    time.sleep(10 * (k + 1))
+                    continue
+                break
             if r.status_code == 200:
                 return r
             try:
@@ -199,7 +211,7 @@ class Client:
             except ValueError:
                 msg = f"{r.status_code}: {r.text[:300]}"
             last = msg
-            if r.status_code in (429, 500, 502, 503, 504) and k < 3:
+            if r.status_code in (429, 500, 502, 503, 504) and more:
                 time.sleep(15 * (k + 1))
                 continue
             break
@@ -245,11 +257,14 @@ class Client:
         return data
 
     def fetch(self, uri: str) -> tuple[bytes, str]:
-        for _ in range(60):
+        """extractVideoDataUrl's download of a video URI: one GET, as Paperwing does (polled with retries=N)."""
+        tries = 60 if self.retries else 1
+        for k in range(tries):
             r = self.http.get(uri, headers={"x-goog-api-key": self.api_key} if self.api_key else None, timeout=300)
             if r.status_code == 200 and r.content:
                 return r.content, r.headers.get("content-type", "")
-            time.sleep(10)
+            if k < tries - 1:
+                time.sleep(10)
         raise GeminiError(f"Failed to retrieve generated video stream ({r.status_code}).")
 
 
