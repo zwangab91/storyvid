@@ -563,6 +563,11 @@ function under each film's budget.
   title and native title; the highest `_rN`, then the latest `updatedAt`), whole, with every media reference turned
   into the URL the classic page would use (`model.with_media_urls`; the media proxy's path made absolute). Each
   carries its folder as `storyvidFolder`; a repeated project id gets the folder appended.
+- Google Drive is off on this site: sign-in never yields a token, so the screens cannot write to Drive, and the
+  Drive panel says the films live in the repository. Paperwing names a pilot's Drive folder after the pilot
+  (`shanhaijing/jingwei`), the folder AI Studio's Paperwing syncs to, so each project also gets
+  `archiveRef = storyvid/<folder>`: should Drive ever be turned on here, it could not overwrite AI Studio's archives.
+  Nothing in the Python pipeline touches Drive; its outputs go to `generated-assets`.
 - Their generate, save and export calls (`POST /api/pipeline/*`, `/api/archive/*`, `/api/export/*`) answer 403 with a
   note pointing to `/classic/`; the archive lists answer empty.
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default

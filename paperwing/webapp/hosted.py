@@ -305,6 +305,9 @@ class HostedApp:
                 p["id"] = f"{p.get('id') or 'project'}-{f.key}"
             ids.add(p["id"])
             p["storyvidFolder"] = f.key
+            # Paperwing names a pilot's Drive folder after the pilot (shanhaijing/jingwei), the same folder AI Studio
+            # syncs to. Drive is off here, but if it is ever turned on these must not land on AI Studio's archives.
+            p["archiveRef"] = {"series": "storyvid", "project": f.key, "autoSave": False}
             out.append(p)
         return {"projects": out, "commit": snap.commit, "readOnly": True}
 

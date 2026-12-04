@@ -408,6 +408,7 @@ def test_paperwing_screens_get_the_newest_run_of_each_story_with_media_urls(host
     assert p["characters"][0]["referenceSheetImage"] == f"{RAW}{c}/{KEY}/media/sheet-tortoise.jpg"
     assert p["referenceSheetImage"] == f"{RAW}main/paperwing/pilot_assets/pilot_kuafu_collage_1795424786895.jpg"
     assert s1["narrationText"] == mine["scenes"][0]["narrationText"] and p["title"] == "Fake Story"
+    assert p["archiveRef"] == {"series": "storyvid", "project": KEY, "autoSave": False}  # never AI Studio's Drive folder
     # the media proxy's relative path is made absolute: the screens live at the site root
     assert H._absolute("api/media/k/f.mp4?ref=x") == "/api/media/k/f.mp4?ref=x" and H._absolute(None) is None
     assert model.run_number("pw_kuafu_r3") == 3 and model.run_number("pw_kuafu") == 1

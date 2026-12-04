@@ -39,6 +39,15 @@ const PATCHES: Record<string, Patch[]> = {
     { find: 'its own Eric Carle tissue-paper reference sheet', replace: 'its own hand-painted tissue-paper reference sheet' },
     { find: 'Eric Carle Collage Craft', replace: 'Tissue-Paper Collage Craft' },
   ],
+  // Drive is off on this site (overrides/googleAuth.ts): say so where the panel offers it, and drop the "Unsynced
+  // edits" badge, which here would only mean "not in Drive".
+  'src/components/PipelineRail.tsx': [
+    { find: '{hasUnsavedChanges && !isDriveBusy ? (', replace: '{false ? (' },
+    {
+      find: 'Sign in to sync or browse your cloud archives in Google Drive.',
+      replace: 'Off on this site: these films live in the storyvid repository (generated-assets), not in Drive.',
+    },
+  ],
   'src/App.tsx': [{ find: "'pilot-caterpillar'", replace: "''", times: 2 }],
   'src/utils/audioLocales.ts': [
     { find: "project.id === 'pilot-caterpillar' || project.slug === 'very-hungry-caterpillar'", replace: 'false' },
