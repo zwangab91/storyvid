@@ -1,0 +1,811 @@
+"""Films in the bucket (docs/STORAGE.md): versions, pull and push, the run-time watcher, promotion and restore.
+
+Layout
+    films/<id>/versions/000001.json        every save of an official film, written once and never changed
+    films/<id>/media/<stem>.<hash8><ext>   its paid files, named by content: never overwritten, kept forever
+    experiments/<id>/...                   the same for pipeline iterations (their own area in the studio)
+    renders/films/<id>/<name>              the latest rendered film (free to rebuild, so only the latest is kept);
+                                           renders/experiments/ are deleted after 30 days by the bucket's one rule
+
+A version record is one JSON object:
+    {"format": 1, "area", "film", "version", "parent": {"area", "film", "version"} | null,
+     "saved", "by", "what", "commit", "link", "note", "verdict", "restoredFrom",
+     "records": {"project.json": text, "spend.json": text, "studio.json": text},
+     "files":   {"media/x.mp4": {"object", "bytes", "sha256", "mtime", "generation"}},
+     "renders": {"<slug>.mp4": {... the same}}}
+and carries a short summary as object metadata, so a film's History is one listing.
+
+The local folder is the port's project folder as it is today (project.json, spend.json, studio.json, media/, the
+rendered films): pull writes a version into one, push saves one as the next version. project.json keeps Paperwing's own
+references (media/<stem><ext>); the version's file map says which object holds each. A version is written with
+ifGenerationMatch=0, so two saves cannot both become version N: a studio edit that finds its number taken fails
+(Conflict) and asks for a reload; a run's own save goes on top of whatever is latest.
+
+Nothing is deleted. A file that disappears from the folder keeps its entry (Paperwing never deletes media; a cleared
+reference is a project.json change). Restore saves an old version again as the newest, keeping the latest spend
+ledger and edit log (money spent stays spent) and the latest renders.
+
+CLI (python -m paperwing.store):
+    films [--area experiments]                     list films with their latest version
+    history films/<id>                             every version: time, who, what, cost
+    pull films/<id>[@N] <dir> [--renders]          write a version into a folder
+    push <dir> films/<id> [--by ..] [--what ..]    save a folder as the next version (if anything changed)
+    watch <dir> films/<id> [--interval 30]         keep saving while a run writes into the folder
+    import <dir> films/<id>                        first save of a folder from the generated-assets branch
+    verify films/<id> <dir> [--download]           compare a version with a folder, byte for byte
+    promote experiments/<id>[@N] films/<id>        make an experiment the next version of a film
+    copy films/<id>[@N] experiments/<new>          start a new film or experiment from a version (refused if taken)
+    restore films/<id>@N                           make an old version current again (as a new version)
+    mark experiments/<id> --verdict pass --note .. record an experiment's verdict and note
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import hashlib
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import threading
+import time
+
+from .gcs import Bucket, NotFound, PreconditionFailed, StoreError, open_bucket
+
+AREAS = ("films", "experiments")
+RECORDS = ("project.json", "spend.json", "studio.json")
+FORMAT = 1
+ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
+WORKERS = 6
+META_TEXT = 300  # characters of "what" and "note" kept in the version's object metadata
+
+
+class Conflict(StoreError):
+    def __init__(self, message: str):
+        super().__init__(409, message)
+
+
+# ---------------------------------------------------------------------------------------------- names
+def check_id(area: str, film: str):
+    if area not in AREAS:
+        raise StoreError(400, f"area must be one of {', '.join(AREAS)}, not {area!r}")
+    if not isinstance(film, str) or not ID.match(film) or ".." in film:
+        raise StoreError(400, f"not a film id: {film!r} (letters, digits, _ . -)")
+
+
+def parse_ref(text: str, default_area: str = "films") -> tuple[str, str, int | None]:
+    """'films/pw_kuafu_r3@4' -> ('films', 'pw_kuafu_r3', 4); 'pw_kuafu_r3' -> (default_area, 'pw_kuafu_r3', None)."""
+    ref, _, v = text.strip().partition("@")
+    area, sep, film = ref.partition("/")
+    if not sep:
+        area, film = default_area, ref
+    if v and not v.isdigit():
+        raise StoreError(400, f"not a version number: {v!r}")
+    check_id(area, film)
+    return area, film, int(v) if v else None
+
+
+def ref_text(area: str, film: str, version: int | None = None) -> str:
+    return f"{area}/{film}" + (f"@{version}" if version else "")
+
+
+def skipped(rel: str) -> bool:
+    """Scratch that is never saved: hidden files, temp and backup files, partial downloads, caches."""
+    parts = rel.split("/")
+    name = parts[-1]
+    return (any(p.startswith(".") or p in ("__pycache__", "node_modules") for p in parts)
+            or name.endswith((".tmp", ".bak", ".part", ".pyc", ".lock")) or ".part-" in name or ".tmp." in name)
+
+
+def kind_of(rel: str) -> str:
+    """record (top-level JSON the version holds as text), render (any other top-level file), file (in a folder)."""
+    if "/" not in rel:
+        return "record" if rel in RECORDS else "render"
+    return "file"
+
+
+def safe_rel(rel: str) -> str:
+    norm = os.path.normpath(rel).replace(os.sep, "/")
+    if not rel or norm.startswith(("../", "/")) or norm == ".." or os.path.isabs(rel) or norm != rel:
+        raise StoreError(400, f"unsafe file name in a version: {rel!r}")
+    return rel
+
+
+def content_object(prefix: str, rel: str, sha: str) -> str:
+    """media/beat-03-clip.mp4 + sha -> <prefix>/media/beat-03-clip.1a2b3c4d.mp4"""
+    d, name = rel.rsplit("/", 1) if "/" in rel else ("", rel)
+    stem, ext = os.path.splitext(name)
+    return f"{prefix}/{d + '/' if d else ''}{stem}.{sha[:8]}{ext}"
+
+
+def render_object(area: str, film: str, rel: str) -> str:
+    return f"renders/{area}/{film}/{rel}"
+
+
+def local_files(root: str) -> dict[str, tuple[int, float]]:
+    """rel -> (bytes, mtime) for every file in the folder that is saved (see `skipped`)."""
+    out = {}
+    if not os.path.isdir(root):
+        return out
+    for d, dirs, files in os.walk(root):
+        dirs[:] = sorted(x for x in dirs if not x.startswith(".") and x not in ("__pycache__", "node_modules"))
+        for name in files:
+            full = os.path.join(d, name)
+            if os.path.islink(full):
+                continue
+            rel = os.path.relpath(full, root).replace(os.sep, "/")
+            if skipped(rel):
+                continue
+            try:
+                st = os.stat(full)
+            except OSError:
+                continue
+            out[rel] = (st.st_size, st.st_mtime)
+    return out
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def git_mtimes(root: str) -> dict[str, float]:
+    """rel -> time of the last commit that changed it, for a folder inside a git checkout (as GitHubFolder dates
+    files), so an imported film's files keep the times the studio's "outdated" checks compare against."""
+    try:
+        out = subprocess.run(["git", "-C", root, "log", "--format=@%ct", "--name-only", "--relative", "--", "."],
+                             capture_output=True, text=True, check=True, timeout=120).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    times, t = {}, None
+    for line in out.splitlines():
+        if line.startswith("@"):
+            t = float(line[1:])
+        elif line.strip() and t is not None:
+            times.setdefault(line.strip(), t)
+    return times
+
+
+def _copy(rec: dict) -> dict:
+    return json.loads(json.dumps(rec))
+
+
+def _json_ok(text: str) -> bool:
+    try:
+        json.loads(text)
+        return True
+    except ValueError:
+        return False
+
+
+def usd_of(rec: dict | None) -> float:
+    try:
+        return float(json.loads((rec or {}).get("records", {}).get("spend.json") or "{}").get("total_usd") or 0.0)
+    except (ValueError, AttributeError):
+        return 0.0
+
+
+def beats_of(rec: dict | None) -> tuple[int, int]:
+    try:
+        p = json.loads((rec or {}).get("records", {}).get("project.json") or "{}")
+    except ValueError:
+        return 0, 0
+    scenes = p.get("scenes") or []
+    return len(scenes), sum(1 for s in scenes if isinstance(s, dict) and s.get("videoClipUrl"))
+
+
+def diff(old: dict | None, new: dict) -> dict:
+    """What changed between two records: {"records": [...], "files": [...], "renders": [...]}."""
+    old = old or {}
+    out = {}
+    for key in ("records", "files", "renders"):
+        a, b = old.get(key) or {}, new.get(key) or {}
+        if key == "records":
+            out[key] = sorted(k for k in b if a.get(k) != b[k])
+        else:
+            out[key] = sorted(k for k in b if (a.get(k) or {}).get("sha256") != b[k].get("sha256"))
+    return out
+
+
+def describe(old: dict | None, new: dict) -> str:
+    ch = diff(old, new)
+    parts = []
+    if ch["files"]:
+        names = [r.rsplit("/", 1)[-1] for r in ch["files"]]
+        parts.append(f"{len(names)} new file{'s' if len(names) != 1 else ''}: " + ", ".join(names[:4])
+                     + (", …" if len(names) > 4 else ""))
+    if ch["renders"]:
+        parts.append("rendered " + ", ".join(ch["renders"]))
+    spent = usd_of(new) - usd_of(old)
+    if spent > 0.00005:
+        parts.append(f"${spent:.2f} spent")
+    if "project.json" in ch["records"] and not ch["files"]:
+        parts.append("project updated")
+    if "studio.json" in ch["records"]:
+        parts.append("edit log")
+    return "; ".join(parts) or "no changes"
+
+
+def run_context() -> dict:
+    """Who is saving: the GitHub Actions run (with a link) or this machine, and the code commit."""
+    env = os.environ
+    commit = env.get("GITHUB_SHA")
+    if not commit:
+        try:
+            commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10,
+                                    cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip() or None
+        except (OSError, subprocess.SubprocessError):
+            commit = None
+    if env.get("GITHUB_RUN_ID"):
+        link = f"{env.get('GITHUB_SERVER_URL', 'https://github.com')}/{env.get('GITHUB_REPOSITORY', '')}/actions/runs/" \
+               f"{env['GITHUB_RUN_ID']}"
+        return {"by": f"GitHub Actions run {env['GITHUB_RUN_ID']}", "link": link, "commit": commit}
+    return {"by": "local", "link": None, "commit": commit}
+
+
+# ---------------------------------------------------------------------------------------------- the store
+class Store:
+    def __init__(self, bucket: Bucket, log=print):
+        self.b = bucket
+        self.log = log
+        self._records: dict[str, dict] = {}  # version object -> record (versions never change)
+        self._sha: dict[tuple, str] = {}
+        self._lock = threading.Lock()
+
+    # ---- reading
+    @staticmethod
+    def version_object(area: str, film: str, n: int) -> str:
+        return f"{area}/{film}/versions/{n:06d}.json"
+
+    def history(self, area: str, film: str) -> list[dict]:
+        """Every version, oldest first: {"version", "object", "generation", "saved", "by", "what", "usd", ...}."""
+        check_id(area, film)
+        items, _ = self.b.list(f"{area}/{film}/versions/")
+        out = []
+        for it in items:
+            m = re.search(r"/versions/(\d+)\.json$", it["name"])
+            if not m:
+                continue
+            meta = dict(it.get("metadata") or {})
+            for k in ("usd",):
+                try:
+                    meta[k] = float(meta[k])
+                except (KeyError, ValueError):
+                    pass
+            for k in ("beats", "clips"):
+                try:
+                    meta[k] = int(meta[k])
+                except (KeyError, ValueError):
+                    pass
+            out.append({**meta, "version": int(m.group(1)), "object": it["name"], "generation": it.get("generation"),
+                        "bytes": int(it.get("size") or 0)})
+        out.sort(key=lambda h: h["version"])
+        return out
+
+    def latest_number(self, area: str, film: str) -> int:
+        h = self.history(area, film)
+        return h[-1]["version"] if h else 0
+
+    def record(self, area: str, film: str, version: int | None = None) -> dict | None:
+        """A version's record (the latest if version is None), or None if the film has none. Returns a copy."""
+        check_id(area, film)
+        if version is None:
+            version = self.latest_number(area, film)
+            if not version:
+                return None
+        name = self.version_object(area, film, version)
+        with self._lock:
+            rec = self._records.get(name)
+        if rec is None:
+            try:
+                rec = self.b.read_json(name)
+            except NotFound:
+                return None
+            with self._lock:
+                self._records[name] = rec
+        return _copy(rec)
+
+    def films(self, area: str = "films") -> list[str]:
+        if area not in AREAS:
+            raise StoreError(400, f"area must be one of {', '.join(AREAS)}")
+        _, prefixes = self.b.list(f"{area}/", delimiter="/")
+        return sorted(p[len(area) + 1:].rstrip("/") for p in prefixes)
+
+    # ---- saving
+    def sha(self, path: str, size: int, mtime: float) -> str:
+        key = (path, size, mtime)
+        with self._lock:
+            got = self._sha.get(key)
+        if got:
+            return got
+        got = sha256_file(path)
+        with self._lock:
+            self._sha[key] = got
+        return got
+
+    def _upload_file(self, area: str, film: str, rel: str, full: str, size: int, sha: str) -> dict:
+        if kind_of(rel) == "render":
+            name = render_object(area, film, rel)
+            res = self.b.upload(name, path=full, create_only=False)
+        else:
+            name = content_object(f"{area}/{film}", rel, sha)
+            try:
+                res = self.b.upload(name, path=full, create_only=True)
+            except PreconditionFailed:  # the same content was saved before (the name holds its hash)
+                res = self.b.meta(name) or {}
+                if int(res.get("size") or -1) != size:
+                    raise StoreError(500, f"{name} exists with a different size; not overwriting it")
+        return {"object": name, "generation": str(res.get("generation") or ""), "bytes": size, "sha256": sha}
+
+    def snapshot(self, root: str, area: str, film: str, base: dict | None, stable: set | None = None,
+                 renders: bool = True, mtimes: dict | None = None) -> dict:
+        """The folder as a record on top of `base` (whose entries carry over), uploading the files that are new.
+        stable: only consider these rel paths (the watcher passes the files that stopped changing)."""
+        check_id(area, film)
+        rec = {"records": dict((base or {}).get("records") or {}), "files": dict((base or {}).get("files") or {}),
+               "renders": dict((base or {}).get("renders") or {})}
+        if base and base.get("area") == area and base.get("film") == film:
+            for k in ("note", "verdict"):
+                if base.get(k):
+                    rec[k] = base[k]
+        local = local_files(root)
+        todo = []
+        for rel, (size, mtime) in sorted(local.items()):
+            if stable is not None and rel not in stable:
+                continue
+            k = kind_of(rel)
+            if k == "record":
+                try:
+                    with open(os.path.join(root, rel), encoding="utf-8") as f:
+                        text = f.read()
+                except (OSError, UnicodeDecodeError):
+                    continue
+                if _json_ok(text):  # a half-written ledger is skipped until it is whole
+                    rec["records"][rel] = text
+            elif k == "render" and not renders:
+                continue
+            else:
+                todo.append((rel, size, mtime))
+
+        def one(item):
+            rel, size, mtime = item
+            full = os.path.join(root, rel)
+            sha = self.sha(full, size, mtime)
+            maps = rec["files"] if kind_of(rel) == "file" else rec["renders"]
+            old = maps.get(rel)
+            if old and old.get("sha256") == sha:
+                return rel, None
+            entry = self._upload_file(area, film, rel, full, size, sha)
+            entry["mtime"] = (mtimes or {}).get(rel, mtime)
+            return rel, entry
+
+        with cf.ThreadPoolExecutor(WORKERS) as pool:
+            for rel, entry in pool.map(one, todo):
+                if entry:
+                    (rec["files"] if kind_of(rel) == "file" else rec["renders"])[rel] = entry
+        return rec
+
+    def save(self, area: str, film: str, rec: dict, base_version: int, by: str, what: str | None = None,
+             exact: bool = False, parent: dict | None = None, commit: str | None = None,
+             link: str | None = None) -> int:
+        """Write `rec` as version base_version + 1. exact: that number or nothing (Conflict), for an edit made on what
+        the editor saw; otherwise the record goes on top of whatever is latest (a run's own state). -> the number."""
+        check_id(area, film)
+        n = base_version + 1
+        for _ in range(8):
+            rec.update({"format": FORMAT, "area": area, "film": film, "version": n,
+                        "parent": parent if parent is not None else
+                        ({"area": area, "film": film, "version": n - 1} if n > 1 else None),
+                        "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "by": by,
+                        "what": what or "", "commit": commit, "link": link})
+            name = self.version_object(area, film, n)
+            body = json.dumps(rec, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            try:
+                self.b.upload(name, body, create_only=True, metadata=self.summary(rec))
+            except PreconditionFailed:
+                if exact:
+                    raise Conflict(f"{ref_text(area, film)} was saved by someone else since it was opened "
+                                   f"(version {n} exists); reload and try again")
+                n = self.latest_number(area, film) + 1
+                parent = None if parent and parent.get("film") == film and parent.get("area") == area else parent
+                continue
+            with self._lock:
+                self._records[name] = _copy(rec)
+            return n
+        raise Conflict(f"could not find a free version number for {ref_text(area, film)}")
+
+    @staticmethod
+    def summary(rec: dict) -> dict:
+        beats, clips = beats_of(rec)
+        p = rec.get("parent")
+        meta = {"saved": rec.get("saved"), "by": rec.get("by"), "what": (rec.get("what") or "")[:META_TEXT],
+                "usd": f"{usd_of(rec):.4f}", "beats": beats, "clips": clips,
+                "parent": ref_text(p["area"], p["film"], p["version"]) if p else "",
+                "commit": (rec.get("commit") or "")[:12], "link": rec.get("link") or "",
+                "verdict": rec.get("verdict") or "", "note": (rec.get("note") or "")[:META_TEXT],
+                "restoredFrom": rec.get("restoredFrom") or ""}
+        return {k: v for k, v in meta.items() if v not in ("", None)}
+
+    def push(self, root: str, area: str, film: str, by: str | None = None, what: str | None = None,
+             base: dict | None = None, renders: bool = True, mtimes: dict | None = None, force: bool = False,
+             note: str | None = None) -> int | None:
+        """Save the folder as the next version if it differs from the latest (or, for a film's first version, from
+        `base`: the version an experiment started from). -> the new version, or None if nothing changed."""
+        ctx = run_context()
+        latest = self.record(area, film)
+        start = latest or base
+        rec = self.snapshot(root, area, film, start, renders=renders, mtimes=mtimes)
+        if note:
+            rec["note"] = note
+        if not rec["records"].get("project.json"):
+            raise StoreError(400, f"{root} has no project.json; nothing to save")
+        if start and not force and not any(diff(start, rec).values()) and latest and \
+                rec.get("note") == latest.get("note"):
+            self.log(f"[store] {ref_text(area, film)}: nothing new since version {latest['version']}")
+            return None
+        parent = None
+        if not latest and base:
+            parent = {"area": base["area"], "film": base["film"], "version": base["version"]}
+        n = self.save(area, film, rec, latest["version"] if latest else 0, by or ctx["by"],
+                      what or describe(start, rec), parent=parent, commit=ctx["commit"], link=ctx["link"])
+        self.log(f"[store] saved {ref_text(area, film, n)}: {rec['what']}")
+        return n
+
+    def watch(self, root: str, area: str, film: str, stop: threading.Event | None = None, interval: float = 30.0,
+              project_every: float = 120.0, base: dict | None = None, by: str | None = None) -> int:
+        """Save while a run writes into the folder: every `interval` seconds, files that stopped changing are uploaded;
+        a version is saved when a paid file or the ledger changed, or the project changed and `project_every` seconds
+        have passed since the last version. Errors are logged and retried next round: saving never stops a run.
+        Rendered films are left to the final push. -> versions saved."""
+        stop = stop or threading.Event()
+        ctx = run_context()
+        current = self.record(area, film)
+        first_parent = None
+        if current is None and base is not None:
+            current = base
+            first_parent = {"area": base["area"], "film": base["film"], "version": base["version"]}
+        seen: dict = {}
+        last = time.time()
+        saved = 0
+        while True:
+            stopping = stop.wait(interval)
+            scan = local_files(root)
+            stable = {rel for rel, st in scan.items() if seen.get(rel) == st}
+            seen = scan
+            try:
+                rec = self.snapshot(root, area, film, current, stable=stable, renders=False)
+                ch = diff(current, rec)
+                due = ch["files"] or "spend.json" in ch["records"] or \
+                    (ch["records"] and time.time() - last >= project_every)
+                if due and rec["records"].get("project.json"):
+                    is_own = current and current.get("area") == area and current.get("film") == film
+                    n = self.save(area, film, rec, current["version"] if is_own else 0, by or ctx["by"],
+                                  describe(current, rec), parent=None if is_own else first_parent,
+                                  commit=ctx["commit"], link=ctx["link"])
+                    self.log(f"[store] saved {ref_text(area, film, n)}: {rec['what']}")
+                    current, last, saved = rec, time.time(), saved + 1
+            except StoreError as e:
+                self.log(f"[store] could not save {ref_text(area, film)} this round ({e.message}); trying again")
+            except Exception as e:  # never let saving end the run
+                self.log(f"[store] saving failed this round: {e!r}; trying again")
+            if stopping:
+                return saved
+
+    # ---- loading
+    def pull(self, area: str, film: str, root: str, version: int | None = None, renders: bool = False) -> dict | None:
+        """Write a version (default: the latest) into the folder: its records, and every file that is not already
+        there with the same content. Renders only if asked (they are free to rebuild). -> the record, or None."""
+        rec = self.record(area, film, version)
+        if rec is None:
+            return None
+        os.makedirs(root, exist_ok=True)
+        jobs = [(rel, e, False) for rel, e in (rec.get("files") or {}).items()]
+        if renders:
+            jobs += [(rel, e, True) for rel, e in (rec.get("renders") or {}).items()]
+
+        def one(job):
+            rel, e, is_render = job
+            path = os.path.join(root, safe_rel(rel))
+            if os.path.isfile(path) and os.path.getsize(path) == e["bytes"] and \
+                    sha256_file(path) == e["sha256"]:
+                pass
+            else:
+                try:
+                    self.b.download(e["object"], path, e.get("generation") if is_render else None)
+                except NotFound:
+                    if is_render:
+                        self.log(f"[store] {rel}: that render has been replaced or expired; render the film again")
+                        return 0
+                    raise StoreError(502, f"{e['object']} is missing from the bucket")
+                got = sha256_file(path)
+                if got != e["sha256"]:
+                    os.remove(path)
+                    raise StoreError(502, f"{e['object']} does not match its version record")
+            if e.get("mtime"):
+                os.utime(path, (e["mtime"], e["mtime"]))
+            return e["bytes"]
+
+        with cf.ThreadPoolExecutor(WORKERS) as pool:
+            total = sum(pool.map(one, jobs))
+        for name, text in (rec.get("records") or {}).items():
+            if name not in RECORDS:
+                continue
+            tmp = os.path.join(root, name + ".pull.tmp")
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(text)
+            os.replace(tmp, os.path.join(root, name))
+        self.log(f"[store] pulled {ref_text(area, film, rec['version'])} into {root} "
+                 f"({len(jobs)} files, {total / 1e6:.1f} MB)")
+        return rec
+
+    def verify(self, area: str, film: str, root: str, version: int | None = None, download: bool = False) -> list[str]:
+        """Compare a version with a folder byte for byte (and, with download, every object with its record).
+        -> the problems found (empty: identical)."""
+        rec = self.record(area, film, version)
+        if rec is None:
+            return [f"{ref_text(area, film)} has no versions"]
+        problems = []
+        local = local_files(root)
+        maps = {**(rec.get("files") or {}), **(rec.get("renders") or {})}
+        for rel, (size, mtime) in sorted(local.items()):
+            if kind_of(rel) == "record":
+                with open(os.path.join(root, rel), encoding="utf-8") as f:
+                    if f.read() != (rec.get("records") or {}).get(rel):
+                        problems.append(f"{rel}: differs")
+                continue
+            e = maps.get(rel)
+            if not e:
+                problems.append(f"{rel}: not in the version")
+            elif e["bytes"] != size or e["sha256"] != self.sha(os.path.join(root, rel), size, mtime):
+                problems.append(f"{rel}: differs")
+        for rel in sorted(set(maps) - set(local)):
+            problems.append(f"{rel}: in the version, not in the folder")
+        for name in sorted(set(rec.get("records") or {}) - set(local)):
+            problems.append(f"{name}: in the version, not in the folder")
+        if download:
+            def check(item):
+                rel, e = item
+                try:
+                    data = self.b.read(e["object"], e.get("generation") or None)
+                except NotFound:
+                    return f"{rel}: {e['object']} is missing"
+                if hashlib.sha256(data).hexdigest() != e["sha256"]:
+                    return f"{rel}: {e['object']} does not match its record"
+                return None
+            with cf.ThreadPoolExecutor(WORKERS) as pool:
+                problems += [p for p in pool.map(check, sorted(maps.items())) if p]
+        return problems
+
+    # ---- deliberate actions
+    def restore(self, area: str, film: str, version: int, by: str) -> int:
+        """Save an old version again as the newest. The spend ledger, the edit log and the renders stay as they are now."""
+        old, latest = self.record(area, film, version), self.record(area, film)
+        if old is None or latest is None:
+            raise NotFound(f"{ref_text(area, film, version)} does not exist")
+        rec = {"records": dict(old["records"]), "files": dict(old["files"]), "renders": dict(latest.get("renders") or {}),
+               "restoredFrom": version}
+        for name in ("spend.json", "studio.json"):
+            if name in latest.get("records", {}):
+                rec["records"][name] = latest["records"][name]
+        for k in ("note", "verdict"):
+            if latest.get(k):
+                rec[k] = latest[k]
+        ctx = run_context()
+        return self.save(area, film, rec, latest["version"], by, f"restored version {version}", exact=True,
+                         commit=ctx["commit"])
+
+    def mark(self, area: str, film: str, by: str, verdict: str | None = None, note: str | None = None) -> int:
+        """Record an experiment's verdict or note as a new version (the files are the same)."""
+        latest = self.record(area, film)
+        if latest is None:
+            raise NotFound(f"{ref_text(area, film)} does not exist")
+        rec = {k: latest[k] for k in ("records", "files", "renders") if k in latest}
+        for k, v in (("verdict", verdict if verdict is not None else latest.get("verdict")),
+                     ("note", note if note is not None else latest.get("note"))):
+            if v:
+                rec[k] = v
+        what = "; ".join(x for x in (f"verdict: {verdict}" if verdict else "", "note" if note else "") if x)
+        return self.save(area, film, rec, latest["version"], by, what or "marked", exact=True)
+
+    def transfer(self, src_area: str, src: str, dst_area: str, dst: str, by: str, version: int | None = None,
+                 new_only: bool = False, what: str | None = None) -> int:
+        """Make a version of one film the next version of another (promote: experiment -> film), or the first version
+        of a new one (new_only: refused if `dst` exists). Files are copied inside the bucket, never regenerated."""
+        rec = self.record(src_area, src, version)
+        if rec is None:
+            raise NotFound(f"{ref_text(src_area, src, version)} does not exist")
+        latest = self.record(dst_area, dst)
+        if new_only and latest:
+            raise Conflict(f"{ref_text(dst_area, dst)} already exists; choose another name")
+        prefix = f"{dst_area}/{dst}"
+        new = {"records": dict(rec["records"]), "files": {}, "renders": {}}
+        if dst_area == src_area and dst == src:
+            raise StoreError(400, "that is the same film")
+
+        def one_file(item):
+            rel, e = item
+            if e["object"].startswith(prefix + "/"):
+                return rel, e
+            name = content_object(prefix, rel, e["sha256"])
+            try:
+                res = self.b.copy(e["object"], name, create_only=True)
+            except PreconditionFailed:
+                res = self.b.meta(name) or {}
+            return rel, {**e, "object": name, "generation": str(res.get("generation") or "")}
+
+        def one_render(item):
+            rel, e = item
+            name = render_object(dst_area, dst, rel)
+            if e["object"] == name:
+                return rel, e
+            try:
+                meta = self.b.meta(e["object"])
+                if not meta or (e.get("generation") and str(meta.get("generation")) != str(e["generation"])):
+                    return rel, None
+                res = self.b.copy(e["object"], name, create_only=False)
+            except NotFound:
+                return rel, None
+            return rel, {**e, "object": name, "generation": str(res.get("generation") or "")}
+
+        with cf.ThreadPoolExecutor(WORKERS) as pool:
+            for rel, e in pool.map(one_file, sorted((rec.get("files") or {}).items())):
+                new["files"][rel] = e
+            for rel, e in pool.map(one_render, sorted((rec.get("renders") or {}).items())):
+                if e:
+                    new["renders"][rel] = e
+                else:
+                    self.log(f"[store] {rel}: its render is gone (replaced or expired); render the film again")
+        parent = {"area": src_area, "film": src, "version": rec["version"]}
+        label = "promoted from" if dst_area == "films" and src_area == "experiments" else "copied from"
+        ctx = run_context()
+        n = self.save(dst_area, dst, new, latest["version"] if latest else 0, by,
+                      what or f"{label} {ref_text(src_area, src, rec['version'])}", exact=new_only, parent=parent,
+                      commit=ctx["commit"])
+        self.log(f"[store] {ref_text(src_area, src, rec['version'])} -> {ref_text(dst_area, dst, n)}")
+        return n
+
+
+def open_store(log=print, **kw) -> Store:
+    return Store(open_bucket(**kw), log=log)
+
+
+# ---------------------------------------------------------------------------------------------- CLI
+def _when(saved: str | None) -> str:
+    return (saved or "").replace("T", " ").replace("Z", "")
+
+
+def main(argv=None, store: Store | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m paperwing.store", description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("films")
+    s.add_argument("--area", default="films", choices=AREAS)
+    s = sub.add_parser("history")
+    s.add_argument("ref")
+    s = sub.add_parser("pull")
+    s.add_argument("ref")
+    s.add_argument("dir")
+    s.add_argument("--renders", action="store_true")
+    s.add_argument("--if-exists", action="store_true", help="exit 0 without pulling when the film has no versions")
+    for name in ("push", "import"):
+        s = sub.add_parser(name)
+        s.add_argument("dir")
+        s.add_argument("ref")
+        s.add_argument("--by")
+        s.add_argument("--what")
+        s.add_argument("--note")
+        s.add_argument("--base", help="the version an experiment started from (area/id@N), for its first save")
+        s.add_argument("--no-renders", action="store_true")
+    s = sub.add_parser("watch")
+    s.add_argument("dir")
+    s.add_argument("ref")
+    s.add_argument("--interval", type=float, default=30.0)
+    s.add_argument("--project-every", type=float, default=120.0)
+    s.add_argument("--base")
+    s.add_argument("--by")
+    s = sub.add_parser("verify")
+    s.add_argument("ref")
+    s.add_argument("dir")
+    s.add_argument("--download", action="store_true")
+    for name in ("promote", "copy"):
+        s = sub.add_parser(name)
+        s.add_argument("src")
+        s.add_argument("dst")
+        s.add_argument("--by")
+    s = sub.add_parser("restore")
+    s.add_argument("ref")
+    s.add_argument("--by")
+    s = sub.add_parser("mark")
+    s.add_argument("ref")
+    s.add_argument("--verdict")
+    s.add_argument("--note")
+    s.add_argument("--by")
+    a = ap.parse_args(argv)
+
+    st = store or open_store()
+    by = getattr(a, "by", None) or run_context()["by"]
+    try:
+        if a.cmd == "films":
+            for film in st.films(a.area):
+                h = st.history(a.area, film)
+                last = h[-1] if h else {}
+                print(f"{a.area}/{film}  v{last.get('version', 0)}  {_when(last.get('saved'))}  "
+                      f"${float(last.get('usd') or 0):.2f}  {last.get('clips', 0)}/{last.get('beats', 0)} clips"
+                      + (f"  [{last['verdict']}]" if last.get("verdict") else ""))
+        elif a.cmd == "history":
+            area, film, _ = parse_ref(a.ref)
+            for h in st.history(area, film):
+                print(f"v{h['version']:<4} {_when(h.get('saved'))}  ${float(h.get('usd') or 0):8.2f}  "
+                      f"{h.get('by', '')}: {h.get('what', '')}")
+        elif a.cmd == "pull":
+            area, film, v = parse_ref(a.ref)
+            if st.pull(area, film, a.dir, v, renders=a.renders) is None:
+                print(f"[store] {ref_text(area, film, v)} has no versions")
+                return 0 if a.if_exists else 1
+        elif a.cmd in ("push", "import"):
+            area, film, _ = parse_ref(a.ref)
+            base = None
+            if a.base:
+                ba, bf, bv = parse_ref(a.base)
+                base = st.record(ba, bf, bv)
+                if base is None:
+                    raise NotFound(f"{a.base} does not exist")
+            mtimes = None
+            if a.cmd == "import":
+                if st.latest_number(area, film):
+                    print(f"[store] {ref_text(area, film)} already has versions; use push to add one")
+                    return 1
+                mtimes = git_mtimes(a.dir)
+            n = st.push(a.dir, area, film, by=a.by or (f"imported from generated-assets" if a.cmd == "import" else None),
+                        what=a.what, base=base, renders=not a.no_renders, mtimes=mtimes, note=a.note)
+            if a.cmd == "import" and n:
+                problems = st.verify(area, film, a.dir, n, download=True)
+                for p in problems:
+                    print(f"[store] verify: {p}")
+                if problems:
+                    return 1
+                print(f"[store] verified {ref_text(area, film, n)}: every file matches the folder")
+        elif a.cmd == "watch":
+            area, film, _ = parse_ref(a.ref)
+            base = None
+            if a.base:
+                ba, bf, bv = parse_ref(a.base)
+                base = st.record(ba, bf, bv)
+            stop = threading.Event()
+            for sig in (signal.SIGTERM, signal.SIGINT):
+                signal.signal(sig, lambda *_: stop.set())
+            st.watch(a.dir, area, film, stop, a.interval, a.project_every, base=base, by=a.by)
+        elif a.cmd == "verify":
+            area, film, v = parse_ref(a.ref)
+            problems = st.verify(area, film, a.dir, v, download=a.download)
+            for p in problems:
+                print(p)
+            print("identical" if not problems else f"{len(problems)} difference(s)")
+            return 1 if problems else 0
+        elif a.cmd in ("promote", "copy"):
+            sa, sf, sv = parse_ref(a.src)
+            da, df, _ = parse_ref(a.dst)
+            if a.cmd == "promote" and da != "films":
+                raise StoreError(400, "promote makes a version of an official film: give films/<id>")
+            n = st.transfer(sa, sf, da, df, by, sv, new_only=a.cmd == "copy")
+            print(f"{ref_text(da, df, n)}")
+        elif a.cmd == "restore":
+            area, film, v = parse_ref(a.ref)
+            if not v:
+                raise StoreError(400, "say which version: films/<id>@N")
+            print(ref_text(area, film, st.restore(area, film, v, by)))
+        elif a.cmd == "mark":
+            area, film, _ = parse_ref(a.ref)
+            print(ref_text(area, film, st.mark(area, film, by, a.verdict, a.note)))
+    except StoreError as e:
+        print(f"[store] {e.message}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

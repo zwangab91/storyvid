@@ -371,6 +371,7 @@ returns.
 | `moods.py`, `measure.py` | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`, the estimates and media measuring in `apiClient.ts` |
 | `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` | `src/utils/cinemaEngine.ts`: a CanvasRenderingContext2D stand-in on Skia (HarfBuzz shaping, per-character font fallback, the web fonts the page loads with Chrome's weight matching and optical sizing), and Web Audio `AudioParam` automation rendered incrementally |
 | `manifest.py` | `"kind": "paperwing"` manifests for the "Generate assets" workflow (`paperwing/runs/`) |
+| `gcs.py`, `store.py` | not ported (Paperwing saves to Drive by hand): the bucket and its film versions, below |
 | `pilots.json`, `pilot_assets/` | `src/data/pilotStories.ts` and the pilot art Paperwing ships |
 
 **Auto Produce modes.** `studio.run(..., mode=)` and a manifest's `"mode"` take Paperwing's two Auto Produce modes.
@@ -575,7 +576,21 @@ function under each film's budget.
 
 **Planned: outputs move to object storage (`docs/STORAGE.md`).** The `generated-assets` branch does not scale and is
 public. The agreed design moves outputs to a private Google Cloud Storage bucket (`films/` kept forever, `experiments/`
-for pipeline iterations, every save a version), saved automatically as each file is paid for. Not built yet.
+for pipeline iterations, every save a version), saved automatically as each file is paid for. Being built: the client
+and the film store are in, the workflow and the hosted app do not use them yet.
+
+- `paperwing/gcs.py`: the bucket through Cloud Storage's JSON API with `requests` only (so the Vercel function can use
+  it), keyless credentials (a GitHub Actions or Vercel OIDC token, exchanged through Google's STS for a one-hour token
+  of the `paperwing-store` service account; `PAPERWING_GCS_TOKEN` locally) and V4 signed media links signed by that
+  account through IAM `signBlob` (checked against `google-cloud-storage`'s signer). `paperwing/store.json` names the
+  bucket; `scripts/setup_storage.sh` creates it.
+- `paperwing/store.py`: a film is `<area>/<id>/versions/NNNNNN.json` records (the folder's `project.json`,
+  `spend.json` and `studio.json` as text, a map of every media file to its content-named object, the latest renders)
+  plus `media/<stem>.<hash8><ext>` objects that are never overwritten. A version is created only if its number is free
+  (`ifGenerationMatch=0`), so concurrent saves cannot overwrite each other. `pull` writes a version into a project
+  folder and `push` saves one; `watch` saves during a run (files that stopped changing, a version when a paid file or
+  the ledger changed); `transfer` promotes an experiment or copies a film; `restore` re-saves an old version as the
+  newest, keeping the latest ledger. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
@@ -619,12 +634,13 @@ storyvid/
 ├── vercel.json         # Vercel project config for the hosted studio (docs/VERCEL.md)
 ├── stories/            # four pilot storyboards
 ├── docs/               # this document, the storyboard spec, VERCEL.md (hosted studio setup),
-│                       # STORAGE.md (agreed long-term storage design, not built yet)
+│                       # STORAGE.md (agreed long-term storage design, being built)
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
 ├── tests/              # pytest; test_paperwing*.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
 │                       # test_webapp_hosted.py runs the hosted app against a fake GitHub
 ├── .github/workflows/  # assets.yml: the "Generate assets" workflow
-├── scripts/            # fetch_models.py; build_site.sh (the Vercel build); sync_paperwing_ui.sh (copy upstream screens)
+├── scripts/            # fetch_models.py; build_site.sh (the Vercel build); sync_paperwing_ui.sh (copy upstream screens);
+│                       # setup_storage.sh (one-time Google Cloud setup of the bucket)
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)
 └── requirements.txt
 ```
