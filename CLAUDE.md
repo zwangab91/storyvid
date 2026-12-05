@@ -79,6 +79,15 @@ a clip; if that fails, export locally with the command above.
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it.
 
+## Next (agreed with the owner, Dec 2026)
+
+- **Storage migration** (`docs/STORAGE.md`): outputs move from the `generated-assets` branch to a private Google Cloud
+  Storage bucket, saved automatically, with `experiments/` for pipeline iterations and promotion to `films/`. Waiting on
+  the owner's confirmation of the store, privacy and Google Cloud project. Until it lands, `generated-assets` is still
+  where runs save.
+- **Milestone 2:** scene-level fix buttons in Paperwing's screens on the hosted site, calling Gemini from Vercel under
+  each film's budget (needs Vercel Pro, `GEMINI_API_KEY` in Vercel, Gemini credits). After the storage migration.
+
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 
 1. Identity safeguards, opt-in: cap clips near 8 s by splitting longer beats; after each clip, compare sampled frames

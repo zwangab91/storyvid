@@ -573,6 +573,10 @@ function under each film's budget.
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
   `http://127.0.0.1:8765`, i.e. `python -m paperwing studio --github`).
 
+**Planned: outputs move to object storage (`docs/STORAGE.md`).** The `generated-assets` branch does not scale and is
+public. The agreed design moves outputs to a private Google Cloud Storage bucket (`films/` kept forever, `experiments/`
+for pipeline iterations, every save a version), saved automatically as each file is paid for. Not built yet.
+
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
 and the next run of the same manifest continues. Different manifests run in parallel (one concurrency group per
@@ -614,7 +618,8 @@ storyvid/
 ├── api/studio.py       # the hosted studio's Vercel function (api/requirements.txt: requests only)
 ├── vercel.json         # Vercel project config for the hosted studio (docs/VERCEL.md)
 ├── stories/            # four pilot storyboards
-├── docs/               # this document, the storyboard spec, VERCEL.md (hosted studio setup)
+├── docs/               # this document, the storyboard spec, VERCEL.md (hosted studio setup),
+│                       # STORAGE.md (agreed long-term storage design, not built yet)
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
 ├── tests/              # pytest; test_paperwing*.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
 │                       # test_webapp_hosted.py runs the hosted app against a fake GitHub
