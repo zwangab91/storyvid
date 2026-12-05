@@ -235,8 +235,8 @@ def describe(old: dict | None, new: dict) -> str:
     parts = []
     if ch["files"]:
         names = [r.rsplit("/", 1)[-1] for r in ch["files"]]
-        parts.append(f"{len(names)} new file{'s' if len(names) != 1 else ''}: " + ", ".join(names[:4])
-                     + (", …" if len(names) > 4 else ""))
+        parts.append(f"{len(names)} new file{'s' if len(names) != 1 else ''}"
+                     + (": " + ", ".join(names) if len(names) <= 3 else ""))
     if ch["renders"]:
         parts.append("rendered " + ", ".join(ch["renders"]))
     spent = usd_of(new) - usd_of(old)

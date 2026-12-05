@@ -404,6 +404,8 @@ video.player { width: 100%; border-radius: 10px; background: #000; aspect-ratio:
 .tl-scale { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
 table.ledger { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.ledger th, table.ledger td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+table.ledger.history tr.current td { background: var(--muted); font-weight: 600; }
+table.ledger.history td:nth-child(4) { max-width: 420px; }
 table.ledger th { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-muted); font-weight: 500; }
 table.ledger td.r, table.ledger th.r { text-align: right; font-family: var(--font-mono); }
 table.ledger tfoot td { font-weight: 700; border-bottom: 0; }

@@ -948,7 +948,11 @@ class HostedHandler(BaseHTTPRequestHandler):
         app, role = self.A, self._role()
         if not app.can_edit(role):
             return self._error(403 if role or not app.auth.view else 401, app.read_only_reason(role) or "not allowed")
-        active = app.active_run(key, fresh=True)
+        try:
+            active = app.active_run(key, fresh=True)
+        except GitHubError as e:  # a run might be about to save over the edit: do not guess
+            return self._error(503, "Could not check whether a Generate assets run of this film is in progress "
+                                    f"({e.message}); try again in a minute.")
         if active:
             return self._error(409, "A Generate assets run of this folder is queued or running; its save replaces the "
                                     "folder, so edits wait until it finishes.", job=app.run_view(active, key))

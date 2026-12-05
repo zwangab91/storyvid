@@ -45,7 +45,7 @@ const PATCHES: Record<string, Patch[]> = {
     { find: '{hasUnsavedChanges && !isDriveBusy ? (', replace: '{false ? (' },
     {
       find: 'Sign in to sync or browse your cloud archives in Google Drive.',
-      replace: 'Off on this site: these films live in the storyvid repository (generated-assets), not in Drive.',
+      replace: 'Off on this site: these films are kept in storyvid’s own storage, with every version, not in Drive.',
     },
   ],
   'src/App.tsx': [{ find: "'pilot-caterpillar'", replace: "''", times: 2 }],

@@ -64,6 +64,8 @@
       desc: 'The finished film, its timeline and what it cost. Exporting is free: the film is drawn locally from the media above.' },
     drift: { n: '✓', rail: 'Drift check', title: 'Identity Drift Check', stage: null, pipe: null, tool: true,
       desc: 'Compare every clip’s frames with its keyframe and the cast sheets. Mark what drifts, then clear that clip in AI Animation so the next run makes it again.' },
+    history: { n: '⟲', rail: 'History', title: 'Versions & History', stage: null, pipe: null, tool: true,
+      desc: 'Every save of this film is a version: each run, each edit here, each restore. Restoring saves the old version again as the newest, so it can be undone; the spend ledger stays as it is.' },
     auto: { n: '★', rail: 'Auto Produce', title: 'Auto Produce', stage: null, pipe: null, tool: true,
       desc: 'Run the pipeline end to end. Complete Missing Steps makes only what is missing or marked to redo; Fresh rebuild re-runs the Director and remakes every asset.' },
   };
@@ -78,7 +80,8 @@
   const AUTH = () => ((S.data || S.state || {}).auth || {});
   function syncAccess() { READONLY = !!SNAP || !!(S.data || S.state || {}).readOnly; }
   const roWhy = () => (SNAP ? 'Read-only snapshot' : AUTH().reason || 'Read-only');
-  const onBranch = () => (HOSTED() ? 'on the generated-assets branch' : 'on disk');
+  const BUCKET = () => (S.state || {}).storage === 'bucket';
+  const onBranch = () => (HOSTED() ? (BUCKET() ? 'in the bucket' : 'on the generated-assets branch') : 'on disk');
 
   // ------------------------------------------------------------------------------------------ data access
   async function http(method, url, body) {
@@ -100,6 +103,7 @@
     patch: (k, changes) => http('PATCH', `api/projects/${enc(k)}`, { changes }),
     post: (k, action, body) => http('POST', `api/projects/${enc(k)}/${action}`, body || {}),
     job: (id, since) => http('GET', `api/jobs/${enc(id)}?since=${since}`),
+    history: (k) => http('GET', `api/projects/${enc(k)}/history`),
     login: (password) => http('POST', 'api/login', { password }),
     logout: () => http('POST', 'api/logout', {}),
   };
@@ -290,7 +294,9 @@
     }).join('');
     const dc = driftCounts();
     const dcls = dc.drift ? 'error' : dc.total && dc.reviewed === dc.total ? 'done' : dc.reviewed ? 'partial' : 'empty';
-    $('#toolList').innerHTML = `<a class="tool-link" href="#/${enc(S.key)}/drift" ${S.view === 'drift' ? 'aria-current="page"' : ''} title="Identity drift check (d)"><span class="stage-num">✓</span><span class="stage-name">Drift check<span class="stage-metric">${esc(metricFor('drift'))}${dc.drift ? ` · ${dc.drift} drift` : ''}</span></span><span class="dot ${dcls}">${dcls === 'done' ? '✓' : dcls === 'error' ? '!' : ''}</span></a>`;
+    const stg = S.data.storage;
+    $('#toolList').innerHTML = `<a class="tool-link" href="#/${enc(S.key)}/drift" ${S.view === 'drift' ? 'aria-current="page"' : ''} title="Identity drift check (d)"><span class="stage-num">✓</span><span class="stage-name">Drift check<span class="stage-metric">${esc(metricFor('drift'))}${dc.drift ? ` · ${dc.drift} drift` : ''}</span></span><span class="dot ${dcls}">${dcls === 'done' ? '✓' : dcls === 'error' ? '!' : ''}</span></a>`
+      + (stg ? `<a class="tool-link" href="#/${enc(S.key)}/history" ${S.view === 'history' ? 'aria-current="page"' : ''} title="Versions of this ${stg.area === 'experiments' ? 'experiment' : 'film'}"><span class="stage-num">⟲</span><span class="stage-name">History<span class="stage-metric">version ${stg.version}${stg.verdict ? ` · ${esc(stg.verdict)}` : ''}</span></span><span class="dot ${stg.area === 'experiments' ? 'partial' : 'done'}"></span></a>` : '');
     const auto = $('#autoLink');
     auto.href = `#/${enc(S.key)}/auto`;
     if (S.view === 'auto') auto.setAttribute('aria-current', 'page'); else auto.removeAttribute('aria-current');
@@ -312,7 +318,11 @@
   function hostedFoot() {
     const a = AUTH();
     const btns = authButtons();
-    return `Hosted · ${a.canEdit ? 'signed in · edits and runs on' : 'read-only'}<br><code>${esc(S.key)}</code> @ <code title="generated-assets commit">${esc(String(S.data.commit || '').slice(0, 7))}</code>${btns ? `<div class="row tight" style="margin-top:6px">${btns}</div>` : ''}`;
+    const where = S.data.storage
+      ? `<code title="the film's current version in ${esc(S.data.storage.bucket)}">version ${S.data.storage.version}</code>`
+      : `<code title="generated-assets commit">${esc(String(S.data.commit || '').slice(0, 7))}</code>`;
+    const mode = a.canEdit ? (a.canRun === false ? 'signed in · edits on, runs off (no GitHub token)' : 'signed in · edits and runs on') : 'read-only';
+    return `Hosted · ${mode}<br><code>${esc(S.key)}</code> @ ${where}${btns ? `<div class="row tight" style="margin-top:6px">${btns}</div>` : ''}`;
   }
   // One entry per story; a story made more than once (pw_kuafu, pw_kuafu_r2, pw_kuafu_r3) gets a second menu for its
   // runs, newest first. Runs are told apart by the folder's _rN suffix (none = r1), then by when they last changed.
@@ -326,11 +336,13 @@
       groups.get(k).push(p);
     }
     const out = [...groups.values()];
-    for (const g of out) g.sort((a, b) => runNum(b) - runNum(a) || (b.updatedAt || 0) - (a.updatedAt || 0) || b.key.localeCompare(a.key));
+    const isExp = (p) => p.area === 'experiments';
+    for (const g of out) g.sort((a, b) => isExp(a) - isExp(b) || runNum(b) - runNum(a) || (b.updatedAt || 0) - (a.updatedAt || 0) || b.key.localeCompare(a.key));
     return out;
   }
   function runLabel(p, newest) {
     const day = p.updatedAt ? new Date(p.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+    if (p.area === 'experiments') return [`experiment ${p.film}`, p.verdict || '', day, `${p.clips}/${p.beats} clips`].filter(Boolean).join(' · ');
     return [`r${runNum(p)}${newest ? ' (latest)' : ''}`, day, `${p.beats} beats`, `${p.clips}/${p.beats} clips`].filter(Boolean).join(' · ');
   }
   function renderStorySelect() {
@@ -738,6 +750,68 @@
     scenes.forEach((s) => { const v = driftGet(s); if (v) reviewed++; if (v === 'drift') drift++; });
     return { total: scenes.length, reviewed, drift };
   }
+  // ------------------------------------------------------------------------------------------ history (bucket)
+  function loadHistory() {
+    if (S.histLoading === S.key) return;
+    const key = S.key;
+    S.histLoading = key;
+    api.history(key).then((h) => { S.hist = h; }).catch((e) => { S.hist = { key, error: e.message }; })
+      .finally(() => { S.histLoading = null; if (S.key === key && S.view === 'history') renderView(); });
+  }
+  function vHistory() {
+    const st = S.data.storage;
+    if (!st) return `<div class="empty-state">Versions are kept for films in the bucket. This folder is ${esc(onBranch())}, where git keeps its history.</div>`;
+    const H = S.hist;
+    if (!H || H.key !== S.key || (!H.error && H.current !== st.version)) { loadHistory(); return '<div class="loading">Loading versions…</div>'; }
+    if (H.error) return `<div class="empty-state err">${esc(H.error)}</div>`;
+    const exp = st.area === 'experiments';
+    const first = H.versions.find((v) => v.version === 1) || {};
+    const origin = exp && /^films\/([^@]+)/.exec(first.parent || '');
+    let h = '';
+    if (exp) {
+      const v = st.verdict || '';
+      const chip = (val, label) => `<button type="button" class="chip" data-action="verdict" data-v="${val}" aria-pressed="${v === val}" ${disCtl()}>${label}</button>`;
+      h += `<section class="card stack" style="margin-bottom:16px"><h3>Experiment ${esc(st.film)}</h3>
+        <p class="note" style="margin:0">${first.parent ? `Started from <b>${esc(first.parent)}</b>. ` : 'Started from scratch. '}Its files are kept forever; its rendered films for 30 days. The official film changes only when this is promoted.</p>
+        <div class="verdict" role="group" aria-label="Verdict">${chip('pass', 'Passes')}${chip('unsure', 'Unsure')}${chip('fail', 'Fails')}</div>
+        <div class="field"><label class="lbl" for="histNote">What changed, and how it looks</label><textarea id="histNote" rows="3" ${disCtl()}>${esc(st.note || '')}</textarea></div>
+        <div class="row"><button class="btn small" type="button" data-action="save-note" ${disCtl()}>Save note</button>
+        ${origin ? `<button class="btn primary" type="button" data-action="promote" data-film="${esc(origin[1])}" ${disCtl()}>Promote to ${esc(origin[1])}</button><span class="note">Makes this version ${st.version} the next version of the official film (files are copied, not made again).</span>` : ''}</div></section>`;
+    }
+    const rows = H.versions.map((v) => {
+      const cur = v.version === H.current;
+      const by = v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener">${esc(v.by || '')}</a>` : esc(v.by || '');
+      const act = cur ? '<span class="badge plain">current</span>'
+        : `<button class="btn small" type="button" data-action="restore" data-v="${v.version}" ${disCtl()} title="Save version ${v.version} again as the newest version">Restore</button>`;
+      return `<tr${cur ? ' class="current"' : ''}><td class="mono">v${v.version}</td><td class="note">${esc(when(v.saved))}</td><td>${by}</td><td>${esc(v.what || '')}${v.verdict ? ` <span class="badge plain">${esc(v.verdict)}</span>` : ''}${v.restoredFrom ? ` <span class="note">(from v${esc(v.restoredFrom)})</span>` : ''}</td><td class="r">${usd(v.usd || 0)}</td><td class="r">${v.clips ?? ''}/${v.beats ?? ''}</td><td>${act}</td></tr>`;
+    }).join('');
+    h += `<section class="card"><table class="ledger history"><thead><tr><th>Version</th><th>Saved</th><th>By</th><th>What changed</th><th class="r">Spent so far</th><th class="r">Clips</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="note">Stored in <span class="mono">gs://${esc(st.bucket)}/${esc(st.area)}/${esc(st.film)}/</span>. Media files are never overwritten: a new take adds a file, so every version above can be restored.</p></section>`;
+    return h;
+  }
+  async function doRestore(btn) {
+    const v = Number(btn.dataset.v);
+    const ok = await ask({ title: `Restore version ${v}?`, ok: 'Restore it',
+      html: `<p>Version ${v} becomes the newest version (${S.data.storage.version + 1}). Nothing is deleted: the current version stays in the history and can be restored again.</p><p class="note">The spend ledger and the latest rendered film stay as they are; export again for a film that matches.</p>` });
+    if (!ok) return;
+    try { S.data = await api.post(S.key, 'restore', { version: v }); S.hist = null; syncAccess(); toast(`Restored version ${v}.`); renderAll(); } catch (e) { toast(e.message, 'error'); }
+  }
+  async function doMark(body) {
+    try { S.data = await api.post(S.key, 'mark', body); S.hist = null; syncAccess(); toast('Saved.'); renderAll(); } catch (e) { toast(e.message, 'error'); }
+  }
+  async function doPromote(btn) {
+    const film = btn.dataset.film;
+    const ok = await ask({ title: `Promote to ${film}?`, ok: 'Promote',
+      html: `<p>This experiment's version ${S.data.storage.version} becomes the next version of the official film <b>${esc(film)}</b>. Its files are copied inside the bucket; nothing is generated or paid for.</p><p class="note">The film's earlier versions stay in its history and can be restored.</p>` });
+    if (!ok) return;
+    try {
+      const r = await api.post(S.key, 'promote', { film });
+      toast(`${film} is now at version ${r.version}.`);
+      S.state = await api.state();
+      location.hash = `#/${enc(r.key)}/history`;
+    } catch (e) { toast(e.message, 'error'); }
+  }
+
   function vDrift() {
     const p = P(); const d = D();
     const scenes = (p.scenes || []).map((s, i) => [s, d.scenes[i]]).filter(([s]) => s.videoClipUrl);
@@ -840,7 +914,7 @@
   }
 
   // ------------------------------------------------------------------------------------------ render
-  const RENDER = { story: vStory, voice: vVoice, cast: vCast, keyframes: vKeyframes, clips: vClips, music: vMusic, screening: vScreening, drift: vDrift, auto: vAuto };
+  const RENDER = { story: vStory, voice: vVoice, cast: vCast, keyframes: vKeyframes, clips: vClips, music: vMusic, screening: vScreening, drift: vDrift, auto: vAuto, history: vHistory };
   function renderView() {
     const view = $('#view');
     const y = window.scrollY;
@@ -1063,6 +1137,10 @@
     else if (act === 'export') doExport();
     else if (act === 'dispatch') openDispatch(a.dataset.kind, a.dataset.manifest || null);
     else if (act === 'login') doLogin();
+    else if (act === 'restore') doRestore(a);
+    else if (act === 'promote') doPromote(a);
+    else if (act === 'verdict') doMark({ verdict: a.dataset.v });
+    else if (act === 'save-note') doMark({ note: ($('#histNote') || {}).value || '' });
     else if (act === 'logout') doLogout();
     else if (act === 'gate-login') gateLogin();
     else if (act === 'play-film') { const v = $('#filmPlayer'); if (v) { v.src = a.dataset.src; v.play().catch(() => {}); v.scrollIntoView({ block: 'nearest' }); } }
@@ -1244,7 +1322,8 @@
     if (!projects.length) {
       $('#stageHead').innerHTML = '<div><div class="stage-kicker">Paperwing Studio</div><h1>No projects</h1></div>';
       $('#view').innerHTML = HOSTED()
-        ? `<div class="empty-state">No project folders on <span class="mono">${esc(S.state.assetsBranch || 'generated-assets')}</span>${S.state.repo ? ` of <span class="mono">${esc(S.state.repo)}</span>` : ''} match. A folder appears once a Generate assets run has saved its project.json.</div>`
+        ? (BUCKET() ? `<div class="empty-state">No films in <span class="mono">${esc(S.state.assetsBranch)}</span> yet. A film appears once a Generate assets run has saved it.</div>`
+          : `<div class="empty-state">No project folders on <span class="mono">${esc(S.state.assetsBranch || 'generated-assets')}</span>${S.state.repo ? ` of <span class="mono">${esc(S.state.repo)}</span>` : ''} match. A folder appears once a Generate assets run has saved its project.json.</div>`)
         : '<div class="empty-state">No project folders found. Start the studio with <span class="mono">--projects DIR</span> pointing at folders that hold project.json (or folders of them).</div>';
       return;
     }

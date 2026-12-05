@@ -565,10 +565,10 @@ function under each film's budget.
   into the URL the classic page would use (`model.with_media_urls`; the media proxy's path made absolute). Each
   carries its folder as `storyvidFolder`; a repeated project id gets the folder appended.
 - Google Drive is off on this site: sign-in never yields a token, so the screens cannot write to Drive, and the
-  Drive panel says the films live in the repository. Paperwing names a pilot's Drive folder after the pilot
+  Drive panel says the films are kept in storyvid's own storage, with every version. Paperwing names a pilot's Drive folder after the pilot
   (`shanhaijing/jingwei`), the folder AI Studio's Paperwing syncs to, so each project also gets
   `archiveRef = storyvid/<folder>`: should Drive ever be turned on here, it could not overwrite AI Studio's archives.
-  Nothing in the Python pipeline touches Drive; its outputs go to `generated-assets`.
+  Nothing in the Python pipeline touches Drive; its outputs go to `generated-assets` (the bucket, once it is on).
 - Their generate, save and export calls (`POST /api/pipeline/*`, `/api/archive/*`, `/api/export/*`) answer 403 with a
   note pointing to `/classic/`; the archive lists answer empty.
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
@@ -604,7 +604,10 @@ committed and the Vercel project sets `STUDIO_STORE=gcs`. Until then runs save t
   latest version; media are signed links (signed in parallel, cached); an edit is the next version, retried once if
   someone saved first; the gallery of Paperwing's screens shows official films only; `history`, `restore`, `promote`
   and `mark` endpoints. The function's identity is the Vercel OIDC token of each request; edits need only the
-  password, runs still need `GITHUB_TOKEN`. Tests: `tests/test_webapp_bucket.py`.
+  password, runs still need `GITHUB_TOKEN`. The classic page gains a **Versions & History** tool: every version of
+  the film (who saved it, what changed, its cost), Restore on any earlier one, and for an experiment its verdict
+  (pass / unsure / fail), a note and "Promote to <film>". Experiments are listed after the films in the story list.
+  Tests: `tests/test_webapp_bucket.py`.
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
