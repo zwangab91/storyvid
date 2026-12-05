@@ -37,7 +37,10 @@ Access (environment variables):
                         first); GET /api/projects/<key>/history lists versions; POST .../restore, .../promote and
                         .../mark restore one, make an experiment the film's next version, and record a verdict.
                         Media are signed links into the private bucket (12 h). Runs still dispatch in GitHub Actions
-                        (GITHUB_TOKEN), and the workflow saves to the bucket.
+                        (GITHUB_TOKEN), and the workflow saves to the bucket. GET /api/projects/<key>/record[?version=N]
+                        answers a version record with a signed link per file (python -m paperwing.store --studio).
+  STUDIO_READ_TOKEN     optional; a token for machines (a Claude Code session) that read without signing in: sent as
+                        "Authorization: Bearer <token>" on a GET, it gives the view role. Never edits or runs.
 
 A session is an HMAC-signed HttpOnly, Secure, SameSite=Strict cookie. Passwords are compared in constant time and
 failed sign-ins are rate limited per client and per instance. Writes keep the local server's checks: JSON only, and
@@ -126,6 +129,7 @@ class Settings:
         self.edit_password = env.get("STUDIO_PASSWORD") or ""
         self.view_password = env.get("STUDIO_VIEW_PASSWORD") or ""
         self.session_secret = env.get("STUDIO_SESSION_SECRET") or ""
+        self.read_token = env.get("STUDIO_READ_TOKEN") or ""
         self.folders = [p.strip() for p in get("STUDIO_FOLDERS").split(",") if p.strip()]
         self.store = get("STUDIO_STORE", "github").lower()  # "gcs": the films live in the bucket
 
@@ -140,6 +144,7 @@ class Auth:
     def __init__(self, s: Settings):
         self.edit = s.edit_password
         self.view = s.view_password
+        self.read_token = s.read_token
         self.key = hashlib.sha256("\0".join(["paperwing-studio-session", s.session_secret, self.edit, self.view])
                                   .encode("utf-8")).digest()
         self.fails: dict[str, deque] = {}
@@ -152,6 +157,16 @@ class Auth:
         is_edit = bool(self.edit) and hmac.compare_digest(given, _digest(self.edit))
         is_view = bool(self.view) and hmac.compare_digest(given, _digest(self.view))
         return "edit" if is_edit else "view" if is_view else None
+
+    def bearer(self, header: str | None) -> bool | None:
+        """An "Authorization: Bearer" header: True if it carries STUDIO_READ_TOKEN, False if it carries anything else,
+        None if there is none."""
+        if not header:
+            return None
+        kind, _, value = header.strip().partition(" ")
+        if kind.lower() != "bearer" or not value.strip():
+            return False
+        return bool(self.read_token) and hmac.compare_digest(_digest(value.strip()), _digest(self.read_token))
 
     def _sign(self, payload: str) -> str:
         return hmac.new(self.key, payload.encode("utf-8"), hashlib.sha256).hexdigest()
@@ -555,6 +570,19 @@ class HostedApp:
         return {"key": f.key, "area": f.area, "film": f.film, "current": f.version,
                 "versions": list(reversed(self.st.history(f.area, f.film)))}
 
+    def record_links(self, f: BucketFolder, version: int | None = None) -> dict:
+        """A version record with a signed link (`url`) on every file and render, for python -m paperwing.store
+        --studio."""
+        rec = f.rec if version in (None, f.version) else self.st.record(f.area, f.film, version)
+        if rec is None:
+            raise G.NotFound(f"{f.key} has no version {version}")
+        rec = json.loads(json.dumps(rec))
+        entries = [e for m in ("files", "renders") for e in (rec.get(m) or {}).values()]
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            for e, url in zip(entries, ex.map(lambda e: self.st.b.signed_url(e["object"]), entries)):
+                e["url"] = url
+        return rec
+
     def origin_film(self, f: BucketFolder) -> str | None:
         """The official film an experiment started from (its first version's parent), if any."""
         first = self.st.record(f.area, f.film, 1)
@@ -750,6 +778,19 @@ class HostedHandler(BaseHTTPRequestHandler):
 
     def _get(self, parts, q):
         app, role = self.A, self._role()
+        if not role:
+            ok = app.auth.bearer(self.headers.get("Authorization"))
+            if ok is not None:
+                client = self._client()
+                wait = app.auth.wait_for(client)
+                if wait:
+                    return self._json(429, {"error": f"Too many failed sign-ins; try again in {max(1, wait // 60)} min."},
+                                      {"Retry-After": str(wait)})
+                if not ok:
+                    app.auth.failed(client)
+                    time.sleep(FAIL_DELAY)
+                    return self._error(401, "That token is not right.")
+                role = "view"
         if not app.can_read(role):
             return self._json(401, {"error": "Sign in to open the studio.", "login": True, "auth": app.auth_info(role)})
         if parts == ["state"]:
@@ -767,9 +808,21 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._json(200, app.payload(f, role))
         if len(parts) == 3 and parts[0] == "projects" and parts[2] == "history":
             f = app.folder(parts[1])
+            if not f:
+                return self._error(404, "no such project")
             if not isinstance(f, BucketFolder):
                 return self._error(404, "versions are kept for films in the bucket (STUDIO_STORE=gcs)")
             return self._json(200, app.history(f))
+        if len(parts) == 3 and parts[0] == "projects" and parts[2] == "record":
+            f = app.folder(parts[1])
+            if not f:
+                return self._error(404, "no such project")
+            if not isinstance(f, BucketFolder):
+                return self._error(404, "versions are kept for films in the bucket (STUDIO_STORE=gcs)")
+            v = (q.get("version") or [""])[0]
+            if v and not v.isdigit():
+                return self._error(400, "version must be a number")
+            return self._json(200, app.record_links(f, int(v) if v else None))
         if len(parts) == 2 and parts[0] == "jobs":
             m = re.fullmatch(r"gh-(\d+)", parts[1])
             if not m:

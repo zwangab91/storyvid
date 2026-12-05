@@ -1,11 +1,12 @@
 # Paperwing Studio on Vercel
 
-The studio web app, hosted. It reads the project folders on the `generated-assets` branch. The site has two front
-ends over one API:
+The studio web app, hosted. It reads the project folders on the `generated-assets` branch, or, with
+`STUDIO_STORE=gcs`, the films in the private storage bucket (docs/STORAGE.md). The site has two front ends over one
+API:
 
 - **`/`: Paperwing Studio's own screens** (`paperwing/ui`), showing the newest run of each story. Read-only for now.
-- **`/classic/`: this repo's studio page** (`paperwing/webapp/static`). An edit is a commit to `generated-assets`,
-  and Run, Export and Dry run start the "Generate assets" workflow.
+- **`/classic/`: this repo's studio page** (`paperwing/webapp/static`). An edit is a commit to `generated-assets`
+  (in the bucket: the film's next version), and Run, Export and Dry run start the "Generate assets" workflow.
 
 The API is `api/studio.py`, `paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8
 describes how it works.
@@ -83,6 +84,8 @@ after saving) and the Production environment.
 | `STUDIO_VIEW_PASSWORD` | a second password for viewing only | optional: set it if viewing should need a password too |
 | `STUDIO_FOLDERS` | e.g. `pw_*` (comma-separated patterns) | optional: which folders to list (default: every folder with a `project.json`) |
 | `STUDIO_WORKFLOW_REF` | e.g. `main` | optional: the branch runs start on (default: the deployed branch) |
+| `STUDIO_STORE` | `gcs` | set once the films are in the bucket: read and edit them there instead of on `generated-assets` |
+| `STUDIO_READ_TOKEN` | 32 or more random characters (type Secret) | optional: lets Claude Code sessions read films (`python -m paperwing.store --studio`) without the view password |
 
 Changing `STUDIO_PASSWORD`, `STUDIO_VIEW_PASSWORD` or `STUDIO_SESSION_SECRET` signs everyone out. Redeploy after
 changing a variable.
@@ -106,9 +109,28 @@ app stays viewable, edits and runs turn off with a banner saying why, and runs a
 use the workflow's own token, not this one). Paid generation never uses this token; its key is the repository secret
 `GEMINI_API_KEY`.
 
+## The storage bucket (`STUDIO_STORE=gcs`)
+
+With `STUDIO_STORE=gcs` the app lists the films and experiments in the bucket named by `paperwing/store.json`, serves
+their media through signed links valid for 12 hours, saves each edit as the film's next version, and adds Versions &
+History (restore, verdict, note, promote) to the classic page. Edits need only the studio password; runs and exports
+still need `GITHUB_TOKEN`.
+
+- **No key in Vercel.** The function signs in to Google Cloud with the Vercel OIDC token of each request, which
+  `scripts/setup_storage.sh` trusts for this project's production environment only. In Settings → Security, "Secure
+  backend access with OIDC federation" must be on with issuer mode **Team** (the default for new projects).
+- **Set `STUDIO_VIEW_PASSWORD` too.** The bucket is private, but the signed links work for anyone who has them, so
+  the site must not show them to everyone.
+- Preview deployments are not trusted by the bucket; they show an error instead of the films.
+- **Claude Code sessions** read through `GET /api/projects/<key>/record` (a version with a signed link per file) with
+  `Authorization: Bearer <STUDIO_READ_TOKEN>`. The token only reads: it never edits or runs. Store the same value as
+  a network secret of the Claude Code environment for host `paperwing-studio.vercel.app`, so it never appears in a
+  chat.
+
 ## What to know
 
-- The repository is public, so the media files are public too. `STUDIO_VIEW_PASSWORD` hides the app, not the files.
+- On `generated-assets` the repository is public, so the media files are public too. `STUDIO_VIEW_PASSWORD` hides
+  the app, not the files. In the bucket they are private.
 - Clip frames are the clips themselves, paused at 0, 35, 65 and 97 % in the browser.
 - Videos up to 20 MB play from cdn.jsdelivr.net. Films over 20 MB play through the app's own `/api/media` proxy, in
   4 MB pieces. GitHub's raw host labels video as a download, which Safari may refuse.

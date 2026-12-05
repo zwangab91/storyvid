@@ -38,6 +38,10 @@ CLI (python -m paperwing.store):
     copy films/<id>[@N] experiments/<new>          start a new film or experiment from a version (refused if taken)
     restore films/<id>@N                           make an old version current again (as a new version)
     mark experiments/<id> --verdict pass --note .. record an experiment's verdict and note
+
+    --studio <url> (or PAPERWING_STUDIO) reads through the hosted studio instead of the bucket, for a machine with no
+    Google Cloud identity (a Claude Code session): films, history, exists, pull and verify only. The studio needs
+    STUDIO_READ_TOKEN set; send it as PAPERWING_STUDIO_TOKEN, or let a proxy add the Authorization header.
 """
 from __future__ import annotations
 
@@ -694,6 +698,97 @@ def open_store(log=print, **kw) -> Store:
     return Store(open_bucket(**kw), log=log)
 
 
+class _StudioLinks:
+    """The `bucket` of a StudioReader: objects are read through the signed links the studio gave with the record."""
+
+    def __init__(self, reader: "StudioReader"):
+        self.r = reader
+        self.name = reader.url
+
+    def read(self, name: str, generation=None) -> bytes:
+        url = self.r.links.get(name)
+        if not url:
+            raise NotFound(f"no link for {name}: read its version record first")
+        resp = self.r.session.get(url, timeout=600)
+        if resp.status_code == 404:
+            raise NotFound(name)
+        if resp.status_code != 200:
+            raise StoreError(resp.status_code, f"reading {name} answered {resp.status_code}")
+        return resp.content
+
+    def download(self, name: str, path: str, generation=None) -> int:
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        data = self.read(name, generation)
+        tmp = f"{path}.part-{os.getpid()}-{threading.get_ident()}"
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, path)
+        return len(data)
+
+
+class StudioReader(Store):
+    """Read-only access to the bucket through the hosted studio, for a machine with no Google Cloud identity (such as
+    a Claude Code session). GET /api/projects/<key>/record answers a version record with a signed link per file;
+    pull and verify then work as on the bucket, checking every file against its sha256. Writes are refused."""
+
+    def __init__(self, url: str, token: str | None = None, session=None, log=print):
+        import requests
+        self.url = url.rstrip("/")
+        self.token = token
+        self.session = session or requests.Session()
+        self.links: dict[str, str] = {}
+        super().__init__(_StudioLinks(self), log=log)
+
+    @staticmethod
+    def key(area: str, film: str) -> str:
+        check_id(area, film)
+        return film if area == "films" else f"exp~{film}"
+
+    def _get(self, path: str, params=None) -> dict:
+        headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
+        r = self.session.get(self.url + path, params=params, headers=headers, timeout=120)
+        try:
+            body = r.json()
+        except ValueError:
+            body = {}
+        if r.status_code == 200:
+            return body
+        msg = (body.get("error") if isinstance(body, dict) else None) or f"the studio answered {r.status_code}"
+        if r.status_code == 404:
+            raise NotFound(msg)
+        raise StoreError(r.status_code, f"{self.url}: {msg}")
+
+    def record(self, area: str, film: str, version: int | None = None) -> dict | None:
+        try:
+            rec = self._get(f"/api/projects/{self.key(area, film)}/record",
+                            {"version": str(version)} if version else None)
+        except NotFound as e:
+            if "STUDIO_STORE" in e.message:
+                raise StoreError(400, f"{self.url} does not keep its films in the bucket ({e.message})")
+            return None
+        for m in ("files", "renders"):
+            for e in (rec.get(m) or {}).values():
+                url = e.pop("url", None)
+                if url:
+                    self.links[e["object"]] = url
+        return rec
+
+    def history(self, area: str, film: str) -> list[dict]:
+        try:
+            return list(reversed(self._get(f"/api/projects/{self.key(area, film)}/history")["versions"]))
+        except NotFound:
+            return []
+
+    def films(self, area: str = "films") -> list[str]:
+        if area not in AREAS:
+            raise StoreError(400, f"area must be one of {', '.join(AREAS)}")
+        state = self._get("/api/state")
+        return sorted(p["film"] for p in state.get("projects") or [] if p.get("area") == area and p.get("film"))
+
+    def save(self, *a, **kw):
+        raise StoreError(403, "reading through the studio is read-only")
+
+
 # ---------------------------------------------------------------------------------------------- CLI
 def _when(saved: str | None) -> str:
     return (saved or "").replace("T", " ").replace("Z", "")
@@ -747,8 +842,16 @@ def main(argv=None, store: Store | None = None) -> int:
     s.add_argument("--verdict")
     s.add_argument("--note")
     s.add_argument("--by")
+    ap.add_argument("--studio", default=os.environ.get("PAPERWING_STUDIO") or None,
+                    help="read through this hosted studio instead of the bucket (films, history, exists, pull, verify)")
     a = ap.parse_args(argv)
 
+    if a.studio and not store:
+        if a.cmd not in ("films", "history", "exists", "pull", "verify"):
+            print(f"[store] {a.cmd} needs the bucket itself; through the studio only films, history, exists, pull "
+                  "and verify work", file=sys.stderr)
+            return 2
+        store = StudioReader(a.studio, token=os.environ.get("PAPERWING_STUDIO_TOKEN") or None)
     st = store or open_store()
     by = getattr(a, "by", None) or run_context()["by"]
     try:

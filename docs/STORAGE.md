@@ -1,7 +1,10 @@
 # Long-term storage for pipeline outputs
 
-Agreed with the owner in chat, December 2026. **Not implemented yet.** This is the spec the implementation follows; when
-it lands, ARCHITECTURE.md section 8 describes what was built and this file keeps the reasons.
+Agreed with the owner in chat, December 2026: Google Cloud Storage, private, in the Google Cloud project
+"Paperwing Animation Production". **Built and rehearsed offline (December 2026); switched on once the owner has run
+`scripts/setup_storage.sh`** and its settings are committed as `paperwing/store.json`. ARCHITECTURE.md section 8
+describes what was built; this file keeps the reasons. "Status" at the end lists what is built, what differs from the
+plan below, and what is still to come.
 
 ## Why change
 
@@ -32,8 +35,11 @@ Generated outputs live in object storage.
 
 ```text
 films/<film-id>/          official results, kept forever; the gallery shows only these
-experiments/<run-id>/     pipeline iterations; their own tab in the studio
-notebook/                 one small entry per experiment (kept forever)
+  versions/000001.json    one record per save: project.json, spend.json, studio.json, and a map of every file
+  media/<stem>.<hash8>.<ext>   content-named files, never overwritten
+experiments/<run-id>/     pipeline iterations, laid out the same; listed after the films in the studio
+renders/films/<film-id>/        the latest rendered film (MP4/WebM), overwritten by the next render
+renders/experiments/<run-id>/   the same for experiments; deleted after 30 days
 ```
 
 - A film's id is its manifest name today (`pw_kuafu_r3`); paths are never typed by hand, so nothing can save into
@@ -88,8 +94,8 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - **Autoclass on, final class Archive.** Files nobody opens move Standard → Nearline (30 days) → Coldline (90) → Archive
   (365) and stay there; opening one moves it back to Standard. Every class opens in milliseconds; Autoclass has no
   retrieval or minimum-duration fees, only about $0.0025 per 1,000 files a month. Files under 128 KB stay in Standard.
-- **Autoclass never deletes.** The only deletion rule: experiment film renders after 30 days (prefix `experiments/`,
-  film suffixes). Nothing is deleted for inactivity.
+- **Autoclass never deletes.** The only deletion rule: experiment film renders after 30 days (prefix
+  `renders/experiments/`). Nothing is deleted for inactivity.
 - **Soft delete 30 days**, so a mistaken delete can be restored.
 - **Budget alert** on the Google Cloud billing account, e.g. $5 a month, to catch a runaway loop.
 - Data lasts as long as the billing account stays in good standing.
@@ -114,9 +120,37 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 4. Do this before milestone 2 (scene-level fix buttons in Paperwing's screens), so fixes write to the bucket from the
    start.
 
-## Waiting on the owner
+## Status (December 2026)
 
-- Confirm Google Cloud Storage (vs R2), private (vs public), and which Google Cloud project.
-- Then a one-paste Cloud Shell script creates the bucket (Autoclass to Archive, soft delete, the deletion rule) and the
-  keyless access for GitHub Actions and Vercel; this session cannot sign in to Google Cloud.
-- Optional: keep MP4 only (halves film storage; YouTube needs only the MP4).
+**Built** (tests: `tests/test_store.py`, `tests/test_webapp_bucket.py`, offline against `tests/gcs_fake.py`):
+
+- `paperwing/gcs.py` (the bucket over Cloud Storage's JSON API, keyless credentials, signed links) and
+  `paperwing/store.py` (versions, `pull`, `push`, `watch`, `restore`, `mark`, promote and copy;
+  `python -m paperwing.store --help`).
+- The workflow saves paperwing runs to the bucket as they go (`store watch` beside the pipeline, a final `store push`
+  also when a run fails or is cancelled), loads a film's latest version first, and copies a film from
+  `generated-assets` the first time it is used. `area: experiments` runs an iteration; `task: import-films` and
+  `verify-films` copy and check films.
+- The hosted studio reads and edits films in the bucket (`STUDIO_STORE=gcs`), with History, Restore, verdicts, notes
+  and Promote on the classic page.
+- Rehearsed against copies of the real branch: two r3 films imported and checked byte for byte, a run with the
+  watcher, an experiment reusing its film's files, a dry run that writes nothing.
+
+**Differs from the plan above:**
+
+- No separate `notebook/`: an experiment's note, verdict, parent, code commit and cost live in its own versions, and
+  the studio lists them from there.
+- Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
+- Paperwing's own screens are unchanged apart from the Drive note: History, Restore and Promote are on the classic
+  page for now.
+
+**Still to come:** a Files view and experiment filters in the studio; "Run from this version"; the opt-in "reuse
+unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sign-in); freezing `generated-assets`
+(owner decision). Optional: keep MP4 only (halves film storage; YouTube needs only the MP4).
+
+**Switching it on:** the owner runs `scripts/setup_storage.sh` once in Cloud Shell (this session cannot sign in to
+Google Cloud) and passes on the `PAPERWING_STORE {...}` line it prints (bucket and project names, no secrets). Then:
+commit it as `paperwing/store.json`; run the workflow with `task: import-films` for the four r3 films; set
+`STUDIO_STORE=gcs`, `STUDIO_VIEW_PASSWORD` and `STUDIO_READ_TOKEN` on the Vercel project and redeploy; give Claude
+Code's environment the read token as a network secret for the studio's host, so sessions can pull films
+(`python -m paperwing.store --studio`).

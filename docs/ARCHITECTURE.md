@@ -578,7 +578,7 @@ function under each film's budget.
 public. The agreed design moves outputs to a private Google Cloud Storage bucket (`films/` kept forever, `experiments/`
 for pipeline iterations, every save a version), saved automatically as each file is paid for. Built and rehearsed
 offline; it switches on when `paperwing/store.json` (the bucket's settings, from `scripts/setup_storage.sh`) is
-committed and the Vercel project sets `STUDIO_STORE=gcs`. Until then runs save to `generated-assets` as before.
+committed and the Vercel project sets `STUDIO_STORE=gcs` (docs/VERCEL.md). Until then runs save to `generated-assets` as before.
 
 - `paperwing/gcs.py`: the bucket through Cloud Storage's JSON API with `requests` only (so the Vercel function can use
   it), keyless credentials (a GitHub Actions or Vercel OIDC token, exchanged through Google's STS for a one-hour token
@@ -607,6 +607,9 @@ committed and the Vercel project sets `STUDIO_STORE=gcs`. Until then runs save t
   password, runs still need `GITHUB_TOKEN`. The classic page gains a **Versions & History** tool: every version of
   the film (who saved it, what changed, its cost), Restore on any earlier one, and for an experiment its verdict
   (pass / unsure / fail), a note and "Promote to <film>". Experiments are listed after the films in the story list.
+  `GET /api/projects/<key>/record` answers a version with a signed link per file; `STUDIO_READ_TOKEN`, sent as a
+  bearer token on a GET, reads without signing in. `store.StudioReader` (`python -m paperwing.store --studio <url>`)
+  uses them to pull and verify films on a machine with no Google Cloud identity, such as a Claude Code session.
   Tests: `tests/test_webapp_bucket.py`.
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow

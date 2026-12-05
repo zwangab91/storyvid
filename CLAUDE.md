@@ -27,6 +27,9 @@ python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-on
 # hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
 #   /  = Paperwing's own screens (paperwing/ui, read-only); /classic/ = the studio page above (edits, runs)
 bash scripts/build_site.sh                       # build the hosted site's pages into paperwing/ui/dist (npm)
+python -m paperwing.store --help                 # films in the bucket (docs/STORAGE.md): history, pull, promote, restore
+python -m paperwing.store --studio https://paperwing-studio.vercel.app pull films/pw_<name> <dir>
+                                                 # read a film from a Claude session: through the studio (read token)
 scripts/sync_paperwing_ui.sh <paperwing-studio checkout> <commit>   # re-copy Paperwing's screens when upstream moves
 ```
 
@@ -35,8 +38,14 @@ secret `GEMINI_API_KEY`):
 
 ```bash
 gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f max_images=12 -f dry_run=false
-git fetch origin generated-assets && git archive FETCH_HEAD pw_<name> | tar -x -C <dir>   # get the outputs
+git fetch origin generated-assets && git archive FETCH_HEAD pw_<name> | tar -x -C <dir>   # get the outputs (branch)
+gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
+  -f experiment=<name>-<what changed> -f note="<what changed and why>" -f dry_run=false   # an iteration
 ```
+
+Once `paperwing/store.json` is committed, paperwing runs save to the private bucket instead of `generated-assets`
+(each paid file as it lands, and a version at the end): read them with `python -m paperwing.store --studio ...`
+above (`STUDIO_READ_TOKEN` reaches the studio as a network secret of this environment), or in the hosted studio.
 
 A Paperwing manifest has `budget_usd` and `minutes`; a run that hits either saves what it has, and running the same
 manifest again continues from `project.json` without paying twice. The workflow renders the film when every beat has
@@ -57,6 +66,10 @@ a clip; if that fails, export locally with the command above.
   owner wants Claude listed as a contributor.
 - **Branches.** `main` is what the owner looks at; `generated-assets` holds paid outputs written by the workflow and is
   never merged into `main`. Ask before merging or force-pushing anything to `main`.
+- **Experiments vs films** (once the bucket is on). Runs that try a change to prompts, settings or code are
+  experiments (`-f area=experiments`, with a note saying what changed); they start from the film's latest version and
+  reuse its files. Record a verdict (`store mark`, or the studio's History view). Promote one into `films/` only when
+  the owner says so ("promote it if it passes" counts). Never delete anything from the bucket.
 - **Stories must be free to use.** Public-domain tales only (Aesop, Grimm, Andersen, Perrault, Kipling's *Just So
   Stories*, Chinese myths), from translations published before 1931 or retold in our own words. No modern characters
   or franchises (e.g. Llama Llama), and nothing from studio versions (Disney names, designs, songs, plot changes).
@@ -82,8 +95,10 @@ a clip; if that fails, export locally with the command above.
 ## Next (agreed with the owner, Dec 2026)
 
 - **Storage migration** (`docs/STORAGE.md`): outputs move from the `generated-assets` branch to a private Google Cloud
-  Storage bucket, saved automatically, with `experiments/` for pipeline iterations and promotion to `films/`. Waiting on
-  the owner's confirmation of the store, privacy and Google Cloud project. Until it lands, `generated-assets` is still
+  Storage bucket (project "Paperwing Animation Production"), saved automatically, with `experiments/` for pipeline
+  iterations and promotion to `films/`. Built and tested offline; waiting on the owner to run
+  `scripts/setup_storage.sh` in Cloud Shell and pass on its `PAPERWING_STORE {...}` line ("Switching it on" in
+  STORAGE.md lists the steps after that). Until it lands, `generated-assets` is still
   where runs save.
 - **Milestone 2:** scene-level fix buttons in Paperwing's screens on the hosted site, calling Gemini from Vercel under
   each film's budget (needs Vercel Pro, `GEMINI_API_KEY` in Vercel, Gemini credits). After the storage migration.

@@ -83,11 +83,17 @@ class FakeGCS:
             return Response(200, {"value": "github-jwt"})
         if u.netloc != "storage.googleapis.com":
             return Response(404, {"error": {"message": f"no fake for {url}"}})
+        if "X-Goog-Signature" in q and u.path.startswith(f"/{self.bucket}/"):  # a signed link: no Authorization
+            obj = self.objects.get(urllib.parse.unquote(u.path[len(self.bucket) + 2:]))
+            return Response(200, content=obj["data"]) if obj else Response(404, {"error": {"message": "NoSuchKey"}})
         if headers.get("Authorization") not in (f"Bearer {SA_TOKEN}", f"Bearer {STATIC_TOKEN}"):
             return Response(401, {"error": {"message": "no credentials"}})
         if self.fail_next:
             return Response(self.fail_next.pop(0), {"error": {"message": "try again"}})
         return self._storage(method, u.path, q, headers, data, json)
+
+    def get(self, url, params=None, headers=None, timeout=None, **kw):
+        return self.request("GET", url, params=params, headers=headers, timeout=timeout)
 
     def _storage(self, method, path, q, headers, data, body):
         parts = path.split("/")

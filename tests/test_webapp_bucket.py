@@ -85,7 +85,8 @@ def studio(bucket, monkeypatch):
                 jar["c"] = hd["Set-Cookie"].split(";")[0]
             return code, json.loads(raw.decode() or "null")
 
-        return {"app": app, "json": js, "login": lambda: js("POST", "/api/login", {"password": "edit-pass"})}
+        return {"app": app, "json": js, "base": base,
+                "login": lambda: js("POST", "/api/login", {"password": "edit-pass"})}
 
     yield start
     for srv in servers:
@@ -202,3 +203,50 @@ def test_store_errors_reach_the_page_as_http_errors(studio, bucket):
     bucket["fake"].fail_next = [403] * 4
     code, d = h["json"]("GET", "/api/state")
     assert code == 403 and "Google Cloud Storage" in d["error"]
+
+
+class Router:
+    """The session of a StudioReader in tests: the studio over real HTTP, the signed links from the fake bucket."""
+
+    def __init__(self, fake):
+        import requests
+        self.fake = fake
+        self.http = requests.Session()
+        self.http.trust_env = False  # no proxy for the local server
+
+    def get(self, url, **kw):
+        return self.http.get(url, **kw) if url.startswith("http://127.0.0.1") else self.fake.get(url, **kw)
+
+
+def test_a_read_token_lets_a_machine_read_without_signing_in(studio):
+    h = studio(STUDIO_VIEW_PASSWORD="view-pass", STUDIO_READ_TOKEN="read-token")
+    assert h["json"]("GET", "/api/state")[0] == 401
+    code, state = h["json"]("GET", "/api/state", headers={"Authorization": "Bearer read-token"})
+    assert code == 200 and state["auth"]["canEdit"] is False and len(state["projects"]) == 2
+    assert h["json"]("GET", "/api/state", headers={"Authorization": "Bearer view-pass"})[0] == 401  # the token only
+    assert h["json"]("GET", "/api/state", headers={"Authorization": "Basic eDp5"})[0] == 401
+    code, _ = h["json"]("PATCH", f"/api/projects/{KEY}", {"changes": [
+        {"target": "project", "field": "title", "value": "X"}]}, headers={"Authorization": "Bearer read-token"})
+    assert code in (401, 403)  # never edits
+
+
+def test_a_film_is_pulled_and_verified_through_the_studio(studio, bucket, tmp_path):
+    h = studio(STUDIO_VIEW_PASSWORD="view-pass", STUDIO_READ_TOKEN="read-token")
+    base = h["base"]
+    rd = S.StudioReader(base, token="read-token", session=Router(bucket["fake"]), log=lambda *a: None)
+    assert rd.films("films") == [KEY] and rd.films("experiments") == ["tortoise-try"]
+    assert [v["version"] for v in rd.history("films", KEY)] == [1]
+    out = str(tmp_path / "pulled")
+    rec = rd.pull("experiments", "tortoise-try", out, renders=True)
+    assert rec["version"] == 1
+    with open(os.path.join(out, "media", "clip-2.mp4"), "rb") as f:
+        assert f.read().endswith(b"a new take")
+    assert rd.verify("experiments", "tortoise-try", out, download=True) == []
+    assert rd.record("films", "no-such-film") is None
+    with pytest.raises(gcs.StoreError):
+        rd.save("films", KEY, {}, 1, by="x")
+    assert S.main(["--studio", base, "restore", f"films/{KEY}@1"]) == 2
+    bad = S.StudioReader(base, token="wrong", session=Router(bucket["fake"]), log=lambda *a: None)
+    with pytest.raises(gcs.StoreError) as e:
+        bad.history("films", KEY)
+    assert e.value.status == 401
