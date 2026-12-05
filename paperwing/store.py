@@ -27,8 +27,9 @@ ledger and edit log (money spent stays spent) and the latest renders.
 
 CLI (python -m paperwing.store):
     films [--area experiments]                     list films with their latest version
+    exists films/<id>                              print its latest version number (exit 1: none)
     history films/<id>                             every version: time, who, what, cost
-    pull films/<id>[@N] <dir> [--renders]          write a version into a folder
+    pull films/<id>[@N] <dir> [--renders]          write a version into a folder (--no-media: records only)
     push <dir> films/<id> [--by ..] [--what ..]    save a folder as the next version (if anything changed)
     watch <dir> films/<id> [--interval 30]         keep saving while a run writes into the folder
     import <dir> films/<id>                        first save of a folder from the generated-assets branch
@@ -158,7 +159,8 @@ def git_mtimes(root: str) -> dict[str, float]:
     """rel -> time of the last commit that changed it, for a folder inside a git checkout (as GitHubFolder dates
     files), so an imported film's files keep the times the studio's "outdated" checks compare against."""
     try:
-        out = subprocess.run(["git", "-C", root, "log", "--format=@%ct", "--name-only", "--relative", "--", "."],
+        out = subprocess.run(["git", "-C", root, "log", "--format=@%ct", "--name-only", "--relative", "--no-renames",
+                              "--", "."],
                              capture_output=True, text=True, check=True, timeout=120).stdout
     except (OSError, subprocess.SubprocessError):
         return {}
@@ -199,6 +201,22 @@ def beats_of(rec: dict | None) -> tuple[int, int]:
     return len(scenes), sum(1 for s in scenes if isinstance(s, dict) and s.get("videoClipUrl"))
 
 
+def _same_record(name: str, a: str | None, b: str | None) -> bool:
+    """Equal texts, or two project.json that differ only in updatedAt (every run's start re-saves the project)."""
+    if a == b:
+        return True
+    if name != "project.json" or a is None or b is None:
+        return False
+    try:
+        pa, pb = json.loads(a), json.loads(b)
+    except ValueError:
+        return False
+    if isinstance(pa, dict) and isinstance(pb, dict):
+        pa.pop("updatedAt", None)
+        pb.pop("updatedAt", None)
+    return pa == pb
+
+
 def diff(old: dict | None, new: dict) -> dict:
     """What changed between two records: {"records": [...], "files": [...], "renders": [...]}."""
     old = old or {}
@@ -206,7 +224,7 @@ def diff(old: dict | None, new: dict) -> dict:
     for key in ("records", "files", "renders"):
         a, b = old.get(key) or {}, new.get(key) or {}
         if key == "records":
-            out[key] = sorted(k for k in b if a.get(k) != b[k])
+            out[key] = sorted(k for k in b if not _same_record(k, a.get(k), b[k]))
         else:
             out[key] = sorted(k for k in b if (a.get(k) or {}).get("sha256") != b[k].get("sha256"))
     return out
@@ -497,14 +515,16 @@ class Store:
                 return saved
 
     # ---- loading
-    def pull(self, area: str, film: str, root: str, version: int | None = None, renders: bool = False) -> dict | None:
+    def pull(self, area: str, film: str, root: str, version: int | None = None, renders: bool = False,
+             media: bool = True) -> dict | None:
         """Write a version (default: the latest) into the folder: its records, and every file that is not already
-        there with the same content. Renders only if asked (they are free to rebuild). -> the record, or None."""
+        there with the same content. Renders only if asked (they are free to rebuild); media=False writes the records
+        alone (enough for a dry run's estimate). -> the record, or None."""
         rec = self.record(area, film, version)
         if rec is None:
             return None
         os.makedirs(root, exist_ok=True)
-        jobs = [(rel, e, False) for rel, e in (rec.get("files") or {}).items()]
+        jobs = [(rel, e, False) for rel, e in (rec.get("files") or {}).items()] if media else []
         if renders:
             jobs += [(rel, e, True) for rel, e in (rec.get("renders") or {}).items()]
 
@@ -686,10 +706,13 @@ def main(argv=None, store: Store | None = None) -> int:
     s.add_argument("--area", default="films", choices=AREAS)
     s = sub.add_parser("history")
     s.add_argument("ref")
+    s = sub.add_parser("exists", help="print the latest version number; exit 1 if the film has none")
+    s.add_argument("ref")
     s = sub.add_parser("pull")
     s.add_argument("ref")
     s.add_argument("dir")
     s.add_argument("--renders", action="store_true")
+    s.add_argument("--no-media", action="store_true", help="the records only (for a dry run)")
     s.add_argument("--if-exists", action="store_true", help="exit 0 without pulling when the film has no versions")
     for name in ("push", "import"):
         s = sub.add_parser(name)
@@ -703,7 +726,7 @@ def main(argv=None, store: Store | None = None) -> int:
     s = sub.add_parser("watch")
     s.add_argument("dir")
     s.add_argument("ref")
-    s.add_argument("--interval", type=float, default=30.0)
+    s.add_argument("--interval", type=float, default=float(os.environ.get("PAPERWING_WATCH_SECONDS") or 30.0))
     s.add_argument("--project-every", type=float, default=120.0)
     s.add_argument("--base")
     s.add_argument("--by")
@@ -741,9 +764,15 @@ def main(argv=None, store: Store | None = None) -> int:
             for h in st.history(area, film):
                 print(f"v{h['version']:<4} {_when(h.get('saved'))}  ${float(h.get('usd') or 0):8.2f}  "
                       f"{h.get('by', '')}: {h.get('what', '')}")
+        elif a.cmd == "exists":
+            area, film, _ = parse_ref(a.ref)
+            n = st.latest_number(area, film)
+            if not n:
+                return 1
+            print(n)
         elif a.cmd == "pull":
             area, film, v = parse_ref(a.ref)
-            if st.pull(area, film, a.dir, v, renders=a.renders) is None:
+            if st.pull(area, film, a.dir, v, renders=a.renders, media=not a.no_media) is None:
                 print(f"[store] {ref_text(area, film, v)} has no versions")
                 return 0 if a.if_exists else 1
         elif a.cmd in ("push", "import"):
@@ -803,6 +832,11 @@ def main(argv=None, store: Store | None = None) -> int:
             print(ref_text(area, film, st.mark(area, film, by, a.verdict, a.note)))
     except StoreError as e:
         print(f"[store] {e.message}", file=sys.stderr)
+        return 2
+    except Exception as e:  # anything else is also "could not tell": never exit 1, which `exists` uses for "none"
+        import traceback
+        traceback.print_exc()
+        print(f"[store] {e!r}", file=sys.stderr)
         return 2
     return 0
 

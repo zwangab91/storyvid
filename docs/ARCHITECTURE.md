@@ -576,8 +576,9 @@ function under each film's budget.
 
 **Planned: outputs move to object storage (`docs/STORAGE.md`).** The `generated-assets` branch does not scale and is
 public. The agreed design moves outputs to a private Google Cloud Storage bucket (`films/` kept forever, `experiments/`
-for pipeline iterations, every save a version), saved automatically as each file is paid for. Being built: the client
-and the film store are in, the workflow and the hosted app do not use them yet.
+for pipeline iterations, every save a version), saved automatically as each file is paid for. Built and rehearsed
+offline; it switches on when `paperwing/store.json` (the bucket's settings, from `scripts/setup_storage.sh`) is
+committed and the Vercel project sets `STUDIO_STORE=gcs`. Until then runs save to `generated-assets` as before.
 
 - `paperwing/gcs.py`: the bucket through Cloud Storage's JSON API with `requests` only (so the Vercel function can use
   it), keyless credentials (a GitHub Actions or Vercel OIDC token, exchanged through Google's STS for a one-hour token
@@ -591,6 +592,19 @@ and the film store are in, the workflow and the hosted app do not use them yet.
   folder and `push` saves one; `watch` saves during a run (files that stopped changing, a version when a paid file or
   the ledger changed); `transfer` promotes an experiment or copies a film; `restore` re-saves an old version as the
   newest, keeping the latest ledger. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
+- The workflow (`assets.yml`), for paperwing manifests once `store.json` exists: loads the film's latest version
+  (a film still only on `generated-assets` is first saved from it: `scripts/branch_film.sh` checks out that one folder
+  with its history, and `store import` saves and verifies it byte for byte), runs `store watch` beside the pipeline so
+  each paid file is uploaded once it stops changing, and ends with `store push` (renders included), also when the run
+  fails or is cancelled. Inputs: `area: experiments` (with `experiment`, `from`, `note`) saves a pipeline iteration
+  under `experiments/<id>` starting from the film's latest version, reusing its files; `task: import-films` /
+  `verify-films` copy and check films from the branch. Experiment runs are titled `... (experiment <id>)` and do not
+  lock the film. Hybrid manifests keep using the branch.
+- The hosted studio with `STUDIO_STORE=gcs` (`webapp/bucket.py`): `BucketFolder` is a `ProjectFolder` over a film's
+  latest version; media are signed links (signed in parallel, cached); an edit is the next version, retried once if
+  someone saved first; the gallery of Paperwing's screens shows official films only; `history`, `restore`, `promote`
+  and `mark` endpoints. The function's identity is the Vercel OIDC token of each request; edits need only the
+  password, runs still need `GITHUB_TOKEN`. Tests: `tests/test_webapp_bucket.py`.
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
@@ -640,7 +654,7 @@ storyvid/
 │                       # test_webapp_hosted.py runs the hosted app against a fake GitHub
 ├── .github/workflows/  # assets.yml: the "Generate assets" workflow
 ├── scripts/            # fetch_models.py; build_site.sh (the Vercel build); sync_paperwing_ui.sh (copy upstream screens);
-│                       # setup_storage.sh (one-time Google Cloud setup of the bucket)
+│                       # setup_storage.sh (one-time Google Cloud setup of the bucket); branch_film.sh
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)
 └── requirements.txt
 ```

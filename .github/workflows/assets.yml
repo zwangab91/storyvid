@@ -6,11 +6,21 @@
 # generated-assets branch, so main stays small and paid images are kept even if a later step fails.
 # Manifests with "kind": "paperwing" run the Python port of Paperwing Studio (paperwing/) and render its film; they
 # have their own budget_usd and stop starting new calls after "minutes", so a long film can be finished by re-running.
+# Once paperwing/store.json exists, paperwing runs save to the Google Cloud Storage bucket instead (docs/STORAGE.md):
+# the film is loaded from its latest version, every paid file is uploaded as soon as it is written, and each run ends
+# with a version; area "experiments" saves a pipeline iteration apart from the official film. Signing in to Google
+# Cloud is keyless (this run's OIDC token, hence id-token: write). Hybrid manifests keep using the branch.
+# task "import-films" / "verify-films" copy films from the generated-assets branch into the bucket and check them.
 # Different manifests run in parallel; runs of the same manifest queue.
 name: Generate assets
 # The run's title names its manifest, so the studio web app (paperwing/webapp/hosted.py) can tell which output folder a
 # run writes, show its status, and hold edits to that folder while the run's save step is pending.
-run-name: "Generate assets: ${{ inputs.manifest }}${{ inputs.dry_run && ' (dry run)' || '' }}"
+# An experiment run adds " (experiment <id>)" (default id: <manifest name>-run<run number>).
+run-name: >-
+  ${{ inputs.task != 'generate' && format('Storage: {0} {1}', inputs.task, inputs.films) ||
+  format('Generate assets: {0}{1}{2}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
+  inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || format('run{0}', github.run_number))
+  || '') }}
 
 on:
   workflow_dispatch:
@@ -27,12 +37,37 @@ on:
         description: Only print the plan and estimated cost (no API calls, no cost)
         type: boolean
         default: true
+      area:
+        description: "Paperwing runs (bucket): films = the official film; experiments = a pipeline iteration"
+        type: choice
+        options: [films, experiments]
+        default: films
+      experiment:
+        description: "Experiment id (area experiments); default <manifest name>-run<N>"
+        default: ""
+      from:
+        description: "Experiment start: films/<id>[@N] (default: the film's latest version) or new"
+        default: ""
+      note:
+        description: What this experiment changes (prompts, code); shown in the studio
+        default: ""
+      task:
+        description: "generate; or import-films / verify-films: copy films from generated-assets to the bucket"
+        type: choice
+        options: [generate, import-films, verify-films]
+        default: generate
+      films:
+        description: "import-films / verify-films: film ids (folders on generated-assets), space-separated"
+        default: ""
 
 permissions:
   contents: write
+  id-token: write   # keyless Google Cloud access for the bucket (Workload Identity Federation)
 
-concurrency:
-  group: generate-assets-${{ inputs.manifest }}
+concurrency:  # runs that write the same folder queue; experiments with their own ids run alongside
+  group: >-
+    generate-assets-${{ inputs.task || 'generate' }}-${{ inputs.manifest }}${{ inputs.area == 'experiments' &&
+    format('-experiment-{0}', inputs.experiment || github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -43,6 +78,13 @@ jobs:
       MANIFEST: ${{ inputs.manifest }}
       MAX_IMAGES: ${{ inputs.max_images }}
       DRY_RUN: ${{ inputs.dry_run }}
+      AREA: ${{ inputs.area || 'films' }}
+      EXPERIMENT: ${{ inputs.experiment }}
+      FROM: ${{ inputs.from }}
+      NOTE: ${{ inputs.note }}
+      TASK: ${{ inputs.task || 'generate' }}
+      FILMS: ${{ inputs.films }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
@@ -53,15 +95,24 @@ jobs:
       - name: Install dependencies
         run: |
           pip install requests pillow numpy opencv-python-headless
-          if grep -q '"kind": *"paperwing"' "$MANIFEST"; then
+          if [ "$TASK" = "generate" ] && grep -q '"kind": *"paperwing"' "$MANIFEST"; then
             pip install skia-python
             sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libegl1 libgl1 libfontconfig1
           fi
 
       - name: Check inputs
+        id: mode
         env:
           HAS_KEY: ${{ secrets.GEMINI_API_KEY != '' }}
         run: |
+          id_ok() { [[ "$1" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$ ]] && [[ "$1" != *..* ]]; }
+          if [ "$TASK" != "generate" ]; then
+            [ -f paperwing/store.json ] || { echo "::error::paperwing/store.json is missing (run scripts/setup_storage.sh)"; exit 1; }
+            [ -n "$FILMS" ] || { echo "::error::name the films to $TASK"; exit 1; }
+            for f in $FILMS; do id_ok "$f" || { echo "::error::not a film id: $f"; exit 1; }; done
+            echo "store=bucket" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           case "$MAX_IMAGES" in ''|*[!0-9]*) echo "::error::max_images must be a whole number"; exit 1;; esac
           case "$MANIFEST" in *.json) ;; *) echo "::error::manifest must be a .json file"; exit 1;; esac
           [ -f "$MANIFEST" ] || { echo "::error::no such manifest: $MANIFEST"; exit 1; }
@@ -69,9 +120,38 @@ jobs:
             echo "::error::Add the repository secret GEMINI_API_KEY (Settings > Secrets and variables > Actions)."
             exit 1
           fi
+          store=branch
+          if [ -f paperwing/store.json ] && grep -q '"kind": *"paperwing"' "$MANIFEST"; then store=bucket; fi
+          if [ "$AREA" = "experiments" ]; then
+            [ "$store" = bucket ] || { echo "::error::experiments are paperwing runs saved to the bucket (paperwing/store.json)"; exit 1; }
+            [ -z "$EXPERIMENT" ] || id_ok "$EXPERIMENT" || { echo "::error::not an experiment id: $EXPERIMENT"; exit 1; }
+            case "$FROM" in ''|new) ;; films/*|experiments/*) id_ok "$(basename "${FROM%@*}")" || { echo "::error::bad from: $FROM"; exit 1; };;
+              *) echo "::error::from must be films/<id>[@N], experiments/<id>[@N] or new"; exit 1;; esac
+          fi
+          echo "store=$store" >> "$GITHUB_OUTPUT"
+          echo "Outputs are saved to: $store"
+
+      - name: Copy films from generated-assets into the bucket
+        if: ${{ inputs.task == 'import-films' || inputs.task == 'verify-films' }}
+        run: |
+          work="$RUNNER_TEMP/branch"
+          failed=0
+          for film in $FILMS; do
+            echo "::group::$film"
+            dir=$(bash scripts/branch_film.sh "$film" "$work") || { echo "::error::$film is not on generated-assets"; failed=1; echo "::endgroup::"; continue; }
+            if [ "$TASK" = "import-films" ] && ! python -m paperwing.store exists "films/$film" >/dev/null; then
+              python -m paperwing.store import "$dir" "films/$film" || failed=1   # verifies every file after saving
+            else
+              python -m paperwing.store verify "films/$film@1" "$dir" --download || failed=1
+            fi
+            python -m paperwing.store history "films/$film" | tail -3
+            echo "::endgroup::"
+          done
+          exit $failed
 
       - name: Check out earlier outputs (generated-assets branch)
         id: prep
+        if: ${{ steps.mode.outputs.store == 'branch' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -84,22 +164,114 @@ jobs:
             git -C "$RUNNER_TEMP/gen" rm -rfq .
           fi
 
+      - name: Load the film from the bucket
+        id: load
+        if: ${{ steps.mode.outputs.store == 'bucket' && (inputs.task == 'generate' || inputs.task == '') }}
+        run: |
+          name="$(basename "$MANIFEST" .json)"
+          out="$RUNNER_TEMP/film/$name"
+          media=(); [ "$DRY_RUN" = "true" ] && media=(--no-media)
+          # latest <ref>: sets v to its latest version; returns 1 if it has none; stops if the bucket cannot be read.
+          latest() {
+            local rc=0
+            v=$(python -m paperwing.store exists "$1") || rc=$?
+            [ "$rc" -eq 0 ] && return 0
+            [ "$rc" -eq 1 ] && return 1
+            echo "::error::could not read $1 from the bucket"
+            exit 1
+          }
+          # A film still only on the generated-assets branch is saved to the bucket first (not in a dry run).
+          first_save() {
+            latest "films/$1" && return 0
+            dir=$(bash scripts/branch_film.sh "$1" "$RUNNER_TEMP/branch") || return 0
+            if [ "$DRY_RUN" = "true" ]; then cp "$dir/project.json" "$out/" 2>/dev/null || true; return 0; fi
+            python -m paperwing.store import "$dir" "films/$1"
+          }
+          mkdir -p "$out"
+          base=""
+          if [ "$AREA" = "experiments" ]; then
+            target="experiments/${EXPERIMENT:-$name-run$GITHUB_RUN_NUMBER}"
+          else
+            target="films/$name"
+          fi
+          if latest "$target"; then
+            echo "Continuing $target from version $v"
+            python -m paperwing.store pull "$target@$v" "$out" "${media[@]}"
+          elif [ "$AREA" = "experiments" ] && [ "$FROM" != "new" ]; then
+            from="${FROM:-films/$name}"
+            src="${from%@*}"
+            [ "${src%%/*}" = "films" ] && first_save "${src#films/}"
+            if latest "$src"; then
+              [ "$from" = "$src" ] && from="$src@$v"
+              echo "Starting $target from $from"
+              python -m paperwing.store pull "$from" "$out" "${media[@]}"
+              base="$from"
+            else
+              echo "$src has no versions; $target starts from scratch"
+            fi
+          elif [ "$AREA" = "films" ]; then
+            first_save "$name"
+            if latest "$target"; then
+              python -m paperwing.store pull "$target@$v" "$out" "${media[@]}"
+            elif [ "$DRY_RUN" = "true" ]; then
+              echo "$target is not in the bucket yet; the first real run saves it (from generated-assets if it is there)"
+            else
+              echo "$target is new"
+            fi
+          fi
+          { echo "out=$out"; echo "target=$target"; echo "base=$base"; } >> "$GITHUB_OUTPUT"
+
       - name: Generate
+        if: ${{ inputs.task == 'generate' || inputs.task == '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORE: ${{ steps.mode.outputs.store }}
+          OUT: ${{ steps.load.outputs.out }}
+          TARGET: ${{ steps.load.outputs.target }}
+          BASE: ${{ steps.load.outputs.base }}
         run: |
-          out="$RUNNER_TEMP/gen/$(basename "$MANIFEST" .json)"
+          out="${OUT:-$RUNNER_TEMP/gen/$(basename "$MANIFEST" .json)}"
           if [ "$DRY_RUN" = "true" ]; then
             python -m storyvid.assets "$MANIFEST" --out "$out" --max-images "$MAX_IMAGES" --dry-run
-          else
-            python -m storyvid.assets "$MANIFEST" --out "$out" --max-images "$MAX_IMAGES"
+            exit 0
           fi
+          if [ "$STORE" = "bucket" ]; then
+            # Upload each paid file as soon as it is written, and save a version as the run goes.
+            python -m paperwing.store watch "$out" "$TARGET" ${BASE:+--base "$BASE"} &
+            watcher=$!
+            echo "$watcher" > "$RUNNER_TEMP/watcher.pid"
+            trap 'kill -TERM "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null || true' EXIT
+          fi
+          python -m storyvid.assets "$MANIFEST" --out "$out" --max-images "$MAX_IMAGES"
 
       - name: Cut the images into pieces
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && steps.mode.outputs.store == 'branch' }}
         run: |
           out="$RUNNER_TEMP/gen/$(basename "$MANIFEST" .json)"
           ls "$out"/*.png >/dev/null 2>&1 && python -m storyvid.cutout "$out"/*.png --out "$out" || echo "no images"
+
+      - name: Save the film to the bucket
+        if: ${{ always() && !inputs.dry_run && steps.load.outcome == 'success' }}
+        env:
+          OUT: ${{ steps.load.outputs.out }}
+          TARGET: ${{ steps.load.outputs.target }}
+          BASE: ${{ steps.load.outputs.base }}
+        run: |
+          if [ -f "$RUNNER_TEMP/watcher.pid" ]; then   # a cancelled run may have left the watcher running
+            pid=$(cat "$RUNNER_TEMP/watcher.pid"); kill -TERM "$pid" 2>/dev/null || true
+            for _ in $(seq 60); do kill -0 "$pid" 2>/dev/null || break; sleep 2; done
+          fi
+          [ -f "$OUT/project.json" ] || { echo "Nothing to save."; exit 0; }
+          for attempt in 1 2 3; do
+            if python -m paperwing.store push "$OUT" "$TARGET" ${BASE:+--base "$BASE"} ${NOTE:+--note "$NOTE"}; then
+              python -m paperwing.store history "$TARGET" | tail -5
+              { echo "### Saved to the bucket: $TARGET"; echo '```'; python -m paperwing.store history "$TARGET" | tail -5; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "::error::could not save $TARGET to the bucket"
+          exit 1
 
       - name: Save outputs to the generated-assets branch
         if: ${{ always() && !inputs.dry_run && steps.prep.outcome == 'success' }}

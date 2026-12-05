@@ -13,7 +13,8 @@ Writes
     branch moved meanwhile the update is refused and `Conflict` is raised; the caller re-reads, re-applies and retries.
 Runs
     `dispatch` starts assets.yml with a manifest; `runs` lists the workflow's runs, each named by its run-name
-    ("Generate assets: <manifest>[ (dry run)]"), so the app can tell which folder a run writes.
+    ("Generate assets: <manifest>[ (dry run)][ (experiment <id>)]"), so the app can tell which folder a run writes; an
+    experiment run writes the bucket's experiments/ area, not the film.
 
 Media URLs point the browser straight at GitHub: raw.githubusercontent.com for images and audio (served with their
 types), cdn.jsdelivr.net for videos up to 20 MB (raw serves video as application/octet-stream, which Safari and Firefox
@@ -41,7 +42,7 @@ JSDELIVR = "https://cdn.jsdelivr.net/gh"
 JSDELIVR_MAX_BYTES = 20 * 1024 * 1024  # jsDelivr refuses GitHub files over 20 MB ("File size exceeded")
 WORKFLOW = "assets.yml"
 VIDEO_EXT = (".mp4", ".webm", ".mov", ".m4v")
-RUN_TITLE = re.compile(r"^Generate assets: (\S+\.json)( \(dry run\))?$")
+RUN_TITLE = re.compile(r"^Generate assets: (\S+\.json)( \(dry run\))?(?: \(experiment ([A-Za-z0-9][A-Za-z0-9_.-]*)\))?$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -333,6 +334,7 @@ class GitHub:
     def _run(r: dict) -> dict:
         m = RUN_TITLE.match(r.get("display_title") or "")
         return {"id": r["id"], "manifest": m.group(1) if m else None, "dryRun": bool(m and m.group(2)),
+                "experiment": m.group(3) if m else None,
                 "status": r.get("status"), "conclusion": r.get("conclusion"), "url": r.get("html_url"),
                 "created": iso_epoch(r.get("created_at")), "updated": iso_epoch(r.get("updated_at")),
                 "started": iso_epoch(r.get("run_started_at") or r.get("created_at")), "branch": r.get("head_branch"),

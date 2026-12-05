@@ -1,4 +1,5 @@
-"""Paperwing Studio, hosted: the same page and payloads over the project folders on the generated-assets branch.
+"""Paperwing Studio, hosted: the same page and payloads over the project folders on the generated-assets branch, or
+(STUDIO_STORE=gcs) over the films in the Google Cloud Storage bucket (docs/STORAGE.md).
 
     api/studio.py                                    the Vercel function (its `handler` subclasses HostedHandler)
     python -m paperwing studio --github [--port N]   the same app served locally with the page, for trying it out
@@ -29,6 +30,14 @@ Access (environment variables):
   STUDIO_ASSETS_BRANCH  the branch of outputs (generated-assets)
   STUDIO_WORKFLOW_REF   the branch runs are dispatched on (default: the deployed branch, else main)
   STUDIO_FOLDERS        comma-separated fnmatch patterns of folders to list (default: every folder with project.json)
+  STUDIO_STORE          "gcs": read and save films in the bucket named by paperwing/store.json instead of the branch.
+                        The function signs in to Google Cloud with its Vercel OIDC token (no key); locally,
+                        PAPERWING_GCS_TOKEN. Folders are the official films (key = film id) and the experiments
+                        (key = exp~<id>); an edit is a new version of the film (store.save, refused if someone saved
+                        first); GET /api/projects/<key>/history lists versions; POST .../restore, .../promote and
+                        .../mark restore one, make an experiment the film's next version, and record a verdict.
+                        Media are signed links into the private bucket (12 h). Runs still dispatch in GitHub Actions
+                        (GITHUB_TOKEN), and the workflow saves to the bucket.
 
 A session is an HMAC-signed HttpOnly, Secure, SameSite=Strict cookie. Passwords are compared in constant time and
 failed sign-ins are rate limited per client and per instance. Writes keep the local server's checks: JSON only, and
@@ -52,6 +61,9 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import jobs as J
+from .. import gcs as G
+from .. import store as S
+from .bucket import BucketFolder, key_of, parse_key
 from .github import (
     RAW,
     SHA,
@@ -115,6 +127,7 @@ class Settings:
         self.view_password = env.get("STUDIO_VIEW_PASSWORD") or ""
         self.session_secret = env.get("STUDIO_SESSION_SECRET") or ""
         self.folders = [p.strip() for p in get("STUDIO_FOLDERS").split(",") if p.strip()]
+        self.store = get("STUDIO_STORE", "github").lower()  # "gcs": the films live in the bucket
 
 
 def _digest(s: str) -> bytes:
@@ -218,21 +231,45 @@ class Busy(Exception):
 
 
 class HostedApp:
-    def __init__(self, settings: Settings | None = None, gh: GitHub | None = None):
+    def __init__(self, settings: Settings | None = None, gh: GitHub | None = None, store: S.Store | None = None):
         self.s = settings or Settings()
         self.gh = gh or GitHub(self.s.repo, self.s.branch, self.s.token)
         self.auth = Auth(self.s)
+        self._store = store
+        self._store_lock = threading.Lock()
+
+    @property
+    def uses_bucket(self) -> bool:
+        return self.s.store == "gcs" or self._store is not None
+
+    @property
+    def st(self) -> S.Store:
+        """The bucket's film store (STUDIO_STORE=gcs), opened on first use."""
+        with self._store_lock:
+            if self._store is None:
+                self._store = S.open_store(log=lambda *a: None)
+            return self._store
+
+    def pilot_url(self, name: str) -> str:
+        return f"{RAW}/{self.s.repo}/{self.s.code_ref}/paperwing/pilot_assets/{quote_path(name)}"
 
     # ------------------------------------------------------------------ access
     def can_read(self, role: str | None) -> bool:
         return not self.auth.view or role in ("view", "edit")
 
     def can_edit(self, role: str | None) -> bool:
+        if self.uses_bucket:  # edits are saved to the bucket; GITHUB_TOKEN is needed for runs only
+            return role == "edit" and bool(self.s.edit_password)
+        return role == "edit" and bool(self.s.edit_password) and bool(self.s.token) and not self.gh.token_refused
+
+    def can_run(self, role: str | None) -> bool:
         return role == "edit" and bool(self.s.edit_password) and bool(self.s.token) and not self.gh.token_refused
 
     def read_only_reason(self, role: str | None) -> str | None:
         if not self.s.edit_password:
             return "STUDIO_PASSWORD is not set, so edits and runs are off."
+        if self.uses_bucket and role == "edit" and not self.can_run(role):
+            return None
         if not self.s.token:
             return "GITHUB_TOKEN is not set, so the app cannot commit edits or start runs."
         if self.gh.token_refused:
@@ -247,32 +284,57 @@ class HostedApp:
                 "viewRequired": bool(self.auth.view), "tokenConfigured": bool(self.s.token),
                 "tokenRefused": bool(self.gh.token_refused),
                 "tokenExpiresAt": int(self.gh.token_expires * 1000) if self.gh.token_expires else None,
-                "canEdit": self.can_edit(role), "reason": self.read_only_reason(role)}
+                "canEdit": self.can_edit(role), "canRun": self.can_run(role), "reason": self.read_only_reason(role),
+                "storage": "bucket" if self.uses_bucket else "branch"}
 
     # ------------------------------------------------------------------ folders
-    def keys(self, snap) -> list[str]:
-        keys = snap.folders()
-        if self.s.folders:
-            keys = [k for k in keys if any(fnmatch.fnmatchcase(k, pat) for pat in self.s.folders)]
-        return keys
+    def _listed(self, key: str) -> bool:
+        return not self.s.folders or any(fnmatch.fnmatchcase(key, pat) for pat in self.s.folders)
 
-    def folder(self, key: str, fresh: bool = False) -> GitHubFolder | None:
+    def keys(self, snap) -> list[str]:
+        return [k for k in snap.folders() if self._listed(k)]
+
+    def bucket_keys(self, areas=S.AREAS) -> list[str]:
+        out = []
+        for area in areas:
+            out += [key_of(area, f) for f in self.st.films(area)]
+        return [k for k in out if self._listed(k)]
+
+    def folder(self, key: str, fresh: bool = False):
+        if self.uses_bucket:
+            ref = parse_key(key)
+            if not ref or not self._listed(key):
+                return None
+            rec = self.st.record(*ref)
+            return BucketFolder(self.st, ref[0], ref[1], rec, self.pilot_url) if rec else None
         snap = self.gh.snapshot(fresh)
         if key not in self.keys(snap):
             return None
         return GitHubFolder(self.gh, snap, key, self.s.code_ref)
 
+    def all_folders(self, areas=S.AREAS) -> tuple[list, str | None]:
+        """Every listed folder, and the branch commit they were read at (None for the bucket)."""
+        if self.uses_bucket:
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                got = list(ex.map(lambda k: self.folder(k), self.bucket_keys(areas)))
+            return [f for f in got if f], None
+        snap = self.gh.snapshot()
+        return [GitHubFolder(self.gh, snap, k, self.s.code_ref) for k in self.keys(snap)], snap.commit
+
     def manifests(self, key: str) -> list[dict]:
         return manifests_for(key, ref=self.s.workflow_ref)
 
     def state(self, role: str | None) -> dict:
-        snap = self.gh.snapshot()
-        folders = [GitHubFolder(self.gh, snap, k, self.s.code_ref) for k in self.keys(snap)]
+        folders, commit = self.all_folders()
 
         def one(f):
             try:
-                return summary(f)
-            except (OSError, ValueError, KeyError, GitHubError) as e:
+                it = summary(f)
+                if isinstance(f, BucketFolder):
+                    it.update(area=f.area, film=f.film, version=f.version, verdict=f.rec.get("verdict"),
+                              note=f.rec.get("note"))
+                return it
+            except (OSError, ValueError, KeyError, GitHubError, G.StoreError) as e:
                 return {"key": f.key, "title": f.key, "error": str(e)}
         with ThreadPoolExecutor(max_workers=8) as ex:
             items = list(ex.map(one, folders))
@@ -280,27 +342,32 @@ class HostedApp:
             f = next(x for x in folders if x.key == it["key"])
             it["coverUrl"] = f.media_url(it.get("cover")) if it.get("cover") else None
         can = self.can_edit(role)
-        return {"mode": "hosted", "readOnly": not can, "hasKey": False, "canRun": can, "projects": items,
-                "moods": list(MOODS), "branch": self.s.workflow_ref, "repo": self.s.repo,
-                "assetsBranch": self.s.branch, "commit": snap.commit, "auth": self.auth_info(role)}
+        store = f"gs://{self.st.b.name}" if self.uses_bucket else self.s.branch
+        return {"mode": "hosted", "readOnly": not can, "hasKey": False, "canRun": self.can_run(role),
+                "projects": items, "moods": list(MOODS), "branch": self.s.workflow_ref, "repo": self.s.repo,
+                "assetsBranch": store, "storage": "bucket" if self.uses_bucket else "branch", "commit": commit,
+                "auth": self.auth_info(role)}
 
     def ui_projects(self) -> dict:
         """The projects Paperwing's own screens start from (paperwing/ui): the newest run of every story, whole, with
         media references turned into URLs the browser can load. Each carries its folder as storyvidFolder."""
-        snap = self.gh.snapshot()
-        folders = {k: GitHubFolder(self.gh, snap, k, self.s.code_ref) for k in self.keys(snap)}
+        got, commit = self.all_folders(("films",))  # the gallery shows official films only
+        folders = {f.key: f for f in got}
 
         def one(f):
             try:
                 return summary(f)
-            except (OSError, ValueError, KeyError, GitHubError) as e:
+            except (OSError, ValueError, KeyError, GitHubError, G.StoreError) as e:
                 return {"key": f.key, "error": str(e)}
         with ThreadPoolExecutor(max_workers=8) as ex:
             items = list(ex.map(one, folders.values()))
         out, ids = [], set()
         for it in newest_runs(items):
             f = folders[it["key"]]
-            p = with_media_urls(f.load(), lambda rel, f=f: _absolute(f.media_url(rel)))
+            p = f.load()
+            if hasattr(f, "media_urls"):
+                f.media_urls(media_refs(p))
+            p = with_media_urls(p, lambda rel, f=f: _absolute(f.media_url(rel)))
             if not p.get("id") or p["id"] in ids:
                 p["id"] = f"{p.get('id') or 'project'}-{f.key}"
             ids.add(p["id"])
@@ -309,12 +376,13 @@ class HostedApp:
             # syncs to. Drive is off here, but if it is ever turned on these must not land on AI Studio's archives.
             p["archiveRef"] = {"series": "storyvid", "project": f.key, "autoSave": False}
             out.append(p)
-        return {"projects": out, "commit": snap.commit, "readOnly": True}
+        return {"projects": out, "commit": commit, "readOnly": True}
 
     # ------------------------------------------------------------------ runs
     def runs_for(self, key: str, fresh: bool = False) -> list[dict]:
         """Runs whose manifest writes this folder (the workflow names the folder after the manifest), newest first."""
-        return [r for r in self.gh.runs(0.0 if fresh else 8.0) if _stem(r["manifest"]) == key]
+        return [r for r in self.gh.runs(0.0 if fresh else 8.0)
+                if _stem(r["manifest"]) == key and not r.get("experiment")]
 
     def active_run(self, key: str, fresh: bool = False) -> dict | None:
         return next((r for r in self.runs_for(key, fresh) if not r["dryRun"] and r["status"] != "completed"), None)
@@ -441,18 +509,22 @@ class HostedApp:
         return self.run_view(run, target)
 
     # ------------------------------------------------------------------ payload
-    def payload(self, f: GitHubFolder, role: str | None) -> dict:
+    def payload(self, f, role: str | None) -> dict:
         p = f.load()
         d = derive(f, p)
-        media = {}
-        for rel in media_refs(p):
-            u = f.media_url(rel)
-            if u:
-                media[rel] = u
+        bucket = isinstance(f, BucketFolder)
+        if bucket:
+            media = f.media_urls(list(media_refs(p)) + [film["file"] for film in d["films"]])
+        else:
+            media = {}
+            for rel in media_refs(p):
+                u = f.media_url(rel)
+                if u:
+                    media[rel] = u
         downloads = {}
         for film in d["films"]:
             media[film["file"]] = f.media_url(film["file"])
-            downloads[film["file"]] = f.raw_url(f"{f.key}/{film['file']}")
+            downloads[film["file"]] = f.download_url(film["file"]) if bucket else f.raw_url(f"{f.key}/{film['file']}")
         job, notes = None, []
         ms = self.manifests(f.key)
         cont = next((m for m in ms if m["continues"]), None)
@@ -466,11 +538,28 @@ class HostedApp:
             notes.append("Out-of-date badges are limited: the folder's commit history could not be read "
                          f"({f.history_error}).")
         can = self.can_edit(role)
-        return {"key": f.key, "project": p, "derived": d, "manifests": ms, "hasKey": False, "readOnly": not can,
-                "canRun": can and bool(ms), "job": job, "media": media, "downloads": downloads,
-                "frames": "video", "commit": f.snap.commit, "notes": notes,
-                "runManifest": cont["path"] if cont else None, "runMode": self.run_mode(cont, p) if cont else None,
-                "auth": self.auth_info(role)}
+        out = {"key": f.key, "project": p, "derived": d, "manifests": ms, "hasKey": False, "readOnly": not can,
+               "canRun": self.can_run(role) and bool(ms), "job": job, "media": media, "downloads": downloads,
+               "frames": "video", "commit": f.revision if bucket else f.snap.commit, "notes": notes,
+               "runManifest": cont["path"] if cont else None, "runMode": self.run_mode(cont, p) if cont else None,
+               "auth": self.auth_info(role)}
+        if bucket:
+            out["storage"] = {"area": f.area, "film": f.film, "version": f.version, "saved": f.rec.get("saved"),
+                              "by": f.rec.get("by"), "what": f.rec.get("what"), "parent": f.rec.get("parent"),
+                              "note": f.rec.get("note"), "verdict": f.rec.get("verdict"),
+                              "bucket": self.st.b.name}
+        return out
+
+    # ------------------------------------------------------------------ bucket: history and deliberate actions
+    def history(self, f: BucketFolder) -> dict:
+        return {"key": f.key, "area": f.area, "film": f.film, "current": f.version,
+                "versions": list(reversed(self.st.history(f.area, f.film)))}
+
+    def origin_film(self, f: BucketFolder) -> str | None:
+        """The official film an experiment started from (its first version's parent), if any."""
+        first = self.st.record(f.area, f.film, 1)
+        par = (first or {}).get("parent") or {}
+        return par.get("film") if par.get("area") == "films" else None
 
 
 _PREVIEW: list | None = None
@@ -546,6 +635,7 @@ class HostedHandler(BaseHTTPRequestHandler):
         self._json(code, {"error": msg, **more})
 
     def _route(self):
+        G.VERCEL_TOKEN.offer(self.headers.get("x-vercel-oidc-token"))  # the function's identity for the bucket
         u = urllib.parse.urlsplit(self.path)
         q = urllib.parse.parse_qs(u.query)
         path = u.path
@@ -641,6 +731,8 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._error(e.status if 400 <= e.status < 600 else 502, e.message)
         except KnobError as e:
             return self._error(400, str(e))
+        except G.StoreError as e:  # the bucket: Conflict 409, NotFound 404, a refusal 401/403, otherwise 502
+            return self._error(e.status if e.status in (400, 401, 403, 404, 409) else 502, e.message)
         except (BrokenPipeError, ConnectionResetError):
             return None
 
@@ -673,6 +765,11 @@ class HostedHandler(BaseHTTPRequestHandler):
             if not f:
                 return self._error(404, "no such project")
             return self._json(200, app.payload(f, role))
+        if len(parts) == 3 and parts[0] == "projects" and parts[2] == "history":
+            f = app.folder(parts[1])
+            if not isinstance(f, BucketFolder):
+                return self._error(404, "versions are kept for films in the bucket (STUDIO_STORE=gcs)")
+            return self._json(200, app.history(f))
         if len(parts) == 2 and parts[0] == "jobs":
             m = re.fullmatch(r"gh-(\d+)", parts[1])
             if not m:
@@ -799,13 +896,52 @@ class HostedHandler(BaseHTTPRequestHandler):
         if action == "clear":
             asset, target = str(body.get("asset")), body.get("id")
             return self._edit(key, lambda p: [clear_asset(p, asset, target)])
+        if action in ("restore", "promote", "mark"):
+            return self._bucket_action(f, action, body)
         if action in ("run", "export"):
-            if not app.can_edit(role):
-                return self._error(403, app.read_only_reason(role) or "not allowed")
+            if not app.can_run(role):
+                return self._error(403, app.read_only_reason(role) or "runs need GITHUB_TOKEN")
             dry = action == "run" and body.get("dry_run") is True
             path = None if action == "export" else (body.get("manifest") or None)
             return self._json(202, app.dispatch(f, path, dry))
         return self._error(404, "unknown action")
+
+    def _bucket_action(self, f, action, body):
+        """Restore a version, promote an experiment, or record an experiment's verdict (bucket only)."""
+        app, role = self.A, self._role()
+        if not app.can_edit(role):
+            return self._error(403 if role or not app.auth.view else 401, app.read_only_reason(role) or "not allowed")
+        if not isinstance(f, BucketFolder):
+            return self._error(404, "versions are kept for films in the bucket (STUDIO_STORE=gcs)")
+        if action == "restore":
+            v = body.get("version")
+            if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v < f.version:
+                return self._error(400, f"version must be an earlier version of {f.key} (1 to {f.version - 1})")
+            active = app.active_run(f.key, fresh=True)
+            if active:
+                return self._error(409, "A Generate assets run of this film is queued or running; restore after it "
+                                        "finishes.", job=app.run_view(active, f.key))
+            n = app.st.restore(f.area, f.film, v, by="studio")
+            return self._json(200, {**app.payload(app.folder(f.key), role), "restored": v, "version": n})
+        if action == "promote":
+            if f.area != "experiments":
+                return self._error(400, "only an experiment can be promoted")
+            target = body.get("film") or app.origin_film(f)
+            if not isinstance(target, str) or not target:
+                return self._error(400, "say which film this experiment becomes the next version of")
+            S.check_id("films", target)
+            active = app.active_run(target, fresh=True)
+            if active:
+                return self._error(409, f"A Generate assets run of {target} is queued or running; promote after it "
+                                        "finishes.", job=app.run_view(active, target))
+            n = app.st.transfer("experiments", f.film, "films", target, by="studio", version=f.version)
+            return self._json(200, {"key": key_of("films", target), "version": n, "promoted": f.key})
+        verdict, note = body.get("verdict"), body.get("note")
+        if verdict not in (None, "pass", "fail", "unsure") or (note is not None and (not isinstance(note, str)
+                                                                                     or len(note) > 2000)):
+            return self._error(400, 'verdict is "pass", "fail" or "unsure"; a note is text up to 2000 characters')
+        app.st.mark(f.area, f.film, "studio", verdict, note)
+        return self._json(200, app.payload(app.folder(f.key), role))
 
     def _edit(self, key, mutate):
         """Read, change and commit; once more if the branch moved meanwhile; else 409."""
@@ -826,11 +962,10 @@ class HostedHandler(BaseHTTPRequestHandler):
                 return self._json(200, {**app.payload(f, role), "changed": 0})
             try:
                 f.save(p, recs)
-            except Conflict:
+            except (Conflict, S.Conflict):
                 continue
             return self._json(200, {**app.payload(app.folder(key), role), "changed": len(recs)})
-        return self._error(409, "generated-assets changed twice while saving (a run may be saving); "
-                                "reload and try again")
+        return self._error(409, "the film changed twice while saving (a run may be saving); reload and try again")
 
 
 def make_handler(app: HostedApp | None = None, serve_static: bool = False):
