@@ -570,7 +570,8 @@ included, and its prompts appear as Paperwing has them.
     `App.tsx` renders the versions page and the banner and listens for the panel's Versions button and
     `#versions=<film key>` addresses (`overrides/nav.ts`); the rail's Drive block is replaced by
     `overrides/StoragePanel.tsx`; the Screening Room's "Stage Film for Drive" is "Render Film" (in the browser, for
-    download only); `index.css` gains `@source "../../overrides"` so Tailwind generates the overrides' classes.
+    download only), and under its header `overrides/PipelineFilm.tsx` offers the film the pipeline rendered (kept
+    with the version; MP4 first, with its size); `index.css` gains `@source "../../overrides"` so Tailwind generates the overrides' classes.
 - **The stories** (`webapp/paperwing_ui.py`, `GET /api/ui/projects`): Paperwing's four pilots in its order, each as
   its film's latest version when there is one (matched by project id) or as Paperwing ships it, then the other films,
   newest first; a film with unsaved changes comes as its draft. Media references become signed links (pilot art:
@@ -624,11 +625,17 @@ included, and its prompts appear as Paperwing has them.
   draft), under a banner (`VersionBanner`) with **Continue from version N** and Open latest; the banner also offers
   Save mine anyway / Discard mine for a stale draft, Reload after a 409, and Sign in to edit to a visitor with the
   view password.
-- **The Google Cloud panel** (`overrides/StoragePanel.tsx`), laid out as Paperwing's Drive panel: the state (Saved,
-  Unsaved changes, Keeping changes, Saving version, Not kept, Reload, Saved version, View only), where the film is
-  kept (`Cloud Storage / Paperwing / films / <id>`), **Save Version** (with an optional name; dark when there is
-  something to save) and **Versions**, the version and when it was saved or the draft's time and what it changes, the
-  rendered film's download. There is no sign-in or Sync.
+- **The Google Cloud panel** (`overrides/StoragePanel.tsx`), laid out as Paperwing's Drive panel, control for
+  control: the state (Saved, Unsaved changes, Keeping changes, Saving version, Not kept, Reload, Saved version, View
+  only; Drive's "Unsynced edits"), the destination box (`Cloud Storage / Paperwing / films / <id>`), **Save Version**
+  (Drive's Sync; with an optional name; dark when there is something to save) and **Versions** (Drive's Browse, for
+  this story: the versions page, where its History, Restore and Load are; the Library is the rest of Browse), then the
+  version and when it was saved, or the draft's time, with **Open** (Drive's "Synced · Open"), and what it changes.
+  The destination box and Open go to the story's folder in Google Cloud Console's Storage browser
+  (`storyvidStorage.console`, `hosted.console_url`: bucket and project from `paperwing/store.json`), which opens for
+  a Google account with access to the project. There is no sign-in, no editable folder (a film's id is fixed) and no
+  Lock as Golden Master (a version is never overwritten). The film the pipeline rendered is downloaded in the
+  Screening Room.
 - Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls still answer 403 here; running them from
   the site under each film's budget is the next step (Paperwing's server API on Vercel through the Python port).
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default

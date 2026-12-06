@@ -37,7 +37,8 @@ export interface StoryvidStorage {
   label?: string;
   usd?: number;
   historyUrl?: string;
-  films?: { name: string; url: string }[];
+  console?: string; // the story's folder in Google Cloud Console (hosted.py console_url)
+  films?: { name: string; url: string; bytes?: number }[]; // rendered films, the story's own MP4 first
 }
 
 export type StoryvidProject = StoryProject & { storyvidStorage?: StoryvidStorage; storyvidFolder?: string | null };

@@ -124,6 +124,7 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - The studio is the main viewer: each film gets a Files view (current version's files with thumbnails, players and
   downloads; older takes under History) and experiments their own tab with filters (film, date, verdict, pinned).
 - Google Cloud Console's Storage browser, or Cyberduck / Mountain Duck on a computer, for managing files directly.
+  The Google Cloud panel's destination box and Open link go straight to the story's folder there.
 - **Drive is a delivery copy, never the store.** When a run finishes an official film, the workflow copies it (with
   thumbnail and captions) to a Drive folder that only the pipeline writes, for watching and sharing on a phone. That
   needs one long-lived Google sign-in for the workflow, approved once by the owner.
@@ -164,7 +165,8 @@ generate in Standard, and much less once cold. They are a lab record and labelle
   the studio lists them from there.
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
 - Paperwing's own screens, now the site, show a **Google Cloud** panel in place of the Drive panel (save state, where
-  the film is kept, Save Version, Versions, the film's download). Every change in them is kept in the film's draft;
+  the film is kept, Save Version, Versions, and Open: the film's folder in Cloud Console, as Drive's panel opened its
+  Drive folder); the film the pipeline rendered is downloaded in the Screening Room. Every change in them is kept in the film's draft;
   Save Version makes it the film's next version. The story's versions page draws the story as a tree: the film's
   versions on one line, the draft on top (Discard, Save Version, Continue Editing), and each experiment branching off
   the version (or the experiment) it started from, with Promote; "Continue from this version" on an older one.

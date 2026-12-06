@@ -56,6 +56,7 @@ the Origin must be this host.
 from __future__ import annotations
 
 import fnmatch
+import functools
 import hashlib
 import hmac
 import json
@@ -252,6 +253,21 @@ def log_excerpt(text: str, limit: int = 60) -> list[str]:
     return out[-limit:]
 
 
+@functools.lru_cache(maxsize=1)
+def _gcp_project() -> str | None:
+    return (G.load_config() or {}).get("project")
+
+
+def console_url(bucket: str | None, prefix: str) -> str | None:
+    """A folder of the bucket in Google Cloud Console's Storage browser (the Google Cloud panel's Open link). It opens
+    only for a Google account with access to the bucket's project (paperwing/store.json)."""
+    if not bucket:
+        return None
+    project = _gcp_project()
+    q = f"?project={urllib.parse.quote(project)}" if project else ""
+    return f"https://console.cloud.google.com/storage/browser/{urllib.parse.quote(bucket)}/{urllib.parse.quote(prefix)}{q}"
+
+
 def _stem(manifest_path: str | None) -> str | None:
     if not manifest_path:
         return None
@@ -428,11 +444,12 @@ class HostedApp:
         rendered films, the story's own first (as on the classic page), MP4 before WebM."""
         if isinstance(f, BucketFolder):
             rec = f.rec
-            films = [x["file"] for x in f.films(p)]
             return {"where": "bucket", "area": f.area, "film": f.film, "version": f.version, "saved": rec.get("saved"),
                     "by": rec.get("by"), "what": rec.get("what"), "verdict": rec.get("verdict"),
                     "historyUrl": f"/paperwing/#versions={urllib.parse.quote(f.key)}",
-                    "films": [{"name": n, "url": f.download_url(n)} for n in films]}
+                    "console": console_url(getattr(f.st.b, "name", None), f"{f.area}/{f.film}"),
+                    "films": [{"name": x["file"], "url": f.download_url(x["file"]), "bytes": x["bytes"]}
+                              for x in f.films(p)]}
         return {"where": "branch", "branch": self.s.branch, "folder": f.key, "commit": commit,
                 "historyUrl": f"/classic/#/{urllib.parse.quote(f.key)}", "films": []}
 

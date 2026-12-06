@@ -1,11 +1,15 @@
 // Takes the place of the Google Drive panel in Paperwing's left rail (upstream src/components/PipelineRail.tsx,
 // patched in plugin.ts), laid out as that panel is: a heading with the save state, the destination box, two buttons
-// and a status line. On this site the films are kept in Google Cloud Storage, so there is nothing to sign in to.
-// Every change is kept automatically in the film's draft (projectStorage.ts), so nothing is lost; a version is made
-// when you are happy with the film as it is:
-//   Save Version  makes the draft the film's next version, with an optional name (kept forever).
-//   Versions      opens the story's versions page (VersionsPage.tsx), as Browse opened Paperwing's Drive library.
-import { Check, Download, History, Loader2, Save } from 'lucide-react';
+// and a status line with an Open link. On this site the films are kept in Google Cloud Storage, so there is nothing to
+// sign in to. Every change is kept automatically in the film's draft (projectStorage.ts), so nothing is lost; a version
+// is made when you are happy with the film as it is:
+//   destination box, Open  the story's folder in Google Cloud Console (as Drive's box and Open went to its Drive folder;
+//                          the Console opens only for an account with access to the Paperwing project).
+//   Save Version  makes the draft the film's next version, with an optional name (kept forever). Drive's Sync.
+//   Versions      opens the story's versions page (VersionsPage.tsx): Drive's Browse for this story (its History,
+//                 Restore and Load). The Library is the other half of Browse: every story in the bucket.
+// The film the pipeline rendered is downloaded in the Screening Room (PipelineFilm.tsx), where films are made.
+import { Check, ExternalLink, History, Loader2, Save } from 'lucide-react';
 import { useState } from 'react';
 import type { StoryProject } from '../upstream/src/types/studio';
 import { saveVersion, useSaveState, type StoryvidProject } from './projectStorage';
@@ -40,7 +44,6 @@ export function StoragePanel({ project }: { project: StoryProject }) {
   const status = live?.status ?? (s.readOnly ? 'readonly' : 'idle');
   const draft = live?.draft ?? Boolean(s.draft);
   const busy = status === 'committing';
-  const film = (s.films || [])[0]; // the story's own rendered film, MP4 first (hosted.py storage_info)
   const older = !s.draft && s.version < s.latest;
   const filmId = key ? key.replace(/^exp~/, '') : s.film;
   const area = key?.startsWith('exp~') ? 'experiments' : 'films';
@@ -140,15 +143,31 @@ export function StoragePanel({ project }: { project: StoryProject }) {
         {badge}
       </div>
 
-      <div
-        className="w-full rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-2 text-left"
-        title="Where this story is kept: the studio's private Google Cloud Storage bucket"
-      >
-        <div className="font-mono text-[10px] text-[#57534E] leading-tight">Cloud Storage / Paperwing / {area} /</div>
-        <div className="mt-0.5 font-mono text-[11px] font-medium text-[#18181B] break-all leading-snug">
-          {filmId || p.slug}
+      {s.console && key ? (
+        <a
+          href={s.console}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open this story's folder in Google Cloud Console: every version's record (versions/) and file (media/). It opens for a Google account with access to the Paperwing project."
+          className="group block w-full rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-2 text-left hover:border-[#18181B]/40 transition-colors"
+        >
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="font-mono text-[10px] text-[#57534E] leading-tight">Cloud Storage / Paperwing / {area} /</span>
+            <ExternalLink className="h-3 w-3 shrink-0 text-[#57534E] group-hover:text-[#18181B]" />
+          </div>
+          <div className="mt-0.5 font-mono text-[11px] font-medium text-[#18181B] break-all leading-snug">{filmId}</div>
+        </a>
+      ) : (
+        <div
+          className="w-full rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-2 text-left"
+          title="Where this story will be kept: the studio's private Google Cloud Storage bucket (its folder is made with your first change)"
+        >
+          <div className="font-mono text-[10px] text-[#57534E] leading-tight">Cloud Storage / Paperwing / {area} /</div>
+          <div className="mt-0.5 font-mono text-[11px] font-medium text-[#18181B] break-all leading-snug">
+            {filmId || p.slug}
+          </div>
         </div>
-      </div>
+      )}
 
       {naming ? (
         <form
@@ -224,7 +243,7 @@ export function StoragePanel({ project }: { project: StoryProject }) {
           <button
             type="button"
             onClick={() => showVersions(p.id)}
-            title="Every saved version of this story: open, compare or continue from an earlier one; its experiments"
+            title="Browse this story's versions: open an earlier one or continue from it, its experiments, promote one"
             className={`${BUTTON} border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
           >
             <History className="h-3.5 w-3.5 shrink-0 text-[#57534E]" />
@@ -234,7 +253,23 @@ export function StoragePanel({ project }: { project: StoryProject }) {
       )}
 
       <div className="space-y-0.5 font-mono text-[11px] tabular-nums">
-        <p className="text-[#18181B]">{statusLine}</p>
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-[#18181B]" title={statusLine}>
+            {statusLine}
+          </span>
+          {s.console && key && (
+            <a
+              href={s.console}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="This story's folder in Google Cloud Console"
+              className="inline-flex items-center gap-1 text-[#D63A2A] hover:underline shrink-0"
+            >
+              Open
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
+        </div>
         {detail && (
           <p
             className={`truncate ${error || live?.error ? 'text-[#D63A2A] whitespace-normal' : 'text-[#57534E]'}`}
@@ -244,17 +279,6 @@ export function StoragePanel({ project }: { project: StoryProject }) {
           </p>
         )}
       </div>
-
-      {film && (
-        <a
-          href={film.url}
-          title={`Download the film the pipeline rendered: ${film.name}`}
-          className={`${BUTTON} w-full border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
-        >
-          <Download className="h-3.5 w-3.5 text-[#57534E]" />
-          Download Film
-        </a>
-      )}
 
       <p className="text-[11px] text-[#57534E] leading-snug">
         Changes are kept automatically as a draft. Save Version when you are happy with them; saved versions are kept

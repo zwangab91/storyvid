@@ -142,17 +142,26 @@ const PATCHES: Record<string, Patch[]> = {
     { find: '      </div>\n    </aside>', replace: '      </div>)}\n    </aside>' },
   ],
   // The Screening Room renders the film in the browser; here it can only be downloaded, not staged for a Drive sync.
+  // Under the header, the film the pipeline rendered (overrides/PipelineFilm.tsx).
   'src/components/StageScreeningRoom.tsx': [
     {
+      find: "import { AudioLocaleSwitcher } from './AudioLocaleSwitcher';",
+      replace: "import { AudioLocaleSwitcher } from './AudioLocaleSwitcher';\nimport { PipelineFilm } from '../../../overrides/PipelineFilm';",
+    },
+    {
+      find: '      {/* Picture-locked Audio Track / Language Dub Switcher */}',
+      replace: '      <PipelineFilm project={project} />\n\n      {/* Picture-locked Audio Track / Language Dub Switcher */}',
+    },
+    {
       find: 'and stage `.mp4` or `.webm` masters for Google Drive Sync.',
-      replace: 'and render `.mp4` or `.webm` masters in your browser to download. The film the pipeline rendered is in the Google Cloud panel.',
+      replace: 'and render `.mp4` or `.webm` masters in your browser to download, or download the film the pipeline rendered.',
     },
     { find: 'Stage Film for Drive (.{exportFormat})', replace: 'Render Film (.{exportFormat})' },
     { find: 'Cancel Staging ({exportPercent}%)', replace: 'Cancel Render ({exportPercent}%)' },
     { find: 'setExportLabel(`Staging ${fileName} for Google Drive sync (06_renders/)...`);', replace: 'setExportLabel(`Finishing ${fileName}...`);' },
     {
       find: '`Staged 06_renders/${fileName} (${(blob.size / (1024 * 1024)).toFixed(1)} MB) — click Sync in the left rail to upload to Google Drive.`',
-      replace: '`Rendered ${fileName} (${(blob.size / (1024 * 1024)).toFixed(1)} MB) in this browser: Download saves a copy. It is not stored; the film the pipeline rendered is in the Google Cloud panel.`',
+      replace: '`Rendered ${fileName} (${(blob.size / (1024 * 1024)).toFixed(1)} MB) in this browser: Download saves a copy. It is not stored.`',
     },
   ],
 };

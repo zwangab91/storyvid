@@ -129,7 +129,9 @@ def test_films_and_experiments_are_listed_and_media_comes_from_signed_links(stud
     assert sto["where"] == "bucket" and sto["area"] == "films" and sto["film"] == KEY and sto["version"] == 1
     assert sto["historyUrl"] == f"/paperwing/#versions={KEY}" and sto["what"]
     assert [x["name"] for x in sto["films"]][:2] == ["fake-story.mp4", "fake-story.webm"]  # the story's own film first
-    assert "response-content-disposition=attachment" in sto["films"][0]["url"]
+    assert "response-content-disposition=attachment" in sto["films"][0]["url"] and sto["films"][0]["bytes"] > 0
+    # Open: the story's folder in Cloud Console, as Drive's panel opened its Drive folder
+    assert sto["console"].startswith(f"https://console.cloud.google.com/storage/browser/{BUCKET}/films/{KEY}?project=")
 
 
 def test_an_edit_is_a_new_version_and_history_restores_it(studio, bucket):
