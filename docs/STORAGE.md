@@ -142,7 +142,7 @@ generate in Standard, and much less once cold. They are a lab record and labelle
   the studio lists them from there.
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
 - Paperwing's own screens, now the site, show a **Google Cloud** panel in place of the Drive panel (save state, where
-  the film is kept, Save Version, Versions, the film's download) and save every change in them to the bucket as the
+  the film is kept, Name Version, Versions, the film's download) and save every change in them to the bucket as the
   film's next version, a moment after the last change; saves from one browser session are grouped on the story's
   versions page, which also restores ("Continue from this version") and promotes experiments. Paperwing's archive
   browser is not wired to the bucket. ARCHITECTURE.md section 8 ("Paperwing's own screens: the site").

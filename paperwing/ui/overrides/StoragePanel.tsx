@@ -2,9 +2,10 @@
 // patched in plugin.ts), laid out as that panel is: a heading with the save state, the destination box, two buttons
 // and a status line. On this site the films are kept in Google Cloud Storage: every change is saved there
 // automatically as the film's next version (projectStorage.ts), so there is nothing to sign in to and no Sync.
-//   Save Version  names the current state, saving it as a version of its own.
+//   Name Version  puts a name on the film as it is now (it is already saved), so it is easy to find on the versions
+//                 page; nothing else about saving needs a button.
 //   Versions      opens the story's versions page (VersionsPage.tsx), as Browse opened Paperwing's Drive library.
-import { Check, CloudUpload, Download, History, Loader2 } from 'lucide-react';
+import { Check, Download, History, Loader2, Tag } from 'lucide-react';
 import { useState } from 'react';
 import type { StoryProject } from '../upstream/src/types/studio';
 import { saveVersionNow, useSaveState, type StoryvidProject } from './projectStorage';
@@ -141,7 +142,7 @@ export function StoragePanel({ project }: { project: StoryProject }) {
               className="inline-flex items-center gap-1 rounded bg-[#18181B] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#27272A] disabled:opacity-50 cursor-pointer"
             >
               {busy && <Loader2 className="h-3 w-3 animate-spin" />}
-              Save Version
+              Save Name
             </button>
           </div>
         </form>
@@ -153,7 +154,7 @@ export function StoragePanel({ project }: { project: StoryProject }) {
             onClick={() => setNaming(true)}
             title={
               canName
-                ? 'Every change is already saved as a version. Give this one a name so it is easy to find again.'
+                ? 'Everything is already saved. Give the film as it is now a name, so it is easy to find on the versions page.'
                 : s.readOnly
                   ? older
                     ? 'This is an older version: continue from it first (the banner above)'
@@ -162,8 +163,8 @@ export function StoragePanel({ project }: { project: StoryProject }) {
             }
             className={`${BUTTON} border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
           >
-            <CloudUpload className="h-3.5 w-3.5 text-[#D63A2A]" />
-            Save Version
+            <Tag className="h-3.5 w-3.5 shrink-0 text-[#D63A2A]" />
+            Name Version
           </button>
           <button
             type="button"
@@ -171,7 +172,7 @@ export function StoragePanel({ project }: { project: StoryProject }) {
             title="Every saved version of this story: open, continue from or compare an earlier one; its experiments"
             className={`${BUTTON} border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
           >
-            <History className="h-3.5 w-3.5 text-[#57534E]" />
+            <History className="h-3.5 w-3.5 shrink-0 text-[#57534E]" />
             Versions
           </button>
         </div>

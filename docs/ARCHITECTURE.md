@@ -582,7 +582,8 @@ included, and its prompts appear as Paperwing has them.
   The server undoes the links (signed link → the film's file, raw pilot link → Paperwing's `/src/assets/images/`
   reference), refuses media made in the browser (`data:` URLs) for now, and saves the next version only if something
   changed, described by what changed ("scene 3: words", "story", "cast"). Each save carries the browser session's id,
-  and the Storage panel's **Save Version** saves one under a name (`label`) even if nothing changed. A pilot with no
+  and the Google Cloud panel's **Name Version** saves one under a name (`label`) even if nothing changed: it
+  only names the film as it is (saving needs no button). A pilot with no
   film yet (the caterpillar as Paperwing ships it) becomes film `pw_<slug>` on its first change
   (`film_id_for`: `pw_very_hungry_caterpillar`). Nothing is saved while a run of the film is queued or running.
 - **The versions page** (`overrides/VersionsPage.tsx`; `GET /api/ui/versions?key=`, `GET /api/ui/project?key=&version=`):
@@ -595,7 +596,7 @@ included, and its prompts appear as Paperwing has them.
   Sign in to edit.
 - **The Google Cloud panel** (`overrides/StoragePanel.tsx`), laid out as Paperwing's Drive panel: the save state
   (Saving, Saved, Not saved, Reload, Older version, View only), where the film is kept (`Cloud Storage / Paperwing /
-  films / <id>`), Save Version and Versions, the version and when it was saved, what the last save changed, the
+  films / <id>`), Name Version and Versions, the version and when it was saved, what the last save changed, the
   rendered film's download. There is no sign-in or Sync: every change is already saved.
 - Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls still answer 403 here; running them from
   the site under each film's budget is the next step (Paperwing's server API on Vercel through the Python port).
