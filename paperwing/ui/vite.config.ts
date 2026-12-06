@@ -1,6 +1,7 @@
 // Builds Paperwing Studio's own screens (upstream/, copied unchanged by scripts/sync_paperwing_ui.sh) for the hosted
 // studio. Two things differ from upstream, both here and in overrides/, so upstream/ can be re-synced as it is:
-//   1. A few modules are swapped: where projects come from, IndexedDB project storage, Google Drive sign-in.
+//   1. A few modules are swapped: where projects come from, IndexedDB project storage, Google Drive sign-in; and
+//      the rail's Google Drive panel is replaced by overrides/StoragePanel.tsx (storyvid saves every version itself).
 //   2. A few strings are patched: Eric Carle's name and the caterpillar pilot stay out of anything public
 //      (CLAUDE.md). Each patch must match exactly once (or the stated number of times), so an upstream change that
 //      moves the text stops the build instead of shipping it; the built files are then searched for the names.
@@ -39,13 +40,32 @@ const PATCHES: Record<string, Patch[]> = {
     { find: 'its own Eric Carle tissue-paper reference sheet', replace: 'its own hand-painted tissue-paper reference sheet' },
     { find: 'Eric Carle Collage Craft', replace: 'Tissue-Paper Collage Craft' },
   ],
-  // Drive is off on this site (overrides/googleAuth.ts): say so where the panel offers it, and drop the "Unsynced
-  // edits" badge, which here would only mean "not in Drive".
+  // Drive is off on this site (overrides/googleAuth.ts): storyvid saves every run and edit as a version of the film
+  // (docs/STORAGE.md). The rail's Google Drive panel (folder, sign-in, Sync, Browse, Reset pilot template) is replaced
+  // by the Storage panel; the upstream block stays in the file but never renders.
   'src/components/PipelineRail.tsx': [
-    { find: '{hasUnsavedChanges && !isDriveBusy ? (', replace: '{false ? (' },
     {
-      find: 'Sign in to sync or browse your cloud archives in Google Drive.',
-      replace: 'Off on this site: these films are kept in storyvid’s own storage, with every version, not in Drive.',
+      find: "import { GoogleSignInButton } from './GoogleSignInButton';",
+      replace: "import { GoogleSignInButton } from './GoogleSignInButton';\nimport { StoragePanel } from '../../../overrides/StoragePanel';",
+    },
+    {
+      find: '      {/* Google Drive Cloud Archive */}\n      <div className="space-y-2.5 pt-4 border-t border-[#E4E1DA]">',
+      replace: '      <StoragePanel project={activeProject} />\n      {false && (<div className="space-y-2.5 pt-4 border-t border-[#E4E1DA]">',
+    },
+    { find: '      </div>\n    </aside>', replace: '      </div>)}\n    </aside>' },
+  ],
+  // The Screening Room renders the film in the browser; here it can only be downloaded, not staged for a Drive sync.
+  'src/components/StageScreeningRoom.tsx': [
+    {
+      find: 'and stage `.mp4` or `.webm` masters for Google Drive Sync.',
+      replace: 'and render `.mp4` or `.webm` masters in your browser to download. The film the pipeline rendered is in the Storage panel.',
+    },
+    { find: 'Stage Film for Drive (.{exportFormat})', replace: 'Render Film (.{exportFormat})' },
+    { find: 'Cancel Staging ({exportPercent}%)', replace: 'Cancel Render ({exportPercent}%)' },
+    { find: 'setExportLabel(`Staging ${fileName} for Google Drive sync (06_renders/)...`);', replace: 'setExportLabel(`Finishing ${fileName}...`);' },
+    {
+      find: '`Staged 06_renders/${fileName} (${(blob.size / (1024 * 1024)).toFixed(1)} MB) — click Sync in the left rail to upload to Google Drive.`',
+      replace: '`Rendered ${fileName} (${(blob.size / (1024 * 1024)).toFixed(1)} MB) in this browser: Download saves a copy. It is not stored; the film the pipeline rendered is in the Storage panel.`',
     },
   ],
   'src/App.tsx': [{ find: "'pilot-caterpillar'", replace: "''", times: 2 }],

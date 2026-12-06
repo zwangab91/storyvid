@@ -564,8 +564,12 @@ function under each film's budget.
   title and native title; the highest `_rN`, then the latest `updatedAt`), whole, with every media reference turned
   into the URL the classic page would use (`model.with_media_urls`; the media proxy's path made absolute). Each
   carries its folder as `storyvidFolder`; a repeated project id gets the folder appended.
-- Google Drive is off on this site: sign-in never yields a token, so the screens cannot write to Drive, and the
-  Drive panel says the films are kept in storyvid's own storage, with every version. Paperwing names a pilot's Drive folder after the pilot
+- Google Drive is off on this site: sign-in never yields a token, so the screens cannot write to Drive. The rail's
+  Drive panel (folder, sign-in, Sync, Browse, Reset pilot template) is replaced by a **Storage** panel
+  (`overrides/StoragePanel.tsx`, from each project's `storyvidStorage` in `GET /api/ui/projects`): where the film is
+  kept, its version, when and why it was last saved, a History link to the classic page and the rendered film's
+  download. The Screening Room's "Stage Film for Drive" is "Render Film": it renders in the browser for download
+  only. Paperwing names a pilot's Drive folder after the pilot
   (`shanhaijing/jingwei`), the folder AI Studio's Paperwing syncs to, so each project also gets
   `archiveRef = storyvid/<folder>`: should Drive ever be turned on here, it could not overwrite AI Studio's archives.
   Nothing in the Python pipeline touches Drive; its outputs go to `generated-assets` (the bucket, once it is on).

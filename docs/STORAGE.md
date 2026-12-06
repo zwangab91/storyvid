@@ -141,8 +141,9 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - No separate `notebook/`: an experiment's note, verdict, parent, code commit and cost live in its own versions, and
   the studio lists them from there.
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
-- Paperwing's own screens are unchanged apart from the Drive note: History, Restore and Promote are on the classic
-  page for now.
+- Paperwing's own screens show a Storage panel in place of the Drive panel (where the film is kept, its version,
+  last save, History and the film's download); History, Restore and Promote themselves are on the classic page, and
+  Paperwing's archive browser is not wired to the bucket.
 
 **Still to come:** a Files view and experiment filters in the studio; "Run from this version"; the opt-in "reuse
 unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sign-in); freezing `generated-assets`

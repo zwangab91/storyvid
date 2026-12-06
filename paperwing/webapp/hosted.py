@@ -387,11 +387,25 @@ class HostedApp:
                 p["id"] = f"{p.get('id') or 'project'}-{f.key}"
             ids.add(p["id"])
             p["storyvidFolder"] = f.key
+            p["storyvidStorage"] = self.storage_info(f, p, commit)  # the Storage panel (overrides/StoragePanel.tsx)
             # Paperwing names a pilot's Drive folder after the pilot (shanhaijing/jingwei), the same folder AI Studio
             # syncs to. Drive is off here, but if it is ever turned on these must not land on AI Studio's archives.
             p["archiveRef"] = {"series": "storyvid", "project": f.key, "autoSave": False}
             out.append(p)
         return {"projects": out, "commit": commit, "readOnly": True}
+
+    def storage_info(self, f, p: dict, commit: str | None = None) -> dict:
+        """Where a film is kept and its current version, for the Storage panel of Paperwing's screens. `films` are the
+        rendered films, the story's own first (as on the classic page), MP4 before WebM."""
+        if isinstance(f, BucketFolder):
+            rec = f.rec
+            films = [x["file"] for x in f.films(p)]
+            return {"where": "bucket", "area": f.area, "film": f.film, "version": f.version, "saved": rec.get("saved"),
+                    "by": rec.get("by"), "what": rec.get("what"), "verdict": rec.get("verdict"),
+                    "historyUrl": f"/classic/#/{urllib.parse.quote(f.key)}/history",
+                    "films": [{"name": n, "url": f.download_url(n)} for n in films]}
+        return {"where": "branch", "branch": self.s.branch, "folder": f.key, "commit": commit,
+                "historyUrl": f"/classic/#/{urllib.parse.quote(f.key)}", "films": []}
 
     # ------------------------------------------------------------------ runs
     def runs_for(self, key: str, fresh: bool = False) -> list[dict]:

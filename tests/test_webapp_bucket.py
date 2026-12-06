@@ -123,6 +123,11 @@ def test_films_and_experiments_are_listed_and_media_comes_from_signed_links(stud
     code, ui = h["json"]("GET", "/api/ui/projects")  # Paperwing's gallery: official films only
     assert code == 200 and [p["storyvidFolder"] for p in ui["projects"]] == [KEY]
     assert signed(ui["projects"][0]["scenes"][0]["keyframeImage"], f"films/{KEY}/media/kf-1.")
+    sto = ui["projects"][0]["storyvidStorage"]  # the Storage panel that replaces Paperwing's Drive panel
+    assert sto["where"] == "bucket" and sto["area"] == "films" and sto["film"] == KEY and sto["version"] == 1
+    assert sto["historyUrl"] == f"/classic/#/{KEY}/history" and sto["what"]
+    assert [x["name"] for x in sto["films"]][:2] == ["fake-story.mp4", "fake-story.webm"]  # the story's own film first
+    assert "response-content-disposition=attachment" in sto["films"][0]["url"]
 
 
 def test_an_edit_is_a_new_version_and_history_restores_it(studio, bucket):
