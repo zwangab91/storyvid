@@ -4,9 +4,8 @@ The studio web app, hosted. It reads the films in the private storage bucket (`S
 without it, the project folders on the `generated-assets` branch). The site has three front ends over one
 API:
 
-- **`/studio/`: the studio** (`paperwing/ui/studio`; docs/STUDIO.md): your films, each with its scenes, **Looks good** /
-  **Try again** and one **Make it** button; the advanced view (`#/advanced`) has versions, takes, Run and the Golden
-  Master. Films in the bucket only. The site root `/` opens it (a temporary redirect).
+- **`/studio/`: the studio** (`paperwing/ui/studio`; docs/STUDIO.md): the Library, scenes with reviews and takes,
+  Run, versions and the Golden Master. Films in the bucket only. The site root `/` opens it (a temporary redirect).
 - **`/paperwing/`: Paperwing Studio's own screens** (`paperwing/ui`), showing the newest run of each story.
   Read-only for now.
 - **`/classic/`: this repo's earlier studio page** (`paperwing/webapp/static`), retired in favour of the studio: over

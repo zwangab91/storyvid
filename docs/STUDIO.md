@@ -1,69 +1,17 @@
 # The studio (`/studio/`)
 
-How to check a film and get it made, in the hosted studio at https://paperwing-studio.vercel.app/. ARCHITECTURE.md
+How to take a film from a story to a published film in the hosted studio, https://paperwing-studio.vercel.app/ (the
+site opens `/studio/`).
+It is Paperwing's pipeline, unchanged, with an animation studio's reviews around it: you look at the pictures before
+paying for clips, approve each scene's take, and publish one version as the **Golden Master**. ARCHITECTURE.md
 section 8 ("The studio", "Reviews, takes and the Golden Master") says how it works.
 
-Anyone with the view password can watch and download. You need the studio password (**Sign in**, top right) to
-press the buttons.
+The studio reads the films in the bucket (docs/STORAGE.md). Anyone with the view password can look; the studio
+password is needed to approve, mark retakes, edit, run and publish.
 
-## Two screens
+## The six steps
 
-**Your films.** One card per film. The line under the title says what it needs:
-
-| It says | Meaning |
-| --- | --- |
-| Ready | Every scene is made and the film is up to date. |
-| N scenes to check | Scenes nobody has looked at yet. |
-| N scenes to remake | Scenes you pressed Try again on. |
-| N scenes not made yet | Scenes with no clip yet. |
-| Changes to finish | You changed something; the film needs putting together again. |
-| Being made… | A run is going. |
-
-**A film.** Open a card.
-
-1. **Watch the film** at the top. **Download the film** saves the MP4.
-2. **Check each scene** below it. Watch the clip, then press:
-   - **Looks good** if it is right.
-   - **Try again** to have the clip made again. Press it once more to undo.
-3. **Make it.** When something needs making, a dark bar at the bottom says what (for example "Remake 2 scenes, then
-   put the film together") and about how much it costs. Press **Make it**, then **Yes, spend about $…**. Nothing is
-   spent until you press that second button.
-
-   The bar says "Making your changes…" while it runs (about 10 to 20 minutes). You can close the page; it keeps
-   going. When it is done the page shows the new film.
-
-## More for this scene
-
-Under each scene, **More for this scene** opens:
-
-- **The picture, and the clip at four moments**: the still the clip starts from, then frames from the start, a third
-  in, two thirds in and the end. The video model sometimes starts somewhere else or lets a character change late in
-  a clip; this shows it at a glance.
-- **The words** and **What happens in the clip**: change them and press **Save**. The scene is then made again on the
-  next Make it.
-- **Redraw the picture**: the still is drawn again, and the clip with it.
-- **Earlier versions of this clip**: every clip this scene has had. **Use this one instead** puts it back in the
-  film, free.
-
-Nothing is ever lost: every change is kept as a version of the film.
-
-## Costs
-
-Each film has a budget (`budget_usd` in its manifest). The bar shows the price and, on a wide screen, what is left.
-If the price is more than what is left, the bar says so and Make it is off: ask Claude to raise the budget. A clip
-costs about $0.07 a second (about $0.50 for most scenes); redrawing a picture about $0.05 more. Putting the film
-together again is free.
-
-## Advanced view
-
-The **Advanced view** link at the foot of every page opens everything else: the six-step track, approvals with notes
-pinned to a frame, takes side by side, Paperwing's own Story & cast and Screening screens, the film's versions with
-Restore, experiments with Promote, the three kinds of run, and publishing a Golden Master. The rest of this guide is
-about it.
-
-## The six steps (advanced view)
-
-Every film page in the advanced view shows them as a track; the one that needs you is marked "your turn".
+Every film page shows them as a track; the one that needs you is marked "your turn".
 
 | Step | Who | What happens |
 | --- | --- | --- |

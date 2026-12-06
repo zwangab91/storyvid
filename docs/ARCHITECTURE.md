@@ -626,23 +626,11 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   uses them to pull and verify films on a machine with no Google Cloud identity, such as a Claude Code session.
   Tests: `tests/test_webapp_bucket.py`.
 
-**The studio (`paperwing/ui/studio`; hosted at `/studio/`; owner's guide: docs/STUDIO.md).** Two views of the same
-films and API.
-
-The **simple view** (`studio/Simple.tsx`; `#/` and `#/film/<key>`) is what the site opens, for the owner. **Your films**
-is one card per film (experiments left out) with one status line (`filmLine`: being made, scenes to remake, scenes not
-made yet, scenes to check, changes to finish, or ready). A film's page plays the rendered film with a Download button,
-then lists every scene with its clip (or keyframe), words and two buttons: **Looks good** (an approval) and **Try
-again** (a clip retake). "More for this scene" holds the frame strip, the editable narration and motion prompt,
-"Redraw the picture" (a keyframe retake) and the clip's earlier takes. One bar at the bottom, shown only when the plan
-of an "all" run has something to make, says in words what the run will do and what it costs, and **Make it** asks
-once before `POST .../run {"kind": "all", "studio": true}`; the bar then follows the run. Nothing else is on these
-two screens.
-
-The **advanced view** (`#/advanced`; linked at the foot of every simple page) is one app for the whole film, built on
-Paperwing's components: a **Library** of films (cover, the six-step track, what waits for the owner, spend against
-budget, Golden Master, experiments under their film), and a page per film with the track (Story, Make pictures,
-Watch with stills, Make clips, Approve takes, Publish), a **Run…** dialog and four tabs.
+**The studio (`paperwing/ui/studio`; hosted at `/studio/`; owner's guide: docs/STUDIO.md).** One app for the whole
+film, built on Paperwing's components and the API below: a **Library** of films (cover, the six-step track, what
+waits for the owner, spend against budget, Golden Master, experiments under their film), and a page per film with
+the track (Story, Make pictures, Watch with stills, Make clips, Approve takes, Publish), a **Run…** dialog and four
+tabs.
 
 - **Scenes** is the studio's own screen: a scene board with each scene's status (approved, waiting, retake, out of
   date, not made yet, failed) and a scene panel with the words and narration, the clip's takes (tabs, side by side,
@@ -661,8 +649,7 @@ Watch with stills, Make clips, Approve takes, Publish), a **Run…** dialog and 
 - Built by `paperwing/ui/vite.studio.config.ts` (root `studio/`, base `/studio/`, output `dist/studio`) with the same
   plugin as Paperwing's screens, plus one swap: `overrides/apiClient.studio.ts` re-exports upstream's API client with
   its paid calls rejecting with a message that points to Run, so Paperwing's paid buttons never spend from the
-  browser. Routes are in the URL hash (`#/film/<key>` for the simple view, `#/advanced/film/<key>/<tab>/<scene>` for the
-  advanced one). `npm run dev:studio` serves it with Vite,
+  browser. Routes are in the URL hash (`#/film/<key>/<tab>/<scene>`). `npm run dev:studio` serves it with Vite,
   proxying `/api` to `PAPERWING_API`.
 
 **Reviews, takes and the Golden Master (`webapp/review.py`; for the studio at `/studio/`).** The studio puts a
