@@ -444,6 +444,10 @@ The differences are:
   to H.264 (`slow`, CRF 17, AAC 192k), alongside the WebM; it is a little larger and sharper. The WebM matches
   Paperwing's.
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
+- `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
+  stages, for the studio's Make pictures / Make clips. The stages run in Paperwing's order; the music, which Auto
+  Produce makes after the clips, is made with the pictures when the studio asks for them. A run with it unset is
+  Paperwing's.
 
 **What Paperwing's own film shows.** Paperwing's Dec 2 夸父 (the Drive archive `shanhaijing/kuafu`) has six beats from a
 fresh rebuild: the canonical Kuafu the grounding pass finds (topknot, two snake ear ornaments, a snake on each wrist,
@@ -616,6 +620,42 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   bearer token on a GET, reads without signing in. `store.StudioReader` (`python -m paperwing.store --studio <url>`)
   uses them to pull and verify films on a machine with no Google Cloud identity, such as a Claude Code session.
   Tests: `tests/test_webapp_bucket.py`.
+
+**Reviews, takes and the Golden Master (`webapp/review.py`; for the studio at `/studio/`).** The studio puts a
+studio's reviews around Paperwing's pipeline without changing it. All of it is for films in the bucket, and it only
+ever adds objects.
+
+- A **take** is one rendered keyframe or clip of a scene, named by its content (the first 12 hex digits of its
+  sha256), so a re-render under the same file name is a new take. `review.Takes` finds a film's takes in its versions
+  (each version's file map and project.json), cached per latest version. `GET /api/projects/<key>/takes` lists them
+  per scene with signed links and what each was made from (the motion or visual prompt at the time).
+  `POST .../take {scene, kind, take[, approve]}` puts an earlier take back in the film as a new version: the scene's
+  fields as they were with it, and its object in the file map (as `<stem>.take-<id8><ext>` when the scene's file name
+  now holds another take), logged as a `take:clip` / `take:keyframe` edit.
+- A **review** is the studio's verdict on one take: `approved` or `retake`, a note, and notes pinned to points of the
+  clip (0–1). `POST .../review` adds `<area>/<film>/reviews/<time>-<random>.json`, with the review in its object
+  metadata as well, so one listing reads them all (a review too long for 8 KiB of metadata is read from its body). The
+  newest review of a take counts. Reviews are not part of a version, so a run in progress cannot overwrite them and
+  approving makes no versions. The film payload carries `review` (each scene's current takes, every review, counts of
+  scenes waiting / marked for a retake / approved, and the pending retakes).
+- A **retake** is a mark. The studio's Run (`POST .../run {"studio": true}`) first clears the marked keyframes and
+  clips as a new version (`clear_asset`, edits flagged `retake`), so the pipeline makes them again; a keyframe retake
+  takes its clip with it. `POST .../plan` estimates on a copy with the marks applied. The classic page's Run and
+  Export leave the marks alone.
+- The **Golden Master** is the version people get (Paperwing's word for its Drive lock). `POST .../publish
+  {version, note}` (official films only) copies that version's rendered MP4 and WebM into
+  `films/<film>/masters/NNNNNN/` and writes `films/<film>/masters/NNNNNN.json`, both create-only, so a later render
+  cannot change what was published. It is refused if the version has no render or a later render replaced it (render
+  objects hold the latest render only). `GET .../masters` lists them; the payload's `master` is the newest, with links.
+- `GET /api/library`: every film and experiment with its stages, spend, budget (from its manifest), review counts,
+  Golden Master and any run in progress.
+- **Run kinds.** The studio's runs are Make pictures (Paperwing's storyboard, voices, cast sheets and keyframes, plus
+  the music, so the review before the clips has it), Make clips (the clips; the film is rendered when every scene has
+  one) and All the way (Auto Produce as it is). `POST .../plan|run {"kind": "pictures"|"clips"|"all"}` sends the
+  stages as the workflow's `stages` input; `manifest.run` reads it as `PAPERWING_STAGES` and runs only those of
+  `studio.run`'s stages, in Paperwing's order. Unset (the default, and "all"), a run is exactly Paperwing's.
+- Tests: `tests/test_webapp_bucket.py` (takes, reviews, retakes, Golden Master, library, run kinds),
+  `tests/test_paperwing_locales.py` (a pictures-then-clips manifest run), `tests/test_paperwing.py`.
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has

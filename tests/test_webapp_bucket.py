@@ -255,3 +255,160 @@ def test_a_film_is_pulled_and_verified_through_the_studio(studio, bucket, tmp_pa
     with pytest.raises(gcs.StoreError) as e:
         bad.history("films", KEY)
     assert e.value.status == 401
+
+
+# ---------------------------------------------------------------------------------------------- the studio (/studio/)
+from tests.test_webapp_hosted import S1, S2  # noqa: E402
+
+
+def retake_clip_2(bucket):
+    """A second version of the film whose scene 2 clip was rendered again under the same file name."""
+    with open(os.path.join(bucket["folder"], "media", "clip-2.mp4"), "wb") as f:
+        f.write(b"\0\0\0\x18ftypmp42 take two")
+    bucket["st"].push(bucket["folder"], "films", KEY, by="test")
+
+
+def test_takes_are_found_in_the_versions_and_an_earlier_one_goes_back_in_the_film(studio, bucket):
+    retake_clip_2(bucket)
+    h = studio()
+    code, t = h["json"]("GET", f"/api/projects/{KEY}/takes")
+    assert code == 200 and t["version"] == 2
+    clips = t["scenes"][S2]["clip"]
+    assert [c["version"] for c in clips] == [1, 2] and clips[0]["id"] != clips[1]["id"]
+    assert all(signed(c["url"], f"films/{KEY}/media/clip-2.") for c in clips) and "object" not in clips[0]
+    assert len(t["scenes"][S1]["clip"]) == 1 and clips[0]["shown"]["motionPrompt"] == "Motion 2"
+    code, d = h["json"]("GET", f"/api/projects/{KEY}")
+    assert d["review"]["current"][S2]["clip"] == clips[1]["id"]
+    assert d["review"]["counts"] == {"waiting": 2, "retake": 0, "approved": 0, "scenes": 2}
+    assert h["json"]("POST", f"/api/projects/{KEY}/take", {"scene": S2, "kind": "clip", "take": clips[0]["id"]})[0] \
+        in (401, 403)
+    h["login"]()
+    code, d = h["json"]("POST", f"/api/projects/{KEY}/take",
+                        {"scene": S2, "kind": "clip", "take": clips[0]["id"], "approve": True})
+    assert code == 200 and d["changed"] == 1 and d["storage"]["version"] == 3
+    s2 = next(s for s in d["project"]["scenes"] if s["id"] == S2)
+    assert s2["videoClipUrl"] == f"media/clip-2.take-{clips[0]['id'][:8]}.mp4"  # the name holds take two: both kept
+    assert d["review"]["current"][S2]["clip"] == clips[0]["id"] and d["review"]["counts"]["approved"] == 1
+    rec = bucket["st"].record("films", KEY)
+    assert rec["files"][s2["videoClipUrl"]]["object"] == bucket["st"].record("films", KEY, 1)["files"][
+        "media/clip-2.mp4"]["object"]
+    assert rec["files"]["media/clip-2.mp4"]["sha256"][:12] == clips[1]["id"]  # take two is still there
+    assert signed(d["media"][s2["videoClipUrl"]], f"films/{KEY}/media/clip-2.")
+    edit = json.loads(rec["records"]["studio.json"])["edits"][-1]
+    assert edit["field"] == "take:clip" and edit["new"]["take"] == clips[0]["id"] and edit["new"]["fromVersion"] == 1
+    code, t = h["json"]("GET", f"/api/projects/{KEY}/takes")  # still two takes: the same content under another name
+    assert [c["id"] for c in t["scenes"][S2]["clip"]] == [c["id"] for c in clips]
+    code, again = h["json"]("POST", f"/api/projects/{KEY}/take", {"scene": S2, "kind": "clip", "take": clips[0]["id"]})
+    assert code == 200 and again["changed"] == 0
+    assert h["json"]("POST", f"/api/projects/{KEY}/take", {"scene": S2, "kind": "clip", "take": "nope"})[0] == 400
+
+
+def test_reviews_are_objects_of_their_own_and_retakes_wait_for_the_run(studio, bucket):
+    h = studio()
+    code, d = h["json"]("GET", f"/api/projects/{KEY}")
+    cur = d["review"]["current"]
+    body = {"scene": S1, "kind": "clip", "take": cur[S1]["clip"], "status": "retake", "note": "the hare drifts",
+            "notes": [{"at": 0.97, "text": "ears grow"}, {"at": 0.35, "text": "fine here"}]}
+    assert h["json"]("POST", f"/api/projects/{KEY}/review", body)[0] in (401, 403)
+    h["login"]()
+    code, r = h["json"]("POST", f"/api/projects/{KEY}/review", body)
+    assert code == 200 and r["review"]["status"] == "retake" and [n["at"] for n in r["review"]["notes"]] == [0.35, 0.97]
+    assert r["counts"] == {"waiting": 1, "retake": 1, "approved": 0, "scenes": 2}
+    assert r["retakes"] == [{"scene": S1, "kind": "clip"}]
+    code, r = h["json"]("POST", f"/api/projects/{KEY}/review", {"scene": S2, "kind": "keyframe",
+                                                                 "take": cur[S2]["keyframe"], "status": "retake"})
+    assert r["retakes"] == [{"scene": S1, "kind": "clip"}, {"scene": S2, "kind": "keyframe"},
+                            {"scene": S2, "kind": "clip"}]  # a new keyframe needs a new clip
+    code, r = h["json"]("POST", f"/api/projects/{KEY}/review", {"scene": S2, "kind": "keyframe",
+                                                                 "take": cur[S2]["keyframe"], "status": "approved"})
+    assert r["counts"]["approved"] == 0 and r["counts"]["waiting"] == 1  # scene 2's clip itself is still unreviewed
+    assert bucket["st"].latest_number("films", KEY) == 1  # reviews make no versions
+    names = [n for n in bucket["fake"].objects if n.startswith(f"films/{KEY}/reviews/")]
+    assert len(names) == 3
+    code, d = h["json"]("GET", f"/api/projects/{KEY}")
+    key = f"{S1}|clip|{cur[S1]['clip']}"
+    assert d["review"]["reviews"][key]["note"] == "the hare drifts" and d["review"]["reviews"][key]["notes"][1][
+        "text"] == "ears grow"
+    for bad in ({**body, "status": "maybe"}, {**body, "kind": "voice"}, {**body, "notes": [{"at": 2, "text": "x"}]},
+                {**body, "note": "x" * 2001}):
+        assert h["json"]("POST", f"/api/projects/{KEY}/review", bad)[0] == 400
+    long = {**body, "notes": [{"at": i / 20, "text": "n" * 400} for i in range(20)]}  # too long for metadata
+    code, r = h["json"]("POST", f"/api/projects/{KEY}/review", long)
+    assert code == 200 and len(r["reviews"][key]["notes"]) == 20
+
+
+def test_a_golden_master_is_a_frozen_copy_of_a_versions_render(studio, bucket):
+    h = studio()
+    code, d = h["json"]("GET", f"/api/projects/{KEY}")
+    assert d["master"] is None
+    h["login"]()
+    assert h["json"]("POST", "/api/projects/exp~tortoise-try/publish", {})[0] == 400
+    assert h["json"]("POST", f"/api/projects/{KEY}/publish", {"version": 9})[0] == 400
+    code, r = h["json"]("POST", f"/api/projects/{KEY}/publish", {"note": "first cut"})
+    assert code == 200 and r["published"] == 1
+    m = r["master"]
+    assert m["version"] == 1 and m["note"] == "first cut" and m["title"] == "Fake Story"
+    assert [f["name"] for f in m["files"]][0] == "fake-story.mp4"
+    assert signed(m["files"][0]["url"], f"films/{KEY}/masters/000001/fake-story.mp4")
+    assert "response-content-disposition=attachment" in m["files"][0]["download"]
+    objs = bucket["fake"].objects
+    render = objs[f"renders/films/{KEY}/fake-story.mp4"]["data"]
+    assert objs[f"films/{KEY}/masters/000001/fake-story.mp4"]["data"] == render
+    # a later render replaces renders/...: the master keeps its copy, and the old version can no longer be published
+    retake_clip_2(bucket)
+    with open(os.path.join(bucket["folder"], "fake-story.webm"), "wb") as f:
+        f.write(b"\x1aE\xdf\xa3 the new cut")
+    bucket["st"].push(bucket["folder"], "films", KEY, by="test")
+    code, err = h["json"]("POST", f"/api/projects/{KEY}/publish", {"version": 1})
+    assert code == 400 and "replaced by a later render" in err["error"]
+    assert objs[f"films/{KEY}/masters/000001/fake-story.webm"]["data"].startswith(b"\x1aE\xdf\xa3w")
+    code, r = h["json"]("POST", f"/api/projects/{KEY}/publish", {})
+    assert code == 200 and r["published"] == 2 and r["master"]["version"] == 3
+    code, ms = h["json"]("GET", f"/api/projects/{KEY}/masters")
+    assert [m["master"] for m in ms["masters"]] == [1, 2] and ms["masters"][0]["note"] == "first cut"
+    code, d = h["json"]("GET", f"/api/projects/{KEY}")
+    assert d["master"]["master"] == 2 and d["master"]["count"] == 2
+
+
+def test_the_library_lists_every_film_with_its_stages_spend_reviews_and_master(studio, bucket):
+    h = studio()
+    h["login"]()
+    h["json"]("POST", f"/api/projects/{KEY}/publish", {})
+    code, lib = h["json"]("GET", "/api/library")
+    assert code == 200 and lib["storage"] == "bucket"
+    by = {f["key"]: f for f in lib["films"]}
+    film, exp = by[KEY], by["exp~tortoise-try"]
+    assert film["area"] == "films" and film["master"]["master"] == 1 and film["master"]["version"] == 1
+    assert film["stages"]["clips"]["done"] == 2 and film["spent"] == 3.25 and film["budget"] > 0
+    assert film["reviews"]["waiting"] == 2 and film["running"] is None and signed(film["coverUrl"], f"films/{KEY}/")
+    assert exp["area"] == "experiments" and exp["origin"] == KEY and "master" not in exp
+
+
+def test_the_studios_run_clears_marked_retakes_first_and_sends_its_stages(studio, bucket):
+    h = studio(GITHUB_TOKEN="tok")
+    h["login"]()
+    fake_gh = h["app"].gh.session
+    code, d = h["json"]("GET", f"/api/projects/{KEY}")
+    take = d["review"]["current"][S1]["clip"]
+    h["json"]("POST", f"/api/projects/{KEY}/review", {"scene": S1, "kind": "clip", "take": take, "status": "retake"})
+    code, plan = h["json"]("POST", f"/api/projects/{KEY}/plan", {"kind": "clips"})
+    assert code == 200 and plan["kind"] == "clips" and plan["stages"] == ["videos"]
+    assert plan["retakes"] == [{"scene": S1, "kind": "clip"}]
+    assert any("1 Omni clip" in i for i in plan["estimate"]["items"]) and plan["estimate"]["usd"] > 0
+    assert bucket["st"].latest_number("films", KEY) == 1  # the plan changes nothing
+    assert h["json"]("POST", f"/api/projects/{KEY}/plan", {"kind": "everything"})[0] == 400
+    code, job = h["json"]("POST", f"/api/projects/{KEY}/run", {"kind": "clips", "studio": True})
+    assert code == 202
+    assert fake_gh.dispatched[-1]["inputs"]["stages"] == "videos"
+    rec = bucket["st"].record("films", KEY)
+    assert rec["version"] == 2
+    p = json.loads(rec["records"]["project.json"])
+    s1 = next(s for s in p["scenes"] if s["id"] == S1)
+    assert "videoClipUrl" not in s1 and s1["videoStatus"] == "idle"
+    edit = json.loads(rec["records"]["studio.json"])["edits"][-1]
+    assert edit["field"] == "clear:clip" and edit["retake"] is True
+    code, d = h["json"]("GET", f"/api/projects/{KEY}")
+    assert d["review"]["retakes"] == [] and d["derived"]["scenes"][0]["clip"]["state"] == "missing"
+    code, t = h["json"]("GET", f"/api/projects/{KEY}/takes")  # the old take is still there to go back to
+    assert [c["id"] for c in t["scenes"][S1]["clip"]] == [take]
+    assert h["json"]("POST", f"/api/projects/{KEY}/run", {"studio": True})[0] == 409  # one run at a time

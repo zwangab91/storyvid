@@ -20,6 +20,11 @@ Give either "pilot" or "custom" ("source" is relative to the manifest). The outp
 spend.json and the film; running the manifest again resumes and pays only for what is missing (a fresh rebuild that
 stopped part-way continues as "smart-complete", so nothing already made is paid for twice; a dub whose every beat is
 already recorded is not recorded again).
+
+PAPERWING_STAGES (environment; the workflow's `stages` input) limits a run to some of Auto Produce's stages, e.g.
+"storyboard voices sheets keyframes music" (the studio's Make pictures) or "videos" (Make clips). Unset, a run is
+Auto Produce's whole order, exactly as Paperwing runs it; set, the chosen stages still run in that order and the rest
+are skipped (a deviation the studio asks for, off unless set: docs/ARCHITECTURE.md, "Deviations").
 """
 from __future__ import annotations
 
@@ -32,11 +37,22 @@ import math
 from .genai import Client, Ledger, StopRun
 from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
 from .measure import estimate_speech_seconds
-from .studio import MODES, Studio, custom_project, pilot_project, run as run_studio
+from .studio import MODES, STAGES, Studio, custom_project, pilot_project, run as run_studio
 
 
 class ManifestError(Exception):
     pass
+
+
+def stages_from_env(env=None) -> tuple[str, ...] | None:
+    """PAPERWING_STAGES as Auto Produce stages in Paperwing's order, or None (all of them, unchanged)."""
+    raw = ((env if env is not None else os.environ).get("PAPERWING_STAGES") or "").replace(",", " ").split()
+    if not raw:
+        return None
+    bad = [x for x in raw if x not in STAGES]
+    if bad:
+        raise ManifestError(f"PAPERWING_STAGES: unknown stage {', '.join(bad)} (stages: {', '.join(STAGES)})")
+    return tuple(s for s in STAGES if s in raw)
 
 
 def load(path: str) -> dict:
@@ -123,12 +139,14 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     fresh = not os.path.isfile(pj)
     project = new_project(m) if fresh else json.load(open(pj, encoding="utf-8"))
     mode = run_mode(m, project)
+    stages = stages_from_env()
     est = estimate(project, mode, m["_dub"])
     budget = m.get("budget_usd")
     log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {'pilot ' + project['id'] if project.get('isPilot') else 'custom story'}, {mode}: "
         f"about {est['beats']} beats, {est['video_seconds']} s of Omni video, {est['images']} images"
         + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
-        + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else ""))
+        + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
+        + (f"; stages: {' '.join(stages)} only" if stages else ""))
     if dry_run:
         return {"estimated_usd": est["usd"], "spent_usd": 0.0}
     minutes = float(os.environ.get("PAPERWING_MINUTES") or m.get("minutes") or 0) or None
@@ -142,7 +160,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         studio.switch_audio_locale(base)
     stopped = None
     try:
-        run_studio(studio, mode=mode)
+        if stages:
+            run_studio(studio, stages=stages, mode=mode)
+        else:
+            run_studio(studio, mode=mode)
     except StopRun as e:
         stopped = str(e)
         log(f"[paperwing] stopped: {e}. Run the manifest again to continue.")
@@ -154,7 +175,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     if m.get("export", True) and done and not stopped:
         _export(studio, None, f"{slug}.webm", f"{slug}.mp4", log)
     dubbed = []
-    for d in m["_dub"] if not stopped else []:
+    for d in m["_dub"] if not stopped and (not stages or "videos" in stages) else []:
         try:  # AudioLocaleSwitcher: the dub's One-Take only (TTS + alignment); the picture stays as it is
             studio.dub(d["locale"], voice=d["voice"])
         except StopRun as e:

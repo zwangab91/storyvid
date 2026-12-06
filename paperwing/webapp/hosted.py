@@ -39,6 +39,10 @@ Access (environment variables):
                         Media are signed links into the private bucket (12 h). Runs still dispatch in GitHub Actions
                         (GITHUB_TOKEN), and the workflow saves to the bucket. GET /api/projects/<key>/record[?version=N]
                         answers a version record with a signed link per file (python -m paperwing.store --studio).
+  The studio at /studio/ adds (webapp/review.py, bucket only): GET /api/library; GET /api/projects/<key>/takes and
+                        .../masters; POST .../review (a verdict on one take), .../take (put an earlier take back),
+                        .../publish (make a version the Golden Master); and run kinds (POST .../plan|run {"kind":
+                        "pictures"|"clips"|"all", "studio": true}: marked retakes are cleared first).
   STUDIO_READ_TOKEN     optional; a token for machines (a Claude Code session) that read without signing in: sent as
                         "Authorization: Bearer <token>" on a GET, it gives the view role. Never edits or runs.
 
@@ -53,6 +57,7 @@ import hashlib
 import hmac
 import json
 import os
+import posixpath
 import re
 import sys
 import threading
@@ -66,6 +71,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import jobs as J
 from .. import gcs as G
 from .. import store as S
+from . import review as R
 from .bucket import BucketFolder, key_of, parse_key
 from .github import (
     RAW,
@@ -105,6 +111,10 @@ LOG_STAMP = re.compile(r"^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ")
 
 
 UI_DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui", "dist")
+# The studio's runs (/studio/ Run): Make pictures is Paperwing's stages 01-03 plus the music, so the review before
+# the clips has it; Make clips is stage 04; All the way is Auto Produce as it is. Sent as the workflow's `stages`
+# input (manifest.stages_from_env); "all" sends nothing, so the run is exactly Paperwing's.
+RUN_KINDS = {"pictures": ("storyboard", "voices", "sheets", "keyframes", "music"), "clips": ("videos",), "all": None}
 UI_READ_ONLY = ("These screens are read-only for now: generating, saving and exporting from them come in the next "
                 "update. The classic studio at /classic/ can edit and run.")
 
@@ -252,6 +262,7 @@ class HostedApp:
         self.auth = Auth(self.s)
         self._store = store
         self._store_lock = threading.Lock()
+        self._takes: R.Takes | None = None
 
     @property
     def uses_bucket(self) -> bool:
@@ -264,6 +275,15 @@ class HostedApp:
             if self._store is None:
                 self._store = S.open_store(log=lambda *a: None)
             return self._store
+
+    @property
+    def takes(self) -> R.Takes:
+        """The bucket's takes index (review.Takes), made on first use."""
+        st = self.st
+        with self._store_lock:
+            if self._takes is None:
+                self._takes = R.Takes(st)
+            return self._takes
 
     def pilot_url(self, name: str) -> str:
         return f"{RAW}/{self.s.repo}/{self.s.code_ref}/paperwing/pilot_assets/{quote_path(name)}"
@@ -471,8 +491,23 @@ class HostedApp:
             raise KnobError(f"{path} is not a manifest for this story")
         return m
 
-    def plan(self, f: GitHubFolder, path: str | None) -> dict:
+    @staticmethod
+    def run_kind(kind) -> tuple[str, tuple | None]:
+        kind = kind or "all"
+        if kind not in RUN_KINDS:
+            raise KnobError(f"kind is one of {', '.join(RUN_KINDS)}")
+        return kind, RUN_KINDS[kind]
+
+    def retakes_for(self, f) -> list[tuple[str, str]]:
+        """The keyframes and clips marked for a retake (review.py), which a run clears first."""
+        if not isinstance(f, BucketFolder):
+            return []
+        p = f.load()
+        return R.pending_retakes(p, R.current_takes(f.rec, p), R.reviews(self.st, f.area, f.film))
+
+    def plan(self, f: GitHubFolder, path: str | None, kind: str | None = None) -> dict:
         """What a run of a manifest would do, for the confirm dialog."""
+        kind, stages = self.run_kind(kind)
         m = self._manifest(f.key, path)
         target = m["name"]
         tf = f if target == f.key else self.folder(target)
@@ -486,23 +521,35 @@ class HostedApp:
             full = M.estimate(est_project, mode, mj.get("_dub") or ())
         except Exception:
             mode = self.run_mode(m, project)
-        est, spent, clips = None, 0.0, None
+        est, spent, clips, retakes = None, 0.0, None, []
         if tf:
             d = derive(tf, project)
-            est = J.estimate_run(project, d, list(J.STAGE_ORDER), mode)
             spent = d["spend"]["total_usd"]
+            if target == f.key:  # the marked retakes are cleared before the run: estimate on a copy without them
+                retakes = self.retakes_for(tf)
+                if retakes:
+                    project = json.loads(json.dumps(project))
+                    R.apply_retakes(project, retakes)
+                    d = derive(tf, project)
+            est = J.estimate_run(project, d, list(stages or J.STAGE_ORDER), mode)
             scenes = project.get("scenes") or []
             clips = [sum(1 for s in scenes if s.get("videoClipUrl")), len(scenes)]
         budget = m.get("budget_usd")
         active = self.active_run(target, fresh=True)
         return {"manifest": m, "target": target, "continues": target == f.key, "targetExists": tf is not None,
+                "kind": kind, "stages": list(stages) if stages else None,
+                "retakes": [{"scene": sid, "kind": k} for sid, k in retakes],
                 "mode": mode, "estimate": est, "dryRunEstimate": full, "spent": round(spent, 2), "budget": budget,
                 "budgetLeft": round(budget - spent, 2) if isinstance(budget, (int, float)) else None,
                 "minutes": m.get("minutes"), "clips": clips, "ref": self.s.workflow_ref,
                 "activeRun": self.run_view(active, target) if active else None,
                 "actionsUrl": f"https://github.com/{self.s.repo}/actions/workflows/{WORKFLOW}"}
 
-    def dispatch(self, f: GitHubFolder, path: str | None, dry_run: bool) -> dict:
+    def dispatch(self, f: GitHubFolder, path: str | None, dry_run: bool, kind: str | None = None,
+                 retakes: bool = False) -> dict:
+        """Start a run of a manifest in GitHub Actions. retakes: first clear what is marked for a retake (the studio's
+        Run; the classic page's Run and Export leave the marks alone)."""
+        kind, stages = self.run_kind(kind)
         m = self._manifest(f.key, path)
         target = m["name"]
         if not dry_run:
@@ -510,9 +557,13 @@ class HostedApp:
             if active:
                 raise Busy(active, f"a run of {m['path']} is already {active['status'].replace('_', ' ')}; "
                                    "it saves to the same folder, so wait for it")
+            if retakes and target == f.key:
+                self.clear_retakes(f.key)
         t0 = time.time()
-        res = self.gh.dispatch(self.s.workflow_ref, {"manifest": m["path"], "max_images": "12",
-                                                     "dry_run": "true" if dry_run else "false"})
+        inputs = {"manifest": m["path"], "max_images": "12", "dry_run": "true" if dry_run else "false"}
+        if stages:
+            inputs["stages"] = " ".join(stages)
+        res = self.gh.dispatch(self.s.workflow_ref, inputs)
         run = None
         if res:
             try:
@@ -536,6 +587,25 @@ class HostedApp:
                     "lines": [f"Dispatched {m['path']} on {self.s.workflow_ref}.",
                               f"GitHub did not say which run it is; follow it at {url}"]}
         return self.run_view(run, target)
+
+    def clear_retakes(self, key: str) -> int | None:
+        """Before a run: clear the keyframes and clips marked for a retake, as a new version, so the pipeline makes
+        them again. The takes stay in the film's earlier versions. -> the new version, or None if none was marked."""
+        for _ in range(2):
+            f = self.folder(key)
+            marked = self.retakes_for(f)
+            if not marked:
+                return None
+            p = f.load()
+            recs = R.apply_retakes(p, marked)
+            for r in recs:
+                r["retake"] = True
+            try:
+                f.save(p, recs)
+            except S.Conflict:
+                continue
+            return f.saved["version"] if f.saved else None
+        raise S.Conflict("the film changed while its retakes were being cleared; try again")
 
     # ------------------------------------------------------------------ payload
     def payload(self, f, role: str | None) -> dict:
@@ -577,7 +647,77 @@ class HostedApp:
                               "by": f.rec.get("by"), "what": f.rec.get("what"), "parent": f.rec.get("parent"),
                               "note": f.rec.get("note"), "verdict": f.rec.get("verdict"),
                               "bucket": self.st.b.name}
+            out["review"] = self.review_state(f, p)
+            out["master"] = self.master_info(f) if f.area == "films" else None
+            out["origin"] = self.origin_film(f) if f.area == "experiments" else None
         return out
+
+    # ------------------------------------------------------------------ the studio: reviews, takes, Golden Master
+    def review_state(self, f: BucketFolder, p: dict | None = None) -> dict:
+        p = p if p is not None else f.load()
+        cur = R.current_takes(f.rec, p)
+        revs = R.reviews(self.st, f.area, f.film)
+        return {"current": cur, "reviews": revs, "counts": R.review_counts(p, cur, revs),
+                "retakes": [{"scene": sid, "kind": k} for sid, k in R.pending_retakes(p, cur, revs)]}
+
+    def take_list(self, f: BucketFolder) -> dict:
+        idx = self.takes.index(f.area, f.film)
+        objs = [t["object"] for kinds in idx.values() for lst in kinds.values() for t in lst]
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            urls = dict(zip(objs, ex.map(self.st.b.signed_url, objs)))
+        return {"key": f.key, "version": f.version,
+                "scenes": {sid: {k: [R.public_take(t, urls.get(t["object"])) for t in lst] for k, lst in kinds.items()}
+                           for sid, kinds in idx.items()}}
+
+    def master_info(self, f: BucketFolder, n: int | None = None) -> dict | None:
+        m = R.master_record(self.st, f.film, n)
+        if not m:
+            return None
+        files = []
+        for name, e in sorted((m.get("renders") or {}).items(), key=lambda x: (not x[0].endswith(".mp4"), x[0])):
+            safe = posixpath.basename(name).replace('"', "")
+            files.append({"name": name, "bytes": e.get("bytes"), "url": self.st.b.signed_url(e["object"]),
+                          "download": self.st.b.signed_url(e["object"], disposition=f'attachment; filename="{safe}"')})
+        return {k: m.get(k) for k in ("master", "version", "saved", "by", "note", "title", "count")} | {"files": files}
+
+    def library(self, role: str | None) -> dict:
+        """The Library: every film and experiment with its stages, spend, budget, reviews and Golden Master."""
+        folders, commit = self.all_folders()
+        try:
+            runs = self.gh.runs(8.0) if self.s.token or not self.uses_bucket else []
+        except GitHubError:
+            runs = []
+
+        def one(f):
+            try:
+                p = f.load()
+                d = derive(f, p)
+                it = summary(f)
+                ms = self.manifests(f.key)
+                cont = next((m for m in ms if m["continues"]), None)
+                it.update(stages=d["stages"], spent=d["spend"]["total_usd"], runtime=d["runtime"],
+                          budget=(cont or {}).get("budget_usd"), manifest=(cont or {}).get("path"),
+                          coverUrl=f.media_url(it["cover"]) if it.get("cover") else None)
+                active = next((r for r in runs if _stem(r["manifest"]) == f.key and not r.get("experiment")
+                               and not r["dryRun"] and r["status"] != "completed"), None)
+                it["running"] = self.run_view(active, f.key) if active else None
+                if isinstance(f, BucketFolder):
+                    rv = self.review_state(f, p)
+                    it.update(area=f.area, film=f.film, version=f.version, saved=f.rec.get("saved"),
+                              verdict=f.rec.get("verdict"), note=f.rec.get("note"), reviews=rv["counts"],
+                              retakes=len(rv["retakes"]))
+                    if f.area == "films":
+                        ms_ = R.masters(self.st, f.film)
+                        it["master"] = {k: ms_[-1][k] for k in ("master", "version", "saved")} if ms_ else None
+                    else:
+                        it["origin"] = self.origin_film(f)
+                return it
+            except (OSError, ValueError, KeyError, GitHubError, G.StoreError) as e:
+                return {"key": f.key, "title": f.key, "error": str(e)}
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            items = list(ex.map(one, folders))
+        return {"films": items, "storage": "bucket" if self.uses_bucket else "branch", "commit": commit,
+                "branch": self.s.workflow_ref, "repo": self.s.repo, "auth": self.auth_info(role)}
 
     # ------------------------------------------------------------------ bucket: history and deliberate actions
     def history(self, f: BucketFolder) -> dict:
@@ -811,6 +951,20 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._json(200, app.state(role))
         if parts == ["ui", "projects"]:
             return self._json(200, app.ui_projects())
+        if parts == ["library"]:
+            return self._json(200, app.library(role))
+        if len(parts) == 3 and parts[0] == "projects" and parts[2] in ("takes", "masters"):
+            f = app.folder(parts[1])
+            if not f:
+                return self._error(404, "no such project")
+            if not isinstance(f, BucketFolder):
+                return self._error(404, "takes and Golden Masters are kept for films in the bucket (STUDIO_STORE=gcs)")
+            if parts[2] == "takes":
+                return self._json(200, app.take_list(f))
+            if f.area != "films":
+                return self._json(200, {"key": f.key, "masters": []})
+            return self._json(200, {"key": f.key, "masters": [
+                {k: m[k] for k in ("master", "version", "saved", "by", "note")} for m in R.masters(app.st, f.film)]})
         if parts == ["archive", "list"]:  # Paperwing's own screens: no Drive or disk archives on this site
             return self._json(200, {"archives": []})
         if parts == ["archive", "cast-library"]:
@@ -944,7 +1098,7 @@ class HostedHandler(BaseHTTPRequestHandler):
     def _patch(self, key):
         body = self._body()
         changes = body.get("changes")
-        return self._edit(key, lambda p: apply_changes(p, changes))
+        return self._edit(key, lambda p, f: apply_changes(p, changes))
 
     def _post(self, key, action):
         app, role = self.A, self._role()
@@ -959,18 +1113,20 @@ class HostedHandler(BaseHTTPRequestHandler):
             stages, mode = _stages_mode(body)
             return self._json(200, J.estimate_run(p, derive(f, p), stages, mode))
         if action == "plan":
-            return self._json(200, app.plan(f, body.get("manifest") or None))
+            return self._json(200, app.plan(f, body.get("manifest") or None, body.get("kind")))
         if action == "clear":
             asset, target = str(body.get("asset")), body.get("id")
-            return self._edit(key, lambda p: [clear_asset(p, asset, target)])
-        if action in ("restore", "promote", "mark"):
+            return self._edit(key, lambda p, f: [clear_asset(p, asset, target)])
+        if action in ("restore", "promote", "mark", "review", "take", "publish"):
             return self._bucket_action(f, action, body)
         if action in ("run", "export"):
             if not app.can_run(role):
                 return self._error(403, app.read_only_reason(role) or "runs need GITHUB_TOKEN")
             dry = action == "run" and body.get("dry_run") is True
             path = None if action == "export" else (body.get("manifest") or None)
-            return self._json(202, app.dispatch(f, path, dry))
+            studio = action == "run" and body.get("studio") is True  # the studio's Run (/studio/)
+            return self._json(202, app.dispatch(f, path, dry, body.get("kind") if action == "run" else None,
+                                                retakes=studio))
         return self._error(404, "unknown action")
 
     def _bucket_action(self, f, action, body):
@@ -980,6 +1136,27 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._error(403 if role or not app.auth.view else 401, app.read_only_reason(role) or "not allowed")
         if not isinstance(f, BucketFolder):
             return self._error(404, "versions are kept for films in the bucket (STUDIO_STORE=gcs)")
+        if action == "review":  # a verdict on one take: its own object, not a version (review.py)
+            r = R.save_review(app.st, f.area, f.film, R.clean_review(body), by="studio")
+            return self._json(200, {"review": r, **app.review_state(f)})
+        if action == "take":  # put an earlier take back in the film: a new version
+            scene, kind, take = body.get("scene"), body.get("kind"), body.get("take")
+            idx = app.takes.index(f.area, f.film)
+            if body.get("approve") is True:
+                R.save_review(app.st, f.area, f.film, R.clean_review({"scene": scene, "kind": kind, "take": take,
+                                                                       "status": "approved"}), by="studio")
+            return self._edit(f.key, lambda p, ff: [R.use_take(ff, p, idx, scene, kind, take)])
+        if action == "publish":
+            if f.area != "films":
+                return self._error(400, "an experiment is not published; promote it into its film first")
+            v = body.get("version", f.version)
+            note = body.get("note") or ""
+            if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= f.version:
+                return self._error(400, f"version must be one of {f.key}'s versions (1 to {f.version})")
+            if not isinstance(note, str) or len(note) > 2000:
+                return self._error(400, "a note is text up to 2000 characters")
+            m = R.publish(app.st, f.film, v, by="studio", note=note.strip())
+            return self._json(200, {"published": m["master"], "master": app.master_info(f, m["master"])})
         if action == "restore":
             v = body.get("version")
             if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v < f.version:
@@ -1028,7 +1205,7 @@ class HostedHandler(BaseHTTPRequestHandler):
             if not f:
                 return self._error(404, "no such project")
             p = f.load()
-            recs = mutate(p)
+            recs = [r for r in mutate(p, f) if r]
             if not recs:
                 return self._json(200, {**app.payload(f, role), "changed": 0})
             try:

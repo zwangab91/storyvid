@@ -277,3 +277,12 @@ def test_fresh_rebuild_manifest_estimate(tmp_path):
         bad = tmp_path / "bad.json"
         bad.write_text(json.dumps({"kind": "paperwing", "pilot": "pilot-kuafu", "mode": "rebuild"}))
         M.load(str(bad))
+
+
+def test_paperwing_stages_limits_a_manifest_run_to_some_stages_in_paperwings_order():
+    from paperwing import manifest as M
+    assert M.stages_from_env({}) is None and M.stages_from_env({"PAPERWING_STAGES": " "}) is None
+    assert M.stages_from_env({"PAPERWING_STAGES": "music keyframes,storyboard"}) == ("storyboard", "keyframes", "music")
+    assert M.stages_from_env({"PAPERWING_STAGES": "videos"}) == ("videos",)
+    with pytest.raises(M.ManifestError):
+        M.stages_from_env({"PAPERWING_STAGES": "videos export"})

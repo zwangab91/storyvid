@@ -189,3 +189,31 @@ def test_cli_dub_and_locale_export(tmp_path, monkeypatch):
     cli.main(["export", str(tmp_path), "--locale", "zh"])
     assert seen == [("master_zh.webm", "zh")]
     assert json.load(open(tmp_path / "project.json", encoding="utf-8"))["language"] == "en"
+
+
+def test_a_manifest_run_of_some_stages_makes_pictures_first_and_clips_second(tmp_path, monkeypatch):
+    """PAPERWING_STAGES (the studio's Make pictures, then Make clips): no clip, film or dub until the clips run."""
+    fake = FakeGemini()
+    monkeypatch.setattr(M, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    exported = []
+    monkeypatch.setattr(cinema, "export_story_film", lambda d, webm, mp4, log: exported.append(os.path.basename(webm)))
+    (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
+    mf = tmp_path / "pw_test.json"
+    mf.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "dub": ["zh"],
+                              "custom": {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑",
+                                         "language": "en", "source": "story.txt"}}))
+    out = tmp_path / "out"
+    monkeypatch.setenv("PAPERWING_STAGES", "storyboard voices sheets keyframes music")
+    r = M.run(str(mf), str(out), log=lambda *a: None)
+    p = json.load(open(out / "project.json", encoding="utf-8"))
+    assert not r["stopped"] and r["dubbed"] == [] and exported == []
+    assert p["scenes"] and all(s.get("keyframeImage") and s.get("narrationAudio") for s in p["scenes"])
+    assert not any(s.get("videoClipUrl") for s in p["scenes"]) and any(
+        (c or {}).get("audio") for c in (p.get("musicCues") or {}).values())
+    n = len(fake.calls)
+    monkeypatch.setenv("PAPERWING_STAGES", "videos")
+    r = M.run(str(mf), str(out), log=lambda *a: None)
+    p = json.load(open(out / "project.json", encoding="utf-8"))
+    assert all(s.get("videoClipUrl") for s in p["scenes"]) and r["dubbed"] == ["zh"]
+    assert exported == ["the-tortoise-and-the-hare.webm", "master_zh.webm"]
+    assert len(fake.calls) > n

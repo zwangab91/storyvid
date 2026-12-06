@@ -59,6 +59,9 @@ on:
       films:
         description: "import-films / verify-films: film ids (folders on generated-assets), space-separated"
         default: ""
+      stages:
+        description: "Paperwing runs: only these Auto Produce stages, e.g. 'storyboard voices sheets keyframes music' or 'videos' (empty: all, as Paperwing)"
+        default: ""
 
 permissions:
   contents: write
@@ -82,6 +85,7 @@ jobs:
       EXPERIMENT: ${{ inputs.experiment }}
       FROM: ${{ inputs.from }}
       NOTE: ${{ inputs.note }}
+      PAPERWING_STAGES: ${{ inputs.stages }}
       TASK: ${{ inputs.task || 'generate' }}
       FILMS: ${{ inputs.films }}
       GH_TOKEN: ${{ github.token }}
@@ -115,6 +119,9 @@ jobs:
           fi
           case "$MAX_IMAGES" in ''|*[!0-9]*) echo "::error::max_images must be a whole number"; exit 1;; esac
           case "$MANIFEST" in *.json) ;; *) echo "::error::manifest must be a .json file"; exit 1;; esac
+          for st in ${PAPERWING_STAGES//,/ }; do
+            case "$st" in storyboard|voices|sheets|keyframes|videos|music) ;; *) echo "::error::not a stage: $st"; exit 1;; esac
+          done
           [ -f "$MANIFEST" ] || { echo "::error::no such manifest: $MANIFEST"; exit 1; }
           if [ "$DRY_RUN" != "true" ] && [ "$HAS_KEY" != "true" ]; then
             echo "::error::Add the repository secret GEMINI_API_KEY (Settings > Secrets and variables > Actions)."
