@@ -43,8 +43,8 @@ gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.j
   -f experiment=<name>-<what changed> -f note="<what changed and why>" -f dry_run=false   # an iteration
 ```
 
-Once `paperwing/store.json` is committed, paperwing runs save to the private bucket instead of `generated-assets`
-(each paid file as it lands, and a version at the end): read them with `python -m paperwing.store --studio ...`
+Paperwing runs save to the private bucket named in `paperwing/store.json`, not to `generated-assets` (each paid file
+as it lands, and a version at the end; the branch keeps only older outputs and the hybrid pipeline's): read them with `python -m paperwing.store --studio ...`
 above (`STUDIO_READ_TOKEN` reaches the studio as a network secret of this environment), or in the hosted studio.
 
 A Paperwing manifest has `budget_usd` and `minutes`; a run that hits either saves what it has, and running the same
@@ -66,7 +66,7 @@ a clip; if that fails, export locally with the command above.
   owner wants Claude listed as a contributor.
 - **Branches.** `main` is what the owner looks at; `generated-assets` holds paid outputs written by the workflow and is
   never merged into `main`. Ask before merging or force-pushing anything to `main`.
-- **Experiments vs films** (once the bucket is on). Runs that try a change to prompts, settings or code are
+- **Experiments vs films.** Runs that try a change to prompts, settings or code are
   experiments (`-f area=experiments`, with a note saying what changed); they start from the film's latest version and
   reuse its files. Record a verdict (`store mark`, or the studio's History view). Promote one into `films/` only when
   the owner says so ("promote it if it passes" counts). Never delete anything from the bucket.
@@ -96,10 +96,9 @@ a clip; if that fails, export locally with the command above.
 
 - **Storage migration** (`docs/STORAGE.md`): outputs move from the `generated-assets` branch to a private Google Cloud
   Storage bucket (project "Paperwing Animation Production"), saved automatically, with `experiments/` for pipeline
-  iterations and promotion to `films/`. Built and tested offline; waiting on the owner to run
-  `scripts/setup_storage.sh` in Cloud Shell and pass on its `PAPERWING_STORE {...}` line ("Switching it on" in
-  STORAGE.md lists the steps after that). Until it lands, `generated-assets` is still
-  where runs save.
+  iterations and promotion to `films/`. Switched on 2026-12-06 (bucket `gen-lang-client-0687362599-paperwing`);
+  still to come: a Files view, "Run from this version", reuse of unchanged steps, the Drive delivery copy, and the
+  owner's decision on freezing `generated-assets` (STORAGE.md, Status).
 - **Milestone 2:** scene-level fix buttons in Paperwing's screens on the hosted site, calling Gemini from Vercel under
   each film's budget (needs Vercel Pro, `GEMINI_API_KEY` in Vercel, Gemini credits). After the storage migration.
 

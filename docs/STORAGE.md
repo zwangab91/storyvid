@@ -1,8 +1,8 @@
 # Long-term storage for pipeline outputs
 
 Agreed with the owner in chat, December 2026: Google Cloud Storage, private, in the Google Cloud project
-"Paperwing Animation Production". **Built and rehearsed offline (December 2026); switched on once the owner has run
-`scripts/setup_storage.sh`** and its settings are committed as `paperwing/store.json`. ARCHITECTURE.md section 8
+"Paperwing Animation Production". **Switched on 2026-12-06**: the owner ran `scripts/setup_storage.sh`, and its
+settings are committed as `paperwing/store.json` (bucket `gen-lang-client-0687362599-paperwing`, us-east1). ARCHITECTURE.md section 8
 describes what was built; this file keeps the reasons. "Status" at the end lists what is built, what differs from the
 plan below, and what is still to come.
 

@@ -574,11 +574,12 @@ function under each film's budget.
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
   `http://127.0.0.1:8765`, i.e. `python -m paperwing studio --github`).
 
-**Planned: outputs move to object storage (`docs/STORAGE.md`).** The `generated-assets` branch does not scale and is
-public. The agreed design moves outputs to a private Google Cloud Storage bucket (`films/` kept forever, `experiments/`
-for pipeline iterations, every save a version), saved automatically as each file is paid for. Built and rehearsed
-offline; it switches on when `paperwing/store.json` (the bucket's settings, from `scripts/setup_storage.sh`) is
-committed and the Vercel project sets `STUDIO_STORE=gcs` (docs/VERCEL.md). Until then runs save to `generated-assets` as before.
+**Outputs in object storage (`docs/STORAGE.md`).** The `generated-assets` branch does not scale and is public.
+Paperwing outputs now go to a private Google Cloud Storage bucket (`films/` kept forever, `experiments/` for pipeline
+iterations, every save a version), saved automatically as each file is paid for. `paperwing/store.json` names the
+bucket (`gen-lang-client-0687362599-paperwing` in the "Paperwing Animation Production" project, us-east1; written from
+`scripts/setup_storage.sh`'s output on 2026-12-06), and the Vercel project sets `STUDIO_STORE=gcs` (docs/VERCEL.md).
+Hybrid manifests still save to `generated-assets`, which keeps the films made before the switch.
 
 - `paperwing/gcs.py`: the bucket through Cloud Storage's JSON API with `requests` only (so the Vercel function can use
   it), keyless credentials (a GitHub Actions or Vercel OIDC token, exchanged through Google's STS for a one-hour token

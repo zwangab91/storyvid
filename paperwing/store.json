@@ -1,0 +1,10 @@
+{
+  "project": "gen-lang-client-0687362599",
+  "projectNumber": "720381184131",
+  "bucket": "gen-lang-client-0687362599-paperwing",
+  "location": "us-east1",
+  "serviceAccount": "paperwing-store@gen-lang-client-0687362599.iam.gserviceaccount.com",
+  "pool": "paperwing",
+  "githubProvider": "github",
+  "vercelProvider": "vercel"
+}
