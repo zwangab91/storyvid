@@ -1,14 +1,14 @@
 // Takes the place of the Google Drive panel in Paperwing's left rail (upstream src/components/PipelineRail.tsx,
 // patched in plugin.ts), laid out as that panel is: a heading with the save state, the destination box, two buttons
-// and a status line. On this site the films are kept in Google Cloud Storage: every change is saved there
-// automatically as the film's next version (projectStorage.ts), so there is nothing to sign in to and no Sync.
-//   Name Version  puts a name on the film as it is now (it is already saved), so it is easy to find on the versions
-//                 page; nothing else about saving needs a button.
+// and a status line. On this site the films are kept in Google Cloud Storage, so there is nothing to sign in to.
+// Every change is kept automatically in the film's draft (projectStorage.ts), so nothing is lost; a version is made
+// when you are happy with the film as it is:
+//   Save Version  makes the draft the film's next version, with an optional name (kept forever).
 //   Versions      opens the story's versions page (VersionsPage.tsx), as Browse opened Paperwing's Drive library.
-import { Check, Download, History, Loader2, Tag } from 'lucide-react';
+import { Check, Download, History, Loader2, Save } from 'lucide-react';
 import { useState } from 'react';
 import type { StoryProject } from '../upstream/src/types/studio';
-import { saveVersionNow, useSaveState, type StoryvidProject } from './projectStorage';
+import { saveVersion, useSaveState, type StoryvidProject } from './projectStorage';
 import { showVersions } from './nav';
 
 function when(iso?: string): string {
@@ -32,17 +32,20 @@ export function StoragePanel({ project }: { project: StoryProject }) {
   const live = useSaveState(p.id);
   const [naming, setNaming] = useState(false);
   const [name, setName] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   if (!s) return null;
 
   const key = live?.key ?? s.key;
-  const version = live?.version ?? s.version;
+  const version = live?.version ?? s.base ?? s.version;
   const status = live?.status ?? (s.readOnly ? 'readonly' : 'idle');
+  const draft = live?.draft ?? Boolean(s.draft);
+  const busy = status === 'committing';
   const film = (s.films || [])[0]; // the story's own rendered film, MP4 first (hosted.py storage_info)
-  const older = s.version < s.latest;
+  const older = !s.draft && s.version < s.latest;
   const filmId = key ? key.replace(/^exp~/, '') : s.film;
   const area = key?.startsWith('exp~') ? 'experiments' : 'films';
-  const canName = !s.readOnly && status !== 'conflict';
+  const changes = draft || status === 'pending' || status === 'saving';
+  const canSave = !s.readOnly && changes && status !== 'conflict' && status !== 'error' && !busy;
 
   const badge = (() => {
     switch (status) {
@@ -51,18 +54,34 @@ export function StoragePanel({ project }: { project: StoryProject }) {
         return (
           <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#57534E]">
             <Loader2 className="h-3 w-3 animate-spin" />
-            Saving
+            Keeping changes
+          </span>
+        );
+      case 'committing':
+        return (
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#57534E]">
+            <Loader2 className="h-3 w-3 animate-spin" />
+            Saving version
           </span>
         );
       case 'error':
-        return <span className="font-mono text-[11px] font-medium text-[#D63A2A]">Not saved</span>;
+        return <span className="font-mono text-[11px] font-medium text-[#D63A2A]">Not kept</span>;
       case 'conflict':
         return <span className="font-mono text-[11px] font-medium text-[#D63A2A]">Reload</span>;
       case 'readonly':
         return (
-          <span className="font-mono text-[11px] font-medium text-[#57534E]">{older ? 'Older version' : 'View only'}</span>
+          <span className="font-mono text-[11px] font-medium text-[#57534E]">
+            {older || s.hasDraft ? 'Saved version' : 'View only'}
+          </span>
         );
       default:
+        if (draft)
+          return (
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#B45309]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+              Unsaved changes
+            </span>
+          );
         return key ? (
           <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#2B7A4B]">
             <Check className="h-3 w-3" />
@@ -73,14 +92,46 @@ export function StoragePanel({ project }: { project: StoryProject }) {
   })();
 
   const statusLine = (() => {
-    if (!key) return 'Not saved yet: your first change saves version 1.';
+    if (!key) return 'As Paperwing ships it: your first change starts a draft.';
+    if (draft) {
+      const t = when(live?.saved ?? s.saved);
+      return [`Changes on version ${version}`, t && `kept ${t}`].filter(Boolean).join(' · ');
+    }
     const bits = [`Version ${version}`];
     const t = when(live?.saved ?? s.saved);
     if (t) bits.push(t);
     if (older) bits.push(`latest is ${s.latest}`);
     return bits.join(' · ');
   })();
-  const detail = live?.error ?? (live?.what && live.status === 'saved' ? live.what : [by(s.by), s.what].filter(Boolean).join(': '));
+  const detail =
+    error ||
+    live?.error ||
+    (draft
+      ? live?.what ?? s.what
+      : live?.label
+        ? `“${live.label}”`
+        : live?.what && live.status === 'idle' && live.version !== s.version
+          ? live.what
+          : [s.label ? `“${s.label}”` : by(s.by), s.what].filter(Boolean).join(': '));
+
+  const submit = async (force = false) => {
+    setError('');
+    const r = await saveVersion(p.id, name.trim(), force);
+    if (r.ok) {
+      setNaming(false);
+      setName('');
+      return;
+    }
+    if (r.stale) {
+      const yes = window.confirm(
+        `These changes started from version ${r.stale.base}, and version ${r.stale.latest} was saved since (by a run or another window).\n\n` +
+          `Save them anyway? The film as you see it here becomes the newest version; version ${r.stale.latest} stays in the history.`
+      );
+      if (yes) await submit(true);
+      return;
+    }
+    setError(r.error || 'Not saved.');
+  };
 
   return (
     <div className="space-y-2.5 pt-4 border-t border-[#E4E1DA]">
@@ -101,14 +152,9 @@ export function StoragePanel({ project }: { project: StoryProject }) {
 
       {naming ? (
         <form
-          onSubmit={async (e) => {
+          onSubmit={(e) => {
             e.preventDefault();
-            if (!name.trim()) return;
-            setBusy(true);
-            await saveVersionNow(project, name.trim());
-            setBusy(false);
-            setNaming(false);
-            setName('');
+            void submit();
           }}
           onKeyDown={(e) => {
             if (e.key === 'Escape') setNaming(false);
@@ -116,7 +162,7 @@ export function StoragePanel({ project }: { project: StoryProject }) {
           className="rounded-lg border border-[#18181B]/30 bg-white p-2.5 space-y-2"
         >
           <label htmlFor="rail-version-name" className="block text-[10px] font-medium text-[#57534E]">
-            Name this version
+            Name this version (optional)
           </label>
           <input
             id="rail-version-name"
@@ -138,11 +184,11 @@ export function StoragePanel({ project }: { project: StoryProject }) {
             </button>
             <button
               type="submit"
-              disabled={busy || !name.trim()}
+              disabled={busy || !canSave}
               className="inline-flex items-center gap-1 rounded bg-[#18181B] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#27272A] disabled:opacity-50 cursor-pointer"
             >
               {busy && <Loader2 className="h-3 w-3 animate-spin" />}
-              Save Name
+              Save Version
             </button>
           </div>
         </form>
@@ -150,26 +196,35 @@ export function StoragePanel({ project }: { project: StoryProject }) {
         <div className="grid grid-cols-2 gap-1.5">
           <button
             type="button"
-            disabled={!canName}
-            onClick={() => setNaming(true)}
+            disabled={!canSave}
+            onClick={() => {
+              setError('');
+              setNaming(true);
+            }}
             title={
-              canName
-                ? 'Everything is already saved. Give the film as it is now a name, so it is easy to find on the versions page.'
+              canSave
+                ? `Make these changes version ${(live?.latest ?? s.latest) + 1} of the film, kept forever`
                 : s.readOnly
-                  ? older
-                    ? 'This is an older version: continue from it first (the banner above)'
+                  ? older || s.hasDraft
+                    ? 'A saved version: continue from it first (the banner above)'
                     : 'Sign in with the studio password to save'
-                  : 'Reload to see the latest version first'
+                  : status === 'conflict'
+                    ? 'Reload to see the latest first'
+                    : 'Nothing to save: no changes since this version'
             }
-            className={`${BUTTON} border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
+            className={`${BUTTON} ${
+              canSave
+                ? 'border-[#18181B] bg-[#18181B] text-white hover:bg-[#D63A2A] hover:border-[#D63A2A]'
+                : 'border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]'
+            }`}
           >
-            <Tag className="h-3.5 w-3.5 shrink-0 text-[#D63A2A]" />
-            Name Version
+            <Save className={`h-3.5 w-3.5 shrink-0 ${canSave ? 'text-white' : 'text-[#57534E]'}`} />
+            Save Version
           </button>
           <button
             type="button"
             onClick={() => showVersions(p.id)}
-            title="Every saved version of this story: open, continue from or compare an earlier one; its experiments"
+            title="Every saved version of this story: open, compare or continue from an earlier one; its experiments"
             className={`${BUTTON} border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
           >
             <History className="h-3.5 w-3.5 shrink-0 text-[#57534E]" />
@@ -181,7 +236,10 @@ export function StoragePanel({ project }: { project: StoryProject }) {
       <div className="space-y-0.5 font-mono text-[11px] tabular-nums">
         <p className="text-[#18181B]">{statusLine}</p>
         {detail && (
-          <p className={`truncate ${live?.error ? 'text-[#D63A2A] whitespace-normal' : 'text-[#57534E]'}`} title={detail}>
+          <p
+            className={`truncate ${error || live?.error ? 'text-[#D63A2A] whitespace-normal' : 'text-[#57534E]'}`}
+            title={detail}
+          >
             {detail}
           </p>
         )}
@@ -199,7 +257,8 @@ export function StoragePanel({ project }: { project: StoryProject }) {
       )}
 
       <p className="text-[11px] text-[#57534E] leading-snug">
-        Every change is saved automatically as a new version. Nothing is overwritten.
+        Changes are kept automatically as a draft. Save Version when you are happy with them; saved versions are kept
+        forever.
       </p>
     </div>
   );

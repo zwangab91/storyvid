@@ -1,6 +1,6 @@
 """Paperwing's own screens over the bucket (paperwing/webapp/paperwing_ui.py): the Library in Paperwing's order with the
-caterpillar pilot as Paperwing ships it, a story's versions, an older version opened read-only, and the screens' saves
-becoming versions."""
+caterpillar pilot as Paperwing ships it, a story's versions, an older version opened read-only, changes kept in the
+film's draft, and Save Version, Discard and Continue from version N."""
 from __future__ import annotations
 
 import json
@@ -33,45 +33,108 @@ def test_the_library_is_paperwings_pilots_in_order_then_the_other_films(studio):
     assert film["scenes"][0]["keyframeImage"].startswith("https://storage.googleapis.com/")
 
 
-def test_a_save_from_the_screens_is_the_next_version_with_its_files_kept(studio, bucket):
+def test_changes_are_kept_in_the_draft_and_save_version_makes_the_next_version(studio, bucket):
     s = studio()
     js = s["json"]
     s["login"]()
+    st = bucket["st"]
     film = stories(js)[-1]
-    assert film["storyvidStorage"]["canSave"]
+    assert film["storyvidStorage"]["canSave"] and film["storyvidStorage"]["draftGen"] == "0"
     film["scenes"][0]["narrationText"] = "The hare laughs, and laughs."
-    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "project": film, "session": "tab-1"})
-    assert code == 200 and body["version"] == 2, body
-    rec = bucket["st"].record("films", KEY)
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": "0", "project": film,
+                                             "session": "tab-1"})
+    assert code == 200 and body["draft"] and body["base"] == 1 and body["what"] == "scene 1: words", body
+    film["scenes"][0]["motionPrompt"] = "Ears flop."
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": body["draftGen"], "project": film})
+    assert code == 200 and body["what"] == "scene 1: motion prompt, words"
+    assert st.latest_number("films", KEY) == 1  # changes are not versions
+    # the Library, the editor and the versions page all show the draft
+    lib = stories(js)[-1]
+    assert lib["storyvidStorage"]["draft"] and lib["scenes"][0]["motionPrompt"] == "Ears flop."
+    assert lib["scenes"][0]["keyframeImage"].startswith("https://storage.googleapis.com/")
+    code, v = js("GET", f"/api/ui/versions?key={KEY}")
+    assert v["draft"]["base"] == 1 and v["draft"]["what"] == "scene 1: motion prompt, words"
+    assert not v["draft"]["stale"]
+    code, latest = js("GET", f"/api/ui/project?key={KEY}&version=1")  # the saved version itself: read-only now
+    assert latest["project"]["storyvidStorage"]["readOnly"] and latest["project"]["storyvidStorage"]["hasDraft"]
+    gen = body["draftGen"]
+    code, body = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": gen, "label": "first cut"})
+    assert code == 200 and body["version"] == 2 and body["label"] == "first cut", body
+    rec = st.record("films", KEY)
     p = json.loads(rec["records"]["project.json"])
     assert p["scenes"][0]["narrationText"] == "The hare laughs, and laughs."
     assert p["scenes"][0]["keyframeImage"] == "media/kf-1.jpg"  # links went back to references
     assert p["referenceSheetImage"] == PILOT_ART and p["id"] == "custom-1"
     assert "storyvidStorage" not in p and "storyvidFolder" not in p
-    h = bucket["st"].history("films", KEY)[-1]
-    assert h["what"] == "scene 1: words" and h["session"] == "tab-1" and h["by"] == "studio"
-    # nothing changed: no new version; a name makes one
-    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "project": film, "session": "tab-1"})
+    h = st.history("films", KEY)[-1]
+    assert h["what"] == "scene 1: motion prompt, words" and h["label"] == "first cut" and h["by"] == "studio"
+    assert h["session"] == "tab-1"
+    assert not stories(js)[-1]["storyvidStorage"]["draft"]
+    # nothing unsaved: Save Version makes nothing
+    code, body = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": body["draftGen"]})
     assert code == 200 and body["changed"] is False and body["version"] == 2
-    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "project": film, "label": "first cut"})
-    assert code == 200 and body["version"] == 3
-    assert bucket["st"].history("films", KEY)[-1]["label"] == "first cut"
+    # a change undone is no draft
+    film = stories(js)[-1]
+    gen = film["storyvidStorage"]["draftGen"]
+    film["sourceText"] = "Changed."
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "draftGen": gen, "project": film})
+    assert body["draft"]
+    film["sourceText"] = stories(js)[-1]["sourceText"] = p["sourceText"]
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "draftGen": body["draftGen"], "project": film})
+    assert code == 200 and body["draft"] is False and js("GET", f"/api/ui/versions?key={KEY}")[1]["draft"] is None
 
 
-def test_a_stale_save_a_browser_made_file_and_a_viewer_are_refused(studio):
+def test_discard_continue_from_a_version_and_a_draft_a_run_overtook(studio, bucket):
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    st = bucket["st"]
+    film = stories(js)[-1]
+    film["sourceText"] = "Version two's telling."
+    gen = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": "0", "project": film})[1]["draftGen"]
+    gen = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": gen})[1]["draftGen"]
+    film["sourceText"] = "Abandoned."
+    gen = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "draftGen": gen, "project": film})[1]["draftGen"]
+    code, body = js("POST", "/api/ui/discard", {"key": KEY, "draftGen": gen})
+    assert code == 200 and not body["draft"]
+    code, cur = js("GET", f"/api/ui/project?key={KEY}")
+    assert cur["project"]["sourceText"] == "Version two's telling." and not cur["project"]["storyvidStorage"]["draft"]
+    # Continue from version 1: a draft holding version 1, no version until Save Version
+    code, body = js("POST", "/api/ui/continue", {"key": KEY, "version": 1})
+    assert code == 200 and body["draft"] and body["base"] == 2 and st.latest_number("films", KEY) == 2
+    code, cur = js("GET", f"/api/ui/project?key={KEY}")
+    sv = cur["project"]["storyvidStorage"]
+    assert sv["draft"] and sv["restoredFrom"] == 1 and sv["canSave"]
+    assert cur["project"]["sourceText"] != "Version two's telling."
+    assert cur["project"]["scenes"][0]["keyframeImage"].startswith("https://storage.googleapis.com/")
+    assert js("POST", "/api/ui/continue", {"key": KEY, "version": 2})[1].get("draftOpen")  # asks first
+    # a run saves version 3 meanwhile: Save Version asks before putting the draft on top
+    st.restore("films", KEY, 2, by="workflow")
+    code, body = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": sv["draftGen"]})
+    assert code == 409 and body["stale"] and body["latest"] == 3 and body["base"] == 2
+    code, body = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": sv["draftGen"], "force": True})
+    assert code == 200 and body["version"] == 4
+    h = st.history("films", KEY)[-1]
+    assert h["what"] == "on version 2: from version 1" and h["restoredFrom"] == "1"
+
+
+def test_two_windows_and_a_viewer_and_a_browser_made_file_are_refused(studio):
     s = studio(STUDIO_VIEW_PASSWORD="view-pass")
     js = s["json"]
     js("POST", "/api/login", {"password": "view-pass"})
     film = stories(js)[-1]
-    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "project": film})
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": "0", "project": film})
     assert code in (401, 403)
+    assert js("POST", "/api/ui/commit", {"key": KEY})[0] in (401, 403)
     s["login"]()
     film["scenes"][1]["motionPrompt"] = "Faster"
-    assert js("POST", "/api/ui/save", {"key": KEY, "base": 1, "project": film})[0] == 200
-    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "project": film})
-    assert code == 409 and body["latest"] == 2
+    assert js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": "0", "project": film})[0] == 200
+    film["scenes"][1]["motionPrompt"] = "Slower"  # another window that read the film before the draft existed
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": "0", "project": film})
+    assert code == 409 and body["conflict"]
+    gen = body["draftGen"]
     film["scenes"][1]["keyframeImage"] = "data:image/png;base64,AAAA"
-    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "project": film})
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": gen, "project": film})
     assert code == 400 and "browser" in body["error"]
 
 
@@ -81,7 +144,8 @@ def test_versions_newest_first_with_experiments_and_an_old_one_opens_read_only(s
     s["login"]()
     film = stories(js)[-1]
     film["sourceText"] = "A new telling."
-    js("POST", "/api/ui/save", {"key": KEY, "base": 1, "project": film, "session": "s"})
+    gen = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": "0", "project": film})[1]["draftGen"]
+    js("POST", "/api/ui/commit", {"key": KEY, "draftGen": gen})
     code, v = js("GET", f"/api/ui/versions?key={KEY}")
     assert code == 200 and v["latest"] == 2
     assert [x["version"] for x in v["versions"]] == [2, 1] and v["versions"][0]["what"] == "story"
@@ -105,11 +169,14 @@ def test_the_first_save_of_a_pilot_without_a_film_creates_the_film(studio, bucke
     cat = stories(js)[0]
     cat["scenes"][0]["narrationText"] = "A little egg on a leaf."
     code, body = js("POST", "/api/ui/save", {"key": None, "base": 0, "project": cat, "session": "t"})
-    assert code == 200 and body["created"] and body["version"] == 1, body
+    assert code == 200 and body["created"] and body["version"] == 1 and body["draft"], body
     film = body["key"]
     assert film == "pw_very_hungry_caterpillar"
-    p = json.loads(bucket["st"].record("films", film)["records"]["project.json"])
+    p = json.loads(bucket["st"].record("films", film)["records"]["project.json"])  # version 1: the pilot as shipped
     assert p["id"] == "pilot-caterpillar" and p["coverImage"].startswith("/src/assets/images/pilot_caterpillar_")
+    assert p["scenes"][0]["narrationText"] != "A little egg on a leaf."
+    assert bucket["st"].history("films", film)[0]["what"] == "the pilot as Paperwing ships it"
     assert js("POST", "/api/ui/save", {"key": None, "base": 0, "project": cat})[0] == 409
     ps = stories(js)
     assert ps[0]["storyvidFolder"] == film and ps[0]["storyvidStorage"]["where"] == "bucket"
+    assert ps[0]["storyvidStorage"]["draft"] and ps[0]["scenes"][0]["narrationText"] == "A little egg on a leaf."

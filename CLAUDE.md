@@ -27,7 +27,7 @@ python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-on
 # hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
 #   the whole site is behind the sign-in (middleware.ts); / and /studio/ go to /paperwing/:
 #   /paperwing/ = Paperwing's own screens (paperwing/ui + overrides/): every story, a versions page per story, every
-#     change autosaved to the bucket as a version; /classic/ = the page above, retired (still edits and runs)
+#     change kept in the film's draft, Save Version makes a version; /classic/ = the page above, retired (still edits and runs)
 #   /studio/ (paperwing/ui/studio, docs/STUDIO.md) is retired: not built (npm run build:studio still builds it)
 bash scripts/build_site.sh                       # build the hosted site's pages into paperwing/ui/dist (npm)
 (cd paperwing/ui && npm run dev)                 # Paperwing's screens with Vite, /api proxied to PAPERWING_API (:8765)
@@ -72,7 +72,8 @@ a clip; if that fails, export locally with the command above.
   never merged into `main`. Ask before merging or force-pushing anything to `main`.
 - **Experiments vs films.** Runs that try a change to prompts, settings or code are
   experiments (`-f area=experiments`, with a note saying what changed); they start from the film's latest version and
-  reuse its files. Record a verdict (`store mark`, or the studio's History view). Promote one into `films/` only when
+  reuse its files. A run makes one version, at its end. Unsaved changes in the studio (the film's draft, shown by
+  `store history`) are not in any version, so no run sees them: if a film has one, tell the owner before iterating. Record a verdict (`store mark`, or the studio's History view). Promote one into `films/` only when
   the owner says so ("promote it if it passes" counts). Never delete anything from the bucket.
 - **Stories must be free to use.** Public-domain tales only (Aesop, Grimm, Andersen, Perrault, Kipling's *Just So
   Stories*, Chinese myths), from translations published before 1931 or retold in our own words. No modern characters

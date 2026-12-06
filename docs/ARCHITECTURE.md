@@ -551,9 +551,9 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
 
 **Paperwing's own screens: the site (`paperwing/ui`; hosted at `/paperwing/`, which `/` opens).** Paperwing Studio's
 React app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), as the owner
-likes it, over the films in the bucket. Three things are added on top: every change is saved to Google Cloud as the
-film's next version, a **versions page** sits between the gallery and the pipeline, and the rail's Google Drive panel
-is a **Google Cloud** panel. The site is private (the sign-in gate below), so Paperwing's pilots, the caterpillar
+likes it, over the films in the bucket. Three things are added on top: every change is kept in the film's draft in
+Google Cloud and **Save Version** makes a version of it, a **versions page** sits between the gallery and the pipeline,
+and the rail's Google Drive panel is a **Google Cloud** panel. The site is private (the sign-in gate below), so Paperwing's pilots, the caterpillar
 included, and its prompts appear as Paperwing has them.
 
 - `scripts/sync_paperwing_ui.sh <paperwing-studio checkout> [commit]` copies upstream's `index.html`, `tsconfig.json`
@@ -563,8 +563,8 @@ included, and its prompts appear as Paperwing has them.
   from upstream is there or in `overrides/`, so a re-sync needs no hand edits. Each patch must match exactly as often
   as stated, so an upstream change that moves the text stops the build.
   - Swapped modules: `pilotStories.ts` (the stories come from `GET /api/ui/projects`; a sign-in form first when the
-    API asks; a message instead of the app if they cannot be loaded), `projectStorage.ts` (autosave to Google Cloud,
-    below; no IndexedDB projects) and `googleAuth.ts` (no Drive sign-in).
+    API asks; a message instead of the app if they cannot be loaded), `projectStorage.ts` (changes kept in the film's
+    draft in Google Cloud, Save Version, below; no IndexedDB projects) and `googleAuth.ts` (no Drive sign-in).
   - Patched screens: the gallery is one list (`PilotGallery`: every story, no "Custom Stories" section and so no
     Delete; a card's Open Pipeline opens the story's versions page, the hero's Open Active Pipeline the pipeline);
     `App.tsx` renders the versions page and the banner and listens for the panel's Versions button and
@@ -573,36 +573,50 @@ included, and its prompts appear as Paperwing has them.
     download only); `index.css` gains `@source "../../overrides"` so Tailwind generates the overrides' classes.
 - **The stories** (`webapp/paperwing_ui.py`, `GET /api/ui/projects`): Paperwing's four pilots in its order, each as
   its film's latest version when there is one (matched by project id) or as Paperwing ships it, then the other films,
-  newest first; media references become signed links (pilot art: `raw.githubusercontent.com` at the deployed
-  commit). Each carries `storyvidStorage`: the film key, version, latest, `canSave` (signed in for editing, the
-  latest version, a film not an experiment), `canEdit`, `readOnly`, what saved it and the rendered film's download.
-- **Autosave** (`overrides/projectStorage.ts`, `POST /api/ui/save`): every change Paperwing hands to
-  `saveProjectToDb` is sent a moment (1.5 s) after the last one, one save at a time, each on top of the version the
-  last one made (`base`), so a save never overwrites anything: a stale base answers 409 and the panel says to reload.
-  The server undoes the links (signed link → the film's file, raw pilot link → Paperwing's `/src/assets/images/`
-  reference), refuses media made in the browser (`data:` URLs) for now, and saves the next version only if something
-  changed, described by what changed ("scene 3: words", "story", "cast"). Each save carries the browser session's id,
-  and the Google Cloud panel's **Name Version** saves one under a name (`label`) even if nothing changed: it
-  only names the film as it is (saving needs no button). A pilot with no
-  film yet (the caterpillar as Paperwing ships it) becomes film `pw_<slug>` on its first change
-  (`film_id_for`: `pw_very_hungry_caterpillar`). Nothing is saved while a run of the film is queued or running.
+  newest first; a film with unsaved changes comes as its draft. Media references become signed links (pilot art:
+  `raw.githubusercontent.com` at the deployed commit). Each carries `storyvidStorage`: the film key, the version (for
+  a draft, the one it started from: `base`), latest, `draft`, `draftGen` (the draft object's generation, which the
+  next write must name), `stale`, `canSave` (signed in for editing, the draft or the latest version, a film not an
+  experiment), `canEdit`, `readOnly`, what saved it and the rendered film's download.
+- **Drafts and versions.** A version is something meant to be kept: **Save Version**, a pipeline run's end, a
+  restore, a promotion. In between, every change Paperwing hands to `saveProjectToDb` (`overrides/projectStorage.ts`)
+  is sent a moment (1.5 s) after the last one, one at a time, to `POST /api/ui/save`, which keeps it in the film's
+  **draft**: one object per film, `renders/drafts/films/<id>.json` (`Store.draft_object`), shaped like a version record
+  plus `state` (open, saved, discarded), `base` (the version it started from), `what` (what differs from that version:
+  "scene 3: words", "story", "cast"), the browser session and, after Continue from, `restoredFrom`. Each write names
+  the generation it replaces (`ifGenerationMatch`), so a second window that read an older draft gets 409 and the
+  panel says to reload. The draft lives under `renders/` because that is the only prefix the bucket's service account
+  may replace; replaced drafts stay recoverable for 30 days (soft delete). The server undoes the links (signed link →
+  the film's file, raw pilot link → Paperwing's `/src/assets/images/` reference) and refuses media made in the browser
+  (`data:` URLs) for now; a change that returns the film to its version closes the draft.
+  - `POST /api/ui/commit` (Save Version, with an optional name, `label`) saves the draft as the next version
+    (`exact`), keeping the latest spend ledger, edit log and renders, and closes the draft. It waits while a run of
+    the film is queued or running, and if a version was saved after the draft started (`stale`), it answers 409 and
+    the screens ask before saving it on top (`force`; the record's `what` says "on version N: …").
+  - `POST /api/ui/discard` closes the draft (its object keeps the content until the next change replaces it).
+  - `POST /api/ui/continue` (Continue from version N) starts a draft holding version N on top of the latest; it asks
+    before replacing unsaved changes (`replace`).
+  - A pilot with no film yet (the caterpillar as Paperwing ships it) becomes film `pw_<slug>` on its first change
+    (`film_id_for`: `pw_very_hungry_caterpillar`): version 1 is the pilot as Paperwing ships it, the change its draft.
 - **The versions page** (`overrides/VersionsPage.tsx`; `GET /api/ui/versions?key=`, `GET /api/ui/project?key=&version=`):
-  the story's cover and **Open Latest Version**, then every version newest first (number, who saved it, when, what
-  changed, scenes and clips, spend so far, the run's log), consecutive saves of one sitting folded under the newest of
-  them, a named version heading its own group; then the experiments started from the film (verdict, note, spend) with
-  Open read-only and **Promote** (after a confirm; `POST /api/projects/exp~<id>/promote`). An older version or an
-  experiment opens read-only, under a banner (`VersionBanner`) with **Continue from version N** (`POST
-  /api/projects/<key>/restore`, then the new latest is loaded) and Open latest; a visitor with the view password gets
-  Sign in to edit.
-- **The Google Cloud panel** (`overrides/StoragePanel.tsx`), laid out as Paperwing's Drive panel: the save state
-  (Saving, Saved, Not saved, Reload, Older version, View only), where the film is kept (`Cloud Storage / Paperwing /
-  films / <id>`), Name Version and Versions, the version and when it was saved, what the last save changed, the
-  rendered film's download. There is no sign-in or Sync: every change is already saved.
+  the story's cover and **Continue Editing** (the draft) or **Open Latest Version**; the draft, if any, as an
+  "Unsaved changes" row (what changed, the version it is on, Discard, Save Version, Continue Editing); then every
+  version newest first (number, its name or who saved it, when, what changed, scenes and clips, spend so far, the run's
+  log); then the experiments started from the film (verdict, note, spend) with Open read-only and **Promote** (after a
+  confirm; `POST /api/projects/exp~<id>/promote`). A saved version opens read-only (the latest too while there is a
+  draft), under a banner (`VersionBanner`) with **Continue from version N** and Open latest; the banner also offers
+  Save mine anyway / Discard mine for a stale draft, Reload after a 409, and Sign in to edit to a visitor with the
+  view password.
+- **The Google Cloud panel** (`overrides/StoragePanel.tsx`), laid out as Paperwing's Drive panel: the state (Saved,
+  Unsaved changes, Keeping changes, Saving version, Not kept, Reload, Saved version, View only), where the film is
+  kept (`Cloud Storage / Paperwing / films / <id>`), **Save Version** (with an optional name; dark when there is
+  something to save) and **Versions**, the version and when it was saved or the draft's time and what it changes, the
+  rendered film's download. There is no sign-in or Sync.
 - Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls still answer 403 here; running them from
   the site under each film's budget is the next step (Paperwing's server API on Vercel through the Python port).
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
-  `http://127.0.0.1:8765`). Tests: `tests/test_paperwing_ui.py` (the library order, saves and their refusals,
-  versions, a pilot's first save) over the fake bucket.
+  `http://127.0.0.1:8765`). Tests: `tests/test_paperwing_ui.py` (the library order, the draft and Save Version,
+  Discard, Continue from, a stale draft, two windows, refusals, versions, a pilot's first change) over the fake bucket.
 
 **The sign-in gate (`middleware.ts`).** Vercel Routing Middleware in front of every page and file except `/api/`
 (which checks the same itself): a request passes with the studio's session cookie (`pw_studio`, for the view or the
@@ -627,14 +641,17 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   `spend.json` and `studio.json` as text, a map of every media file to its content-named object, the latest renders)
   plus `media/<stem>.<hash8><ext>` objects that are never overwritten. A version is created only if its number is free
   (`ifGenerationMatch=0`), so concurrent saves cannot overwrite each other. `pull` writes a version into a project
-  folder and `push` saves one; `watch` saves during a run (files that stopped changing, a version when a paid file or
-  the ledger changed); `transfer` promotes an experiment or copies a film; `restore` re-saves an old version as the
+  folder and `push` saves one; `watch` runs beside a run: it uploads each paid file once it stops changing and keeps
+  the run's **checkpoint** (`renders/checkpoints/<area>/<id>.json`, replaced as the run goes), so a run is one
+  version, saved by its final `push`, which reuses the checkpoint's uploads and closes it; `resume` writes an
+  unfinished checkpoint (a run that died before its final push) into the next run's folder; `transfer` promotes an experiment or copies a film; `restore` re-saves an old version as the
   newest, keeping the latest ledger. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
 - The workflow (`assets.yml`), for paperwing manifests once `store.json` exists: loads the film's latest version
   (a film still only on `generated-assets` is first saved from it: `scripts/branch_film.sh` checks out that one folder
-  with its history, and `store import` saves and verifies it byte for byte), runs `store watch` beside the pipeline so
-  each paid file is uploaded once it stops changing, and ends with `store push` (renders included), also when the run
-  fails or is cancelled. Inputs: `area: experiments` (with `experiment`, `from`, `note`) saves a pipeline iteration
+  with its history, and `store import` saves and verifies it byte for byte), or carries on from the checkpoint of a
+  run that died before saving (`store resume`), runs `store watch` beside the pipeline so each paid file is uploaded
+  once it stops changing, and ends with `store push` (renders included), also when the run fails or is cancelled:
+  one version per run. Inputs: `area: experiments` (with `experiment`, `from`, `note`) saves a pipeline iteration
   under `experiments/<id>` starting from the film's latest version, reusing its files; `task: import-films` /
   `verify-films` copy and check films from the branch. Experiment runs are titled `... (experiment <id>)` and do not
   lock the film. Hybrid manifests keep using the branch.

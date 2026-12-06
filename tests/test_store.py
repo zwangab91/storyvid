@@ -228,33 +228,99 @@ def test_a_replaced_render_is_reported_gone_when_an_old_version_is_pulled(st, tm
     assert os.path.exists(f"{old}/media/video-1.mp4")
 
 
-def test_the_watcher_saves_paid_files_once_they_stop_changing(st, tmp_path):
+def test_the_watcher_keeps_one_checkpoint_and_the_run_ends_as_one_version(st, tmp_path):
     root = str(tmp_path / "run")
     write(f"{root}/project.json", json.dumps(project(clips=0)))
     stop = threading.Event()
     saved = []
+    cp_name = st.checkpoint_object("films", "w")
     t = threading.Thread(target=lambda: saved.append(
         st.watch(root, "films", "w", stop, interval=0.05, project_every=3600)))
     t.start()
     try:
         time.sleep(0.3)
-        assert st.history("films", "w") == []  # only the project changed, and project_every has not passed
+        assert st.checkpoint("films", "w") is None  # only the project changed, and project_every has not passed
         write(f"{root}/media/video-1.mp4", b"clip")
         write(f"{root}/spend.json", json.dumps({"total_usd": 0.5, "calls": []}))
         deadline = time.time() + 5
-        while not st.history("films", "w") and time.time() < deadline:
+        while not st.checkpoint("films", "w") and time.time() < deadline:
             time.sleep(0.02)
-        h = st.history("films", "w")
-        assert h and h[-1]["usd"] == 0.5
-        assert "media/video-1.mp4" in st.record("films", "w")["files"]
+        cp = st.checkpoint("films", "w")
+        assert cp and S.usd_of(cp) == 0.5 and cp["base"] == 0 and cp["state"] == "open"
+        assert "media/video-1.mp4" in cp["files"]  # uploaded as it landed
+        write(f"{root}/media/video-2.mp4", b"clip two")
+        deadline = time.time() + 5
+        while "media/video-2.mp4" not in (st.checkpoint("films", "w") or {}).get("files", {}) and \
+                time.time() < deadline:
+            time.sleep(0.02)
         write(f"{root}/kuafu.webm", b"render in progress")  # renders wait for the final push
     finally:
         stop.set()
         t.join(5)
-    assert saved and saved[0] >= 1
-    assert "kuafu.webm" not in st.record("films", "w")["renders"]
-    assert st.push(root, "films", "w", by="final") is not None
-    assert "kuafu.webm" in st.record("films", "w")["renders"]
+    assert saved and saved[0] >= 2
+    assert st.history("films", "w") == []  # checkpoints are not versions
+    assert "kuafu.webm" not in st.checkpoint("films", "w")["renders"]
+    uploads = len([c for c in st.b.session.storage_calls("POST") if "/upload/" in c])
+    assert st.push(root, "films", "w", by="final") == 1  # the run's end: one version
+    rec = st.record("films", "w")
+    assert {"media/video-1.mp4", "media/video-2.mp4"} <= set(rec["files"]) and "kuafu.webm" in rec["renders"]
+    assert "state" not in rec and "kind" not in rec
+    media_uploads = [c for c in st.b.session.storage_calls("POST")[uploads:] if "/media/" in c]
+    assert media_uploads == []  # the checkpoint's uploads were reused
+    assert st.checkpoint("films", "w") is None  # closed
+    closed, _ = st.working(cp_name)
+    assert closed["state"] == "saved" and closed["savedAs"] == 1
+
+
+def watch_until(st, root, done, film="f"):
+    stop = threading.Event()
+    t = threading.Thread(target=lambda: st.watch(root, "films", film, stop, interval=0.02))
+    t.start()
+    try:
+        deadline = time.time() + 5
+        while not (st.checkpoint("films", film) and done(st.checkpoint("films", film))) and time.time() < deadline:
+            time.sleep(0.02)
+    finally:
+        stop.set()
+        t.join(5)
+
+
+def test_a_run_that_died_before_saving_resumes_from_its_checkpoint(st, tmp_path, capsys):
+    src = film_folder(str(tmp_path / "src"))
+    st.push(src, "films", "f", by="t")  # version 1
+    run = str(tmp_path / "run")
+    st.pull("films", "f", run)
+    write(f"{run}/media/video-9.mp4", b"paid in the run that died")
+    write(f"{run}/spend.json", json.dumps({"total_usd": 3.25, "calls": []}))
+    watch_until(st, run, lambda cp: "media/video-9.mp4" in cp["files"])  # then the runner "dies": no final push
+    assert st.latest_number("films", "f") == 1 and st.checkpoint("films", "f")["base"] == 1
+    nxt = str(tmp_path / "next")
+    assert S.main(["resume", "films/f", nxt], store=st) == 0
+    assert open(f"{nxt}/media/video-9.mp4", "rb").read() == b"paid in the run that died"
+    assert S.usd_of({"records": {"spend.json": open(f"{nxt}/spend.json").read()}}) == 3.25
+    assert st.push(nxt, "films", "f", by="t") == 2
+    assert S.main(["resume", "films/f", str(tmp_path / "again")], store=st) == 1  # nothing left to resume
+    # a checkpoint older than the latest version is never resumed
+    write(f"{nxt}/media/video-10.mp4", b"x")
+    watch_until(st, nxt, lambda cp: "media/video-10.mp4" in cp["files"])
+    assert st.checkpoint("films", "f")["base"] == 2
+    st.push(src, "films", "f", by="someone else")
+    assert st.checkpoint("films", "f") is None
+
+
+def test_a_working_copy_is_replaced_only_from_the_generation_it_was_read_at(st):
+    name = st.draft_object("films", "f")
+    assert st.working(name) == (None, "0")
+    g1 = st.put_working(name, {"state": "open", "base": 1, "what": "scene 1: words"}, "0")
+    with pytest.raises(gcs.PreconditionFailed):
+        st.put_working(name, {"state": "open", "base": 1}, "0")  # someone made one meanwhile
+    g2 = st.put_working(name, {"state": "open", "base": 1, "what": "scene 2: words"}, g1)
+    with pytest.raises(gcs.PreconditionFailed):
+        st.put_working(name, {"state": "saved"}, g1)  # a stale writer
+    rec, gen = st.working(name)
+    assert gen == g2 and rec["what"] == "scene 2: words"
+    assert st.drafts()["f"]["state"] == "open" and st.drafts()["f"]["base"] == 1
+    assert st.films() == []  # a draft is not a film
 
 
 def test_import_keeps_commit_times_and_verifies(st, tmp_path, capsys):

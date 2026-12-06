@@ -2,7 +2,7 @@
 // vite.studio.config.ts: the earlier unified studio, retired). What differs from upstream is here and in overrides/,
 // so upstream/ can be re-synced as it is:
 //   1. A few modules are swapped: where projects come from (Google Cloud, through the site's API), project storage
-//      (every change autosaved to Google Cloud as a version), Google Drive sign-in (off).
+//      (every change kept in the film's draft in Google Cloud; Save Version makes a version), Google Drive sign-in (off).
 //   2. A few screens are patched: the rail's Google Drive panel becomes the Google Cloud panel
 //      (overrides/StoragePanel.tsx); the Library is one list of every story, and opening a story goes to its versions
 //      page (overrides/VersionsPage.tsx) first; a banner over the pipeline says when what is on screen is read-only.
@@ -98,6 +98,7 @@ const PATCHES: Record<string, Patch[]> = {
       replace: `      {versionsProject ? (
         <VersionsPage
           project={versionsProject}
+          onReplace={replaceProject}
           onBack={() => {
             closeVersionsPage();
             setActiveView('gallery');
@@ -126,8 +127,8 @@ const PATCHES: Record<string, Patch[]> = {
   // Tailwind generates only the classes it finds in the files it scans: add overrides/ (the Google Cloud panel, the
   // versions page), which is outside upstream's tree.
   'src/index.css': [{ find: '@import "tailwindcss";', replace: '@import "tailwindcss";\n@source "../../overrides";' }],
-  // Drive is off on this site (overrides/googleAuth.ts): every change is saved to Google Cloud as a version of the
-  // film (overrides/projectStorage.ts, docs/STORAGE.md). The rail's Google Drive panel (folder, sign-in, Sync, Browse,
+  // Drive is off on this site (overrides/googleAuth.ts): every change is kept in the film's draft in Google Cloud and
+  // Save Version makes a version of it (overrides/projectStorage.ts, docs/STORAGE.md). The rail's Google Drive panel (folder, sign-in, Sync, Browse,
   // Reset pilot template) is replaced by the Google Cloud panel; the upstream block stays in the file but never renders.
   'src/components/PipelineRail.tsx': [
     {

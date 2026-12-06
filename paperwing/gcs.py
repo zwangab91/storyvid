@@ -338,12 +338,15 @@ class Bucket:
 
     # ---- writes
     def upload(self, name: str, data: bytes | None = None, path: str | None = None, *, create_only: bool = True,
-               metadata: dict | None = None, ctype: str | None = None) -> dict:
-        """Save bytes (or a file) as `name`. create_only (the default): fail with PreconditionFailed if it exists."""
+               metadata: dict | None = None, ctype: str | None = None, if_generation: str | None = None) -> dict:
+        """Save bytes (or a file) as `name`. create_only (the default): fail with PreconditionFailed if it exists.
+        if_generation (with create_only=False): replace only that generation of it ("0": only if there is none)."""
         ctype = ctype or content_type(name)
         params = {"name": name}
         if create_only:
             params["ifGenerationMatch"] = "0"
+        elif if_generation is not None:
+            params["ifGenerationMatch"] = str(if_generation)
         url = f"{self.base}/upload/storage/v1/b/{_q(self.name)}/o"
         body = data if data is not None else open(path, "rb").read()
         if metadata:

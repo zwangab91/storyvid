@@ -1,29 +1,29 @@
-// The versions page: between the Library (Paperwing's gallery) and a story's pipeline, and behind the Storage panel's
-// Versions button. Every change made on this site is saved as the film's next version (projectStorage.ts), and every
-// pipeline run adds versions too (docs/STORAGE.md); this page lists them, newest first, and opens one:
-//   Open latest version   the film as it is now, to keep working on.
-//   an older version      opens read-only; the banner over the pipeline (VersionBanner) offers "Continue from this
-//                         version", which makes it the film's next version (POST /api/projects/<key>/restore).
+// The versions page: between the Library (Paperwing's gallery) and a story's pipeline, and behind the Google Cloud
+// panel's Versions button. A film's versions are the ones someone meant to keep: Save Version in the panel, a pipeline
+// run's end, a promotion (docs/STORAGE.md). Changes not saved yet are the film's draft (projectStorage.ts), shown at the
+// top. The page lists them newest first and opens one:
+//   Continue editing /    the film's draft, or its latest version, to keep working on.
+//   Open latest version
+//   a saved version       opens read-only; the banner over the pipeline (VersionBanner) offers "Continue from this
+//                         version", which starts a draft from it (POST /api/ui/continue); Save Version then makes it
+//                         the newest.
 //   experiments           runs that tried a change, started from this film: open read-only, or Promote one into the
 //                         film (POST /api/projects/exp~<name>/promote), after asking.
-// Saves from one sitting in the studio (one browser session) are shown together, under the newest of them.
 //
 // App.tsx is patched in plugin.ts to render this page and the banner, and to call useStoryvidNav.
-import {
-  ArrowLeft,
-  ArrowRight,
-  ChevronDown,
-  ChevronRight,
-  ExternalLink,
-  Film,
-  FlaskConical,
-  Loader2,
-  RotateCcw,
-} from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ExternalLink, Film, FlaskConical, Loader2, PencilLine, RotateCcw, Save, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import type { StageId, StoryProject } from '../upstream/src/types/studio';
 import { hashKey, setHashKey, VERSIONS_EVENT } from './nav';
-import { adoptProject, settle, useSaveState, type StoryvidProject } from './projectStorage';
+import {
+  adoptProject,
+  continueFrom,
+  discardDraft,
+  saveVersion,
+  settle,
+  useSaveState,
+  type StoryvidProject,
+} from './projectStorage';
 
 interface VersionRow {
   version: number;
@@ -47,6 +47,15 @@ interface Experiment extends VersionRow {
   versions: number;
 }
 
+interface DraftRow {
+  base: number;
+  saved?: string;
+  what?: string;
+  session?: string;
+  restoredFrom?: number | string;
+  stale?: boolean;
+}
+
 interface VersionsAnswer {
   key: string;
   area: string;
@@ -54,6 +63,7 @@ interface VersionsAnswer {
   latest: number;
   versions: VersionRow[];
   experiments: Experiment[];
+  draft: DraftRow | null;
 }
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
@@ -104,21 +114,9 @@ function who(by?: string): string {
 
 /** Under a version's title: what changed (a named version's title is its name, so who saved it goes first). */
 function detail(r: VersionRow): string {
-  const what = r.what && !r.what.startsWith('named: ') ? r.what : '';
-  if (!r.label) return what;
-  return [who(r.by), what].filter(Boolean).join(': ');
-}
-
-/** Newest first; consecutive saves of one studio session go together, and a named version heads a group of its own. */
-function group(rows: VersionRow[]): VersionRow[][] {
-  const out: VersionRow[][] = [];
-  for (const r of rows) {
-    const g = out[out.length - 1];
-    const head = g?.[0];
-    if (g && head && r.session && head.session === r.session && !r.label) g.push(r);
-    else out.push([r]);
-  }
-  return out;
+  if (r.restoredFrom && !r.what) return `continued from ${r.restoredFrom}`;
+  if (!r.label) return r.what || '';
+  return [who(r.by), r.what].filter(Boolean).join(': ');
 }
 
 const VERDICT: Record<string, { text: string; cls: string }> = {
@@ -148,9 +146,10 @@ interface PageProps {
   project: StoryProject;
   onBack: () => void;
   onOpen: (project: StoryProject, stage?: StageId) => void;
+  onReplace: (project: StoryProject) => void; // a new copy of the story, staying on this page
 }
 
-export function VersionsPage({ project, onBack, onOpen }: PageProps) {
+export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) {
   const p = project as StoryvidProject;
   const s = p.storyvidStorage;
   const live = useSaveState(p.id);
@@ -159,7 +158,6 @@ export function VersionsPage({ project, onBack, onOpen }: PageProps) {
   const [data, setData] = useState<VersionsAnswer | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState<string>('');
-  const [open, setOpen] = useState<Record<number, boolean>>({});
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
@@ -172,13 +170,11 @@ export function VersionsPage({ project, onBack, onOpen }: PageProps) {
     return () => {
       gone = true;
     };
-  }, [filmKey, tick, live?.version]);
+  }, [filmKey, tick, live?.version, live?.draft]);
 
   useEffect(() => {
     if (filmKey) setHashKey(filmKey);
   }, [filmKey]);
-
-  const groups = useMemo(() => group(data?.versions ?? []), [data]);
 
   const act = async (what: string, fn: () => Promise<void>) => {
     setBusy(what);
@@ -195,13 +191,50 @@ export function VersionsPage({ project, onBack, onOpen }: PageProps) {
   const openVersion = (version: number | null, stage?: StageId, fromKey?: string) =>
     act(`open-${fromKey ?? ''}${version ?? 'latest'}`, async () => {
       const k = fromKey ?? filmKey;
-      const onScreen = s && s.key === k && !s.readOnly && (live?.version ?? s.version) >= (data?.latest ?? 0);
+      const onScreen = s && s.key === k && !s.readOnly && !live?.stale;
       if (!k || (version === null && onScreen)) {
-        onOpen(project, stage); // the latest is already on screen, with any change not yet saved
+        onOpen(project, stage); // what is edited is already on screen, with any change on its way
         return;
       }
-      await settle(p.id); // a change still being saved goes into the version it was made on
+      await settle(p.id); // a change still on its way is kept in the draft first
       onOpen(await loadVersion(k, version, p.id), stage);
+    });
+
+  // Save Version and Discard act on the film's draft: load it first unless it is what is on screen.
+  const withDraft = async () => {
+    if (!(s?.key === filmKey && live?.draft && !s?.readOnly)) await loadVersion(filmKey!, null, p.id);
+    else await settle(p.id);
+  };
+  const refresh = async () => {
+    onReplace(await loadVersion(filmKey!, null, p.id));
+    setTick((t) => t + 1);
+  };
+
+  const discard = () =>
+    act('discard', async () => {
+      const ok = window.confirm(
+        `Discard the unsaved changes to ${data?.film}?\n\nThe film stays as its latest saved version, ${data?.latest}.`
+      );
+      if (!ok) return;
+      await withDraft();
+      await discardDraft(p.id);
+      await refresh();
+    });
+
+  const saveDraft = () =>
+    act('save', async () => {
+      await withDraft();
+      let r = await saveVersion(p.id, '');
+      if (r.stale) {
+        const yes = window.confirm(
+          `These changes started from version ${r.stale.base}, and version ${r.stale.latest} was saved since.\n\n` +
+            `Save them anyway? They become the newest version; version ${r.stale.latest} stays in the history.`
+        );
+        if (!yes) return;
+        r = await saveVersion(p.id, '', true);
+      }
+      if (!r.ok) throw new Error(r.error || 'Not saved.');
+      await refresh();
     });
 
   const promote = (e: Experiment) =>
@@ -258,7 +291,7 @@ export function VersionsPage({ project, onBack, onOpen }: PageProps) {
               className="inline-flex items-center gap-2 rounded-lg bg-[#D63A2A] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#B92E20] whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
               {busy === 'open-latest' ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              {filmKey ? `Open Latest Version${latest ? ` (${latest})` : ''}` : 'Open Pipeline'}
+              {data?.draft ? 'Continue Editing' : filmKey ? `Open Latest Version${latest ? ` (${latest})` : ''}` : 'Open Pipeline'}
               <ArrowRight className="h-4 w-4" />
             </button>
             <button
@@ -301,8 +334,8 @@ export function VersionsPage({ project, onBack, onOpen }: PageProps) {
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-[#18181B]">Versions</h2>
             <p className="text-sm text-[#57534E]">
-              Every change and every pipeline run is kept as a version. Older versions open read-only; continue from one to
-              make it the latest.
+              A version is kept when you press Save Version and when a pipeline run finishes. Saved versions open read-only;
+              continue from one to keep working on it.
             </p>
           </div>
           <span className="font-mono text-xs text-[#57534E] tabular-nums">
@@ -316,7 +349,7 @@ export function VersionsPage({ project, onBack, onOpen }: PageProps) {
             <p className="mt-1 text-sm text-[#57534E]">
               {key?.startsWith('exp~')
                 ? 'An experiment is on screen. Open the story from the Library to see its film’s versions.'
-                : 'This story is as Paperwing ships it. Your first change saves version 1 in Google Cloud.'}
+                : 'This story is as Paperwing ships it. Your first change keeps it in Google Cloud, as version 1 with your change as its draft.'}
             </p>
           </div>
         ) : !data ? (
@@ -332,85 +365,94 @@ export function VersionsPage({ project, onBack, onOpen }: PageProps) {
           </div>
         ) : (
           <div className="overflow-hidden rounded-2xl border border-[#E4E1DA] bg-white divide-y divide-[#E4E1DA]">
-            {groups.map((g, gi) => {
-              const head = g[0];
-              const isLatest = head.version === data.latest;
-              const expanded = open[head.version];
-              const span = g.length > 1 ? `v${g[g.length - 1].version}–${head.version}` : '';
-              return (
-                <div key={head.version}>
-                  <article className={`flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center ${gi === 0 ? 'bg-[#FAFAF8]' : ''}`}>
-                    <div className="flex w-14 shrink-0 flex-col items-start">
-                      <span className="font-mono text-lg font-semibold tabular-nums text-[#18181B]">{head.version}</span>
-                      {isLatest && <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#D63A2A]">Latest</span>}
-                    </div>
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                        <h3 className="font-sans text-sm font-semibold text-[#18181B]">
-                          {head.label || who(head.by) || 'Saved'}
-                        </h3>
-                        <span className="text-xs text-[#57534E] tabular-nums">{when(head.saved)}</span>
-                      </div>
-                      <p className="truncate text-[13px] text-[#57534E]" title={head.what}>
-                        {head.restoredFrom ? `continued from ${head.restoredFrom}` : detail(head)}
-                      </p>
-                      <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
-                        {head.beats ?? 0} scenes · {head.clips ?? 0}/{head.beats ?? 0} clips · {money(head.usd)} spent so far
-                        {head.link && (
-                          <>
-                            {' · '}
-                            <a href={head.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 underline hover:text-[#18181B]">
-                              run log <ExternalLink className="h-3 w-3" />
-                            </a>
-                          </>
-                        )}
-                      </p>
-                      {g.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => setOpen((o) => ({ ...o, [head.version]: !expanded }))}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#57534E] hover:text-[#18181B] cursor-pointer"
-                        >
-                          {expanded ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
-                          {g.length} saves in this sitting ({span})
-                        </button>
-                      )}
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <button
-                        type="button"
-                        disabled={Boolean(busy)}
-                        onClick={() => void openVersion(isLatest ? null : head.version)}
-                        className={isLatest ? DARK : LIGHT}
-                      >
-                        {busy === `open-${isLatest ? 'latest' : head.version}` && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                        {isLatest ? 'Open' : 'Open read-only'}
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </article>
-                  {expanded && (
-                    <ul className="border-t border-dashed border-[#E4E1DA] bg-[#FAFAF8] px-5 py-2">
-                      {g.slice(1).map((r) => (
-                        <li key={r.version} className="flex items-center gap-3 py-1.5">
-                          <span className="w-14 shrink-0 font-mono text-xs tabular-nums text-[#57534E]">{r.version}</span>
-                          <span className="w-36 shrink-0 text-xs tabular-nums text-[#57534E]">{when(r.saved)}</span>
-                          <span className="min-w-0 flex-1 truncate text-xs text-[#18181B]" title={r.what}>
-                            {r.what}
-                          </span>
-                          <button
-                            type="button"
-                            disabled={Boolean(busy)}
-                            onClick={() => void openVersion(r.version)}
-                            className="text-[11px] font-medium text-[#57534E] underline hover:text-[#18181B] cursor-pointer"
-                          >
-                            Open read-only
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+            {data.draft && (
+              <article className="flex flex-col gap-3 bg-[#FFFBEB] px-5 py-4 sm:flex-row sm:items-center">
+                <div className="flex w-14 shrink-0 flex-col items-start">
+                  <PencilLine className="h-5 w-5 text-[#B45309]" />
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#B45309]">Draft</span>
                 </div>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <h3 className="font-sans text-sm font-semibold text-[#18181B]">Unsaved changes</h3>
+                    <span className="text-xs text-[#57534E] tabular-nums">{when(data.draft.saved)}</span>
+                  </div>
+                  <p className="truncate text-[13px] text-[#57534E]" title={data.draft.what}>
+                    {data.draft.what}
+                  </p>
+                  <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
+                    on version {data.draft.base}
+                    {data.draft.stale && (
+                      <span className="text-[#B45309]"> · version {data.latest} was saved since</span>
+                    )}
+                    {' · '}kept automatically, not a version until you save it
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  {s?.canEdit && (
+                    <>
+                      <button type="button" disabled={Boolean(busy)} onClick={() => void discard()} className={LIGHT}>
+                        {busy === 'discard' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
+                        Discard
+                      </button>
+                      <button type="button" disabled={Boolean(busy)} onClick={() => void saveDraft()} className={LIGHT}>
+                        {busy === 'save' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
+                        Save Version
+                      </button>
+                    </>
+                  )}
+                  <button type="button" disabled={Boolean(busy)} onClick={() => void openVersion(null)} className={DARK}>
+                    {busy === 'open-latest' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                    Continue Editing
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </article>
+            )}
+            {data.versions.map((r, i) => {
+              const isLatest = r.version === data.latest;
+              const editable = isLatest && !data.draft;
+              return (
+                <article
+                  key={r.version}
+                  className={`flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center ${i === 0 && !data.draft ? 'bg-[#FAFAF8]' : ''}`}
+                >
+                  <div className="flex w-14 shrink-0 flex-col items-start">
+                    <span className="font-mono text-lg font-semibold tabular-nums text-[#18181B]">{r.version}</span>
+                    {isLatest && <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#D63A2A]">Latest</span>}
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                      <h3 className="font-sans text-sm font-semibold text-[#18181B]">{r.label || who(r.by) || 'Saved'}</h3>
+                      <span className="text-xs text-[#57534E] tabular-nums">{when(r.saved)}</span>
+                    </div>
+                    <p className="truncate text-[13px] text-[#57534E]" title={r.what}>
+                      {detail(r)}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
+                      {r.beats ?? 0} scenes · {r.clips ?? 0}/{r.beats ?? 0} clips · {money(r.usd)} spent so far
+                      {r.link && (
+                        <>
+                          {' · '}
+                          <a href={r.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 underline hover:text-[#18181B]">
+                            run log <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={Boolean(busy)}
+                      onClick={() => void openVersion(editable ? null : r.version)}
+                      className={editable ? DARK : LIGHT}
+                    >
+                      {busy === `open-${editable ? 'latest' : r.version}` && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                      {editable ? 'Open' : 'Open read-only'}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </article>
               );
             })}
           </div>
@@ -488,7 +530,8 @@ interface BannerProps {
   onShowVersions: () => void;
 }
 
-/** Over the pipeline when what is on screen cannot be saved: an older version, an experiment, or a viewer's visit. */
+/** Over the pipeline when what is on screen is not simply the film to edit: a saved version (read-only), a draft that
+ *  a newer version overtook, a draft another window changed, an experiment, or a viewer's visit. */
 export function VersionBanner({ project, onReplace, onShowVersions }: BannerProps) {
   const p = project as StoryvidProject;
   const s = p.storyvidStorage;
@@ -500,10 +543,12 @@ export function VersionBanner({ project, onReplace, onShowVersions }: BannerProp
   if (!s) return null;
 
   const experiment = Boolean(s.key?.startsWith('exp~'));
-  const older = !experiment && s.version < s.latest;
-  const viewer = !experiment && !older && s.readOnly;
   const conflict = live?.status === 'conflict';
-  if (!experiment && !older && !viewer && !conflict) return null;
+  const stale = !experiment && Boolean(live?.draft ?? s.draft) && Boolean(live?.stale ?? s.stale);
+  const older = !experiment && !s.draft && s.version < s.latest;
+  const drafted = !experiment && !older && Boolean(s.hasDraft); // the latest saved version, while a draft exists
+  const viewer = !experiment && !older && !drafted && s.readOnly;
+  if (!experiment && !older && !drafted && !viewer && !conflict && !stale) return null;
 
   const run = async (what: string, fn: () => Promise<void>) => {
     setBusy(what);
@@ -518,6 +563,7 @@ export function VersionBanner({ project, onReplace, onShowVersions }: BannerProp
   };
 
   const film = s.key ? s.key.replace(/^exp~/, '') : '';
+  const latestNo = live?.latest ?? s.latest;
   const openLatest = () =>
     run('latest', async () => {
       if (experiment) {
@@ -526,26 +572,56 @@ export function VersionBanner({ project, onReplace, onShowVersions }: BannerProp
       }
       onReplace(await loadVersion(s.key!, null, p.id));
     });
-  const continueFrom = () =>
+  const continueOld = () =>
     run('continue', async () => {
-      await api(`/api/projects/${encodeURIComponent(s.key!)}/restore`, { version: s.version });
+      let r = await continueFrom(s.key!, s.version);
+      if (r.needsReplace) {
+        const yes = window.confirm(
+          `This film has unsaved changes (${r.needsReplace}).\n\nContinuing from version ${s.version} replaces them. Continue?`
+        );
+        if (!yes) return;
+        r = await continueFrom(s.key!, s.version, true);
+      }
+      onReplace(await loadVersion(s.key!, null, p.id));
+    });
+  const saveAnyway = () =>
+    run('save', async () => {
+      const yes = window.confirm(
+        `Save these changes as the newest version?\n\nThey started from version ${s.base ?? s.version}; version ${latestNo} stays in the history.`
+      );
+      if (!yes) return;
+      const r = await saveVersion(p.id, '', true);
+      if (!r.ok) throw new Error(r.error || 'Not saved.');
+      onReplace(await loadVersion(s.key!, null, p.id));
+    });
+  const discard = () =>
+    run('discard', async () => {
+      const yes = window.confirm(`Discard these unsaved changes? The film stays as version ${latestNo}.`);
+      if (!yes) return;
+      await discardDraft(p.id);
       onReplace(await loadVersion(s.key!, null, p.id));
     });
 
   let title: string;
   let text: string;
   if (conflict) {
-    title = 'This film changed elsewhere';
-    text = `${live?.error || 'Someone saved a newer version meanwhile.'} Your latest changes here were not saved. Open the latest version to keep working.`;
+    title = 'This film changed in another window';
+    text = `${live?.error || ''} Your last change here was not kept. Reload to see the film as it is now.`;
+  } else if (stale) {
+    title = `Version ${latestNo} was saved after these changes started`;
+    text = `Your unsaved changes are on version ${live?.version ?? s.base ?? s.version}; version ${latestNo} came since (a run, or another window). Save yours as the newest version, or discard them and open version ${latestNo}.`;
   } else if (experiment) {
     title = `Experiment ${film}, version ${s.version}`;
     text = 'Read-only: an experiment is not changed here. Promote it on the versions page to make it the film’s next version.';
   } else if (older) {
     title = `Version ${s.version} of ${s.latest}`;
-    text = 'Read-only: changes made here are not saved. Continue from this version to make it the latest and keep working on it.';
+    text = 'Read-only: a saved version stays as it was. Continue from it to keep working on it; Save Version then makes it the newest.';
+  } else if (drafted) {
+    title = `Version ${s.version}, as it was saved`;
+    text = 'Read-only: this film has unsaved changes. Continue editing to go back to them.';
   } else {
     title = 'View only';
-    text = 'Sign in with the studio password to make changes; they are saved to Google Cloud as new versions.';
+    text = 'Sign in with the studio password to make changes and save versions in Google Cloud.';
   }
 
   return (
@@ -556,16 +632,33 @@ export function VersionBanner({ project, onReplace, onShowVersions }: BannerProp
         {error && <p className="text-[13px] text-[#D63A2A]">{error}</p>}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2">
-        {older && s.canEdit && (
-          <button type="button" disabled={Boolean(busy)} onClick={() => void continueFrom()} className={DARK}>
+        {stale && !conflict && s.canEdit && (
+          <>
+            <button type="button" disabled={Boolean(busy)} onClick={() => void saveAnyway()} className={DARK}>
+              {busy === 'save' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
+              Save mine anyway
+            </button>
+            <button type="button" disabled={Boolean(busy)} onClick={() => void discard()} className={LIGHT}>
+              {busy === 'discard' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              Discard mine
+            </button>
+          </>
+        )}
+        {older && !conflict && s.canEdit && (
+          <button type="button" disabled={Boolean(busy)} onClick={() => void continueOld()} className={DARK}>
             {busy === 'continue' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RotateCcw className="h-3.5 w-3.5" />}
             Continue from version {s.version}
           </button>
         )}
-        {(older || conflict || experiment) && (
-          <button type="button" disabled={Boolean(busy)} onClick={() => void openLatest()} className={LIGHT}>
+        {(older || conflict || experiment || drafted) && (
+          <button
+            type="button"
+            disabled={Boolean(busy)}
+            onClick={() => void openLatest()}
+            className={drafted || conflict ? DARK : LIGHT}
+          >
             {busy === 'latest' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            {experiment ? 'Versions' : 'Open latest'}
+            {experiment ? 'Versions' : conflict ? 'Reload' : drafted ? 'Continue editing' : 'Open latest'}
           </button>
         )}
         {viewer &&

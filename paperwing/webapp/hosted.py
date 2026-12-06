@@ -10,8 +10,9 @@ Studio's own screens, built from paperwing/ui, at /paperwing/, which the site ro
 (static/, retired) at /classic/. This module is only the JSON API (the local preview serves the pages the same way).
 For the classic page it builds every payload with the same model.py code as the local server, over
 `github.GitHubFolder` instead of a directory; for Paperwing's screens (paperwing_ui.py) it serves the stories, each
-film's versions and any one version, and saves every change as the film's next version (POST /api/ui/save); their
-generate and export calls are refused for now. What differs:
+film's versions and any one version, keeps every change in the film's working draft (POST /api/ui/save) and makes
+a version on Save Version (POST /api/ui/commit; also /api/ui/discard and /api/ui/continue); their generate and export
+calls are refused for now. What differs:
 
   frames   no ffmpeg: the page shows the clip itself at 0/35/65/97 % (<video> elements seeked in the browser).
   edits    a PATCH or clear is one commit to generated-assets/<folder>/ (project.json, project.json.bak, studio.json).
@@ -122,6 +123,7 @@ UI_DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # the clips has it; Make clips is stage 04; All the way is Auto Produce as it is. Sent as the workflow's `stages`
 # input (manifest.stages_from_env); "all" sends nothing, so the run is exactly Paperwing's.
 RUN_KINDS = {"pictures": ("storyboard", "voices", "sheets", "keyframes", "music"), "clips": ("videos",), "all": None}
+UI_WRITES = {"save": "save", "commit": "commit", "discard": "discard", "continue": "continue_from"}
 UI_READ_ONLY = ("Generating and exporting from these screens come in a later update. Until then a film is made by "
                 "its manifest's run: Run on /classic/, or the Generate assets workflow.")
 
@@ -737,8 +739,12 @@ class HostedApp:
 
     # ------------------------------------------------------------------ bucket: history and deliberate actions
     def history(self, f: BucketFolder) -> dict:
-        return {"key": f.key, "area": f.area, "film": f.film, "current": f.version,
-                "versions": list(reversed(self.st.history(f.area, f.film)))}
+        out = {"key": f.key, "area": f.area, "film": f.film, "current": f.version,
+               "versions": list(reversed(self.st.history(f.area, f.film)))}
+        d = self.st.drafts(f.area).get(f.film) if f.area == "films" else None
+        if d and d.get("state") == "open":  # the studio's unsaved changes (paperwing_ui.py)
+            out["draft"] = {k: d.get(k) for k in ("state", "base", "saved", "what", "by")}
+        return out
 
     def record_links(self, f: BucketFolder, version: int | None = None) -> dict:
         """A version record with a signed link (`url`) on every file and render, for python -m paperwing.store
@@ -871,6 +877,13 @@ class HostedHandler(BaseHTTPRequestHandler):
         if site and site not in ("same-origin", "none"):
             return "cross-site request refused"
         return None
+
+    def _drain(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        if 0 < n <= 2_000_000:
+            self.rfile.read(n)
+        elif n:
+            self.close_connection = True
 
     def _body(self) -> dict:
         n = int(self.headers.get("Content-Length") or 0)
@@ -1095,13 +1108,16 @@ class HostedHandler(BaseHTTPRequestHandler):
         parts, q = self._route()
         why = self._write_refusal()
         if why:
+            self._drain()  # a kept-alive connection reads the next request after this body
             return self._error(403, why)
         if parts == ["api", "login"]:
             return self._guard(self._login)
         if parts == ["api", "logout"]:
             return self._json(200, {"ok": True}, {"Set-Cookie": self._cookie("", 0)})
-        if parts == ["api", "ui", "save"] and self.A.uses_bucket:  # Paperwing's screens save (paperwing_ui.py)
-            return self._guard(lambda: self._ui(lambda: PaperwingUI(self.A).save(self._body(), self._role())))
+        if parts[:2] == ["api", "ui"] and len(parts) == 3 and parts[2] in UI_WRITES and self.A.uses_bucket:
+            # Paperwing's screens: keep a change in the draft, Save Version, Discard, Continue from (paperwing_ui.py)
+            act = UI_WRITES[parts[2]]
+            return self._guard(lambda: self._ui(lambda: getattr(PaperwingUI(self.A), act)(self._body(), self._role())))
         if parts[:2] in (["api", "pipeline"], ["api", "archive"], ["api", "export"]):  # Paperwing's own screens
             return self._error(403, UI_READ_ONLY)
         if len(parts) != 4 or parts[:2] != ["api", "projects"]:
@@ -1112,6 +1128,7 @@ class HostedHandler(BaseHTTPRequestHandler):
         parts, q = self._route()
         why = self._write_refusal()
         if why:
+            self._drain()  # a kept-alive connection reads the next request after this body
             return self._error(403, why)
         if len(parts) != 3 or parts[:2] != ["api", "projects"]:
             return self._error(404, "not found")

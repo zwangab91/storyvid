@@ -40,6 +40,8 @@ films/<film-id>/          official results, kept forever; the gallery shows only
 experiments/<run-id>/     pipeline iterations, laid out the same; listed after the films in the studio
 renders/films/<film-id>/        the latest rendered film (MP4/WebM), overwritten by the next render
 renders/experiments/<run-id>/   the same for experiments; deleted after 30 days
+renders/drafts/films/<film-id>.json        the studio's unsaved changes to a film (its draft), replaced as you edit
+renders/checkpoints/<area>/<id>.json      a running run's progress, until its end saves it as one version
 ```
 
 - A film's id is its manifest name today (`pw_kuafu_r3`); paths are never typed by hand, so nothing can save into
@@ -47,17 +49,25 @@ renders/experiments/<run-id>/   the same for experiments; deleted after 30 days
 - Media files are never overwritten. Names are readable plus a short content hash
   (`media/beat-03-clip-1a2b3c4d.mp4`), so a re-render adds a file, browsers can cache forever, and the console listing
   still makes sense.
-- The film's record (`project.json`, the spend ledger, the edit log) is small JSON. Every save is a new version, written
-  only if nobody else saved since it was read (a generation precondition), so parallel runs and fix clicks cannot
-  overwrite each other.
+- The film's record (`project.json`, the spend ledger, the edit log) is small JSON. Every version is written only if
+  nobody else saved since it was read (a generation precondition), so parallel runs and fix clicks cannot overwrite
+  each other.
+- Drafts and checkpoints are the only records that are replaced: one per film, each holding work that is not a version
+  yet. They live under `renders/` because that is the one prefix the service account may overwrite; replaced copies
+  stay recoverable for 30 days (soft delete).
 
 ## Saving and loading
 
-- **Automatic and immediate.** Each paid file is uploaded as soon as it is generated, and the record is saved after
-  every step. (Today a run saves only at the end.) There is no Sync button and no path to type.
-- **Every save is a checkpoint.** A film's History lists its versions (time, what changed, cost). Restore makes an old
-  version current by saving it as a new version, so a restore can be undone. A re-run continues from the latest version
-  as today; "Run from this version" starts from an older one.
+- **Nothing is lost, automatically.** Each paid file is uploaded as soon as it is generated, and a run's progress is
+  kept in its checkpoint as it goes; every change in the studio is kept in the film's draft a moment after it is made.
+  There is no Sync button and no path to type.
+- **A version is a deliberate checkpoint** (decided with the owner, December 2026, so the list stays readable): a run's
+  end (one version per run, however many files it made), **Save Version** in the studio (with an optional name), a
+  restore, a promotion. A film's History lists its versions (time, name, what changed, cost). Restore makes an old
+  version current by saving it as a new version, so a restore can be undone; in the studio, "Continue from version N"
+  starts a draft from it instead, which Save Version then makes the newest. A re-run continues from the latest version
+  as today, or from the checkpoint of a run that died before saving; "Run from this version" starts from an older one.
+  Runs never read a draft: unsaved studio changes reach a run once they are saved as a version.
 - **Deliberate actions only:** new film; copy a film to try a variation (new id, refused if taken); restore; promote;
   delete (with confirmation); publish.
 - **Paperwing's own screens** keep their look: the Drive path box shows where the film is stored (editing it means
@@ -132,7 +142,10 @@ generate in Standard, and much less once cold. They are a lab record and labelle
   `generated-assets` the first time it is used. `area: experiments` runs an iteration; `task: import-films` and
   `verify-films` copy and check films.
 - The hosted studio reads and edits films in the bucket (`STUDIO_STORE=gcs`), with History, Restore, verdicts, notes
-  and Promote on the classic page.
+  and Promote on the classic page (where each edit is still a version of its own).
+- One version per run: `store watch` uploads paid files and keeps a checkpoint; the run's final `store push` saves the
+  version; `store resume` carries on from a checkpoint a dead run left. `store history` also shows a film's unsaved
+  studio draft, so an iteration started from the film can say that it does not include those changes.
 - Rehearsed against copies of the real branch: two r3 films imported and checked byte for byte, a run with the
   watcher, an experiment reusing its film's files, a dry run that writes nothing.
 
@@ -142,9 +155,9 @@ generate in Standard, and much less once cold. They are a lab record and labelle
   the studio lists them from there.
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
 - Paperwing's own screens, now the site, show a **Google Cloud** panel in place of the Drive panel (save state, where
-  the film is kept, Name Version, Versions, the film's download) and save every change in them to the bucket as the
-  film's next version, a moment after the last change; saves from one browser session are grouped on the story's
-  versions page, which also restores ("Continue from this version") and promotes experiments. Paperwing's archive
+  the film is kept, Save Version, Versions, the film's download). Every change in them is kept in the film's draft;
+  Save Version makes it the film's next version. The story's versions page shows the draft (Discard, Save Version,
+  Continue Editing), every version, "Continue from this version" on an older one, and the experiments with Promote. Paperwing's archive
   browser is not wired to the bucket. ARCHITECTURE.md section 8 ("Paperwing's own screens: the site").
 
 **Still to come:** Paperwing's paid buttons on the site, saving their outputs to the bucket under each film's budget;

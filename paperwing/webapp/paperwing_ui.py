@@ -1,19 +1,25 @@
 """Paperwing's own screens on the hosted site (paperwing/ui, at /paperwing/), over the bucket.
 
+A film's versions are deliberate: Save Version in the screens (`commit`), a run's end, a restore, a promotion. Every
+change in the screens is kept automatically in the film's working draft (`save`), one object that each change
+replaces (store.Store.draft_object, under renders/drafts/), until Save Version makes the draft the next version or
+Discard drops it. A draft remembers the version it started from (`base`); if a version is saved after that (a run),
+Save Version asks before putting the draft on top of it ("stale").
+
 - `stories`: the Library. One project per story in Paperwing's own order: its pilots as paperwing/pilots.json lists
   them (the newest film of each, or the pilot as Paperwing ships it when there is no film yet, e.g. the caterpillar),
-  then the other films, newest first. Media references become links the browser can load, and each project carries
-  `storyvidStorage` (overrides/StoragePanel.tsx, overrides/projectStorage.ts): its folder key, its version, the
-  latest version, and whether this visitor may save.
-- `versions`: a story's versions, newest first (the versions page, overrides/VersionsPage.tsx), and the experiments
-  that started from it.
-- `project`: one version of a story, for the pipeline. Any version but the latest opens read-only.
-- `save`: what the screens hand to their own saveProjectToDb becomes the film's next version. Links go back to the
-  references they were made from (a signed link to the film's media file, Paperwing's pilot art). The first save of
-  a pilot that has no film yet creates the film.
-
-Each save records the browser session (`session`) and an optional name (`label`); the versions page groups one
-session's saves into one row.
+  then the other films, newest first; a film with unsaved changes comes as its draft. Media references become links
+  the browser can load, and each project carries `storyvidStorage` (overrides/StoragePanel.tsx,
+  overrides/projectStorage.ts): its folder key, the version it is (or its draft started from), the latest version,
+  whether it is a draft, the draft's generation (every write names the one it replaces, so two windows cannot
+  silently overwrite each other) and whether this visitor may edit it.
+- `versions`: a story's versions, newest first (the versions page, overrides/VersionsPage.tsx), its draft, and the
+  experiments that started from it.
+- `project`: the story to edit (its draft, or its latest version), or one version of it, read-only.
+- `save`, `commit`, `discard`, `continue_from`: keep a change in the draft; save the draft as the next version (with
+  an optional name); drop it; start a draft from an older version ("Continue from version N"). Links go back to the
+  references they were made from (a signed link to the film's media file, Paperwing's pilot art). The first change to
+  a pilot that has no film yet creates the film: version 1 is the pilot as Paperwing ships it, the change its draft.
 """
 from __future__ import annotations
 
@@ -25,7 +31,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 from .. import store as S
-from ..gcs import StoreError
+from ..gcs import PreconditionFailed, StoreError
 from ..studio import pilot_projects
 from .bucket import BucketFolder, key_of
 from .model import PILOT_PREFIX, media_refs, newest_runs, summary, with_media_urls
@@ -114,30 +120,57 @@ class PaperwingUI:
         return map_media(p, back)
 
     # ------------------------------------------------------------------ the Library
-    def storage(self, f: BucketFolder | None, p: dict, role: str | None, latest: int | None = None) -> dict:
+    def storage(self, f: BucketFolder | None, p: dict, role: str | None, latest: int | None = None,
+                draft: dict | None = None, gen: str = "0", draft_elsewhere: bool = False) -> dict:
         can = self.app.can_edit(role)
         if f is None:
-            return {"where": "template", "key": None, "film": film_id_for(p), "version": 0, "latest": 0,
-                    "canSave": can, "canEdit": can, "readOnly": not can, "projectId": p.get("id"), "films": []}
+            return {"where": "template", "key": None, "film": film_id_for(p), "version": 0, "latest": 0, "base": 0,
+                    "canSave": can, "canEdit": can, "readOnly": not can, "projectId": p.get("id"), "films": [],
+                    "draft": False, "draftGen": "0"}
         latest = f.version if latest is None else latest
         info = self.app.storage_info(f, p)
-        # Saves go on top of a film's newest version: an older one, or an experiment (promote it instead), is read-only.
-        ok = can and f.version == latest and f.area == "films"
-        return {**info, "key": f.key, "latest": latest, "canSave": ok, "canEdit": can, "readOnly": not ok,
-                "projectId": p.get("id"),
-                "label": f.rec.get("label"),
-                "usd": round(S.usd_of(f.rec), 4)}
+        # What is edited is the film's draft, or its latest version (the first change starts the draft). An older
+        # version, or the latest while a draft holds unsaved changes, opens read-only; an experiment is never edited
+        # here (promote it instead).
+        editable = f.area == "films" and (draft is not None or (f.version == latest and not draft_elsewhere))
+        ok = can and editable
+        out = {**info, "key": f.key, "latest": latest, "base": f.version, "canSave": ok, "canEdit": can,
+               "readOnly": not ok, "projectId": p.get("id"), "label": f.rec.get("label"),
+               "usd": round(S.usd_of(f.rec), 4), "draft": draft is not None, "draftGen": gen,
+               "hasDraft": bool(draft_elsewhere)}
+        if draft is not None:
+            out.update(stale=draft.get("base") != latest, restoredFrom=draft.get("restoredFrom"))
+        return out
 
-    def dress(self, f: BucketFolder | None, p: dict, role, latest: int | None = None) -> dict:
+    def dress(self, f: BucketFolder | None, p: dict, role, latest: int | None = None, **draft) -> dict:
         out = self.links(f, p)
         out["storyvidFolder"] = f.key if f else None
-        out["storyvidStorage"] = self.storage(f, p, role, latest)
+        out["storyvidStorage"] = self.storage(f, p, role, latest, **draft)
         if f is not None:
             # Drive is off here; if it is ever turned on, these must not land on AI Studio's archives. The film's own
             # archiveRef goes back on save.
             out["storyvidStorage"]["archiveRef"] = p.get("archiveRef")
             out["archiveRef"] = {"series": "storyvid", "project": f.key, "autoSave": False}
         return out
+
+    def draft_of(self, f: BucketFolder) -> tuple[dict | None, str]:
+        """The film's open draft (None if it has no unsaved changes) and the generation a write must replace."""
+        if f.area != "films":
+            return None, "0"
+        d, gen = self.app.st.working(self.app.st.draft_object(f.area, f.film))
+        return (d if d and d.get("state") == "open" else None), gen
+
+    def draft_folder(self, f: BucketFolder, d: dict) -> BucketFolder:
+        return BucketFolder(self.app.st, f.area, f.film, {**d, "version": d.get("base") or 0}, self.app.pilot_url)
+
+    def editable(self, f: BucketFolder, role, d: dict | None = None, gen: str | None = None) -> dict:
+        """The story as the pipeline edits it: its draft if it has one, else its latest version."""
+        if gen is None:
+            d, gen = self.draft_of(f)
+        if d is not None:
+            df = self.draft_folder(f, d)
+            return self.dress(df, df.load(), role, f.version, draft=d, gen=gen)
+        return self.dress(f, f.load(), role, f.version, gen=gen)
 
     def stories(self, role) -> dict:
         app = self.app
@@ -151,10 +184,20 @@ class PaperwingUI:
                 return {"key": f.key, "error": str(e)}
         with ThreadPoolExecutor(max_workers=8) as ex:
             items = list(ex.map(one, folders.values()))
+        all_drafts = app.st.drafts("films")  # one listing; only open ones are read
+        drafts = {film: d for film, d in all_drafts.items() if d.get("state") == "open"}
         films = []
         for it in newest_runs(items):
             f = folders[it["key"]]
             films.append((f, f.load()))
+        open_drafts = {}
+
+        def read_draft(f):
+            return f.key, self.draft_of(f)
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for key, (d, gen) in ex.map(read_draft, [f for f, _ in films if f.film in drafts]):
+                if d is not None:
+                    open_drafts[key] = (d, gen)
         by_pilot = {p.get("id"): (f, p) for f, p in films}
         out = []
         for pilot in pilot_projects():  # Paperwing's own order
@@ -165,7 +208,14 @@ class PaperwingUI:
         out += rest
         ids, projects = set(), []
         for f, p in out:
-            d = self.dress(f, p, role)
+            if f is not None and f.key in open_drafts:
+                dr, gen = open_drafts[f.key]
+                df = self.draft_folder(f, dr)
+                d = self.dress(df, df.load(), role, f.version, draft=dr, gen=gen)
+            elif f is not None:
+                d = self.dress(f, p, role, gen=all_drafts.get(f.film, {}).get("generation") or "0")
+            else:
+                d = self.dress(None, p, role)
             if not d.get("id") or d["id"] in ids:
                 d["id"] = f"{d.get('id') or 'project'}-{f.key if f else 'template'}"
             ids.add(d["id"])
@@ -198,8 +248,14 @@ class PaperwingUI:
                         k: last.get(k) for k in ("version", "saved", "by", "what", "usd", "beats", "clips",
                                                  "verdict", "note")}})
             exps.sort(key=lambda e: e.get("saved") or "", reverse=True)
+        draft = None
+        if f.area == "films":
+            d = self.app.st.drafts("films").get(f.film)
+            if d and d.get("state") == "open":
+                draft = {k: d.get(k) for k in ("base", "saved", "what", "session", "restoredFrom", "by")}
+                draft["stale"] = d.get("base") != f.version
         return {"key": f.key, "area": f.area, "film": f.film, "latest": f.version, "versions": hist,
-                "experiments": exps}
+                "experiments": exps, "draft": draft}
 
     def project(self, key: str, version: int | None, role) -> dict:
         app = self.app
@@ -207,25 +263,50 @@ class PaperwingUI:
         if not isinstance(f, BucketFolder):
             raise BadSave(404, "no such film")
         latest = f.version
-        if version is not None and version != latest:
+        d, gen = self.draft_of(f)
+        if version is None or (version == latest and d is None):
+            return {"project": self.editable(f, role, d, gen)}
+        if version != latest:
             rec = app.st.record(f.area, f.film, version)
             if rec is None:
                 raise BadSave(404, f"{key} has no version {version}")
             f = BucketFolder(app.st, f.area, f.film, rec, app.pilot_url)
-        return {"project": self.dress(f, f.load(), role, latest)}
+        return {"project": self.dress(f, f.load(), role, latest, gen=gen, draft_elsewhere=d is not None)}
 
     # ------------------------------------------------------------------ saves
-    def save(self, body: dict, role) -> dict:
-        app = self.app
-        if not app.can_edit(role):
-            raise BadSave(403 if role else 401, app.read_only_reason(role) or "Sign in with the studio password to save.")
+    def _editor(self, role):
+        if not self.app.can_edit(role):
+            raise BadSave(403 if role else 401,
+                          self.app.read_only_reason(role) or "Sign in with the studio password to save.")
+
+    def _film(self, key) -> BucketFolder:
+        f = self.app.folder(str(key or ""), fresh=True)
+        if not isinstance(f, BucketFolder):
+            raise BadSave(404, "no such film")
+        if f.area != "films":
+            raise BadSave(400, "An experiment is not edited here: promote it into its film first.")
+        return f
+
+    def _draft_now(self, f: BucketFolder, gen) -> tuple[dict | None, str]:
+        """The open draft and its generation, refusing a writer that read an older one (another window wrote since)."""
+        d, cur = self.draft_of(f)
+        if gen is not None and str(gen) != cur:
+            raise BadSave(409, "This film's unsaved changes were changed in another window; reload to see them.",
+                          conflict=True, draftGen=cur)
+        return d, cur
+
+    def _put_draft(self, f: BucketFolder, draft: dict, gen: str) -> str:
+        try:
+            return self.app.st.put_working(self.app.st.draft_object(f.area, f.film), draft, gen)
+        except PreconditionFailed:
+            raise BadSave(409, "This film's unsaved changes were changed in another window; reload to see them.",
+                          conflict=True)
+
+    @staticmethod
+    def _clean(body: dict) -> dict:
         project = body.get("project")
         if not isinstance(project, dict) or not isinstance(project.get("scenes"), list):
             raise BadSave(400, "no project to save")
-        key = body.get("key") or None
-        session = str(body.get("session") or "")[:40]
-        label = str(body.get("label") or "").strip()[:LABEL_MAX]
-        force = bool(body.get("force"))
         storage = project.get("storyvidStorage") or {}
         project = {k: v for k, v in project.items() if k not in ADDED}
         if storage.get("projectId"):
@@ -235,70 +316,171 @@ class PaperwingUI:
                 project.pop("archiveRef", None)
             else:
                 project["archiveRef"] = storage["archiveRef"]
-        if key is None:
-            return self._create(project, session, label)
-        f = app.folder(key, fresh=True)
-        if not isinstance(f, BucketFolder):
-            raise BadSave(404, "no such film")
-        if f.area != "films":
-            raise BadSave(400, "An experiment is not edited here: promote it into its film first.")
-        base = body.get("base")
-        if base != f.version:
-            raise BadSave(409, f"Version {f.version} of this film was saved after the one open here "
-                               f"(version {base}); reload to see it.", latest=f.version)
+        return project
+
+    def save(self, body: dict, role) -> dict:
+        """Keep a change in the film's draft (the screens call this a moment after every change). No version is made."""
+        self._editor(role)
+        project = self._clean(body)
+        session = str(body.get("session") or "")[:40]
+        if not body.get("key"):
+            return self._create(project, session)
+        return self._keep(self._film(body["key"]), project, session, body.get("draftGen", "0"), body.get("base"))
+
+    def _keep(self, f: BucketFolder, project: dict, session: str, draft_gen, base) -> dict:
+        app = self.app
+        d, gen = self._draft_now(f, draft_gen)
+        if d is not None:
+            base, on = d.get("base") or 0, d  # the draft's own file map resolves its links
+            session = session or d.get("session") or ""
+        else:
+            if not isinstance(base, int) or isinstance(base, bool) or not 1 <= base <= f.version:
+                base = f.version
+            on = f.rec if base == f.version else app.st.record(f.area, f.film, base)
+        new = self.refs_back(self.draft_folder(f, on) if d is not None else
+                             BucketFolder(app.st, f.area, f.film, on, app.pilot_url), project)
+        restored = d.get("restoredFrom") if d else None
+        ref = app.st.record(f.area, f.film, restored) if restored else (f.rec if base == f.version else on)
+        what = describe(json.loads(ref["records"]["project.json"]), new)
+        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        if not what and not restored:  # back to the version it started from: nothing unsaved
+            if d is not None:
+                gen = self._put_draft(f, {**d, "state": "discarded", "saved": now, "what": "back to version "
+                                          f"{base}"}, gen)
+            return {"key": f.key, "base": base, "latest": f.version, "draft": False, "draftGen": gen,
+                    "changed": False}
+        if restored:
+            what = f"from version {restored}" + (f"; {what}" if what else "")
+        draft = {"format": S.FORMAT, "kind": "draft", "state": "open", "area": f.area, "film": f.film, "base": base,
+                 "saved": now, "by": "studio", "what": what[:S.META_TEXT], "session": session,
+                 "restoredFrom": restored,
+                 "records": {**(on.get("records") or {}), "project.json": json.dumps(new, ensure_ascii=False,
+                                                                                     indent=1)},
+                 "files": dict(on.get("files") or {}), "renders": dict(on.get("renders") or {})}
+        gen = self._put_draft(f, draft, gen)
+        return {"key": f.key, "base": base, "latest": f.version, "draft": True, "draftGen": gen, "saved": now,
+                "what": draft["what"], "stale": base != f.version, "changed": True}
+
+    def commit(self, body: dict, role) -> dict:
+        """Save Version: the film's draft becomes its next version, with an optional name."""
+        app = self.app
+        self._editor(role)
+        f = self._film(body.get("key"))
+        label = str(body.get("label") or "").strip()[:LABEL_MAX]
+        d, gen = self._draft_now(f, body.get("draftGen"))
+        if d is None:
+            return {"key": f.key, "version": f.version, "changed": False, "draftGen": gen}
         try:
-            active = app.active_run(key, fresh=True)
+            active = app.active_run(f.key, fresh=True)
         except Exception as e:  # GitHub is unreachable: a run might be about to save over this, so do not guess
             raise BadSave(503, f"Could not check whether a run of this film is going ({e}); try again in a minute.")
         if active:
-            raise BadSave(409, "A run of this film is going; its save comes first, so edits wait until it finishes.",
-                          job=app.run_view(active, key))
-        new = self.refs_back(f, project)
-        old = json.loads(f.rec["records"]["project.json"])
-        what = describe(old, new)
-        if not what and not label and not force:
-            return {"key": f.key, "version": f.version, "changed": False, "saved": f.rec.get("saved")}
-        rec = {"records": dict(f.rec.get("records") or {}), "files": dict(f.rec.get("files") or {}),
-               "renders": dict(f.rec.get("renders") or {})}
+            raise BadSave(409, "A run of this film is going; its version comes first. Your changes stay in the draft: "
+                               "save them when it finishes.", job=app.run_view(active, f.key))
+        base = d.get("base") or 0
+        if base != f.version and not body.get("force"):
+            raise BadSave(409, f"These changes started from version {base}, and version {f.version} was saved since. "
+                               "Saving them makes the film as you see it here the newest version; version "
+                               f"{f.version} stays in the history.", stale=True, base=base, latest=f.version)
+        latest = f.rec
+        rec = {"records": dict(d.get("records") or {}),
+               "files": {**(latest.get("files") or {}), **(d.get("files") or {})},
+               "renders": dict(latest.get("renders") or {})}
+        for name in ("spend.json", "studio.json"):  # money spent stays spent, whatever the draft started from
+            if name in (latest.get("records") or {}):
+                rec["records"][name] = latest["records"][name]
         for k in ("note", "verdict"):
-            if f.rec.get(k):
-                rec[k] = f.rec[k]
-        rec["records"]["project.json"] = json.dumps(new, ensure_ascii=False, indent=1)
-        if session:
-            rec["session"] = session
+            if latest.get(k):
+                rec[k] = latest[k]
         if label:
             rec["label"] = label
-        what = what or ("named: " + label if label else "saved")
+        if d.get("session"):
+            rec["session"] = d["session"]
+        if d.get("restoredFrom"):
+            rec["restoredFrom"] = d["restoredFrom"]
+        what = d.get("what") or "saved in the studio"
+        if base != f.version:
+            what = f"on version {base}: {what}"
         try:
             n = app.st.save(f.area, f.film, rec, f.version, by="studio", what=what, exact=True,
                             commit=S.run_context()["commit"])
         except S.Conflict as e:
             raise BadSave(409, str(e), latest=app.st.latest_number(f.area, f.film))
-        return {"key": f.key, "version": n, "changed": True, "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ",
-                                                                                    time.gmtime()), "what": what,
-                "label": label}
+        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        try:
+            gen = app.st.put_working(app.st.draft_object(f.area, f.film), {
+                "format": S.FORMAT, "kind": "draft", "state": "saved", "area": f.area, "film": f.film, "base": base,
+                "savedAs": n, "saved": now, "what": what}, gen)
+        except (PreconditionFailed, StoreError):  # the version is saved; a reload shows where the draft stands
+            gen = None
+        return {"key": f.key, "version": n, "base": n, "latest": n, "changed": True, "saved": now, "what": what,
+                "label": label, "draftGen": gen, "draft": False}
 
-    def _create(self, project: dict, session: str, label: str) -> dict:
+    def discard(self, body: dict, role) -> dict:
+        """Drop the draft: the film is its latest version again. The draft's object keeps the dropped changes until
+        the next change replaces it (and the bucket's soft delete for 30 days after that)."""
+        self._editor(role)
+        f = self._film(body.get("key"))
+        d, gen = self._draft_now(f, body.get("draftGen"))
+        if d is not None:
+            gen = self._put_draft(f, {**d, "state": "discarded",
+                                      "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, gen)
+        return {"key": f.key, "version": f.version, "draftGen": gen, "draft": False}
+
+    def continue_from(self, body: dict, role) -> dict:
+        """Continue from version N: a draft that holds version N, on top of the latest version. Save Version then
+        makes it the newest; until then nothing changes. Unsaved changes are replaced only when the body says so."""
+        app = self.app
+        self._editor(role)
+        f = self._film(body.get("key"))
+        v = body.get("version")
+        if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= f.version:
+            raise BadSave(400, f"version must be one of {f.key}'s versions (1 to {f.version})")
+        d, gen = self.draft_of(f)
+        if d is not None and not body.get("replace"):
+            raise BadSave(409, f"This film has unsaved changes ({d.get('what')}); continuing from version {v} replaces "
+                               "them.", draftOpen=True, what=d.get("what"))
+        old, latest = app.st.record(f.area, f.film, v), f.rec
+        rec = {"records": dict(old.get("records") or {}),
+               "files": {**(latest.get("files") or {}), **(old.get("files") or {})},
+               "renders": dict(latest.get("renders") or {})}
+        for name in ("spend.json", "studio.json"):
+            if name in (latest.get("records") or {}):
+                rec["records"][name] = latest["records"][name]
+        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        draft = {"format": S.FORMAT, "kind": "draft", "state": "open", "area": f.area, "film": f.film,
+                 "base": f.version, "saved": now, "by": "studio", "what": f"from version {v}",
+                 "session": str(body.get("session") or "")[:40], "restoredFrom": v, **rec}
+        gen = self._put_draft(f, draft, gen)
+        return {"key": f.key, "base": f.version, "draftGen": gen, "draft": True, "what": draft["what"]}
+
+    def _create(self, project: dict, session: str) -> dict:
+        """The first change to a pilot that has no film yet: version 1 is the pilot as Paperwing ships it, and the
+        change is its draft. (A story that is not one of Paperwing's pilots is saved as it is, as version 1.)"""
         app = self.app
         film = film_id_for(project)
         if not app._listed(film):
             raise BadSave(400, f"{film} is not among the films this site lists (STUDIO_FOLDERS).")
         if app.st.latest_number("films", film):
             raise BadSave(409, f"{film} exists already; reload to open it.", key=film)
-        new = self.refs_back(None, project)
-        rec = {"records": {"project.json": json.dumps(new, ensure_ascii=False, indent=1)}, "files": {},
+        pilot = next((p for p in pilot_projects() if p.get("id") == project.get("id")), None)
+        first = self.refs_back(None, pilot if pilot is not None else project)
+        rec = {"records": {"project.json": json.dumps(first, ensure_ascii=False, indent=1)}, "files": {},
                "renders": {}}
         if session:
             rec["session"] = session
-        if label:
-            rec["label"] = label
+        what = "the pilot as Paperwing ships it" if pilot is not None else "first saved in the studio"
         try:
-            n = app.st.save("films", film, rec, 0, by="studio", what="first saved in the studio", exact=True,
-                            commit=S.run_context()["commit"])
+            app.st.save("films", film, rec, 0, by="studio", what=what, exact=True, commit=S.run_context()["commit"])
         except S.Conflict:
             raise BadSave(409, f"{film} was created meanwhile; reload to open it.", key=film)
-        return {"key": key_of("films", film), "version": n, "changed": True, "created": True,
-                "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "what": "first saved in the studio"}
+        key = key_of("films", film)
+        out = {"key": key, "version": 1, "created": True, "what": what,
+               "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        if pilot is None:
+            return {**out, "base": 1, "latest": 1, "draft": False, "draftGen": "0", "changed": True}
+        got = self._keep(self._film(key), project, session, "0", 1)
+        return {**got, "created": True, "version": 1}
 
 
 SCENE_WORDS = {"narrationText": "words", "translationText": "translation", "visualPrompt": "picture prompt",

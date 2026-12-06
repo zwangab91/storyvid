@@ -201,7 +201,13 @@ jobs:
           else
             target="films/$name"
           fi
-          if latest "$target"; then
+          # A run saves one version, at its end; until then its progress is a checkpoint (docs/STORAGE.md). If the last
+          # run of this target died before its end, carry on from its checkpoint: nothing paid is paid for again.
+          rc=0; python -m paperwing.store resume "$target" "$out" "${media[@]}" || rc=$?
+          [ "$rc" -le 1 ] || { echo "::error::could not read $target from the bucket"; exit 1; }
+          if [ "$rc" -eq 0 ]; then
+            echo "Carrying on from the checkpoint of a run of $target that stopped before it was saved"
+          elif latest "$target"; then
             echo "Continuing $target from version $v"
             python -m paperwing.store pull "$target@$v" "$out" "${media[@]}"
           elif [ "$AREA" = "experiments" ] && [ "$FROM" != "new" ]; then
@@ -243,7 +249,8 @@ jobs:
             exit 0
           fi
           if [ "$STORE" = "bucket" ]; then
-            # Upload each paid file as soon as it is written, and save a version as the run goes.
+            # Upload each paid file as soon as it is written, and keep the run's checkpoint; the next step saves the
+            # run as one version.
             python -m paperwing.store watch "$out" "$TARGET" ${BASE:+--base "$BASE"} &
             watcher=$!
             echo "$watcher" > "$RUNNER_TEMP/watcher.pid"

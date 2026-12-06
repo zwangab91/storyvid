@@ -6,6 +6,13 @@ Layout
     experiments/<id>/...                   the same for pipeline iterations (their own area in the studio)
     renders/films/<id>/<name>              the latest rendered film (free to rebuild, so only the latest is kept);
                                            renders/experiments/ are deleted after 30 days by the bucket's one rule
+    renders/drafts/films/<id>.json         the studio's working draft of a film: its unsaved changes (paperwing_ui.py)
+    renders/checkpoints/<area>/<id>.json   a running run's progress, until its end saves the run as one version
+
+A version is a deliberate checkpoint: a run's end, Save Version in the studio, a restore, a promotion. What happens in
+between is kept in one working copy per film (a draft, a checkpoint), replaced as it changes. Working copies live under
+renders/ because that is the one prefix the bucket's service account may overwrite (scripts/setup_storage.sh); the
+bucket's 30-day soft delete keeps every replaced copy for a month.
 
 A version record is one JSON object:
     {"format": 1, "area", "film", "version", "parent": {"area", "film", "version"} | null,
@@ -25,13 +32,18 @@ Nothing is deleted. A file that disappears from the folder keeps its entry (Pape
 reference is a project.json change). Restore saves an old version again as the newest, keeping the latest spend
 ledger and edit log (money spent stays spent) and the latest renders.
 
+While a run goes, `watch` uploads each paid file as it lands and keeps the run's checkpoint; the run's final `push`
+saves one version and closes the checkpoint. If a run dies before its final push, `resume` writes the checkpoint into
+the next run's folder, so nothing paid is paid for again.
+
 CLI (python -m paperwing.store):
     films [--area experiments]                     list films with their latest version
     exists films/<id>                              print its latest version number (exit 1: none)
     history films/<id>                             every version: time, who, what, cost
     pull films/<id>[@N] <dir> [--renders]          write a version into a folder (--no-media: records only)
     push <dir> films/<id> [--by ..] [--what ..]    save a folder as the next version (if anything changed)
-    watch <dir> films/<id> [--interval 30]         keep saving while a run writes into the folder
+    watch <dir> films/<id> [--interval 30]         keep the run's checkpoint while a run writes into the folder
+    resume films/<id> <dir>                        write a run's unfinished checkpoint into a folder (exit 1: none)
     import <dir> films/<id>                        first save of a folder from the generated-assets branch
     verify films/<id> <dir> [--download]           compare a version with a folder, byte for byte
     promote experiments/<id>[@N] films/<id>        make an experiment the next version of a film
@@ -65,6 +77,8 @@ FORMAT = 1
 ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
 WORKERS = 6
 META_TEXT = 300  # characters of "what" and "note" kept in the version's object metadata
+DRAFTS = "renders/drafts"  # working copies: the bucket's service account may replace objects under renders/ only
+CHECKPOINTS = "renders/checkpoints"
 
 
 class Conflict(StoreError):
@@ -338,6 +352,62 @@ class Store:
         _, prefixes = self.b.list(f"{area}/", delimiter="/")
         return sorted(p[len(area) + 1:].rstrip("/") for p in prefixes)
 
+    # ---- working copies: one per film, replaced as it changes (a studio draft, a running run's checkpoint)
+    @staticmethod
+    def draft_object(area: str, film: str) -> str:
+        check_id(area, film)
+        return f"{DRAFTS}/{area}/{film}.json"
+
+    @staticmethod
+    def checkpoint_object(area: str, film: str) -> str:
+        check_id(area, film)
+        return f"{CHECKPOINTS}/{area}/{film}.json"
+
+    def working(self, name: str) -> tuple[dict | None, str]:
+        """A working copy and its generation, or (None, "0") if there is none. "state" says whether it is "open"
+        (holds work that is not a version yet) or was "saved" or "discarded"."""
+        meta = self.b.meta(name)
+        if meta is None:
+            return None, "0"
+        gen = str(meta.get("generation"))
+        try:
+            return self.b.read_json(name, gen), gen
+        except NotFound:  # replaced between the two reads
+            return self.working(name)
+
+    def put_working(self, name: str, rec: dict, generation: str | None = None) -> str:
+        """Write a working copy. generation: replace only that generation of it ("0": only if there is none), else
+        PreconditionFailed; None: whatever is there. -> its new generation."""
+        body = json.dumps(rec, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        meta = {k: rec.get(k) for k in ("state", "base", "saved", "by", "session", "label", "savedAs", "restoredFrom")}
+        meta["what"] = (rec.get("what") or "")[:META_TEXT]
+        meta = {k: v for k, v in meta.items() if v not in ("", None)}
+        res = self.b.upload(name, body, create_only=False, if_generation=generation, metadata=meta)
+        return str(res.get("generation") or "")
+
+    def drafts(self, area: str = "films") -> dict[str, dict]:
+        """film -> the metadata of its draft (state, base, saved, what, generation), in one listing."""
+        items, _ = self.b.list(f"{DRAFTS}/{area}/")
+        out = {}
+        for it in items:
+            m = re.search(r"/([^/]+)\.json$", it["name"])
+            if m:
+                meta = dict(it.get("metadata") or {})
+                try:
+                    meta["base"] = int(meta.get("base") or 0)
+                except ValueError:
+                    meta["base"] = 0
+                out[m.group(1)] = {**meta, "generation": str(it.get("generation") or "")}
+        return out
+
+    def checkpoint(self, area: str, film: str) -> dict | None:
+        """A run's unfinished checkpoint: open, and on top of the film's latest version (so no version was saved after
+        it). None if there is none."""
+        cp, _ = self.working(self.checkpoint_object(area, film))
+        if not cp or cp.get("state") != "open" or cp.get("base") != self.latest_number(area, film):
+            return None
+        return cp
+
     # ---- saving
     def sha(self, path: str, size: int, mtime: float) -> str:
         key = (path, size, mtime)
@@ -461,8 +531,14 @@ class Store:
         `base`: the version an experiment started from). -> the new version, or None if nothing changed."""
         ctx = run_context()
         latest = self.record(area, film)
+        cp = self.checkpoint(area, film)  # this run's (or a run that died before saving): its uploads are reused
+        if latest is None and base is None and cp and cp.get("parent"):  # a resumed experiment's first save
+            p = cp["parent"]
+            base = self.record(p["area"], p["film"], p["version"])
         start = latest or base
-        rec = self.snapshot(root, area, film, start, renders=renders, mtimes=mtimes)
+        rec = self.snapshot(root, area, film, cp or start, renders=renders, mtimes=mtimes)
+        for k in ("kind", "state", "base"):
+            rec.pop(k, None)
         if note:
             rec["note"] = note
         if not rec["records"].get("project.json"):
@@ -470,6 +546,7 @@ class Store:
         if start and not force and not any(diff(start, rec).values()) and latest and \
                 rec.get("note") == latest.get("note"):
             self.log(f"[store] {ref_text(area, film)}: nothing new since version {latest['version']}")
+            self.close_checkpoint(area, film, cp, latest["version"])
             return None
         parent = None
         if not latest and base:
@@ -477,21 +554,41 @@ class Store:
         n = self.save(area, film, rec, latest["version"] if latest else 0, by or ctx["by"],
                       what or describe(start, rec), parent=parent, commit=ctx["commit"], link=ctx["link"])
         self.log(f"[store] saved {ref_text(area, film, n)}: {rec['what']}")
+        self.close_checkpoint(area, film, cp, n)
         return n
+
+    def close_checkpoint(self, area: str, film: str, cp: dict | None, version: int):
+        """The run is saved as `version`: its checkpoint is no longer work in progress."""
+        if not cp:
+            return
+        try:
+            self.put_working(self.checkpoint_object(area, film), {
+                "format": FORMAT, "kind": "checkpoint", "state": "saved", "area": area, "film": film,
+                "base": cp.get("base"), "savedAs": version,
+                "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        except StoreError as e:  # harmless: a later version makes it stale anyway
+            self.log(f"[store] could not close the checkpoint of {ref_text(area, film)} ({e.message})")
 
     def watch(self, root: str, area: str, film: str, stop: threading.Event | None = None, interval: float = 30.0,
               project_every: float = 120.0, base: dict | None = None, by: str | None = None) -> int:
-        """Save while a run writes into the folder: every `interval` seconds, files that stopped changing are uploaded;
-        a version is saved when a paid file or the ledger changed, or the project changed and `project_every` seconds
-        have passed since the last version. Errors are logged and retried next round: saving never stops a run.
-        Rendered films are left to the final push. -> versions saved."""
+        """Keep a run's checkpoint while it writes into the folder: every `interval` seconds, files that stopped
+        changing are uploaded, and the checkpoint is replaced when a paid file or the ledger changed, or the project
+        changed and `project_every` seconds have passed since the last one. The run's final push saves the version.
+        Errors are logged and retried next round: saving never stops a run. Rendered films are left to the final push.
+        -> checkpoints written."""
         stop = stop or threading.Event()
         ctx = run_context()
-        current = self.record(area, film)
-        first_parent = None
-        if current is None and base is not None:
-            current = base
-            first_parent = {"area": base["area"], "film": base["film"], "version": base["version"]}
+        latest = self.record(area, film)
+        resumed = self.checkpoint(area, film)  # a resumed run carries on from the checkpoint it resumed
+        if latest is None and base is None and resumed and resumed.get("parent"):
+            p = resumed["parent"]
+            base = self.record(p["area"], p["film"], p["version"])
+        start = latest or base
+        parent = None
+        if latest is None and base is not None:
+            parent = {"area": base["area"], "film": base["film"], "version": base["version"]}
+        current = resumed or start
+        name = self.checkpoint_object(area, film)
         seen: dict = {}
         last = time.time()
         saved = 0
@@ -506,11 +603,12 @@ class Store:
                 due = ch["files"] or "spend.json" in ch["records"] or \
                     (ch["records"] and time.time() - last >= project_every)
                 if due and rec["records"].get("project.json"):
-                    is_own = current and current.get("area") == area and current.get("film") == film
-                    n = self.save(area, film, rec, current["version"] if is_own else 0, by or ctx["by"],
-                                  describe(current, rec), parent=None if is_own else first_parent,
-                                  commit=ctx["commit"], link=ctx["link"])
-                    self.log(f"[store] saved {ref_text(area, film, n)}: {rec['what']}")
+                    rec.update({"format": FORMAT, "kind": "checkpoint", "state": "open", "area": area, "film": film,
+                                "base": latest["version"] if latest else 0, "parent": parent,
+                                "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "by": by or ctx["by"],
+                                "what": describe(start, rec), "commit": ctx["commit"], "link": ctx["link"]})
+                    self.put_working(name, rec)
+                    self.log(f"[store] checkpoint of {ref_text(area, film)}: {rec['what']}")
                     current, last, saved = rec, time.time(), saved + 1
             except StoreError as e:
                 self.log(f"[store] could not save {ref_text(area, film)} this round ({e.message}); trying again")
@@ -528,6 +626,19 @@ class Store:
         rec = self.record(area, film, version)
         if rec is None:
             return None
+        return self.write_folder(rec, root, renders=renders, media=media,
+                                 what=ref_text(area, film, rec["version"]))
+
+    def resume(self, area: str, film: str, root: str, media: bool = True) -> dict | None:
+        """Write a run's unfinished checkpoint into the folder (the run stopped before its final push saved it), so
+        the next run carries on from it without paying again. -> the checkpoint, or None if there is none."""
+        cp = self.checkpoint(area, film)
+        if cp is None:
+            return None
+        return self.write_folder(cp, root, media=media, what=f"the unsaved checkpoint of {ref_text(area, film)} "
+                                                             f"({cp.get('saved')}: {cp.get('what')})")
+
+    def write_folder(self, rec: dict, root: str, renders: bool = False, media: bool = True, what: str = "") -> dict:
         os.makedirs(root, exist_ok=True)
         jobs = [(rel, e, False) for rel, e in (rec.get("files") or {}).items()] if media else []
         if renders:
@@ -564,8 +675,7 @@ class Store:
             with open(tmp, "w", encoding="utf-8") as f:
                 f.write(text)
             os.replace(tmp, os.path.join(root, name))
-        self.log(f"[store] pulled {ref_text(area, film, rec['version'])} into {root} "
-                 f"({len(jobs)} files, {total / 1e6:.1f} MB)")
+        self.log(f"[store] pulled {what} into {root} ({len(jobs)} files, {total / 1e6:.1f} MB)")
         return rec
 
     def verify(self, area: str, film: str, root: str, version: int | None = None, download: bool = False) -> list[str]:
@@ -738,6 +848,7 @@ class StudioReader(Store):
         self.token = token
         self.session = session or requests.Session()
         self.links: dict[str, str] = {}
+        self._drafts: dict[str, dict] = {}
         super().__init__(_StudioLinks(self), log=log)
 
     @staticmethod
@@ -776,9 +887,15 @@ class StudioReader(Store):
 
     def history(self, area: str, film: str) -> list[dict]:
         try:
-            return list(reversed(self._get(f"/api/projects/{self.key(area, film)}/history")["versions"]))
+            got = self._get(f"/api/projects/{self.key(area, film)}/history")
         except NotFound:
             return []
+        if got.get("draft"):
+            self._drafts.setdefault(area, {})[film] = got["draft"]
+        return list(reversed(got["versions"]))
+
+    def drafts(self, area: str = "films") -> dict[str, dict]:
+        return dict(self._drafts.get(area) or {})  # the ones history() has seen (the studio answers them with it)
 
     def films(self, area: str = "films") -> list[str]:
         if area not in AREAS:
@@ -810,6 +927,10 @@ def main(argv=None, store: Store | None = None) -> int:
     s.add_argument("--renders", action="store_true")
     s.add_argument("--no-media", action="store_true", help="the records only (for a dry run)")
     s.add_argument("--if-exists", action="store_true", help="exit 0 without pulling when the film has no versions")
+    s = sub.add_parser("resume", help="write a run's unfinished checkpoint into a folder; exit 1 if there is none")
+    s.add_argument("ref")
+    s.add_argument("dir")
+    s.add_argument("--no-media", action="store_true")
     for name in ("push", "import"):
         s = sub.add_parser(name)
         s.add_argument("dir")
@@ -867,7 +988,11 @@ def main(argv=None, store: Store | None = None) -> int:
             area, film, _ = parse_ref(a.ref)
             for h in st.history(area, film):
                 print(f"v{h['version']:<4} {_when(h.get('saved'))}  ${float(h.get('usd') or 0):8.2f}  "
-                      f"{h.get('by', '')}: {h.get('what', '')}")
+                      f"{h.get('by', '')}: " + (f"\"{h['label']}\" " if h.get("label") else "") + h.get("what", ""))
+            d = st.drafts(area).get(film) if area == "films" else None
+            if d and d.get("state") == "open":
+                print(f"draft {_when(d.get('saved'))}  unsaved studio changes on v{d.get('base')}: {d.get('what', '')}"
+                      " (Save Version in the studio makes them a version; runs start from the latest version)")
         elif a.cmd == "exists":
             area, film, _ = parse_ref(a.ref)
             n = st.latest_number(area, film)
@@ -879,6 +1004,10 @@ def main(argv=None, store: Store | None = None) -> int:
             if st.pull(area, film, a.dir, v, renders=a.renders, media=not a.no_media) is None:
                 print(f"[store] {ref_text(area, film, v)} has no versions")
                 return 0 if a.if_exists else 1
+        elif a.cmd == "resume":
+            area, film, _ = parse_ref(a.ref)
+            if st.resume(area, film, a.dir, media=not a.no_media) is None:
+                return 1
         elif a.cmd in ("push", "import"):
             area, film, _ = parse_ref(a.ref)
             base = None

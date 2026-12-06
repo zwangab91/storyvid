@@ -118,7 +118,8 @@ class FakeGCS:
 
     def _may_write(self, name: str, q: dict):
         exists = name in self.objects
-        if q.get("ifGenerationMatch") == "0" and exists:
+        want = q.get("ifGenerationMatch")
+        if want is not None and (exists and self.objects[name]["generation"] != want or not exists and want != "0"):
             return Response(412, {"error": {"message": "At least one of the pre-conditions you specified did not hold."}})
         if exists and not name.startswith("renders/"):  # objectViewer + objectCreator: no overwrite outside renders/
             return Response(403, {"error": {"message": "storage.objects.delete denied"}})
