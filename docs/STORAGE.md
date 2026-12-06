@@ -141,11 +141,14 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - No separate `notebook/`: an experiment's note, verdict, parent, code commit and cost live in its own versions, and
   the studio lists them from there.
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
-- Paperwing's own screens show a Storage panel in place of the Drive panel (where the film is kept, its version,
-  last save, History and the film's download); History, Restore and Promote themselves are on the classic page, and
-  Paperwing's archive browser is not wired to the bucket.
+- Paperwing's own screens, now the site, show a **Google Cloud** panel in place of the Drive panel (save state, where
+  the film is kept, Save Version, Versions, the film's download) and save every change in them to the bucket as the
+  film's next version, a moment after the last change; saves from one browser session are grouped on the story's
+  versions page, which also restores ("Continue from this version") and promotes experiments. Paperwing's archive
+  browser is not wired to the bucket. ARCHITECTURE.md section 8 ("Paperwing's own screens: the site").
 
-**Still to come:** a Files view and experiment filters in the studio; "Run from this version"; the opt-in "reuse
+**Still to come:** Paperwing's paid buttons on the site, saving their outputs to the bucket under each film's budget;
+a Files view; "Run from this version"; the opt-in "reuse
 unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sign-in); freezing `generated-assets`
 (owner decision). Optional: keep MP4 only (halves film storage; YouTube needs only the MP4).
 

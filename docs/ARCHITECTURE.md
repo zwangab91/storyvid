@@ -534,15 +534,14 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
     `requirements.txt` (numpy, skia, opencv, the TTS engines) never reaches the bundle.
   - The function's import path needs none of them: `measure.py` imports numpy inside the one function that decodes
     audio, and `model.py` falls back to its own copies of cinema's duration rules when skia is missing.
-  - Vercel builds and serves the pages itself (`scripts/build_site.sh`, run by `vercel.json`): Paperwing's screens
-    (below) at `/paperwing/`, the studio (below) at `/studio/`, which `/` opens (a temporary redirect), and this app's
-    earlier page, `paperwing/webapp/static`, at `/classic/` (retired: over the bucket its banner sends each film to
-    the studio).
+  - Vercel builds and serves the pages itself (`scripts/build_site.sh`, run by `vercel.json`), behind the sign-in
+    gate (`middleware.ts`, below): Paperwing's screens (below) at `/paperwing/`, which `/` and the retired studio's
+    `/studio/` open (temporary redirects), and this app's earlier page, `paperwing/webapp/static`, at `/classic/`
+    (retired).
     `/api/*` and `/classic/api/*` go to the function. `paperwing/ui/**` (with its `node_modules`) is left out of the
     function's bundle.
 - **Trying it locally.** `python -m paperwing studio --github` serves the hosted app locally, laid out as on Vercel
-  (the studio at `/studio/`, which `/` opens, and Paperwing's screens at `/paperwing/` once `paperwing/ui` is built,
-  else the classic page), with
+  (Paperwing's screens at `/paperwing/`, which `/` opens, once `paperwing/ui` is built, else the classic page), with
   the headers from `vercel.json`.
 - **Tests.** `tests/test_webapp_hosted.py` runs offline against a fake GitHub (a `requests` session stand-in). It
   covers the folder list and reads, the media URL rules, staleness from commit history, edit commits and the conflict
@@ -550,42 +549,66 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
   projects for Paperwing's screens and their read-only refusals, and the page layout. It also checks that the function
   imports with the heavy packages blocked, and the `vercel.json` layout.
 
-**Paperwing's own screens (`paperwing/ui`; hosted at `/paperwing/`).** Paperwing Studio's React app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), showing the
-production projects on `generated-assets` instead of Paperwing's bundled pilots. It is milestone 1 of "Option A"
-(Paperwing's screens over this backend): read-only. Milestone 2 adds scene-level fixes that call Gemini from the
-function under each film's budget.
+**Paperwing's own screens: the site (`paperwing/ui`; hosted at `/paperwing/`, which `/` opens).** Paperwing Studio's
+React app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), as the owner
+likes it, over the films in the bucket. Three things are added on top: every change is saved to Google Cloud as the
+film's next version, a **versions page** sits between the gallery and the pipeline, and the rail's Google Drive panel
+is a **Google Cloud** panel. The site is private (the sign-in gate below), so Paperwing's pilots, the caterpillar
+included, and its prompts appear as Paperwing has them.
 
 - `scripts/sync_paperwing_ui.sh <paperwing-studio checkout> [commit]` copies upstream's `index.html`, `tsconfig.json`
   and `src/` into `paperwing/ui/upstream/` unchanged and records the commit in `paperwing/ui/UPSTREAM` (now
-  `32bc637`, the same pin as the port). It leaves out the server, `public/`, and the caterpillar pilot
-  (`src/data/pilotStories.ts` and its cover), which must never be published.
-- `paperwing/ui/vite.config.ts` builds it, with the Vite plugin in `paperwing/ui/plugin.ts` (shared with the
-  studio's build). Everything that differs from upstream is there or in `overrides/`, so a re-sync needs no hand
-  edits:
-  - three modules are swapped: `pilotStories.ts` (the projects come from `GET /api/ui/projects`; a sign-in form first
-    when the site has a view password; a message instead of the app if they cannot be loaded), `projectStorage.ts`
-    (no IndexedDB projects: every visit starts from the branch) and `googleAuth.ts` (no Drive sign-in);
-  - a few strings are patched to keep Eric Carle's name and the caterpillar out of the page. Each patch must match
-    exactly as often as stated, so an upstream change stops the build; the built files are then searched for both
-    names and the build fails on a hit.
-- `GET /api/ui/projects` (`HostedApp.ui_projects`) returns the newest run of each story (`model.newest_runs`: one per
-  title and native title; the highest `_rN`, then the latest `updatedAt`), whole, with every media reference turned
-  into the URL the classic page would use (`model.with_media_urls`; the media proxy's path made absolute). Each
-  carries its folder as `storyvidFolder`; a repeated project id gets the folder appended.
-- Google Drive is off on this site: sign-in never yields a token, so the screens cannot write to Drive. The rail's
-  Drive panel (folder, sign-in, Sync, Browse, Reset pilot template) is replaced by a **Storage** panel
-  (`overrides/StoragePanel.tsx`, from each project's `storyvidStorage` in `GET /api/ui/projects`): where the film is
-  kept, its version, when and why it was last saved, a History link to the classic page and the rendered film's
-  download. The Screening Room's "Stage Film for Drive" is "Render Film": it renders in the browser for download
-  only. Paperwing names a pilot's Drive folder after the pilot
-  (`shanhaijing/jingwei`), the folder AI Studio's Paperwing syncs to, so each project also gets
-  `archiveRef = storyvid/<folder>`: should Drive ever be turned on here, it could not overwrite AI Studio's archives.
-  Nothing in the Python pipeline touches Drive; its outputs go to `generated-assets` (the bucket, once it is on).
-- Their generate, save and export calls (`POST /api/pipeline/*`, `/api/archive/*`, `/api/export/*`) answer 403 with a
-  note pointing to the studio; the archive lists answer empty. The Storage panel's History link opens the film's
-  Versions in the studio.
+  `32bc637`, the same pin as the port). It leaves out the server and `public/`.
+- `paperwing/ui/vite.config.ts` builds it, with the Vite plugin in `paperwing/ui/plugin.ts`. Everything that differs
+  from upstream is there or in `overrides/`, so a re-sync needs no hand edits. Each patch must match exactly as often
+  as stated, so an upstream change that moves the text stops the build.
+  - Swapped modules: `pilotStories.ts` (the stories come from `GET /api/ui/projects`; a sign-in form first when the
+    API asks; a message instead of the app if they cannot be loaded), `projectStorage.ts` (autosave to Google Cloud,
+    below; no IndexedDB projects) and `googleAuth.ts` (no Drive sign-in).
+  - Patched screens: the gallery is one list (`PilotGallery`: every story, no "Custom Stories" section and so no
+    Delete; a card's Open Pipeline opens the story's versions page, the hero's Open Active Pipeline the pipeline);
+    `App.tsx` renders the versions page and the banner and listens for the panel's Versions button and
+    `#versions=<film key>` addresses (`overrides/nav.ts`); the rail's Drive block is replaced by
+    `overrides/StoragePanel.tsx`; the Screening Room's "Stage Film for Drive" is "Render Film" (in the browser, for
+    download only); `index.css` gains `@source "../../overrides"` so Tailwind generates the overrides' classes.
+- **The stories** (`webapp/paperwing_ui.py`, `GET /api/ui/projects`): Paperwing's four pilots in its order, each as
+  its film's latest version when there is one (matched by project id) or as Paperwing ships it, then the other films,
+  newest first; media references become signed links (pilot art: `raw.githubusercontent.com` at the deployed
+  commit). Each carries `storyvidStorage`: the film key, version, latest, `canSave` (signed in for editing, the
+  latest version, a film not an experiment), `canEdit`, `readOnly`, what saved it and the rendered film's download.
+- **Autosave** (`overrides/projectStorage.ts`, `POST /api/ui/save`): every change Paperwing hands to
+  `saveProjectToDb` is sent a moment (1.5 s) after the last one, one save at a time, each on top of the version the
+  last one made (`base`), so a save never overwrites anything: a stale base answers 409 and the panel says to reload.
+  The server undoes the links (signed link → the film's file, raw pilot link → Paperwing's `/src/assets/images/`
+  reference), refuses media made in the browser (`data:` URLs) for now, and saves the next version only if something
+  changed, described by what changed ("scene 3: words", "story", "cast"). Each save carries the browser session's id,
+  and the Storage panel's **Save Version** saves one under a name (`label`) even if nothing changed. A pilot with no
+  film yet (the caterpillar as Paperwing ships it) becomes film `pw_<slug>` on its first change
+  (`film_id_for`: `pw_very_hungry_caterpillar`). Nothing is saved while a run of the film is queued or running.
+- **The versions page** (`overrides/VersionsPage.tsx`; `GET /api/ui/versions?key=`, `GET /api/ui/project?key=&version=`):
+  the story's cover and **Open Latest Version**, then every version newest first (number, who saved it, when, what
+  changed, scenes and clips, spend so far, the run's log), consecutive saves of one sitting folded under the newest of
+  them, a named version heading its own group; then the experiments started from the film (verdict, note, spend) with
+  Open read-only and **Promote** (after a confirm; `POST /api/projects/exp~<id>/promote`). An older version or an
+  experiment opens read-only, under a banner (`VersionBanner`) with **Continue from version N** (`POST
+  /api/projects/<key>/restore`, then the new latest is loaded) and Open latest; a visitor with the view password gets
+  Sign in to edit.
+- **The Google Cloud panel** (`overrides/StoragePanel.tsx`), laid out as Paperwing's Drive panel: the save state
+  (Saving, Saved, Not saved, Reload, Older version, View only), where the film is kept (`Cloud Storage / Paperwing /
+  films / <id>`), Save Version and Versions, the version and when it was saved, what the last save changed, the
+  rendered film's download. There is no sign-in or Sync: every change is already saved.
+- Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls still answer 403 here; running them from
+  the site under each film's budget is the next step (Paperwing's server API on Vercel through the Python port).
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
-  `http://127.0.0.1:8765`, i.e. `python -m paperwing studio --github`).
+  `http://127.0.0.1:8765`). Tests: `tests/test_paperwing_ui.py` (the library order, saves and their refusals,
+  versions, a pilot's first save) over the fake bucket.
+
+**The sign-in gate (`middleware.ts`).** Vercel Routing Middleware in front of every page and file except `/api/`
+(which checks the same itself): a request passes with the studio's session cookie (`pw_studio`, for the view or the
+edit password, checked exactly as `hosted.Auth` signs it) or, for a GET, the read token Claude Code sessions send;
+otherwise a page request gets a sign-in form (401) that posts to `/api/login` and reloads, anything else a plain 401.
+With neither password set (a local preview) it lets everything through. Plain TypeScript with no imports;
+`tests/test_middleware.py` runs it under Node against cookies made by the Python code.
 
 **Outputs in object storage (`docs/STORAGE.md`).** The `generated-assets` branch does not scale and is public.
 Paperwing outputs now go to a private Google Cloud Storage bucket (`films/` kept forever, `experiments/` for pipeline
@@ -626,7 +649,8 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   uses them to pull and verify films on a machine with no Google Cloud identity, such as a Claude Code session.
   Tests: `tests/test_webapp_bucket.py`.
 
-**The studio (`paperwing/ui/studio`; hosted at `/studio/`; owner's guide: docs/STUDIO.md).** One app for the whole
+**The studio (`paperwing/ui/studio`; retired on 2026-12-06: `/studio/` opens Paperwing's screens, and the site no
+longer builds it; `npm run build:studio` / `dev:studio` still do; owner's guide: docs/STUDIO.md).** One app for the whole
 film, built on Paperwing's components and the API below: a **Library** of films (cover, the six-step track, what
 waits for the owner, spend against budget, Golden Master, experiments under their film), and a page per film with
 the track (Story, Make pictures, Watch with stills, Make clips, Approve takes, Publish), a **Run…** dialog and four
@@ -729,6 +753,7 @@ storyvid/
 │                       # ui/ Paperwing's own React screens for the hosted site (upstream/ copied unchanged)
 ├── api/studio.py       # the hosted studio's Vercel function (api/requirements.txt: requests only)
 ├── vercel.json         # Vercel project config for the hosted studio (docs/VERCEL.md)
+├── middleware.ts       # the hosted site's sign-in gate (Vercel Routing Middleware) in front of every page
 ├── stories/            # four pilot storyboards
 ├── docs/               # this document, the storyboard spec, VERCEL.md (hosted studio setup),
 │                       # STORAGE.md (agreed long-term storage design, being built)

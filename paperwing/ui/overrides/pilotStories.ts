@@ -1,11 +1,13 @@
-// Replaces upstream src/data/pilotStories.ts (left out of upstream/: it holds the caterpillar pilot).
-// The app starts from these projects instead of its bundled pilots: the newest run of every story on the
-// generated-assets branch, as the hosted API serves them (media paths already turned into URLs).
+// Replaces upstream src/data/pilotStories.ts. The app starts from these projects instead of its bundled pilots: every
+// story from Google Cloud in Paperwing's own order (its pilots, the newest film of each or the pilot as Paperwing ships
+// it, then the other films), as GET /api/ui/projects serves them (paperwing/webapp/paperwing_ui.py) with media
+// references already turned into links.
 //
 // The screens assume at least one project, so this module settles that before the app mounts: when the site asks
 // for a password (STUDIO_VIEW_PASSWORD) it shows a sign-in form first, and when the projects cannot be loaded it
 // shows why and stops there.
 import type { StoryProject } from '../upstream/src/types/studio';
+import { adoptProject } from './projectStorage';
 
 type Answer = { status: number; body: { projects?: StoryProject[]; error?: string } };
 
@@ -32,7 +34,7 @@ function show(html: string): HTMLElement {
 
 function stop(message: string): never {
   show(`<h1 style="font:600 22px Georgia,serif;margin:0 0 12px">Paperwing Studio</h1>
-    <p style="margin:0 0 16px"></p><a href="/studio/" style="color:#D93A2B">Open the studio</a>`)
+    <p style="margin:0 0 16px"></p><a href="/paperwing/" style="color:#D93A2B">Try again</a>`)
     .querySelector('p')!.textContent = message;
   throw new Error(message);
 }
@@ -80,11 +82,12 @@ async function loadProjects(): Promise<StoryProject[]> {
   const { status, body } = answer!;
   if (status !== 200) stop(body.error || `The studio API answered ${status}.`);
   const projects = Array.isArray(body.projects) ? body.projects : [];
-  if (!projects.length) stop('There are no finished projects on the generated-assets branch yet.');
+  if (!projects.length) stop('There are no stories yet.');
   return projects;
 }
 
 const loaded: StoryProject[] = await loadProjects();
+for (const p of loaded) adoptProject(p); // what later changes are compared with (projectStorage.ts)
 
 export const PILOT_COVER_PATHS: Record<string, string> = {};
 

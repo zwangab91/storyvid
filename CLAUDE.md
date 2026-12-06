@@ -25,10 +25,12 @@ python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --pro
 python -m paperwing studio --projects <dirs>      # web app: every stage + knobs, http://127.0.0.1:8765
 python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-only copy for sharing
 # hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
-#   /studio/ (where / goes) = the studio (paperwing/ui/studio; docs/STUDIO.md): Library, reviews, takes, Run, Golden Master
-#   /paperwing/ = Paperwing's own screens (read-only); /classic/ = the page above, retired (still edits and runs)
+#   the whole site is behind the sign-in (middleware.ts); / and /studio/ go to /paperwing/:
+#   /paperwing/ = Paperwing's own screens (paperwing/ui + overrides/): every story, a versions page per story, every
+#     change autosaved to the bucket as a version; /classic/ = the page above, retired (still edits and runs)
+#   /studio/ (paperwing/ui/studio, docs/STUDIO.md) is retired: not built (npm run build:studio still builds it)
 bash scripts/build_site.sh                       # build the hosted site's pages into paperwing/ui/dist (npm)
-(cd paperwing/ui && npm run dev:studio)          # the studio with Vite, /api proxied to PAPERWING_API (:8765)
+(cd paperwing/ui && npm run dev)                 # Paperwing's screens with Vite, /api proxied to PAPERWING_API (:8765)
 python -m paperwing.store --help                 # films in the bucket (docs/STORAGE.md): history, pull, promote, restore
 python -m paperwing.store --studio https://paperwing-studio.vercel.app pull films/pw_<name> <dir>
                                                  # read a film from a Claude session: through the studio (read token)
@@ -75,8 +77,10 @@ a clip; if that fails, export locally with the command above.
 - **Stories must be free to use.** Public-domain tales only (Aesop, Grimm, Andersen, Perrault, Kipling's *Just So
   Stories*, Chinese myths), from translations published before 1931 or retold in our own words. No modern characters
   or franchises (e.g. Llama Llama), and nothing from studio versions (Disney names, designs, songs, plot changes).
-  Paperwing's `pilot-caterpillar` retells Eric Carle's *The Very Hungry Caterpillar*: never publish it. Keep Eric Carle's
-  name and book titles out of anything public (titles, descriptions, thumbnails).
+  Paperwing's `pilot-caterpillar` retells Eric Carle's *The Very Hungry Caterpillar*: it stays in the private studio
+  (the hosted site is behind its sign-in), with Paperwing's prompts naming Eric Carle as the owner wants, but is never
+  published. Keep Eric Carle's name and book titles out of anything public (YouTube titles, descriptions, thumbnails,
+  published films).
 
 ## Gotchas
 

@@ -1,16 +1,16 @@
 # Paperwing Studio on Vercel
 
 The studio web app, hosted. It reads the films in the private storage bucket (`STUDIO_STORE=gcs`, docs/STORAGE.md;
-without it, the project folders on the `generated-assets` branch). The site has three front ends over one
-API:
+without it, the project folders on the `generated-assets` branch). The whole site is private: every page and file
+needs the sign-in (`middleware.ts`), for the view or the studio password.
 
-- **`/studio/`: the studio** (`paperwing/ui/studio`; docs/STUDIO.md): the Library, scenes with reviews and takes,
-  Run, versions and the Golden Master. Films in the bucket only. The site root `/` opens it (a temporary redirect).
-- **`/paperwing/`: Paperwing Studio's own screens** (`paperwing/ui`), showing the newest run of each story.
-  Read-only for now.
-- **`/classic/`: this repo's earlier studio page** (`paperwing/webapp/static`), retired in favour of the studio: over
-  the bucket it says so and links each film to the studio. It still works: an edit is a commit to `generated-assets`
-  (in the bucket: the film's next version), and Run, Export and Dry run start the "Generate assets" workflow.
+- **`/paperwing/`: Paperwing Studio's own screens** (`paperwing/ui`), the site: `/` opens it (a temporary redirect).
+  Every story, a versions page per story, the pipeline; every change is saved to Google Cloud as the film's next
+  version. Paperwing's paid buttons are off until its server API runs here (needs the owner's setup, below).
+- **`/classic/`: this repo's earlier studio page** (`paperwing/webapp/static`), retired. It still works: an edit is a
+  commit to `generated-assets` (in the bucket: the film's next version), and Run, Export and Dry run start the
+  "Generate assets" workflow.
+- `/studio/`, the unified studio of early December 2026, is retired: it opens `/paperwing/` and is no longer built.
 
 The API is `api/studio.py`, `paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8
 describes how it works.
@@ -71,9 +71,12 @@ Create a new project in the team, separate from any other project there. Use the
 | Production Branch | `main` |
 
 `vercel.json` sets everything else:
-- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist/paperwing/` and the studio
-  into `dist/studio/`, and copies the classic page into `dist/classic/`.
-- redirects: `/` to `/studio/` (temporary), and `/studio`, `/paperwing`, `/classic` to their trailing-slash URLs.
+- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist/paperwing/` and copies the
+  classic page into `dist/classic/`.
+- redirects: `/`, `/studio` and `/studio/` to `/paperwing/` (temporary), and `/paperwing`, `/classic` to their
+  trailing-slash URLs.
+- the sign-in gate: `middleware.ts` at the repository root (Vercel Routing Middleware, Node.js) runs before every
+  request but `/api/*`. Without the `pw_studio` cookie (or, for a GET, the read token) a page answers the sign-in form.
 - the function `api/studio.py`: Python, 60 s maximum. Its bundle leaves out the media pipeline, `paperwing/ui`,
   tests and docs.
 - rewrites: `/api/*` and `/classic/api/*` go to the function, and `/classic/static/*` to the classic page's files.
@@ -103,8 +106,8 @@ changing a variable.
 
 ## After the deploy
 
-1. Open the production URL: it opens the studio's Library (`/studio/`). `/paperwing/` shows Paperwing's gallery,
-   and `/classic/` the retired page.
+1. Open the production URL: it asks for a password, then opens Paperwing's gallery (`/paperwing/`). `/classic/` is
+   the retired page.
 2. Sign in with the studio password.
 3. A free check of the workflow: on `/classic/`, in Auto Produce, press **Dry run**. It makes no Gemini calls. The
    drawer at the bottom follows the Actions run and links to it.

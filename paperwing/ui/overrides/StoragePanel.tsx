@@ -1,26 +1,14 @@
 // Takes the place of the Google Drive panel in Paperwing's left rail (upstream src/components/PipelineRail.tsx,
-// patched in vite.config.ts). On this site there is nothing to sign in to and nothing to sync: every run and every
-// edit is saved by storyvid as a new version of the film (docs/STORAGE.md). The panel shows where the film is kept,
-// its current version, and links to its history (on the classic page) and to its rendered film.
-// The details come from GET /api/ui/projects as project.storyvidStorage (paperwing/webapp/hosted.py).
-import { Check, Download, ExternalLink, History } from 'lucide-react';
+// patched in plugin.ts), laid out as that panel is: a heading with the save state, the destination box, two buttons
+// and a status line. On this site the films are kept in Google Cloud Storage: every change is saved there
+// automatically as the film's next version (projectStorage.ts), so there is nothing to sign in to and no Sync.
+//   Save Version  names the current state, saving it as a version of its own.
+//   Versions      opens the story's versions page (VersionsPage.tsx), as Browse opened Paperwing's Drive library.
+import { Check, CloudUpload, Download, History, Loader2 } from 'lucide-react';
+import { useState } from 'react';
 import type { StoryProject } from '../upstream/src/types/studio';
-
-interface StoryvidStorage {
-  where: 'bucket' | 'branch';
-  area?: string;
-  film?: string;
-  version?: number;
-  saved?: string;
-  by?: string;
-  what?: string;
-  verdict?: string;
-  branch?: string;
-  folder?: string;
-  commit?: string;
-  historyUrl: string;
-  films?: { name: string; url: string }[];
-}
+import { saveVersionNow, useSaveState, type StoryvidProject } from './projectStorage';
+import { showVersions } from './nav';
 
 function when(iso?: string): string {
   if (!iso) return '';
@@ -29,94 +17,189 @@ function when(iso?: string): string {
   return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
+function by(who?: string): string {
+  if (!who) return '';
+  return who === 'studio' ? 'Saved in the studio' : who === 'workflow' ? 'Pipeline run' : who;
+}
+
+const BUTTON =
+  'inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer transition-colors';
+
 export function StoragePanel({ project }: { project: StoryProject }) {
-  const s = (project as StoryProject & { storyvidStorage?: StoryvidStorage }).storyvidStorage;
+  const p = project as StoryvidProject;
+  const s = p.storyvidStorage;
+  const live = useSaveState(p.id);
+  const [naming, setNaming] = useState(false);
+  const [name, setName] = useState('');
+  const [busy, setBusy] = useState(false);
   if (!s) return null;
-  const film = (s.films || [])[0]; // the story's own film, MP4 first (hosted.py storage_info)
-  const inBucket = s.where === 'bucket';
-  const line = [by(s.by), s.what].filter(Boolean).join(': ');
+
+  const key = live?.key ?? s.key;
+  const version = live?.version ?? s.version;
+  const status = live?.status ?? (s.readOnly ? 'readonly' : 'idle');
+  const film = (s.films || [])[0]; // the story's own rendered film, MP4 first (hosted.py storage_info)
+  const older = s.version < s.latest;
+  const filmId = key ? key.replace(/^exp~/, '') : s.film;
+  const area = key?.startsWith('exp~') ? 'experiments' : 'films';
+  const canName = !s.readOnly && status !== 'conflict';
+
+  const badge = (() => {
+    switch (status) {
+      case 'pending':
+      case 'saving':
+        return (
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#57534E]">
+            <Loader2 className="h-3 w-3 animate-spin" />
+            Saving
+          </span>
+        );
+      case 'error':
+        return <span className="font-mono text-[11px] font-medium text-[#D63A2A]">Not saved</span>;
+      case 'conflict':
+        return <span className="font-mono text-[11px] font-medium text-[#D63A2A]">Reload</span>;
+      case 'readonly':
+        return (
+          <span className="font-mono text-[11px] font-medium text-[#57534E]">{older ? 'Older version' : 'View only'}</span>
+        );
+      default:
+        return key ? (
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#2B7A4B]">
+            <Check className="h-3 w-3" />
+            Saved
+          </span>
+        ) : null;
+    }
+  })();
+
+  const statusLine = (() => {
+    if (!key) return 'Not saved yet: your first change saves version 1.';
+    const bits = [`Version ${version}`];
+    const t = when(live?.saved ?? s.saved);
+    if (t) bits.push(t);
+    if (older) bits.push(`latest is ${s.latest}`);
+    return bits.join(' · ');
+  })();
+  const detail = live?.error ?? (live?.what && live.status === 'saved' ? live.what : [by(s.by), s.what].filter(Boolean).join(': '));
 
   return (
     <div className="space-y-2.5 pt-4 border-t border-[#E4E1DA]">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[#57534E]">Storage</span>
-        <span
-          className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#2B7A4B]"
-          title="Every run and every edit is saved automatically as a new version; nothing is overwritten."
-        >
-          <Check className="h-3 w-3" />
-          Saved
-        </span>
+        <span className="text-xs font-medium text-[#57534E]">Google Cloud</span>
+        {badge}
       </div>
 
-      <div className="w-full rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-2 text-left">
-        <div className="font-mono text-[10px] text-[#57534E] leading-tight">
-          {inBucket ? `storyvid storage · private / ${s.area} /` : `storyvid repository / ${s.branch} /`}
-        </div>
+      <div
+        className="w-full rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-2 text-left"
+        title="Where this story is kept: the studio's private Google Cloud Storage bucket"
+      >
+        <div className="font-mono text-[10px] text-[#57534E] leading-tight">Cloud Storage / Paperwing / {area} /</div>
         <div className="mt-0.5 font-mono text-[11px] font-medium text-[#18181B] break-all leading-snug">
-          {inBucket ? s.film : s.folder}
+          {filmId || p.slug}
         </div>
       </div>
+
+      {naming ? (
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (!name.trim()) return;
+            setBusy(true);
+            await saveVersionNow(project, name.trim());
+            setBusy(false);
+            setNaming(false);
+            setName('');
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setNaming(false);
+          }}
+          className="rounded-lg border border-[#18181B]/30 bg-white p-2.5 space-y-2"
+        >
+          <label htmlFor="rail-version-name" className="block text-[10px] font-medium text-[#57534E]">
+            Name this version
+          </label>
+          <input
+            id="rail-version-name"
+            type="text"
+            value={name}
+            maxLength={120}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="e.g. fixed the fox's tail"
+            autoFocus
+            className="w-full rounded border border-[#E4E1DA] bg-[#FAFAF8] px-2 py-1 font-mono text-[11px] text-[#18181B] focus:border-[#18181B] focus:bg-white focus:outline-none"
+          />
+          <div className="flex items-center justify-end gap-1.5 pt-0.5">
+            <button
+              type="button"
+              onClick={() => setNaming(false)}
+              className="rounded border border-[#E4E1DA] bg-white px-2 py-1 text-[11px] font-medium text-[#57534E] hover:bg-[#F2F0EB] hover:text-[#18181B] cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={busy || !name.trim()}
+              className="inline-flex items-center gap-1 rounded bg-[#18181B] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#27272A] disabled:opacity-50 cursor-pointer"
+            >
+              {busy && <Loader2 className="h-3 w-3 animate-spin" />}
+              Save Version
+            </button>
+          </div>
+        </form>
+      ) : (
+        <div className="grid grid-cols-2 gap-1.5">
+          <button
+            type="button"
+            disabled={!canName}
+            onClick={() => setNaming(true)}
+            title={
+              canName
+                ? 'Every change is already saved as a version. Give this one a name so it is easy to find again.'
+                : s.readOnly
+                  ? older
+                    ? 'This is an older version: continue from it first (the banner above)'
+                    : 'Sign in with the studio password to save'
+                  : 'Reload to see the latest version first'
+            }
+            className={`${BUTTON} border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
+          >
+            <CloudUpload className="h-3.5 w-3.5 text-[#D63A2A]" />
+            Save Version
+          </button>
+          <button
+            type="button"
+            onClick={() => showVersions(p.id)}
+            title="Every saved version of this story: open, continue from or compare an earlier one; its experiments"
+            className={`${BUTTON} border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
+          >
+            <History className="h-3.5 w-3.5 text-[#57534E]" />
+            Versions
+          </button>
+        </div>
+      )}
 
       <div className="space-y-0.5 font-mono text-[11px] tabular-nums">
-        <p className="text-[#18181B]">
-          {inBucket ? `Version ${s.version}` : `Commit ${(s.commit || '').slice(0, 7)}`}
-          {s.saved ? ` · ${when(s.saved)}` : ''}
-          {s.verdict ? ` · ${s.verdict}` : ''}
-        </p>
-        {line && (
-          <p className="text-[#57534E] truncate" title={line}>
-            {line}
+        <p className="text-[#18181B]">{statusLine}</p>
+        {detail && (
+          <p className={`truncate ${live?.error ? 'text-[#D63A2A] whitespace-normal' : 'text-[#57534E]'}`} title={detail}>
+            {detail}
           </p>
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-1.5">
+      {film && (
         <a
-          href={s.historyUrl}
-          target="_blank"
-          rel="noopener"
-          title={
-            inBucket
-              ? 'Every saved version of this film: restore an earlier one, compare costs, promote an experiment'
-              : 'This film on the classic studio page'
-          }
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-1.5 text-xs font-medium text-[#18181B] hover:bg-[#FAFAF8] whitespace-nowrap cursor-pointer"
+          href={film.url}
+          title={`Download the film the pipeline rendered: ${film.name}`}
+          className={`${BUTTON} w-full border-[#E4E1DA] bg-white text-[#18181B] hover:bg-[#FAFAF8]`}
         >
-          <History className="h-3.5 w-3.5 text-[#D63A2A]" />
-          History
-          <ExternalLink className="h-3 w-3 text-[#57534E]" />
+          <Download className="h-3.5 w-3.5 text-[#57534E]" />
+          Download Film
         </a>
-        {film ? (
-          <a
-            href={film.url}
-            title={`Download the film the pipeline rendered: ${film.name}`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E4E1DA] bg-white px-2.5 py-1.5 text-xs font-medium text-[#18181B] hover:bg-[#FAFAF8] whitespace-nowrap cursor-pointer"
-          >
-            <Download className="h-3.5 w-3.5 text-[#57534E]" />
-            Film
-          </a>
-        ) : (
-          <span
-            title="The pipeline renders the film once every beat has a clip"
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E4E1DA] bg-[#FAFAF8] px-2.5 py-1.5 text-xs font-medium text-[#A8A29E] whitespace-nowrap"
-          >
-            <Download className="h-3.5 w-3.5" />
-            No film yet
-          </span>
-        )}
-      </div>
+      )}
 
       <p className="text-[11px] text-[#57534E] leading-snug">
-        {inBucket
-          ? 'Saved automatically: each paid file as soon as it is made, and a new version after every run and edit. Nothing is overwritten.'
-          : 'Saved by each pipeline run to the storyvid repository.'}
+        Every change is saved automatically as a new version. Nothing is overwritten.
       </p>
     </div>
   );
-}
-
-function by(who?: string): string {
-  if (!who) return '';
-  return who === 'studio' ? 'studio edit' : who;
 }

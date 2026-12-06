@@ -121,11 +121,13 @@ def test_films_and_experiments_are_listed_and_media_comes_from_signed_links(stud
     assert signed(e["media"]["media/clip-1.mp4"], f"films/{KEY}/media/clip-1.")  # unchanged: the film's own file
     assert h["json"]("GET", "/api/projects/exp~..%2Fx")[0] == 404
     code, ui = h["json"]("GET", "/api/ui/projects")  # Paperwing's gallery: official films only
-    assert code == 200 and [p["storyvidFolder"] for p in ui["projects"]] == [KEY]
-    assert signed(ui["projects"][0]["scenes"][0]["keyframeImage"], f"films/{KEY}/media/kf-1.")
-    sto = ui["projects"][0]["storyvidStorage"]  # the Storage panel that replaces Paperwing's Drive panel
+    folders = [p["storyvidFolder"] for p in ui["projects"]]  # Paperwing's pilots (as it ships them), then the films
+    assert code == 200 and folders[-1] == KEY and set(folders[:-1]) == {None}
+    film = ui["projects"][-1]
+    assert signed(film["scenes"][0]["keyframeImage"], f"films/{KEY}/media/kf-1.")
+    sto = film["storyvidStorage"]  # the Storage panel that replaces Paperwing's Drive panel
     assert sto["where"] == "bucket" and sto["area"] == "films" and sto["film"] == KEY and sto["version"] == 1
-    assert sto["historyUrl"] == f"/studio/#/film/{KEY}/versions" and sto["what"]
+    assert sto["historyUrl"] == f"/paperwing/#versions={KEY}" and sto["what"]
     assert [x["name"] for x in sto["films"]][:2] == ["fake-story.mp4", "fake-story.webm"]  # the story's own film first
     assert "response-content-disposition=attachment" in sto["films"][0]["url"]
 

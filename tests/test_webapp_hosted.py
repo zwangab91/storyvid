@@ -421,7 +421,7 @@ def test_paperwing_screens_are_read_only_for_now(hosted, fake):
     h["login"]()
     for path in ("/api/pipeline/storyboard", "/api/pipeline/keyframe", "/api/archive/save", "/api/export/mp4"):
         code, err = h["json"]("POST", path, {"x": 1})
-        assert code == 403 and "read-only" in err["error"], path
+        assert code == 403 and "later update" in err["error"], path
     assert h["json"]("GET", "/api/archive/cast-library") == (200, {"entries": []})
     assert h["json"]("GET", "/api/archive/list") == (200, {"archives": []})
     assert not fake.dispatched and not [c for c in fake.calls if c[0] != "GET"]
@@ -750,7 +750,7 @@ def test_local_preview_serves_the_pages_with_the_site_headers(hosted, monkeypatc
     assert h["call"]("GET", "/classic/static/app.js")[0] == 200
     assert h["call"]("GET", "/classic")[1]["Location"] == "/classic/"
     assert h["json"]("GET", "/classic/api/state")[1]["mode"] == "hosted"
-    # once paperwing/ui is built: the studio at /studio/, which / opens, and Paperwing's screens at /paperwing/;
+    # once paperwing/ui is built: Paperwing's screens at /paperwing/, which / (and the retired /studio/) opens;
     # until then the classic page
     monkeypatch.setattr(H, "UI_DIST", str(tmp_path / "missing"))
     assert b'id="lbVid"' in h["call"]("GET", "/")[2] and h["call"]("GET", "/static/app.js")[0] == 200
@@ -760,9 +760,9 @@ def test_local_preview_serves_the_pages_with_the_site_headers(hosted, monkeypatc
     (tmp_path / "studio").mkdir()
     (tmp_path / "studio" / "index.html").write_text("<div id=studio></div>")
     monkeypatch.setattr(H, "UI_DIST", str(tmp_path))
-    assert h["call"]("GET", "/")[1]["Location"] == "/studio/"
-    assert h["call"]("GET", "/studio")[1]["Location"] == "/studio/"
-    assert h["call"]("GET", "/studio/")[2] == b"<div id=studio></div>"
+    assert h["call"]("GET", "/")[1]["Location"] == "/paperwing/"
+    assert h["call"]("GET", "/studio")[1]["Location"] == "/paperwing/"
+    assert h["call"]("GET", "/studio/")[1]["Location"] == "/paperwing/"
     assert h["call"]("GET", "/paperwing/")[2] == b"<div id=root></div>"
     code, hd, raw = h["call"]("GET", "/paperwing/assets/index-abc.js")
     assert code == 200 and raw == b"console.log(1)" and hd["Content-Type"].startswith("text/javascript")
@@ -804,7 +804,8 @@ print('ok')
     dests = {r["source"]: r["destination"] for r in vc["rewrites"]}
     assert dests["/api/(.*)"] == dests["/classic/api/(.*)"] == "/api/studio?__p=$1"
     moves = {r["source"]: (r["destination"], r["permanent"]) for r in vc["redirects"]}
-    assert moves["/"] == ("/studio/", False)  # the studio is the front door; not permanent, so it can change
+    assert moves["/"] == ("/paperwing/", False)  # Paperwing's screens are the front door; not permanent, so it can change
+    assert moves["/studio/"] == moves["/studio"] == ("/paperwing/", False)  # the unified studio is retired
     with open(os.path.join(ROOT, "scripts", "build_site.sh"), encoding="utf-8") as f:
         assert "paperwing/webapp/static/. dist/classic/" in f.read()
 

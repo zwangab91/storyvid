@@ -5,12 +5,13 @@
     python -m paperwing studio --github [--port N]   the same app served locally with the page, for trying it out
                                                      (also: python -m paperwing.webapp.hosted [--port N])
 
-Vercel serves the pages itself (vercel.json, scripts/build_site.sh): the studio (paperwing/ui/studio, docs/STUDIO.md)
-at /studio/, which the site root opens; Paperwing Studio's own screens, built from paperwing/ui, at /paperwing/; and
-this repo's earlier page (static/, retired in favour of the studio) at /classic/. This module is only the JSON API (the
-local preview serves the pages the same way). For the classic page it builds every payload with the same model.py
-code as the local server, over `github.GitHubFolder` instead of a directory; for Paperwing's screens it serves the
-projects themselves (GET /api/ui/projects) and, for now, refuses their generate/save/export calls. What differs:
+Vercel serves the pages itself (vercel.json, scripts/build_site.sh), behind the sign-in (middleware.ts): Paperwing
+Studio's own screens, built from paperwing/ui, at /paperwing/, which the site root opens; and this repo's earlier page
+(static/, retired) at /classic/. This module is only the JSON API (the local preview serves the pages the same way).
+For the classic page it builds every payload with the same model.py code as the local server, over
+`github.GitHubFolder` instead of a directory; for Paperwing's screens (paperwing_ui.py) it serves the stories, each
+film's versions and any one version, and saves every change as the film's next version (POST /api/ui/save); their
+generate and export calls are refused for now. What differs:
 
   frames   no ffmpeg: the page shows the clip itself at 0/35/65/97 % (<video> elements seeked in the browser).
   edits    a PATCH or clear is one commit to generated-assets/<folder>/ (project.json, project.json.bak, studio.json).
@@ -74,6 +75,7 @@ from .. import gcs as G
 from .. import store as S
 from . import review as R
 from .bucket import BucketFolder, key_of, parse_key
+from .paperwing_ui import BadSave, PaperwingUI
 from .github import (
     RAW,
     SHA,
@@ -120,8 +122,8 @@ UI_DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # the clips has it; Make clips is stage 04; All the way is Auto Produce as it is. Sent as the workflow's `stages`
 # input (manifest.stages_from_env); "all" sends nothing, so the run is exactly Paperwing's.
 RUN_KINDS = {"pictures": ("storyboard", "voices", "sheets", "keyframes", "music"), "clips": ("videos",), "all": None}
-UI_READ_ONLY = ("These screens are read-only here: generating, saving and exporting from them come in a later "
-                "update. The studio at /studio/ reviews, edits and runs the films.")
+UI_READ_ONLY = ("Generating and exporting from these screens come in a later update (your changes are saved). "
+                "Until then a film is made by its manifest's run: Run on /classic/, or the Generate assets workflow.")
 
 
 def _absolute(url: str | None) -> str | None:
@@ -427,7 +429,7 @@ class HostedApp:
             films = [x["file"] for x in f.films(p)]
             return {"where": "bucket", "area": f.area, "film": f.film, "version": f.version, "saved": rec.get("saved"),
                     "by": rec.get("by"), "what": rec.get("what"), "verdict": rec.get("verdict"),
-                    "historyUrl": f"/studio/#/film/{urllib.parse.quote(f.key)}/versions",
+                    "historyUrl": f"/paperwing/#versions={urllib.parse.quote(f.key)}",
                     "films": [{"name": n, "url": f.download_url(n)} for n in films]}
         return {"where": "branch", "branch": self.s.branch, "folder": f.key, "commit": commit,
                 "historyUrl": f"/classic/#/{urllib.parse.quote(f.key)}", "films": []}
@@ -888,15 +890,15 @@ class HostedHandler(BaseHTTPRequestHandler):
         return f"{COOKIE}={value}; Path=/; Max-Age={max_age}; HttpOnly; SameSite=Strict{secure}"
 
     def _page(self, parts):
-        """The local preview's pages, laid out as on Vercel (paperwing/ui/dist, once built): the studio at /studio/,
-        which / opens, Paperwing's screens at /paperwing/, and the classic page at /classic/ (and at / when nothing is
-        built)."""
+        """The local preview's pages, laid out as on Vercel (paperwing/ui/dist, once built): Paperwing's screens at
+        /paperwing/, which / opens (and /studio/, the retired studio), and the classic page at /classic/ (and at / when
+        nothing is built)."""
         if parts[:1] == ["classic"]:
             if parts == ["classic"] and not urllib.parse.urlsplit(self.path).path.endswith("/"):
                 return self._send(302, b"", "text/plain", {"Location": "/classic/"})
             return self._static(parts[1:])
-        if not parts and os.path.isfile(os.path.join(UI_DIST, "studio", "index.html")):
-            return self._send(302, b"", "text/plain", {"Location": "/studio/"})
+        if parts in ([], ["studio"]) and os.path.isfile(os.path.join(UI_DIST, "paperwing", "index.html")):
+            return self._send(302, b"", "text/plain", {"Location": "/paperwing/"})
         if not os.path.isdir(UI_DIST) or not parts:
             return self._static(parts)
         name = "/".join(parts)
@@ -939,6 +941,12 @@ class HostedHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             return None
 
+    def _ui(self, fn):
+        try:
+            return self._json(200, fn())
+        except BadSave as e:
+            return self._error(e.status, e.message, **e.extra)
+
     # ------------------------------------------------------------------ GET
     def do_HEAD(self):
         self.do_GET()
@@ -971,7 +979,15 @@ class HostedHandler(BaseHTTPRequestHandler):
         if parts == ["state"]:
             return self._json(200, app.state(role))
         if parts == ["ui", "projects"]:
+            if app.uses_bucket:  # Paperwing's screens over the bucket (paperwing_ui.py)
+                return self._ui(lambda: PaperwingUI(app).stories(role))
             return self._json(200, app.ui_projects())
+        if parts == ["ui", "versions"] and app.uses_bucket:
+            return self._ui(lambda: PaperwingUI(app).versions((q.get("key") or [""])[0]))
+        if parts == ["ui", "project"] and app.uses_bucket:
+            v = (q.get("version") or [""])[0]
+            return self._ui(lambda: PaperwingUI(app).project((q.get("key") or [""])[0], int(v) if v.isdigit() else None,
+                                                             role))
         if parts == ["library"]:
             return self._json(200, app.library(role))
         if len(parts) == 3 and parts[0] == "projects" and parts[2] in ("takes", "masters"):
@@ -1084,6 +1100,8 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._guard(self._login)
         if parts == ["api", "logout"]:
             return self._json(200, {"ok": True}, {"Set-Cookie": self._cookie("", 0)})
+        if parts == ["api", "ui", "save"] and self.A.uses_bucket:  # Paperwing's screens save (paperwing_ui.py)
+            return self._guard(lambda: self._ui(lambda: PaperwingUI(self.A).save(self._body(), self._role())))
         if parts[:2] in (["api", "pipeline"], ["api", "archive"], ["api", "export"]):  # Paperwing's own screens
             return self._error(403, UI_READ_ONLY)
         if len(parts) != 4 or parts[:2] != ["api", "projects"]:

@@ -1,7 +1,12 @@
-# The studio (`/studio/`)
+# The studio (`/studio/`, retired)
+
+**Retired on 2026-12-06.** The site is Paperwing's own screens again (`/paperwing/`, which `/` and `/studio/` open):
+every change saved to Google Cloud as a version, and a versions page per story (ARCHITECTURE.md section 8, "Paperwing's
+own screens: the site"). This studio is kept in `paperwing/ui/studio` (`npm run build:studio`, `npm run dev:studio`)
+and its API stays; what follows describes it as it was.
 
 How to take a film from a story to a published film in the hosted studio, https://paperwing-studio.vercel.app/ (the
-site opens `/studio/`).
+site opened `/studio/`).
 It is Paperwing's pipeline, unchanged, with an animation studio's reviews around it: you look at the pictures before
 paying for clips, approve each scene's take, and publish one version as the **Golden Master**. ARCHITECTURE.md
 section 8 ("The studio", "Reviews, takes and the Golden Master") says how it works.

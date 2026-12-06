@@ -1,12 +1,14 @@
-// The plugin both builds share (vite.config.ts: Paperwing Studio's own screens at /; vite.studio.config.ts: the
-// studio at /studio/). Two things differ from upstream, both here and in overrides/, so upstream/ can be re-synced as
-// it is:
-//   1. A few modules are swapped: where projects come from, IndexedDB project storage, Google Drive sign-in; and
-//      the rail's Google Drive panel is replaced by overrides/StoragePanel.tsx (storyvid saves every version itself).
-//   2. A few strings are patched: Eric Carle's name and the caterpillar pilot stay out of anything public
-//      (CLAUDE.md). Each patch must match exactly once (or the stated number of times), so an upstream change that
-//      moves the text stops the build instead of shipping it; the built files are then searched for the names.
-import fs from 'node:fs';
+// The plugin both builds share (vite.config.ts: Paperwing Studio's own screens, the site at /paperwing/;
+// vite.studio.config.ts: the earlier unified studio, retired). What differs from upstream is here and in overrides/,
+// so upstream/ can be re-synced as it is:
+//   1. A few modules are swapped: where projects come from (Google Cloud, through the site's API), project storage
+//      (every change autosaved to Google Cloud as a version), Google Drive sign-in (off).
+//   2. A few screens are patched: the rail's Google Drive panel becomes the Google Cloud panel
+//      (overrides/StoragePanel.tsx); the Library is one list of every story, and opening a story goes to its versions
+//      page (overrides/VersionsPage.tsx) first; a banner over the pipeline says when what is on screen is read-only.
+//      Each patch must match exactly once (or the stated number of times), so an upstream change that moves the text
+//      stops the build instead of shipping something half-patched.
+// The site is private (middleware.ts): Paperwing's pilots, the caterpillar included, and its prompts stay in it.
 import path from 'node:path';
 import type { Plugin } from 'vite';
 
@@ -22,26 +24,111 @@ const OVERRIDES: Record<string, string> = {
 
 type Patch = { find: string; replace: string; times?: number };
 const PATCHES: Record<string, Patch[]> = {
+  // One list of every story (Paperwing's pilots first, then the studio's other films), no "Custom Stories" section and
+  // so no Delete: films are never deleted (CLAUDE.md). A story's card opens its versions page; the hero's "Open Active
+  // Pipeline" still opens the pipeline straight away (onOpenActive).
   'src/components/PilotGallery.tsx': [
     {
-      find: 'Inspired by Eric Carle’s <span className="italic text-[#18181B]">The Very Hungry Caterpillar</span>, this',
-      replace: 'In a hand-painted tissue-paper collage style, this',
+      find: '  onOpenProject: (projectId: string) => void;\n',
+      replace: '  onOpenProject: (projectId: string) => void;\n  onOpenActive?: (projectId: string) => void;\n',
+    },
+    { find: '  onOpenProject,\n  onOpenScreening,\n', replace: '  onOpenProject,\n  onOpenActive,\n  onOpenScreening,\n' },
+    {
+      find: '  const pilots = projects.filter((p) => p.isPilot);\n  const customProjects = projects.filter((p) => !p.isPilot);',
+      replace: '  const pilots = projects;\n  const customProjects: StoryProject[] = [];',
     },
     {
-      find: 'alt="The Very Hungry Caterpillar hand-painted tissue-paper collage reference illustration"',
-      replace: 'alt="Hand-painted tissue-paper collage illustration"',
+      find: 'onClick={() => onOpenProject(activeProjectId || pilots[0]?.id)}',
+      replace: 'onClick={() => (onOpenActive ?? onOpenProject)(activeProjectId || pilots[0]?.id)}',
+    },
+    { find: 'Four curated English and Chinese stories', replace: 'Curated English and Chinese stories' },
+    { find: '>4 pilot suites ready<', replace: '>{pilots.length} story suites ready<' },
+    {
+      find: '<span className="font-mono">Pilot 0{idx + 1}</span>',
+      replace: "<span className=\"font-mono\">{pilot.isPilot ? 'Pilot' : 'Story'} {String(idx + 1).padStart(2, '0')}</span>",
+    },
+    {
+      find: 'src={pilot.coverImage}',
+      replace: 'src={pilot.coverImage || pilot.scenes.find((s) => s.keyframeImage)?.keyframeImage || pilot.referenceSheetImage}',
     },
   ],
-  'src/components/StageKeyframes.tsx': [
-    { find: 'consistent 16:9 Eric Carle tissue-paper illustrations', replace: 'consistent 16:9 hand-painted tissue-paper illustrations' },
+  // The versions page between the Library and the pipeline, the banner over the pipeline, and the Storage panel's
+  // Versions button and #versions=<key> addresses (overrides/VersionsPage.tsx, overrides/nav.ts).
+  'src/App.tsx': [
+    {
+      find: "import { createInitialPilotProjects } from './data/pilotStories';",
+      replace:
+        "import { createInitialPilotProjects } from './data/pilotStories';\n" +
+        "import { VersionBanner, VersionsPage, setHashKey, useStoryvidNav } from '../../overrides/VersionsPage';",
+    },
+    {
+      find: "  const [activeView, setActiveView] = useState<'gallery' | 'workspace'>('gallery');",
+      replace:
+        "  const [activeView, setActiveView] = useState<'gallery' | 'workspace'>('gallery');\n" +
+        '  const [versionsFor, setVersionsFor] = useState<string | null>(null);',
+    },
+    {
+      find: '  return (\n    <div className="min-h-screen bg-[#FAFAF8] text-[#18181B] flex flex-col">',
+      replace: `  const showVersionsPage = (projectId: string) => {
+    setVersionsFor(projectId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const closeVersionsPage = () => {
+    setVersionsFor(null);
+    setHashKey(null);
+  };
+  const replaceProject = (loaded: StoryProject) => {
+    setProjects((prev) => prev.map((p) => (p.id === loaded.id ? loaded : p)));
+  };
+  useStoryvidNav(projects, showVersionsPage);
+  const versionsProject = versionsFor ? projects.find((p) => p.id === versionsFor) : undefined;
+
+  return (
+    <div className="min-h-screen bg-[#FAFAF8] text-[#18181B] flex flex-col">`,
+    },
+    { find: '        activeView={activeView}\n', replace: "        activeView={versionsProject ? 'gallery' : activeView}\n" },
+    {
+      find: "        onSelectGallery={() => setActiveView('gallery')}\n        onSelectStage={(stage) => {\n",
+      replace:
+        "        onSelectGallery={() => {\n          closeVersionsPage();\n          setActiveView('gallery');\n        }}\n" +
+        '        onSelectStage={(stage) => {\n          closeVersionsPage();\n',
+    },
+    {
+      find: "      {activeView === 'gallery' ? (\n        <PilotGallery",
+      replace: `      {versionsProject ? (
+        <VersionsPage
+          project={versionsProject}
+          onBack={() => {
+            closeVersionsPage();
+            setActiveView('gallery');
+          }}
+          onOpen={(loaded, stage) => {
+            replaceProject(loaded);
+            closeVersionsPage();
+            handleOpenProject(loaded.id, stage ?? 'story');
+          }}
+        />
+      ) : activeView === 'gallery' ? (
+        <PilotGallery`,
+    },
+    {
+      find: "          onOpenProject={(id) => handleOpenProject(id, 'story')}\n",
+      replace: "          onOpenProject={(id) => showVersionsPage(id)}\n          onOpenActive={(id) => handleOpenProject(id, 'story')}\n",
+    },
+    {
+      find: "            {activeStage === 'auto' && (",
+      replace:
+        '            <VersionBanner\n              project={activeProject}\n              onReplace={replaceProject}\n' +
+        '              onShowVersions={() => showVersionsPage(activeProject.id)}\n            />\n\n' +
+        "            {activeStage === 'auto' && (",
+    },
   ],
-  'src/components/StageStyleBible.tsx': [
-    { find: 'its own Eric Carle tissue-paper reference sheet', replace: 'its own hand-painted tissue-paper reference sheet' },
-    { find: 'Eric Carle Collage Craft', replace: 'Tissue-Paper Collage Craft' },
-  ],
-  // Drive is off on this site (overrides/googleAuth.ts): storyvid saves every run and edit as a version of the film
-  // (docs/STORAGE.md). The rail's Google Drive panel (folder, sign-in, Sync, Browse, Reset pilot template) is replaced
-  // by the Storage panel; the upstream block stays in the file but never renders.
+  // Tailwind generates only the classes it finds in the files it scans: add overrides/ (the Google Cloud panel, the
+  // versions page), which is outside upstream's tree.
+  'src/index.css': [{ find: '@import "tailwindcss";', replace: '@import "tailwindcss";\n@source "../../overrides";' }],
+  // Drive is off on this site (overrides/googleAuth.ts): every change is saved to Google Cloud as a version of the
+  // film (overrides/projectStorage.ts, docs/STORAGE.md). The rail's Google Drive panel (folder, sign-in, Sync, Browse,
+  // Reset pilot template) is replaced by the Google Cloud panel; the upstream block stays in the file but never renders.
   'src/components/PipelineRail.tsx': [
     {
       find: "import { GoogleSignInButton } from './GoogleSignInButton';",
@@ -57,32 +144,17 @@ const PATCHES: Record<string, Patch[]> = {
   'src/components/StageScreeningRoom.tsx': [
     {
       find: 'and stage `.mp4` or `.webm` masters for Google Drive Sync.',
-      replace: 'and render `.mp4` or `.webm` masters in your browser to download. The film the pipeline rendered is in the Storage panel.',
+      replace: 'and render `.mp4` or `.webm` masters in your browser to download. The film the pipeline rendered is in the Google Cloud panel.',
     },
     { find: 'Stage Film for Drive (.{exportFormat})', replace: 'Render Film (.{exportFormat})' },
     { find: 'Cancel Staging ({exportPercent}%)', replace: 'Cancel Render ({exportPercent}%)' },
     { find: 'setExportLabel(`Staging ${fileName} for Google Drive sync (06_renders/)...`);', replace: 'setExportLabel(`Finishing ${fileName}...`);' },
     {
       find: '`Staged 06_renders/${fileName} (${(blob.size / (1024 * 1024)).toFixed(1)} MB) — click Sync in the left rail to upload to Google Drive.`',
-      replace: '`Rendered ${fileName} (${(blob.size / (1024 * 1024)).toFixed(1)} MB) in this browser: Download saves a copy. It is not stored; the film the pipeline rendered is in the Storage panel.`',
+      replace: '`Rendered ${fileName} (${(blob.size / (1024 * 1024)).toFixed(1)} MB) in this browser: Download saves a copy. It is not stored; the film the pipeline rendered is in the Google Cloud panel.`',
     },
   ],
-  'src/App.tsx': [{ find: "'pilot-caterpillar'", replace: "''", times: 2 }],
-  'src/utils/audioLocales.ts': [
-    { find: "project.id === 'pilot-caterpillar' || project.slug === 'very-hungry-caterpillar'", replace: 'false' },
-    { find: "{ series: 'fables', project: 'very-hungry-caterpillar', autoSave: false }", replace: 'null' },
-  ],
 };
-
-const HTML_PATCHES: Patch[] = [
-  {
-    find: 'in the hand-painted tissue-paper collage style of The Very Hungry Caterpillar,',
-    replace: 'in a hand-painted tissue-paper collage style,',
-  },
-  { find: "in Eric Carle's hand-painted tissue-paper collage style.", replace: 'in a hand-painted tissue-paper collage style.' },
-];
-
-const FORBIDDEN = /eric\s*carle|caterpillar/i;
 
 function applyPatches(text: string, patches: Patch[], where: string): string {
   for (const p of patches) {
@@ -101,8 +173,8 @@ function rel(id: string): string | null {
   return r.startsWith('..') ? null : r;
 }
 
-// extraOverrides: more modules to swap (the studio swaps apiClient.ts); html: patch upstream's index.html (only the
-// build of Paperwing's own screens has it).
+// extraOverrides: more modules to swap (the studio swaps apiClient.ts). html is no longer used (upstream's index.html
+// is served as it is).
 export function paperwingHosted(opts: { extraOverrides?: Record<string, string>; html?: boolean } = {}): Plugin {
   const overrides = { ...OVERRIDES, ...(opts.extraOverrides ?? {}) };
   return {
@@ -120,22 +192,6 @@ export function paperwingHosted(opts: { extraOverrides?: Record<string, string>;
     transform(code, id) {
       const r = rel(id);
       return r && PATCHES[r] ? { code: applyPatches(code, PATCHES[r], r), map: null } : null;
-    },
-    transformIndexHtml(html) {
-      return opts.html === false ? html : applyPatches(html, HTML_PATCHES, 'index.html');
-    },
-    writeBundle(options) {
-      const out = options.dir!;
-      const hits: string[] = [];
-      const walk = (d: string) => {
-        for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-          const p = path.join(d, e.name);
-          if (e.isDirectory()) walk(p);
-          else if (FORBIDDEN.test(e.name) || (/\.(html|js|css|json|txt|map)$/.test(e.name) && FORBIDDEN.test(fs.readFileSync(p, 'utf8')))) hits.push(path.relative(out, p));
-        }
-      };
-      walk(out);
-      if (hits.length) throw new Error(`paperwing/ui: Eric Carle or the caterpillar is in the built files: ${hits.join(', ')}`);
     },
   };
 }

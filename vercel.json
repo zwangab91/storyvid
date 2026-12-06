@@ -13,7 +13,7 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "/studio/",
+      "destination": "/paperwing/",
       "permanent": false
     },
     {
@@ -22,13 +22,18 @@
       "permanent": false
     },
     {
-      "source": "/classic",
-      "destination": "/classic/",
+      "source": "/studio",
+      "destination": "/paperwing/",
       "permanent": false
     },
     {
-      "source": "/studio",
-      "destination": "/studio/",
+      "source": "/studio/",
+      "destination": "/paperwing/",
+      "permanent": false
+    },
+    {
+      "source": "/classic",
+      "destination": "/classic/",
       "permanent": false
     }
   ],

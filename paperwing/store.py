@@ -450,7 +450,8 @@ class Store:
                 "parent": ref_text(p["area"], p["film"], p["version"]) if p else "",
                 "commit": (rec.get("commit") or "")[:12], "link": rec.get("link") or "",
                 "verdict": rec.get("verdict") or "", "note": (rec.get("note") or "")[:META_TEXT],
-                "restoredFrom": rec.get("restoredFrom") or ""}
+                "restoredFrom": rec.get("restoredFrom") or "", "label": (rec.get("label") or "")[:META_TEXT],
+                "session": (rec.get("session") or "")[:40]}
         return {k: v for k, v in meta.items() if v not in ("", None)}
 
     def push(self, root: str, area: str, film: str, by: str | None = None, what: str | None = None,
