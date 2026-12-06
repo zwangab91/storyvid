@@ -32,7 +32,7 @@ function show(html: string): HTMLElement {
 
 function stop(message: string): never {
   show(`<h1 style="font:600 22px Georgia,serif;margin:0 0 12px">Paperwing Studio</h1>
-    <p style="margin:0 0 16px"></p><a href="/classic/" style="color:#D93A2B">Open the classic studio</a>`)
+    <p style="margin:0 0 16px"></p><a href="/studio/" style="color:#D93A2B">Open the studio</a>`)
     .querySelector('p')!.textContent = message;
   throw new Error(message);
 }

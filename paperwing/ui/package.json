@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Paperwing Studio's screens (upstream/) built for the hosted studio; see vite.config.ts",
   "scripts": {
-    "build": "vite build && vite build -c vite.studio.config.ts",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && vite build && vite build -c vite.studio.config.ts",
     "dev": "vite",
     "dev:studio": "vite -c vite.studio.config.ts"
   },

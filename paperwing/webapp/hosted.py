@@ -5,9 +5,10 @@
     python -m paperwing studio --github [--port N]   the same app served locally with the page, for trying it out
                                                      (also: python -m paperwing.webapp.hosted [--port N])
 
-Vercel serves the pages itself (vercel.json, scripts/build_site.sh): Paperwing Studio's own screens, built from
-paperwing/ui, at the site root, and this studio's page (static/) at /classic/. This module is only the JSON API (the
-local preview serves both pages the same way). For the classic page it builds every payload with the same model.py
+Vercel serves the pages itself (vercel.json, scripts/build_site.sh): the studio (paperwing/ui/studio, docs/STUDIO.md)
+at /studio/, which the site root opens; Paperwing Studio's own screens, built from paperwing/ui, at /paperwing/; and
+this repo's earlier page (static/, retired in favour of the studio) at /classic/. This module is only the JSON API (the
+local preview serves the pages the same way). For the classic page it builds every payload with the same model.py
 code as the local server, over `github.GitHubFolder` instead of a directory; for Paperwing's screens it serves the
 projects themselves (GET /api/ui/projects) and, for now, refuses their generate/save/export calls. What differs:
 
@@ -119,8 +120,8 @@ UI_DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # the clips has it; Make clips is stage 04; All the way is Auto Produce as it is. Sent as the workflow's `stages`
 # input (manifest.stages_from_env); "all" sends nothing, so the run is exactly Paperwing's.
 RUN_KINDS = {"pictures": ("storyboard", "voices", "sheets", "keyframes", "music"), "clips": ("videos",), "all": None}
-UI_READ_ONLY = ("These screens are read-only for now: generating, saving and exporting from them come in the next "
-                "update. The classic studio at /classic/ can edit and run.")
+UI_READ_ONLY = ("These screens are read-only here: generating, saving and exporting from them come in a later "
+                "update. The studio at /studio/ reviews, edits and runs the films.")
 
 
 def _absolute(url: str | None) -> str | None:
@@ -426,7 +427,7 @@ class HostedApp:
             films = [x["file"] for x in f.films(p)]
             return {"where": "bucket", "area": f.area, "film": f.film, "version": f.version, "saved": rec.get("saved"),
                     "by": rec.get("by"), "what": rec.get("what"), "verdict": rec.get("verdict"),
-                    "historyUrl": f"/classic/#/{urllib.parse.quote(f.key)}/history",
+                    "historyUrl": f"/studio/#/film/{urllib.parse.quote(f.key)}/versions",
                     "films": [{"name": n, "url": f.download_url(n)} for n in films]}
         return {"where": "branch", "branch": self.s.branch, "folder": f.key, "commit": commit,
                 "historyUrl": f"/classic/#/{urllib.parse.quote(f.key)}", "films": []}
@@ -516,10 +517,11 @@ class HostedApp:
         target = m["name"]
         tf = f if target == f.key else self.folder(target)
         project = tf.load() if tf else None
-        full = None
+        full, exports = None, True
         try:  # the figure the workflow's dry run prints (manifest.run's own estimate)
             from .. import manifest as M
             mj = M.load(os.path.join(REPO, m["path"]))
+            exports = mj.get("export", True) is not False
             est_project = project if project is not None else M.new_project(mj)
             mode = M.run_mode(mj, est_project)
             full = M.estimate(est_project, mode, mj.get("_dub") or ())
@@ -538,6 +540,12 @@ class HostedApp:
             est = J.estimate_run(project, d, list(stages or J.STAGE_ORDER), mode)
             scenes = project.get("scenes") or []
             clips = [sum(1 for s in scenes if s.get("videoClipUrl")), len(scenes)]
+            if exports and scenes and clips[0] == clips[1] and d["film"]["state"] != "fresh":
+                # manifest.run renders the film whenever every scene has a clip: after a take is swapped or the words
+                # change, a run with nothing to pay for still has this to do
+                est = {**est, "items": [i for i in est["items"] if not i.startswith("nothing to make")]
+                       + [("the film rendered from its clips (no paid calls)" if d["film"]["state"] == "missing"
+                           else "the film rendered again from its clips (no paid calls)")]}
         budget = m.get("budget_usd")
         active = self.active_run(target, fresh=True)
         return {"manifest": m, "target": target, "continues": target == f.key, "targetExists": tf is not None,
@@ -880,15 +888,18 @@ class HostedHandler(BaseHTTPRequestHandler):
         return f"{COOKIE}={value}; Path=/; Max-Age={max_age}; HttpOnly; SameSite=Strict{secure}"
 
     def _page(self, parts):
-        """The local preview's pages, laid out as on Vercel: Paperwing's screens (paperwing/ui/dist, once built) at /,
-        the classic page at /classic/ (and at / when the screens are not built)."""
+        """The local preview's pages, laid out as on Vercel (paperwing/ui/dist, once built): the studio at /studio/,
+        which / opens, Paperwing's screens at /paperwing/, and the classic page at /classic/ (and at / when nothing is
+        built)."""
         if parts[:1] == ["classic"]:
             if parts == ["classic"] and not urllib.parse.urlsplit(self.path).path.endswith("/"):
                 return self._send(302, b"", "text/plain", {"Location": "/classic/"})
             return self._static(parts[1:])
-        if not os.path.isfile(os.path.join(UI_DIST, "index.html")):
+        if not parts and os.path.isfile(os.path.join(UI_DIST, "studio", "index.html")):
+            return self._send(302, b"", "text/plain", {"Location": "/studio/"})
+        if not os.path.isdir(UI_DIST) or not parts:
             return self._static(parts)
-        name = "/".join(parts) or "index.html"
+        name = "/".join(parts)
         path = os.path.realpath(os.path.join(UI_DIST, name))
         if not re.fullmatch(r"[A-Za-z0-9_./-]+", name) or not path.startswith(os.path.realpath(UI_DIST) + os.sep):
             return self._error(404, "not found")

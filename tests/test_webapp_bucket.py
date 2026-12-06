@@ -125,7 +125,7 @@ def test_films_and_experiments_are_listed_and_media_comes_from_signed_links(stud
     assert signed(ui["projects"][0]["scenes"][0]["keyframeImage"], f"films/{KEY}/media/kf-1.")
     sto = ui["projects"][0]["storyvidStorage"]  # the Storage panel that replaces Paperwing's Drive panel
     assert sto["where"] == "bucket" and sto["area"] == "films" and sto["film"] == KEY and sto["version"] == 1
-    assert sto["historyUrl"] == f"/classic/#/{KEY}/history" and sto["what"]
+    assert sto["historyUrl"] == f"/studio/#/film/{KEY}/versions" and sto["what"]
     assert [x["name"] for x in sto["films"]][:2] == ["fake-story.mp4", "fake-story.webm"]  # the story's own film first
     assert "response-content-disposition=attachment" in sto["films"][0]["url"]
 
@@ -424,3 +424,20 @@ def test_once_a_film_has_clips_a_scene_without_one_waits_for_the_run_not_for_you
                                                        "scenes": 3}
     stills = {k: {"keyframe": v["keyframe"], "clip": None} for k, v in current.items()}  # before any clip: yours to look at
     assert R.review_counts(project, stills, revs) == {"waiting": 2, "retake": 1, "approved": 0, "missing": 0, "scenes": 3}
+
+
+def test_a_run_with_nothing_to_pay_for_still_renders_a_stale_film(studio, bucket, monkeypatch):
+    """manifest.run renders the film whenever every scene has a clip, so after the words change (or a take is
+    swapped) the studio's Run has a free render to offer instead of "nothing to make"."""
+    from paperwing.webapp import model
+    h = studio(GITHUB_TOKEN="tok")
+    code, plan = h["json"]("POST", f"/api/projects/{KEY}/plan", {"kind": "clips"})
+    assert code == 200 and plan["clips"] == [2, 2] and plan["estimate"]["items"][0].startswith("nothing to make")
+    h["login"]()
+    monkeypatch.setattr(model, "TOLERANCE", 0.0)  # the fixture's render and the edit land within the same second
+    code, d = h["json"]("PATCH", f"/api/projects/{KEY}", {"changes": [
+        {"target": "scene", "id": S1, "field": "narrationText", "value": "A new first line."}]})
+    assert code == 200 and d["derived"]["film"]["state"] == "outdated"
+    code, plan = h["json"]("POST", f"/api/projects/{KEY}/plan", {"kind": "clips"})
+    assert plan["estimate"]["items"][-1] == "the film rendered again from its clips (no paid calls)"
+    assert not any(i.startswith("nothing to make") for i in plan["estimate"]["items"])

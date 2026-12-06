@@ -389,6 +389,10 @@
     if (HOSTED()) {
       const a = AUTH();
       const bits = [];
+      if (a.storage === 'bucket') {  // retired: the studio (/studio/, docs/STUDIO.md) does all of this for the bucket's films
+        const to = S.key ? `/studio/#/film/${encodeURIComponent(S.key)}` : '/studio/';
+        bits.push(`<b>This page is retired.</b> The studio reviews, edits, runs and publishes the films: <a href="${to}">open this film in the studio</a>.`);
+      }
       if (jobRunning()) bits.push(`<b>${esc(S.job.label)}</b> is ${S.job.queued ? 'queued' : 'running'} in GitHub Actions. Edits to this folder wait until it has saved; the log is at the bottom of the page.`);
       else if (READONLY) bits.push(`<b>Read-only.</b> ${esc(a.reason || '')} ${a.editConfigured && a.role !== 'edit' ? authButtons() : ''}`);
       const days = a.tokenExpiresAt ? Math.floor((a.tokenExpiresAt - Date.now()) / 86400000) : null;

@@ -535,11 +535,14 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
   - The function's import path needs none of them: `measure.py` imports numpy inside the one function that decodes
     audio, and `model.py` falls back to its own copies of cinema's duration rules when skia is missing.
   - Vercel builds and serves the pages itself (`scripts/build_site.sh`, run by `vercel.json`): Paperwing's screens
-    (below) at `/`, the studio (below) at `/studio/`, and this app's page, `paperwing/webapp/static`, at `/classic/`.
+    (below) at `/paperwing/`, the studio (below) at `/studio/`, which `/` opens (a temporary redirect), and this app's
+    earlier page, `paperwing/webapp/static`, at `/classic/` (retired: over the bucket its banner sends each film to
+    the studio).
     `/api/*` and `/classic/api/*` go to the function. `paperwing/ui/**` (with its `node_modules`) is left out of the
     function's bundle.
 - **Trying it locally.** `python -m paperwing studio --github` serves the hosted app locally, laid out as on Vercel
-  (Paperwing's screens at `/` and the studio at `/studio/` once `paperwing/ui` is built, else the classic page), with
+  (the studio at `/studio/`, which `/` opens, and Paperwing's screens at `/paperwing/` once `paperwing/ui` is built,
+  else the classic page), with
   the headers from `vercel.json`.
 - **Tests.** `tests/test_webapp_hosted.py` runs offline against a fake GitHub (a `requests` session stand-in). It
   covers the folder list and reads, the media URL rules, staleness from commit history, edit commits and the conflict
@@ -547,8 +550,7 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
   projects for Paperwing's screens and their read-only refusals, and the page layout. It also checks that the function
   imports with the heavy packages blocked, and the `vercel.json` layout.
 
-**Paperwing's own screens (`paperwing/ui`; hosted at `/`).** The hosted site's front page is Paperwing Studio's React
-app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), showing the
+**Paperwing's own screens (`paperwing/ui`; hosted at `/paperwing/`).** Paperwing Studio's React app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), showing the
 production projects on `generated-assets` instead of Paperwing's bundled pilots. It is milestone 1 of "Option A"
 (Paperwing's screens over this backend): read-only. Milestone 2 adds scene-level fixes that call Gemini from the
 function under each film's budget.
@@ -580,7 +582,8 @@ function under each film's budget.
   `archiveRef = storyvid/<folder>`: should Drive ever be turned on here, it could not overwrite AI Studio's archives.
   Nothing in the Python pipeline touches Drive; its outputs go to `generated-assets` (the bucket, once it is on).
 - Their generate, save and export calls (`POST /api/pipeline/*`, `/api/archive/*`, `/api/export/*`) answer 403 with a
-  note pointing to `/classic/`; the archive lists answer empty.
+  note pointing to the studio; the archive lists answer empty. The Storage panel's History link opens the film's
+  Versions in the studio.
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
   `http://127.0.0.1:8765`, i.e. `python -m paperwing studio --github`).
 

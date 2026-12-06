@@ -157,7 +157,7 @@ export default function RunDialog({
               }
             }}
           >
-            {nothing ? 'Nothing to make' : `Start · ~${money(est)}`}
+            {nothing ? 'Nothing to make' : est === 0 ? 'Start · no paid calls' : `Start · ~${money(est)}`}
           </Button>
         </div>
       </div>

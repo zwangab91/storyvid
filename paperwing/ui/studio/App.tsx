@@ -183,10 +183,10 @@ function Shell({
       <main>{children}</main>
       <footer className="mx-auto max-w-[1400px] px-4 py-10 text-xs text-[#57534E] sm:px-8">
         Paperwing's pipeline, unchanged, with a studio's reviews around it. Paperwing's own screens are at{' '}
-        <a className="underline" href="/">
-          /
+        <a className="underline" href="/paperwing/">
+          /paperwing/
         </a>
-        ; the classic page at{' '}
+        ; the retired classic page at{' '}
         <a className="underline" href="/classic/">
           /classic/
         </a>

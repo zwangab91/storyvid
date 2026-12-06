@@ -750,22 +750,23 @@ def test_local_preview_serves_the_pages_with_the_site_headers(hosted, monkeypatc
     assert h["call"]("GET", "/classic/static/app.js")[0] == 200
     assert h["call"]("GET", "/classic")[1]["Location"] == "/classic/"
     assert h["json"]("GET", "/classic/api/state")[1]["mode"] == "hosted"
-    # Paperwing's screens at / once paperwing/ui is built; until then the classic page
+    # once paperwing/ui is built: the studio at /studio/, which / opens, and Paperwing's screens at /paperwing/;
+    # until then the classic page
     monkeypatch.setattr(H, "UI_DIST", str(tmp_path / "missing"))
     assert b'id="lbVid"' in h["call"]("GET", "/")[2] and h["call"]("GET", "/static/app.js")[0] == 200
-    (tmp_path / "assets").mkdir()
-    (tmp_path / "index.html").write_text("<div id=root></div>")
-    (tmp_path / "assets" / "index-abc.js").write_text("console.log(1)")
-    monkeypatch.setattr(H, "UI_DIST", str(tmp_path))
-    assert h["call"]("GET", "/")[2] == b"<div id=root></div>"
-    code, hd, raw = h["call"]("GET", "/assets/index-abc.js")
-    assert code == 200 and raw == b"console.log(1)" and hd["Content-Type"].startswith("text/javascript")
-    assert h["call"]("GET", "/assets/../../etc/passwd")[0] == 404 and h["call"]("GET", "/nope.js")[0] == 404
-    # the studio's own build at /studio/ (dist/studio), as on Vercel
+    (tmp_path / "paperwing" / "assets").mkdir(parents=True)
+    (tmp_path / "paperwing" / "index.html").write_text("<div id=root></div>")
+    (tmp_path / "paperwing" / "assets" / "index-abc.js").write_text("console.log(1)")
     (tmp_path / "studio").mkdir()
     (tmp_path / "studio" / "index.html").write_text("<div id=studio></div>")
+    monkeypatch.setattr(H, "UI_DIST", str(tmp_path))
+    assert h["call"]("GET", "/")[1]["Location"] == "/studio/"
     assert h["call"]("GET", "/studio")[1]["Location"] == "/studio/"
     assert h["call"]("GET", "/studio/")[2] == b"<div id=studio></div>"
+    assert h["call"]("GET", "/paperwing/")[2] == b"<div id=root></div>"
+    code, hd, raw = h["call"]("GET", "/paperwing/assets/index-abc.js")
+    assert code == 200 and raw == b"console.log(1)" and hd["Content-Type"].startswith("text/javascript")
+    assert h["call"]("GET", "/paperwing/assets/../../../etc/passwd")[0] == 404 and h["call"]("GET", "/nope.js")[0] == 404
 
 
 # ---------------------------------------------------------------------------------------------------------- packaging
@@ -802,6 +803,8 @@ print('ok')
     assert "paperwing/ui/**" in excluded  # its node_modules must stay out of the function's bundle
     dests = {r["source"]: r["destination"] for r in vc["rewrites"]}
     assert dests["/api/(.*)"] == dests["/classic/api/(.*)"] == "/api/studio?__p=$1"
+    moves = {r["source"]: (r["destination"], r["permanent"]) for r in vc["redirects"]}
+    assert moves["/"] == ("/studio/", False)  # the studio is the front door; not permanent, so it can change
     with open(os.path.join(ROOT, "scripts", "build_site.sh"), encoding="utf-8") as f:
         assert "paperwing/webapp/static/. dist/classic/" in f.read()
 

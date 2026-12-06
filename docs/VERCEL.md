@@ -5,9 +5,11 @@ without it, the project folders on the `generated-assets` branch). The site has 
 API:
 
 - **`/studio/`: the studio** (`paperwing/ui/studio`; docs/STUDIO.md): the Library, scenes with reviews and takes,
-  Run, versions and the Golden Master. Films in the bucket only.
-- **`/`: Paperwing Studio's own screens** (`paperwing/ui`), showing the newest run of each story. Read-only for now.
-- **`/classic/`: this repo's studio page** (`paperwing/webapp/static`). An edit is a commit to `generated-assets`
+  Run, versions and the Golden Master. Films in the bucket only. The site root `/` opens it (a temporary redirect).
+- **`/paperwing/`: Paperwing Studio's own screens** (`paperwing/ui`), showing the newest run of each story.
+  Read-only for now.
+- **`/classic/`: this repo's earlier studio page** (`paperwing/webapp/static`), retired in favour of the studio: over
+  the bucket it says so and links each film to the studio. It still works: an edit is a commit to `generated-assets`
   (in the bucket: the film's next version), and Run, Export and Dry run start the "Generate assets" workflow.
 
 The API is `api/studio.py`, `paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8
@@ -69,8 +71,9 @@ Create a new project in the team, separate from any other project there. Use the
 | Production Branch | `main` |
 
 `vercel.json` sets everything else:
-- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist` and the studio into
-  `dist/studio/`, and copies the classic page into `dist/classic/`.
+- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist/paperwing/` and the studio
+  into `dist/studio/`, and copies the classic page into `dist/classic/`.
+- redirects: `/` to `/studio/` (temporary), and `/studio`, `/paperwing`, `/classic` to their trailing-slash URLs.
 - the function `api/studio.py`: Python, 60 s maximum. Its bundle leaves out the media pipeline, `paperwing/ui`,
   tests and docs.
 - rewrites: `/api/*` and `/classic/api/*` go to the function, and `/classic/static/*` to the classic page's files.
@@ -100,11 +103,11 @@ changing a variable.
 
 ## After the deploy
 
-1. Open the production URL: Paperwing's gallery shows the stories. Open `/studio/` for the studio's Library, and
-   `/classic/` for the page with the "Read-only" banner.
+1. Open the production URL: it opens the studio's Library (`/studio/`). `/paperwing/` shows Paperwing's gallery,
+   and `/classic/` the retired page.
 2. Sign in with the studio password.
-3. In Auto Produce, press **Dry run**. It is free and makes no Gemini calls. The drawer at the bottom follows the
-   Actions run and links to it.
+3. A free check of the workflow: on `/classic/`, in Auto Produce, press **Dry run**. It makes no Gemini calls. The
+   drawer at the bottom follows the Actions run and links to it.
 4. A paid **Run** shows the manifest, the folder it saves to, the estimate, and the budget left (`budget_usd` minus
    what `spend.json` already records) before it starts. Report each film's cost from its `spend.json` as usual.
 
@@ -149,5 +152,6 @@ still need `GITHUB_TOKEN`.
   STUDIO_PASSWORD=… GITHUB_TOKEN=… python -m paperwing studio --github
   ```
 
-  Without the two variables it is read-only. It serves Paperwing's screens at `/` and the studio at `/studio/` once
-  they are built (`bash scripts/build_site.sh`), else the classic page; `/classic/` is always the classic page.
+  Without the two variables it is read-only. Once the pages are built (`bash scripts/build_site.sh`) it serves the
+  studio at `/studio/` (which `/` opens) and Paperwing's screens at `/paperwing/`; before that, the classic page at
+  `/`. `/classic/` is always the classic page.

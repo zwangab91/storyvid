@@ -1,6 +1,7 @@
 # The studio (`/studio/`)
 
-How to take a film from a story to a published film in the hosted studio, https://paperwing-studio.vercel.app/studio/.
+How to take a film from a story to a published film in the hosted studio, https://paperwing-studio.vercel.app/ (the
+site opens `/studio/`).
 It is Paperwing's pipeline, unchanged, with an animation studio's reviews around it: you look at the pictures before
 paying for clips, approve each scene's take, and publish one version as the **Golden Master**. ARCHITECTURE.md
 section 8 ("The studio", "Reviews, takes and the Golden Master") says how it works.
@@ -83,5 +84,7 @@ film. Each has a verdict (pass / unsure / fail) and a note, and **Promote** make
   Milestone 2 (CLAUDE.md, Next).
 - Adding, splitting or removing scenes, or changing the cast, is a new storyboard: change the manifest and Make
   pictures.
+- A free dry run of the workflow, and the films still only on the `generated-assets` branch (the hybrid pipeline's),
+  are on the retired classic page, `/classic/`. Paperwing's own screens are at `/paperwing/`.
 - Running it locally: `npm run dev:studio` in `paperwing/ui` (Vite, proxying `/api` to `PAPERWING_API`, default
   `http://127.0.0.1:8765`), against `python -m paperwing studio --github`.
