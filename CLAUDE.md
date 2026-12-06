@@ -72,7 +72,10 @@ a clip; if that fails, export locally with the command above.
   never merged into `main`. Ask before merging or force-pushing anything to `main`.
 - **Experiments vs films.** Runs that try a change to prompts, settings or code are
   experiments (`-f area=experiments`, with a note saying what changed); they start from the film's latest version and
-  reuse its files. A run makes one version, at its end. Unsaved changes in the studio (the film's draft, shown by
+  reuse its files. Parallel explorations (subagents in a `/goal` session) each get their own experiment id; to build on
+  one, start the next from it (`-f from=experiments/<id>`; an older film version: `-f from=films/<id>@N`). The
+  versions page draws them as branches. Promotion replaces the film with one experiment (no merge), so to combine two
+  directions, run a new experiment from the better one with the other's change. A run makes one version, at its end. Unsaved changes in the studio (the film's draft, shown by
   `store history`) are not in any version, so no run sees them: if a film has one, tell the owner before iterating. Record a verdict (`store mark`, or the studio's History view). Promote one into `films/` only when
   the owner says so ("promote it if it passes" counts). Never delete anything from the bucket.
 - **Stories must be free to use.** Public-domain tales only (Aesop, Grimm, Andersen, Perrault, Kipling's *Just So

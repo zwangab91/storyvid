@@ -180,3 +180,29 @@ def test_the_first_save_of_a_pilot_without_a_film_creates_the_film(studio, bucke
     ps = stories(js)
     assert ps[0]["storyvidFolder"] == film and ps[0]["storyvidStorage"]["where"] == "bucket"
     assert ps[0]["storyvidStorage"]["draft"] and ps[0]["scenes"][0]["narrationText"] == "A little egg on a leaf."
+
+
+def test_versions_show_branches_experiments_from_experiments_and_promotions(studio, bucket):
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    st = bucket["st"]
+    st.transfer("experiments", "tortoise-try", "experiments", "tortoise-try-b", by="t", new_only=True)  # a branch of it
+    st.transfer("experiments", "tortoise-try", "films", KEY, by="t")  # promoted: film version 2
+    code, v = js("GET", f"/api/ui/versions?key={KEY}")
+    assert code == 200, v
+    exps = {e["film"]: e for e in v["experiments"]}
+    assert exps["tortoise-try"]["from"] == {"area": "films", "film": KEY, "version": 1}
+    assert exps["tortoise-try"]["promotedAs"] == [{"version": 2, "from": exps["tortoise-try"]["version"]}]
+    assert exps["tortoise-try-b"]["from"]["area"] == "experiments"
+    assert exps["tortoise-try-b"]["from"]["film"] == "tortoise-try" and exps["tortoise-try-b"]["promotedAs"] == []
+    assert v["versions"][0]["parent"].startswith("experiments/tortoise-try@")
+    # a draft overtaken by a newer version and saved anyway records the version it started from
+    film = stories(js)[-1]
+    gen = film["storyvidStorage"]["draftGen"]
+    film["sourceText"] = "Mine."
+    gen = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "draftGen": gen, "project": film})[1]["draftGen"]
+    st.restore("films", KEY, 1, by="workflow")  # version 3
+    assert js("POST", "/api/ui/commit", {"key": KEY, "draftGen": gen, "force": True})[1]["version"] == 4
+    top = js("GET", f"/api/ui/versions?key={KEY}")[1]["versions"]
+    assert top[0]["basedOn"] == "2" and top[1]["restoredFrom"] == "1"

@@ -599,11 +599,25 @@ included, and its prompts appear as Paperwing has them.
   - A pilot with no film yet (the caterpillar as Paperwing ships it) becomes film `pw_<slug>` on its first change
     (`film_id_for`: `pw_very_hungry_caterpillar`): version 1 is the pilot as Paperwing ships it, the change its draft.
 - **The versions page** (`overrides/VersionsPage.tsx`; `GET /api/ui/versions?key=`, `GET /api/ui/project?key=&version=`):
-  the story's cover and **Continue Editing** (the draft) or **Open Latest Version**; the draft, if any, as an
-  "Unsaved changes" row (what changed, the version it is on, Discard, Save Version, Continue Editing); then every
-  version newest first (number, its name or who saved it, when, what changed, scenes and clips, spend so far, the run's
-  log); then the experiments started from the film (verdict, note, spend) with Open read-only and **Promote** (after a
-  confirm; `POST /api/projects/exp~<id>/promote`). A saved version opens read-only (the latest too while there is a
+  the story's cover and **Continue Editing** (the draft) or **Open Latest Version**, then the story as a tree, newest
+  first (`layout()`):
+  - **the film's line**: every version on one rail (number, its name or who saved it, when, what changed, scenes and
+    clips, spend so far, the run's log). The film has one current state, its latest version; versions are full
+    snapshots, so a version never has two parents.
+  - **the draft**, if any, on top as an "Unsaved changes" row (what changed, the version it is on, Discard, Save
+    Version, Continue Editing), joined with a dashed line to the version it started from (past newer ones when stale).
+  - **experiments** branch off the version they started from (`from`, their version 1's parent), and off another
+    experiment when they started from one (a `/goal` session's explorations side by side); each with its verdict, note,
+    versions and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`; "Promote again" when
+    its latest version already is a film version). The question before a promotion says which film versions were
+    saved after the experiment's starting point and are not in it: promotion replaces the film with what the
+    experiment made; nothing is merged.
+  - **chips** for what the lines do not show: "promoted from experiment X" on a film version an experiment became (its
+    `parent` is `experiments/X@N`) and "promoted as version N" on the experiment (`promotedAs`); "from version N" on a
+    version whose content started from an older one (`restoredFrom`: Continue from or a restore; `basedOn`: saved over
+    a newer version). A chip scrolls to the row it names and lights it up.
+  `versions()` in `paperwing_ui.py` lists the experiments whose chain of first parents ends at this film (one listing
+  and each experiment's version 1, in parallel). A saved version opens read-only (the latest too while there is a
   draft), under a banner (`VersionBanner`) with **Continue from version N** and Open latest; the banner also offers
   Save mine anyway / Discard mine for a stale draft, Reload after a 409, and Sign in to edit to a visitor with the
   view password.
@@ -616,7 +630,8 @@ included, and its prompts appear as Paperwing has them.
   the site under each film's budget is the next step (Paperwing's server API on Vercel through the Python port).
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
   `http://127.0.0.1:8765`). Tests: `tests/test_paperwing_ui.py` (the library order, the draft and Save Version,
-  Discard, Continue from, a stale draft, two windows, refusals, versions, a pilot's first change) over the fake bucket.
+  Discard, Continue from, a stale draft, two windows, refusals, versions, branches and promotions, a pilot's first
+  change) over the fake bucket.
 
 **The sign-in gate (`middleware.ts`).** Vercel Routing Middleware in front of every page and file except `/api/`
 (which checks the same itself): a request passes with the studio's session cookie (`pw_studio`, for the view or the

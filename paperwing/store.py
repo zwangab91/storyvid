@@ -16,7 +16,7 @@ bucket's 30-day soft delete keeps every replaced copy for a month.
 
 A version record is one JSON object:
     {"format": 1, "area", "film", "version", "parent": {"area", "film", "version"} | null,
-     "saved", "by", "what", "commit", "link", "note", "verdict", "restoredFrom",
+     "saved", "by", "what", "commit", "link", "note", "verdict", "restoredFrom", "basedOn", "label", "session",
      "records": {"project.json": text, "spend.json": text, "studio.json": text},
      "files":   {"media/x.mp4": {"object", "bytes", "sha256", "mtime", "generation"}},
      "renders": {"<slug>.mp4": {... the same}}}
@@ -520,7 +520,8 @@ class Store:
                 "parent": ref_text(p["area"], p["film"], p["version"]) if p else "",
                 "commit": (rec.get("commit") or "")[:12], "link": rec.get("link") or "",
                 "verdict": rec.get("verdict") or "", "note": (rec.get("note") or "")[:META_TEXT],
-                "restoredFrom": rec.get("restoredFrom") or "", "label": (rec.get("label") or "")[:META_TEXT],
+                "restoredFrom": rec.get("restoredFrom") or "", "basedOn": rec.get("basedOn") or "",
+                "label": (rec.get("label") or "")[:META_TEXT],
                 "session": (rec.get("session") or "")[:40]}
         return {k: v for k, v in meta.items() if v not in ("", None)}
 

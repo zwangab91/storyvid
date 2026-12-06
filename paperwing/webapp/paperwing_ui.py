@@ -224,29 +224,53 @@ class PaperwingUI:
 
     # ------------------------------------------------------------------ versions
     def versions(self, key: str) -> dict:
+        """The story's versions, newest first, and its experiments as branches: each with the version it started
+        from (`from`; an experiment may start from another experiment of this film) and the film versions it was
+        promoted as (`promotedAs`). A version's own `parent` says where it came from (the one before, or the
+        experiment promoted into it); `restoredFrom` / `basedOn` that its content started from an older version."""
+        st = self.app.st
         f = self.app.folder(key)
         if not isinstance(f, BucketFolder):
             raise BadSave(404, "no such film")
-        hist = list(reversed(self.app.st.history(f.area, f.film)))
+        hist = list(reversed(st.history(f.area, f.film)))
         exps = []
         if f.area == "films":
-            def origin(name):
+            def first_parent(name):
                 try:
-                    first = self.app.st.record("experiments", name, 1) or {}
+                    return name, (st.record("experiments", name, 1) or {}).get("parent")
                 except StoreError:
-                    return None
-                par = first.get("parent") or {}
-                return name if par.get("area") == "films" and par.get("film") == f.film else None
-            names = self.app.st.films("experiments")
+                    return name, None
             with ThreadPoolExecutor(max_workers=8) as ex:
-                mine = [n for n in ex.map(origin, names) if n]
+                parents = dict(ex.map(first_parent, st.films("experiments")))
+
+            def root(name, seen=()):
+                par = parents.get(name) or {}
+                if par.get("area") == "films":
+                    return par.get("film")
+                if par.get("area") == "experiments" and par.get("film") not in seen + (name,):
+                    return root(par.get("film"), seen + (name,))
+                return None
+            promoted: dict[str, list] = {}
+            for h in hist:
+                ref = h.get("parent") or ""
+                if ref.startswith("experiments/"):
+                    try:
+                        _, name, v = S.parse_ref(ref)
+                    except StoreError:
+                        continue
+                    promoted.setdefault(name, []).append({"version": h["version"], "from": v})
+            mine = [n for n in parents if root(n) == f.film]
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                hists = dict(zip(mine, ex.map(lambda n: st.history("experiments", n), mine)))
             for name in mine:
-                h = self.app.st.history("experiments", name)
+                h = hists[name]
                 if h:
-                    last = h[-1]
-                    exps.append({"key": key_of("experiments", name), "film": name, "versions": len(h), **{
-                        k: last.get(k) for k in ("version", "saved", "by", "what", "usd", "beats", "clips",
-                                                 "verdict", "note")}})
+                    last, par = h[-1], parents[name] or {}
+                    exps.append({"key": key_of("experiments", name), "film": name, "versions": len(h),
+                                 "from": {k: par.get(k) for k in ("area", "film", "version")},
+                                 "promotedAs": promoted.get(name, []), **{
+                                     k: last.get(k) for k in ("version", "saved", "by", "what", "usd", "beats",
+                                                              "clips", "verdict", "note")}})
             exps.sort(key=lambda e: e.get("saved") or "", reverse=True)
         draft = None
         if f.area == "films":
@@ -401,6 +425,7 @@ class PaperwingUI:
         what = d.get("what") or "saved in the studio"
         if base != f.version:
             what = f"on version {base}: {what}"
+            rec["basedOn"] = base  # its content started from that version, not from the one before it
         try:
             n = app.st.save(f.area, f.film, rec, f.version, by="studio", what=what, exact=True,
                             commit=S.run_context()["commit"])

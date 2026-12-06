@@ -82,6 +82,13 @@ renders/checkpoints/<area>/<id>.json      a running run's progress, until its en
   changed, the code commit, its cost and its quality verdict.
 - **Promote** turns an experiment into the next version of an official film. Its files are moved, not regenerated.
   It is a deliberate step: the owner clicks it, or Claude does it only when told "promote it if it passes".
+- **Branches.** Several experiments can run at once from the same film (a `/goal` session's subagents, each trying
+  one direction): each is its own folder under `experiments/`, started from a film version (`-f from=films/<id>@N`,
+  default the latest) or from another experiment (`-f from=experiments/<id>@N`), so they never write over each other.
+  The film itself stays one line: promoting an experiment makes the film exactly what the experiment made (versions
+  are whole snapshots, not changes), so promoting two parallel experiments keeps only the second. Combining two
+  directions means running a new experiment from the better one with the other's change applied; a scene-level merge
+  is not built.
 - **Reuse unchanged steps** (opt-in, off by default because it changes Paperwing's orchestration; on for experiments):
   an iteration that changed only the animation prompts reuses the previous iteration's sheets and keyframes instead of
   paying for them again.
@@ -156,8 +163,10 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
 - Paperwing's own screens, now the site, show a **Google Cloud** panel in place of the Drive panel (save state, where
   the film is kept, Save Version, Versions, the film's download). Every change in them is kept in the film's draft;
-  Save Version makes it the film's next version. The story's versions page shows the draft (Discard, Save Version,
-  Continue Editing), every version, "Continue from this version" on an older one, and the experiments with Promote. Paperwing's archive
+  Save Version makes it the film's next version. The story's versions page draws the story as a tree: the film's
+  versions on one line, the draft on top (Discard, Save Version, Continue Editing), and each experiment branching off
+  the version (or the experiment) it started from, with Promote; "Continue from this version" on an older one.
+  Paperwing's archive
   browser is not wired to the bucket. ARCHITECTURE.md section 8 ("Paperwing's own screens: the site").
 
 **Still to come:** Paperwing's paid buttons on the site, saving their outputs to the bucket under each film's budget;

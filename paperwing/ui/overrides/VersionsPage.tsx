@@ -1,17 +1,40 @@
 // The versions page: between the Library (Paperwing's gallery) and a story's pipeline, and behind the Google Cloud
 // panel's Versions button. A film's versions are the ones someone meant to keep: Save Version in the panel, a pipeline
-// run's end, a promotion (docs/STORAGE.md). Changes not saved yet are the film's draft (projectStorage.ts), shown at the
-// top. The page lists them newest first and opens one:
+// run's end, a promotion (docs/STORAGE.md). Changes not saved yet are the film's draft (projectStorage.ts).
+//
+// The page draws the story as a tree, newest first (layout() below):
+//   the film's line      its versions on one rail: the film has one current state, its latest version.
+//   the draft            unsaved changes, on top, joined (dashed) to the version they started from.
+//   experiments          runs that tried a change, each branching off the version it started from, and off another
+//                        experiment when it started from one (a /goal session's explorations, side by side).
+//   chips                "promoted from experiment X" on a version an experiment became, "promoted as version N" on
+//                        the experiment, "from version N" on a version whose content started from an older one
+//                        (Continue from, or saved over a newer version). Each jumps to the row it names.
+// Rows open what they show:
 //   Continue editing /    the film's draft, or its latest version, to keep working on.
 //   Open latest version
 //   a saved version       opens read-only; the banner over the pipeline (VersionBanner) offers "Continue from this
 //                         version", which starts a draft from it (POST /api/ui/continue); Save Version then makes it
 //                         the newest.
-//   experiments           runs that tried a change, started from this film: open read-only, or Promote one into the
-//                         film (POST /api/projects/exp~<name>/promote), after asking.
+//   an experiment         opens read-only; Promote makes it the film's next version (POST
+//                         /api/projects/exp~<name>/promote), after asking. A promotion replaces the film with what the
+//                         experiment made (there is no merge): the question says which saved versions it does not have.
 //
 // App.tsx is patched in plugin.ts to render this page and the banner, and to call useStoryvidNav.
-import { ArrowLeft, ArrowRight, ExternalLink, Film, FlaskConical, Loader2, PencilLine, RotateCcw, Save, Trash2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ExternalLink,
+  Film,
+  FlaskConical,
+  GitBranch,
+  GitMerge,
+  Loader2,
+  PencilLine,
+  RotateCcw,
+  Save,
+  Trash2,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { StageId, StoryProject } from '../upstream/src/types/studio';
 import { hashKey, setHashKey, VERSIONS_EVENT } from './nav';
@@ -38,13 +61,23 @@ interface VersionRow {
   link?: string;
   verdict?: string;
   note?: string;
-  restoredFrom?: string;
+  restoredFrom?: string | number; // its content started from this older version (Continue from)
+  basedOn?: string | number; // its changes were made on this version, though a newer one had been saved
+  parent?: string; // where it came from: films/<id>@N (the one before) or experiments/<id>@N (a promotion)
+}
+
+interface Ref {
+  area?: string | null;
+  film?: string | null;
+  version?: number | string | null;
 }
 
 interface Experiment extends VersionRow {
   key: string;
   film: string;
   versions: number;
+  from?: Ref; // the version it started from: of this film, or of another experiment of this film
+  promotedAs?: { version: number; from: number | string }[]; // film versions it became
 }
 
 interface DraftRow {
@@ -112,11 +145,186 @@ function who(by?: string): string {
   return by.charAt(0).toUpperCase() + by.slice(1);
 }
 
-/** Under a version's title: what changed (a named version's title is its name, so who saved it goes first). */
+/** A version's content started from an older version than the one before it: Continue from, or changes saved over a
+ *  newer version. */
+function origin(r: VersionRow): number | null {
+  const o = Number(r.restoredFrom ?? r.basedOn ?? 0);
+  return o > 0 && o < r.version - 1 ? o : null;
+}
+
+/** An experiment's version a film version was promoted from (its parent, experiments/<id>@N). */
+function promotedFrom(r: VersionRow): { film: string; version: number } | null {
+  const m = /^experiments\/([^@]+)@(\d+)$/.exec(r.parent || '');
+  return m ? { film: m[1], version: Number(m[2]) } : null;
+}
+
+/** Under a version's title: what changed (a named version's title is its name, so who saved it goes first). The
+ *  "from version N" or "promoted from experiments/X@N" the studio writes in front is shown as a chip instead. */
 function detail(r: VersionRow): string {
-  if (r.restoredFrom && !r.what) return `continued from ${r.restoredFrom}`;
-  if (!r.label) return r.what || '';
-  return [who(r.by), r.what].filter(Boolean).join(': ');
+  const what = (r.what || '')
+    .replace(/^(from|on) version \d+[;:]\s*/, '')
+    .replace(/^promoted from experiments\/[^@\s]+@\d+[;:]?\s*/, '');
+  const o = Number(r.restoredFrom ?? 0);
+  if (!what && o) return `Version ${o} as it was`;
+  if (!r.label) return what;
+  return [who(r.by), what].filter(Boolean).join(': ');
+}
+
+// ------------------------------------------------------------------ the tree
+// Rows newest first: the draft, then each version followed by the experiments that started from it (each followed by
+// the experiments that started from it). Each row has a dot on a lane (the film's line is lane 0; an experiment sits
+// one lane right of what it started from) and the segments of the lines that cross it. A line joins a row to the row
+// it came from, down the upper row's lane, and turns into the lower row's dot with an elbow.
+type Node =
+  | { kind: 'draft'; id: string; d: DraftRow }
+  | { kind: 'version'; id: string; r: VersionRow }
+  | { kind: 'exp'; id: string; e: Experiment };
+
+type Seg =
+  | { kind: 'through' | 'top' | 'bottom'; lane: number; dashed?: boolean }
+  | { kind: 'elbow'; from: number; to: number; dashed?: boolean };
+
+interface Layout {
+  nodes: Node[];
+  dots: number[];
+  segs: Seg[][];
+  lanes: number;
+}
+
+const versionId = (n: number | string) => `version-${n}`;
+const expId = (film: string) => `experiment-${film}`;
+
+function layout(data: VersionsAnswer): Layout {
+  const nodes: Node[] = [];
+  const dots: number[] = [];
+  const edges: { from: number; to: number; lane: number; dashed?: boolean }[] = [];
+  const byFilm = new Map(data.experiments.map((e) => [e.film, e]));
+  const numbers = new Set(data.versions.map((v) => v.version));
+  const oldest = data.versions.length ? data.versions[data.versions.length - 1].version : 0;
+  const kids = new Map<string, Experiment[]>();
+  for (const e of data.experiments) {
+    const f = e.from || {};
+    const k =
+      f.area === 'experiments' && f.film && f.film !== e.film && byFilm.has(f.film)
+        ? `e:${f.film}`
+        : `v:${numbers.has(Number(f.version)) ? Number(f.version) : oldest}`;
+    kids.set(k, [...(kids.get(k) ?? []), e]);
+  }
+
+  if (data.draft) {
+    nodes.push({ kind: 'draft', id: 'draft', d: data.draft });
+    dots.push(0);
+  }
+  const branch = (parent: number, k: string, seen: Set<string>) => {
+    for (const e of kids.get(k) ?? []) {
+      if (seen.has(e.film)) continue;
+      const i = nodes.length;
+      nodes.push({ kind: 'exp', id: expId(e.film), e });
+      dots.push(dots[parent] + 1);
+      edges.push({ from: parent, to: i, lane: dots[parent] });
+      branch(i, `e:${e.film}`, new Set([...seen, e.film]));
+    }
+  };
+  let prev = -1;
+  for (const r of data.versions) {
+    const i = nodes.length;
+    nodes.push({ kind: 'version', id: versionId(r.version), r });
+    dots.push(0);
+    if (prev >= 0) edges.push({ from: prev, to: i, lane: 0 });
+    prev = i;
+    branch(i, `v:${r.version}`, new Set());
+  }
+
+  if (data.draft) {
+    // joined to the version it started from; past newer versions, on a lane right of everything it passes
+    let b = nodes.findIndex((n) => n.kind === 'version' && n.r.version === Number(data.draft!.base));
+    if (b < 0) b = nodes.findIndex((n) => n.kind === 'version');
+    if (b > 1) dots[0] = 1 + Math.max(0, ...dots.slice(1, b));
+    if (b > 0) edges.push({ from: 0, to: b, lane: dots[0], dashed: true });
+  }
+
+  const segs: Seg[][] = nodes.map(() => []);
+  for (const { from: i, to: j, lane, dashed } of edges) {
+    segs[i].push({ kind: 'bottom', lane, dashed });
+    for (let k = i + 1; k < j; k++) segs[k].push({ kind: 'through', lane, dashed });
+    segs[j].push(dots[j] === lane ? { kind: 'top', lane, dashed } : { kind: 'elbow', from: lane, to: dots[j], dashed });
+  }
+  return { nodes, dots, segs, lanes: Math.max(0, ...dots) + 1 };
+}
+
+const LANE = 22; // px between lanes
+const DOT_Y = 30; // px from a row's top to its dot, level with the row's first line
+const laneX = (lane: number) => 18 + lane * LANE;
+
+function Rail({ segs, lane, dot }: { segs: Seg[]; lane: number; dot: 'latest' | 'version' | 'draft' | { verdict?: string } }) {
+  const line = (s: Seg) => ({
+    stroke: s.dashed ? '#D97706' : '#A8A29E',
+    strokeWidth: s.kind !== 'elbow' && 'lane' in s && s.lane === 0 && !s.dashed ? 2 : 1.5,
+    strokeDasharray: s.dashed ? '4 3' : undefined,
+    fill: 'none',
+  });
+  const cx = laneX(lane);
+  return (
+    <svg className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+      {segs.map((s, i) => {
+        if (s.kind === 'elbow') {
+          const a = laneX(s.from);
+          const d = laneX(s.to);
+          const dir = d > a ? 1 : -1;
+          return (
+            <path key={i} d={`M ${a} 0 L ${a} ${DOT_Y - 10} Q ${a} ${DOT_Y} ${a + dir * 10} ${DOT_Y} L ${d} ${DOT_Y}`} {...line(s)} />
+          );
+        }
+        const x = laneX(s.lane);
+        const [y1, y2] = s.kind === 'through' ? ['0', '100%'] : s.kind === 'top' ? ['0', String(DOT_Y)] : [String(DOT_Y), '100%'];
+        return <line key={i} x1={x} x2={x} y1={y1} y2={y2} {...line(s)} />;
+      })}
+      {dot === 'latest' ? (
+        <circle cx={cx} cy={DOT_Y} r={6.5} fill="#D63A2A" stroke="#fff" strokeWidth={2.5} />
+      ) : dot === 'version' ? (
+        <circle cx={cx} cy={DOT_Y} r={5.5} fill="#18181B" stroke="#fff" strokeWidth={2.5} />
+      ) : dot === 'draft' ? (
+        <circle cx={cx} cy={DOT_Y} r={6} fill="#FFFBEB" stroke="#D97706" strokeWidth={2} strokeDasharray="3 2" />
+      ) : (
+        <circle
+          cx={cx}
+          cy={DOT_Y}
+          r={5}
+          fill="#fff"
+          stroke={dot.verdict === 'pass' ? '#2B7A4B' : dot.verdict === 'fail' ? '#D63A2A' : '#57534E'}
+          strokeWidth={2}
+        />
+      )}
+    </svg>
+  );
+}
+
+/** The film version an experiment's line starts from (through the experiments it started from). */
+function rootVersion(e: Experiment, all: Experiment[]): number | null {
+  const seen = new Set<string>();
+  let cur: Experiment | undefined = e;
+  while (cur && !seen.has(cur.film)) {
+    seen.add(cur.film);
+    const f: Ref = cur.from || {};
+    if (f.area === 'films') return Number(f.version) || null;
+    cur = all.find((x) => x.film === f.film);
+  }
+  return null;
+}
+
+function Chip({ icon, text, title, onClick }: { icon: 'branch' | 'merge'; text: string; title: string; onClick: () => void }) {
+  const Icon = icon === 'merge' ? GitMerge : GitBranch;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={title}
+      className="inline-flex max-w-full items-center gap-1 rounded-full border border-[#E4E1DA] bg-white px-2 py-0.5 font-mono text-[11px] text-[#57534E] hover:border-[#18181B]/30 hover:text-[#18181B] cursor-pointer"
+    >
+      <Icon className="h-3 w-3 shrink-0" />
+      <span className="truncate">{text}</span>
+    </button>
+  );
 }
 
 const VERDICT: Record<string, { text: string; cls: string }> = {
@@ -239,15 +447,40 @@ export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) 
 
   const promote = (e: Experiment) =>
     act(`promote-${e.key}`, async () => {
-      const ok = window.confirm(
-        `Make experiment “${e.film}” (version ${e.version}) the next version of ${data?.film}?\n\n` +
-          'The film keeps every version it has; this adds one on top.'
-      );
-      if (!ok) return;
+      const film = data?.film;
+      const last = data?.latest ?? 0;
+      const root = data ? rootVersion(e, data.experiments) : null;
+      const again = (e.promotedAs || []).find((x) => Number(x.from) === e.version);
+      const lines = [`Make experiment “${e.film}” (its version ${e.version}) the next version of ${film}, version ${last + 1}?`];
+      if (root && root < last)
+        lines.push(
+          `It started from version ${root}. ${last - root === 1 ? `Version ${last} was` : `Versions ${root + 1}–${last} were`} saved since and ` +
+            'are not in it: the film becomes exactly what the experiment made (nothing is merged).'
+        );
+      if (again) lines.push(`Its version ${e.version} is already version ${again.version} of the film.`);
+      lines.push('The film keeps every version it has; this adds one on top.');
+      if (!window.confirm(lines.join('\n\n'))) return;
       await settle(p.id);
       await api(`/api/projects/${encodeURIComponent(e.key)}/promote`, {});
-      onOpen(await loadVersion(filmKey!, null, p.id));
+      await refresh();
+      setFlashNext('latest');
     });
+
+  // A chip jumps to the row it names, which lights up for a moment.
+  const [flash, setFlash] = useState('');
+  const [flashNext, setFlashNext] = useState('');
+  const goto = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setFlash(id);
+    window.setTimeout(() => setFlash((f) => (f === id ? '' : f)), 1600);
+  };
+  useEffect(() => {
+    if (!data || !flashNext) return;
+    setFlashNext('');
+    window.setTimeout(() => goto(versionId(data.latest)), 50);
+  }, [data, flashNext]);
 
   const latest = data?.latest ?? s?.latest ?? 0;
   const img = cover(project);
@@ -333,13 +566,25 @@ export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) 
         <div className="flex flex-col gap-1 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-[#18181B]">Versions</h2>
-            <p className="text-sm text-[#57534E]">
-              A version is kept when you press Save Version and when a pipeline run finishes. Saved versions open read-only;
-              continue from one to keep working on it.
+            <p className="max-w-3xl text-sm text-[#57534E]">
+              The film’s own line, newest first: a version is kept when you press Save Version and when a pipeline run
+              finishes. Experiments branch off the version they started from; promoting one makes it the film’s next
+              version. Saved versions open read-only; continue from one to keep working on it.
             </p>
           </div>
           <span className="font-mono text-xs text-[#57534E] tabular-nums">
-            {filmKey ? (data ? `${data.versions.length} version${data.versions.length === 1 ? '' : 's'}` : '') : 'not saved yet'}
+            {filmKey
+              ? data
+                ? [
+                    `${data.versions.length} version${data.versions.length === 1 ? '' : 's'}`,
+                    data.experiments.length
+                      ? `${data.experiments.length} experiment${data.experiments.length === 1 ? '' : 's'}`
+                      : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
+                : ''
+              : 'not saved yet'}
           </span>
         </div>
 
@@ -364,163 +609,296 @@ export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) 
             )}
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-[#E4E1DA] bg-white divide-y divide-[#E4E1DA]">
-            {data.draft && (
-              <article className="flex flex-col gap-3 bg-[#FFFBEB] px-5 py-4 sm:flex-row sm:items-center">
-                <div className="flex w-14 shrink-0 flex-col items-start">
-                  <PencilLine className="h-5 w-5 text-[#B45309]" />
-                  <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#B45309]">Draft</span>
-                </div>
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <h3 className="font-sans text-sm font-semibold text-[#18181B]">Unsaved changes</h3>
-                    <span className="text-xs text-[#57534E] tabular-nums">{when(data.draft.saved)}</span>
-                  </div>
-                  <p className="truncate text-[13px] text-[#57534E]" title={data.draft.what}>
-                    {data.draft.what}
-                  </p>
-                  <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
-                    on version {data.draft.base}
-                    {data.draft.stale && (
-                      <span className="text-[#B45309]"> · version {data.latest} was saved since</span>
-                    )}
-                    {' · '}kept automatically, not a version until you save it
-                  </p>
-                </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  {s?.canEdit && (
-                    <>
-                      <button type="button" disabled={Boolean(busy)} onClick={() => void discard()} className={LIGHT}>
-                        {busy === 'discard' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
-                        Discard
-                      </button>
-                      <button type="button" disabled={Boolean(busy)} onClick={() => void saveDraft()} className={LIGHT}>
-                        {busy === 'save' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
-                        Save Version
-                      </button>
-                    </>
-                  )}
-                  <button type="button" disabled={Boolean(busy)} onClick={() => void openVersion(null)} className={DARK}>
-                    {busy === 'open-latest' && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                    Continue Editing
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </article>
-            )}
-            {data.versions.map((r, i) => {
-              const isLatest = r.version === data.latest;
-              const editable = isLatest && !data.draft;
-              return (
-                <article
-                  key={r.version}
-                  className={`flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center ${i === 0 && !data.draft ? 'bg-[#FAFAF8]' : ''}`}
-                >
+          <Tree
+            data={data}
+            canEdit={Boolean(s?.canEdit)}
+            busy={busy}
+            flash={flash}
+            goto={goto}
+            onOpen={(version, key) => void openVersion(version, undefined, key)}
+            onDiscard={() => void discard()}
+            onSave={() => void saveDraft()}
+            onPromote={(e) => void promote(e)}
+          />
+        )}
+      </section>
+    </main>
+  );
+}
+
+interface TreeProps {
+  data: VersionsAnswer;
+  canEdit: boolean;
+  busy: string;
+  flash: string;
+  goto: (id: string) => void;
+  onOpen: (version: number | null, key?: string) => void;
+  onDiscard: () => void;
+  onSave: () => void;
+  onPromote: (e: Experiment) => void;
+}
+
+/** The story's versions and experiments as a tree (layout() above). */
+function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onPromote }: TreeProps) {
+  const { nodes, dots, segs, lanes } = layout(data);
+  const gutter = laneX(lanes - 1) + 18;
+  const spin = <Loader2 className="h-3.5 w-3.5 animate-spin" />;
+  const fromChip = (f: Ref | undefined) => {
+    if (!f?.area) return null;
+    if (f.area === 'experiments' && f.film)
+      return (
+        <Chip
+          icon="branch"
+          text={`from experiment ${f.film}${f.version ? ` (version ${f.version})` : ''}`}
+          title="Started from what that experiment made"
+          onClick={() => goto(expId(f.film!))}
+        />
+      );
+    if (f.version)
+      return (
+        <Chip
+          icon="branch"
+          text={`from version ${f.version}`}
+          title={`Started from version ${f.version} of ${data.film}`}
+          onClick={() => goto(versionId(f.version!))}
+        />
+      );
+    return null;
+  };
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[#E4E1DA] bg-white">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-[#E4E1DA] bg-[#FAFAF8] px-5 py-2.5 font-mono text-[11px] text-[#57534E]">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#18181B]" />
+          saved version
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#D63A2A]" />
+          latest
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full border-2 border-[#57534E] bg-white" />
+          experiment (a run that tried a change)
+        </span>
+        {data.draft && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full border-2 border-dashed border-[#D97706] bg-[#FFFBEB]" />
+            unsaved changes
+          </span>
+        )}
+      </div>
+      {nodes.map((n, i) => {
+        const latestRow = n.kind === 'version' && n.r.version === data.latest;
+        const bg =
+          flash === n.id
+            ? 'bg-[#FEF3C7]'
+            : n.kind === 'draft'
+              ? 'bg-[#FFFBEB]'
+              : latestRow && !data.draft
+                ? 'bg-[#FAFAF8]'
+                : 'bg-white';
+        const dot = n.kind === 'draft' ? 'draft' : n.kind === 'exp' ? { verdict: n.e.verdict } : latestRow ? 'latest' : 'version';
+        return (
+          <article key={n.id} id={n.id} className={`flex scroll-mt-24 transition-colors duration-500 ${bg}`}>
+            <div className="relative shrink-0 self-stretch" style={{ width: gutter }}>
+              <Rail segs={segs[i]} lane={dots[i]} dot={dot as 'latest' | 'version' | 'draft' | { verdict?: string }} />
+            </div>
+            <div
+              className={`flex min-w-0 flex-1 flex-col gap-3 py-4 pr-5 sm:flex-row sm:items-center ${i ? 'border-t border-[#E4E1DA]' : ''}`}
+            >
+              {n.kind === 'draft' ? (
+                <>
                   <div className="flex w-14 shrink-0 flex-col items-start">
-                    <span className="font-mono text-lg font-semibold tabular-nums text-[#18181B]">{r.version}</span>
-                    {isLatest && <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#D63A2A]">Latest</span>}
+                    <PencilLine className="h-5 w-5 text-[#B45309]" />
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#B45309]">Draft</span>
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                      <h3 className="font-sans text-sm font-semibold text-[#18181B]">{r.label || who(r.by) || 'Saved'}</h3>
-                      <span className="text-xs text-[#57534E] tabular-nums">{when(r.saved)}</span>
+                      <h3 className="font-sans text-sm font-semibold text-[#18181B]">Unsaved changes</h3>
+                      <span className="text-xs text-[#57534E] tabular-nums">{when(n.d.saved)}</span>
                     </div>
-                    <p className="truncate text-[13px] text-[#57534E]" title={r.what}>
-                      {detail(r)}
+                    <p className="truncate text-[13px] text-[#57534E]" title={n.d.what}>
+                      {n.d.what}
                     </p>
                     <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
-                      {r.beats ?? 0} scenes · {r.clips ?? 0}/{r.beats ?? 0} clips · {money(r.usd)} spent so far
-                      {r.link && (
-                        <>
-                          {' · '}
-                          <a href={r.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 underline hover:text-[#18181B]">
-                            run log <ExternalLink className="h-3 w-3" />
-                          </a>
-                        </>
-                      )}
+                      on version {n.d.base}
+                      {n.d.stale && <span className="text-[#B45309]"> · version {data.latest} was saved since</span>}
+                      {' · '}kept automatically, not a version until you save it
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={Boolean(busy)}
-                      onClick={() => void openVersion(editable ? null : r.version)}
-                      className={editable ? DARK : LIGHT}
-                    >
-                      {busy === `open-${editable ? 'latest' : r.version}` && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                      {editable ? 'Open' : 'Open read-only'}
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    {canEdit && (
+                      <>
+                        <button type="button" disabled={Boolean(busy)} onClick={onDiscard} className={LIGHT}>
+                          {busy === 'discard' ? spin : <Trash2 className="h-3.5 w-3.5" />}
+                          Discard
+                        </button>
+                        <button type="button" disabled={Boolean(busy)} onClick={onSave} className={LIGHT}>
+                          {busy === 'save' ? spin : <Save className="h-3.5 w-3.5" />}
+                          Save Version
+                        </button>
+                      </>
+                    )}
+                    <button type="button" disabled={Boolean(busy)} onClick={() => onOpen(null)} className={DARK}>
+                      {busy === 'open-latest' && spin}
+                      Continue Editing
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* Experiments started from this film */}
-      {data && data.experiments.length > 0 && (
-        <section className="mt-14 pt-10 border-t border-[#E4E1DA]">
-          <div className="flex flex-col gap-1 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-[#18181B]">Experiments</h2>
-              <p className="text-sm text-[#57534E]">
-                Runs that tried a change to prompts, settings or code, started from this film. Promote one to make it the
-                film’s next version.
-              </p>
+                </>
+              ) : n.kind === 'version' ? (
+                (() => {
+                  const r = n.r;
+                  const editable = latestRow && !data.draft;
+                  const o = origin(r);
+                  const pf = promotedFrom(r);
+                  return (
+                    <>
+                      <div className="flex w-14 shrink-0 flex-col items-start">
+                        <span className="font-mono text-lg font-semibold tabular-nums text-[#18181B]">{r.version}</span>
+                        {latestRow && (
+                          <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#D63A2A]">Latest</span>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                          <h3 className="font-sans text-sm font-semibold text-[#18181B]">{r.label || who(r.by) || 'Saved'}</h3>
+                          <span className="text-xs text-[#57534E] tabular-nums">{when(r.saved)}</span>
+                        </div>
+                        {(pf || o) && (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {pf && (
+                              <Chip
+                                icon="merge"
+                                text={`promoted from experiment ${pf.film} (version ${pf.version})`}
+                                title="This version is what that experiment made"
+                                onClick={() => goto(expId(pf.film))}
+                              />
+                            )}
+                            {o && (
+                              <Chip
+                                icon="branch"
+                                text={`from version ${o}`}
+                                title={`Its content started from version ${o}; ${
+                                  r.version - o === 2 ? `version ${o + 1} is` : `versions ${o + 1}–${r.version - 1} are`
+                                } not in it`}
+                                onClick={() => goto(versionId(o))}
+                              />
+                            )}
+                          </div>
+                        )}
+                        {detail(r) && (
+                          <p className="truncate text-[13px] text-[#57534E]" title={r.what}>
+                            {detail(r)}
+                          </p>
+                        )}
+                        <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
+                          {r.beats ?? 0} scenes · {r.clips ?? 0}/{r.beats ?? 0} clips · {money(r.usd)} spent so far
+                          {r.link && (
+                            <>
+                              {' · '}
+                              <a
+                                href={r.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-0.5 underline hover:text-[#18181B]"
+                              >
+                                run log <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </>
+                          )}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={Boolean(busy)}
+                          onClick={() => onOpen(editable ? null : r.version)}
+                          className={editable ? DARK : LIGHT}
+                        >
+                          {busy === `open-${editable ? 'latest' : r.version}` && spin}
+                          {editable ? 'Open' : 'Open read-only'}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </>
+                  );
+                })()
+              ) : (
+                (() => {
+                  const e = n.e;
+                  const v = e.verdict ? VERDICT[e.verdict] : undefined;
+                  const again = (e.promotedAs || []).some((x) => Number(x.from) === e.version);
+                  return (
+                    <>
+                      <div className="flex w-14 shrink-0 flex-col items-start">
+                        <FlaskConical className="h-5 w-5 text-[#57534E]" />
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                          <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#57534E]">Experiment</span>
+                          <h3 className="font-mono text-sm font-semibold text-[#18181B] break-all">{e.film}</h3>
+                          {v ? (
+                            <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${v.cls}`}>{v.text}</span>
+                          ) : (
+                            <span className="text-[11px] text-[#57534E]">no verdict yet</span>
+                          )}
+                          <span className="text-xs text-[#57534E] tabular-nums">{when(e.saved)}</span>
+                        </div>
+                        {e.note ? (
+                          <p className="text-[13px] text-[#18181B] line-clamp-2" title={e.what}>
+                            {e.note}
+                          </p>
+                        ) : (
+                          e.what && (
+                            <p className="truncate text-[13px] text-[#57534E]" title={e.what}>
+                              {e.what}
+                            </p>
+                          )
+                        )}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {fromChip(e.from)}
+                          {(e.promotedAs || []).map((x) => (
+                            <Chip
+                              key={x.version}
+                              icon="merge"
+                              text={`promoted as version ${x.version}`}
+                              title={`Its version ${x.from} became version ${x.version} of ${data.film}`}
+                              onClick={() => goto(versionId(x.version))}
+                            />
+                          ))}
+                          <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
+                            {e.versions} version{e.versions === 1 ? '' : 's'} · {e.clips ?? 0}/{e.beats ?? 0} clips ·{' '}
+                            {money(e.usd)} spent
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <button type="button" disabled={Boolean(busy)} onClick={() => onOpen(null, e.key)} className={LIGHT}>
+                          {busy === `open-${e.key}latest` && spin}
+                          Open read-only
+                        </button>
+                        <button
+                          type="button"
+                          disabled={Boolean(busy) || !canEdit}
+                          title={canEdit ? undefined : 'Sign in with the studio password to promote'}
+                          onClick={() => onPromote(e)}
+                          className={again ? LIGHT : DARK}
+                        >
+                          {busy === `promote-${e.key}` && spin}
+                          {again ? 'Promote again' : 'Promote'}
+                        </button>
+                      </div>
+                    </>
+                  );
+                })()
+              )}
             </div>
-            <span className="font-mono text-xs text-[#57534E] tabular-nums">{data.experiments.length} tried</span>
-          </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {data.experiments.map((e) => {
-              const v = e.verdict ? VERDICT[e.verdict] : undefined;
-              return (
-                <article key={e.key} className="flex flex-col justify-between rounded-2xl border border-[#E4E1DA] bg-white p-5 space-y-4">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#57534E]">
-                        <FlaskConical className="h-3.5 w-3.5" />
-                        {e.versions} version{e.versions === 1 ? '' : 's'}
-                      </span>
-                      {v ? (
-                        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${v.cls}`}>{v.text}</span>
-                      ) : (
-                        <span className="text-[11px] text-[#57534E]">No verdict yet</span>
-                      )}
-                    </div>
-                    <h3 className="font-display text-lg font-semibold text-[#18181B] break-all">{e.film}</h3>
-                    {e.note && <p className="text-sm text-[#18181B] line-clamp-3">{e.note}</p>}
-                    <p className="text-xs text-[#57534E] line-clamp-2" title={e.what}>
-                      {when(e.saved)} · {e.what}
-                    </p>
-                    <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
-                      {e.clips ?? 0}/{e.beats ?? 0} clips · {money(e.usd)} spent
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E4E1DA]">
-                    <button type="button" disabled={Boolean(busy)} onClick={() => void openVersion(null, undefined, e.key)} className={LIGHT}>
-                      {busy === `open-${e.key}latest` && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                      Open read-only
-                    </button>
-                    <button
-                      type="button"
-                      disabled={Boolean(busy) || !s?.canEdit}
-                      title={s?.canEdit ? undefined : 'Sign in with the studio password to promote'}
-                      onClick={() => void promote(e)}
-                      className={DARK}
-                    >
-                      {busy === `promote-${e.key}` && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                      Promote
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
-    </main>
+          </article>
+        );
+      })}
+    </div>
   );
 }
 
