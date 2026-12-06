@@ -7,7 +7,21 @@ import { cx } from './ui';
 export const FRAME_POINTS = [0, 0.35, 0.65, 0.97];
 const PLAIN = ['start', 'a third in', 'two thirds in', 'end'];
 
-function Frame({ url, at, onPick, label, notes }: { url: string; at: number; onPick?: () => void; label: string; notes: number }) {
+function Frame({
+  url,
+  at,
+  onPick,
+  label,
+  notes,
+  plain,
+}: {
+  url: string;
+  at: number;
+  onPick?: () => void;
+  label: string;
+  notes: number;
+  plain?: boolean;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -41,7 +55,7 @@ function Frame({ url, at, onPick, label, notes }: { url: string; at: number; onP
           </span>
         )}
       </div>
-      <figcaption className="mt-1 font-mono text-[11px] text-[#57534E]">{label}</figcaption>
+      <figcaption className={`mt-1 text-[#57534E] ${plain ? 'text-xs' : 'font-mono text-[11px]'}`}>{label}</figcaption>
     </figure>
   );
 }
@@ -69,7 +83,7 @@ export default function FrameStrip({
           <div className="aspect-video overflow-hidden rounded-lg border-2 border-[#18181B]">
             <img src={keyframe} alt="The keyframe" className="h-full w-full object-cover" />
           </div>
-          <figcaption className="mt-1 font-mono text-[11px] text-[#18181B]">{plain ? 'the picture' : compact ? 'keyframe' : 'keyframe (frame 0 should match)'}</figcaption>
+          <figcaption className={`mt-1 text-[#18181B] ${plain ? 'text-xs' : 'font-mono text-[11px]'}`}>{plain ? 'the picture' : compact ? 'keyframe' : 'keyframe (frame 0 should match)'}</figcaption>
         </figure>
       )}
       {FRAME_POINTS.map((p, i) => (
@@ -78,6 +92,7 @@ export default function FrameStrip({
           url={url}
           at={p}
           label={plain ? PLAIN[i] : `${Math.round(p * 100)} %`}
+          plain={plain}
           onPick={onPick ? () => onPick(p) : undefined}
           notes={near(p)}
         />
