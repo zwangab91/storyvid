@@ -1234,7 +1234,10 @@ class HostedHandler(BaseHTTPRequestHandler):
             if active:
                 return self._error(409, f"A Generate assets run of {target} is queued or running; promote after it "
                                         "finishes.", job=app.run_view(active, target))
-            n = app.st.transfer("experiments", f.film, "films", target, by="studio", version=f.version)
+            try:
+                n = app.st.promote(f.film, target, by="studio", version=f.version)
+            except S.Conflict as e:  # the film already is what the experiment holds
+                return self._error(409, e.message)
             return self._json(200, {"key": key_of("films", target), "version": n, "promoted": f.key})
         verdict, note = body.get("verdict"), body.get("note")
         if verdict not in (None, "pass", "fail", "unsure") or (note is not None and (not isinstance(note, str)

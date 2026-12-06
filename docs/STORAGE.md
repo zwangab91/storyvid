@@ -81,7 +81,9 @@ renders/checkpoints/<area>/<id>.json      a running run's progress, until its en
   write to `experiments/` by default, including everything Claude runs while iterating (`/goal`). Each records what
   changed, the code commit, its cost and its quality verdict.
 - **Promote** turns an experiment into the next version of an official film. Its files are moved, not regenerated.
-  It is a deliberate step: the owner clicks it, or Claude does it only when told "promote it if it passes".
+  It is a deliberate step: the owner clicks it, or Claude does it only when told "promote it if it passes". An
+  experiment whose result the film already has (promoted before, nothing but a verdict or note since) is not promoted
+  again: that would only copy a version the film has; restoring that version goes back to it.
 - **Branches.** Several experiments can run at once from the same film (a `/goal` session's subagents, each trying
   one direction): each is its own folder under `experiments/`, started from a film version (`-f from=films/<id>@N`,
   default the latest) or from another experiment (`-f from=experiments/<id>@N`), so they never write over each other.

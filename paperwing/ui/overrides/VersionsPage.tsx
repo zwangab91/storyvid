@@ -19,6 +19,7 @@
 //   an experiment         opens read-only; Promote makes it the film's next version (POST
 //                         /api/projects/exp~<name>/promote), after asking. A promotion replaces the film with what the
 //                         experiment made (there is no merge): the question says which saved versions it does not have.
+//                         Once the film has what it holds (`promoted`), the row says Promoted: the server refuses a copy.
 //
 // App.tsx is patched in plugin.ts to render this page and the banner, and to call useStoryvidNav.
 import {
@@ -79,6 +80,7 @@ interface Experiment extends VersionRow {
   versions: number;
   from?: Ref; // the version it started from: of this film, or of another experiment of this film
   promotedAs?: { version: number; from: number | string }[]; // film versions it became
+  promoted?: number | null; // the film version that already is its latest: nothing new to promote
 }
 
 interface DraftRow {
@@ -828,8 +830,9 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                 (() => {
                   const e = n.e;
                   const v = e.verdict ? VERDICT[e.verdict] : undefined;
-                  // its latest version already became a film version: going back to it is that version's Continue from
-                  const done = (e.promotedAs || []).find((x) => Number(x.from) === e.version);
+                  // what it holds already is a film version (a verdict or note since changes nothing): Promote would
+                  // only copy it; going back to it is that version's Continue from
+                  const done = e.promoted ? Number(e.promoted) : null;
                   return (
                     <>
                       <div className="flex w-14 shrink-0 flex-col items-start">
@@ -882,7 +885,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                         {done ? (
                           <span
                             className="inline-flex items-center gap-1 px-2 text-xs font-medium text-[#2B7A4B]"
-                            title={`Its version ${e.version} is version ${done.version} of ${data.film}. To go back to it, open version ${done.version} and continue from it.`}
+                            title={`What it made is version ${done} of ${data.film}, with nothing new since. To go back to it, open version ${done} and continue from it.`}
                           >
                             <Check className="h-3.5 w-3.5" />
                             Promoted

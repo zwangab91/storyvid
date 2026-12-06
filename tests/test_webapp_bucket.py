@@ -186,6 +186,8 @@ def test_an_experiment_gets_a_verdict_and_is_promoted_into_its_film(studio, buck
     assert film["parent"] == {"area": "experiments", "film": "tortoise-try", "version": 2}
     assert film["files"]["media/clip-2.mp4"]["object"].startswith(f"films/{KEY}/media/clip-2.")
     assert bucket["fake"].objects[film["files"]["media/clip-2.mp4"]["object"]]["data"].endswith(b"a new take")
+    code, r = h["json"]("POST", "/api/projects/exp~tortoise-try/promote", {})  # again: nothing new
+    assert code == 409 and "already films/" in r["error"] and bucket["st"].record("films", KEY)["version"] == 2
 
 
 def test_edits_work_without_a_github_token_but_runs_need_one(studio):

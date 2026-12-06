@@ -196,6 +196,10 @@ def test_versions_show_branches_experiments_from_experiments_and_promotions(stud
     assert exps["tortoise-try"]["promotedAs"] == [{"version": 2, "from": exps["tortoise-try"]["version"]}]
     assert exps["tortoise-try-b"]["from"]["area"] == "experiments"
     assert exps["tortoise-try-b"]["from"]["film"] == "tortoise-try" and exps["tortoise-try-b"]["promotedAs"] == []
+    assert exps["tortoise-try"]["promoted"] == 2 and exps["tortoise-try-b"]["promoted"] is None
+    st.mark("experiments", "tortoise-try", "t", verdict="pass")  # a verdict after the promotion: still promoted
+    exps = {e["film"]: e for e in js("GET", f"/api/ui/versions?key={KEY}")[1]["experiments"]}
+    assert exps["tortoise-try"]["promoted"] == 2 and exps["tortoise-try"]["promotedAs"][0]["from"] < exps["tortoise-try"]["version"]
     assert v["versions"][0]["parent"].startswith("experiments/tortoise-try@")
     # a draft overtaken by a newer version and saved anyway records the version it started from
     film = stories(js)[-1]

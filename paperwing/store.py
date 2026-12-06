@@ -86,6 +86,14 @@ class Conflict(StoreError):
         super().__init__(409, message)
 
 
+def same_content(a: dict, b: dict) -> bool:
+    """Two version records hold the same film: the same records (project.json, spend.json, ...) and the same files by
+    content, wherever they are stored (a promotion copies them into the film's own folder)."""
+    def files(r):
+        return {k: e.get("sha256") for k, e in (r.get("files") or {}).items()}
+    return bool(a) and bool(b) and dict(a.get("records") or {}) == dict(b.get("records") or {}) and files(a) == files(b)
+
+
 # ---------------------------------------------------------------------------------------------- names
 def check_id(area: str, film: str):
     if area not in AREAS:
@@ -748,6 +756,37 @@ class Store:
         what = "; ".join(x for x in (f"verdict: {verdict}" if verdict else "", "note" if note else "") if x)
         return self.save(area, film, rec, latest["version"], by, what or "marked", exact=True)
 
+    def already_promoted(self, exp: str, film: str, version: int | None = None, history: list | None = None,
+                         rec: dict | None = None) -> int | None:
+        """The version of `film` that already is what experiment `exp` holds (its `version`, default the latest): a
+        version it was promoted as, with nothing but verdicts and notes recorded on the experiment since. None:
+        promoting it would give the film something new. `history` (the film's, any order) and `rec` (the experiment's
+        record) save reading them again."""
+        rec = rec or self.record("experiments", exp, version)
+        if rec is None:
+            return None
+        hist = history if history is not None else self.history("films", film)
+        done = None
+        for h in sorted(hist, key=lambda h: h["version"]):
+            try:
+                area, name, v = parse_ref(h.get("parent") or "")
+            except StoreError:
+                continue
+            if area != "experiments" or name != exp or not v:
+                continue
+            if v == rec["version"] or same_content(self.record("experiments", exp, v) or {}, rec):
+                done = h["version"]
+        return done
+
+    def promote(self, exp: str, film: str, by: str, version: int | None = None) -> int:
+        """Make an experiment the next version of a film; refused when the film already has exactly that (promoting
+        twice would only add a copy of a version it has: going back to it is a restore)."""
+        n = self.already_promoted(exp, film, version)
+        if n:
+            raise Conflict(f"{ref_text('experiments', exp, version)} is already {ref_text('films', film, n)}: "
+                           f"nothing new to promote. To go back to it, restore or continue from version {n}.")
+        return self.transfer("experiments", exp, "films", film, by, version)
+
     def transfer(self, src_area: str, src: str, dst_area: str, dst: str, by: str, version: int | None = None,
                  new_only: bool = False, what: str | None = None) -> int:
         """Make a version of one film the next version of another (promote: experiment -> film), or the first version
@@ -1054,7 +1093,10 @@ def main(argv=None, store: Store | None = None) -> int:
             da, df, _ = parse_ref(a.dst)
             if a.cmd == "promote" and da != "films":
                 raise StoreError(400, "promote makes a version of an official film: give films/<id>")
-            n = st.transfer(sa, sf, da, df, by, sv, new_only=a.cmd == "copy")
+            if a.cmd == "promote" and sa == "experiments":
+                n = st.promote(sf, df, by, sv)
+            else:
+                n = st.transfer(sa, sf, da, df, by, sv, new_only=a.cmd == "copy")
             print(f"{ref_text(da, df, n)}")
         elif a.cmd == "restore":
             area, film, v = parse_ref(a.ref)

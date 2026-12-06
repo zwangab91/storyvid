@@ -225,8 +225,8 @@ class PaperwingUI:
     # ------------------------------------------------------------------ versions
     def versions(self, key: str) -> dict:
         """The story's versions, newest first, and its experiments as branches: each with the version it started
-        from (`from`; an experiment may start from another experiment of this film) and the film versions it was
-        promoted as (`promotedAs`). A version's own `parent` says where it came from (the one before, or the
+        from (`from`; an experiment may start from another experiment of this film), the film versions it was
+        promoted as (`promotedAs`), and `promoted`: the film version that already is its latest (Promote is refused). A version's own `parent` says where it came from (the one before, or the
         experiment promoted into it); `restoredFrom` / `basedOn` that its content started from an older version."""
         st = self.app.st
         f = self.app.folder(key)
@@ -262,13 +262,23 @@ class PaperwingUI:
             mine = [n for n in parents if root(n) == f.film]
             with ThreadPoolExecutor(max_workers=8) as ex:
                 hists = dict(zip(mine, ex.map(lambda n: st.history("experiments", n), mine)))
+            def done(name):  # the film version that already is the experiment's latest (Promote would duplicate it)
+                ups = promoted.get(name) or []
+                last = hists[name][-1]["version"] if hists[name] else None
+                if not ups or last is None:
+                    return None
+                if any(u["from"] == last for u in ups):
+                    return max(u["version"] for u in ups if u["from"] == last)
+                return st.already_promoted(name, f.film, history=hist)  # a verdict or note recorded since
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                dones = dict(zip(mine, ex.map(done, mine)))
             for name in mine:
                 h = hists[name]
                 if h:
                     last, par = h[-1], parents[name] or {}
                     exps.append({"key": key_of("experiments", name), "film": name, "versions": len(h),
                                  "from": {k: par.get(k) for k in ("area", "film", "version")},
-                                 "promotedAs": promoted.get(name, []), **{
+                                 "promotedAs": promoted.get(name, []), "promoted": dones.get(name), **{
                                      k: last.get(k) for k in ("version", "saved", "by", "what", "usd", "beats",
                                                               "clips", "verdict", "note")}})
             exps.sort(key=lambda e: e.get("saved") or "", reverse=True)

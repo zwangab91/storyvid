@@ -217,6 +217,31 @@ def test_an_experiment_starts_from_a_film_reuses_its_files_and_is_promoted_by_co
     assert open(f"{check}/media/video-1.mp4", "rb").read() == b"new animation prompt"
 
 
+def test_an_experiment_is_not_promoted_twice_even_after_a_verdict_but_new_work_is(st, tmp_path):
+    src = film_folder(str(tmp_path / "src"))
+    st.push(src, "films", "f", by="t")
+    work = str(tmp_path / "work")
+    base = st.pull("films", "f", work)
+    write(f"{work}/media/video-1.mp4", b"try one")
+    st.push(work, "experiments", "f-try", by="t", base=base)
+    assert st.already_promoted("f-try", "f") is None
+    assert st.promote("f-try", "f", by="owner") == 2
+    with pytest.raises(S.Conflict, match="already films/f@2"):  # a copy of version 2 would add nothing
+        st.promote("f-try", "f", by="owner")
+    st.mark("experiments", "f-try", "owner", verdict="pass", note="better")  # same files, a new experiment version
+    assert st.already_promoted("f-try", "f") == 2
+    with pytest.raises(S.Conflict):
+        st.promote("f-try", "f", by="owner")
+    st.restore("films", "f", 1, by="owner")  # the film moved on (version 3): going back to the try is a restore
+    with pytest.raises(S.Conflict, match="continue from version 2"):
+        st.promote("f-try", "f", by="owner")
+    write(f"{work}/media/video-1.mp4", b"try two")  # new work in the experiment: promotable again
+    st.push(work, "experiments", "f-try", by="t")
+    assert st.already_promoted("f-try", "f") is None
+    assert st.promote("f-try", "f", by="owner") == 4
+    assert S.main(["promote", "experiments/f-try", "films/f"], store=st) == 2  # the CLI refuses it too
+
+
 def test_a_replaced_render_is_reported_gone_when_an_old_version_is_pulled(st, tmp_path):
     src = film_folder(str(tmp_path / "src"))
     st.push(src, "films", "f", by="t")
