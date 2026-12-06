@@ -23,6 +23,10 @@ describes how it works.
   (type Secret; the token expires 2027-03-04). Since 2026-12-06 also `STUDIO_STORE=gcs` (the films are read from the
   bucket), and `STUDIO_VIEW_PASSWORD` and `STUDIO_READ_TOKEN` (random, type Secret; the owner was given both, and the
   read token is a network secret of the `storyvid` Claude Code environment). The studio password signs in too.
+- **What expires:** `GITHUB_TOKEN` (2027-03-04; the app warns 14 days ahead), and the Vercel API token Claude Code
+  sessions use for settings and redeploys (network secret for `api.vercel.com`, named "storyvid", expires 2026-12-11;
+  pushes still deploy without it, so renew it only when a setting must change). The passwords, the session secret and
+  `STUDIO_READ_TOKEN` never expire; Google Cloud access is keyless (one-hour credentials made per use).
 - Vercel Authentication protects preview and deployment URLs. Only the production domain is open, and it is
   read-only without the password.
 
