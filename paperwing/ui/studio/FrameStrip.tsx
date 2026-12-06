@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { cx } from './ui';
 
 export const FRAME_POINTS = [0, 0.35, 0.65, 0.97];
+const PLAIN = ['start', 'a third in', 'two thirds in', 'end'];
 
 function Frame({ url, at, onPick, label, notes }: { url: string; at: number; onPick?: () => void; label: string; notes: number }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -51,12 +52,14 @@ export default function FrameStrip({
   onPick,
   notes,
   compact,
+  plain,
 }: {
   url: string;
   keyframe?: string;
   onPick?: (at: number) => void;
   notes?: { at: number }[];
   compact?: boolean;
+  plain?: boolean; // everyday words (the simple view): "picture", "start", "end"
 }) {
   const near = (p: number) => (notes ?? []).filter((n) => Math.abs(n.at - p) < 0.1).length;
   return (
@@ -66,15 +69,15 @@ export default function FrameStrip({
           <div className="aspect-video overflow-hidden rounded-lg border-2 border-[#18181B]">
             <img src={keyframe} alt="The keyframe" className="h-full w-full object-cover" />
           </div>
-          <figcaption className="mt-1 font-mono text-[11px] text-[#18181B]">{compact ? 'keyframe' : 'keyframe (frame 0 should match)'}</figcaption>
+          <figcaption className="mt-1 font-mono text-[11px] text-[#18181B]">{plain ? 'the picture' : compact ? 'keyframe' : 'keyframe (frame 0 should match)'}</figcaption>
         </figure>
       )}
-      {FRAME_POINTS.map((p) => (
+      {FRAME_POINTS.map((p, i) => (
         <Frame
           key={p}
           url={url}
           at={p}
-          label={`${Math.round(p * 100)} %`}
+          label={plain ? PLAIN[i] : `${Math.round(p * 100)} %`}
           onPick={onPick ? () => onPick(p) : undefined}
           notes={near(p)}
         />

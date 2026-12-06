@@ -330,7 +330,7 @@ export default function FilmPage({
 
 function BackLink() {
   return (
-    <a href="#/" className="inline-flex items-center gap-1.5 text-sm text-[#57534E] no-underline hover:text-[#18181B]">
+    <a href="#/advanced" className="inline-flex items-center gap-1.5 text-sm text-[#57534E] no-underline hover:text-[#18181B]">
       <ArrowLeft className="h-4 w-4" /> Library
     </a>
   );
