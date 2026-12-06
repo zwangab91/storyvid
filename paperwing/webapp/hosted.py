@@ -122,8 +122,8 @@ UI_DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # the clips has it; Make clips is stage 04; All the way is Auto Produce as it is. Sent as the workflow's `stages`
 # input (manifest.stages_from_env); "all" sends nothing, so the run is exactly Paperwing's.
 RUN_KINDS = {"pictures": ("storyboard", "voices", "sheets", "keyframes", "music"), "clips": ("videos",), "all": None}
-UI_READ_ONLY = ("Generating and exporting from these screens come in a later update (your changes are saved). "
-                "Until then a film is made by its manifest's run: Run on /classic/, or the Generate assets workflow.")
+UI_READ_ONLY = ("Generating and exporting from these screens come in a later update. Until then a film is made by "
+                "its manifest's run: Run on /classic/, or the Generate assets workflow.")
 
 
 def _absolute(url: str | None) -> str | None:
