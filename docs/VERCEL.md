@@ -1,7 +1,7 @@
 # Paperwing Studio on Vercel
 
-The studio web app, hosted. It reads the project folders on the `generated-assets` branch, or, with
-`STUDIO_STORE=gcs`, the films in the private storage bucket (docs/STORAGE.md). The site has two front ends over one
+The studio web app, hosted. It reads the films in the private storage bucket (`STUDIO_STORE=gcs`, docs/STORAGE.md;
+without it, the project folders on the `generated-assets` branch). The site has two front ends over one
 API:
 
 - **`/`: Paperwing Studio's own screens** (`paperwing/ui`), showing the newest run of each story. Read-only for now.
@@ -20,7 +20,9 @@ describes how it works.
   Runs start on that branch too (`STUDIO_WORKFLOW_REF` defaults to the deployed branch), and its `assets.yml` already
   has the `run-name` line. After the owner merges into `main`, set the production branch back to `main`.
 - **Set:** `STUDIO_SESSION_SECRET` (random, type Secret), and by the owner `STUDIO_PASSWORD` and `GITHUB_TOKEN`
-  (type Secret; the token expires 2027-03-04).
+  (type Secret; the token expires 2027-03-04). Since 2026-12-06 also `STUDIO_STORE=gcs` (the films are read from the
+  bucket), and `STUDIO_VIEW_PASSWORD` and `STUDIO_READ_TOKEN` (random, type Secret; the owner was given both, and the
+  read token is a network secret of the `storyvid` Claude Code environment). The studio password signs in too.
 - Vercel Authentication protects preview and deployment URLs. Only the production domain is open, and it is
   read-only without the password.
 
