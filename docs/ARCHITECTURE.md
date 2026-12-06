@@ -608,8 +608,8 @@ included, and its prompts appear as Paperwing has them.
     Version, Continue Editing), joined with a dashed line to the version it started from (past newer ones when stale).
   - **experiments** branch off the version they started from (`from`, their version 1's parent), and off another
     experiment when they started from one (a `/goal` session's explorations side by side); each with its verdict, note,
-    versions and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`; "Promote again" when
-    its latest version already is a film version). The question before a promotion says which film versions were
+    versions and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`); once its latest
+    version is a film version the row says Promoted instead (going back to it is that version's Continue from). The question before a promotion says which film versions were
     saved after the experiment's starting point and are not in it: promotion replaces the film with what the
     experiment made; nothing is merged.
   - **chips** for what the lines do not show: "promoted from experiment X" on a film version an experiment became (its

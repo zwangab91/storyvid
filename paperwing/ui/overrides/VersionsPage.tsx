@@ -24,6 +24,7 @@
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   ExternalLink,
   Film,
   FlaskConical,
@@ -450,14 +451,12 @@ export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) 
       const film = data?.film;
       const last = data?.latest ?? 0;
       const root = data ? rootVersion(e, data.experiments) : null;
-      const again = (e.promotedAs || []).find((x) => Number(x.from) === e.version);
       const lines = [`Make experiment “${e.film}” (its version ${e.version}) the next version of ${film}, version ${last + 1}?`];
       if (root && root < last)
         lines.push(
           `It started from version ${root}. ${last - root === 1 ? `Version ${last} was` : `Versions ${root + 1}–${last} were`} saved since and ` +
             'are not in it: the film becomes exactly what the experiment made (nothing is merged).'
         );
-      if (again) lines.push(`Its version ${e.version} is already version ${again.version} of the film.`);
       lines.push('The film keeps every version it has; this adds one on top.');
       if (!window.confirm(lines.join('\n\n'))) return;
       await settle(p.id);
@@ -829,7 +828,8 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                 (() => {
                   const e = n.e;
                   const v = e.verdict ? VERDICT[e.verdict] : undefined;
-                  const again = (e.promotedAs || []).some((x) => Number(x.from) === e.version);
+                  // its latest version already became a film version: going back to it is that version's Continue from
+                  const done = (e.promotedAs || []).find((x) => Number(x.from) === e.version);
                   return (
                     <>
                       <div className="flex w-14 shrink-0 flex-col items-start">
@@ -879,16 +879,26 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                           {busy === `open-${e.key}latest` && spin}
                           Open read-only
                         </button>
-                        <button
-                          type="button"
-                          disabled={Boolean(busy) || !canEdit}
-                          title={canEdit ? undefined : 'Sign in with the studio password to promote'}
-                          onClick={() => onPromote(e)}
-                          className={again ? LIGHT : DARK}
-                        >
-                          {busy === `promote-${e.key}` && spin}
-                          {again ? 'Promote again' : 'Promote'}
-                        </button>
+                        {done ? (
+                          <span
+                            className="inline-flex items-center gap-1 px-2 text-xs font-medium text-[#2B7A4B]"
+                            title={`Its version ${e.version} is version ${done.version} of ${data.film}. To go back to it, open version ${done.version} and continue from it.`}
+                          >
+                            <Check className="h-3.5 w-3.5" />
+                            Promoted
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={Boolean(busy) || !canEdit}
+                            title={canEdit ? undefined : 'Sign in with the studio password to promote'}
+                            onClick={() => onPromote(e)}
+                            className={DARK}
+                          >
+                            {busy === `promote-${e.key}` && spin}
+                            Promote
+                          </button>
+                        )}
                       </div>
                     </>
                   );
