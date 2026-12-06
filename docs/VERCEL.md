@@ -1,9 +1,11 @@
 # Paperwing Studio on Vercel
 
 The studio web app, hosted. It reads the films in the private storage bucket (`STUDIO_STORE=gcs`, docs/STORAGE.md;
-without it, the project folders on the `generated-assets` branch). The site has two front ends over one
+without it, the project folders on the `generated-assets` branch). The site has three front ends over one
 API:
 
+- **`/studio/`: the studio** (`paperwing/ui/studio`; docs/STUDIO.md): the Library, scenes with reviews and takes,
+  Run, versions and the Golden Master. Films in the bucket only.
 - **`/`: Paperwing Studio's own screens** (`paperwing/ui`), showing the newest run of each story. Read-only for now.
 - **`/classic/`: this repo's studio page** (`paperwing/webapp/static`). An edit is a commit to `generated-assets`
   (in the bucket: the film's next version), and Run, Export and Dry run start the "Generate assets" workflow.
@@ -67,8 +69,8 @@ Create a new project in the team, separate from any other project there. Use the
 | Production Branch | `main` |
 
 `vercel.json` sets everything else:
-- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist` and copies the classic page
-  into `dist/classic/`.
+- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist` and the studio into
+  `dist/studio/`, and copies the classic page into `dist/classic/`.
 - the function `api/studio.py`: Python, 60 s maximum. Its bundle leaves out the media pipeline, `paperwing/ui`,
   tests and docs.
 - rewrites: `/api/*` and `/classic/api/*` go to the function, and `/classic/static/*` to the classic page's files.
@@ -98,8 +100,8 @@ changing a variable.
 
 ## After the deploy
 
-1. Open the production URL: Paperwing's gallery shows the stories. Open `/classic/` for the page with the
-   "Read-only" banner.
+1. Open the production URL: Paperwing's gallery shows the stories. Open `/studio/` for the studio's Library, and
+   `/classic/` for the page with the "Read-only" banner.
 2. Sign in with the studio password.
 3. In Auto Produce, press **Dry run**. It is free and makes no Gemini calls. The drawer at the bottom follows the
    Actions run and links to it.
@@ -147,5 +149,5 @@ still need `GITHUB_TOKEN`.
   STUDIO_PASSWORD=… GITHUB_TOKEN=… python -m paperwing studio --github
   ```
 
-  Without the two variables it is read-only. It serves Paperwing's screens at `/` once they are built
-  (`bash scripts/build_site.sh`), else the classic page; `/classic/` is always the classic page.
+  Without the two variables it is read-only. It serves Paperwing's screens at `/` and the studio at `/studio/` once
+  they are built (`bash scripts/build_site.sh`), else the classic page; `/classic/` is always the classic page.

@@ -234,8 +234,10 @@ def reviews(st: S.Store, area: str, film: str) -> dict:
 
 def review_counts(project: dict, current: dict, revs: dict) -> dict:
     """How many scenes wait for a look, are marked for a retake, or are approved: by their newest take (the clip if
-    there is one, else the keyframe)."""
-    counts = {"waiting": 0, "retake": 0, "approved": 0, "scenes": 0}
+    there is one, else the keyframe). Once the film has clips, a scene without one is "missing": the next run makes it,
+    and there is nothing to look at until then."""
+    counts = {"waiting": 0, "retake": 0, "approved": 0, "missing": 0, "scenes": 0}
+    clips = any((current.get(s.get("id")) or {}).get("clip") for s in project.get("scenes") or [])
     for s in project.get("scenes") or []:
         cur = current.get(s.get("id")) or {}
         kind = "clip" if cur.get("clip") else "keyframe" if cur.get("keyframe") else None
@@ -245,6 +247,9 @@ def review_counts(project: dict, current: dict, revs: dict) -> dict:
         r = revs.get(f"{s.get('id')}|{kind}|{cur[kind]}") or {}
         retake = r.get("status") == "retake" or (
             kind == "clip" and (revs.get(f"{s.get('id')}|keyframe|{cur.get('keyframe')}") or {}).get("status") == "retake")
+        if not retake and kind == "keyframe" and clips:
+            counts["missing"] += 1
+            continue
         counts["retake" if retake else "approved" if r.get("status") == "approved" else "waiting"] += 1
     return counts
 

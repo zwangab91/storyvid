@@ -279,7 +279,7 @@ def test_takes_are_found_in_the_versions_and_an_earlier_one_goes_back_in_the_fil
     assert len(t["scenes"][S1]["clip"]) == 1 and clips[0]["shown"]["motionPrompt"] == "Motion 2"
     code, d = h["json"]("GET", f"/api/projects/{KEY}")
     assert d["review"]["current"][S2]["clip"] == clips[1]["id"]
-    assert d["review"]["counts"] == {"waiting": 2, "retake": 0, "approved": 0, "scenes": 2}
+    assert d["review"]["counts"] == {"waiting": 2, "retake": 0, "approved": 0, "missing": 0, "scenes": 2}
     assert h["json"]("POST", f"/api/projects/{KEY}/take", {"scene": S2, "kind": "clip", "take": clips[0]["id"]})[0] \
         in (401, 403)
     h["login"]()
@@ -313,7 +313,7 @@ def test_reviews_are_objects_of_their_own_and_retakes_wait_for_the_run(studio, b
     h["login"]()
     code, r = h["json"]("POST", f"/api/projects/{KEY}/review", body)
     assert code == 200 and r["review"]["status"] == "retake" and [n["at"] for n in r["review"]["notes"]] == [0.35, 0.97]
-    assert r["counts"] == {"waiting": 1, "retake": 1, "approved": 0, "scenes": 2}
+    assert r["counts"] == {"waiting": 1, "retake": 1, "approved": 0, "missing": 0, "scenes": 2}
     assert r["retakes"] == [{"scene": S1, "kind": "clip"}]
     code, r = h["json"]("POST", f"/api/projects/{KEY}/review", {"scene": S2, "kind": "keyframe",
                                                                  "take": cur[S2]["keyframe"], "status": "retake"})
@@ -412,3 +412,15 @@ def test_the_studios_run_clears_marked_retakes_first_and_sends_its_stages(studio
     code, t = h["json"]("GET", f"/api/projects/{KEY}/takes")  # the old take is still there to go back to
     assert [c["id"] for c in t["scenes"][S1]["clip"]] == [take]
     assert h["json"]("POST", f"/api/projects/{KEY}/run", {"studio": True})[0] == 409  # one run at a time
+
+
+def test_once_a_film_has_clips_a_scene_without_one_waits_for_the_run_not_for_you():
+    from paperwing.webapp import review as R
+    project = {"scenes": [{"id": "a"}, {"id": "b"}, {"id": "c"}]}
+    current = {"a": {"keyframe": "k1", "clip": "c1"}, "b": {"keyframe": "k2", "clip": None},
+               "c": {"keyframe": "k3", "clip": None}}
+    revs = {"a|clip|c1": {"status": "approved"}, "c|keyframe|k3": {"status": "retake"}}
+    assert R.review_counts(project, current, revs) == {"waiting": 0, "retake": 1, "approved": 1, "missing": 1,
+                                                       "scenes": 3}
+    stills = {k: {"keyframe": v["keyframe"], "clip": None} for k, v in current.items()}  # before any clip: yours to look at
+    assert R.review_counts(project, stills, revs) == {"waiting": 2, "retake": 1, "approved": 0, "missing": 0, "scenes": 3}

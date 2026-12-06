@@ -761,6 +761,11 @@ def test_local_preview_serves_the_pages_with_the_site_headers(hosted, monkeypatc
     code, hd, raw = h["call"]("GET", "/assets/index-abc.js")
     assert code == 200 and raw == b"console.log(1)" and hd["Content-Type"].startswith("text/javascript")
     assert h["call"]("GET", "/assets/../../etc/passwd")[0] == 404 and h["call"]("GET", "/nope.js")[0] == 404
+    # the studio's own build at /studio/ (dist/studio), as on Vercel
+    (tmp_path / "studio").mkdir()
+    (tmp_path / "studio" / "index.html").write_text("<div id=studio></div>")
+    assert h["call"]("GET", "/studio")[1]["Location"] == "/studio/"
+    assert h["call"]("GET", "/studio/")[2] == b"<div id=studio></div>"
 
 
 # ---------------------------------------------------------------------------------------------------------- packaging

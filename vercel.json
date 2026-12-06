@@ -15,6 +15,11 @@
       "source": "/classic",
       "destination": "/classic/",
       "permanent": false
+    },
+    {
+      "source": "/studio",
+      "destination": "/studio/",
+      "permanent": false
     }
   ],
   "rewrites": [

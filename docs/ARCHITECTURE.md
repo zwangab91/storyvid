@@ -535,11 +535,12 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
   - The function's import path needs none of them: `measure.py` imports numpy inside the one function that decodes
     audio, and `model.py` falls back to its own copies of cinema's duration rules when skia is missing.
   - Vercel builds and serves the pages itself (`scripts/build_site.sh`, run by `vercel.json`): Paperwing's screens
-    (below) at `/`, and this app's page, `paperwing/webapp/static`, at `/classic/`. `/api/*` and `/classic/api/*` go to
-    the function. `paperwing/ui/**` (with its `node_modules`) is left out of the function's bundle.
+    (below) at `/`, the studio (below) at `/studio/`, and this app's page, `paperwing/webapp/static`, at `/classic/`.
+    `/api/*` and `/classic/api/*` go to the function. `paperwing/ui/**` (with its `node_modules`) is left out of the
+    function's bundle.
 - **Trying it locally.** `python -m paperwing studio --github` serves the hosted app locally, laid out as on Vercel
-  (Paperwing's screens at `/` once `paperwing/ui` is built, else the classic page), with the headers from
-  `vercel.json`.
+  (Paperwing's screens at `/` and the studio at `/studio/` once `paperwing/ui` is built, else the classic page), with
+  the headers from `vercel.json`.
 - **Tests.** `tests/test_webapp_hosted.py` runs offline against a fake GitHub (a `requests` session stand-in). It
   covers the folder list and reads, the media URL rules, staleness from commit history, edit commits and the conflict
   retry, the edit lock, dispatch and run status, sign-in and the rate limit, view-only mode, the media proxy, the
@@ -556,8 +557,9 @@ function under each film's budget.
   and `src/` into `paperwing/ui/upstream/` unchanged and records the commit in `paperwing/ui/UPSTREAM` (now
   `32bc637`, the same pin as the port). It leaves out the server, `public/`, and the caterpillar pilot
   (`src/data/pilotStories.ts` and its cover), which must never be published.
-- `paperwing/ui/vite.config.ts` builds it. Everything that differs from upstream is there or in `overrides/`, so a
-  re-sync needs no hand edits:
+- `paperwing/ui/vite.config.ts` builds it, with the Vite plugin in `paperwing/ui/plugin.ts` (shared with the
+  studio's build). Everything that differs from upstream is there or in `overrides/`, so a re-sync needs no hand
+  edits:
   - three modules are swapped: `pilotStories.ts` (the projects come from `GET /api/ui/projects`; a sign-in form first
     when the site has a view password; a message instead of the app if they cannot be loaded), `projectStorage.ts`
     (no IndexedDB projects: every visit starts from the branch) and `googleAuth.ts` (no Drive sign-in);
@@ -621,6 +623,32 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   uses them to pull and verify films on a machine with no Google Cloud identity, such as a Claude Code session.
   Tests: `tests/test_webapp_bucket.py`.
 
+**The studio (`paperwing/ui/studio`; hosted at `/studio/`; owner's guide: docs/STUDIO.md).** One app for the whole
+film, built on Paperwing's components and the API below: a **Library** of films (cover, the six-step track, what
+waits for the owner, spend against budget, Golden Master, experiments under their film), and a page per film with
+the track (Story, Make pictures, Watch with stills, Make clips, Approve takes, Publish), a **Run…** dialog and four
+tabs.
+
+- **Scenes** is the studio's own screen: a scene board with each scene's status (approved, waiting, retake, out of
+  date, not made yet, failed) and a scene panel with the words and narration, the clip's takes (tabs, side by side,
+  use an earlier take), the classic page's frame strip (the keyframe, then the clip at 0 / 35 / 65 / 97 %, seeked in
+  the browser), approve / retake with notes pinned to points of the clip, the keyframe's takes, the cast sheets and
+  the scene's editable words and prompts.
+- **Screening** and **Story & cast** are Paperwing's own components (`StageScreeningRoom`, `StageStoryBeats`,
+  `StageStyleBible`) over the film's project with media as signed links (`studio/paperwing.ts`). Their
+  `onUpdateProject` edits are diffed against the server's knobs (`payload.knobs`: the project, scene, character and
+  cue fields the studio may edit) and saved a moment after the last keystroke as one PATCH, i.e. one version; other
+  changes (new scenes, a new cast) are not saved and the page says so.
+- **Versions**: the film's history with Restore and Publish, the Golden Master with its downloads, and the
+  experiments with their verdict, note and Promote.
+- **Run…** plans the three run kinds in parallel and shows each estimate, the marked retakes, spend, budget and what
+  is left before one Start (`POST .../run {"kind", "studio": true}`); the page then follows the run.
+- Built by `paperwing/ui/vite.studio.config.ts` (root `studio/`, base `/studio/`, output `dist/studio`) with the same
+  plugin as Paperwing's screens, plus one swap: `overrides/apiClient.studio.ts` re-exports upstream's API client with
+  its paid calls rejecting with a message that points to Run, so Paperwing's paid buttons never spend from the
+  browser. Routes are in the URL hash (`#/film/<key>/<tab>/<scene>`). `npm run dev:studio` serves it with Vite,
+  proxying `/api` to `PAPERWING_API`.
+
 **Reviews, takes and the Golden Master (`webapp/review.py`; for the studio at `/studio/`).** The studio puts a
 studio's reviews around Paperwing's pipeline without changing it. All of it is for films in the bucket, and it only
 ever adds objects.
@@ -637,7 +665,8 @@ ever adds objects.
   metadata as well, so one listing reads them all (a review too long for 8 KiB of metadata is read from its body). The
   newest review of a take counts. Reviews are not part of a version, so a run in progress cannot overwrite them and
   approving makes no versions. The film payload carries `review` (each scene's current takes, every review, counts of
-  scenes waiting / marked for a retake / approved, and the pending retakes).
+  scenes waiting / marked for a retake / approved / missing, and the pending retakes). Once a film has clips, a scene
+  without one is "missing" rather than waiting: the next run makes it.
 - A **retake** is a mark. The studio's Run (`POST .../run {"studio": true}`) first clears the marked keyframes and
   clips as a new version (`clear_asset`, edits flagged `retake`), so the pipeline makes them again; a keyframe retake
   takes its clip with it. `POST .../plan` estimates on a copy with the marks applied. The classic page's Run and

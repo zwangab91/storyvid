@@ -25,8 +25,10 @@ python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --pro
 python -m paperwing studio --projects <dirs>      # web app: every stage + knobs, http://127.0.0.1:8765
 python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-only copy for sharing
 # hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
+#   /studio/ = the studio (paperwing/ui/studio; docs/STUDIO.md): Library, scene reviews and takes, Run, Golden Master
 #   /  = Paperwing's own screens (paperwing/ui, read-only); /classic/ = the studio page above (edits, runs)
 bash scripts/build_site.sh                       # build the hosted site's pages into paperwing/ui/dist (npm)
+(cd paperwing/ui && npm run dev:studio)          # the studio with Vite, /api proxied to PAPERWING_API (:8765)
 python -m paperwing.store --help                 # films in the bucket (docs/STORAGE.md): history, pull, promote, restore
 python -m paperwing.store --studio https://paperwing-studio.vercel.app pull films/pw_<name> <dir>
                                                  # read a film from a Claude session: through the studio (read token)

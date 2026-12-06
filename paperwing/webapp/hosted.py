@@ -85,7 +85,11 @@ from .github import (
     quote_path,
 )
 from .model import (
+    CHARACTER_KNOBS,
+    CUE_KNOBS,
     MOODS,
+    PROJECT_KNOBS,
+    SCENE_KNOBS,
     KnobError,
     apply_changes,
     clear_asset,
@@ -641,7 +645,9 @@ class HostedApp:
                "canRun": self.can_run(role) and bool(ms), "job": job, "media": media, "downloads": downloads,
                "frames": "video", "commit": f.revision if bucket else f.snap.commit, "notes": notes,
                "runManifest": cont["path"] if cont else None, "runMode": self.run_mode(cont, p) if cont else None,
-               "auth": self.auth_info(role)}
+               "auth": self.auth_info(role), "budget": (cont or {}).get("budget_usd"),
+               "knobs": {"project": list(PROJECT_KNOBS), "scene": list(SCENE_KNOBS), "character": list(CHARACTER_KNOBS),
+                         "cue": list(CUE_KNOBS)}}
         if bucket:
             out["storage"] = {"area": f.area, "film": f.film, "version": f.version, "saved": f.rec.get("saved"),
                               "by": f.rec.get("by"), "what": f.rec.get("what"), "parent": f.rec.get("parent"),
@@ -886,6 +892,10 @@ class HostedHandler(BaseHTTPRequestHandler):
         path = os.path.realpath(os.path.join(UI_DIST, name))
         if not re.fullmatch(r"[A-Za-z0-9_./-]+", name) or not path.startswith(os.path.realpath(UI_DIST) + os.sep):
             return self._error(404, "not found")
+        if os.path.isdir(path):  # the studio at /studio/ (paperwing/ui/studio, built into dist/studio)
+            if not urllib.parse.urlsplit(self.path).path.endswith("/"):
+                return self._send(302, b"", "text/plain", {"Location": "/" + name + "/"})
+            path = os.path.join(path, "index.html")
         return self._file(path)
 
     def _static(self, parts):
