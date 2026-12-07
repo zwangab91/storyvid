@@ -3,7 +3,7 @@
     python -m paperwing new  OUT --pilot pilot-jingwei
     python -m paperwing new  OUT --title "The Tortoise and the Hare" --language en --source story.txt
     python -m paperwing run  OUT [--stages storyboard,voices,sheets,keyframes,videos,music] [--budget 12] [--minutes 160]
-                                 [--mode smart-complete|fresh-rebuild]
+                                 [--mode smart-complete|fresh-rebuild] [--parallel N]
     python -m paperwing export OUT [--webm film.webm] [--mp4 film.mp4] [--locale en]
     python -m paperwing dub  OUT --locale en [--voice Puck] [--force] [--stay] [--budget 1] [--minutes 20]
     python -m paperwing status OUT
@@ -16,6 +16,9 @@
 after a stop (budget, time limit, an error) carries on where it left off; --mode fresh-rebuild ("Fresh rebuild")
 re-runs the Director on the manuscript, even for a pilot, and remakes every asset. Spend is logged to OUT/spend.json.
 Calls are not retried, as in Paperwing (a re-run is the retry); `--retries N` opts in to retrying failed calls.
+`--parallel N` (1-8; default 1, one call at a time as Paperwing) runs up to N independent paid steps at once: the cast
+sheets after the first, and each beat's clip as soon as its keyframe is drawn, with the mood cues beside them. The
+requests are the same; only when they start changes (a deviation, off by default).
 
 `dub` records a second narration over the same picture, as Paperwing's audio-locale switcher does: it switches the
 project to --locale (the first time, each beat's translation becomes its line and its old line the caption), records
@@ -46,6 +49,14 @@ def _log(msg):
     print(msg, flush=True)
 
 
+def _parallel(text: str) -> int:
+    """--parallel: a whole number from 1 to 8 (manifest.MAX_PARALLEL)."""
+    n = int(text) if text.strip().isascii() and text.strip().isdigit() else 0
+    if not 1 <= n <= 8:
+        raise argparse.ArgumentTypeError(f"must be a whole number from 1 to 8 (got {text!r})")
+    return n
+
+
 def cmd_new(a):
     if os.path.isfile(os.path.join(a.out, "project.json")) and not a.force:
         _log(f"{a.out}/project.json exists; keeping it (use --force to start over)")
@@ -67,7 +78,10 @@ def cmd_run(a):
     studio = Studio.open(a.out, Client(ledger=ledger, log=_log, retries=a.retries), _log)
     stages = tuple(s.strip() for s in a.stages.split(",")) if a.stages else STAGES
     try:
-        run(studio, stages, mode=a.mode)
+        if a.parallel > 1:  # the opt-in deviation; unset, run() is called exactly as it always was
+            run(studio, stages, mode=a.mode, parallel=a.parallel)
+        else:
+            run(studio, stages, mode=a.mode)
     except StopRun as e:
         _log(f"[stopped] {e}; spent ${ledger.total:.2f}. Run again to continue.")
     _status(studio.p, ledger)
@@ -159,6 +173,9 @@ def main(argv=None):
                    help="Auto Produce mode: smart-complete (Complete Missing Steps) or fresh-rebuild")
     r.add_argument("--retries", type=int, default=0,
                    help="retry a failed call up to N times (default 0, as Paperwing; a deviation when set)")
+    r.add_argument("--parallel", type=_parallel, default=1, metavar="N",
+                   help="up to N (1-8) independent paid steps at once: later cast sheets together, each clip as soon "
+                        "as its keyframe is drawn, mood cues alongside (default 1, as Paperwing; a deviation when set)")
     e = sub.add_parser("export")
     e.add_argument("out")
     e.add_argument("--webm")

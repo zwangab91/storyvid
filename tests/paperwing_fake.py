@@ -13,6 +13,8 @@ import math
 import re
 import subprocess
 import tempfile
+import threading
+import zlib
 
 import numpy as np
 
@@ -106,27 +108,33 @@ def _gen(parts, usage=None):
 
 class FakeGemini:
     """`fail(model, url, body)`, when given, picks calls to answer with an HTTP error instead (`fail_status`, default
-    500), so tests can follow Paperwing's failure paths."""
+    500), so tests can follow Paperwing's failure paths. Safe to call from several threads. With `seed_by_request`,
+    each image is drawn from its request body rather than from how many images came before, so runs that send the same
+    requests in another order (studio.run's `parallel`) get the same images."""
 
-    def __init__(self, long_first_beat=True, fail=None, fail_status=500):
+    def __init__(self, long_first_beat=True, fail=None, fail_status=500, seed_by_request=False):
         self.calls = []
         self.long_first_beat = long_first_beat
         self.n_img = 0
         self.fail = fail
         self.fail_status = fail_status
+        self.seed_by_request = seed_by_request
+        self.lock = threading.Lock()
 
     # -------------------------------------------------------------- endpoints
     def post(self, url, headers=None, json=None, timeout=None, stream=False):
         body = json
         model = re.search(r"models/([^:]+):", url).group(1) if "models/" in url else body.get("model")
-        self.calls.append((model, url, body))
+        with self.lock:
+            self.calls.append((model, url, body))
+            n_calls = len(self.calls)
         if self.fail and self.fail(model, url, body):
             return Resp({"error": {"code": self.fail_status, "status": "INTERNAL", "message": f"fake failure ({model})"}},
                         status=self.fail_status)
         if url.endswith("/interactions"):
             dur = int(body["response_format"]["duration"].rstrip("s"))
             data = base64.b64encode(mp4(dur)).decode()
-            return Resp({"id": f"int-{len(self.calls)}", "status": "completed",
+            return Resp({"id": f"int-{n_calls}", "status": "completed",
                          "outputs": [{"type": "video", "mime_type": "video/mp4", "data": data}],
                          "usage": {"total_input_tokens": 3000, "total_output_tokens": dur * 5792,
                                    "output_tokens_by_modality": [{"modality": "video", "tokens": dur * 5792}]}})
@@ -139,8 +147,12 @@ class FakeGemini:
             wav = base64.b64encode(speech_wav(text)).decode()
             return Resp(_gen([{"inlineData": {"mimeType": "audio/wav", "data": wav}}]))
         if "image" in model or "banana" in model:
-            self.n_img += 1
-            b = base64.b64encode(png(seed=self.n_img)).decode()
+            with self.lock:
+                self.n_img += 1
+                seed = self.n_img
+            if self.seed_by_request:
+                seed = zlib.crc32(__import__("json").dumps(body, sort_keys=True).encode())
+            b = base64.b64encode(png(seed=seed)).decode()
             return Resp(_gen([{"inlineData": {"mimeType": "image/png", "data": b}}],
                              {"promptTokenCount": 2000, "candidatesTokenCount": 1290,
                               "candidatesTokensDetails": [{"modality": "IMAGE", "tokenCount": 1290}]}))

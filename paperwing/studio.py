@@ -16,15 +16,22 @@ draw on the side and tolerate, so they are kept apart. The film is exported by c
 The project lives in <out>/project.json with Paperwing's StoryProject fields; images, audio and video are files under
 <out>/media/ (Paperwing keeps them as data URLs in IndexedDB). Every update is saved at once, so a run that stops
 part-way picks up where it left off, as Paperwing's "Generate Missing" buttons do.
+
+`run(..., parallel=N)` (off by default; a deviation from Paperwing's orchestration, never from its requests) runs
+independent paid steps at the same time: the sheets after the first, each beat's clip as soon as its keyframe is drawn,
+and the mood cues alongside the keyframes. Every project change, media write, save and log line holds `Studio.lock`.
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 import json
 import math
 import os
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from . import pipeline as P
 from .genai import Client, GeminiError, StopRun
@@ -110,12 +117,24 @@ def _tone(v) -> str:
     return v if v in ("moonlit-indigo", "warm-dusk") else "daylight-paper"
 
 
+def media_stem(name: str) -> str:
+    """The file name (without extension) Studio.media writes `name` to."""
+    return re.sub(r'[^A-Za-z0-9._-]+', '-', name)
+
+
 class Studio:
     def __init__(self, project: dict, out_dir: str, ai: Client, log=print):
         self.p = project
         self.out = out_dir
         self.ai = ai
-        self.log = log
+        # one lock for every change to the project, media write, save and log line, so steps running at the same time
+        # (run's `parallel`) never save a half-changed project or interleave a line; re-entrant, as updates save
+        self.lock = threading.RLock()
+
+        def locked_log(*args, **kwargs):
+            with self.lock:
+                log(*args, **kwargs)
+        self.log = locked_log
         os.makedirs(os.path.join(out_dir, "media"), exist_ok=True)
         self.save()
 
@@ -127,19 +146,20 @@ class Studio:
             return cls(json.load(f), out_dir, ai, log)
 
     def save(self):
-        self.p["updatedAt"] = now_ms()
-        tmp = os.path.join(self.out, "project.json.tmp")
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(self.p, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, os.path.join(self.out, "project.json"))
+        with self.lock:
+            self.p["updatedAt"] = now_ms()
+            tmp = os.path.join(self.out, "project.json.tmp")
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self.p, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, os.path.join(self.out, "project.json"))
 
     def media(self, url: str, name: str) -> str:
         """Write a data URL to media/<name>.<ext>; -> the project-relative path."""
         raw, mime = P.data_url_bytes(url)
         ext = {"image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "audio/wav": ".wav",
                "audio/x-wav": ".wav", "audio/mpeg": ".mp3", "audio/mp3": ".mp3", "video/mp4": ".mp4"}.get(mime, ".bin")
-        rel = f"media/{re.sub(r'[^A-Za-z0-9._-]+', '-', name)}{ext}"
-        with open(os.path.join(self.out, rel), "wb") as f:
+        rel = f"media/{media_stem(name)}{ext}"
+        with self.lock, open(os.path.join(self.out, rel), "wb") as f:
             f.write(raw)
         return rel
 
@@ -169,44 +189,48 @@ class Studio:
         return next((s for s in self.p["scenes"] if s["id"] == sid), None)
 
     def update_scene(self, sid: str, patch: dict):
-        s = self.scene(sid)
-        if s is None:
-            return
-        for k, v in patch.items():
-            if v is None:
-                s.pop(k, None)
-            else:
-                s[k] = v
-        self.save()
+        with self.lock:
+            s = self.scene(sid)
+            if s is None:
+                return
+            for k, v in patch.items():
+                if v is None:
+                    s.pop(k, None)
+                else:
+                    s[k] = v
+            self.save()
 
     def replace_scene(self, sid: str, new_scenes: list[dict]):
-        idx = next((i for i, s in enumerate(self.p["scenes"]) if s["id"] == sid), -1)
-        if idx == -1:
-            return
-        lst = self.p["scenes"][:idx] + new_scenes + self.p["scenes"][idx + 1:]
-        for i, s in enumerate(lst):
-            s["index"] = i + 1
-        self.p["scenes"] = lst
-        self.save()
+        with self.lock:
+            idx = next((i for i, s in enumerate(self.p["scenes"]) if s["id"] == sid), -1)
+            if idx == -1:
+                return
+            lst = self.p["scenes"][:idx] + new_scenes + self.p["scenes"][idx + 1:]
+            for i, s in enumerate(lst):
+                s["index"] = i + 1
+            self.p["scenes"] = lst
+            self.save()
 
     def characters(self) -> list[dict]:
         return self.p.get("characters") or []
 
     def update_character(self, cid: str, patch: dict, mirror: bool = True):
-        for c in self.characters():
-            if c["id"] == cid:
-                for k, v in patch.items():
-                    if v is None:
-                        c.pop(k, None)
-                    else:
-                        c[k] = v
-        # the stage buttons (StageStyleBible.updateCharacter, StageKeyframes.updateCharacterSheet) mirror the first
-        # ready sheet as the project reference sheet on every update; Auto Produce only when a sheet lands
-        first = next((c.get("referenceSheetImage") for c in self.characters() if c.get("referenceSheetImage")), None)
-        if first and mirror:
-            self.p["referenceSheetImage"] = first
-            self.p["referenceSheetStatus"] = "ready"
-        self.save()
+        with self.lock:
+            for c in self.characters():
+                if c["id"] == cid:
+                    for k, v in patch.items():
+                        if v is None:
+                            c.pop(k, None)
+                        else:
+                            c[k] = v
+            # the stage buttons (StageStyleBible.updateCharacter, StageKeyframes.updateCharacterSheet) mirror the first
+            # ready sheet as the project reference sheet on every update; Auto Produce only when a sheet lands
+            first = next((c.get("referenceSheetImage") for c in self.characters() if c.get("referenceSheetImage")),
+                         None)
+            if first and mirror:
+                self.p["referenceSheetImage"] = first
+                self.p["referenceSheetStatus"] = "ready"
+            self.save()
 
     # ----------------------------------------------------------------- Stage 1
 
@@ -561,10 +585,14 @@ class Studio:
                 if updated:
                     self._auto_split_over_length_beat(dict(updated), d, depth + 1)
 
-    def auto_cast_sheets(self, fresh: bool):
+    def auto_cast_sheets(self, fresh: bool, parallel: int = 1):
         """Step 3 (autoPipelineRunner.ts:976-1152): the missing sheets (all of them in a fresh rebuild), each anchored
         on the first ready sheet's paper craft (in a fresh rebuild, the first sheet drawn now); with no cast, the one
-        project sheet. A failed sheet is marked and the run goes on."""
+        project sheet. A failed sheet is marked and the run goes on.
+
+        With `parallel` > 1 (run's option), the sheets are drawn one at a time only until one is drawn (it is the
+        anchor the one-at-a-time loop would pick, and it never changes after); the rest, which all send that same
+        anchor, are drawn at once, `parallel` at most, and all of them finish before this returns."""
         p = self.p
         chars = copy.deepcopy(self.characters())
         if chars:
@@ -572,6 +600,15 @@ class Studio:
             self.log(f"[stage 2] cast sheets: {len(targets)} to draw of {len(chars)}")
             anchor = None if fresh else next((c["referenceSheetImage"] for c in chars if c.get("referenceSheetImage")),
                                              None)
+            if parallel > 1 and len(targets) > 1 and _own_files([f"sheet-{c['id']}" for c in targets], [anchor]):
+                rest = list(targets)
+                while rest and not anchor:  # one at a time until a sheet is drawn: it anchors the rest
+                    anchor = self._sheet(rest.pop(0), None, mirror=False)
+                steps = _Steps(self, parallel)
+                for c in rest:
+                    steps.submit(self._sheet, c, anchor, mirror=False)
+                steps.close()
+                return
             for c in targets:
                 got = self._sheet(c, anchor, mirror=False)
                 if got and not anchor:
@@ -581,11 +618,18 @@ class Studio:
             return
         self._legacy_sheet()
 
-    def auto_keyframes(self, fresh: bool):
-        """Step 4 (autoPipelineRunner.ts:1159-1337): every beat without a keyframe (all in a fresh rebuild), from the
-        cast as it stands, without drawing any sheet: a character whose sheet failed is described in words only."""
+    def keyframe_targets(self, fresh: bool) -> list[dict]:
+        """The beats Auto Produce's keyframe step draws: every beat without a keyframe (all in a fresh rebuild)."""
         p = self.p
-        targets = list(p["scenes"]) if fresh else [s for s in p["scenes"] if not s.get("keyframeImage")]
+        return list(p["scenes"]) if fresh else [s for s in p["scenes"] if not s.get("keyframeImage")]
+
+    def auto_keyframes(self, fresh: bool, drawn=None, should_stop=None):
+        """Step 4 (autoPipelineRunner.ts:1159-1337): every beat without a keyframe (all in a fresh rebuild), from the
+        cast as it stands, without drawing any sheet: a character whose sheet failed is described in words only.
+        For run's `parallel`: `drawn(scene_id)` is called once each beat's keyframe step is over (drawn or failed),
+        and `should_stop()` true stops the loop before the next keyframe."""
+        p = self.p
+        targets = self.keyframe_targets(fresh)
         self.log(f"[stage 3] keyframes: {len(targets)} to draw of {len(p['scenes'])}")
         if not targets:
             return
@@ -593,11 +637,15 @@ class Studio:
         cover_ok = bool(p.get("isPilot") and not p.get("groundingTrace") and p.get("coverImage"))
         legacy_ref = p.get("referenceSheetImage") or (p.get("coverImage") if cover_ok else None)
         for t in targets:
+            if should_stop is not None and should_stop():
+                break
             scene = self.scene(t["id"]) or t
             prev = self._previous_keyframe(p["scenes"], scene, bool(chars))
             tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
             self._draw_keyframe(scene, cast=bool(chars), refs=self._refs(tagged, chars), prev=prev,
                                 legacy_ref=legacy_ref, cover=True)
+            if drawn is not None:
+                drawn(scene["id"])
 
     def auto_clips(self, fresh: bool):
         """Step 5 (autoPipelineRunner.ts:1344-1481): one clip request per beat that has a keyframe and no current clip
@@ -616,38 +664,123 @@ class Studio:
             self.render_single_shot_video(scene, scene["keyframeImage"], scene.get("narrationDurationSec"),
                                           duration_mode="auto", characters=chars)
 
-    def auto_music(self, fresh: bool):
+    def auto_music(self, fresh: bool, should_stop=None):
         """Step 6 (autoPipelineRunner.ts:1488-1588): a cue per active mood without one (all in a fresh rebuild). A
-        new cue becomes the project's musicAudio when it is heroic-warm or there is none yet."""
+        new cue becomes the project's musicAudio when it is heroic-warm or there is none yet. For run's `parallel`,
+        `should_stop()` true stops the loop before the next cue."""
         p = self.p
-        moods = get_active_project_moods(p)
-        targets = moods if fresh else [m for m in moods if not get_mood_cue_track(p, m).get("audio")]
+        with self.lock:
+            moods = get_active_project_moods(p)
+            targets = moods if fresh else [m for m in moods if not get_mood_cue_track(p, m).get("audio")]
         self.log(f"[stage 5] mood cues: {', '.join(targets) or 'none missing'}")
         for mood in targets:
-            track = get_mood_cue_track(p, mood)
-            if mood == "heroic-warm":
-                p["musicStatus"] = "generating"
-            cues = p.setdefault("musicCues", {})
-            cues[mood] = _defined({**get_mood_cue_track(p, mood), "status": "generating", "error": None})
-            self.save()
+            if should_stop is not None and should_stop():
+                break
+            with self.lock:
+                track = get_mood_cue_track(p, mood)
+                if mood == "heroic-warm":
+                    p["musicStatus"] = "generating"
+                cues = p.setdefault("musicCues", {})
+                cues[mood] = _defined({**get_mood_cue_track(p, mood), "status": "generating", "error": None})
+                self.save()
             try:
                 res = P.generate_acoustic_music(self.ai, track["prompt"], mood)
             except Exception as e:
                 if isinstance(e, StopRun):
                     raise
-                cues[mood] = _defined({**get_mood_cue_track(p, mood), "status": "error", "error": str(e)})
-                self.save()
+                with self.lock:
+                    cues[mood] = _defined({**get_mood_cue_track(p, mood), "status": "error", "error": str(e)})
+                    self.save()
                 self.log(f"  cue {mood} failed: {e}")
                 continue
             audio = self.media(res["audioDataUrl"], f"music-{mood}")
-            prompt = get_mood_cue_track(p, mood)["prompt"]
-            if mood == "heroic-warm" or not p.get("musicAudio"):
-                p["musicAudio"] = audio
-                p["musicStatus"] = "ready"
-            p.pop("musicError", None)
-            cues[mood] = {"prompt": prompt, "audio": audio, "status": "ready"}
-            self.save()
+            with self.lock:
+                prompt = get_mood_cue_track(p, mood)["prompt"]
+                if mood == "heroic-warm" or not p.get("musicAudio"):
+                    p["musicAudio"] = audio
+                    p["musicStatus"] = "ready"
+                p.pop("musicError", None)
+                cues[mood] = {"prompt": prompt, "audio": audio, "status": "ready"}
+                self.save()
             self.log(f"  cue {mood}")
+
+    def auto_overlapped(self, fresh: bool, stages, parallel: int):
+        """Steps 4-6 with run's `parallel` > 1 (a deviation from Paperwing's orchestration; the requests are the same).
+        The keyframes are drawn here, one at a time in their usual order, since each sends the latest earlier keyframe
+        sharing a character. Each beat's clip, which sends only its own keyframe, its characters' sheets and its own
+        text, goes to `parallel` worker threads as soon as that beat's keyframe step is over (a beat that already had
+        its keyframe, at once); the beats animated are exactly step 5's (`wants_clip`), so one whose keyframe failed
+        gets none. The mood cues, which depend only on the beats' moods, go to the same workers when the keyframes
+        start, one after another as step 6 makes them (the first one composed can become musicAudio). At most
+        `parallel` paid steps are in flight, the keyframe being drawn counted as one. A failed clip or cue is marked
+        and the rest go on; a StopRun or any other error starts nothing new, waits for the steps in flight and is
+        raised here, after them."""
+        p = self.p
+        keyframes, videos, music = "keyframes" in stages, "videos" in stages, "music" in stages
+        drawing = [s["id"] for s in self.keyframe_targets(fresh)] if keyframes else []
+        if not videos and not (keyframes and music):  # nothing runs beside anything else
+            if keyframes:
+                self.auto_keyframes(fresh)
+            if music:
+                self.auto_music(fresh)
+            return
+        if not (_own_files([f"keyframe-{sid}" for sid in drawing],
+                           [s.get("keyframeImage") for s in p["scenes"] if s["id"] not in drawing])
+                and _own_files([f"video-{s['id']}" for s in p["scenes"]])):
+            self.log("[parallel] some beats' media share a file name: keyframes, clips and cues one at a time")
+            if keyframes:
+                self.auto_keyframes(fresh)
+            if videos:
+                self.auto_clips(fresh)
+            if music:
+                self.auto_music(fresh)
+            return
+        steps = _Steps(self, parallel)
+        chars = copy.deepcopy(self.characters())  # as auto_clips takes them: no step here changes the cast
+        asked = []
+
+        def clip(sid):  # auto_clips' loop body, for one beat
+            scene = self.scene(sid)
+            if not scene or not scene.get("keyframeImage"):
+                return
+            self.render_single_shot_video(scene, scene["keyframeImage"], scene.get("narrationDurationSec"),
+                                          duration_mode="auto", characters=chars)
+
+        def ask(sid):
+            scene = self.scene(sid)
+            if scene is not None and wants_clip(scene, fresh):
+                asked.append(compute_target_video_duration_sec(scene, "auto", p["language"]))
+                steps.submit(clip, sid)
+
+        try:
+            with steps.holding(keyframes):  # the keyframe chain takes one of the `parallel` places throughout
+                if videos:
+                    ready = [s for s in p["scenes"] if s["id"] not in drawing and wants_clip(s, fresh)]
+                    est = sum(compute_target_video_duration_sec(s, "auto", p["language"]) for s in ready)
+                    if drawing:  # how many of those get a clip is known only as each keyframe lands
+                        self.log(f"[stage 4] AI clips: {len(ready)} to render now (about {est}s of video), then each "
+                                 f"beat drawn below as soon as its keyframe is; up to {parallel} paid steps at once")
+                    else:
+                        self.log(f"[stage 4] AI clips: {len(ready)} to render, about {est}s of video "
+                                 f"(~${est * 0.0695:.2f}), up to {parallel} at once"
+                                 + ("" if any(s.get("keyframeImage") for s in p["scenes"])
+                                    else "; no keyframes available to animate"))
+                    for s in ready:
+                        ask(s["id"])
+                if music:
+                    steps.submit(self.auto_music, fresh, should_stop=steps.stopped.is_set)
+                if keyframes:
+                    self.auto_keyframes(fresh, drawn=ask if videos else None, should_stop=steps.stopped.is_set)
+        except BaseException as e:
+            steps.fail(e)
+        try:
+            steps.close()
+        finally:
+            if videos and drawing:
+                est = sum(asked)
+                self.log(f"[stage 4] AI clips: {len(asked)} asked for, about {est}s of video (~${est * 0.0695:.2f})"
+                         + ("" if any(s.get("keyframeImage") for s in p["scenes"])
+                            else "; no keyframes available to animate"))
 
     def cleanup_generating_flags(self):
         """cleanupGeneratingFlags (autoPipelineRunner.ts:370-422), when a run stops or fails part-way."""
@@ -655,22 +788,23 @@ class Studio:
 
         def settle(status, has):
             return ("ready" if has else "idle") if status == "generating" else status
-        if p.get("referenceSheetStatus") == "generating":
-            p["referenceSheetStatus"] = settle("generating", p.get("referenceSheetImage"))
-        if p.get("musicStatus") == "generating":
-            p["musicStatus"] = settle("generating", p.get("musicAudio"))
-        for track in (p.get("musicCues") or {}).values():
-            if track and track.get("status") == "generating":
-                track["status"] = settle("generating", track.get("audio"))
-        for c in self.characters():
-            if c.get("referenceSheetStatus") == "generating":
-                c["referenceSheetStatus"] = settle("generating", c.get("referenceSheetImage"))
-        for s in p["scenes"]:
-            for status, asset in (("narrationStatus", "narrationAudio"), ("keyframeStatus", "keyframeImage"),
-                                  ("videoStatus", "videoClipUrl")):
-                if s.get(status) == "generating":
-                    s[status] = settle("generating", s.get(asset))
-        self.save()
+        with self.lock:
+            if p.get("referenceSheetStatus") == "generating":
+                p["referenceSheetStatus"] = settle("generating", p.get("referenceSheetImage"))
+            if p.get("musicStatus") == "generating":
+                p["musicStatus"] = settle("generating", p.get("musicAudio"))
+            for track in (p.get("musicCues") or {}).values():
+                if track and track.get("status") == "generating":
+                    track["status"] = settle("generating", track.get("audio"))
+            for c in self.characters():
+                if c.get("referenceSheetStatus") == "generating":
+                    c["referenceSheetStatus"] = settle("generating", c.get("referenceSheetImage"))
+            for s in p["scenes"]:
+                for status, asset in (("narrationStatus", "narrationAudio"), ("keyframeStatus", "keyframeImage"),
+                                      ("videoStatus", "videoClipUrl")):
+                    if s.get(status) == "generating":
+                        s[status] = settle("generating", s.get(asset))
+            self.save()
 
     # ----------------------------------------------------------------- Stage 2
 
@@ -828,8 +962,9 @@ class Studio:
             self.log(f"  keyframe failed for {scene['title']}: {e}")
             return None
         rel = self.media(res["imageDataUrl"], f"keyframe-{scene['id']}")
-        if cover and not p.get("coverImage"):
-            p["coverImage"] = rel
+        with self.lock:
+            if cover and not p.get("coverImage"):
+                p["coverImage"] = rel
         self.update_scene(scene["id"], {"keyframeImage": rel, "lastResolvedReferenceMode": res["resolvedReferenceMode"],
                                         "keyframeStatus": "ready", "keyframeError": None})
         self.log(f"  keyframe {scene.get('index', 0):>2} [{', '.join(scene.get('characterIds') or []) or 'scenery'}]"
@@ -1083,13 +1218,14 @@ class Studio:
     def _cue(self, mood: str, patch: dict):
         """StageScreeningRoom.updateMoodCue: the cue as getMoodCueTrack sees it (a derived prompt when none is stored),
         patched; a heroic-warm cue also becomes the project's musicAudio."""
-        cues = self.p.setdefault("musicCues", {})
-        cues[mood] = _defined({**get_mood_cue_track(self.p, mood), **patch})
-        if mood == "heroic-warm" and patch.get("audio"):
-            self.p["musicAudio"] = patch["audio"]
-            self.p["musicStatus"] = "ready"
-            self.p.pop("musicError", None)
-        self.save()
+        with self.lock:
+            cues = self.p.setdefault("musicCues", {})
+            cues[mood] = _defined({**get_mood_cue_track(self.p, mood), **patch})
+            if mood == "heroic-warm" and patch.get("audio"):
+                self.p["musicAudio"] = patch["audio"]
+                self.p["musicStatus"] = "ready"
+                self.p.pop("musicError", None)
+            self.save()
 
     # ----------------------------------------------------------------- audio locales (AudioLocaleSwitcher)
 
@@ -1178,6 +1314,64 @@ def _defined(d: dict) -> dict:
     return {k: v for k, v in d.items() if v is not None}
 
 
+def _own_files(names, in_use=()) -> bool:
+    """Studio.media writes each of `names` to a file of its own, and none of them to one of `in_use` (project paths):
+    steps that run at the same time then never write a file another step reads or writes."""
+    stems = [media_stem(n) for n in names]
+    used = {os.path.splitext(os.path.basename(x))[0] for x in in_use if x}
+    return len(set(stems)) == len(stems) and not used.intersection(stems)
+
+
+class _Steps:
+    """Paid steps handed to worker threads (run's `parallel`): at most `size` run at once, counting the calling thread
+    while it holds a place (`holding`). Once any step raises (StopRun or anything else), no step that has not started
+    starts; `close` waits for every step that did, then raises the first error, as the one-at-a-time loop would have
+    ended on it. Each step releases its thread's budget reservation when it ends (genai.Ledger.check)."""
+
+    def __init__(self, studio: Studio, size: int):
+        self.studio = studio
+        self.places = threading.BoundedSemaphore(size)
+        self.stopped = threading.Event()
+        self.errors: list[BaseException] = []
+        self.skipped = 0
+        self._guard = threading.Lock()
+        self._pool = ThreadPoolExecutor(max_workers=size, thread_name_prefix="paperwing-step")
+
+    def holding(self, hold: bool = True):
+        return self.places if hold else contextlib.nullcontext()
+
+    def fail(self, e: BaseException):
+        with self._guard:
+            self.errors.append(e)
+        self.stopped.set()
+
+    def submit(self, fn, *args, **kwargs):
+        def step():
+            with self.places:
+                if self.stopped.is_set():
+                    with self._guard:
+                        self.skipped += 1
+                    return
+                try:
+                    fn(*args, **kwargs)
+                except BaseException as e:  # noqa: B902 - every error ends the run, after the steps in flight
+                    self.fail(e)
+                finally:
+                    release = getattr(getattr(self.studio.ai, "ledger", None), "release", None)
+                    if release is not None:
+                        release()
+        self._pool.submit(step)
+
+    def close(self):
+        self._pool.shutdown(wait=True)
+        if self.skipped:
+            self.studio.log(f"  [parallel] {self.skipped} step(s) not started: the run is stopping")
+        if self.errors:
+            for e in self.errors[1:]:
+                self.studio.log(f"  [parallel] also raised while stopping: {type(e).__name__}: {e}")
+            raise self.errors[0]
+
+
 STAGES = ("storyboard", "voices", "sheets", "keyframes", "videos", "music")
 MODES = ("smart-complete", "fresh-rebuild")  # Auto Produce: "Complete Missing Steps" / "Fresh rebuild"
 
@@ -1207,6 +1401,12 @@ def is_scene_video_fresh(s: dict) -> bool:
     return s.get("videoRenderedNarrationText") is None or s["videoRenderedNarrationText"] == s["narrationText"]
 
 
+def wants_clip(s: dict, fresh: bool) -> bool:
+    """Auto Produce's clip step (Studio.auto_clips) animates this beat: it has a keyframe and, unless the run is a
+    fresh rebuild, no current clip."""
+    return bool(s.get("keyframeImage")) and (fresh or not is_scene_video_fresh(s))
+
+
 def resolve_auto_parameters(p: dict) -> dict:
     """resolveAutoParameters (autoPipelineRunner.ts:89-103): Auto Produce always draws at 'high' quality and cuts
     clips to the voice ('auto'); grounding is on unless the project says otherwise (`!== undefined`: a stored
@@ -1216,7 +1416,7 @@ def resolve_auto_parameters(p: dict) -> dict:
             "useSearchGrounding": p["useSearchGrounding"] if "useSearchGrounding" in p else True}
 
 
-def run(studio: Studio, stages=STAGES, mode: str = "smart-complete"):
+def run(studio: Studio, stages=STAGES, mode: str = "smart-complete", parallel: int = 1):
     """Paperwing's Auto Produce, src/utils/autoPipelineRunner.ts @ 32bc637.
 
     mode "smart-complete" ("Complete Missing Steps") keeps every finished asset whose inputs are unchanged;
@@ -1224,9 +1424,16 @@ def run(studio: Studio, stages=STAGES, mode: str = "smart-complete"):
     re-animates and re-scores everything. Each step is Auto Produce's own (Studio.auto_*), not the stage buttons'.
     A failed sheet, keyframe, clip or cue is marked and the run goes on; any other failure (storyboard, One-Take,
     a split or a split beat's voice) ends the run, raised here. Either way, and on a budget or time stop, nothing is
-    left marked "generating"."""
+    left marked "generating".
+
+    parallel (default 1, and 0 alike: one paid step at a time, as Paperwing) > 1 is the most paid steps in flight at
+    once: the sheets after the first one drawn (Studio.auto_cast_sheets), then the keyframes in order with each beat's
+    clip and the mood cues beside them (Studio.auto_overlapped). The same requests are sent, only sooner; storyboard
+    and narration stay one at a time. A deviation from Paperwing's orchestration, off unless asked for."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
+    if isinstance(parallel, bool) or not isinstance(parallel, int) or parallel < 0:
+        raise ValueError(f"parallel must be a whole number of paid steps at once (got {parallel!r})")
     fresh = mode == "fresh-rebuild"
     studio.p.update(resolve_auto_parameters(studio.p))
     studio.save()
@@ -1244,14 +1451,19 @@ def run(studio: Studio, stages=STAGES, mode: str = "smart-complete"):
                 studio.stage1_extract_cast()
         if "voices" in stages:
             studio.auto_narration(fresh)
-        if "sheets" in stages:
-            studio.auto_cast_sheets(fresh)
-        if "keyframes" in stages:
-            studio.auto_keyframes(fresh)
-        if "videos" in stages:
-            studio.auto_clips(fresh)
-        if "music" in stages:
-            studio.auto_music(fresh)
+        if parallel > 1:  # the opt-in deviation: independent paid steps at the same time
+            if "sheets" in stages:
+                studio.auto_cast_sheets(fresh, parallel)
+            studio.auto_overlapped(fresh, stages, parallel)
+        else:  # Paperwing's order, one step at a time
+            if "sheets" in stages:
+                studio.auto_cast_sheets(fresh)
+            if "keyframes" in stages:
+                studio.auto_keyframes(fresh)
+            if "videos" in stages:
+                studio.auto_clips(fresh)
+            if "music" in stages:
+                studio.auto_music(fresh)
     except BaseException:
         studio.cleanup_generating_flags()
         raise

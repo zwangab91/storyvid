@@ -365,7 +365,7 @@ returns.
 | Module | Ports |
 |---|---|
 | `pipeline.py` | `server/geminiPipeline.ts`: prompts, schemas, request bodies, One-Take DSP (WAV parsing, silence valleys, slicing with fades) |
-| `genai.py` | the `@google/genai` calls over REST (one attempt per call, as the SDK makes without `retryOptions`), plus a spend ledger with a budget and a time limit (`StopRun`) |
+| `genai.py` | the `@google/genai` calls over REST (one attempt per call, as the SDK makes without `retryOptions`), plus a spend ledger with a budget and a time limit (`StopRun`); both safe to share between threads (`parallel`, below) |
 | `studio.py` | the stage buttons' handlers (`Stage*.tsx`), Auto Produce's own steps (`src/utils/autoPipelineRunner.ts`, both modes) and the audio-locale switcher's dub (`AudioLocaleSwitcher.tsx`); `project.json` + `media/` files, saved after every step so a run resumes where it stopped |
 | `locales.py` | `src/utils/audioLocales.ts`: one picture, a script and narration per language (`audioLocales`, `activeAudioLocale`), archive refs |
 | `moods.py`, `measure.py` | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`, the estimates and media measuring in `apiClient.ts` |
@@ -462,6 +462,46 @@ The differences are:
   Paperwing's. A story with no storyboard yet (a new custom story's one placeholder beat, `manifest.needs_storyboard`)
   refuses stages without `storyboard` before any call: voicing or drawing the placeholder would make it stop looking
   like one, and the Director would never run.
+- `"parallel": N` (a manifest key, 1–8; `PAPERWING_PARALLEL` overrides it, and `--parallel N` on
+  `python -m paperwing run` and `python -m storyvid.assets` overrides both; absent, 0 or 1 by default, which is
+  Paperwing's one call at a time). Paperwing starts each Gemini call when the one before has returned, so a 7–8 beat
+  film waits 8–11 minutes on Google. With N > 1, `studio.run(..., parallel=N)` keeps up to N paid steps in flight at
+  once. The requests do not change, only when they start: the same functions build the same bodies.
+  `tests/test_paperwing_parallel.py` compares them body by body with a one-at-a-time run (fresh rebuild,
+  smart-complete, part-made films), along with the project each run leaves. With the option off the code path is the
+  old one, with no threads.
+  - What overlaps. Cast sheets are drawn one at a time until one is drawn: that is the anchor the one-at-a-time loop
+    would pick, and every later sheet sends it, so the rest are drawn at once (`Studio.auto_cast_sheets`). Each beat's
+    Omni clip starts as soon as its own keyframe step is over. A clip sends only its own keyframe, its tagged
+    characters' sheets, its text and a length from its voice; nothing from another beat's clip. A beat that already
+    had its keyframe starts at the beginning (`Studio.auto_overlapped`). The mood cues depend only on the beats'
+    moods, so they are composed while the keyframes are drawn.
+  - What stays one at a time, and why. The storyboard and narration: each step needs the one before, and a split
+    re-voices. Every sheet is finished before the first keyframe, because keyframes send them. The keyframes are drawn
+    in order on the main thread, because each sends the latest earlier keyframe that shares a character. The cues are
+    composed one after another, because the first one composed can become `musicAudio`.
+  - The clips asked for are exactly the ones Auto Produce's clip step asks for (`studio.wants_clip`). In a fresh
+    rebuild, that is every beat with a keyframe: a beat whose redraw failed keeps its old keyframe and is animated
+    from it, as Paperwing's step does. Otherwise, it is every beat with a keyframe and no current clip. A beat with no
+    keyframe gets no clip.
+  - N counts the keyframe being drawn: the keyframe chain holds one place while it runs, and the worker threads
+    share the rest.
+  - Budget and stops. The ledger is locked. Its check counts the calls other threads have checked but not yet
+    recorded: each call's estimate is reserved from its check until the call is recorded when Gemini accepts it, or
+    fails. So N calls that start together cannot overshoot `budget_usd` between them. With one call at a time nothing
+    is reserved, and the checks and their numbers are as before. On a `StopRun` (budget or time) or any other error,
+    in any thread, nothing new starts. The calls in flight finish and are recorded and saved, every `generating` flag
+    is reset, and the first error is raised from `run`, as the one-at-a-time run raises it. A failed sheet, clip or
+    cue is marked and the run goes on, as before.
+  - What differs from one at a time. The order of the calls, and so of the records in `spend.json` and of the log
+    lines; the `[stage 4]` line names the clips ready at once, and a closing line gives the total. Under a budget or
+    time stop, which assets were made: clips start while keyframes are still being drawn, so a stop can leave the
+    last beats without keyframes, where the one-at-a-time run would draw every keyframe and stop among the clips. A
+    re-run of the manifest fills in what is missing either way.
+  - Threads. Every project change, media write, save and log line holds `Studio.lock`. A `genai.Client` that makes
+    its own HTTP session makes one per thread (`requests.Session` is not documented as thread-safe); the bytes sent
+    are the same. If two beats' media files would share a name, that phase runs one at a time.
+  - The workflow has no input for it; set it in the manifest.
 
 **What Paperwing's own film shows.** Paperwing's Dec 2 夸父 (the Drive archive `shanhaijing/kuafu`) has six beats from a
 fresh rebuild: the canonical Kuafu the grounding pass finds (topknot, two snake ear ornaments, a snake on each wrist,
@@ -892,8 +932,9 @@ ever adds objects.
 "Generate assets" workflow with a manifest from `paperwing/runs/`, or the Cloud Run job below with the same manifest. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
 run of a manifest without either, or with one that is not a number above 0, is refused before any call
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
-continues. The dry run's estimate (`manifest.estimate`, also the hosted studio's "dry run" figure) prices only what
-the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
+continues. An optional `"parallel": N` (1–8, `PAPERWING_PARALLEL` overrides it) runs up to N independent paid steps at
+once, sending the same requests (the deviation above); a bad value is refused before any call. The dry run's estimate
+(`manifest.estimate`, also the hosted studio's "dry run" figure) prices only what the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
 existing beat's clip at its own target length (`ceil(voice + 0.9 s)` once voiced), for the run's stages; a finished
 film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech)
 of 11 s clips: the r3 rebuilds came back with 7–8 beats whose clips ran 10–14 s, not the 6–10 s the Director aims at
@@ -991,6 +1032,7 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 | `STORYVID_FONT_ZH`, `STORYVID_FONT_ZH_TITLE` | Override the Chinese caption and title fonts |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
+| `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |
 | `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `MAX_IMAGES`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
 | `PAPERWING_COMMIT` | The commit a Cloud Run image was built from (set by its build; versions record it) |
 | `STUDIO_RUNNER` | Hosted studio, optional: where runs go, `cloud-run` or `github` (default: Cloud Run when the films are in the bucket and `store.json` has `"cloudRun"`) |

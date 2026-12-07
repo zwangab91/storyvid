@@ -14,12 +14,18 @@ Like Paperwing (whose SDK client is built without `retryOptions`, so @google/gen
 is not retried: the error goes to the caller at once. `Client(retries=N)` opts in to retrying 429/5xx answers and
 network errors up to N more times (waits of 15, 30, 45 s and 10, 20, 30 s) and to polling a video URI until it can be
 downloaded; that is a deviation from Paperwing and is off by default, including in the manifest runs in CI.
+
+Both are safe to share between threads (studio.run's `parallel`): the ledger is locked, and its budget check counts
+the calls other threads have checked and not yet recorded (`Ledger.check` reserves each call's estimate until it is
+recorded or fails), so calls that start together cannot overshoot the budget. A Client that makes its own HTTP session
+makes one per thread; a session passed in is shared as it is.
 """
 from __future__ import annotations
 
 import base64
 import json
 import os
+import threading
 import time
 
 BASE = "https://generativelanguage.googleapis.com"
@@ -53,7 +59,8 @@ class StopRun(GeminiError):
 
 
 class Ledger:
-    """Spend log: one record per call, kept in <out>/spend.json."""
+    """Spend log: one record per call, kept in <out>/spend.json. Thread-safe: the records are read and written under
+    one lock, and `check` counts the calls other threads are about to make (their reservations)."""
 
     def __init__(self, path: str | None = None, budget_usd: float | None = None, deadline: float | None = None):
         self.path = path
@@ -61,20 +68,44 @@ class Ledger:
         self.deadline = deadline  # epoch seconds after which no new call starts
         self.on_record = None  # optional callable(record), called after each new record is saved
         self.records: list[dict] = []
+        self._lock = threading.RLock()
+        self._reserved: dict[int, float] = {}  # thread -> estimate of the call it checked and has not recorded yet
         if path and os.path.isfile(path):
             with open(path, encoding="utf-8") as f:
                 self.records = json.load(f).get("calls", [])
 
     @property
     def total(self) -> float:
-        return round(sum(r.get("usd", 0.0) for r in self.records), 4)
+        with self._lock:
+            return round(sum(r.get("usd", 0.0) for r in self.records), 4)
+
+    def in_flight(self) -> float:
+        """What the calls other threads have checked and not recorded yet would cost, at their estimates."""
+        me = threading.get_ident()
+        with self._lock:
+            return sum(v for k, v in self._reserved.items() if k != me)
 
     def check(self, upcoming_usd: float = 0.0, what: str = ""):
-        if self.deadline is not None and time.time() > self.deadline:
-            raise StopRun(f"time limit reached before {what or 'the next call'}")
-        if self.budget is not None and self.total + upcoming_usd > self.budget:
-            raise StopRun(f"budget ${self.budget:.2f} would be exceeded by {what or 'this call'} "
-                              f"(spent ${self.total:.2f}, next about ${upcoming_usd:.2f})")
+        """Raise StopRun if the call about to start is past the deadline or would take the spend past the budget,
+        counting the calls other threads have in flight; otherwise reserve its estimate for this thread until the call
+        is recorded (`add`) or given up (`release`). With one thread nothing is reserved by another, so the test is
+        spent + upcoming > budget, as it always was."""
+        with self._lock:
+            if self.deadline is not None and time.time() > self.deadline:
+                raise StopRun(f"time limit reached before {what or 'the next call'}")
+            others = self.in_flight()
+            if self.budget is not None and self.total + others + upcoming_usd > self.budget:
+                raise StopRun(f"budget ${self.budget:.2f} would be exceeded by {what or 'this call'} "
+                              f"(spent ${self.total:.2f}, next about ${upcoming_usd:.2f}"
+                              + (f", ${others:.2f} more in flight" if others else "") + ")")
+            me = threading.get_ident()
+            if upcoming_usd > self._reserved.get(me, 0.0):  # a second check of the same call keeps the larger one
+                self._reserved[me] = upcoming_usd
+
+    def release(self):
+        """This thread's checked call will not be recorded (it failed, or was never made): drop its reservation."""
+        with self._lock:
+            self._reserved.pop(threading.get_ident(), None)
 
     def add(self, model: str, purpose: str, usage: dict | None = None, extra: dict | None = None):
         usd, tokens = price_of(model, usage or {})
@@ -84,9 +115,11 @@ class Ledger:
             rec["price_is_estimate"] = True
         if extra:
             rec.update(extra)
-        self.records.append(rec)
-        self.save()
-        if self.on_record:
+        with self._lock:
+            self.records.append(rec)
+            self._reserved.pop(threading.get_ident(), None)  # the call is counted in the records now
+            self.save()
+        if self.on_record:  # outside the lock: the callback may take the studio's lock
             self.on_record(rec)
         return rec
 
@@ -99,9 +132,17 @@ class Ledger:
     def settle(self, rec: dict, usage: dict | None, extra: dict | None = None) -> dict:
         """The answer of an accepted call was read: price the record from its usage, as `add` does, and confirm it."""
         usd, tokens = price_of(rec["model"], usage or {})
-        rec.update({"usd": round(usd, 5), "tokens": tokens, **(extra or {})})
-        rec.pop("unconfirmed", None)
-        self.save()
+        with self._lock:
+            rec.update({"usd": round(usd, 5), "tokens": tokens, **(extra or {})})
+            rec.pop("unconfirmed", None)
+            self.save()
+        return rec
+
+    def note(self, rec: dict, extra: dict) -> dict:
+        """Add fields to a record already saved (an interaction's id), and save."""
+        with self._lock:
+            rec.update(extra)
+            self.save()
         return rec
 
     def save(self):
@@ -109,18 +150,19 @@ class Ledger:
         (or a record that cannot be written) never leaves a torn ledger that the next run would read as no spend."""
         if not self.path:
             return
-        os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
-        by_model: dict[str, float] = {}
-        for r in self.records:
-            by_model[r["model"]] = round(by_model.get(r["model"], 0.0) + r.get("usd", 0.0), 4)
-        tmp = f"{self.path}.tmp"
-        try:
-            with open(tmp, "w", encoding="utf-8") as f:
-                json.dump({"total_usd": self.total, "by_model": by_model, "calls": self.records}, f, indent=1)
-            os.replace(tmp, self.path)
-        finally:
-            if os.path.exists(tmp):
-                os.remove(tmp)
+        with self._lock:
+            os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
+            by_model: dict[str, float] = {}
+            for r in self.records:
+                by_model[r["model"]] = round(by_model.get(r["model"], 0.0) + r.get("usd", 0.0), 4)
+            tmp = f"{self.path}.tmp"
+            try:
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump({"total_usd": self.total, "by_model": by_model, "calls": self.records}, f, indent=1)
+                os.replace(tmp, self.path)
+            finally:
+                if os.path.exists(tmp):
+                    os.remove(tmp)
 
 
 def price_of(model: str, usage: dict) -> tuple[float, dict]:
@@ -209,10 +251,29 @@ class Client:
         self.ledger = ledger or Ledger()
         self.log = log
         self.retries = max(0, int(retries or 0))  # 0: one attempt per call, as Paperwing makes
+        self._local = threading.local()
+        self._shared = session  # a session passed in (a test's stand-in) serves every thread as it is
+        # requests.Session is not documented as thread-safe: one per thread (the others made on first use)
         if session is None:
-            import requests
-            session = requests.Session()
-        self.http = session
+            self._local.session = self._new_session()
+
+    @staticmethod
+    def _new_session():
+        import requests
+        return requests.Session()
+
+    @property
+    def http(self):
+        if self._shared is not None:
+            return self._shared
+        s = getattr(self._local, "session", None)
+        if s is None:
+            s = self._local.session = self._new_session()
+        return s
+
+    @http.setter
+    def http(self, session):
+        self._shared = session
 
     def _headers(self) -> dict:
         if not self.api_key:
@@ -250,8 +311,12 @@ class Client:
     def generate_content(self, model: str, contents, config: dict | None = None, api_version: str = "v1beta",
                          purpose: str = "") -> dict:
         url = f"{BASE}/{api_version}/models/{model}:generateContent"
-        self.ledger.check(UPCOMING.get(model, 0.05), purpose or model)
-        r = self._post(url, build_body(contents, config))
+        try:
+            self.ledger.check(UPCOMING.get(model, 0.05), purpose or model)
+            r = self._post(url, build_body(contents, config))
+        except BaseException:
+            self.ledger.release()  # not accepted: nothing to record, nothing in flight
+            raise
         rec = self.ledger.accepted(model, purpose, UPCOMING.get(model, 0.05))
         data = r.json()
         self.ledger.settle(rec, data.get("usageMetadata"))
@@ -260,8 +325,12 @@ class Client:
     def generate_content_stream(self, model: str, contents, config: dict | None = None, api_version: str = "v1beta",
                                 purpose: str = "") -> list[dict]:
         url = f"{BASE}/{api_version}/models/{model}:streamGenerateContent?alt=sse"
-        self.ledger.check(UPCOMING.get(model, 0.05), purpose or model)
-        r = self._post(url, build_body(contents, config), stream=True)
+        try:
+            self.ledger.check(UPCOMING.get(model, 0.05), purpose or model)
+            r = self._post(url, build_body(contents, config), stream=True)
+        except BaseException:
+            self.ledger.release()
+            raise
         rec = self.ledger.accepted(model, purpose, UPCOMING.get(model, 0.05))
         chunks, usage = [], None
         for line in r.iter_lines(decode_unicode=True):
@@ -280,13 +349,16 @@ class Client:
         """POST /v1beta/interactions, then poll it while it is in progress. The clip is recorded as paid the moment the
         POST is accepted, with the interaction's id (and its video URI, when it has one) kept in its ledger record."""
         url = f"{BASE}/v1beta/interactions"
-        self.ledger.check(0.0, purpose or "interaction")
-        r = self._post(url, body, timeout=max(timeout, 900))
+        try:  # generate_scene_video's own check reserved the clip's estimate; this one keeps it
+            self.ledger.check(0.0, purpose or "interaction")
+            r = self._post(url, body, timeout=max(timeout, 900))
+        except BaseException:
+            self.ledger.release()
+            raise
         rec = self.ledger.accepted(body.get("model", "?"), purpose, interaction_estimate(body))
         data = r.json()
         if data.get("id"):
-            rec["interaction"] = data["id"]
-            self.ledger.save()
+            self.ledger.note(rec, {"interaction": data["id"]})
         t0 = time.time()
         while data.get("id") and data.get("status") in ("in_progress", "pending", "queued") and not _find_block(data, "video"):
             if time.time() - t0 > 900:

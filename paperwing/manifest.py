@@ -11,10 +11,13 @@
       "minutes": 150,                                 # ... or after this long, so the run can save and be resumed
                                                       # (required; PAPERWING_MINUTES overrides it)
       "export": true,                                 # render the film (WebM as Paperwing exports it, plus MP4)
-      "dub": ["en"]                                   # optional: after the main stages, record each listed audio
+      "dub": ["en"],                                  # optional: after the main stages, record each listed audio
                                                       # locale's One-Take narration over the same picture and export
                                                       # it as master_<locale>.webm/.mp4; an entry may also be
                                                       # {"locale": "en", "voice": "Puck"}
+      "parallel": 4                                   # optional: the most paid steps in flight at once (1-8; absent,
+                                                      # 0 or 1: one at a time, as Paperwing). PAPERWING_PARALLEL
+                                                      # overrides it
     }
 
 Give either "pilot" or "custom" ("source" is relative to the manifest). A paid run needs "budget_usd" and "minutes",
@@ -30,11 +33,19 @@ are skipped (a deviation the studio asks for, off unless set: docs/ARCHITECTURE.
 storyboard yet (a new custom story's one placeholder beat) refuses stages without "storyboard". A fresh rebuild of
 stages without "storyboard" is recorded in the project once it starts paying, so a re-run continues as
 "smart-complete"; the first run that includes the storyboard still rebuilds it.
+
+"parallel" (or PAPERWING_PARALLEL, environment, which overrides it: a whole number from 1 to 8) runs independent paid
+steps at the same time, at most that many at once: the cast sheets after the first one drawn, then the keyframes in
+their usual order with each beat's clip started as soon as its keyframe is drawn and the mood cues beside them. The
+requests are Paperwing's, only sent sooner; the budget check counts the calls in flight. Absent, 0 or 1, a run is
+Paperwing's one step at a time (studio.run's `parallel`; a deviation, off unless set: docs/ARCHITECTURE.md,
+"Deviations").
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import time
 
 import math
@@ -63,6 +74,28 @@ def stages_from_env(env=None) -> tuple[str, ...] | None:
     return tuple(s for s in STAGES if s in raw)
 
 
+MAX_PARALLEL = 8  # paid steps in flight at once, at most: a clip pool this wide keeps up with one keyframe at a time
+
+
+def parallel_from(m: dict, env=None, given=None) -> int:
+    """-> the most paid steps a run has in flight at once: `given` (the command line's --parallel), else
+    PAPERWING_PARALLEL, else the manifest's "parallel", else 1 (one at a time, as Paperwing). The command line and the
+    environment take a whole number from 1 to 8; the manifest also 0, which, like 1, is one at a time."""
+    def whole(v, lo: int, where: str) -> int:
+        if isinstance(v, bool) or not isinstance(v, int) or not lo <= v <= MAX_PARALLEL:
+            raise ManifestError(f"{where} must be a whole number from {lo} to {MAX_PARALLEL}: the most paid steps in "
+                                f"flight at once (got {v!r})")
+        return max(1, v)
+    if given is not None:
+        return whole(given, 1, "--parallel")
+    raw = ((env if env is not None else os.environ).get("PAPERWING_PARALLEL") or "").strip()
+    if raw:
+        return whole(int(raw) if re.fullmatch(r"[0-9]+", raw) else raw, 1, "PAPERWING_PARALLEL")
+    if m.get("parallel") is None:
+        return 1
+    return whole(m["parallel"], 0, 'the manifest\'s "parallel"')  # JSON: a number, not a string of one
+
+
 def load(path: str) -> dict:
     with open(path, encoding="utf-8") as f:
         m = json.load(f)
@@ -72,6 +105,7 @@ def load(path: str) -> dict:
         raise ManifestError('give exactly one of "pilot" or "custom"')
     if m.get("mode", "smart-complete") not in MODES:
         raise ManifestError(f'"mode" must be one of {list(MODES)}')
+    parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
     m["_dir"] = os.path.dirname(os.path.abspath(path))
     m["_dub"] = dubs(m)
     return m
@@ -153,10 +187,11 @@ def needs_storyboard(project: dict) -> bool:
 def _record_fresh_pass(studio: Studio, ledger: Ledger, stages) -> None:
     """A fresh rebuild of stages without the storyboard: record it in the project with the run's first paid call, so a
     re-run of the manifest continues as "smart-complete" instead of paying for every asset of those stages again."""
-    def mark(_rec):
-        if (studio.p.get("autoProduce") or {}).get("mode") != "fresh-rebuild":
-            studio.p["autoProduce"] = {"mode": "fresh-rebuild", "stages": list(stages), "startedAt": now_ms()}
-            studio.save()
+    def mark(_rec):  # from whichever thread made the call (studio.run's `parallel`): under the studio's lock
+        with studio.lock:
+            if (studio.p.get("autoProduce") or {}).get("mode") != "fresh-rebuild":
+                studio.p["autoProduce"] = {"mode": "fresh-rebuild", "stages": list(stages), "startedAt": now_ms()}
+                studio.save()
     ledger.on_record = mark
 
 
@@ -240,8 +275,12 @@ def _dub_recorded(project: dict, locale: str) -> bool:
         return False
 
 
-def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | None = None, log=print) -> dict:
+def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | None = None, log=print,
+        parallel: int | None = None) -> dict:
+    """Run a manifest. `parallel` (the command line's --parallel) overrides PAPERWING_PARALLEL and the manifest's
+    "parallel" (parallel_from)."""
     m = load(manifest_path)
+    width = parallel_from(m, given=parallel)
     os.makedirs(out_dir, exist_ok=True)
     pj = os.path.join(out_dir, "project.json")
     fresh = not os.path.isfile(pj)
@@ -262,7 +301,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + f"; to make: about {est['video_seconds']} s of Omni video, {est['images']} images, {est['cues']} mood cues"
         + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
         + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
-        + (f"; stages: {' '.join(stages)} only" if stages else ""))
+        + (f"; stages: {' '.join(stages)} only" if stages else "")
+        + (f"; up to {width} paid steps at once" if width > 1 else ""))
     if dry_run:
         if capped:
             log(f"[paperwing] warning: {capped}; a paid run of this manifest is refused")
@@ -280,11 +320,12 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         log(f"[paperwing] switching audio back to {base}")
         studio.switch_audio_locale(base)
     stopped = None
+    wide = {"parallel": width} if width > 1 else {}  # unset: studio.run exactly as it always ran
     try:
         if stages:
-            run_studio(studio, stages=stages, mode=mode)
+            run_studio(studio, stages=stages, mode=mode, **wide)
         else:
-            run_studio(studio, mode=mode)
+            run_studio(studio, mode=mode, **wide)
     except StopRun as e:
         stopped = str(e)
         log(f"[paperwing] stopped: {e}. Run the manifest again to continue.")
