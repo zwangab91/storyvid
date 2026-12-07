@@ -27,7 +27,6 @@ import {
   ArrowRight,
   Check,
   ExternalLink,
-  Film,
   FlaskConical,
   GitBranch,
   GitMerge,
@@ -38,6 +37,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { FilmThumb, filmMedia } from './FilmThumb';
 import type { StageId, StoryProject } from '../upstream/src/types/studio';
 import { hashKey, setHashKey, VERSIONS_EVENT } from './nav';
 import {
@@ -528,29 +528,23 @@ export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) 
               {data?.draft ? 'Continue Editing' : filmKey ? `Open Latest Version${latest ? ` (${latest})` : ''}` : 'Open Pipeline'}
               <ArrowRight className="h-4 w-4" />
             </button>
-            <button
-              type="button"
-              disabled={Boolean(busy)}
-              onClick={() => void openVersion(null, 'screening')}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#E4E1DA] bg-white px-5 py-2.5 text-sm font-medium text-[#18181B] transition-colors duration-150 hover:border-[#18181B]/30 hover:bg-[#F2F0EB] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Film className="h-4 w-4" />
-              Preview
-            </button>
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="h-full overflow-hidden rounded-2xl border border-[#E4E1DA] bg-white">
-            {img ? (
-              <img
-                src={img}
+        {/* The cover plays the film, as the Library's cards do (no Preview button: the owner's choice) */}
+        <div className="lg:col-span-5 lg:self-center">
+          <div className="overflow-hidden rounded-2xl border border-[#E4E1DA] bg-white">
+            {img || filmMedia(project) ? (
+              <FilmThumb
+                project={project}
+                cover={img}
                 alt={`${project.title} tissue-paper collage artwork`}
-                referrerPolicy="no-referrer"
-                className="h-full min-h-[220px] max-h-[360px] w-full object-cover"
+                frame=""
+                onNoFilm={() => void openVersion(null, 'screening')}
+                onOpenPipeline={() => void openVersion(null)}
               />
             ) : (
-              <div className="flex h-full min-h-[220px] items-center justify-center bg-[#F2F0EB] font-display text-lg text-[#57534E]">
+              <div className="flex aspect-video items-center justify-center bg-[#F2F0EB] font-display text-lg text-[#57534E]">
                 {project.nativeTitle}
               </div>
             )}

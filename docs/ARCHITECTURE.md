@@ -625,7 +625,8 @@ them.
   - A pilot with no film yet (the caterpillar as Paperwing ships it) becomes film `pw_<slug>` on its first change
     (`film_id_for`: `pw_very_hungry_caterpillar`): version 1 is the pilot as Paperwing ships it, the change its draft.
 - **The versions page** (`overrides/VersionsPage.tsx`; `GET /api/ui/versions?key=`, `GET /api/ui/project?key=&version=`):
-  the story's cover and **Continue Editing** (the draft) or **Open Latest Version**, then the story as a tree, newest
+  the story's cover, which plays the film as the Library's cards do (`FilmThumb`; there is no Preview button, the
+  owner's choice), and **Continue Editing** (the draft) or **Open Latest Version**, then the story as a tree, newest
   first (`layout()`):
   - **the film's line**: every version on one rail (number, its name or who saved it, when, what changed, scenes and
     clips, spend so far, the run's log). The film has one current state, its latest version; versions are full

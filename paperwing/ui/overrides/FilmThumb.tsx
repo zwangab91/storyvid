@@ -1,5 +1,5 @@
-// The Library's story cards (upstream src/components/PilotGallery.tsx, patched in plugin.ts): the cover plays the film,
-// as a YouTube thumbnail does. Resting on it plays the story's film from the start, muted, with the time left and a
+// The Library's story cards (upstream src/components/PilotGallery.tsx, patched in plugin.ts) and the versions page's
+// cover (VersionsPage.tsx): the cover plays the film, as a YouTube thumbnail does. Resting on it plays the story's film from the start, muted, with the time left and a
 // scrub bar (the frame and time under the pointer; a click or drag moves the preview there); a click elsewhere (or
 // Enter, or a tap) plays the film with sound in a player over the page, from where the preview was.
 // This replaces Paperwing's Preview button (the owner's choice, December 2026). The film is the one the pipeline
@@ -65,9 +65,17 @@ interface FilmThumbProps {
   alt: string;
   onNoFilm: () => void; // no rendered film yet: Paperwing's Screening Room
   onOpenPipeline?: () => void;
+  frame?: string; // the cover's edge: a line under it on a card (the default); "" where its box draws one
 }
 
-export function FilmThumb({ project, cover, alt, onNoFilm, onOpenPipeline }: FilmThumbProps) {
+export function FilmThumb({
+  project,
+  cover,
+  alt,
+  onNoFilm,
+  onOpenPipeline,
+  frame = 'border-b border-[#E4E1DA]',
+}: FilmThumbProps) {
   const media = filmMedia(project);
   const video = useRef<HTMLVideoElement>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -175,7 +183,7 @@ export function FilmThumb({ project, cover, alt, onNoFilm, onOpenPipeline }: Fil
         onPointerLeave={leave}
         onClick={open}
         onKeyDown={key}
-        className="relative aspect-video w-full cursor-pointer overflow-hidden bg-[#F2F0EB] border-b border-[#E4E1DA] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D63A2A]"
+        className={`relative aspect-video w-full cursor-pointer overflow-hidden bg-[#F2F0EB] ${frame} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D63A2A]`}
       >
         <div className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]">
           {cover && (
