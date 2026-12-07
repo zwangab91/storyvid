@@ -551,10 +551,11 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
 
 **Paperwing's own screens: the site (`paperwing/ui`; hosted at `/paperwing/`, which `/` opens).** Paperwing Studio's
 React app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), as the owner
-likes it, over the films in the bucket. Three things are added on top: every change is kept in the film's draft in
-Google Cloud and **Save Version** makes a version of it, a **versions page** sits between the gallery and the pipeline,
-and the rail's Google Drive panel is a **Google Cloud** panel. The site is private (the sign-in gate below), so Paperwing's pilots, the caterpillar
-included, and its prompts appear as Paperwing has them.
+likes it, over the films in the bucket. Paperwing's own Google Drive panel, Drive Library and Sync dialog work over
+the bucket instead of Drive (**Sync** makes the film's next version), every change is kept in the film's draft in
+Google Cloud between Syncs, and a **versions page** sits between the gallery and the pipeline. The site is private
+(the sign-in gate below), so Paperwing's pilots, the caterpillar included, and its prompts appear as Paperwing has
+them.
 
 - `scripts/sync_paperwing_ui.sh <paperwing-studio checkout> [commit]` copies upstream's `index.html`, `tsconfig.json`
   and `src/` into `paperwing/ui/upstream/` unchanged and records the commit in `paperwing/ui/UPSTREAM` (now
@@ -564,14 +565,19 @@ included, and its prompts appear as Paperwing has them.
   as stated, so an upstream change that moves the text stops the build.
   - Swapped modules: `pilotStories.ts` (the stories come from `GET /api/ui/projects`; a sign-in form first when the
     API asks; a message instead of the app if they cannot be loaded), `projectStorage.ts` (changes kept in the film's
-    draft in Google Cloud, Save Version, below; no IndexedDB projects) and `googleAuth.ts` (no Drive sign-in).
+    draft in Google Cloud, below; no IndexedDB projects), `googleDriveArchive.ts` → `cloudArchive.ts` (Paperwing's
+    Drive calls, answered by the bucket through the site's API, below) and `googleAuth.ts` (the studio's own sign-in
+    stands for Google's).
   - Patched screens: the gallery is one list (`PilotGallery`: every story, no "Custom Stories" section and so no
     Delete; a card's Open Pipeline opens the story's versions page, the hero's Open Active Pipeline the pipeline);
-    `App.tsx` renders the versions page and the banner and listens for the panel's Versions button and
-    `#versions=<film key>` addresses (`overrides/nav.ts`); the rail's Drive block is replaced by
-    `overrides/StoragePanel.tsx`; the Screening Room's "Stage Film for Drive" is "Render Film" (in the browser, for
+    `App.tsx` renders the versions page and the banner, follows `#versions=<film key>` addresses
+    (`overrides/nav.ts`) and wires the Drive panel to the film's draft (below); Paperwing's Drive panel
+    (`PipelineRail`), Drive Library (`ArchiveBrowserModal`, one step wider), confirm dialog (`DriveConfirmModal`, plus
+    a version name field) and sign-in button keep their layout, with "Google Cloud" for "Google Drive" and words that
+    say what the bucket does; the Screening Room's "Stage Film for Drive" is "Render Film" (in the browser, for
     download only), and under its header `overrides/PipelineFilm.tsx` offers the film the pipeline rendered (kept
-    with the version; MP4 first, with its size); `index.css` gains `@source "../../overrides"` so Tailwind generates the overrides' classes.
+    with the version; MP4 first, with its size); `index.css` gains `@source` lines for `overrides/` and `plugin.ts`
+    so Tailwind generates the classes they bring.
 - **The stories** (`webapp/paperwing_ui.py`, `GET /api/ui/projects`): Paperwing's four pilots in its order, each as
   its film's latest version when there is one (matched by project id) or as Paperwing ships it, then the other films,
   newest first; a film with unsaved changes comes as its draft. Media references become signed links (pilot art:
@@ -579,8 +585,8 @@ included, and its prompts appear as Paperwing has them.
   a draft, the one it started from: `base`), latest, `draft`, `draftGen` (the draft object's generation, which the
   next write must name), `stale`, `canSave` (signed in for editing, the draft or the latest version, a film not an
   experiment), `canEdit`, `readOnly`, what saved it and the rendered film's download.
-- **Drafts and versions.** A version is something meant to be kept: **Save Version**, a pipeline run's end, a
-  restore, a promotion. In between, every change Paperwing hands to `saveProjectToDb` (`overrides/projectStorage.ts`)
+- **Drafts and versions.** A version is something meant to be kept: **Sync** (the rail) or **Save Version** (the
+  versions page), a pipeline run's end, a restore, a promotion. In between, every change Paperwing hands to `saveProjectToDb` (`overrides/projectStorage.ts`)
   is sent a moment (1.5 s) after the last one, one at a time, to `POST /api/ui/save`, which keeps it in the film's
   **draft**: one object per film, `renders/drafts/films/<id>.json` (`Store.draft_object`), shaped like a version record
   plus `state` (open, saved, discarded), `base` (the version it started from), `what` (what differs from that version:
@@ -590,9 +596,9 @@ included, and its prompts appear as Paperwing has them.
   may replace; replaced drafts stay recoverable for 30 days (soft delete). The server undoes the links (signed link →
   the film's file, raw pilot link → Paperwing's `/src/assets/images/` reference) and refuses media made in the browser
   (`data:` URLs) for now; a change that returns the film to its version closes the draft.
-  - `POST /api/ui/commit` (Save Version, with an optional name, `label`) saves the draft as the next version
-    (`exact`), keeping the latest spend ledger, edit log and renders, and closes the draft. It waits while a run of
-    the film is queued or running, and if a version was saved after the draft started (`stale`), it answers 409 and
+  - `POST /api/ui/commit` (Save Version, and Sync into the film's own folder; with an optional name, `label`) saves
+    the draft as the next version (`exact`), keeping the latest spend ledger, edit log and renders, and closes the
+    draft. It is refused while the film is locked as Golden Master, waits while a run of the film is queued or running, and if a version was saved after the draft started (`stale`), it answers 409 and
     the screens ask before saving it on top (`force`; the record's `what` says "on version N: …").
   - `POST /api/ui/discard` closes the draft (its object keeps the content until the next change replaces it).
   - `POST /api/ui/continue` (Continue from version N) starts a draft holding version N on top of the latest; it asks
@@ -625,21 +631,43 @@ included, and its prompts appear as Paperwing has them.
   draft), under a banner (`VersionBanner`) with **Continue from version N** and Open latest; the banner also offers
   Save mine anyway / Discard mine for a stale draft, Reload after a 409, and Sign in to edit to a visitor with the
   view password.
-- **The Google Cloud panel** (`overrides/StoragePanel.tsx`), laid out as Paperwing's Drive panel, control for
-  control: the state (Saved, Unsaved changes, Keeping changes, Saving version, Not kept, Reload, Saved version, View
-  only; Drive's "Unsynced edits"), the destination box (`Cloud Storage / Paperwing / films / <id>`), **Save Version**
-  (Drive's Sync; with an optional name; dark when there is something to save) and **Versions** (Drive's Browse, for
-  this story: the versions page, where its History, Restore and Load are; the Library is the rest of Browse), then the
-  version and when it was saved, or the draft's time, and what it changes. The destination box (marked ↗ where Drive's
-  had a pencil) opens the story's folder in Google Cloud Console's Storage browser (`storyvidStorage.console`,
-  `hosted.console_url`: bucket and project from `paperwing/store.json`), which opens for a Google account with access
-  to the project; it is the one link there, so the status line has no Open as Drive's did. There is no sign-in, no editable folder (a film's id is fixed) and no
-  Lock as Golden Master (a version is never overwritten). The film the pipeline rendered is downloaded in the
-  Screening Room.
+- **Paperwing's Drive panel and Library, over Google Cloud** (`overrides/cloudArchive.ts` in the browser,
+  `webapp/cloud_library.py` on the server). Paperwing's controls, one for one:
+  - **The panel** (the rail, as Paperwing lays it out): "Google Cloud", **Unsynced edits** when the film has a draft
+    (or a change on its way to it) or the destination is another folder, and Sign out (of the studio). The
+    destination box, `Cloud Storage / Paperwing / films / <film>`, opens Paperwing's folder editor: the Series Folder
+    is always `films` (experiments are on the versions page), the Story Folder is the film. The status line is
+    Paperwing's, "Synced · <when the version on screen was saved>", and **Open** goes to the film's folder in Google
+    Cloud Console's Storage browser (`bucket.console_url`: bucket and project from `paperwing/store.json`; it opens for
+    a Google account with access to the project). Paperwing's "Reset pilot template" is **Discard unsynced edits**
+    (drops the draft, or a destination folder other than the film's, and shows the latest version).
+  - **Sync**: `POST /api/ui/plan` compares the draft (or the version on screen) with the destination folder's latest
+    version, file by file by SHA-256, and Paperwing's confirm dialog lists what it would write, with notes (a stale
+    draft; what happens to the film it came from) and an optional version name (the one addition: Paperwing's Drive
+    sync has no names). `POST /api/ui/sync` then writes it. Into the film's own folder: the draft becomes its next
+    version (`commit`). Into a new Story Folder name: a copy (`Store.copy_into`: the files under the new folder, its
+    rendered film too) saved as version 1 of a new film whose parent is `films/<film>@N`; the film it came from stays
+    as it was, its draft closed. Into another film of the same story: that film's next version, keeping its spend
+    ledger and renders. A folder holding another story is refused (409), as is a name the site does not list
+    (`STUDIO_FOLDERS`, 400, saying the name it would need). Paperwing keeps which archive a story is in its browser;
+    here it is `renders/current/films.json` (story id → film, with the time), so the Library shows the story as the
+    film it was synced or loaded as, until a newer version of another film of that story is saved.
+  - **Browse**, the Google Cloud Library (`GET /api/ui/archives`): every film (experiments are on the versions page)
+    with its path, title, scenes, art, clips, cast, languages and when it was saved; **Open in Google Cloud** (its
+    Console folder); **History** (`GET /api/ui/takes`): Drive's `_history/` takes are each scene's keyframes and clips
+    from earlier versions that the film no longer uses, newest first, with View (a signed link) and **Restore**
+    (`POST /api/ui/restore`: a new version with that take back in its scene); **Lock as Golden Master**
+    (`POST /api/ui/lock`, kept in `renders/locks/films/<film>.json`): Sync, Save Version, Restore and Promote into the
+    film answer 409 until it is unlocked (pipeline runs still save versions); **Load** (`POST /api/ui/load`): the story
+    opens as that film.
+  - **Sign-in** (`overrides/googleAuth.ts`): signed in with the studio password, the panel and Library show as
+    connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
+    the password page.
 - Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls still answer 403 here; running them from
   the site under each film's budget is the next step (Paperwing's server API on Vercel through the Python port).
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
-  `http://127.0.0.1:8765`). Tests: `tests/test_paperwing_ui.py` (the library order, the draft and Save Version,
+  `http://127.0.0.1:8765`). Tests: `tests/test_cloud_library.py` (Browse, History and Restore, Lock, Sync's plan, a
+  version, a copy into a new folder, Load) and `tests/test_paperwing_ui.py` (the library order, the draft and Save Version,
   Discard, Continue from, a stale draft, two windows, refusals, versions, branches and promotions, a pilot's first
   change) over the fake bucket.
 

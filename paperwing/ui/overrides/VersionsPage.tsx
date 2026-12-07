@@ -1,6 +1,6 @@
-// The versions page: between the Library (Paperwing's gallery) and a story's pipeline, and behind the Google Cloud
-// panel's Versions button. A film's versions are the ones someone meant to keep: Save Version in the panel, a pipeline
-// run's end, a promotion (docs/STORAGE.md). Changes not saved yet are the film's draft (projectStorage.ts).
+// The versions page: between the Library (Paperwing's gallery) and a story's pipeline. A film's versions are the ones
+// someone meant to keep: the Drive panel's Sync (cloudArchive.ts) or Save Version here, a pipeline run's end, a
+// restore, a promotion (docs/STORAGE.md). Changes not saved yet are the film's draft (projectStorage.ts).
 //
 // The page draws the story as a tree, newest first (layout() below):
 //   the film's line      its versions on one rail: the film has one current state, its latest version.
@@ -568,8 +568,8 @@ export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) 
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-[#18181B]">Versions</h2>
             <p className="max-w-3xl text-sm text-[#57534E]">
-              The film’s own line, newest first: a version is kept when you press Save Version and when a pipeline run
-              finishes. Experiments branch off the version they started from; promoting one makes it the film’s next
+              The film’s own line, newest first: a version is kept when you Sync (or Save Version here) and when a pipeline
+              run finishes. Experiments branch off the version they started from; promoting one makes it the film’s next
               version. Saved versions open read-only; continue from one to keep working on it.
             </p>
           </div>

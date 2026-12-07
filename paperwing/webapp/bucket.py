@@ -10,10 +10,13 @@ hold the same id without clashing and a key never contains a slash.
 """
 from __future__ import annotations
 
+import functools
 import posixpath
 import time
+import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
+from .. import gcs as G
 from .. import store as S
 from ..gcs import StoreError, _epoch
 from .model import PILOT_PREFIX, ProjectFolder, pilot_asset
@@ -23,6 +26,22 @@ EXP = "exp~"
 
 def key_of(area: str, film: str) -> str:
     return film if area == "films" else f"{EXP}{film}"
+
+
+@functools.lru_cache(maxsize=1)
+def _gcp_project() -> str | None:
+    return (G.load_config() or {}).get("project")
+
+
+def console_url(bucket: str | None, prefix: str) -> str | None:
+    """A folder of the bucket in Google Cloud Console's Storage browser (the Google Cloud panel's Open link and the
+    Library's Open in Google Cloud). It opens only for a Google account with access to the bucket's project
+    (paperwing/store.json)."""
+    if not bucket:
+        return None
+    project = _gcp_project()
+    q = f"?project={urllib.parse.quote(project)}" if project else ""
+    return f"https://console.cloud.google.com/storage/browser/{urllib.parse.quote(bucket)}/{urllib.parse.quote(prefix)}{q}"
 
 
 def parse_key(key: str) -> tuple[str, str] | None:
@@ -115,4 +134,4 @@ class BucketFolder(ProjectFolder):
         return self.st.b.signed_url(e["object"], disposition=f'attachment; filename="{safe}"')
 
 
-__all__ = ["EXP", "BucketFolder", "key_of", "parse_key"]
+__all__ = ["EXP", "BucketFolder", "console_url", "key_of", "parse_key"]

@@ -9,7 +9,7 @@
 import type { StoryProject } from '../upstream/src/types/studio';
 import { adoptProject } from './projectStorage';
 
-type Answer = { status: number; body: { projects?: StoryProject[]; error?: string } };
+type Answer = { status: number; body: { projects?: StoryProject[]; readOnly?: boolean; error?: string } };
 
 async function getProjects(): Promise<Answer> {
   const r = await fetch('/api/ui/projects', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
@@ -68,6 +68,8 @@ function signIn(reason: string): Promise<void> {
   });
 }
 
+let readOnly = true;
+
 async function loadProjects(): Promise<StoryProject[]> {
   let answer: Answer;
   try {
@@ -82,12 +84,17 @@ async function loadProjects(): Promise<StoryProject[]> {
   const { status, body } = answer!;
   if (status !== 200) stop(body.error || `The studio API answered ${status}.`);
   const projects = Array.isArray(body.projects) ? body.projects : [];
+  readOnly = body.readOnly !== false;
   if (!projects.length) stop('There are no stories yet.');
   return projects;
 }
 
 const loaded: StoryProject[] = await loadProjects();
 for (const p of loaded) adoptProject(p); // what later changes are compared with (projectStorage.ts)
+
+/** Signed in with the studio password (not the view password): Paperwing's Drive panel shows as connected
+ *  (googleAuth.ts). */
+export const canEdit = !readOnly;
 
 export const PILOT_COVER_PATHS: Record<string, string> = {};
 

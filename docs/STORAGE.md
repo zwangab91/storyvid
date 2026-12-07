@@ -42,17 +42,20 @@ renders/films/<film-id>/        the latest rendered film (MP4/WebM), overwritten
 renders/experiments/<run-id>/   the same for experiments; deleted after 30 days
 renders/drafts/films/<film-id>.json        the studio's unsaved changes to a film (its draft), replaced as you edit
 renders/checkpoints/<area>/<id>.json      a running run's progress, until its end saves it as one version
+renders/locks/films/<film-id>.json         Lock as Golden Master (the studio's Sync, Restore and Promote refuse it)
+renders/current/films.json                 which film each story opens as, after a Sync to a new folder or a Load
 ```
 
-- A film's id is its manifest name today (`pw_kuafu_r3`); paths are never typed by hand, so nothing can save into
-  another film's folder.
+- A film's id is its manifest name today (`pw_kuafu_r3`). The one path typed by hand is the Story Folder in the
+  studio's Google Cloud panel: a new name saves a copy there as a new film, another film of the same story gets its
+  next version, and a folder holding another story is refused, so nothing can save into another story's film.
 - Media files are never overwritten. Names are readable plus a short content hash
   (`media/beat-03-clip-1a2b3c4d.mp4`), so a re-render adds a file, browsers can cache forever, and the console listing
   still makes sense.
 - The film's record (`project.json`, the spend ledger, the edit log) is small JSON. Every version is written only if
   nobody else saved since it was read (a generation precondition), so parallel runs and fix clicks cannot overwrite
   each other.
-- Drafts and checkpoints are the only records that are replaced: one per film, each holding work that is not a version
+- Drafts, checkpoints, locks and the story pointer are the only records that are replaced: one per film, each holding work that is not a version
   yet. They live under `renders/` because that is the one prefix the service account may overwrite; replaced copies
   stay recoverable for 30 days (soft delete).
 
@@ -124,7 +127,7 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - The studio is the main viewer: each film gets a Files view (current version's files with thumbnails, players and
   downloads; older takes under History) and experiments their own tab with filters (film, date, verdict, pinned).
 - Google Cloud Console's Storage browser, or Cyberduck / Mountain Duck on a computer, for managing files directly.
-  The Google Cloud panel's destination box goes straight to the story's folder there.
+  The Google Cloud panel's Open and the Library's Open in Google Cloud go straight to a film's folder there.
 - **Drive is a delivery copy, never the store.** When a run finishes an official film, the workflow copies it (with
   thumbnail and captions) to a Drive folder that only the pipeline writes, for watching and sharing on a phone. That
   needs one long-lived Google sign-in for the workflow, approved once by the owner.
@@ -164,13 +167,15 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - No separate `notebook/`: an experiment's note, verdict, parent, code commit and cost live in its own versions, and
   the studio lists them from there.
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
-- Paperwing's own screens, now the site, show a **Google Cloud** panel in place of the Drive panel (save state, where
-  the film is kept, which opens the film's folder in Cloud Console, Save Version, Versions); the film the pipeline rendered is downloaded in the Screening Room. Every change in them is kept in the film's draft;
-  Save Version makes it the film's next version. The story's versions page draws the story as a tree: the film's
+- Paperwing's own screens, now the site, keep Paperwing's Drive panel and Drive Library, over the bucket: Sync (a
+  confirm listing the files, then the film's next version; a new Story Folder name saves a copy as a new film),
+  "Synced · time" with Open (the folder in Cloud Console), and Browse: the Google Cloud Library with Open in Google
+  Cloud, History (each scene's earlier keyframes and clips: View, Restore), Lock as Golden Master and Load. Every
+  change is kept in the film's draft until a Sync. The story's versions page draws the story as a tree: the film's
   versions on one line, the draft on top (Discard, Save Version, Continue Editing), and each experiment branching off
-  the version (or the experiment) it started from, with Promote; "Continue from this version" on an older one.
-  Paperwing's archive
-  browser is not wired to the bucket. ARCHITECTURE.md section 8 ("Paperwing's own screens: the site").
+  the version (or the experiment) it started from, with Promote; "Continue from this version" on an older one. The
+  film the pipeline rendered is downloaded in the Screening Room. ARCHITECTURE.md section 8 ("Paperwing's own
+  screens: the site").
 
 **Still to come:** Paperwing's paid buttons on the site, saving their outputs to the bucket under each film's budget;
 a Files view; "Run from this version"; the opt-in "reuse

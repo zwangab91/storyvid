@@ -2,12 +2,14 @@
 // site's API), so the copy the browser keeps in IndexedDB is neither read nor written. Instead every change Paperwing
 // hands to saveProjectToDb is kept in the film's working draft in Google Cloud (POST /api/ui/save,
 // paperwing/webapp/paperwing_ui.py): a moment after the last change, one write at a time, each naming the draft it
-// replaces so two windows cannot overwrite each other. A version is made only by Save Version (saveVersion, POST
-// /api/ui/commit), with an optional name; Discard drops the draft. A pilot with no film yet (the caterpillar as
+// replaces so two windows cannot overwrite each other. A version is made only by the Drive panel's Sync
+// (cloudArchive.ts) or the versions page's Save Version (saveVersion, POST /api/ui/commit), with an optional name;
+// Discard drops the draft. A pilot with no film yet (the caterpillar as
 // Paperwing ships it) becomes a film on its first change: version 1 is the pilot, the change its draft. Rendered films
 // still use IndexedDB as upstream does.
 //
-// The Google Cloud panel (StoragePanel.tsx) and the banner and versions page (VersionsPage.tsx) show the state kept here.
+// Paperwing's Drive panel over Google Cloud (cloudArchive.ts: "Unsynced edits", Sync) and the banner and versions page
+// (VersionsPage.tsx) show the state kept here.
 import { useSyncExternalStore } from 'react';
 import type { StoryProject } from '../upstream/src/types/studio';
 
@@ -69,8 +71,22 @@ const pending = new Map<string, StoryvidProject>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 const running = new Set<string>();
 
+let tick = 0;
+
 function emit() {
+  tick += 1;
   for (const l of listeners) l();
+}
+
+/** Re-render on any project's save state (App.tsx: the Google Cloud panel's "Unsynced edits" and status line). */
+export function useSaveStates(): number {
+  return useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => tick
+  );
 }
 
 function set(id: string, patch: Partial<SaveState>) {
@@ -79,8 +95,12 @@ function set(id: string, patch: Partial<SaveState>) {
   emit();
 }
 
+// archiveRef is left out: here it is the Google Cloud panel's destination box (paperwing_ui.py dress), which the server
+// never saves (the film's own archiveRef goes back), so editing the box or a Sync's timestamp is not a change to keep.
 function fingerprint(p: StoryvidProject): string {
-  const { updatedAt: _u, storyvidStorage: _s, storyvidFolder: _f, ...rest } = p as StoryvidProject & { updatedAt?: number };
+  const { updatedAt: _u, storyvidStorage: _s, storyvidFolder: _f, archiveRef: _a, ...rest } = p as StoryvidProject & {
+    updatedAt?: number;
+  };
   return JSON.stringify(rest);
 }
 
@@ -277,6 +297,23 @@ export async function saveVersion(id: string, label: string, force = false): Pro
       schedule(id); // a change made meanwhile starts the next draft
     }
   }
+}
+
+/** After a Sync that did not send the story back (cloudArchive.ts): the draft is now this version. */
+export function applySync(id: string, b: { version?: number; draftGen?: string; saved?: string; what?: string; label?: string }) {
+  if (!b.version) return;
+  set(id, {
+    status: 'idle',
+    version: b.version,
+    latest: b.version,
+    draft: false,
+    draftGen: b.draftGen ?? states.get(id)?.draftGen ?? '0',
+    stale: false,
+    saved: b.saved,
+    what: b.what,
+    label: b.label || undefined,
+    error: undefined,
+  });
 }
 
 /** Discard: drop the film's draft (the caller then opens the latest version). */

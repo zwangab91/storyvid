@@ -797,10 +797,25 @@ class Store:
         latest = self.record(dst_area, dst)
         if new_only and latest:
             raise Conflict(f"{ref_text(dst_area, dst)} already exists; choose another name")
-        prefix = f"{dst_area}/{dst}"
-        new = {"records": dict(rec["records"]), "files": {}, "renders": {}}
         if dst_area == src_area and dst == src:
             raise StoreError(400, "that is the same film")
+        new = self.copy_into(rec, dst_area, dst)
+        parent = {"area": src_area, "film": src, "version": rec["version"]}
+        label = "promoted from" if dst_area == "films" and src_area == "experiments" else "copied from"
+        ctx = run_context()
+        n = self.save(dst_area, dst, new, latest["version"] if latest else 0, by,
+                      what or f"{label} {ref_text(src_area, src, rec['version'])}", exact=new_only, parent=parent,
+                      commit=ctx["commit"])
+        self.log(f"[store] {ref_text(src_area, src, rec['version'])} -> {ref_text(dst_area, dst, n)}")
+        return n
+
+    def copy_into(self, rec: dict, dst_area: str, dst: str) -> dict:
+        """A version's records, files and renders as a version of another film: each file copied into that film's own
+        folder (content-named, so a copy that is there already is reused), each render to its renders/ name. A
+        render that is gone (replaced or expired) is left out. -> {"records", "files", "renders"}."""
+        check_id(dst_area, dst)
+        prefix = f"{dst_area}/{dst}"
+        new = {"records": dict(rec.get("records") or {}), "files": {}, "renders": {}}
 
         def one_file(item):
             rel, e = item
@@ -835,14 +850,7 @@ class Store:
                     new["renders"][rel] = e
                 else:
                     self.log(f"[store] {rel}: its render is gone (replaced or expired); render the film again")
-        parent = {"area": src_area, "film": src, "version": rec["version"]}
-        label = "promoted from" if dst_area == "films" and src_area == "experiments" else "copied from"
-        ctx = run_context()
-        n = self.save(dst_area, dst, new, latest["version"] if latest else 0, by,
-                      what or f"{label} {ref_text(src_area, src, rec['version'])}", exact=new_only, parent=parent,
-                      commit=ctx["commit"])
-        self.log(f"[store] {ref_text(src_area, src, rec['version'])} -> {ref_text(dst_area, dst, n)}")
-        return n
+        return new
 
 
 def open_store(log=print, **kw) -> Store:

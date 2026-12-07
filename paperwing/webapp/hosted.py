@@ -11,8 +11,9 @@ Studio's own screens, built from paperwing/ui, at /paperwing/, which the site ro
 For the classic page it builds every payload with the same model.py code as the local server, over
 `github.GitHubFolder` instead of a directory; for Paperwing's screens (paperwing_ui.py) it serves the stories, each
 film's versions and any one version, keeps every change in the film's working draft (POST /api/ui/save) and makes
-a version on Save Version (POST /api/ui/commit; also /api/ui/discard and /api/ui/continue); their generate and export
-calls are refused for now. What differs:
+a version on Save Version (POST /api/ui/commit; also /api/ui/discard and /api/ui/continue), and answers Paperwing's
+Drive panel and Library over the bucket (cloud_library.py: /api/ui/archives, takes, plan, sync, restore, lock,
+load); their generate and export calls are refused for now. What differs:
 
   frames   no ffmpeg: the page shows the clip itself at 0/35/65/97 % (<video> elements seeked in the browser).
   edits    a PATCH or clear is one commit to generated-assets/<folder>/ (project.json, project.json.bak, studio.json).
@@ -56,7 +57,6 @@ the Origin must be this host.
 from __future__ import annotations
 
 import fnmatch
-import functools
 import hashlib
 import hmac
 import json
@@ -76,7 +76,8 @@ from . import jobs as J
 from .. import gcs as G
 from .. import store as S
 from . import review as R
-from .bucket import BucketFolder, key_of, parse_key
+from .bucket import BucketFolder, console_url, key_of, parse_key
+from .cloud_library import CloudLibrary, refuse_if_locked
 from .paperwing_ui import BadSave, PaperwingUI
 from .github import (
     RAW,
@@ -125,6 +126,8 @@ UI_DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # input (manifest.stages_from_env); "all" sends nothing, so the run is exactly Paperwing's.
 RUN_KINDS = {"pictures": ("storyboard", "voices", "sheets", "keyframes", "music"), "clips": ("videos",), "all": None}
 UI_WRITES = {"save": "save", "commit": "commit", "discard": "discard", "continue": "continue_from"}
+# Paperwing's Drive panel and Drive Library over the bucket (cloud_library.py)
+LIBRARY_WRITES = {"restore": "restore", "lock": "lock", "plan": "plan", "sync": "sync", "load": "load"}
 UI_READ_ONLY = ("Generating and exporting from these screens come in a later update. Until then a film is made by "
                 "its manifest's run: Run on /classic/, or the Generate assets workflow.")
 
@@ -251,21 +254,6 @@ def log_excerpt(text: str, limit: int = 60) -> list[str]:
         if LOG_KEEP.search(line):
             out.append(line[:300])
     return out[-limit:]
-
-
-@functools.lru_cache(maxsize=1)
-def _gcp_project() -> str | None:
-    return (G.load_config() or {}).get("project")
-
-
-def console_url(bucket: str | None, prefix: str) -> str | None:
-    """A folder of the bucket in Google Cloud Console's Storage browser (the Google Cloud panel's Open link). It opens
-    only for a Google account with access to the bucket's project (paperwing/store.json)."""
-    if not bucket:
-        return None
-    project = _gcp_project()
-    q = f"?project={urllib.parse.quote(project)}" if project else ""
-    return f"https://console.cloud.google.com/storage/browser/{urllib.parse.quote(bucket)}/{urllib.parse.quote(prefix)}{q}"
 
 
 def _stem(manifest_path: str | None) -> str | None:
@@ -432,7 +420,7 @@ class HostedApp:
                 p["id"] = f"{p.get('id') or 'project'}-{f.key}"
             ids.add(p["id"])
             p["storyvidFolder"] = f.key
-            p["storyvidStorage"] = self.storage_info(f, p, commit)  # the Storage panel (overrides/StoragePanel.tsx)
+            p["storyvidStorage"] = self.storage_info(f, p, commit)  # the rail's Google Cloud panel and Screening Room
             # Paperwing names a pilot's Drive folder after the pilot (shanhaijing/jingwei), the same folder AI Studio
             # syncs to. Drive is off here, but if it is ever turned on these must not land on AI Studio's archives.
             p["archiveRef"] = {"series": "storyvid", "project": f.key, "autoSave": False}
@@ -1012,6 +1000,10 @@ class HostedHandler(BaseHTTPRequestHandler):
             if app.uses_bucket:  # Paperwing's screens over the bucket (paperwing_ui.py)
                 return self._ui(lambda: PaperwingUI(app).stories(role))
             return self._json(200, app.ui_projects())
+        if parts == ["ui", "archives"] and app.uses_bucket:  # Browse (cloud_library.py)
+            return self._ui(lambda: CloudLibrary(PaperwingUI(app)).archives(role))
+        if parts == ["ui", "takes"] and app.uses_bucket:
+            return self._ui(lambda: CloudLibrary(PaperwingUI(app)).takes((q.get("key") or [""])[0]))
         if parts == ["ui", "versions"] and app.uses_bucket:
             return self._ui(lambda: PaperwingUI(app).versions((q.get("key") or [""])[0]))
         if parts == ["ui", "project"] and app.uses_bucket:
@@ -1135,6 +1127,10 @@ class HostedHandler(BaseHTTPRequestHandler):
             # Paperwing's screens: keep a change in the draft, Save Version, Discard, Continue from (paperwing_ui.py)
             act = UI_WRITES[parts[2]]
             return self._guard(lambda: self._ui(lambda: getattr(PaperwingUI(self.A), act)(self._body(), self._role())))
+        if parts[:2] == ["api", "ui"] and len(parts) == 3 and parts[2] in LIBRARY_WRITES and self.A.uses_bucket:
+            act = LIBRARY_WRITES[parts[2]]
+            return self._guard(lambda: self._ui(
+                lambda: getattr(CloudLibrary(PaperwingUI(self.A)), act)(self._body(), self._role())))
         if parts[:2] in (["api", "pipeline"], ["api", "archive"], ["api", "export"]):  # Paperwing's own screens
             return self._error(403, UI_READ_ONLY)
         if len(parts) != 4 or parts[:2] != ["api", "projects"]:
@@ -1213,6 +1209,10 @@ class HostedHandler(BaseHTTPRequestHandler):
             r = R.save_review(app.st, f.area, f.film, R.clean_review(body), by="studio")
             return self._json(200, {"review": r, **app.review_state(f)})
         if action == "take":  # put an earlier take back in the film: a new version
+            try:
+                refuse_if_locked(app.st, f.area, f.film)
+            except BadSave as e:
+                return self._error(e.status, e.message)
             scene, kind, take = body.get("scene"), body.get("kind"), body.get("take")
             idx = app.takes.index(f.area, f.film)
             if body.get("approve") is True:
@@ -1247,6 +1247,10 @@ class HostedHandler(BaseHTTPRequestHandler):
             if not isinstance(target, str) or not target:
                 return self._error(400, "say which film this experiment becomes the next version of")
             S.check_id("films", target)
+            try:
+                refuse_if_locked(app.st, "films", target)
+            except BadSave as e:
+                return self._error(e.status, e.message)
             active = app.active_run(target, fresh=True)
             if active:
                 return self._error(409, f"A Generate assets run of {target} is queued or running; promote after it "

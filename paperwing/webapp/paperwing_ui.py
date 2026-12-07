@@ -1,16 +1,16 @@
 """Paperwing's own screens on the hosted site (paperwing/ui, at /paperwing/), over the bucket.
 
-A film's versions are deliberate: Save Version in the screens (`commit`), a run's end, a restore, a promotion. Every
-change in the screens is kept automatically in the film's working draft (`save`), one object that each change
-replaces (store.Store.draft_object, under renders/drafts/), until Save Version makes the draft the next version or
-Discard drops it. A draft remembers the version it started from (`base`); if a version is saved after that (a run),
-Save Version asks before putting the draft on top of it ("stale").
+A film's versions are deliberate: Sync or Save Version in the screens (`commit`), a run's end, a restore, a
+promotion. Every change in the screens is kept automatically in the film's working draft (`save`), one object that
+each change replaces (store.Store.draft_object, under renders/drafts/), until Sync or Save Version makes the draft
+the next version or Discard drops it. A draft remembers the version it started from (`base`); if a version is saved
+after that (a run), Sync or Save Version asks before putting the draft on top of it ("stale").
 
 - `stories`: the Library. One project per story in Paperwing's own order: its pilots as paperwing/pilots.json lists
   them (the newest film of each, or the pilot as Paperwing ships it when there is no film yet, e.g. the caterpillar),
   then the other films, newest first; a film with unsaved changes comes as its draft. Media references become links
-  the browser can load, and each project carries `storyvidStorage` (overrides/StoragePanel.tsx,
-  overrides/projectStorage.ts): its folder key, the version it is (or its draft started from), the latest version,
+  the browser can load, and each project carries `storyvidStorage` (overrides/projectStorage.ts,
+  overrides/cloudArchive.ts): its folder key, the version it is (or its draft started from), the latest version,
   whether it is a draft, the draft's generation (every write names the one it replaces, so two windows cannot
   silently overwrite each other) and whether this visitor may edit it.
 - `versions`: a story's versions, newest first (the versions page, overrides/VersionsPage.tsx), its draft, and the
@@ -31,7 +31,7 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 from .. import store as S
-from ..gcs import PreconditionFailed, StoreError
+from ..gcs import PreconditionFailed, StoreError, _epoch
 from ..studio import pilot_projects
 from .bucket import BucketFolder, key_of
 from .model import PILOT_PREFIX, media_refs, newest_runs, summary, with_media_urls
@@ -147,10 +147,16 @@ class PaperwingUI:
         out["storyvidFolder"] = f.key if f else None
         out["storyvidStorage"] = self.storage(f, p, role, latest, **draft)
         if f is not None:
-            # Drive is off here; if it is ever turned on, these must not land on AI Studio's archives. The film's own
-            # archiveRef goes back on save.
+            # Drive is off here (the panel is over the bucket), so the film's own archiveRef (its AI Studio Drive
+            # folder) is kept aside and goes back on save.
             out["storyvidStorage"]["archiveRef"] = p.get("archiveRef")
-            out["archiveRef"] = {"series": "storyvid", "project": f.key, "autoSave": False}
+            # The Google Cloud panel's destination box (Paperwing's Drive panel): Cloud Storage / Paperwing /
+            # <area> / <film>, synced when its version was saved. Never saved into the film (save() puts the
+            # film's own archiveRef back).
+            synced = f.rec.get("saved") if draft.get("draft") is None else (
+                self.app.st.record(f.area, f.film, f.version) or {}).get("saved")
+            out["archiveRef"] = {"series": f.area, "project": f.film, "autoSave": False,
+                                 "lastSyncedAt": int((_epoch(synced) or 0) * 1000) or None}
         return out
 
     def draft_of(self, f: BucketFolder) -> tuple[dict | None, str]:
@@ -190,6 +196,17 @@ class PaperwingUI:
         for it in newest_runs(items):
             f = folders[it["key"]]
             films.append((f, f.load()))
+        # A story opens as the film it was last loaded (Browse, Load) or synced to (Sync to a new folder), unless the
+        # newest film of the story was saved after that (a run).
+        from .cloud_library import current_stories
+        for pid, ent in current_stories(app.st).items():
+            k = (ent or {}).get("key")
+            i = next((n for n, (f, p) in enumerate(films) if p.get("id") == pid), None)
+            if i is None or k not in folders or films[i][0].key == k:
+                continue
+            if (ent.get("at") or "") < (films[i][0].rec.get("saved") or ""):
+                continue
+            films[i] = (folders[k], folders[k].load())
         open_drafts = {}
 
         def read_draft(f):
@@ -404,6 +421,8 @@ class PaperwingUI:
         d, gen = self._draft_now(f, body.get("draftGen"))
         if d is None:
             return {"key": f.key, "version": f.version, "changed": False, "draftGen": gen}
+        from .cloud_library import refuse_if_locked
+        refuse_if_locked(app.st, f.area, f.film)
         try:
             active = app.active_run(f.key, fresh=True)
         except Exception as e:  # GitHub is unreachable: a run might be about to save over this, so do not guess

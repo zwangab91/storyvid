@@ -6,7 +6,7 @@ needs the sign-in (`middleware.ts`), for the view or the studio password.
 
 - **`/paperwing/`: Paperwing Studio's own screens** (`paperwing/ui`), the site: `/` opens it (a temporary redirect).
   Every story, a versions page per story, the pipeline; every change is kept in the film's draft in Google Cloud,
-  and Save Version makes it the film's next version. Paperwing's paid buttons are off until its server API runs here (needs the owner's setup, below).
+  and the Drive panel's Sync (Paperwing's own, over the bucket) makes it the film's next version. Paperwing's paid buttons are off until its server API runs here (needs the owner's setup, below).
 - **`/classic/`: this repo's earlier studio page** (`paperwing/webapp/static`), retired. It still works: an edit is a
   commit to `generated-assets` (in the bucket: the film's next version), and Run, Export and Dry run start the
   "Generate assets" workflow.

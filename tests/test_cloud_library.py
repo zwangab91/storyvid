@@ -1,0 +1,160 @@
+"""Paperwing's Google Drive panel and Drive Library over the bucket (paperwing/webapp/cloud_library.py): Browse, each
+scene's earlier takes and Restore, Lock as Golden Master, and Sync: its plan, a version in the film's own folder, and a
+copy into a new folder that the story then opens as."""
+from __future__ import annotations
+
+import json
+
+from tests.test_paperwing_bucket_fixtures import BUCKET, bucket, studio  # noqa: F401  (pytest fixtures)
+from tests.test_webapp_hosted import KEY
+
+
+def film_of(js, key=KEY):
+    code, body = js("GET", "/api/ui/projects")
+    assert code == 200, body
+    return next(p for p in body["projects"] if p["storyvidFolder"] == key)
+
+
+def edit(js, film, text="The hare naps under the oak."):
+    film["scenes"][0]["narrationText"] = text
+    st = film["storyvidStorage"]
+    code, body = js("POST", "/api/ui/save", {"key": st["key"], "base": st["version"], "draftGen": st["draftGen"],
+                                             "project": film})
+    assert code == 200 and body["draft"], body
+    return body
+
+
+def test_browse_lists_every_film_with_its_folder_in_cloud_console(studio):
+    s = studio(STUDIO_VIEW_PASSWORD="view-pass")
+    js = s["json"]
+    assert js("GET", "/api/ui/archives")[0] == 401
+    js("POST", "/api/login", {"password": "view-pass"})
+    code, body = js("GET", "/api/ui/archives")
+    assert code == 200 and body["readOnly"], body
+    (card,) = body["archives"]  # experiments are not cards: they are on the film's versions page
+    assert card["archiveKey"] == f"films/{KEY}" and card["series"] == "films" and card["project"] == KEY
+    assert card["folderUrl"].startswith(f"https://console.cloud.google.com/storage/browser/{BUCKET}/films/{KEY}")
+    assert card["sceneCount"] >= 1 and card["version"] == 1 and card["locked"] is False and card["updatedAt"] > 0
+    assert card["availableLocales"]
+    # the panel's destination box: Cloud Storage / Paperwing / films / <film>, synced when the version was saved
+    ref = film_of(js)["archiveRef"]
+    assert ref["series"] == "films" and ref["project"] == KEY and ref["lastSyncedAt"] > 0
+    # a viewer may look but not change anything
+    assert js("POST", "/api/ui/lock", {"key": KEY, "locked": True})[0] == 403
+    assert js("POST", "/api/ui/plan", {"key": KEY})[0] == 403
+
+
+def test_history_lists_earlier_takes_and_restore_puts_one_back_as_a_new_version(studio, bucket):
+    st = bucket["st"]
+    st.push(bucket["folder"], "films", KEY, by="test")  # version 2: a new take of scene 2's clip
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    code, body = js("GET", f"/api/ui/takes?key={KEY}")
+    assert code == 200, body
+    (take,) = body["takes"]  # only the earlier take: the one in the film now is not history
+    assert take["kind"] == "clip" and take["version"] == "v001" and take["department"] == "Scene 2 · clip"
+    assert take["webViewLink"].startswith("https://storage.googleapis.com/") and take["mediaKind"] == "video"
+    before = json.loads(st.record("films", KEY)["records"]["project.json"])["scenes"][1]["videoClipUrl"]
+    code, out = js("POST", "/api/ui/restore", {"key": KEY, "scene": take["scene"], "kind": "clip",
+                                                "take": take["take"]})
+    assert code == 200 and out["version"] == 3 and out["changed"], out
+    rec = st.record("films", KEY)
+    clip = json.loads(rec["records"]["project.json"])["scenes"][1]["videoClipUrl"]
+    assert clip != before and rec["files"][clip]["sha256"].startswith(take["take"])
+    code, body = js("GET", f"/api/ui/takes?key={KEY}")  # now the newer one is the earlier take
+    assert [t["version"] for t in body["takes"]] == ["v002"]
+
+
+def test_a_golden_master_refuses_sync_restore_and_promote_until_unlocked(studio, bucket):
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    film = film_of(js)
+    saved = edit(js, film)
+    code, out = js("POST", "/api/ui/lock", {"key": KEY, "locked": True})
+    assert code == 200 and out["locked"], out
+    assert js("GET", "/api/ui/archives")[1]["archives"][0]["locked"] is True
+    code, plan = js("POST", "/api/ui/plan", {"key": KEY, "folder": KEY})
+    assert code == 200 and plan["isLockedInDrive"], plan
+    code, err = js("POST", "/api/ui/sync", {"key": KEY, "folder": KEY, "draftGen": saved["draftGen"]})
+    assert code == 409 and "Golden Master" in err["error"], err
+    code, err = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": saved["draftGen"]})  # the versions page too
+    assert code == 409 and "Golden Master" in err["error"]
+    code, err = js("POST", "/api/projects/exp~tortoise-try/promote", {"film": KEY})
+    assert code == 409 and "Golden Master" in err["error"]
+    assert bucket["st"].latest_number("films", KEY) == 1
+    js("POST", "/api/ui/lock", {"key": KEY, "locked": False})
+    code, out = js("POST", "/api/ui/sync", {"key": KEY, "folder": KEY, "draftGen": saved["draftGen"]})
+    assert code == 200 and out["version"] == 2, out
+
+
+def test_sync_plans_then_saves_the_draft_as_the_folders_next_version(studio, bucket):
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    film = film_of(js)
+    code, plan = js("POST", "/api/ui/plan", {"key": KEY, "folder": KEY})
+    assert code == 200 and plan["toCreate"] == [] and plan["toUpdate"] == [], plan  # nothing to sync: up to date
+    assert plan["unchangedCount"] > 0 and plan["folderDisplayPath"] == f"Cloud Storage / Paperwing / films / {KEY}"
+    saved = edit(js, film)
+    code, plan = js("POST", "/api/ui/plan", {"key": KEY, "folder": KEY})
+    assert [u["file"]["relPath"] for u in plan["toUpdate"]] == ["project.json"] and plan["toCreate"] == []
+    assert not plan["copy"] and not plan["stale"] and plan["renderNotices"] == []
+    code, out = js("POST", "/api/ui/sync", {"key": KEY, "folder": KEY, "draftGen": saved["draftGen"],
+                                             "label": "nap"})
+    assert code == 200 and out["version"] == 2 and out["project"] == KEY and out["syncedAt"] > 0, out
+    assert out["folderUrl"].startswith("https://console.cloud.google.com/") and out["updatedCount"] == 1
+    h = bucket["st"].history("films", KEY)[-1]
+    assert h["label"] == "nap" and h["by"] == "studio"
+    assert not film_of(js)["storyvidStorage"]["draft"]
+
+
+def test_sync_to_a_new_folder_copies_the_story_there_and_it_opens_as_that_film(studio, bucket):
+    st = bucket["st"]
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    film = film_of(js)
+    saved = edit(js, film, "A copy where the hare wins.")
+    code, plan = js("POST", "/api/ui/plan", {"key": KEY, "folder": "pw_tortoise_alt"})
+    assert code == 200 and plan["copy"] and plan["create"] and plan["toUpdate"] == [], plan
+    names = [c["relPath"] for c in plan["toCreate"]]
+    assert "project.json" in names and any(n.startswith("media/") for n in names)
+    assert any("stays as it is" in n for n in plan["renderNotices"]) and plan["existingProjectFolderId"] is None
+    code, out = js("POST", "/api/ui/sync", {"key": KEY, "folder": "pw_tortoise_alt", "draftGen": saved["draftGen"]})
+    assert code == 200 and out["created"] and out["version"] == 1 and out["key"] == "pw_tortoise_alt", out
+    assert out["loaded"]["storyvidStorage"]["key"] == "pw_tortoise_alt"
+    rec = st.record("films", "pw_tortoise_alt")
+    p = json.loads(rec["records"]["project.json"])
+    assert p["scenes"][0]["narrationText"] == "A copy where the hare wins." and p["id"] == film["id"]
+    assert rec["parent"] == {"area": "films", "film": KEY, "version": 1}
+    assert all(e["object"].startswith("films/pw_tortoise_alt/") for e in rec["files"].values())
+    # the film it came from is as it was, without the changes, and the story now opens as the copy
+    assert st.latest_number("films", KEY) == 1
+    assert js("GET", f"/api/ui/versions?key={KEY}")[1]["draft"] is None
+    keys = [p["storyvidFolder"] for p in js("GET", "/api/ui/projects")[1]["projects"]]
+    assert "pw_tortoise_alt" in keys and KEY not in keys
+    # Load brings the other one back
+    code, got = js("POST", "/api/ui/load", {"key": KEY})
+    assert code == 200 and got["project"]["storyvidStorage"]["key"] == KEY
+    keys = [p["storyvidFolder"] for p in js("GET", "/api/ui/projects")[1]["projects"]]
+    assert KEY in keys and "pw_tortoise_alt" not in keys
+    # a folder holding another story is refused; a name the site does not list is explained
+    st.transfer("films", KEY, "films", "pw_other", by="test", new_only=True)
+    other = json.loads(st.record("films", "pw_other")["records"]["project.json"])
+    other["id"] = "someone-else"
+    st.save("films", "pw_other", {"records": {"project.json": json.dumps(other)}, "files": {}, "renders": {}}, 1,
+            by="test")
+    code, err = js("POST", "/api/ui/plan", {"key": KEY, "folder": "pw_other"})
+    assert code == 409 and "another story" in err["error"], err
+    code, err = js("POST", "/api/ui/plan", {"key": KEY, "folder": "bad/name"})
+    assert code == 400
+
+
+def test_a_folder_name_outside_the_sites_list_is_refused(studio):
+    s = studio(STUDIO_FOLDERS="pw_*")
+    js = s["json"]
+    s["login"]()
+    code, err = js("POST", "/api/ui/plan", {"key": KEY, "folder": "tortoise-copy"})
+    assert code == 400 and "pw_tortoise-copy" in err["error"], err

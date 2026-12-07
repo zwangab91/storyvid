@@ -1,6 +1,6 @@
-// How the Storage panel's Versions button (StoragePanel.tsx, inside Paperwing's rail) reaches App.tsx, which shows the
-// versions page (VersionsPage.tsx; App.tsx is patched in plugin.ts to listen): a window event, so no upstream props
-// change. The page's address is #versions=<film key>, so a reload or a link (the API's historyUrl) opens it again.
+// How a story's versions page (VersionsPage.tsx) is reached from outside App.tsx's own props: a window event (for a
+// button inside an upstream screen; App.tsx is patched in plugin.ts to listen) and its address, #versions=<film key>,
+// so a reload or a link (the API's historyUrl) opens it again.
 export const VERSIONS_EVENT = 'storyvid:versions';
 
 export function showVersions(projectId: string) {

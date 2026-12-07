@@ -27,7 +27,8 @@ python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-on
 # hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
 #   the whole site is behind the sign-in (middleware.ts); / and /studio/ go to /paperwing/:
 #   /paperwing/ = Paperwing's own screens (paperwing/ui + overrides/): every story, a versions page per story, every
-#     change kept in the film's draft, Save Version makes a version; /classic/ = the page above, retired (still edits and runs)
+#     change kept in the film's draft, the Drive panel's Sync makes a version (Paperwing's Drive panel and Library,
+#     over the bucket); /classic/ = the page above, retired (still edits and runs)
 #   /studio/ (paperwing/ui/studio, docs/STUDIO.md) is retired: not built (npm run build:studio still builds it)
 bash scripts/build_site.sh                       # build the hosted site's pages into paperwing/ui/dist (npm)
 (cd paperwing/ui && npm run dev)                 # Paperwing's screens with Vite, /api proxied to PAPERWING_API (:8765)

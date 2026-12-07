@@ -2,10 +2,12 @@
 // vite.studio.config.ts: the earlier unified studio, retired). What differs from upstream is here and in overrides/,
 // so upstream/ can be re-synced as it is:
 //   1. A few modules are swapped: where projects come from (Google Cloud, through the site's API), project storage
-//      (every change kept in the film's draft in Google Cloud; Save Version makes a version), Google Drive sign-in (off).
-//   2. A few screens are patched: the rail's Google Drive panel becomes the Google Cloud panel
-//      (overrides/StoragePanel.tsx); the Library is one list of every story, and opening a story goes to its versions
-//      page (overrides/VersionsPage.tsx) first; a banner over the pipeline says when what is on screen is read-only.
+//      (every change kept in the film's draft in Google Cloud), Google Drive (overrides/cloudArchive.ts: the bucket
+//      through the site's API) and Google sign-in (overrides/googleAuth.ts: the studio's own sign-in).
+//   2. A few screens are patched: Paperwing's own Drive panel, Drive Library and Sync dialog stay as they are, with
+//      "Google Cloud" for "Google Drive" and words that say what the bucket does; the Library is one list of every
+//      story, and opening a story goes to its versions page (overrides/VersionsPage.tsx) first; a banner over the
+//      pipeline says when what is on screen is read-only.
 //      Each patch must match exactly once (or the stated number of times), so an upstream change that moves the text
 //      stops the build instead of shipping something half-patched.
 // The site is private (middleware.ts): Paperwing's pilots, the caterpillar included, and its prompts stay in it.
@@ -20,6 +22,7 @@ const OVERRIDES: Record<string, string> = {
   'src/data/pilotStories.ts': 'pilotStories.ts',
   'src/utils/projectStorage.ts': 'projectStorage.ts',
   'src/utils/googleAuth.ts': 'googleAuth.ts',
+  'src/utils/googleDriveArchive.ts': 'cloudArchive.ts',
 };
 
 type Patch = { find: string; replace: string; times?: number };
@@ -59,13 +62,16 @@ const PATCHES: Record<string, Patch[]> = {
       find: "import { createInitialPilotProjects } from './data/pilotStories';",
       replace:
         "import { createInitialPilotProjects } from './data/pilotStories';\n" +
-        "import { VersionBanner, VersionsPage, setHashKey, useStoryvidNav } from '../../overrides/VersionsPage';",
+        "import { VersionBanner, VersionsPage, loadVersion, setHashKey, useStoryvidNav } from '../../overrides/VersionsPage';\n" +
+        "import { cloudHasUnsyncedEdits, cloudSyncState } from '../../overrides/cloudArchive';\n" +
+        "import { discardDraft, getSaveState, useSaveStates, type StoryvidProject } from '../../overrides/projectStorage';",
     },
     {
       find: "  const [activeView, setActiveView] = useState<'gallery' | 'workspace'>('gallery');",
       replace:
         "  const [activeView, setActiveView] = useState<'gallery' | 'workspace'>('gallery');\n" +
-        '  const [versionsFor, setVersionsFor] = useState<string | null>(null);',
+        '  const [versionsFor, setVersionsFor] = useState<string | null>(null);\n' +
+        '  useSaveStates(); // the Google Cloud panel follows each story\'s draft (Unsynced edits)',
     },
     {
       find: '  return (\n    <div className="min-h-screen bg-[#FAFAF8] text-[#18181B] flex flex-col">',
@@ -79,6 +85,37 @@ const PATCHES: Record<string, Patch[]> = {
   };
   const replaceProject = (loaded: StoryProject) => {
     setProjects((prev) => prev.map((p) => (p.id === loaded.id ? loaded : p)));
+  };
+  // The rail's "Discard unsynced edits" (where Paperwing has "Reset pilot template"): drop the film's draft, or a
+  // destination folder other than the film's own, and show the film as its latest version.
+  const handleDiscardCloudEdits = async (projectId: string) => {
+    const p = projectsRef.current.find((x) => x.id === projectId) as StoryvidProject | undefined;
+    const s = p?.storyvidStorage;
+    const live = getSaveState(projectId);
+    const key = live?.key ?? s?.key;
+    if (!p || !key) return;
+    const draft = Boolean(live?.draft ?? s?.draft);
+    const film = key.replace(/^exp~/, '');
+    const ok = window.confirm(
+      draft
+        ? \`Discard the unsynced edits? \${film} stays as version \${live?.latest ?? s?.latest}.\`
+        : \`Set the destination folder back to \${film}?\`
+    );
+    if (!ok) return;
+    try {
+      if (draft) await discardDraft(projectId);
+      replaceProject(await loadVersion(key, null, projectId));
+      setDriveSyncByProject((prev) => {
+        const next = { ...prev };
+        delete next[projectId];
+        return next;
+      });
+    } catch (err) {
+      setDriveSyncByProject((prev) => ({
+        ...prev,
+        [projectId]: { ...prev[projectId], status: 'error', message: err instanceof Error ? err.message : String(err) },
+      }));
+    }
   };
   useStoryvidNav(projects, showVersionsPage);
   const versionsProject = versionsFor ? projects.find((p) => p.id === versionsFor) : undefined;
@@ -123,23 +160,246 @@ const PATCHES: Record<string, Patch[]> = {
         '              onShowVersions={() => showVersionsPage(activeProject.id)}\n            />\n\n' +
         "            {activeStage === 'auto' && (",
     },
+    // Paperwing's Drive panel over Google Cloud (overrides/cloudArchive.ts). "Unsynced edits" is the film's draft (or a
+    // destination folder other than its own), not Paperwing's local timestamps; the status line before any Sync is
+    // the version on screen ("Synced · <when it was saved>", Open: its folder in Cloud Console).
+    {
+      find: `            hasUnsavedChanges={(() => {
+              const ref = getDefaultArchiveRef(activeProject);
+              const syncedAt =
+                driveSyncByProject[activeProject.id]?.lastSyncedAt ?? ref.lastSyncedAt ?? 0;
+              const hasAnyGeneratedMedia =
+                Boolean(activeProject.referenceSheetImage) ||
+                Boolean(activeProject.characters?.some((c) => Boolean(c.referenceSheetImage))) ||
+                activeProject.scenes.some(
+                  (s) =>
+                    Boolean(s.keyframeImage) ||
+                    Boolean(s.videoClipUrl) ||
+                    Boolean(s.narrationAudio)
+                );
+              return syncedAt > 0
+                ? activeProject.updatedAt > syncedAt + 1000
+                : hasAnyGeneratedMedia;
+            })()}`,
+      replace: '            hasUnsavedChanges={cloudHasUnsyncedEdits(activeProject)}',
+    },
+    { find: '            onResetPilot={handleResetPilot}', replace: '            onResetPilot={(id) => void handleDiscardCloudEdits(id)}' },
+    {
+      find: '            driveSyncState={driveSyncByProject[activeProject.id]}',
+      replace: '            driveSyncState={cloudSyncState(activeProject, driveSyncByProject[activeProject.id])}',
+    },
+    {
+      find: '`https://drive.google.com/drive/folders/${plan.existingProjectFolderId}`',
+      replace: 'plan.existingProjectFolderId',
+      times: 2,
+    },
+    { find: 'message || \'Google Drive session expired. Please sign in with Google again.\'', replace: "message || 'Your studio session ended. Sign in again.'" },
+    { find: "setDriveActionProgress('Working on Google Drive...');", replace: "setDriveActionProgress('Working on Google Cloud...');" },
+    { find: "'Google Drive action failed.'", replace: "'Google Cloud action failed.'" },
+    { find: "'Failed to inspect Google Drive archive.'", replace: "'Failed to inspect the Google Cloud folder.'" },
+    {
+      find: 'message: `Google Drive folder "${plan.archiveKey}" is locked as Golden Master.',
+      replace: 'message: `Google Cloud folder "${plan.archiveKey}" is locked as Golden Master.',
+    },
+    {
+      find: '? ` · ${plan.renderNotices.length} film(s) not staged in Stage 05`',
+      replace: "? ` · ${plan.renderNotices.length} note(s): Sync to read them`",
+    },
+    {
+      find: "? ' (previous takes backed up to _history/ first)'",
+      replace: "? ' (earlier takes stay in History)'",
+    },
+    {
+      find: "          title: 'Sync Studio Archive to Google Drive',",
+      replace:
+        "          title: !plan.copy\n" +
+        "            ? 'Sync Studio Archive to Google Cloud'\n" +
+        "            : plan.create\n" +
+        "              ? 'Save a Copy as a New Film in Google Cloud'\n" +
+        "              : 'Sync into Another Film of This Story',",
+    },
+    {
+      find: `            plan.toUpdate.length > 0
+              ? 'Review and confirm updating this production archive in your Google Drive.'
+              : 'Review and confirm creating this studio production archive inside your Google Drive. All 6 departments (story, lookdev, scenes, audio, subtitles, and renders) will be preserved.',`,
+      replace: `            !plan.copy
+              ? \`Review and confirm saving these changes as version \${plan.targetVersion + 1} of \${plan.archiveKey} in Google Cloud.\`
+              : plan.create
+                ? \`Review and confirm saving this story as a new film, \${plan.archiveKey}, in Google Cloud. Its earlier takes and versions stay with the film it came from; from now on the story opens as the new film (Browse loads either).\`
+                : \`Review and confirm saving this story as version \${plan.targetVersion + 1} of \${plan.archiveKey} in Google Cloud. From now on the story opens as that film (Browse loads either).\`,`,
+    },
+    {
+      find: "            'Unchanged files are skipped by SHA-256 hash. Whenever an existing keyframe, clip, voice track, render, or manuscript is updated in the same folder, its prior take is copied into a sibling _history/ folder in Drive first (accumulating v001, v002, ...).',",
+      replace:
+        "            'Unchanged files are skipped by SHA-256 hash. Nothing in Google Cloud is overwritten: each Sync makes the folder\\'s next version, and every earlier version, with each scene\\'s earlier keyframes and clips, stays in History.',",
+    },
+    {
+      find: "          confirmLabel: 'Confirm & Upload to Drive',",
+      replace: "          confirmLabel: plan.copy ? 'Confirm & Save Copy' : 'Confirm & Sync to Google Cloud',\n          nameField: true,",
+    },
+    { find: "progressText: 'Starting Google Drive upload...',", replace: "progressText: 'Starting Google Cloud sync...'," },
+    {
+      find: 'message: `Synced ${result.createdCount + result.updatedCount} files`,',
+      replace: 'message: `Synced ${result.createdCount + result.updatedCount} files as version ${result.version}`,',
+    },
+    {
+      // Load: the status line is the loaded film's, not a message left from an earlier Sync of another folder
+      find: `      [loaded.id]: {
+        ...prev[loaded.id],
+        status: 'synced',
+        lastSyncedAt: loaded.archiveRef?.lastSyncedAt || Date.now(),`,
+      replace: `      [loaded.id]: {
+        status: 'synced',
+        lastSyncedAt: loaded.archiveRef?.lastSyncedAt || Date.now(),`,
+    },
+    {
+      // a Sync into another folder: the story is that film from now on
+      find: `              if (p.id !== latest.id) return p;
+              const next: StoryProject = {
+                ...p,
+                archiveRef: {
+                  ...getDefaultArchiveRef(p),
+                  series: result.series,`,
+      replace: `              if (p.id !== latest.id) return p;
+              const next: StoryProject = {
+                ...(result.loaded ?? p),
+                archiveRef: {
+                  ...getDefaultArchiveRef(result.loaded ?? p),
+                  series: result.series,`,
+    },
   ],
-  // Tailwind generates only the classes it finds in the files it scans: add overrides/ (the Google Cloud panel, the
-  // versions page), which is outside upstream's tree.
-  'src/index.css': [{ find: '@import "tailwindcss";', replace: '@import "tailwindcss";\n@source "../../overrides";' }],
-  // Drive is off on this site (overrides/googleAuth.ts): every change is kept in the film's draft in Google Cloud and
-  // Save Version makes a version of it (overrides/projectStorage.ts, docs/STORAGE.md). The rail's Google Drive panel (folder, sign-in, Sync, Browse,
-  // Reset pilot template) is replaced by the Google Cloud panel; the upstream block stays in the file but never renders.
+  // Tailwind generates only the classes it finds in the files it scans: add overrides/ (the versions page, the
+  // Screening Room's film strip, the version name field) and this file (classes the patches bring), which are outside
+  // upstream's tree.
+  'src/index.css': [
+    { find: '@import "tailwindcss";', replace: '@import "tailwindcss";\n@source "../../overrides";\n@source "../../plugin.ts";' },
+  ],
+  // Paperwing's Google Drive panel, over Google Cloud (overrides/cloudArchive.ts, docs/STORAGE.md). The box is the
+  // folder Sync writes to: the film's own (Sync makes its next version) or a new Story Folder name (Sync saves a copy
+  // there as a new film). The Series Folder is always films/: experiments are on the versions page. "Reset pilot
+  // template" becomes "Discard unsynced edits" (a pilot here is a film in Google Cloud, not Paperwing's bundled copy).
   'src/components/PipelineRail.tsx': [
     {
-      find: "import { GoogleSignInButton } from './GoogleSignInButton';",
-      replace: "import { GoogleSignInButton } from './GoogleSignInButton';\nimport { StoragePanel } from '../../../overrides/StoragePanel';",
+      find: '<span className="text-xs font-medium text-[#57534E]">Google Drive</span>',
+      replace: '<span className="text-xs font-medium text-[#57534E]">Google Cloud</span>',
     },
     {
-      find: '      {/* Google Drive Cloud Archive */}\n      <div className="space-y-2.5 pt-4 border-t border-[#E4E1DA]">',
-      replace: '      <StoragePanel project={activeProject} />\n      {false && (<div className="space-y-2.5 pt-4 border-t border-[#E4E1DA]">',
+      find: 'title="Edit Google Drive destination folder for this story"',
+      replace: 'title="Edit the Google Cloud folder for this story: a new Story Folder name saves a copy there as a new film"',
     },
-    { find: '      </div>\n    </aside>', replace: '      </div>)}\n    </aside>' },
+    { find: 'My Drive / Paperwing Studio /', replace: 'Cloud Storage / Paperwing /', times: 2 },
+    {
+      find: '                  id="rail-drive-series"\n                  type="text"\n',
+      replace:
+        '                  id="rail-drive-series"\n                  type="text"\n                  disabled\n' +
+        '                  title="Films are kept in films/. Experiments are on the story\'s versions page."\n',
+    },
+    {
+      find: 'Sign in to sync or browse your cloud archives in Google Drive.',
+      replace: 'Sign in with the studio password to sync or browse the films in Google Cloud.',
+    },
+    {
+      find: 'title="Unchanged files are skipped by SHA-256 hash. Whenever an existing keyframe, clip, voice track, render, or manuscript is updated in the same folder, its prior take is copied into a sibling _history/ folder in Drive first (accumulating v001, v002, ...)."',
+      replace:
+        'title="Unchanged files are skipped by SHA-256 hash. Sync makes the folder\'s next version in Google Cloud; every earlier version, with each scene\'s earlier keyframes and clips, stays in History."',
+    },
+    {
+      find: 'title="Browse Google Drive library: load saved projects, open folders, inspect/restore _history/, or lock Golden Masters"',
+      replace:
+        'title="Browse the Google Cloud library: load saved films, open their folders, inspect or restore earlier takes, or lock Golden Masters"',
+    },
+    {
+      find: '        {activeProject.isPilot && (\n          <button\n            type="button"\n            onClick={() => onResetPilot(activeProject.id)}',
+      replace:
+        '        {hasUnsavedChanges && !isDriveBusy && isGoogleConnected && (\n          <button\n            type="button"\n            onClick={() => onResetPilot(activeProject.id)}',
+    },
+    { find: '            Reset pilot template', replace: '            Discard unsynced edits' },
+  ],
+  // Paperwing's Drive Library, over Google Cloud: every film with its folder in Cloud Console, History (each scene's
+  // earlier keyframes and clips, from earlier versions), Restore (a new version with that take back), Lock as Golden
+  // Master, and Load (the story opens as that film).
+  'src/components/ArchiveBrowserModal.tsx': [
+    { find: 'My Drive / Paperwing Studio', replace: 'Cloud Storage / Paperwing', times: 6 },
+    // one step wider, so a film's row keeps its path and title on one line next to the longer "Google Cloud" buttons
+    {
+      find: 'className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-2xl',
+      replace: 'className="flex max-h-[90vh] w-full max-w-5xl flex-col rounded-2xl',
+    },
+    { find: '              Google Drive Library', replace: '              Google Cloud Library' },
+    { find: 'aria-label="Close Google Drive library"', replace: 'aria-label="Close Google Cloud library"' },
+    { find: "'Failed to list Google Drive archives.'", replace: "'Failed to list the films in Google Cloud.'" },
+    { find: "'Failed to load project from Google Drive.'", replace: "'Failed to load the film from Google Cloud.'" },
+    { find: "'Failed to load Google Drive history.'", replace: "'Failed to load the film\\'s earlier takes.'" },
+    { find: "? 'Lock Google Drive Archive as Golden Master?'", replace: "? 'Lock Google Cloud Archive as Golden Master?'" },
+    { find: ": 'Unlock Google Drive Archive?'", replace: ": 'Unlock Google Cloud Archive?'" },
+    {
+      find: "? 'This updates project_manifest.json in Google Drive to mark this folder read-only, preventing future accidental overwrites.'",
+      replace:
+        "? 'This marks the folder read-only in Google Cloud: Sync, Restore and Promote into it are refused until it is unlocked. Pipeline runs still save their versions.'",
+    },
+    {
+      find: ": 'This updates project_manifest.json in Google Drive so future syncs can update files in this folder.'",
+      replace: ": 'This lets Sync and Restore make new versions of this folder again.'",
+    },
+    { find: '`File updated: project_manifest.json`', replace: '`Lock kept in: renders/locks/${arc.series}/${arc.project}.json`' },
+    { find: "confirmLabel: nextLocked ? 'Lock in Drive' : 'Unlock in Drive',", replace: "confirmLabel: nextLocked ? 'Lock in Google Cloud' : 'Unlock in Google Cloud'," },
+    { find: '${arc.archiveKey} in Google Drive.`', replace: '${arc.archiveKey} in Google Cloud.`', times: 2 },
+    { find: 'title: `Restore ${take.version} in Google Drive?`', replace: 'title: `Restore ${take.version} in Google Cloud?`' },
+    {
+      find: 'description: `This will replace the active "${take.fileName}" in Google Drive with archived take ${take.version}. Before overwriting, the current active file will automatically be copied into _history/.`',
+      replace:
+        'description: `This makes a new version of ${arc.archiveKey} with take ${take.version} of "${take.fileName}" back in its scene. The take it replaces stays in History, as does every earlier version.`',
+    },
+    { find: "confirmLabel: 'Confirm & Restore in Drive',", replace: "confirmLabel: 'Confirm & Restore in Google Cloud'," },
+    {
+      find: '`Restored ${take.version} of ${take.fileName} in Google Drive (previous active take saved to _history/).`',
+      replace: '`Restored ${take.version} of ${take.fileName}: a new version of ${arc.archiveKey} in Google Cloud. Load it to open it here.`',
+    },
+    {
+      find: "Sign in with Google to load saved productions, inspect Drive{' '}\n                    <span className=\"font-mono text-[#18181B]\">_history/</span> takes, or lock Golden Masters.",
+      replace:
+        "Sign in with the studio password to load saved films, inspect earlier{' '}\n                    <span className=\"font-mono text-[#18181B]\">History</span> takes, or lock Golden Masters.",
+    },
+    { find: 'No productions saved in Google Drive yet.', replace: 'No films saved in Google Cloud yet.' },
+    { find: '                            Open in Drive', replace: '                            Open in Google Cloud' },
+    { find: "? 'Unlock Golden Master in Google Drive'", replace: "? 'Unlock Golden Master in Google Cloud'" },
+    { find: ": 'Lock as Golden Master in Google Drive'", replace: ": 'Lock as Golden Master in Google Cloud'" },
+    { find: "? 'Unlock Google Drive archive'", replace: "? 'Unlock Google Cloud archive'" },
+    { find: ": 'Lock Google Drive archive'", replace: ": 'Lock Google Cloud archive'" },
+    { find: "{isLoadingThis ? 'Downloading...' : 'Load from Drive'}", replace: "{isLoadingThis ? 'Opening...' : 'Load from Google Cloud'}" },
+    { find: 'Drive _history/ Takes ({takes.length})', replace: 'Earlier Takes ({takes.length})' },
+    {
+      find: 'No archived previous takes in this Drive folder yet.',
+      replace: 'No earlier takes yet: when a version replaces a keyframe or clip, the one it replaced is listed here.',
+    },
+  ],
+  // Paperwing's confirm dialog, with an optional version name for a Sync (overrides/VersionNameField.tsx).
+  'src/components/DriveConfirmModal.tsx': [
+    {
+      find: "import { AlertTriangle, CloudUpload, Loader2, X } from 'lucide-react';",
+      replace:
+        "import { AlertTriangle, CloudUpload, Loader2, X } from 'lucide-react';\n" +
+        "import { VersionNameField } from '../../../overrides/VersionNameField';",
+    },
+    { find: '  tone?: \'primary\' | \'caution\';\n}', replace: '  tone?: \'primary\' | \'caution\';\n  nameField?: boolean; // Sync: name the version it makes\n}' },
+    { find: 'aria-label="Cancel Google Drive action"', replace: 'aria-label="Cancel Google Cloud action"' },
+    { find: "{progressText || 'Updating Google Drive...'}", replace: "{progressText || 'Updating Google Cloud...'}" },
+    { find: 'Render Archive Notes (06_renders/)', replace: 'Notes' },
+    {
+      find: '          {isRunning && (\n            <div className="flex items-center gap-2 rounded-lg',
+      replace:
+        '          {request.nameField && <VersionNameField disabled={isRunning} />}\n\n' +
+        '          {isRunning && (\n            <div className="flex items-center gap-2 rounded-lg',
+    },
+  ],
+  // The studio's own sign-in (overrides/googleAuth.ts) stands for Google sign-in, so the button does not say Google.
+  'src/components/GoogleSignInButton.tsx': [
+    { find: "import { Loader2 } from 'lucide-react';", replace: "import { Loader2, LogIn } from 'lucide-react';" },
+    { find: "  label = 'Sign in with Google',", replace: "  label = 'Sign in to the studio'," },
+    {
+      find: '      ) : (\n        <svg',
+      replace: '      ) : (\n        <LogIn className="h-4 w-4 shrink-0 text-[#57534E]" />\n      )}\n      {false && (\n        <svg',
+    },
   ],
   // The Screening Room renders the film in the browser; here it can only be downloaded, not staged for a Drive sync.
   // Under the header, the film the pipeline rendered (overrides/PipelineFilm.tsx).
