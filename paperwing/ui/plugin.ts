@@ -29,8 +29,14 @@ type Patch = { find: string; replace: string; times?: number };
 const PATCHES: Record<string, Patch[]> = {
   // One list of every story (Paperwing's pilots first, then the studio's other films), no "Custom Stories" section and
   // so no Delete: films are never deleted (CLAUDE.md). A story's card opens its versions page; the hero's "Open Active
-  // Pipeline" still opens the pipeline straight away (onOpenActive).
+  // Pipeline" still opens the pipeline straight away (onOpenActive). A card's cover plays its film as a YouTube
+  // thumbnail does (overrides/FilmThumb.tsx: rest on it for a muted preview, click to watch), in place of Paperwing's
+  // Preview button; a story with no rendered film opens its Screening Room, as Preview did.
   'src/components/PilotGallery.tsx': [
+    {
+      find: "import { ArrowRight, Film, Plus, Trash2 } from 'lucide-react';",
+      replace: "import { ArrowRight, Plus, Trash2 } from 'lucide-react';\nimport { FilmThumb } from '../../../overrides/FilmThumb';",
+    },
     {
       find: '  onOpenProject: (projectId: string) => void;\n',
       replace: '  onOpenProject: (projectId: string) => void;\n  onOpenActive?: (projectId: string) => void;\n',
@@ -51,8 +57,35 @@ const PATCHES: Record<string, Patch[]> = {
       replace: "<span className=\"font-mono\">{pilot.isPilot ? 'Pilot' : 'Story'} {String(idx + 1).padStart(2, '0')}</span>",
     },
     {
-      find: 'src={pilot.coverImage}',
-      replace: 'src={pilot.coverImage || pilot.scenes.find((s) => s.keyframeImage)?.keyframeImage || pilot.referenceSheetImage}',
+      find:
+        '                <div className="relative aspect-video w-full overflow-hidden bg-[#F2F0EB] border-b border-[#E4E1DA]">\n' +
+        '                  <img\n' +
+        '                    src={pilot.coverImage}\n' +
+        '                    alt={`${pilot.title} tissue-paper collage artwork`}\n' +
+        '                    referrerPolicy="no-referrer"\n' +
+        '                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"\n' +
+        '                  />\n' +
+        '                </div>\n',
+      replace:
+        '                <FilmThumb\n' +
+        '                  project={pilot}\n' +
+        '                  cover={pilot.coverImage || pilot.scenes.find((s) => s.keyframeImage)?.keyframeImage || pilot.referenceSheetImage}\n' +
+        '                  alt={`${pilot.title} tissue-paper collage artwork`}\n' +
+        '                  onNoFilm={() => onOpenScreening(pilot.id)}\n' +
+        '                  onOpenPipeline={() => onOpenProject(pilot.id)}\n' +
+        '                />\n',
+    },
+    {
+      find:
+        '                      <button\n' +
+        '                        type="button"\n' +
+        '                        onClick={() => onOpenScreening(pilot.id)}\n' +
+        '                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4E1DA] px-3 py-1.5 text-xs font-medium text-[#18181B] transition-colors hover:bg-[#F2F0EB] whitespace-nowrap shrink-0 cursor-pointer"\n' +
+        '                      >\n' +
+        '                        <Film className="h-3.5 w-3.5" />\n' +
+        '                        Preview\n' +
+        '                      </button>\n',
+      replace: '',
     },
   ],
   // The versions page between the Library and the pipeline, the banner over the pipeline, and the Storage panel's
