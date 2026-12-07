@@ -680,7 +680,8 @@ them.
     version (`commit`). Into a new Story Folder name: a copy (`Store.copy_into`: the files under the new folder, its
     rendered film too) saved as version 1 of a new film whose parent is `films/<film>@N`; the film it came from stays
     as it was, its draft closed. Into another film of the same story: that film's next version, keeping its spend
-    ledger and renders. A folder holding another story is refused (409), as is a name the site does not list
+    ledger and renders (the copy's renders are not copied at all, so the rendered film that film's versions record is
+    never overwritten). A folder holding another story is refused (409), as is a name the site does not list
     (`STUDIO_FOLDERS`, 400, saying the name it would need). Paperwing keeps which archive a story is in its browser;
     here it is `renders/current/films.json` (story id → film, with the time), so the Library shows the story as the
     film it was synced or loaded as, until a newer version of another film of that story is saved.
@@ -730,7 +731,10 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   folder and `push` saves one; `watch` runs beside a run: it uploads each paid file once it stops changing and keeps
   the run's **checkpoint** (`renders/checkpoints/<area>/<id>.json`, replaced as the run goes), so a run is one
   version, saved by its final `push`, which reuses the checkpoint's uploads and closes it; `resume` writes an
-  unfinished checkpoint (a run that died before its final push) into the next run's folder; `transfer` promotes an experiment or copies a film; `restore` re-saves an old version as the
+  unfinished checkpoint (a run that died before its final push) into the next run's folder; `transfer` promotes an
+  experiment or copies a film (files copied inside the bucket; each render copied at the generation its version
+  recorded, and beside the film's own render, `<stem>.<hash8><ext>`, when the film has one, so a promotion that is
+  not saved in the end changes nothing); `restore` re-saves an old version as the
   newest, keeping the latest ledger. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
 - The workflow (`assets.yml`), for paperwing manifests once `store.json` exists: loads the film's latest version
   (a film still only on `generated-assets` is first saved from it: `scripts/branch_film.sh` checks out that one folder

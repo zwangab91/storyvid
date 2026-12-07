@@ -5,7 +5,9 @@ Layout
     films/<id>/media/<stem>.<hash8><ext>   its paid files, named by content: never overwritten, kept forever
     experiments/<id>/...                   the same for pipeline iterations (their own area in the studio)
     renders/films/<id>/<name>              the latest rendered film (free to rebuild, so only the latest is kept);
-                                           renders/experiments/ are deleted after 30 days by the bucket's one rule
+                                           renders/experiments/ are deleted after 30 days by the bucket's one rule.
+                                           A promotion or copy never writes over a film's render: it puts its own
+                                           beside it, as <stem>.<hash8><ext>, if the name is taken
     renders/drafts/films/<id>.json         the studio's working draft of a film: its unsaved changes (paperwing_ui.py)
     renders/checkpoints/<area>/<id>.json   a running run's progress, until its end saves the run as one version
 
@@ -810,10 +812,14 @@ class Store:
         self.log(f"[store] {ref_text(src_area, src, rec['version'])} -> {ref_text(dst_area, dst, n)}")
         return n
 
-    def copy_into(self, rec: dict, dst_area: str, dst: str) -> dict:
+    def copy_into(self, rec: dict, dst_area: str, dst: str, renders: bool = True) -> dict:
         """A version's records, files and renders as a version of another film: each file copied into that film's own
-        folder (content-named, so a copy that is there already is reused), each render to its renders/ name. A
-        render that is gone (replaced or expired) is left out. -> {"records", "files", "renders"}."""
+        folder (content-named, so a copy that is there already is reused), each render (the generation the version
+        recorded, or none: a render that is gone, replaced or expired, is left out) to its renders/ name if nothing
+        is there yet, else beside it under a content-named one (renders/<area>/<film>/<stem>.<hash8><ext>): a render
+        the other film's versions record is never overwritten, so a copy that is not saved in the end (a refusal, a
+        time limit) changes nothing. renders=False: no renders (the caller keeps the other film's own).
+        -> {"records", "files", "renders"}."""
         check_id(dst_area, dst)
         prefix = f"{dst_area}/{dst}"
         new = {"records": dict(rec.get("records") or {}), "files": {}, "renders": {}}
@@ -832,13 +838,20 @@ class Store:
         def one_render(item):
             rel, e = item
             name = render_object(dst_area, dst, rel)
-            if e["object"] == name:
+            if e["object"].startswith(f"renders/{dst_area}/{dst}/"):
                 return rel, e
+            gen = e.get("generation") or None
             try:
-                meta = self.b.meta(e["object"])
-                if not meta or (e.get("generation") and str(meta.get("generation")) != str(e["generation"])):
-                    return rel, None
-                res = self.b.copy(e["object"], name, create_only=False)
+                try:
+                    res = self.b.copy(e["object"], name, create_only=True, source_generation=gen)
+                except PreconditionFailed:  # the film has a render there: put this one beside it
+                    name = content_object(f"renders/{dst_area}/{dst}", rel, e["sha256"])
+                    try:
+                        res = self.b.copy(e["object"], name, create_only=True, source_generation=gen)
+                    except PreconditionFailed:  # the same content was copied there before
+                        res = self.b.meta(name) or {}
+                        if int(res.get("size") or -1) != int(e.get("bytes") or -2):
+                            return rel, None
             except NotFound:
                 return rel, None
             return rel, {**e, "object": name, "generation": str(res.get("generation") or "")}
@@ -846,7 +859,7 @@ class Store:
         with cf.ThreadPoolExecutor(WORKERS) as pool:
             for rel, e in pool.map(one_file, sorted((rec.get("files") or {}).items())):
                 new["files"][rel] = e
-            for rel, e in pool.map(one_render, sorted((rec.get("renders") or {}).items())):
+            for rel, e in pool.map(one_render, sorted((rec.get("renders") or {}).items()) if renders else []):
                 if e:
                     new["renders"][rel] = e
                 else:

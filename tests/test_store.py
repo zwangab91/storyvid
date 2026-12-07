@@ -207,8 +207,12 @@ def test_an_experiment_starts_from_a_film_reuses_its_files_and_is_promoted_by_co
     film = st.record("films", "f", m)
     assert m == 2 and film["parent"] == {"area": "experiments", "film": "f-anim-1", "version": 2}
     assert all(e["object"].startswith("films/f/") for e in film["files"].values())
-    assert film["renders"]["kuafu.mp4"]["object"] == "renders/films/f/kuafu.mp4"
-    assert fake.objects["renders/films/f/kuafu.mp4"]["data"] == b"experiment render"
+    # the experiment's render goes beside the film's own, which version 1 records: nothing is overwritten
+    e = film["renders"]["kuafu.mp4"]
+    assert e["object"] == f"renders/films/f/kuafu.{e['sha256'][:8]}.mp4"
+    assert fake.objects[e["object"]]["data"] == b"experiment render"
+    assert fake.objects["renders/films/f/kuafu.mp4"]["data"] == b"film-render"
+    assert all(q.get("sourceGeneration") for src, dst, q in fake.copies if src.startswith("renders/"))
     assert "experiments/f-anim-1/media/" in film["what"] or film["what"].startswith("promoted from experiments/f-anim-1")
     with pytest.raises(S.Conflict):
         st.transfer("films", "f", "experiments", "f-anim-1", by="t", new_only=True)
@@ -240,6 +244,32 @@ def test_an_experiment_is_not_promoted_twice_even_after_a_verdict_but_new_work_i
     assert st.already_promoted("f-try", "f") is None
     assert st.promote("f-try", "f", by="owner") == 4
     assert S.main(["promote", "experiments/f-try", "films/f"], store=st) == 2  # the CLI refuses it too
+
+
+def test_a_promotion_that_is_not_saved_leaves_the_films_render_as_its_versions_record_it(st, fake, tmp_path,
+                                                                                         monkeypatch):
+    src = film_folder(str(tmp_path / "src"))
+    st.push(src, "films", "f", by="t")
+    film_render = st.record("films", "f")["renders"]["kuafu.mp4"]
+    work = str(tmp_path / "work")
+    base = st.pull("films", "f", work)
+    write(f"{work}/kuafu.mp4", b"experiment render")
+    st.push(work, "experiments", "f-try", by="t", base=base)
+
+    def refused(*a, **kw):  # e.g. someone saved first, or the function's time ran out before the version
+        raise S.Conflict("saved by someone else")
+    monkeypatch.setattr(st, "save", refused)
+    with pytest.raises(S.Conflict):
+        st.promote("f-try", "f", by="owner")
+    obj = fake.objects[film_render["object"]]
+    assert obj["data"] == b"film-render" and obj["generation"] == film_render["generation"]
+    monkeypatch.undo()
+    check = str(tmp_path / "check")
+    st.pull("films", "f", check, renders=True)  # the film's latest version still has its rendered film
+    assert open(f"{check}/kuafu.mp4", "rb").read() == b"film-render"
+    # a render the version recorded that was replaced since is left out of a copy, never copied as another film
+    fake.put("renders/experiments/f-try/kuafu.mp4", b"a later render")
+    assert st.copy_into(st.record("experiments", "f-try"), "films", "g")["renders"] == {}
 
 
 def test_a_replaced_render_is_reported_gone_when_an_old_version_is_pulled(st, tmp_path):

@@ -38,7 +38,8 @@ films/<film-id>/          official results, kept forever; the gallery shows only
   versions/000001.json    one record per save: project.json, spend.json, studio.json, and a map of every file
   media/<stem>.<hash8>.<ext>   content-named files, never overwritten
 experiments/<run-id>/     pipeline iterations, laid out the same; listed after the films in the studio
-renders/films/<film-id>/        the latest rendered film (MP4/WebM), overwritten by the next render
+renders/films/<film-id>/        the latest rendered film (MP4/WebM), overwritten by the next render of the film; a
+                                promotion or copy puts its render beside it (<stem>.<hash8>.mp4), never over it
 renders/previews/<sha16>/       a rendered film's small copy and storyboard for the Library cards, named by its content
 renders/experiments/<run-id>/   the same for experiments; deleted after 30 days
 renders/drafts/films/<film-id>.json        the studio's unsaved changes to a film (its draft), replaced as you edit

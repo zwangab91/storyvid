@@ -338,7 +338,9 @@ class CloudLibrary:
         tf = tf if isinstance(tf, BucketFolder) else None
         if tf is not None:
             self._no_run(tf)
-        new = self.st.copy_into(content, "films", target)
+        # The next version of another film keeps that film's own renders: the copy's are not copied at all, so its
+        # rendered film (which its versions record) is never overwritten.
+        new = self.st.copy_into(content, "films", target, renders=tf is None)
         if tf is not None:  # the next version of that film: its own ledger and edit log stay its own
             for name in CARRIED:
                 if name in (tf.rec.get("records") or {}):

@@ -368,9 +368,12 @@ class Bucket:
             r = self._call("POST", url, params=params, data=body, headers={"Content-Type": ctype})
         return r.json()
 
-    def copy(self, src: str, dst: str, *, create_only: bool = True) -> dict:
-        """Copy inside the bucket (server side; no download)."""
+    def copy(self, src: str, dst: str, *, create_only: bool = True, source_generation: str | int | None = None) -> dict:
+        """Copy inside the bucket (server side; no download). source_generation: copy that generation of `src` or
+        nothing (NotFound if it was replaced since)."""
         params = {"ifGenerationMatch": "0"} if create_only else {}
+        if source_generation not in (None, ""):
+            params["sourceGeneration"] = str(source_generation)
         url = f"{self.base}/storage/v1/b/{_q(self.name)}/o/{_q(src)}/rewriteTo/b/{_q(self.name)}/o/{_q(dst)}"
         while True:
             b = self._call("POST", url, params=params, json={}).json()

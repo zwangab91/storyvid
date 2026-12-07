@@ -38,6 +38,7 @@ class FakeGCS:
         self.fail_next: list[int] = []  # statuses to answer the next storage calls with (transient failures)
         self.sts_subjects: list[str] = []
         self.oidc_audiences: list[str] = []
+        self.copies: list[tuple[str, str, dict]] = []  # (src, dst, params) of every rewrite asked for
 
     # ---- helpers for tests
     def put(self, name: str, data: bytes, metadata: dict | None = None, cache_control: str | None = None) -> dict:
@@ -153,8 +154,9 @@ class FakeGCS:
 
     def _rewrite(self, src, dst, q):
         obj = self.objects.get(src)
-        if obj is None:
+        if obj is None or (q.get("sourceGeneration") and q["sourceGeneration"] != obj["generation"]):
             return Response(404, {"error": {"message": "No such object"}})
+        self.copies.append((src, dst, dict(q)))
         refused = self._may_write(dst, q)
         if refused:
             return refused

@@ -180,6 +180,31 @@ def test_sync_to_a_new_folder_copies_the_story_there_and_it_opens_as_that_film(s
     assert code == 400
 
 
+def test_sync_into_another_film_of_the_story_keeps_that_films_own_rendered_film(studio, bucket):
+    st, fake = bucket["st"], bucket["fake"]
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    # film B: a copy of the story in another folder, re-rendered (its own film)
+    st.transfer("films", KEY, "films", "pw_tortoise_b", by="t", new_only=True)
+    b = st.record("films", "pw_tortoise_b")
+    name = next(n for n in b["renders"] if n.endswith(".mp4"))
+    o = fake.put(b["renders"][name]["object"], b"B's own render")
+    b2 = {k: b[k] for k in ("records", "files", "renders")}
+    b2["renders"] = {**b2["renders"], name: {**b2["renders"][name], "generation": o["generation"],
+                                             "sha256": "b" * 64, "bytes": len(o["data"])}}
+    st.save("films", "pw_tortoise_b", b2, b["version"], by="t", what="B render")
+    a_render = fake.objects[st.record("films", KEY)["renders"][name]["object"]]["data"]
+    # a change to film A, synced into B's folder: B's next version, with B's renders
+    saved = edit(js, film_of(js))
+    code, out = js("POST", "/api/ui/sync", {"key": KEY, "folder": "pw_tortoise_b", "draftGen": saved["draftGen"]})
+    assert code == 200 and out["version"] == 3, out
+    e = st.record("films", "pw_tortoise_b")["renders"][name]
+    cur = fake.objects[e["object"]]
+    assert cur["generation"] == e["generation"] == o["generation"] and cur["data"] == b"B's own render"
+    assert cur["data"] != a_render
+
+
 def test_a_folder_name_outside_the_sites_list_is_refused(studio):
     s = studio(STUDIO_FOLDERS="pw_*")
     js = s["json"]
