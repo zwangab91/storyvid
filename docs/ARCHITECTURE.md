@@ -770,7 +770,11 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   latest version; media are signed links (signed in parallel, cached); an edit is the next version, retried once if
   someone saved first; the gallery of Paperwing's screens shows official films only; `history`, `restore`, `promote`
   and `mark` endpoints. The function's identity is the Vercel OIDC token of each request; edits need only the
-  password, runs still need `GITHUB_TOKEN`. The classic page (no longer on the site) gained a **Versions & History** tool: every version of
+  password, runs still need `GITHUB_TOKEN`. Before it saves a version (Save Version, Sync, an edit, a restore, a
+  promotion) the app asks whether a run of the film is queued or going, since the run's own save would go on top
+  (`run_before_save`): it asks GitHub when it has a `GITHUB_TOKEN` GitHub has not refused (and answers 503 if GitHub
+  does not answer); without one it asks the bucket, where a run's open checkpoint on the latest version written within
+  the workflow's 3-hour limit holds the save (a run in its first minutes, before any paid file, is not seen that way). The classic page (no longer on the site) gained a **Versions & History** tool: every version of
   the film (who saved it, what changed, its cost), Restore on any earlier one, and for an experiment its verdict
   (pass / unsure / fail), a note and "Promote to <film>". Experiments are listed after the films in the story list.
   `GET /api/projects/<key>/record` answers a version with a signed link per file; `STUDIO_READ_TOKEN`, sent as a

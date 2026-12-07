@@ -75,7 +75,7 @@ import threading
 import time
 import uuid
 
-from .gcs import Bucket, NotFound, PreconditionFailed, StoreError, open_bucket
+from .gcs import LINK_EXPIRES, Bucket, NotFound, PreconditionFailed, StoreError, open_bucket
 
 AREAS = ("films", "experiments")
 RECORDS = ("project.json", "spend.json", "studio.json")
@@ -85,6 +85,9 @@ WORKERS = 6
 META_TEXT = 300  # characters of "what" and "note" kept in the version's object metadata
 DRAFTS = "renders/drafts"  # working copies: the bucket's service account may replace objects under renders/ only
 CHECKPOINTS = "renders/checkpoints"
+# a content-named file never changes, so a browser may keep it for as long as one signed link to it lives (gcs.py:
+# LINK_EXPIRES); without it Cloud Storage serves private objects as "private, max-age=0" and every view asks again
+MEDIA_CACHE = f"private, max-age={LINK_EXPIRES}, immutable"
 
 
 class Conflict(StoreError):
@@ -738,7 +741,7 @@ class Store:
         else:
             name = content_object(f"{area}/{film}", rel, sha)
             try:
-                res = self.b.upload(name, path=full, create_only=True)
+                res = self.b.upload(name, path=full, create_only=True, cache_control=MEDIA_CACHE)
             except PreconditionFailed:  # the same content was saved before (the name holds its hash)
                 res = self.b.meta(name) or {}
                 if int(res.get("size") or -1) != size:

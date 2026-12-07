@@ -459,7 +459,7 @@ class PaperwingUI:
         from .cloud_library import refuse_if_locked
         refuse_if_locked(app.st, f.area, f.film)
         try:
-            active = app.active_run(f.key, fresh=True)
+            active = app.run_before_save(f.key)
         except Exception as e:  # GitHub is unreachable: a run might be about to save over this, so do not guess
             raise BadSave(503, f"Could not check whether a run of this film is going ({e}); try again in a minute.")
         if active:

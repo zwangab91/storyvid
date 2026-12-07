@@ -118,7 +118,7 @@ class CloudLibrary:
 
     def _no_run(self, f: BucketFolder):
         try:
-            active = self.app.active_run(f.key, fresh=True)
+            active = self.app.run_before_save(f.key)
         except Exception as e:  # GitHub is unreachable: a run might be about to save over this, so do not guess
             raise BadSave(503, f"Could not check whether a run of this film is going ({e}); try again in a minute.")
         if active:

@@ -52,8 +52,10 @@ renders/current/films.json                 which film each story opens as, after
   studio's Google Cloud panel: a new name saves a copy there as a new film, another film of the same story gets its
   next version, and a folder holding another story is refused, so nothing can save into another story's film.
 - Media files are never overwritten. Names are readable plus a short content hash
-  (`media/beat-03-clip-1a2b3c4d.mp4`), so a re-render adds a file, browsers can cache forever, and the console listing
-  still makes sense.
+  (`media/beat-03-clip-1a2b3c4d.mp4`), so a re-render adds a file and the console listing still makes sense. Files
+  saved since December 7, 2026 carry `Cache-Control: private, max-age=43200, immutable`, so a browser keeps each for
+  as long as the signed link it came by lives (links change every 6 hours, so it is not forever); older files have
+  none and are asked for again on each view.
 - The film's record (`project.json`, the spend ledger, the edit log) is small JSON. Every version is written only if
   nobody else saved since it was read (a generation precondition), so parallel runs and fix clicks cannot overwrite
   each other.

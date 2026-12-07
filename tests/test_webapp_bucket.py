@@ -380,6 +380,39 @@ def test_a_golden_master_is_a_frozen_copy_of_a_versions_render(studio, bucket):
     assert d["master"]["master"] == 2 and d["master"]["count"] == 2
 
 
+def test_without_a_github_token_a_save_asks_the_bucket_whether_a_run_is_going(studio, bucket):
+    """Over the bucket, edits need only the studio password (docs/VERCEL.md). Without GITHUB_TOKEN the app cannot ask
+    GitHub whether a run of the film is going, so a save asks the bucket instead: a run's open checkpoint on the
+    latest version, written within the workflow's time limit, holds it; otherwise it is saved."""
+    st = bucket["st"]
+    h = studio()  # no GITHUB_TOKEN
+    js = h["json"]
+    h["login"]()
+    code, body = js("GET", "/api/ui/projects")
+    film = next(p for p in body["projects"] if p["storyvidFolder"] == KEY)
+    film["scenes"][0]["narrationText"] = "The hare naps."
+    sv = film["storyvidStorage"]
+    gen = js("POST", "/api/ui/save", {"key": KEY, "base": sv["version"], "draftGen": sv["draftGen"],
+                                      "project": film})[1]["draftGen"]
+    link = "https://github.com/owner/storyvid/actions/runs/777"
+    cp = {"format": 1, "kind": "checkpoint", "state": "open", "area": "films", "film": KEY, "base": 1,
+          "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "what": "2 clips", "link": link}
+    st.put_working(st.checkpoint_object("films", KEY), cp)
+    code, err = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": gen})
+    assert code == 409 and err["job"]["url"] == link, (code, err)
+    code, err = js("PATCH", f"/api/projects/{KEY}", {"changes": [
+        {"target": "project", "field": "title", "value": "Renamed"}]})
+    assert code == 409 and "queued or running" in err["error"]
+    assert st.latest_number("films", KEY) == 1
+    # a checkpoint older than any run can be (the workflow stops runs after 3 hours) is a run that died
+    st.put_working(st.checkpoint_object("films", KEY), {**cp, "saved": time.strftime(
+        "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 4 * 3600))})
+    code, out = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": gen})
+    assert code == 200 and out["version"] == 2, out
+    gh = h["app"].gh.session
+    assert not [c for c in gh.calls if c[1].endswith("/actions/workflows/assets.yml/runs")]  # GitHub was not asked
+
+
 def test_a_publish_that_stopped_after_its_copies_never_lends_its_film_to_another_versions_master(bucket,
                                                                                                  monkeypatch):
     """masters/<n>/ left by a publish that stopped before its record (the function's time ran out) is not taken as

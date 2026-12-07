@@ -180,6 +180,9 @@ def test_push_saves_a_version_with_content_named_media_and_pull_restores_the_fol
     assert obj.startswith("films/pw_kuafu_r3/media/video-1.") and obj.endswith(".mp4") and len(obj.split(".")[-2]) == 8
     assert rec["renders"]["kuafu.mp4"]["object"] == "renders/films/pw_kuafu_r3/kuafu.mp4"
     assert not any(".bak" in n or "DS_Store" in n for n in fake.objects)
+    # a content-named file never changes: its links may be cached as long as they live; the render is replaced
+    assert fake.objects[obj]["cacheControl"] == f"private, max-age={gcs.LINK_EXPIRES}, immutable"
+    assert not fake.objects["renders/films/pw_kuafu_r3/kuafu.mp4"].get("cacheControl")
     h = st.history("films", "pw_kuafu_r3")
     assert [x["version"] for x in h] == [1]
     assert h[0]["usd"] == 1.25 and h[0]["beats"] == 3 and h[0]["clips"] == 2 and h[0]["by"] == "test"

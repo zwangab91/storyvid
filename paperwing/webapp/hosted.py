@@ -42,7 +42,7 @@ Access (environment variables):
                         (key = exp~<id>); an edit is a new version of the film (store.save, refused if someone saved
                         first); GET /api/projects/<key>/history lists versions; POST .../restore, .../promote and
                         .../mark restore one, make an experiment the film's next version, and record a verdict.
-                        Media are signed links into the private bucket (12 h). Runs still dispatch in GitHub Actions
+                        Media are signed links into the private bucket (each works 6 to 12 hours). Runs dispatch in Actions
                         (GITHUB_TOKEN), and the workflow saves to the bucket. GET /api/projects/<key>/record[?version=N]
                         answers a version record with a signed link per file (python -m paperwing.store --studio).
   The studio at /studio/ adds (webapp/review.py, bucket only): GET /api/library; GET /api/projects/<key>/takes and
@@ -91,6 +91,7 @@ from .github import (
     GitHub,
     GitHubError,
     GitHubFolder,
+    iso_epoch,
     quote_path,
 )
 from .model import (
@@ -118,6 +119,7 @@ FAILS_PER_INSTANCE = 30
 FAIL_DELAY = 0.75  # seconds added to every failed sign-in
 MEDIA_CHUNK = 4_000_000  # bytes per proxied range (Vercel caps a function's response at 4.5 MB)
 JOB_POLL_MS = 10_000
+RUN_LIMIT_S = 180 * 60  # assets.yml's timeout-minutes: no run goes on longer (run_before_save)
 LOG_KEEP = re.compile(r"\[(paperwing|studio|stopped|error)\]|::(error|warning)::|estimated|spent|budget|Traceback",
                       re.IGNORECASE)
 LOG_STAMP = re.compile(r"^\ufeff?\d{4}-\d\d-\d\dT[\d:.]+Z ")
@@ -479,6 +481,32 @@ class HostedApp:
         """A queued or running (not dry) run whose manifest saves this folder, however many runs came after it."""
         return next((r for r in self.gh.active_runs(0.0 if fresh else 8.0)
                      if _stem(r["manifest"]) == key and not r.get("experiment") and not r["dryRun"]), None)
+
+    def run_before_save(self, key: str) -> dict | None:
+        """The run of this film that is queued or going, asked before the studio saves a version of it (the run's
+        final save would go on top). GitHub's answer when the app can ask GitHub (a GITHUB_TOKEN it has not refused);
+        without one (over the bucket, edits need only the studio password) the bucket's: an open checkpoint on the
+        film's latest version, written within the workflow's time limit, is a run going. A run that has not saved
+        any progress yet (its first minutes) is not seen that way. Raises GitHubError if GitHub was asked and did not
+        answer, StoreError if the bucket did not."""
+        if self.s.token and not self.gh.token_refused:
+            return self.active_run(key, fresh=True)
+        ref = parse_key(key) if self.uses_bucket else None
+        if not ref:
+            return None
+        area, film = ref
+        cp, _ = self.st.working(self.st.checkpoint_object(area, film))
+        if not cp or cp.get("state") != "open" or cp.get("base") != self.st.latest_number(area, film):
+            return None
+        saved = iso_epoch(cp.get("saved"))
+        if not saved or time.time() - saved > RUN_LIMIT_S:
+            return None
+        m = re.search(r"/actions/runs/(\d+)", cp.get("link") or "")
+        return {"id": int(m.group(1)) if m else 0, "manifest": None, "dryRun": False, "experiment": None,
+                "status": "in_progress", "conclusion": None, "created": saved, "updated": saved, "started": saved,
+                "url": cp.get("link") or f"https://github.com/{self.s.repo}/actions/workflows/{WORKFLOW}",
+                "title": f"a run of {key} (its progress was saved {cp.get('saved')}: {cp.get('what') or ''})",
+                "branch": None, "path": ""}
 
     def run_view(self, run: dict, key: str | None = None, detail: bool = False) -> dict:
         st, concl = run["status"], run["conclusion"]
@@ -1284,7 +1312,7 @@ class HostedHandler(BaseHTTPRequestHandler):
             v = body.get("version")
             if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v < f.version:
                 return self._error(400, f"version must be an earlier version of {f.key} (1 to {f.version - 1})")
-            active = app.active_run(f.key, fresh=True)
+            active = app.run_before_save(f.key)
             if active:
                 return self._error(409, "A Generate assets run of this film is queued or running; restore after it "
                                         "finishes.", job=app.run_view(active, f.key))
@@ -1301,7 +1329,7 @@ class HostedHandler(BaseHTTPRequestHandler):
                 refuse_if_locked(app.st, "films", target)
             except BadSave as e:
                 return self._error(e.status, e.message)
-            active = app.active_run(target, fresh=True)
+            active = app.run_before_save(key_of("films", target))
             if active:
                 return self._error(409, f"A Generate assets run of {target} is queued or running; promote after it "
                                         "finishes.", job=app.run_view(active, target))
@@ -1323,8 +1351,8 @@ class HostedHandler(BaseHTTPRequestHandler):
         if not app.can_edit(role):
             return self._error(403 if role or not app.auth.view else 401, app.read_only_reason(role) or "not allowed")
         try:
-            active = app.active_run(key, fresh=True)
-        except GitHubError as e:  # a run might be about to save over the edit: do not guess
+            active = app.run_before_save(key)
+        except (GitHubError, G.StoreError) as e:  # a run might be about to save over the edit: do not guess
             return self._error(503, "Could not check whether a Generate assets run of this film is in progress "
                                     f"({e.message}); try again in a minute.")
         if active:

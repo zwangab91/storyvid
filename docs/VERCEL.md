@@ -91,7 +91,7 @@ after saving) and the Production environment.
 | Name | Value | Required |
 |---|---|---|
 | `STUDIO_PASSWORD` | the studio password (type Secret) | yes, for edits and runs; without it the app is read-only |
-| `GITHUB_TOKEN` | the fine-grained token (type Secret) | yes, for edits and runs, and for GitHub's higher API limit |
+| `GITHUB_TOKEN` | the fine-grained token (type Secret) | yes, for runs (and for edits on `generated-assets`), and for GitHub's higher API limit; over the bucket it is also how a save learns that a run is going |
 | `STUDIO_SESSION_SECRET` | 32 or more random characters (type Secret), e.g. from `openssl rand -hex 32` | recommended |
 | `STUDIO_REPO` | `zwangab91/storyvid` | optional (default: the project's Git repository) |
 | `STUDIO_VIEW_PASSWORD` | a second password for viewing only | optional: a sign-in that can look but not change anything (once any password is set, every page and every API call needs a sign-in) |
@@ -115,16 +115,22 @@ changing a variable.
 The app shows a banner from 14 days before the token expires (it reads the date from GitHub's replies). To renew:
 open the token on GitHub (Settings → Developer settings → Fine-grained tokens → paperwing-studio), press **Regenerate
 token**, paste the new value into `GITHUB_TOKEN` in Vercel, and redeploy. If it does expire first, nothing is lost: the
-app stays viewable, edits and runs turn off with a banner saying why, and runs already started in Actions finish (they
+app stays viewable, runs (and, on `generated-assets`, edits) turn off with a banner saying why, edits over the bucket
+go on, and runs already started in Actions finish (they
 use the workflow's own token, not this one). Paid generation never uses this token; its key is the repository secret
 `GEMINI_API_KEY`.
 
 ## The storage bucket (`STUDIO_STORE=gcs`)
 
 With `STUDIO_STORE=gcs` the app lists the films and experiments in the bucket named by `paperwing/store.json`, serves
-their media through signed links valid for 12 hours, saves each edit as the film's next version, and adds Versions &
-History (restore, verdict, note, promote) to the API (Paperwing's screens use them from each film's versions page).
-Edits need only the studio password; runs and exports still need `GITHUB_TOKEN`.
+their media through signed links (each made for a 6-hour step and valid for 12 hours from its start, so a link
+handed out works for 6 to 12 more hours and a page reload in that time gets the same one), saves each edit as the
+film's next version, and adds Versions & History (restore, verdict, note, promote) to the API (Paperwing's screens use
+them from each film's versions page). Edits need only the studio password; runs and exports still need
+`GITHUB_TOKEN`. Before saving a version (Save Version, Sync, a restore, a promotion) the app checks that no run of the
+film is going: with `GITHUB_TOKEN` it asks GitHub (and if GitHub does not answer, the save waits: 503, the changes stay
+in the draft); without a token, or with one GitHub refuses, it looks for the run's checkpoint in the bucket instead,
+which a run writes from its first paid file on.
 
 - **No key in Vercel.** The function signs in to Google Cloud with the Vercel OIDC token of each request, which
   `scripts/setup_storage.sh` trusts for this project's production environment only. In Settings → Security, "Secure
