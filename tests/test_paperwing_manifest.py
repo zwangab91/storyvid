@@ -1,0 +1,110 @@
+"""Manifest runs and the spend ledger (paperwing/manifest.py, paperwing/genai.py): what a run pays for, what it saves
+and what it reports, offline against tests/paperwing_fake.py."""
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from paperwing_fake import FakeGemini, Resp  # noqa: E402
+from paperwing import cinema, genai, manifest as M  # noqa: E402
+from paperwing.genai import Client, GeminiError, Ledger  # noqa: E402
+from paperwing.measure import compute_target_video_duration_sec  # noqa: E402
+
+
+STORY = ("Once a quick brown hare laughed at a slow green tortoise. The tortoise only smiled. "
+         "She said they should race to the old oak. The hare agreed at once. The animals gathered at dawn. "
+         "The fox waved a red leaf to start. The hare shot ahead like an arrow. The tortoise walked on, step by step. "
+         "Halfway there the hare lay down in the shade. Soon he was fast asleep. "
+         "The tortoise passed him without a sound. She kept going all afternoon. "
+         "The hare woke as the sun went down. He ran as fast as he could. "
+         "But the tortoise was already at the oak. Slow and steady wins the race.")
+
+
+RUNS = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs")
+
+
+def quiet(*a, **k):
+    pass
+
+
+def director_calls(calls):
+    return [c for c in calls if "master children's picture-book director" in json.dumps(c[2])]
+
+
+@pytest.fixture
+def gem(monkeypatch):
+    """A fake Gemini behind every manifest run, and a stand-in export that records the films it was asked for."""
+    fake = FakeGemini(long_first_beat=False)
+    monkeypatch.setattr(M, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    fake.exported = []
+    monkeypatch.setattr(cinema, "export_story_film",
+                        lambda d, webm, mp4, log: fake.exported.append(os.path.basename(webm)))
+    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES", "GITHUB_STEP_SUMMARY"):
+        monkeypatch.delenv(var, raising=False)
+    return fake
+
+
+def manifest(tmp_path, name="pw_test", **kw) -> str:
+    m = {"kind": "paperwing", "budget_usd": 60, "minutes": 60, **kw}
+    m = {k: v for k, v in m.items() if v is not None}
+    if m.get("custom"):
+        (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
+        m["custom"] = {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑", "language": "en",
+                       "source": "story.txt"}
+    path = tmp_path / f"{name}.json"
+    path.write_text(json.dumps(m), encoding="utf-8")
+    return str(path)
+
+
+def project(out) -> dict:
+    with open(os.path.join(out, "project.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+# --------------------------------------------------------------------------- the spend ledger
+
+
+OMNI_BODY = {"model": "gemini-omni-1.2-flash", "input": [{"type": "text", "text": "Animate"}], "background": False,
+             "store": False, "stream": False,
+             "response_format": {"type": "video", "aspect_ratio": "16:9", "duration": "10s", "resolution": "720p"}}
+
+
+class Session:
+    """Answers every POST with `post` and every GET with `get` (callables)."""
+
+    def __init__(self, post, get=None):
+        self._post, self._get, self.posts = post, get, []
+
+    def post(self, url, headers=None, json=None, timeout=None, stream=False):
+        self.posts.append((url, json))
+        return self._post()
+
+    def get(self, url, headers=None, timeout=None):
+        return self._get()
+
+
+class Unreadable(Resp):
+    def json(self):
+        raise ValueError("Expecting value: line 1 column 1 (char 0)")
+
+
+def test_spend_json_is_replaced_whole(tmp_path):
+    path = tmp_path / "spend.json"
+    ledger = Ledger(str(path))
+    ledger.add("lyria-3-clip-preview", "cue heroic-warm")
+    ledger.records.append({"model": "x", "usd": 0.0, "bad": object()})  # cannot be written: fails part-way through
+    with pytest.raises(TypeError):
+        ledger.save()
+    assert [c["purpose"] for c in json.load(open(path))["calls"]] == ["cue heroic-warm"]
+    assert sorted(os.listdir(tmp_path)) == ["spend.json"]
+
+
+def test_omni_records_say_their_price_is_an_estimate():
+    rec = Ledger().add("gemini-omni-1.2-flash", "video (10s)",
+                       {"total_input_tokens": 3000, "total_output_tokens": 57920,
+                        "output_tokens_by_modality": [{"modality": "video", "tokens": 57920}]})
+    assert rec["price_is_estimate"] is True
+    assert genai.PRICES["gemini-omni-1.2-flash"]["estimate"] is True

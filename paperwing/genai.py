@@ -22,15 +22,16 @@ import time
 BASE = "https://generativelanguage.googleapis.com"
 USER_AGENT = "aistudio-build"  # Paperwing's getAiClient sets this header
 
-# USD per million tokens (input, output) and flat prices, Gemini API standard tier. gemini-4-hydrogen and
-# gemini-3.1-flash-lite prices are estimates (no public price seen); everything else as storyvid already uses.
+# USD per million tokens (input, output) and flat prices, Gemini API standard tier. gemini-4-hydrogen,
+# gemini-3.1-flash-lite and gemini-omni-1.2-flash prices are estimates (no public price seen), and their ledger records
+# say so (`price_is_estimate`); everything else as storyvid already uses.
 PRICES = {
     "gemini-4-hydrogen": {"in": 2.00, "out": 12.00, "estimate": True},
     "gemini-3.1-flash-lite": {"in": 0.10, "out": 0.40, "estimate": True},
     "gemini-3.8-flash-tts": {"in": 0.50, "out": 9.00},
     "gemini-nano-banana-2.1": {"in": 1.50, "out": 7.50, "image_out": 30.00},
     "gemini-3.1-flash-lite-image": {"in": 0.10, "out": 0.40, "image_out": 30.00, "estimate": True},
-    "gemini-omni-1.2-flash": {"in": 1.50, "out": 9.00, "video_out": 12.00},
+    "gemini-omni-1.2-flash": {"in": 1.50, "out": 9.00, "video_out": 12.00, "estimate": True},
     "lyria-3-clip-preview": {"flat": 0.04},
 }
 
@@ -83,14 +84,22 @@ class Ledger:
         return rec
 
     def save(self):
+        """Write spend.json whole: to a temporary file first, then moved over the old one, so a run killed mid-write
+        (or a record that cannot be written) never leaves a torn ledger that the next run would read as no spend."""
         if not self.path:
             return
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
         by_model: dict[str, float] = {}
         for r in self.records:
             by_model[r["model"]] = round(by_model.get(r["model"], 0.0) + r.get("usd", 0.0), 4)
-        with open(self.path, "w", encoding="utf-8") as f:
-            json.dump({"total_usd": self.total, "by_model": by_model, "calls": self.records}, f, indent=1)
+        tmp = f"{self.path}.tmp"
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"total_usd": self.total, "by_model": by_model, "calls": self.records}, f, indent=1)
+            os.replace(tmp, self.path)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
 
 
 def price_of(model: str, usage: dict) -> tuple[float, dict]:

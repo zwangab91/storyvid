@@ -822,7 +822,9 @@ renders the film when every beat has a clip, and then records and exports any `"
 
 **Measured (2026-11-30, four films).** 精卫 $4.92 (5 beats), 夸父 $4.60 (5), Little Red Riding Hood $5.29 (5; one clip
 paid twice), The Tortoise and the Hare $10.55 (12, custom story). Costs are the ledger's estimates from token usage at
-list prices; the Omni and hydrogen prices in `genai.PRICES` are estimates.
+list prices; the Omni, hydrogen and flash-lite prices in `genai.PRICES` are estimates (no public price seen), and
+their records in `spend.json` say so (`price_is_estimate`). The ledger rewrites `spend.json` whole (a temporary file
+moved over the old one), so a run killed mid-write never leaves a torn ledger.
 
 **Known limits.** Omni clips can drift off-model in the second half of long multi-character clips (a tortoise grows a
 hare's head; a second grandmother appears) and do not always start on the keyframe. Paperwing has no check or retry
