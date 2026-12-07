@@ -193,6 +193,23 @@ def test_an_experiment_gets_a_verdict_and_is_promoted_into_its_film(studio, buck
     assert code == 409 and "already films/" in r["error"] and bucket["st"].record("films", KEY)["version"] == 2
 
 
+def test_folder_patterns_list_experiments_by_their_id_or_the_film_they_came_from(studio, bucket):
+    st, folder = bucket["st"], bucket["folder"]
+    st.push(folder, "experiments", "tortoise-try2", by="test", base=st.record("experiments", "tortoise-try"))
+    st.push(folder, "experiments", "pw_tortoise_r3-run7", by="test")  # started new: listed by its own id
+    st.push(folder, "films", "hybrid_step1", by="test")
+    st.push(folder, "experiments", "hybrid-try", by="test", base=st.record("films", "hybrid_step1"))
+    h = studio(STUDIO_FOLDERS="pw_*")
+    h["login"]()
+    keys = {p["key"] for p in h["json"]("GET", "/api/state")[1]["projects"]}
+    assert keys == {KEY, "exp~tortoise-try", "exp~tortoise-try2", "exp~pw_tortoise_r3-run7"}
+    assert h["json"]("GET", "/api/projects/exp~tortoise-try2")[0] == 200
+    assert h["json"]("GET", "/api/projects/exp~hybrid-try")[0] == 404
+    assert h["json"]("GET", "/api/projects/hybrid_step1")[0] == 404
+    code, v = h["json"]("GET", f"/api/ui/versions?key={KEY}")  # the versions page draws the same experiments
+    assert code == 200 and {e["key"] for e in v["experiments"]} == {"exp~tortoise-try", "exp~tortoise-try2"}
+
+
 def test_edits_work_without_a_github_token_but_runs_need_one(studio):
     h = studio()
     h["login"]()

@@ -95,7 +95,7 @@ after saving) and the Production environment.
 | `STUDIO_SESSION_SECRET` | 32 or more random characters (type Secret), e.g. from `openssl rand -hex 32` | recommended |
 | `STUDIO_REPO` | `zwangab91/storyvid` | optional (default: the project's Git repository) |
 | `STUDIO_VIEW_PASSWORD` | a second password for viewing only | optional: a sign-in that can look but not change anything (once any password is set, every page and every API call needs a sign-in) |
-| `STUDIO_FOLDERS` | e.g. `pw_*` (comma-separated patterns) | optional: which folders to list (default: every folder with a `project.json`) |
+| `STUDIO_FOLDERS` | e.g. `pw_*` (comma-separated patterns) | optional: which folders to list (default: every folder with a `project.json`); an experiment is listed when its id or the film it was made from matches |
 | `STUDIO_WORKFLOW_REF` | e.g. `main` | optional: the branch runs start on (default: the deployed branch) |
 | `STUDIO_STORE` | `gcs` | set once the films are in the bucket: read and edit them there instead of on `generated-assets` |
 | `STUDIO_READ_TOKEN` | 32 or more random characters (type Secret) | optional: lets Claude Code sessions read films (`python -m paperwing.store --studio`) without the view password |

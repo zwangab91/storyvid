@@ -973,7 +973,7 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 | `STUDIO_VIEW_PASSWORD` | Hosted studio, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |
 | `GITHUB_TOKEN` | Hosted studio: fine-grained token for `zwangab91/storyvid` only, Contents and Actions read/write |
 | `STUDIO_SESSION_SECRET` | Hosted studio, optional: extra key for the session cookie |
-| `STUDIO_REPO`, `STUDIO_ASSETS_BRANCH`, `STUDIO_WORKFLOW_REF`, `STUDIO_FOLDERS` | Hosted studio, optional: repository (default: the Vercel project's), outputs branch (`generated-assets`), branch runs are dispatched on (default: the deployed branch, else `main`), folder patterns to list |
+| `STUDIO_REPO`, `STUDIO_ASSETS_BRANCH`, `STUDIO_WORKFLOW_REF`, `STUDIO_FOLDERS` | Hosted studio, optional: repository (default: the Vercel project's), outputs branch (`generated-assets`), branch runs are dispatched on (default: the deployed branch, else `main`), folder patterns to list (matched against a film's id; an experiment is listed when its id, without `exp~`, or the film it was made from matches) |
 
 Style dials in code: `PRESETS` (paints) in `paper.py`, `EDGE_AMP` (cut roughness) and `SHADOW` in `render.py`,
 `XFADE`, `LEAD` and `TAIL` (timing) in `pipeline.py`.

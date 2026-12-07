@@ -35,7 +35,8 @@ Access (environment variables):
   STUDIO_REPO           owner/name (default: the Vercel project's repository, else zwangab91/storyvid)
   STUDIO_ASSETS_BRANCH  the branch of outputs (generated-assets)
   STUDIO_WORKFLOW_REF   the branch runs are dispatched on (default: the deployed branch, else main)
-  STUDIO_FOLDERS        comma-separated fnmatch patterns of folders to list (default: every folder with project.json)
+  STUDIO_FOLDERS        comma-separated fnmatch patterns of folders to list (default: every folder with project.json);
+                        an experiment is listed when its id (without exp~) or the film it was made from matches
   STUDIO_STORE          "gcs": read and save films in the bucket named by paperwing/store.json instead of the branch.
                         The function signs in to Google Cloud with its Vercel OIDC token (no key); locally,
                         PAPERWING_GCS_TOKEN. Folders are the official films (key = film id) and the experiments
@@ -79,7 +80,7 @@ from .. import gcs as G
 from .. import previews
 from .. import store as S
 from . import review as R
-from .bucket import BucketFolder, console_url, key_of, parse_key
+from .bucket import EXP, BucketFolder, console_url, key_of, parse_key
 from .cloud_library import CloudLibrary, lock_guard, refuse_if_locked
 from .paperwing_ui import BadSave, PaperwingUI
 from .github import (
@@ -351,25 +352,52 @@ class HostedApp:
                 "storage": "bucket" if self.uses_bucket else "branch"}
 
     # ------------------------------------------------------------------ folders
+    def _matches(self, name: str) -> bool:
+        return any(fnmatch.fnmatchcase(name, pat) for pat in self.s.folders)
+
     def _listed(self, key: str) -> bool:
-        return not self.s.folders or any(fnmatch.fnmatchcase(key, pat) for pat in self.s.folders)
+        """Whether STUDIO_FOLDERS lets the site list this folder. The patterns name folders by id in either area (an
+        experiment's key exp~<id> is matched by its <id>); an experiment whose id matches no pattern can still be
+        listed through the film it was made from, which _experiment_listed checks once its record is read."""
+        if not self.s.folders:
+            return True
+        return self._matches(key[len(EXP):] if key.startswith(EXP) else key)
+
+    def _experiment_listed(self, rec: dict) -> bool:
+        """An experiment the patterns do not name is listed when the film it was made from is (following experiments
+        made from experiments back to their film)."""
+        seen = set()
+        while rec and len(seen) < 20:
+            p = rec.get("parent")
+            if not p or (p.get("area"), p.get("film")) in seen:
+                return False
+            if self._matches(p["film"]):
+                return True
+            if p.get("area") != "experiments":
+                return False
+            seen.add((p["area"], p["film"]))
+            rec = self.st.record("experiments", p["film"])
+        return False
 
     def keys(self, snap) -> list[str]:
         return [k for k in snap.folders() if self._listed(k)]
 
     def bucket_keys(self, areas=S.AREAS) -> list[str]:
+        """Folder keys to read: the listed films, and every experiment (folder() drops one the site does not list)."""
         out = []
         for area in areas:
             out += [key_of(area, f) for f in self.st.films(area)]
-        return [k for k in out if self._listed(k)]
+        return [k for k in out if k.startswith(EXP) or self._listed(k)]
 
     def folder(self, key: str, fresh: bool = False):
         if self.uses_bucket:
             ref = parse_key(key)
-            if not ref or not self._listed(key):
+            if not ref or (ref[0] == "films" and not self._listed(key)):
                 return None
             rec = self.st.record(*ref)
-            return BucketFolder(self.st, ref[0], ref[1], rec, self.pilot_url) if rec else None
+            if not rec or not (self._listed(key) or self._experiment_listed(rec)):
+                return None
+            return BucketFolder(self.st, ref[0], ref[1], rec, self.pilot_url)
         snap = self.gh.snapshot(fresh)
         if key not in self.keys(snap):
             return None
