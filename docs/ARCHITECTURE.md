@@ -611,7 +611,8 @@ them.
   `raw.githubusercontent.com` at the deployed commit). Each carries `storyvidStorage`: the film key, the version (for
   a draft, the one it started from: `base`), latest, `draft`, `draftGen` (the draft object's generation, which the
   next write must name), `stale`, `canSave` (signed in for editing, the draft or the latest version, a film not an
-  experiment), `canEdit`, `readOnly`, what saved it and the rendered film's download.
+  experiment), `canEdit`, `readOnly`, what saved it (`syncedBy`: who saved the version the panel's time is of) and
+  the rendered film's download.
 - **Drafts and versions.** A version is something meant to be kept: **Sync** (the rail) or **Save Version** (the
   versions page), a pipeline run's end, a restore, a promotion. In between, every change Paperwing hands to `saveProjectToDb` (`overrides/projectStorage.ts`)
   is sent a moment (1.5 s) after the last one, one at a time, to `POST /api/ui/save`, which keeps it in the film's
@@ -632,6 +633,7 @@ them.
     before replacing unsaved changes (`replace`).
   - A pilot with no film yet (the caterpillar as Paperwing ships it) becomes film `pw_<slug>` on its first change
     (`film_id_for`: `pw_very_hungry_caterpillar`): version 1 is the pilot as Paperwing ships it, the change its draft.
+    Before that its panel already names that film (the template's `archiveRef`, never synced).
 - **The versions page** (`overrides/VersionsPage.tsx`; `GET /api/ui/versions?key=`, `GET /api/ui/project?key=&version=`):
   the story's cover, which plays the film as the Library's cards do (`FilmThumb`; there is no Preview button, the
   owner's choice), and **Continue Editing** (the draft) or **Open Latest Version**, then the story as a tree, newest
