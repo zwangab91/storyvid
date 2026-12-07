@@ -155,8 +155,9 @@ generate in Standard, and much less once cold. They are a lab record and labelle
   also when a run fails or is cancelled), loads a film's latest version first, and copies a film from
   `generated-assets` the first time it is used. `area: experiments` runs an iteration; `task: import-films` and
   `verify-films` copy and check films.
-- The hosted studio reads and edits films in the bucket (`STUDIO_STORE=gcs`), with History, Restore, verdicts, notes
-  and Promote on the classic page (where each edit is still a version of its own).
+- The hosted studio reads and edits films in the bucket (`STUDIO_STORE=gcs`): Paperwing's screens keep changes in
+  the film's draft until Save Version, and each film's versions page has Continue from and Promote. (The classic page,
+  where each edit was a version of its own, is no longer on the site.)
 - One version per run: `store watch` uploads paid files and keeps a checkpoint; the run's final `store push` saves the
   version; `store resume` carries on from a checkpoint a dead run left. `store history` also shows a film's unsaved
   studio draft, so an iteration started from the film can say that it does not include those changes.

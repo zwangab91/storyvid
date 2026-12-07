@@ -25,10 +25,11 @@ python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --pro
 python -m paperwing studio --projects <dirs>      # web app: every stage + knobs, http://127.0.0.1:8765
 python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-only copy for sharing
 # hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
-#   the whole site is behind the sign-in (middleware.ts); / and /studio/ go to /paperwing/:
+#   the whole site is behind the sign-in (middleware.ts); /, /studio/ and /classic/ go to /paperwing/:
 #   /paperwing/ = Paperwing's own screens (paperwing/ui + overrides/): every story, a versions page per story, every
 #     change kept in the film's draft, the Drive panel's Sync makes a version (Paperwing's Drive panel and Library,
-#     over the bucket); /classic/ = the page above, retired (still edits and runs)
+#     over the bucket). Its Generate buttons are off until Milestone 2: runs are dispatched from a Claude session.
+#     The page above (paperwing/webapp/static) is the local web app only; it is no longer on the site.
 #   /studio/ (paperwing/ui/studio, docs/STUDIO.md) is retired: not built (npm run build:studio still builds it)
 bash scripts/build_site.sh                       # build the hosted site's pages into paperwing/ui/dist (npm)
 (cd paperwing/ui && npm run dev)                 # Paperwing's screens with Vite, /api proxied to PAPERWING_API (:8765)

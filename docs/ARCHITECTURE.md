@@ -539,14 +539,14 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
   - The function's import path needs none of them: `measure.py` imports numpy inside the one function that decodes
     audio, and `model.py` falls back to its own copies of cinema's duration rules when skia is missing.
   - Vercel builds and serves the pages itself (`scripts/build_site.sh`, run by `vercel.json`), behind the sign-in
-    gate (`middleware.ts`, below): Paperwing's screens (below) at `/paperwing/`, which `/` and the retired studio's
-    `/studio/` open (temporary redirects), and this app's earlier page, `paperwing/webapp/static`, at `/classic/`
-    (retired).
-    `/api/*` and `/classic/api/*` go to the function. `paperwing/ui/**` (with its `node_modules`) is left out of the
-    function's bundle.
+    gate (`middleware.ts`, below): Paperwing's screens (below) at `/paperwing/`, which `/`, the retired studio's
+    `/studio/` and `/classic/` open (temporary redirects). This app's earlier page, `paperwing/webapp/static`, is no
+    longer on the site (the owner's choice, Dec 2026): it is the local web app (`python -m paperwing studio
+    --projects`). Its API (`/api/state`, `/api/projects/*`) stays, for `python -m paperwing.store --studio`.
+    `/api/*` goes to the function. `paperwing/ui/**` (with its `node_modules`) is left out of the function's bundle.
 - **Trying it locally.** `python -m paperwing studio --github` serves the hosted app locally, laid out as on Vercel
-  (Paperwing's screens at `/paperwing/`, which `/` opens, once `paperwing/ui` is built, else the classic page), with
-  the headers from `vercel.json`.
+  (Paperwing's screens at `/paperwing/`, which `/` and `/classic/` open, once `paperwing/ui` is built, else the
+  classic page at `/`), with the headers from `vercel.json`.
 - **Tests.** `tests/test_webapp_hosted.py` runs offline against a fake GitHub (a `requests` session stand-in). It
   covers the folder list and reads, the media URL rules, staleness from commit history, edit commits and the conflict
   retry, the edit lock, dispatch and run status, sign-in and the rate limit, view-only mode, the media proxy, the
@@ -742,7 +742,7 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   latest version; media are signed links (signed in parallel, cached); an edit is the next version, retried once if
   someone saved first; the gallery of Paperwing's screens shows official films only; `history`, `restore`, `promote`
   and `mark` endpoints. The function's identity is the Vercel OIDC token of each request; edits need only the
-  password, runs still need `GITHUB_TOKEN`. The classic page gains a **Versions & History** tool: every version of
+  password, runs still need `GITHUB_TOKEN`. The classic page (no longer on the site) gained a **Versions & History** tool: every version of
   the film (who saved it, what changed, its cost), Restore on any earlier one, and for an experiment its verdict
   (pass / unsure / fail), a note and "Promote to <film>". Experiments are listed after the films in the story list.
   `GET /api/projects/<key>/record` answers a version with a signed link per file; `STUDIO_READ_TOKEN`, sent as a

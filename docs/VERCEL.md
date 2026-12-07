@@ -7,10 +7,10 @@ needs the sign-in (`middleware.ts`), for the view or the studio password.
 - **`/paperwing/`: Paperwing Studio's own screens** (`paperwing/ui`), the site: `/` opens it (a temporary redirect).
   Every story, a versions page per story, the pipeline; every change is kept in the film's draft in Google Cloud,
   and the Drive panel's Sync (Paperwing's own, over the bucket) makes it the film's next version. Paperwing's paid buttons are off until its server API runs here (needs the owner's setup, below).
-- **`/classic/`: this repo's earlier studio page** (`paperwing/webapp/static`), retired. It still works: an edit is a
-  commit to `generated-assets` (in the bucket: the film's next version), and Run, Export and Dry run start the
-  "Generate assets" workflow.
-- `/studio/`, the unified studio of early December 2026, is retired: it opens `/paperwing/` and is no longer built.
+- `/classic/`, this repo's earlier studio page (`paperwing/webapp/static`), and `/studio/`, the unified studio of
+  early December 2026, are retired: both open `/paperwing/` and neither is built. The earlier page is still the local
+  web app (`python -m paperwing studio --projects <dirs>`). Runs are dispatched from a Claude Code session (the
+  "Generate assets" workflow) until Paperwing's Generate buttons work here.
 
 The API is `api/studio.py`, `paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8
 describes how it works.
@@ -71,15 +71,14 @@ Create a new project in the team, separate from any other project there. Use the
 | Production Branch | `main` |
 
 `vercel.json` sets everything else:
-- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist/paperwing/` and copies the
-  classic page into `dist/classic/`.
-- redirects: `/`, `/studio` and `/studio/` to `/paperwing/` (temporary), and `/paperwing`, `/classic` to their
-  trailing-slash URLs.
+- the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist/paperwing/`.
+- redirects: `/`, `/studio`, `/studio/`, `/classic` and `/classic/*` to `/paperwing/` (temporary), and `/paperwing`
+  to its trailing-slash URL.
 - the sign-in gate: `middleware.ts` at the repository root (Vercel Routing Middleware, Node.js) runs before every
   request but `/api/*`. Without the `pw_studio` cookie (or, for a GET, the read token) a page answers the sign-in form.
 - the function `api/studio.py`: Python, 60 s maximum. Its bundle leaves out the media pipeline, `paperwing/ui`,
   tests and docs.
-- rewrites: `/api/*` and `/classic/api/*` go to the function, and `/classic/static/*` to the classic page's files.
+- rewrites: `/api/*` goes to the function.
 - security headers.
 
 Keep the defaults for Fluid compute and the Python version (3.12).
@@ -106,13 +105,10 @@ changing a variable.
 
 ## After the deploy
 
-1. Open the production URL: it asks for a password, then opens Paperwing's gallery (`/paperwing/`). `/classic/` is
-   the retired page.
+1. Open the production URL: it asks for a password, then opens Paperwing's gallery (`/paperwing/`).
 2. Sign in with the studio password.
-3. A free check of the workflow: on `/classic/`, in Auto Produce, press **Dry run**. It makes no Gemini calls. The
-   drawer at the bottom follows the Actions run and links to it.
-4. A paid **Run** shows the manifest, the folder it saves to, the estimate, and the budget left (`budget_usd` minus
-   what `spend.json` already records) before it starts. Report each film's cost from its `spend.json` as usual.
+3. A free check of the workflow: dispatch a manifest with `dry_run=true` (CLAUDE.md, Commands). It makes no Gemini
+   calls. Report each film's cost from its `spend.json` as usual.
 
 ## When the token expires
 
@@ -127,8 +123,8 @@ use the workflow's own token, not this one). Paid generation never uses this tok
 
 With `STUDIO_STORE=gcs` the app lists the films and experiments in the bucket named by `paperwing/store.json`, serves
 their media through signed links valid for 12 hours, saves each edit as the film's next version, and adds Versions &
-History (restore, verdict, note, promote) to the classic page. Edits need only the studio password; runs and exports
-still need `GITHUB_TOKEN`.
+History (restore, verdict, note, promote) to the API (Paperwing's screens use them from each film's versions page).
+Edits need only the studio password; runs and exports still need `GITHUB_TOKEN`.
 
 - **No key in Vercel.** The function signs in to Google Cloud with the Vercel OIDC token of each request, which
   `scripts/setup_storage.sh` trusts for this project's production environment only. In Settings → Security, "Secure
@@ -157,6 +153,6 @@ still need `GITHUB_TOKEN`.
   STUDIO_PASSWORD=… GITHUB_TOKEN=… python -m paperwing studio --github
   ```
 
-  Without the two variables it is read-only. Once the pages are built (`bash scripts/build_site.sh`) it serves the
-  studio at `/studio/` (which `/` opens) and Paperwing's screens at `/paperwing/`; before that, the classic page at
-  `/`. `/classic/` is always the classic page.
+  Without the two variables it is read-only. Once the pages are built (`bash scripts/build_site.sh`) it serves
+  Paperwing's screens at `/paperwing/` (which `/`, `/studio/` and `/classic/` open); before that, the classic page at
+  `/`.

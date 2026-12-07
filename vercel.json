@@ -33,19 +33,16 @@
     },
     {
       "source": "/classic",
-      "destination": "/classic/",
+      "destination": "/paperwing/",
+      "permanent": false
+    },
+    {
+      "source": "/classic/:path*",
+      "destination": "/paperwing/",
       "permanent": false
     }
   ],
   "rewrites": [
-    {
-      "source": "/classic/static/:file",
-      "destination": "/classic/:file"
-    },
-    {
-      "source": "/classic/api/(.*)",
-      "destination": "/api/studio?__p=$1"
-    },
     {
       "source": "/api/(.*)",
       "destination": "/api/studio?__p=$1"

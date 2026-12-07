@@ -420,7 +420,7 @@ def test_paperwing_screens_get_the_newest_run_of_each_story_with_media_urls(host
     assert s1["narrationText"] == mine["scenes"][0]["narrationText"] and p["title"] == "Fake Story"
     assert p["archiveRef"] == {"series": "storyvid", "project": KEY, "autoSave": False}  # never AI Studio's Drive folder
     assert p["storyvidStorage"] == {"where": "branch", "branch": "generated-assets", "folder": KEY, "commit": c,
-                                    "historyUrl": f"/classic/#/{KEY}", "films": []}
+                                    "historyUrl": None, "films": []}
     # the media proxy's relative path is made absolute: the screens live at the site root
     assert H._absolute("api/media/k/f.mp4?ref=x") == "/api/media/k/f.mp4?ref=x" and H._absolute(None) is None
     assert model.run_number("pw_kuafu_r3") == 3 and model.run_number("pw_kuafu") == 1
@@ -778,17 +778,13 @@ def test_media_proxy_serves_ranges_with_a_video_type(hosted, fake):
 def test_local_preview_serves_the_pages_with_the_site_headers(hosted, monkeypatch, tmp_path):
     h = hosted()
     h["login"]()
-    # as on Vercel: the classic page at /classic/, calling the API by relative paths
-    code, hd, raw = h["call"]("GET", "/classic/")
-    assert code == 200 and b"Paperwing Studio" in raw and b'id="lbVid"' in raw
-    assert hd["X-Frame-Options"] == "DENY" and "frame-ancestors 'none'" in hd["Content-Security-Policy"]
-    assert h["call"]("GET", "/classic/static/app.js")[0] == 200
-    assert h["call"]("GET", "/classic")[1]["Location"] == "/classic/"
-    assert h["json"]("GET", "/classic/api/state")[1]["mode"] == "hosted"
-    # once paperwing/ui is built: Paperwing's screens at /paperwing/, which / (and the retired /studio/) opens;
-    # until then the classic page
+    # once paperwing/ui is built: Paperwing's screens at /paperwing/, which / (and the retired /studio/ and /classic/)
+    # opens; until then the classic page at / (the local web app's), with the site's headers
     monkeypatch.setattr(H, "UI_DIST", str(tmp_path / "missing"))
-    assert b'id="lbVid"' in h["call"]("GET", "/")[2] and h["call"]("GET", "/static/app.js")[0] == 200
+    code, hd, raw = h["call"]("GET", "/")
+    assert code == 200 and b'id="lbVid"' in raw and h["call"]("GET", "/static/app.js")[0] == 200
+    assert hd["X-Frame-Options"] == "DENY" and "frame-ancestors 'none'" in hd["Content-Security-Policy"]
+    assert h["call"]("GET", "/classic/")[1]["Location"] == "/"
     (tmp_path / "paperwing" / "assets").mkdir(parents=True)
     (tmp_path / "paperwing" / "index.html").write_text("<div id=root></div>")
     (tmp_path / "paperwing" / "assets" / "index-abc.js").write_text("console.log(1)")
@@ -798,6 +794,7 @@ def test_local_preview_serves_the_pages_with_the_site_headers(hosted, monkeypatc
     assert h["call"]("GET", "/")[1]["Location"] == "/paperwing/"
     assert h["call"]("GET", "/studio")[1]["Location"] == "/paperwing/"
     assert h["call"]("GET", "/studio/")[1]["Location"] == "/paperwing/"
+    assert h["call"]("GET", "/classic")[1]["Location"] == h["call"]("GET", "/classic/x")[1]["Location"] == "/paperwing/"
     assert h["call"]("GET", "/paperwing/")[2] == b"<div id=root></div>"
     code, hd, raw = h["call"]("GET", "/paperwing/assets/index-abc.js")
     assert code == 200 and raw == b"console.log(1)" and hd["Content-Type"].startswith("text/javascript")
@@ -837,12 +834,13 @@ print('ok')
     excluded = vc["functions"]["api/studio.py"]["excludeFiles"]
     assert "paperwing/ui/**" in excluded  # its node_modules must stay out of the function's bundle
     dests = {r["source"]: r["destination"] for r in vc["rewrites"]}
-    assert dests["/api/(.*)"] == dests["/classic/api/(.*)"] == "/api/studio?__p=$1"
+    assert dests["/api/(.*)"] == "/api/studio?__p=$1" and not [s for s in dests if s.startswith("/classic")]
     moves = {r["source"]: (r["destination"], r["permanent"]) for r in vc["redirects"]}
     assert moves["/"] == ("/paperwing/", False)  # Paperwing's screens are the front door; not permanent, so it can change
     assert moves["/studio/"] == moves["/studio"] == ("/paperwing/", False)  # the unified studio is retired
+    assert moves["/classic"] == moves["/classic/:path*"] == ("/paperwing/", False)  # so is the classic page
     with open(os.path.join(ROOT, "scripts", "build_site.sh"), encoding="utf-8") as f:
-        assert "paperwing/webapp/static/. dist/classic/" in f.read()
+        assert "dist/classic/" not in f.read()  # not on the site
 
 
 def test_model_fallbacks_match_the_port(monkeypatch):

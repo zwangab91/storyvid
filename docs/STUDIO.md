@@ -89,7 +89,7 @@ film. Each has a verdict (pass / unsure / fail) and a note, and **Promote** make
   Milestone 2 (CLAUDE.md, Next).
 - Adding, splitting or removing scenes, or changing the cast, is a new storyboard: change the manifest and Make
   pictures.
-- A free dry run of the workflow, and the films still only on the `generated-assets` branch (the hybrid pipeline's),
-  are on the retired classic page, `/classic/`. Paperwing's own screens are at `/paperwing/`.
+- A free dry run of the workflow is dispatched from a Claude session; the classic page that had a button for it is no
+  longer on the site (`/classic/` opens Paperwing's own screens at `/paperwing/`).
 - Running it locally: `npm run dev:studio` in `paperwing/ui` (Vite, proxying `/api` to `PAPERWING_API`, default
   `http://127.0.0.1:8765`), against `python -m paperwing studio --github`.

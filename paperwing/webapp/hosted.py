@@ -6,9 +6,10 @@
                                                      (also: python -m paperwing.webapp.hosted [--port N])
 
 Vercel serves the pages itself (vercel.json, scripts/build_site.sh), behind the sign-in (middleware.ts): Paperwing
-Studio's own screens, built from paperwing/ui, at /paperwing/, which the site root opens; and this repo's earlier page
-(static/, retired) at /classic/. This module is only the JSON API (the local preview serves the pages the same way).
-For the classic page it builds every payload with the same model.py code as the local server, over
+Studio's own screens, built from paperwing/ui, at /paperwing/, which the site root opens. This repo's earlier page
+(static/, the local web app's) is no longer on the site; /classic opens /paperwing/. This module is only the JSON API
+(the local preview serves the pages the same way). For the earlier page's payloads (/api/state, /api/projects/*,
+still read by python -m paperwing.store --studio) it uses the same model.py code as the local server, over
 `github.GitHubFolder` instead of a directory; for Paperwing's screens (paperwing_ui.py) it serves the stories, each
 film's versions and any one version, keeps every change in the film's working draft (POST /api/ui/save) and makes
 a version on Save Version (POST /api/ui/commit; also /api/ui/discard and /api/ui/continue), and answers Paperwing's
@@ -130,8 +131,9 @@ RUN_KINDS = {"pictures": ("storyboard", "voices", "sheets", "keyframes", "music"
 UI_WRITES = {"save": "save", "commit": "commit", "discard": "discard", "continue": "continue_from"}
 # Paperwing's Drive panel and Drive Library over the bucket (cloud_library.py)
 LIBRARY_WRITES = {"restore": "restore", "lock": "lock", "plan": "plan", "sync": "sync", "load": "load"}
-UI_READ_ONLY = ("Generating and exporting from these screens come in a later update. Until then a film is made by "
-                "its manifest's run: Run on /classic/, or the Generate assets workflow.")
+UI_READ_ONLY = ("Generating and exporting from these screens come in a later update. Until then pictures, clips and "
+                "films are made by a run of the film's manifest in GitHub Actions (the Generate assets workflow), "
+                "which a Claude Code session starts.")
 
 
 def _absolute(url: str | None) -> str | None:
@@ -451,7 +453,7 @@ class HostedApp:
                     "console": console_url(getattr(f.st.b, "name", None), f"{f.area}/{f.film}"),
                     "films": films}
         return {"where": "branch", "branch": self.s.branch, "folder": f.key, "commit": commit,
-                "historyUrl": f"/classic/#/{urllib.parse.quote(f.key)}", "films": []}
+                "historyUrl": None, "films": []}
 
     def preview_of(self, f: BucketFolder, name: str) -> dict | None:
         """The Library card's small copy of a rendered MP4 and its storyboard (paperwing/previews.py), if made."""
@@ -872,8 +874,6 @@ class HostedHandler(BaseHTTPRequestHandler):
         if "__p" in q and path.rstrip("/") in ("/api/studio", "/api/studio.py"):
             path = "/api/" + q.pop("__p")[0]  # vercel.json rewrites /api/<path> to the function with ?__p=<path>
         parts = [urllib.parse.unquote(p) for p in path.split("/") if p]
-        if parts[:2] == ["classic", "api"]:  # the classic page at /classic/ calls the API by relative paths
-            parts = parts[1:]
         return parts, q
 
     def _host(self) -> str:
@@ -936,13 +936,12 @@ class HostedHandler(BaseHTTPRequestHandler):
 
     def _page(self, parts):
         """The local preview's pages, laid out as on Vercel (paperwing/ui/dist, once built): Paperwing's screens at
-        /paperwing/, which / opens (and /studio/, the retired studio), and the classic page at /classic/ (and at / when
-        nothing is built)."""
+        /paperwing/, which / opens (and /studio/ and /classic/, both retired). Before the build, / is the classic page
+        (static/), the local web app's."""
+        built = os.path.isfile(os.path.join(UI_DIST, "paperwing", "index.html"))
         if parts[:1] == ["classic"]:
-            if parts == ["classic"] and not urllib.parse.urlsplit(self.path).path.endswith("/"):
-                return self._send(302, b"", "text/plain", {"Location": "/classic/"})
-            return self._static(parts[1:])
-        if parts in ([], ["studio"]) and os.path.isfile(os.path.join(UI_DIST, "paperwing", "index.html")):
+            return self._send(302, b"", "text/plain", {"Location": "/paperwing/" if built else "/"})
+        if parts in ([], ["studio"]) and built:
             return self._send(302, b"", "text/plain", {"Location": "/paperwing/"})
         if not os.path.isdir(UI_DIST) or not parts:
             return self._static(parts)
