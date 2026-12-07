@@ -410,12 +410,63 @@ def test_a_run_that_died_before_saving_resumes_from_its_checkpoint(st, tmp_path,
     assert S.usd_of({"records": {"spend.json": open(f"{nxt}/spend.json").read()}}) == 3.25
     assert st.push(nxt, "films", "f", by="t") == 2
     assert S.main(["resume", "films/f", str(tmp_path / "again")], store=st) == 1  # nothing left to resume
-    # a checkpoint older than the latest version is never resumed
+    # a push on top of an open checkpoint takes its files into that version and closes it
     write(f"{nxt}/media/video-10.mp4", b"x")
     watch_until(st, nxt, lambda cp: "media/video-10.mp4" in cp["files"])
     assert st.checkpoint("films", "f")["base"] == 2
     st.push(src, "films", "f", by="someone else")
-    assert st.checkpoint("films", "f") is None
+    assert st.checkpoint("films", "f") is None and "media/video-10.mp4" in st.record("films", "f")["files"]
+
+
+def test_a_dead_runs_checkpoint_is_carried_onto_a_version_the_studio_saved_after_it(st, tmp_path):
+    """The run died after paying for a clip; then the studio saved version 2 (a new title, scene 1's words). The next
+    run still gets the clip, the money spent and the studio's change, and its version keeps all three."""
+    src = film_folder(str(tmp_path / "src"))
+    st.push(src, "films", "f", by="t")  # version 1
+    run = str(tmp_path / "run")
+    st.pull("films", "f", run)
+    p = project()
+    p["scenes"][2]["videoClipUrl"] = "media/video-3.mp4"
+    write(f"{run}/project.json", json.dumps(p, indent=1))
+    write(f"{run}/media/video-3.mp4", b"paid in the run that died")
+    write(f"{run}/spend.json", json.dumps({"total_usd": 4.25, "calls": [
+        {"usd": 1.25}, {"model": "veo", "purpose": "clip s3", "usd": 3.0}]}))
+    watch_until(st, run, lambda cp: "media/video-3.mp4" in cp["files"])  # then the runner dies: no final push
+    rec = st.record("films", "f")  # the studio saves version 2 on top of version 1
+    q = json.loads(rec["records"]["project.json"])
+    q["title"] = "Kuafu Chases the Sun"
+    q["scenes"][0]["narrationText"] = "He ran."
+    st.save("films", "f", {**{k: rec[k] for k in ("files", "renders")},
+                           "records": {**rec["records"], "project.json": json.dumps(q)}}, 1, by="studio",
+            what="title; scene 1: words", exact=True)
+    cp = st.checkpoint("films", "f")
+    assert cp and cp["base"] == 2 and cp["carriedFrom"] == 1
+    nxt = str(tmp_path / "next")
+    assert S.main(["resume", "films/f", nxt], store=st) == 0
+    assert open(f"{nxt}/media/video-3.mp4", "rb").read() == b"paid in the run that died"
+    got = json.load(open(f"{nxt}/project.json"))
+    assert got["title"] == "Kuafu Chases the Sun" and got["scenes"][0]["narrationText"] == "He ran."
+    assert got["scenes"][2]["videoClipUrl"] == "media/video-3.mp4"
+    spend = json.load(open(f"{nxt}/spend.json"))
+    assert spend["total_usd"] == 4.25 and len(spend["calls"]) == 2
+    assert st.push(nxt, "films", "f", by="t") == 3
+    v3 = st.record("films", "f")
+    p3 = json.loads(v3["records"]["project.json"])
+    assert p3["title"] == "Kuafu Chases the Sun" and p3["scenes"][2]["videoClipUrl"] == "media/video-3.mp4"
+    assert "media/video-3.mp4" in v3["files"] and S.usd_of(v3) == 4.25
+    assert st.checkpoint("films", "f") is None  # closed by the save
+
+
+def test_a_three_way_merge_keeps_both_sides_and_the_latest_wins_a_clash():
+    base = {"title": "A", "scenes": [{"id": "s1", "text": "x", "clip": None}, {"id": "s2", "text": "y"}]}
+    latest = {"title": "B", "scenes": [{"id": "s1", "text": "x2", "clip": None}, {"id": "s2", "text": "y"}]}
+    mine = {"title": "A", "scenes": [{"id": "s1", "text": "x", "clip": "c1"}, {"id": "s2", "text": "y3"}], "n": 1}
+    assert S.merge3(base, latest, mine) == {
+        "title": "B", "scenes": [{"id": "s1", "text": "x2", "clip": "c1"}, {"id": "s2", "text": "y3"}], "n": 1}
+    assert S.merge3({"t": 1}, {"t": 2}, {"t": 3}) == {"t": 2}  # both changed it: the latest version's
+    re_cut = {"scenes": [{"id": "s9"}]}  # the run rebuilt the storyboard and the studio did not touch the scenes
+    assert S.merge3(base, {**base, "title": "B"}, {**base, **re_cut})["scenes"] == re_cut["scenes"]
+    assert S.merge3(base, latest, {**base, **re_cut})["scenes"] == latest["scenes"]  # both did: the latest
 
 
 def test_a_working_copy_is_replaced_only_from_the_generation_it_was_read_at(st):

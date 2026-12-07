@@ -743,7 +743,11 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   folder and `push` saves one; `watch` runs beside a run: it uploads each paid file once it stops changing and keeps
   the run's **checkpoint** (`renders/checkpoints/<area>/<id>.json`, replaced as the run goes), so a run is one
   version, saved by its final `push`, which reuses the checkpoint's uploads and closes it; `resume` writes an
-  unfinished checkpoint (a run that died before its final push) into the next run's folder; `transfer` promotes an
+  unfinished checkpoint (a run that died before its final push) into the next run's folder. A checkpoint that a later
+  version overtook (the studio saved one after the run died) is carried onto it (`carry_checkpoint`): its paid files
+  and ledger calls, and its project changes merged three ways against the version it started from (`merge3`: field by
+  field, scenes and cast by id; where both changed the same thing the saved version wins), so nothing is paid for
+  twice whatever version it started on; `transfer` promotes an
   experiment or copies a film (files copied inside the bucket; each render copied at the generation its version
   recorded, and beside the film's own render, `<stem>.<hash8><ext>`, when the film has one, so a promotion that is
   not saved in the end changes nothing); `restore` re-saves an old version as the

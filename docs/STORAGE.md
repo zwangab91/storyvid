@@ -160,7 +160,9 @@ generate in Standard, and much less once cold. They are a lab record and labelle
   the film's draft until Save Version, and each film's versions page has Continue from and Promote. (The classic page,
   where each edit was a version of its own, is no longer on the site.)
 - One version per run: `store watch` uploads paid files and keeps a checkpoint; the run's final `store push` saves the
-  version; `store resume` carries on from a checkpoint a dead run left. `store history` also shows a film's unsaved
+  version; `store resume` carries on from a checkpoint a dead run left, also when a version was saved after it (its
+  paid files, spend and project changes are carried onto that version; where both changed the same thing, the saved
+  version wins). `store history` also shows a film's unsaved
   studio draft, so an iteration started from the film can say that it does not include those changes.
 - Rehearsed against copies of the real branch: two r3 films imported and checked byte for byte, a run with the
   watcher, an experiment reusing its film's files, a dry run that writes nothing.

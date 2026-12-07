@@ -36,7 +36,8 @@ ledger and edit log (money spent stays spent) and the latest renders.
 
 While a run goes, `watch` uploads each paid file as it lands and keeps the run's checkpoint; the run's final `push`
 saves one version and closes the checkpoint. If a run dies before its final push, `resume` writes the checkpoint into
-the next run's folder, so nothing paid is paid for again.
+the next run's folder, so nothing paid is paid for again; if a version was saved after it meanwhile (the studio), the
+checkpoint is carried onto that version first (carry_checkpoint).
 
 CLI (python -m paperwing.store):
     films [--area experiments]                     list films with their latest version
@@ -287,6 +288,99 @@ def describe(old: dict | None, new: dict) -> str:
     return "; ".join(parts) or "no changes"
 
 
+_MISSING = object()
+
+
+def _ids(xs) -> list | None:
+    """The ids of a list of objects that each have a distinct one (scenes, characters), else None."""
+    if not isinstance(xs, list) or not all(isinstance(x, dict) and isinstance(x.get("id"), (str, int)) for x in xs):
+        return None
+    ids = [x["id"] for x in xs]
+    return ids if len(set(ids)) == len(ids) else None
+
+
+def merge3(base, latest, mine):
+    """Three-way merge of JSON values: what `mine` changed since `base` goes on top of `latest`, wherever `latest`
+    did not change the same thing; where both did, `latest` wins. Objects merge key by key, and lists of objects with
+    ids (scenes, characters) item by item while neither side added, removed or reordered them."""
+    if mine == base:
+        return latest
+    if latest == base or latest == mine:
+        return mine
+    if isinstance(base, dict) and isinstance(latest, dict) and isinstance(mine, dict):
+        out = {}
+        for k in list(latest) + [k for k in mine if k not in latest]:
+            v = merge3(base.get(k, _MISSING), latest.get(k, _MISSING), mine.get(k, _MISSING))
+            if v is not _MISSING:
+                out[k] = v
+        return out
+    ids = _ids(base)
+    if ids is not None and ids == _ids(latest) == _ids(mine):
+        return [merge3(b, lt, m) for b, lt, m in zip(base, latest, mine)]
+    return latest
+
+
+def _merge_spend(base: str | None, latest: str | None, mine: str | None) -> str | None:
+    """The latest ledger plus the calls the checkpoint's run paid for (money spent stays spent)."""
+    def calls(text):
+        try:
+            got = json.loads(text or "{}").get("calls") or []
+        except (ValueError, AttributeError):
+            return []
+        return [c for c in got if isinstance(c, dict)]
+    key = lambda c: json.dumps(c, sort_keys=True)  # noqa: E731
+    have = {key(c) for c in calls(base)} | {key(c) for c in calls(latest)}
+    extra = [c for c in calls(mine) if key(c) not in have]
+    if not extra:
+        return latest if latest is not None else mine
+    out = calls(latest) + extra
+    by_model: dict[str, float] = {}
+    for c in out:  # as genai.Ledger.save writes it
+        by_model[str(c.get("model"))] = round(by_model.get(str(c.get("model")), 0.0) + (c.get("usd") or 0.0), 4)
+    return json.dumps({"total_usd": round(sum(c.get("usd") or 0.0 for c in out), 4), "by_model": by_model,
+                       "calls": out}, indent=1)
+
+
+def carry_checkpoint(cp: dict, base: dict | None, latest: dict) -> dict:
+    """A run's checkpoint that a later version overtook (the run died, then the studio saved a version), carried onto
+    that version: the run's paid files, its project changes (merge3 of project.json against the version it started
+    from) and its ledger's calls go on top of the latest version, so the next run pays for none of them again. Where
+    both changed the same thing, the latest version wins; renders are the latest version's."""
+    base = base or {}
+    br, lr, cr = base.get("records") or {}, latest.get("records") or {}, cp.get("records") or {}
+    records = {}
+    for name in list(lr) + [n for n in cr if n not in lr]:
+        b, lt, m = br.get(name), lr.get(name), cr.get(name)
+        if name == "spend.json":
+            got = _merge_spend(b, lt, m)
+        elif name == "project.json" and lt is not None and m is not None:
+            try:
+                got = json.dumps(merge3(json.loads(b) if b else {}, json.loads(lt), json.loads(m)),
+                                 ensure_ascii=False, indent=1)
+            except ValueError:
+                got = lt
+        elif _same_record(name, m, b):
+            got = lt
+        elif _same_record(name, lt, b):
+            got = m
+        else:
+            got = lt
+        if got is not None:
+            records[name] = got
+    sha = lambda e: (e or {}).get("sha256")  # noqa: E731
+    bf, lf, cf_ = base.get("files") or {}, latest.get("files") or {}, cp.get("files") or {}
+    files = {}
+    for rel in list(lf) + [r for r in cf_ if r not in lf]:
+        b, lt, m = bf.get(rel), lf.get(rel), cf_.get(rel)
+        files[rel] = (lt if sha(m) == sha(b) or (lt and sha(lt) != sha(b)) else m) or m
+    out = {k: v for k, v in cp.items() if k not in ("records", "files", "renders")}
+    out.update({"records": records, "files": files, "renders": dict(latest.get("renders") or {}),
+                "base": latest.get("version"), "carriedFrom": cp.get("base") or 0,
+                "what": f"carried onto version {latest.get('version')} from version {cp.get('base') or 0}: "
+                        f"{cp.get('what') or ''}".rstrip(": ")})
+    return out
+
+
 def run_context() -> dict:
     """Who is saving: the GitHub Actions run (with a link) or this machine, and the code commit."""
     env = os.environ
@@ -432,12 +526,22 @@ class Store:
         return out
 
     def checkpoint(self, area: str, film: str) -> dict | None:
-        """A run's unfinished checkpoint: open, and on top of the film's latest version (so no version was saved after
-        it). None if there is none."""
+        """A run's unfinished checkpoint, on top of the film's latest version, or None if there is none. One that a
+        later version overtook (the run died before saving, then the studio saved a version) is carried onto the
+        latest version (carry_checkpoint): its paid files are never paid for again, whatever version it started on."""
         cp, _ = self.working(self.checkpoint_object(area, film))
-        if not cp or cp.get("state") != "open" or cp.get("base") != self.latest_number(area, film):
+        if not cp or cp.get("state") != "open":
             return None
-        return cp
+        latest = self.latest_number(area, film)
+        started = cp.get("base") or 0
+        if started == latest:
+            return cp
+        if started > latest:  # not a version of this film's history
+            return None
+        self.log(f"[store] the unsaved checkpoint of {ref_text(area, film)} started on version {started}; carrying "
+                 f"it onto version {latest}")
+        return carry_checkpoint(cp, self.record(area, film, started) if started else None,
+                                self.record(area, film, latest))
 
     # ---- saving
     def sha(self, path: str, size: int, mtime: float) -> str:
