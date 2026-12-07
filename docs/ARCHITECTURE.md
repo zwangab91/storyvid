@@ -725,11 +725,16 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   it), keyless credentials (a GitHub Actions or Vercel OIDC token, exchanged through Google's STS for a one-hour token
   of the `paperwing-store` service account; `PAPERWING_GCS_TOKEN` locally) and V4 signed media links signed by that
   account through IAM `signBlob` (checked against `google-cloud-storage`'s signer). `paperwing/store.json` names the
-  bucket; `scripts/setup_storage.sh` creates it.
+  bucket; `scripts/setup_storage.sh` creates it. Storage calls (never paid ones) are retried after a timeout, 429 or
+  5xx; on Vercel each call times out after 15 s and is tried twice, so one stalled call cannot use up the function's
+  60 s (60 s and three tries elsewhere).
 - `paperwing/store.py`: a film is `<area>/<id>/versions/NNNNNN.json` records (the folder's `project.json`,
   `spend.json` and `studio.json` as text, a map of every media file to its content-named object, the latest renders)
   plus `media/<stem>.<hash8><ext>` objects that are never overwritten. A version is created only if its number is free
-  (`ifGenerationMatch=0`), so concurrent saves cannot overwrite each other. `pull` writes a version into a project
+  (`ifGenerationMatch=0`), so concurrent saves cannot overwrite each other. Each version and working copy carries a
+  save id in its object metadata: when an upload's reply is lost and its retry is refused because the first try
+  landed, the save finds its own id there and counts as saved (not as "saved by someone else", and a run's push does
+  not write the same version twice). `pull` writes a version into a project
   folder and `push` saves one; `watch` runs beside a run: it uploads each paid file once it stops changing and keeps
   the run's **checkpoint** (`renders/checkpoints/<area>/<id>.json`, replaced as the run goes), so a run is one
   version, saved by its final `push`, which reuses the checkpoint's uploads and closes it; `resume` writes an

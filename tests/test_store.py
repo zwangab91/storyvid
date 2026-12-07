@@ -113,6 +113,61 @@ def test_transient_failures_are_retried_and_preconditions_reported(fake, monkeyp
     assert b.meta("films/x/none") is None
 
 
+class LostReply:
+    """The fake bucket, but the next upload that `match`es lands and its reply is lost (a 503 after the write, as a
+    timeout or a dropped connection looks to the client), so the client retries it."""
+
+    def __init__(self, fake, match):
+        self.fake, self.match, self.armed = fake, match, False
+
+    def request(self, method, url, **kw):
+        r = self.fake.request(method, url, **kw)
+        if self.armed and "/upload/" in url and self.match((kw.get("params") or {}).get("name", "")) and \
+                r.status_code == 200:
+            self.armed = False
+            return type(r)(503, {"error": {"message": "backend error"}})
+        return r
+
+    def get(self, url, **kw):
+        return self.fake.get(url, **kw)
+
+
+def test_a_save_whose_reply_was_lost_is_not_a_conflict_or_a_second_version(fake, tmp_path, monkeypatch):
+    monkeypatch.setattr(gcs.time, "sleep", lambda s: None)
+    lossy = LostReply(fake, lambda name: "/versions/" in name or name.startswith("renders/drafts/"))
+    st = S.Store(gcs.Bucket(CFG["bucket"], gcs.Credentials(CFG, static_token=STATIC_TOKEN, session=lossy),
+                            session=lossy), log=lambda *a: None)
+    src = film_folder(str(tmp_path / "src"))
+    st.push(src, "films", "f", by="t")
+    rec = st.record("films", "f")
+    same = {k: rec[k] for k in ("records", "files", "renders")}
+    lossy.armed = True  # a studio Save Version: that number or nothing
+    assert st.save("films", "f", dict(same), 1, by="studio", what="exact", exact=True) == 2
+    lossy.armed = True  # a run's push: on top of whatever is latest
+    write(f"{src}/media/video-3.mp4", b"clip three")
+    assert st.push(src, "films", "f", by="run") == 3
+    assert [h["version"] for h in st.history("films", "f")] == [1, 2, 3]
+    # a draft written over the generation it read
+    name = st.draft_object("films", "f")
+    g1 = st.put_working(name, {"state": "open", "base": 3, "what": "scene 1: words"}, "0")
+    lossy.armed = True
+    g2 = st.put_working(name, {"state": "open", "base": 3, "what": "scene 1: words, picture prompt"}, g1)
+    assert g2 != g1 and st.working(name) == ({"state": "open", "base": 3, "what": "scene 1: words, picture prompt"},
+                                             g2)
+    # someone else's write is still a conflict
+    with pytest.raises(gcs.PreconditionFailed):
+        st.put_working(name, {"state": "open", "base": 3, "what": "another window"}, g1)
+    with pytest.raises(S.Conflict):
+        st.save("films", "f", dict(same), 1, by="studio", what="stale", exact=True)
+
+
+def test_on_vercel_one_stalled_storage_call_cannot_use_up_the_functions_time(fake):
+    b = gcs.open_bucket(CFG, env={"VERCEL": "1"}, session=fake)
+    assert b.timeout <= 15 and b.timeout * b.retries < 40
+    b = gcs.open_bucket(CFG, env={"PAPERWING_GCS_TOKEN": "t"}, session=fake)
+    assert b.timeout == 60 and b.retries == 3  # GitHub Actions and local use: large media, no 60 s limit
+
+
 # ---------------------------------------------------------------------------------------------- store
 def test_push_saves_a_version_with_content_named_media_and_pull_restores_the_folder(st, fake, tmp_path):
     src = film_folder(str(tmp_path / "src"))

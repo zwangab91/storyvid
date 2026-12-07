@@ -203,7 +203,10 @@ def save_review(st: S.Store, area: str, film: str, review: dict, by: str) -> dic
             "by": by, "t": f"{now:.3f}"}
     if len(json.dumps(meta, ensure_ascii=False).encode("utf-8")) > META_MAX:  # too long for metadata: the body has it
         meta = {k: meta[k] for k in ("scene", "kind", "take", "status", "by", "t")} | {"long": "1"}
-    st.b.upload(name, json.dumps(rec, ensure_ascii=False).encode("utf-8"), create_only=True, metadata=meta)
+    try:
+        st.b.upload(name, json.dumps(rec, ensure_ascii=False).encode("utf-8"), create_only=True, metadata=meta)
+    except G.PreconditionFailed:  # the name is this review's own (time and a random part): a retry found it landed
+        pass
     return rec
 
 

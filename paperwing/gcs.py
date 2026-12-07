@@ -243,12 +243,14 @@ class Bucket:
 
     LIST_FIELDS = "items(name,size,generation,updated,contentType,metadata,md5Hash),prefixes,nextPageToken"
 
-    def __init__(self, name: str, creds: Credentials, session=None, base: str = STORAGE, timeout: float = 60.0):
+    def __init__(self, name: str, creds: Credentials, session=None, base: str = STORAGE, timeout: float = 60.0,
+                 retries: int = 3):
         self.name = name
         self.creds = creds
         self._session = session
         self.base = base.rstrip("/")
         self.timeout = timeout
+        self.retries = retries
         self._links: dict = {}
         self._links_lock = threading.Lock()
 
@@ -258,11 +260,13 @@ class Bucket:
             self._session = self.creds.session if self.creds._session is not None else _session()
         return self._session
 
-    def _call(self, method: str, url: str, *, ok=(200,), headers=None, retries: int = 3, **kw):
+    def _call(self, method: str, url: str, *, ok=(200,), headers=None, retries: int | None = None, **kw):
         """One request with the service account's token; transient failures are retried (these are storage calls,
-        never paid ones). Raises NotFound, PreconditionFailed or StoreError."""
+        never paid ones). A retried write whose first try landed answers 412: writers that must tell "mine" from
+        "someone else's" put a save id in the object's metadata (store.Store.save, put_working). Raises NotFound,
+        PreconditionFailed or StoreError."""
         last = None
-        for attempt in range(retries):
+        for attempt in range(retries or self.retries):
             h = {"Authorization": f"Bearer {self.creds.access_token()}", **(headers or {})}
             data = kw.get("data")
             if hasattr(data, "seek"):
@@ -416,11 +420,17 @@ def sign_url(bucket: str, name: str, service_account: str, signer, t: int, expir
     return f"https://{host}{path}?{canonical_query}&X-Goog-Signature={signature}"
 
 
+VERCEL_TIMEOUT = 15.0  # seconds per storage call on Vercel, whose function has 60 s in all ...
+VERCEL_RETRIES = 2     # ... so one stalled call cannot use them up (2 x 15 s + 1.5 s at most)
+
+
 def open_bucket(cfg: dict | None = None, env=None, session=None, vercel: bool | None = None) -> Bucket:
     cfg = cfg or load_config()
     if not cfg:
         raise StoreError(500, "paperwing/store.json is missing: run scripts/setup_storage.sh and commit its settings")
-    return Bucket(cfg["bucket"], credentials_from_env(cfg, env, session, vercel), session=session)
+    on_vercel = vercel if vercel is not None else bool((os.environ if env is None else env).get("VERCEL"))
+    kw = {"timeout": VERCEL_TIMEOUT, "retries": VERCEL_RETRIES} if on_vercel else {}
+    return Bucket(cfg["bucket"], credentials_from_env(cfg, env, session, vercel), session=session, **kw)
 
 
 __all__ = ["Bucket", "Credentials", "NotFound", "PreconditionFailed", "StoreError", "VERCEL_TOKEN", "content_type",

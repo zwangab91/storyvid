@@ -71,6 +71,7 @@ import subprocess
 import sys
 import threading
 import time
+import uuid
 
 from .gcs import Bucket, NotFound, PreconditionFailed, StoreError, open_bucket
 
@@ -393,7 +394,14 @@ class Store:
         meta = {k: rec.get(k) for k in ("state", "base", "saved", "by", "session", "label", "savedAs", "restoredFrom")}
         meta["what"] = (rec.get("what") or "")[:META_TEXT]
         meta = {k: v for k, v in meta.items() if v not in ("", None)}
-        res = self.b.upload(name, body, create_only=False, if_generation=generation, metadata=meta)
+        meta["saveId"] = save_id = uuid.uuid4().hex
+        try:
+            res = self.b.upload(name, body, create_only=False, if_generation=generation, metadata=meta)
+        except PreconditionFailed:
+            got = self.b.meta(name) if generation is not None else None
+            if got and (got.get("metadata") or {}).get("saveId") == save_id:  # it landed; its reply was lost
+                return str(got.get("generation") or "")
+            raise
         return str(res.get("generation") or "")
 
     def drafts(self, area: str = "films") -> dict[str, dict]:
@@ -500,6 +508,7 @@ class Store:
         the editor saw; otherwise the record goes on top of whatever is latest (a run's own state). -> the number."""
         check_id(area, film)
         n = base_version + 1
+        save_id = uuid.uuid4().hex  # in the version's metadata: a retried upload whose first try landed finds it
         for _ in range(8):
             rec.update({"format": FORMAT, "area": area, "film": film, "version": n,
                         "parent": parent if parent is not None else
@@ -509,8 +518,12 @@ class Store:
             name = self.version_object(area, film, n)
             body = json.dumps(rec, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
             try:
-                self.b.upload(name, body, create_only=True, metadata=self.summary(rec))
+                self.b.upload(name, body, create_only=True, metadata={**self.summary(rec), "saveId": save_id})
             except PreconditionFailed:
+                if self._ours(name, save_id):  # this save landed; only its reply was lost (and the upload retried)
+                    with self._lock:
+                        self._records[name] = _copy(rec)
+                    return n
                 if exact:
                     raise Conflict(f"{ref_text(area, film)} was saved by someone else since it was opened "
                                    f"(version {n} exists); reload and try again")
@@ -521,6 +534,15 @@ class Store:
                 self._records[name] = _copy(rec)
             return n
         raise Conflict(f"could not find a free version number for {ref_text(area, film)}")
+
+    def _ours(self, name: str, save_id: str) -> bool:
+        """The object holds the write that carried this save id: an upload whose reply was lost (a timeout, a 5xx)
+        landed, and its retry was refused only because it had."""
+        try:
+            meta = self.b.meta(name)
+        except StoreError:
+            return False
+        return bool(meta) and (meta.get("metadata") or {}).get("saveId") == save_id
 
     @staticmethod
     def summary(rec: dict) -> dict:
