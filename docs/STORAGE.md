@@ -68,8 +68,9 @@ renders/current/films.json                 which film each story opens as, after
   There is no Sync button and no path to type.
 - **A version is a deliberate checkpoint** (decided with the owner, December 2026, so the list stays readable): a run's
   end (one version per run, however many files it made), **Save Version** in the studio (with an optional name), a
-  restore, a promotion. A film's History lists its versions (time, name, what changed, cost). Restore makes an old
-  version current by saving it as a new version, so a restore can be undone; in the studio, "Continue from version N"
+  restore, a promotion. A film's History lists its versions (time, name, what changed, cost); a run's says what it
+  made ("3 clips, 1 music cue") and what failed ("scene 3 clip failed: refused by the safety filter"). Restore makes an
+  old version current by saving it as a new version, so a restore can be undone; in the studio, "Continue from version N"
   starts a draft from it instead, which Save Version then makes the newest. A re-run continues from the latest version
   as today, or from the checkpoint of a run that died before saving; "Run from this version" starts from an older one.
   Runs never read a draft: unsaved studio changes reach a run once they are saved as a version.

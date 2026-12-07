@@ -183,7 +183,7 @@ def test_push_saves_a_version_with_content_named_media_and_pull_restores_the_fol
     h = st.history("films", "pw_kuafu_r3")
     assert [x["version"] for x in h] == [1]
     assert h[0]["usd"] == 1.25 and h[0]["beats"] == 3 and h[0]["clips"] == 2 and h[0]["by"] == "test"
-    assert "3 new files" in h[0]["what"] and "$1.25 spent" in h[0]["what"]
+    assert h[0]["what"] == "2 clips, 1 new file; rendered kuafu.mp4; $1.25 spent"  # the files by what they are
 
     dst = str(tmp_path / "dst")
     st.pull("films", "pw_kuafu_r3", dst)
@@ -467,6 +467,59 @@ def test_a_three_way_merge_keeps_both_sides_and_the_latest_wins_a_clash():
     re_cut = {"scenes": [{"id": "s9"}]}  # the run rebuilt the storyboard and the studio did not touch the scenes
     assert S.merge3(base, {**base, "title": "B"}, {**base, **re_cut})["scenes"] == re_cut["scenes"]
     assert S.merge3(base, latest, {**base, **re_cut})["scenes"] == latest["scenes"]  # both did: the latest
+
+
+SAFETY = ("400 : Unable to show the generated video. The video was filtered out because it violated Google's "
+          "[Generative AI Prohibited Use policy](https://policies.google.com/terms/generative-ai/use-policy). Try "
+          "rephrasing the prompt.")
+
+
+def test_a_runs_version_says_what_it_made_and_what_failed(st, tmp_path):
+    """pw_jingwei_r3's run: scene 3's clip was refused by the safety filter, and its version said only "project
+    updated". The note now counts what the run made by what it is, and names each failure in plain words."""
+    src = film_folder(str(tmp_path / "src"))
+    st.push(src, "films", "f", by="t")  # version 1
+    run = str(tmp_path / "run")
+    st.pull("films", "f", run)
+    p = project(clips=2, beats=4)
+    p["scenes"][0]["keyframeImage"] = "media/keyframe-1.png"
+    p["scenes"][2].update({"videoStatus": "error", "videoError": SAFETY})
+    p["scenes"][3].update({"videoStatus": "error", "videoError": "Keyframe illustration failed before video render.",
+                           "keyframeStatus": "error", "keyframeError": "400 : Interpolation duration 12 seconds "
+                                                                       "exceeds maximum duration 10 seconds"})
+    p["characters"] = [{"id": "c1", "name": "Jingwei", "referenceSheetImage": "media/sheet-jingwei.png"}]
+    p["musicCues"] = {"heroic-warm": {"audio": "media/music-heroic-warm.wav", "status": "ready"}}
+    write(f"{run}/project.json", json.dumps(p, indent=1))
+    for rel in ("media/keyframe-1.png", "media/sheet-jingwei.png", "media/music-heroic-warm.wav", "media/notes.txt"):
+        write(f"{run}/{rel}", rel.encode())
+    write(f"{run}/spend.json", json.dumps({"total_usd": 2.0, "calls": [{"usd": 1.25}, {"usd": 0.75}]}))
+    assert st.push(run, "films", "f", by="run") == 2
+    what = st.record("films", "f")["what"]
+    assert what == ("1 keyframe, 1 cast sheet, 1 music cue, 1 new file; $0.75 spent; "
+                    "scene 3 clip failed: refused by the safety filter; "
+                    "scene 4 keyframe failed: the clip was too long for the model; "
+                    "scene 4 clip failed: no keyframe to start from"), what
+    # a run that only changed the project says what changed, in words; a failure it did not cause is not repeated
+    p["scenes"][1]["motionPrompt"] = "The bird circles."
+    p["castLocked"] = True
+    write(f"{run}/project.json", json.dumps(p, indent=1))
+    assert st.push(run, "films", "f", by="run") == 3
+    assert st.record("films", "f")["what"] == "scene 2: motion prompt; cast locked"
+
+
+def test_project_fields_and_errors_read_as_words():
+    assert S.field_name("motionPrompt") == "motion prompt" and S.field_name("videoClipUrl") == "clip"
+    assert S.field_name("keyframePromptOverride") == "keyframe prompt override"  # not in the table: split
+    assert S.field_name("clear:clip") == "clip cleared" and S.field_name("take:keyframe") == "earlier keyframe put back"
+    assert S.field_name("styleProfile.palette") == "style palette"
+    assert S.describe_project({"scenes": [{"id": "s1"}], "sourceText": "a"},
+                              {"scenes": [{"id": "s1", "videoStatus": "error", "videoError": "x"}],
+                               "sourceText": "b"}) == "scene 1: clip; story"
+    assert S.plain_error(SAFETY) == "refused by the safety filter"
+    assert S.plain_error("429 RESOURCE_EXHAUSTED: quota") == "too many requests (rate limited)"
+    assert S.plain_error("Image model did not return an illustration frame.") == \
+        "Image model did not return an illustration frame"
+    assert len(S.plain_error("x" * 300)) == 80
 
 
 def test_a_working_copy_is_replaced_only_from_the_generation_it_was_read_at(st):

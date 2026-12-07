@@ -739,7 +739,12 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   (`ifGenerationMatch=0`), so concurrent saves cannot overwrite each other. Each version and working copy carries a
   save id in its object metadata: when an upload's reply is lost and its retry is refused because the first try
   landed, the save finds its own id there and counts as saved (not as "saved by someone else", and a run's push does
-  not write the same version twice). `pull` writes a version into a project
+  not write the same version twice). A version's `what` is written in words (`describe`): a run's says what it made
+  by what each new file is in `project.json` ("3 clips, 1 music cue, 1 new file"), what it rendered and spent, and
+  every failure the pipeline recorded in `project.json` that the version it started from did not have ("scene 3 clip
+  failed: refused by the safety filter"; `failures`, `plain_error`); a change to the project alone, and the studio's
+  notes, name fields as people say them (`field_name`: "motion prompt", "clip cleared", else the camelCase split).
+  A run stopped by its budget or time limit says so only in its log. `pull` writes a version into a project
   folder and `push` saves one; `watch` runs beside a run: it uploads each paid file once it stops changing and keeps
   the run's **checkpoint** (`renders/checkpoints/<area>/<id>.json`, replaced as the run goes), so a run is one
   version, saved by its final `push`, which reuses the checkpoint's uploads and closes it; `resume` writes an

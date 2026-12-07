@@ -269,22 +269,198 @@ def diff(old: dict | None, new: dict) -> dict:
     return out
 
 
+# ---- what a version holds, in words (its "what": History, the versions page, `store history`)
+FIELD_NAMES = {
+    # a scene's
+    "narrationText": "words", "translationText": "translation", "visualPrompt": "picture prompt",
+    "motionPrompt": "motion prompt", "keyframeImage": "keyframe", "keyframeStatus": "keyframe",
+    "keyframeError": "keyframe", "videoClipUrl": "clip", "videoStatus": "clip", "videoError": "clip",
+    "videoDurationSec": "clip", "narrationAudio": "voice", "narrationStatus": "voice", "narrationError": "voice",
+    "narrationDurationSec": "voice", "durationSec": "length", "pronunciationGuide": "pronunciation",
+    "recordedNarrationText": "voice", "recordedPronunciationGuide": "voice", "oneTakeTrackId": "voice",
+    "oneTakeStartSec": "voice", "oneTakeEndSec": "voice", "pauseAfterSec": "pause", "motionMode": "motion",
+    "characterIds": "cast in the scene", "useCharacterReference": "cast in the scene",
+    # the film's
+    "styleProfile": "style", "characters": "cast", "sourceText": "story", "musicCues": "music", "musicAudio": "music",
+    "musicPrompt": "music", "musicStatus": "music", "musicError": "music", "nativeTitle": "title",
+    "referenceSheetImage": "style sheet", "referenceSheetStatus": "style sheet", "referenceSheetError": "style sheet",
+    "coverImage": "cover", "audioLocales": "languages", "audioLocale": "language", "masterNarrationTracks": "narration",
+    "narrationVoice": "voice", "archiveRef": "Drive folder",
+}
+
+
+def field_name(key) -> str:
+    """A project field as people say it: FIELD_NAMES, else its camelCase split into words ("castLocked" -> "cast
+    locked"); the edit log's "clear:clip" and "styleProfile.palette" read "clip cleared" and "style palette"."""
+    k = str(key)
+    if k in FIELD_NAMES:
+        return FIELD_NAMES[k]
+    if ":" in k:
+        act, what = k.split(":", 1)
+        w = field_name(what)
+        return {"clear": f"{w} cleared", "take": f"earlier {w} put back"}.get(act, f"{field_name(act)} {w}")
+    if "." in k:
+        return " ".join(dict.fromkeys(field_name(x) for x in k.split(".") if x))
+    words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", k).replace("_", " ").lower().split()
+    if len(words) > 1 and words[-1] in ("url", "sec", "id", "ids"):
+        words = words[:-1]
+    return " ".join(words) or k
+
+
+def describe_project(old: dict, new: dict) -> str:
+    """What changed in a project, in a few words ("scene 3: words, motion prompt; style"), or "" if nothing did."""
+    skip = {"updatedAt"}
+    parts = []
+    os_, ns = old.get("scenes") or [], new.get("scenes") or []
+    if len(os_) != len(ns):
+        parts.append(f"scenes {len(os_)} → {len(ns)}")
+    for i, (a, b) in enumerate(zip(os_, ns), 1):
+        if a == b or not isinstance(a, dict) or not isinstance(b, dict):
+            continue
+        keys = sorted({k for k in set(a) | set(b) if a.get(k) != b.get(k)})
+        words = list(dict.fromkeys(field_name(k) for k in keys))
+        parts.append(f"scene {i}: " + ", ".join(words[:4]) + (" …" if len(words) > 4 else ""))
+    top = sorted(k for k in set(old) | set(new) if k not in skip | {"scenes"} and old.get(k) != new.get(k))
+    tops = list(dict.fromkeys(field_name(k) for k in top))
+    if tops:
+        parts.append(", ".join(tops[:5]) + (" …" if len(tops) > 5 else ""))
+    text = "; ".join(parts[:4]) + ("; …" if len(parts) > 4 else "")
+    return text[:META_TEXT]
+
+
+# what each kind of paid file is called, in the order a note lists them: singular -> plural
+MEDIA_KINDS = {"clip": "clips", "keyframe": "keyframes", "voice": "voices", "narration take": "narration takes",
+               "cast sheet": "cast sheets", "style sheet": "style sheets", "cover": "covers", "music cue": "music cues",
+               "music track": "music tracks", "new file": "new files"}
+
+
+def media_kinds(p: dict) -> dict[str, str]:
+    """{media reference in project.json: what it is ("clip", "keyframe", ...)}."""
+    out: dict[str, str] = {}
+
+    def put(v, kind):
+        if isinstance(v, str) and v and not v.startswith(("data:", "http:", "https:")):
+            out.setdefault(v, kind)
+
+    def scenes(xs):
+        for s in xs if isinstance(xs, list) else []:
+            if isinstance(s, dict):
+                put(s.get("videoClipUrl"), "clip")
+                put(s.get("keyframeImage"), "keyframe")
+                put(s.get("narrationAudio"), "voice")
+    scenes(p.get("scenes"))
+    for c in p.get("characters") or []:
+        if isinstance(c, dict):
+            put(c.get("referenceSheetImage"), "cast sheet")
+    cues = p.get("musicCues")
+    for c in cues.values() if isinstance(cues, dict) else []:
+        if isinstance(c, dict):
+            put(c.get("audio"), "music cue")
+    put(p.get("musicAudio"), "music track")
+    put(p.get("referenceSheetImage"), "style sheet")
+    put(p.get("coverImage"), "cover")
+    tracks = p.get("masterNarrationTracks")
+    for t in tracks.values() if isinstance(tracks, dict) else tracks if isinstance(tracks, list) else []:
+        if isinstance(t, dict):
+            put(t.get("audio"), "narration take")
+    locales = p.get("audioLocales")
+    for loc in locales.values() if isinstance(locales, dict) else []:
+        if isinstance(loc, dict):
+            scenes(loc.get("scenes"))
+    return out
+
+
+def made(rels, p: dict) -> str:
+    """The new files of a version by what they are: "3 clips, 1 music cue, 2 new files"."""
+    kinds = media_kinds(p)
+    n: dict[str, int] = {}
+    for rel in rels:
+        k = kinds.get(rel, "new file")
+        n[k] = n.get(k, 0) + 1
+    return ", ".join(f"{n[k]} {k if n[k] == 1 else plural}" for k, plural in MEDIA_KINDS.items() if n.get(k))
+
+
+def plain_error(text) -> str:
+    """A model's error message in a few words ("refused by the safety filter")."""
+    t = str(text or "").strip()
+    low = t.lower()
+    if any(w in low for w in ("prohibited use", "filtered out", "safety", "blocked", "responsible ai", "raimedia",
+                              "rai_", "violat")):
+        return "refused by the safety filter"
+    if "exceeds maximum duration" in low:
+        return "the clip was too long for the model"
+    if "429" in low or "resource_exhausted" in low or "quota" in low or "rate limit" in low:
+        return "too many requests (rate limited)"
+    if "keyframe illustration failed" in low:
+        return "no keyframe to start from"
+    if "without returning a video" in low:
+        return "no video came back"
+    if "timed out" in low or "timeout" in low or "deadline exceeded" in low:
+        return "timed out"
+    if any(w in low for w in ("503", "500 ", "unavailable", "internal error", "connection")):
+        return "the model's service failed"
+    t = re.sub(r"^\d{3}\s*:\s*", "", t)
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t).split(". ")[0].strip().rstrip(".")
+    return t if len(t) <= 80 else t[:79].rstrip() + "…"
+
+
+def failures(p: dict, before: dict | None = None) -> list[str]:
+    """What failed in a project, as the run left it ("scene 3 clip failed: refused by the safety filter"): every
+    error the pipeline recorded in project.json that `before` (the version the run started from) did not have."""
+    before = before or {}
+    out = []
+
+    def check(now, was, key: str, what: str):
+        err = now.get(key) if isinstance(now, dict) else None
+        if err and err != (was.get(key) if isinstance(was, dict) else None):
+            out.append(f"{what} failed: {plain_error(err)}")
+    old_scenes = {s.get("id"): s for s in before.get("scenes") or [] if isinstance(s, dict)}
+    for i, s in enumerate(p.get("scenes") or [], 1):
+        if isinstance(s, dict):
+            was = old_scenes.get(s.get("id")) or {}
+            for key, what in (("narrationError", "voice"), ("keyframeError", "keyframe"), ("videoError", "clip")):
+                check(s, was, key, f"scene {i} {what}")
+    old_chars = {c.get("id"): c for c in before.get("characters") or [] if isinstance(c, dict)}
+    for c in p.get("characters") or []:
+        if isinstance(c, dict):
+            check(c, old_chars.get(c.get("id")) or {}, "referenceSheetError", f"{c.get('name') or 'a'} cast sheet")
+    check(p, before, "referenceSheetError", "the style sheet")
+    check(p, before, "musicError", "the music")
+    cues, old_cues = p.get("musicCues"), before.get("musicCues")
+    for mood, c in cues.items() if isinstance(cues, dict) else []:
+        check(c, old_cues.get(mood) if isinstance(old_cues, dict) else {}, "error", f"the {mood} music cue")
+    return out
+
+
+def _project(rec: dict | None) -> dict:
+    try:
+        p = json.loads(((rec or {}).get("records") or {}).get("project.json") or "{}")
+    except ValueError:
+        return {}
+    return p if isinstance(p, dict) else {}
+
+
 def describe(old: dict | None, new: dict) -> str:
+    """A run's (or a push's) version in words: what it made, rendered and spent, what changed in the project, and what
+    failed: "3 clips, 1 music cue; rendered kuafu.mp4; $2.40 spent; scene 3 clip failed: refused by the safety
+    filter"."""
     ch = diff(old, new)
+    p, before = _project(new), _project(old)
     parts = []
     if ch["files"]:
-        names = [r.rsplit("/", 1)[-1] for r in ch["files"]]
-        parts.append(f"{len(names)} new file{'s' if len(names) != 1 else ''}"
-                     + (": " + ", ".join(names) if len(names) <= 3 else ""))
+        parts.append(made(ch["files"], p))
     if ch["renders"]:
         parts.append("rendered " + ", ".join(ch["renders"]))
     spent = usd_of(new) - usd_of(old)
     if spent > 0.00005:
         parts.append(f"${spent:.2f} spent")
     if "project.json" in ch["records"] and not ch["files"]:
-        parts.append("project updated")
+        parts.append(describe_project(before, p) or "project updated")
     if "studio.json" in ch["records"]:
         parts.append("edit log")
+    failed = failures(p, before)
+    if failed:
+        parts.append("; ".join(failed[:3]) + (f"; {len(failed) - 3} more failed" if len(failed) > 3 else ""))
     return "; ".join(parts) or "no changes"
 
 

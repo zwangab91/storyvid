@@ -103,7 +103,7 @@ class BucketFolder(ProjectFolder):
         rec["records"]["project.json"] = project_text
         if sidecar_text is not None:
             rec["records"]["studio.json"] = sidecar_text
-        fields = sorted({str(e.get("field")) for e in edits if e.get("field")})
+        fields = sorted({S.field_name(e.get("field")) for e in edits if e.get("field")})
         what = "studio edit" + (": " + ", ".join(fields[:6]) + (" …" if len(fields) > 6 else "") if fields else "")
         ctx = S.run_context()
         n = self.st.save(self.area, self.film, rec, self.version, by="studio", what=what, exact=True,

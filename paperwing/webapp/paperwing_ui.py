@@ -572,32 +572,10 @@ class PaperwingUI:
         return {**got, "created": True, "version": 1}
 
 
-SCENE_WORDS = {"narrationText": "words", "translationText": "translation", "visualPrompt": "picture prompt",
-               "motionPrompt": "motion prompt", "keyframeImage": "keyframe", "videoClipUrl": "clip",
-               "narrationAudio": "voice"}
-
-
 def describe(old: dict, new: dict) -> str:
-    """What changed, in a few words ("scene 3: words, motion prompt; style"), or "" if nothing did."""
-    skip = {"updatedAt"}
-    parts = []
-    os_, ns = old.get("scenes") or [], new.get("scenes") or []
-    if len(os_) != len(ns):
-        parts.append(f"scenes {len(os_)} → {len(ns)}")
-    for i, (a, b) in enumerate(zip(os_, ns), 1):
-        if a == b:
-            continue
-        keys = sorted({k for k in set(a) | set(b) if a.get(k) != b.get(k)})
-        words = list(dict.fromkeys(SCENE_WORDS.get(k, k) for k in keys))
-        parts.append(f"scene {i}: " + ", ".join(words[:4]) + (" …" if len(words) > 4 else ""))
-    top = sorted(k for k in set(old) | set(new) if k not in skip | {"scenes"} and old.get(k) != new.get(k))
-    named = {"styleProfile": "style", "characters": "cast", "sourceText": "story", "musicCues": "music",
-             "musicAudio": "music"}
-    tops = list(dict.fromkeys(named.get(k, k) for k in top))
-    if tops:
-        parts.append(", ".join(tops[:5]) + (" …" if len(tops) > 5 else ""))
-    text = "; ".join(parts[:4]) + ("; …" if len(parts) > 4 else "")
-    return text[:S.META_TEXT]
+    """What changed, in a few words ("scene 3: words, motion prompt; style"), or "" if nothing did
+    (store.describe_project: the same readable names as a run's notes)."""
+    return S.describe_project(old, new)
 
 
 __all__ = ["BadSave", "PaperwingUI", "describe", "film_id_for", "map_media"]
