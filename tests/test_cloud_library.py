@@ -114,6 +114,51 @@ def test_a_golden_master_refuses_sync_restore_and_promote_until_unlocked(studio,
     assert code == 200 and out["version"] == 2, out
 
 
+def test_a_golden_master_refuses_every_save_and_fails_closed_when_its_lock_cannot_be_read(studio, bucket,
+                                                                                          monkeypatch):
+    """The lock is asked by the store itself (cloud_library.lock_guard), so the older API's edit, clear, restore and
+    verdict cannot go round it; and a lock that cannot be read refuses the save instead of letting it through."""
+    from paperwing import store as S
+    from tests.test_webapp_hosted import S1
+    st = bucket["st"]
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    code, _ = js("PATCH", f"/api/projects/{KEY}", {"changes": [
+        {"target": "project", "field": "title", "value": "Renamed"}]})
+    assert code == 200 and st.latest_number("films", KEY) == 2
+    assert js("POST", "/api/ui/lock", {"key": KEY, "locked": True})[0] == 200
+    for method, path, body in (
+            ("PATCH", f"/api/projects/{KEY}", {"changes": [{"target": "project", "field": "title", "value": "X"}]}),
+            ("POST", f"/api/projects/{KEY}/clear", {"asset": "clip", "id": S1}),
+            ("POST", f"/api/projects/{KEY}/restore", {"version": 1}),
+            ("POST", f"/api/projects/{KEY}/mark", {"verdict": "pass"})):
+        code, err = js(method, path, body)
+        assert code == 409 and "Golden Master" in err["error"] and err.get("locked") is True, (path, code, err)
+    assert st.latest_number("films", KEY) == 2
+    js("POST", "/api/ui/lock", {"key": KEY, "locked": False})
+
+    # the lock object cannot be read (the bucket is unwell): nothing is saved, and the cards say "locked"
+    working = S.Store.working
+
+    def unreadable(self, name):
+        if name.startswith("renders/locks/"):
+            raise S.StoreError(500, "the bucket did not answer")
+        return working(self, name)
+    monkeypatch.setattr(S.Store, "working", unreadable)
+    code, err = js("PATCH", f"/api/projects/{KEY}", {"changes": [
+        {"target": "project", "field": "title", "value": "Y"}]})
+    assert code == 503 and "Could not check" in err["error"], (code, err)
+    saved = edit(js, film_of(js))  # a draft is not a version: it is kept
+    code, err = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": saved["draftGen"]})
+    assert code == 503 and "Could not check" in err["error"], (code, err)
+    assert js("GET", "/api/ui/archives")[1]["archives"][0]["locked"] is True
+    assert st.latest_number("films", KEY) == 2
+    monkeypatch.setattr(S.Store, "working", working)
+    code, out = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": saved["draftGen"]})
+    assert code == 200 and out["version"] == 3, out
+
+
 def test_sync_plans_then_saves_the_draft_as_the_folders_next_version(studio, bucket):
     s = studio()
     js = s["json"]

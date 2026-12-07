@@ -80,7 +80,7 @@ from .. import previews
 from .. import store as S
 from . import review as R
 from .bucket import BucketFolder, console_url, key_of, parse_key
-from .cloud_library import CloudLibrary, refuse_if_locked
+from .cloud_library import CloudLibrary, lock_guard, refuse_if_locked
 from .paperwing_ui import BadSave, PaperwingUI
 from .github import (
     RAW,
@@ -278,6 +278,7 @@ class HostedApp:
         self.gh = gh or GitHub(self.s.repo, self.s.branch, self.s.token)
         self.auth = Auth(self.s)
         self._store = store
+        self._guarded: S.Store | None = None
         self._store_lock = threading.Lock()
         self._takes: R.Takes | None = None
 
@@ -287,11 +288,15 @@ class HostedApp:
 
     @property
     def st(self) -> S.Store:
-        """The bucket's film store (STUDIO_STORE=gcs), opened on first use."""
+        """The bucket's film store (STUDIO_STORE=gcs), opened on first use. Every version the studio saves through it
+        first asks the Golden Master lock (cloud_library.lock_guard): a locked film, or one whose lock cannot be read,
+        refuses the save whichever page or API call made it."""
         with self._store_lock:
             if self._store is None:
                 self._store = S.open_store(log=lambda *a: None)
-            return self._store
+            if self._guarded is None:
+                self._guarded = S.guarded(self._store, lock_guard(self._store))
+            return self._guarded
 
     @property
     def takes(self) -> R.Takes:
@@ -982,6 +987,8 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._error(e.status if 400 <= e.status < 600 else 502, e.message)
         except KnobError as e:
             return self._error(400, str(e))
+        except S.Locked as e:  # a Golden Master (409), or its lock could not be read (503)
+            return self._error(e.status, e.message, locked=True if e.status == 409 else None)
         except G.StoreError as e:  # the bucket: Conflict 409, NotFound 404, a refusal 401/403, otherwise 502
             return self._error(e.status if e.status in (400, 401, 403, 404, 409) else 502, e.message)
         except (BrokenPipeError, ConnectionResetError):

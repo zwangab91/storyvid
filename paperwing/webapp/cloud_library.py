@@ -52,16 +52,42 @@ def lock_object(area: str, film: str) -> str:
 
 
 def is_locked(st: S.Store, area: str, film: str) -> bool:
-    try:
-        rec, _ = st.working(lock_object(area, film))
-    except StoreError:
-        return False
+    """Whether the film is locked as Golden Master. Raises StoreError when the lock cannot be read: whoever is about to
+    save must not take "could not tell" for "unlocked"."""
+    rec, _ = st.working(lock_object(area, film))
     return bool(rec and rec.get("state") == "locked")
 
 
+def _locked_message(area: str, film: str) -> str:
+    return f"{area}/{film} is locked as Golden Master: unlock it in Browse first."
+
+
 def refuse_if_locked(st: S.Store, area: str, film: str):
-    if is_locked(st, area, film):
-        raise BadSave(409, f"{area}/{film} is locked as Golden Master: unlock it in Browse first.", locked=True)
+    try:
+        locked = is_locked(st, area, film)
+    except StoreError as e:
+        raise BadSave(503, f"Could not check whether {area}/{film} is locked as Golden Master ({e.message}); nothing "
+                           "was saved. Try again in a minute.", locked=None)
+    if locked:
+        raise BadSave(409, _locked_message(area, film), locked=True)
+
+
+def lock_guard(st: S.Store):
+    """The hosted studio's store guard (store.Store.guard): every version the studio saves into a film, by whatever
+    path (Save Version, Sync, an edit, a clear, a take put back, a restore, a promotion, retakes cleared before a run),
+    is refused while the film is locked, and also when the lock cannot be read (fails closed). Runs in GitHub Actions
+    save with their own store, without it: the lock does not stop them."""
+    def guard(area: str, film: str):
+        if area != "films":
+            return
+        try:
+            locked = is_locked(st, area, film)
+        except StoreError as e:
+            raise S.Locked(f"Could not check whether {area}/{film} is locked as Golden Master ({e.message}); nothing "
+                           "was saved. Try again in a minute.", status=503)
+        if locked:
+            raise S.Locked(_locked_message(area, film))
+    return guard
 
 
 def current_stories(st: S.Store) -> dict:
@@ -106,6 +132,12 @@ class CloudLibrary:
         return f
 
     # ------------------------------------------------------------------ Browse
+    def _locked_for_card(self, area: str, film: str) -> bool:
+        try:
+            return is_locked(self.st, area, film)
+        except StoreError:  # shown as locked: every save into it is refused until the lock can be read
+            return True
+
     def card(self, f: BucketFolder, p: dict) -> dict:
         scenes = p.get("scenes") or []
         chars = p.get("characters") or []
@@ -123,7 +155,7 @@ class CloudLibrary:
                 "voicesReady": sum(1 for s in scenes if s.get("narrationAudio")),
                 "characterCount": len(chars),
                 "characterSheetsReady": sum(1 for c in chars if c.get("referenceSheetImage")),
-                "locked": is_locked(self.st, f.area, f.film), "updatedAt": _ms(f.rec.get("saved")),
+                "locked": self._locked_for_card(f.area, f.film), "updatedAt": _ms(f.rec.get("saved")),
                 "version": f.version, "projectId": p.get("id")}
 
     def archives(self, role, story: str | None = None) -> dict:
@@ -305,7 +337,7 @@ class CloudLibrary:
             if tf is not None:
                 notes.append(f"films/{target} is another film of this story: this becomes its version "
                              f"{tf.version + 1}, and its versions so far stay in its history.")
-        locked = is_locked(self.st, "films", target)
+        locked = self._locked_for_card("films", target)
         exists = same or tf is not None
         return {"key": src.key, "target": target, "archiveKey": f"films/{target}", "series": "films",
                 "project": target, "folderDisplayPath": f"Cloud Storage / Paperwing / films / {target}",

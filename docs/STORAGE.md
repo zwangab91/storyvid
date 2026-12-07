@@ -44,7 +44,7 @@ renders/previews/<sha16>/       a rendered film's small copy and storyboard for 
 renders/experiments/<run-id>/   the same for experiments; deleted after 30 days
 renders/drafts/films/<film-id>.json        the studio's unsaved changes to a film (its draft), replaced as you edit
 renders/checkpoints/<area>/<id>.json      a running run's progress, until its end saves it as one version
-renders/locks/films/<film-id>.json         Lock as Golden Master (the studio's Sync, Restore and Promote refuse it)
+renders/locks/films/<film-id>.json         Lock as Golden Master (every version the studio would save is refused)
 renders/current/films.json                 which film each story opens as, after a Sync to a new folder or a Load
 ```
 

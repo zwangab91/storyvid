@@ -693,9 +693,12 @@ them.
     Console folder); **History** (`GET /api/ui/takes`): Drive's `_history/` takes are each scene's keyframes and clips
     from earlier versions that the film no longer uses, newest first, with View (a signed link) and **Restore**
     (`POST /api/ui/restore`: a new version with that take back in its scene); **Lock as Golden Master**
-    (`POST /api/ui/lock`, kept in `renders/locks/films/<film>.json`): Sync, Save Version, Restore and Promote into the
-    film answer 409 until it is unlocked (pipeline runs still save versions); **Load** (`POST /api/ui/load`): the story
-    opens as that film.
+    (`POST /api/ui/lock`, kept in `renders/locks/films/<film>.json`): every version the studio would save into the
+    film answers 409 until it is unlocked. The store asks the lock itself (`Store.guard`, set by the hosted app to
+    `cloud_library.lock_guard`), so Sync, Save Version, Restore, Promote, a take put back, the older API's edit
+    (`PATCH`), clear, restore and verdict, and the retakes cleared before a studio run are all refused; if the lock
+    cannot be read the save is refused too (503, nothing saved) and Browse shows the film as locked. Pipeline runs save
+    with their own store and still save versions; **Load** (`POST /api/ui/load`): the story opens as that film.
   - **Sign-in** (`overrides/googleAuth.ts`): signed in with the studio password, the panel and Library show as
     connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
     the password page.

@@ -62,6 +62,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import copy
 import hashlib
 import json
 import os
@@ -88,6 +89,13 @@ CHECKPOINTS = "renders/checkpoints"
 class Conflict(StoreError):
     def __init__(self, message: str):
         super().__init__(409, message)
+
+
+class Locked(StoreError):
+    """A save the store's guard refused (the studio's Golden Master lock; 503: the lock could not be read)."""
+
+    def __init__(self, message: str, status: int = 409):
+        super().__init__(status, message)
 
 
 def same_content(a: dict, b: dict) -> bool:
@@ -298,9 +306,13 @@ def run_context() -> dict:
 
 # ---------------------------------------------------------------------------------------------- the store
 class Store:
-    def __init__(self, bucket: Bucket, log=print):
+    def __init__(self, bucket: Bucket, log=print, guard=None):
         self.b = bucket
         self.log = log
+        # guard(area, film): asked before every version is saved, whoever saves it (an edit, Save Version, a restore,
+        # a promotion, a take put back); raises Locked to refuse. The hosted studio sets it to the Golden Master lock
+        # (webapp/cloud_library.lock_guard); runs save without one.
+        self.guard = guard
         self._records: dict[str, dict] = {}  # version object -> record (versions never change)
         self._sha: dict[tuple, str] = {}
         self._lock = threading.Lock()
@@ -507,6 +519,8 @@ class Store:
         """Write `rec` as version base_version + 1. exact: that number or nothing (Conflict), for an edit made on what
         the editor saw; otherwise the record goes on top of whatever is latest (a run's own state). -> the number."""
         check_id(area, film)
+        if self.guard is not None:
+            self.guard(area, film)
         n = base_version + 1
         save_id = uuid.uuid4().hex  # in the version's metadata: a retried upload whose first try landed finds it
         for _ in range(8):
@@ -891,6 +905,13 @@ class Store:
 
 def open_store(log=print, **kw) -> Store:
     return Store(open_bucket(**kw), log=log)
+
+
+def guarded(st: Store, guard) -> Store:
+    """The same store (bucket and caches shared) with `guard` asked before every version it saves."""
+    g = copy.copy(st)
+    g.guard = guard
+    return g
 
 
 class _StudioLinks:
