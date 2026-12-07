@@ -7,7 +7,7 @@
 //   2. A few screens are patched: Paperwing's own Drive panel, Drive Library and Sync dialog stay as they are, with
 //      "Google Cloud" for "Google Drive" and words that say what the bucket does; the Library is one list of every
 //      story, and opening a story goes to its versions page (overrides/VersionsPage.tsx) first; a banner over the
-//      pipeline says when what is on screen is read-only.
+//      pipeline says when what is on screen is read-only (and changes to it are not made) or a change was not saved.
 //      Each patch must match exactly once (or the stated number of times), so an upstream change that moves the text
 //      stops the build instead of shipping something half-patched.
 // The site is private (middleware.ts): Paperwing's pilots, the caterpillar included, and its prompts stay in it.
@@ -90,16 +90,19 @@ const PATCHES: Record<string, Patch[]> = {
       replace: '',
     },
   ],
-  // The versions page between the Library and the pipeline, the banner over the pipeline, and the Storage panel's
-  // Versions button and #versions=<key> addresses (overrides/VersionsPage.tsx, overrides/nav.ts).
+  // The versions page between the Library and the pipeline, the banner over the pipeline, and #versions=<key>
+  // addresses (overrides/VersionsPage.tsx, overrides/nav.ts).
   'src/App.tsx': [
     {
       find: "import { createInitialPilotProjects } from './data/pilotStories';",
       replace:
         "import { createInitialPilotProjects } from './data/pilotStories';\n" +
+        "import { freshLinks, relink, useFreshStories } from '../../overrides/pilotStories';\n" +
         "import { VersionBanner, VersionsPage, loadVersion, setHashKey, useStoryvidNav } from '../../overrides/VersionsPage';\n" +
-        "import { cloudHasUnsyncedEdits, setBrowseStory } from '../../overrides/cloudArchive';\n" +
-        "import { discardDraft, getSaveState, useSaveStates, type StoryvidProject } from '../../overrides/projectStorage';",
+        "import { cloudHasUnsyncedEdits, cloudRailState, setBrowseStory } from '../../overrides/cloudArchive';\n" +
+        'import {\n  adoptProject,\n  blockReadOnlyEdit,\n  discardDraft,\n  getSaveState,\n  hasUnsavedWork,\n  isQuiet,\n' +
+        '  isVisit,\n  onStorageChange,\n  restoreHome,\n  useSaveStates,\n  type StoryvidProject,\n' +
+        "} from '../../overrides/projectStorage';",
     },
     {
       find: "  const [activeView, setActiveView] = useState<'gallery' | 'workspace'>('gallery');",
@@ -109,8 +112,37 @@ const PATCHES: Record<string, Patch[]> = {
         '  useSaveStates(); // the Google Cloud panel follows each story\'s draft (Unsynced edits)',
     },
     {
+      // A saved version, an experiment, or any story for a visitor with the view password is read-only: a change to it
+      // is not made (so the screens' inputs stay as they are), and the banner says why (overrides/projectStorage.ts).
+      find:
+        '  const updateProjectById = (\n    projectId: string,\n    updater: (prev: StoryProject) => StoryProject\n  ) => {\n' +
+        '    setProjects((prevList) =>\n      prevList.map((proj) => {\n        if (proj.id !== projectId) return proj;\n' +
+        '        const updated = updater(proj);\n',
+      replace:
+        '  const updateProjectById = (\n    projectId: string,\n    updater: (prev: StoryProject) => StoryProject\n  ) => {\n' +
+        '    setProjects((prevList) =>\n      prevList.map((proj) => {\n        if (proj.id !== projectId) return proj;\n' +
+        '        const updated = updater(proj);\n' +
+        '        if (blockReadOnlyEdit(proj, updated)) return proj;\n',
+    },
+    {
       find: '  return (\n    <div className="min-h-screen bg-[#FAFAF8] text-[#18181B] flex flex-col">',
-      replace: `  const showVersionsPage = (projectId: string) => {
+      replace: `  // The Library and the versions page show each story as its film (its draft, or its latest version), also while an
+  // older version or an experiment is on screen under the story's id (a visit: overrides/projectStorage.ts isVisit).
+  // Going back to the Library or to the versions page puts the film back on screen (backHome).
+  const homesRef = useRef<Record<string, StoryProject>>({});
+  for (const p of projects) if (!isVisit(p)) homesRef.current[p.id] = p;
+  const library = projects.map((p) => (isVisit(p) ? (homesRef.current[p.id] ?? p) : p));
+  const backHome = (projectId?: string) => {
+    for (const p of projectsRef.current) {
+      if ((projectId && p.id !== projectId) || !isVisit(p)) continue;
+      const home = homesRef.current[p.id];
+      if (!home) continue;
+      if (!restoreHome(p.id)) adoptProject(home as StoryvidProject);
+      setProjects((prev) => prev.map((x) => (x.id === home.id && isVisit(x) ? home : x)));
+    }
+  };
+  const showVersionsPage = (projectId: string) => {
+    backHome(projectId);
     setVersionsFor(projectId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -121,8 +153,32 @@ const PATCHES: Record<string, Patch[]> = {
   const replaceProject = (loaded: StoryProject) => {
     setProjects((prev) => prev.map((p) => (p.id === loaded.id ? loaded : p)));
   };
-  // The rail's "Discard unsynced edits" (where Paperwing has "Reset pilot template"): drop the film's draft, or a
-  // destination folder other than the film's own, and show the film as its latest version.
+  // A story's first change makes it a film (projectStorage.ts): from then on the screens show it as that film.
+  useEffect(
+    () =>
+      onStorageChange((id, patch) => {
+        const home = homesRef.current[id];
+        if (home) homesRef.current[id] = { ...home, ...patch };
+        setProjects((prev) => prev.map((p) => (p.id === id && !isVisit(p) ? { ...p, ...patch } : p)));
+      }),
+    []
+  );
+  // Signed links last 6 to 12 hours: a few hours on, the stories are fetched again (overrides/pilotStories.ts). A
+  // story with nothing waiting to be saved is taken whole; elsewhere only the links change, so no change is lost.
+  useFreshStories((fresh) => {
+    const links = freshLinks(fresh);
+    const take = new Map<string, StoryProject>();
+    for (const f of fresh) {
+      const cur = projectsRef.current.find((p) => p.id === f.id);
+      if (cur && !isVisit(cur) && isQuiet(f.id)) take.set(f.id, f);
+    }
+    for (const id of Object.keys(homesRef.current)) homesRef.current[id] = take.get(id) ?? relink(homesRef.current[id], links);
+    for (const f of take.values()) adoptProject(f as StoryvidProject);
+    setProjects((prev) => prev.map((p) => (take.has(p.id) && !isVisit(p) ? take.get(p.id)! : relink(p, links))));
+  });
+  // The rail's "Discard unsynced edits" (where Paperwing has "Reset pilot template"): drop the film's draft (and a
+  // change that was not kept), or a destination folder other than the film's own, and show the film as its latest
+  // version.
   const handleDiscardCloudEdits = async (projectId: string) => {
     const p = projectsRef.current.find((x) => x.id === projectId) as StoryvidProject | undefined;
     const s = p?.storyvidStorage;
@@ -130,15 +186,16 @@ const PATCHES: Record<string, Patch[]> = {
     const key = live?.key ?? s?.key;
     if (!p || !key) return;
     const draft = Boolean(live?.draft ?? s?.draft);
+    const notKept = live?.status === 'error' || hasUnsavedWork(projectId);
     const film = key.replace(/^exp~/, '');
     const ok = window.confirm(
-      draft
+      draft || notKept
         ? \`Discard the unsynced edits? \${film} stays as version \${live?.latest ?? s?.latest}.\`
         : \`Set the destination folder back to \${film}?\`
     );
     if (!ok) return;
     try {
-      if (draft) await discardDraft(projectId);
+      if (draft || notKept) await discardDraft(projectId);
       replaceProject(await loadVersion(key, null, projectId));
       setDriveSyncByProject((prev) => {
         const next = { ...prev };
@@ -152,18 +209,20 @@ const PATCHES: Record<string, Patch[]> = {
       }));
     }
   };
-  useStoryvidNav(projects, showVersionsPage);
-  const versionsProject = versionsFor ? projects.find((p) => p.id === versionsFor) : undefined;
+  useStoryvidNav(library, showVersionsPage);
+  const versionsProject = versionsFor ? library.find((p) => p.id === versionsFor) : undefined;
 
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-[#18181B] flex flex-col">`,
     },
     { find: '        activeView={activeView}\n', replace: "        activeView={versionsProject ? 'gallery' : activeView}\n" },
     {
+      // the Library shows each film, not a version or experiment that was on screen; a tab of the top bar opens the
+      // story whose versions page is showing
       find: "        onSelectGallery={() => setActiveView('gallery')}\n        onSelectStage={(stage) => {\n",
       replace:
-        "        onSelectGallery={() => {\n          closeVersionsPage();\n          setActiveView('gallery');\n        }}\n" +
-        '        onSelectStage={(stage) => {\n          closeVersionsPage();\n',
+        "        onSelectGallery={() => {\n          closeVersionsPage();\n          backHome();\n          setActiveView('gallery');\n        }}\n" +
+        '        onSelectStage={(stage) => {\n          if (versionsFor) setActiveProjectId(versionsFor);\n          closeVersionsPage();\n',
     },
     {
       find: "      {activeView === 'gallery' ? (\n        <PilotGallery",
@@ -173,6 +232,7 @@ const PATCHES: Record<string, Patch[]> = {
           onReplace={replaceProject}
           onBack={() => {
             closeVersionsPage();
+            backHome();
             setActiveView('gallery');
           }}
           onOpen={(loaded, stage) => {
@@ -184,9 +244,15 @@ const PATCHES: Record<string, Patch[]> = {
       ) : activeView === 'gallery' ? (
         <PilotGallery`,
     },
+    { find: '        <PilotGallery\n          projects={projects}\n', replace: '        <PilotGallery\n          projects={library}\n' },
     {
       find: "          onOpenProject={(id) => handleOpenProject(id, 'story')}\n",
       replace: "          onOpenProject={(id) => showVersionsPage(id)}\n          onOpenActive={(id) => handleOpenProject(id, 'story')}\n",
+    },
+    // a change the studio did not keep shows in the panel's status line (overrides/cloudArchive.ts)
+    {
+      find: '            driveSyncState={driveSyncByProject[activeProject.id]}\n',
+      replace: '            driveSyncState={cloudRailState(activeProject, driveSyncByProject[activeProject.id])}\n',
     },
     {
       find: "            {activeStage === 'auto' && (",
@@ -370,9 +436,52 @@ const PATCHES: Record<string, Patch[]> = {
       find: '<span className="text-xs font-medium text-[#57534E]">Google Drive</span>',
       replace: '<span className="text-xs font-medium text-[#57534E]">Google Cloud</span>',
     },
+    // A read-only version, experiment or latest-with-a-draft on screen: Sync would save something else (the draft, or
+    // the latest version), so Sync and the folder editor are off, with why (overrides/cloudArchive.ts).
+    {
+      find: "import { GoogleSignInButton } from './GoogleSignInButton';",
+      replace:
+        "import { GoogleSignInButton } from './GoogleSignInButton';\n" +
+        "import { cloudReadOnlyHint, cloudSyncedLabel } from '../../../overrides/cloudArchive';",
+    },
+    {
+      find: '  const lastDriveSyncAt = driveSyncState?.lastSyncedAt || archiveRef.lastSyncedAt;\n',
+      replace:
+        '  const lastDriveSyncAt = driveSyncState?.lastSyncedAt || archiveRef.lastSyncedAt;\n' +
+        '  const readOnlyHint = cloudReadOnlyHint(activeProject);\n' +
+        '  const syncedLabel = cloudSyncedLabel(activeProject, lastDriveSyncAt);\n',
+    },
+    {
+      find: '            type="button"\n            disabled={isDriveBusy}\n            onClick={() => setIsEditingFolder(true)}\n',
+      replace: '            type="button"\n            disabled={isDriveBusy || Boolean(readOnlyHint)}\n            onClick={() => setIsEditingFolder(true)}\n',
+    },
     {
       find: 'title="Edit Google Drive destination folder for this story"',
-      replace: 'title="Edit the Google Cloud folder for this story: a new Story Folder name saves a copy there as a new film"',
+      replace:
+        "title={readOnlyHint ?? 'Edit the Google Cloud folder for this story: a new Story Folder name saves a copy there as a new film'}",
+    },
+    {
+      find: '                type="button"\n                disabled={isDriveBusy}\n                onClick={() => onSyncToDrive?.()}\n',
+      replace: '                type="button"\n                disabled={isDriveBusy || Boolean(readOnlyHint)}\n                onClick={() => onSyncToDrive?.()}\n',
+    },
+    {
+      find: '            {isDriveBusy && driveSyncState?.progressText && (\n',
+      replace:
+        '            {readOnlyHint && !isDriveBusy && (\n' +
+        '              <p className="text-[11px] text-[#57534E] leading-snug">{readOnlyHint}</p>\n' +
+        '            )}\n\n' +
+        '            {isDriveBusy && driveSyncState?.progressText && (\n',
+    },
+    // The status line's time is when the version on screen was saved (by Sync, Save Version, a run or a restore): it
+    // names the version, with the date when it is not today.
+    {
+      find:
+        '                  <span className="text-[#2B7A4B] truncate">\n' +
+        '                    {driveSyncState?.message ||\n' +
+        "                      (lastDriveSyncAt ? `Synced · ${formatSyncTime(lastDriveSyncAt)}` : 'Synced')}\n",
+      replace:
+        '                  <span className="text-[#2B7A4B] truncate" title={driveSyncState?.message || syncedLabel.title}>\n' +
+        '                    {driveSyncState?.message || syncedLabel.text}\n',
     },
     { find: 'My Drive / Paperwing Studio /', replace: 'Cloud Storage / Paperwing /', times: 2 },
     {
@@ -388,7 +497,7 @@ const PATCHES: Record<string, Patch[]> = {
     {
       find: 'title="Unchanged files are skipped by SHA-256 hash. Whenever an existing keyframe, clip, voice track, render, or manuscript is updated in the same folder, its prior take is copied into a sibling _history/ folder in Drive first (accumulating v001, v002, ...)."',
       replace:
-        'title="Unchanged files are skipped by SHA-256 hash. Sync makes the folder\'s next version in Google Cloud; every earlier version, with each scene\'s earlier keyframes and clips, stays in History."',
+        'title={readOnlyHint ?? "Unchanged files are skipped by SHA-256 hash. Sync makes the folder\'s next version in Google Cloud; every earlier version, with each scene\'s earlier keyframes and clips, stays in History."}',
     },
     {
       find: 'title="Browse Google Drive library: load saved projects, open folders, inspect/restore _history/, or lock Golden Masters"',
@@ -501,8 +610,19 @@ const PATCHES: Record<string, Patch[]> = {
     },
     {
       find: 'and stage `.mp4` or `.webm` masters for Google Drive Sync.',
-      replace: 'and render `.mp4` or `.webm` masters in your browser to download, or download the film the pipeline rendered.',
+      replace: 'and render a `.webm` master in your browser to download, or download the film the pipeline rendered.',
     },
+    // .mp4 records the film and then hands the recording to Paperwing's own server to convert (/api/export/mp4/*,
+    // cinemaEngine.ts), which the hosted site does not have: it would fail after the whole recording. .webm is the
+    // default and .mp4 is off, with why.
+    { find: "useState<'mp4' | 'webm'>('mp4')", replace: "useState<'mp4' | 'webm'>('webm')" },
+    {
+      find: '                key={fmt}\n                type="button"\n                disabled={isExporting}\n',
+      replace:
+        '                key={fmt}\n                type="button"\n                disabled={isExporting || fmt === \'mp4\'}\n' +
+        "                title={fmt === 'mp4' ? \"Not on this site: .mp4 needs Paperwing's own server to convert the recording. Render .webm here, or download the pipeline's .mp4 film above.\" : undefined}\n",
+    },
+    { find: 'cursor-pointer disabled:opacity-55 ${', replace: 'cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${' },
     { find: 'Stage Film for Drive (.{exportFormat})', replace: 'Render Film (.{exportFormat})' },
     { find: 'Cancel Staging ({exportPercent}%)', replace: 'Cancel Render ({exportPercent}%)' },
     { find: 'setExportLabel(`Staging ${fileName} for Google Drive sync (06_renders/)...`);', replace: 'setExportLabel(`Finishing ${fileName}...`);' },

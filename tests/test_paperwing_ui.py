@@ -209,6 +209,37 @@ def test_the_first_save_of_a_pilot_without_a_film_creates_the_film(studio, bucke
     assert ps[0]["storyvidStorage"]["draft"] and ps[0]["scenes"][0]["narrationText"] == "A little egg on a leaf."
 
 
+def test_a_pilot_without_a_film_names_the_film_its_first_change_creates(studio, bucket):
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    cat = stories(js)[0]
+    # the Google Cloud panel's destination is the film the first save creates, never synced; the pilot's own
+    # archiveRef (none) is what a save puts back
+    assert cat["storyvidStorage"]["where"] == "template"
+    assert cat["archiveRef"] == {"series": "films", "project": "pw_very_hungry_caterpillar", "autoSave": False}
+    assert "archiveRef" in cat["storyvidStorage"] and cat["storyvidStorage"]["archiveRef"] is None
+    cat["scenes"][0]["narrationText"] = "A little egg on a leaf."
+    code, body = js("POST", "/api/ui/save", {"key": None, "base": 0, "project": cat, "session": "t"})
+    assert code == 200 and body["created"] and body["key"] == cat["archiveRef"]["project"], body
+    assert "archive" not in body["what"].lower()  # the panel's box is not a change to the story
+    d = json.loads(bucket["st"].working(bucket["st"].draft_object("films", body["key"]))[0]["records"]["project.json"])
+    assert "archiveRef" not in d
+    ps = stories(js)
+    assert ps[0]["archiveRef"]["project"] == body["key"] and ps[0]["archiveRef"]["lastSyncedAt"]
+    assert ps[0]["storyvidStorage"]["syncedBy"] == "studio"  # the version the draft started from, saved here
+
+
+def test_the_panel_says_who_saved_the_version_on_screen(studio, bucket):
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    film = stories(js)[-1]
+    rec = bucket["st"].record("films", KEY)
+    assert film["storyvidStorage"]["syncedBy"] == rec.get("by")
+    assert film["archiveRef"]["lastSyncedAt"]
+
+
 def test_versions_show_branches_experiments_from_experiments_and_promotions(studio, bucket):
     s = studio()
     js = s["json"]

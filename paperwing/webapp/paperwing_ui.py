@@ -173,17 +173,21 @@ class PaperwingUI:
         out = self.links(f, p)
         out["storyvidFolder"] = f.key if f else None
         out["storyvidStorage"] = self.storage(f, p, role, latest, **draft)
-        if f is not None:
-            # Drive is off here (the panel is over the bucket), so the film's own archiveRef (its AI Studio Drive
-            # folder) is kept aside and goes back on save.
-            out["storyvidStorage"]["archiveRef"] = p.get("archiveRef")
-            # The Google Cloud panel's destination box (Paperwing's Drive panel): Cloud Storage / Paperwing /
-            # <area> / <film>, synced when its version was saved. Never saved into the film (save() puts the
-            # film's own archiveRef back).
-            synced = f.rec.get("saved") if draft.get("draft") is None else (
-                self.app.st.record(f.area, f.film, f.version) or {}).get("saved")
-            out["archiveRef"] = {"series": f.area, "project": f.film, "autoSave": False,
-                                 "lastSyncedAt": int((_epoch(synced) or 0) * 1000) or None}
+        # Drive is off here (the panel is over the bucket), so the film's own archiveRef (its AI Studio Drive folder)
+        # is kept aside and goes back on save.
+        out["storyvidStorage"]["archiveRef"] = p.get("archiveRef")
+        if f is None:
+            # A pilot with no film yet: the panel names the film its first change creates (film_id_for, as _create
+            # names it), never synced.
+            out["archiveRef"] = {"series": "films", "project": film_id_for(p), "autoSave": False}
+            return out
+        # The Google Cloud panel's destination box (Paperwing's Drive panel): Cloud Storage / Paperwing / <area> /
+        # <film>, synced when its version (for a draft: the version it started from) was saved, and by whom. Never
+        # saved into the film (save() puts the film's own archiveRef back).
+        rec = f.rec if draft.get("draft") is None else (self.app.st.record(f.area, f.film, f.version) or {})
+        out["storyvidStorage"]["syncedBy"] = rec.get("by")
+        out["archiveRef"] = {"series": f.area, "project": f.film, "autoSave": False,
+                             "lastSyncedAt": int((_epoch(rec.get("saved")) or 0) * 1000) or None}
         return out
 
     def draft_of(self, f: BucketFolder) -> tuple[dict | None, str]:
