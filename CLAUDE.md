@@ -55,9 +55,11 @@ as it lands, and a version at the end; the branch keeps only older outputs and t
 above (`STUDIO_READ_TOKEN` reaches the studio as a network secret of this environment), or in the hosted studio.
 
 A Paperwing manifest has `budget_usd` and `minutes`; a run that hits either saves what it has, and running the same
-manifest again continues from `project.json` without paying twice. The workflow renders the film when every beat has
-a clip (even after a budget or time stop); if that fails, the run is marked failed after saving everything: export
-locally with the command above.
+manifest again continues from `project.json` without paying twice. An optional `"parallel": N` (1–8; the
+`PAPERWING_PARALLEL` env var overrides it) overlaps independent paid steps (later sheets together, each clip as soon as
+its keyframe lands, cues alongside) with the same requests; absent, a run is Paperwing's one call at a time. The
+workflow renders the film when every beat has a clip (even after a budget or time stop); if that fails, the run is
+marked failed after saving everything: export locally with the command above.
 
 ## Rules
 

@@ -246,9 +246,11 @@ def contact_sheet(out_dir: str, ids: list[str], path: str, tw: int = 420):
 
 
 def run(manifest_path: str, out_dir: str, max_images: int = 12, dry_run: bool = False,
-        api_key: str | None = None, post=None, log=print) -> dict:
+        api_key: str | None = None, post=None, log=print, parallel: int | None = None) -> dict:
     with open(manifest_path, encoding="utf-8") as f:
         kind = json.load(f).get("kind")
+    if parallel is not None and kind != "paperwing":
+        raise AssetError("--parallel is for Paperwing manifests (\"kind\": \"paperwing\") only")
     if kind == "audio":  # narration and music: same workflow, own module
         from . import soundtrack
         try:
@@ -264,7 +266,7 @@ def run(manifest_path: str, out_dir: str, max_images: int = 12, dry_run: bool = 
     if kind == "paperwing":  # Paperwing Studio's own pipeline, ported to Python (paperwing/)
         from paperwing import manifest as pw
         try:
-            return pw.run(manifest_path, out_dir, dry_run, api_key, log=log)
+            return pw.run(manifest_path, out_dir, dry_run, api_key, log=log, parallel=parallel)
         except pw.ManifestError as e:
             raise AssetError(str(e)) from e
     m = load_manifest(manifest_path)
@@ -335,10 +337,13 @@ def main(argv=None):
     ap.add_argument("--out", help="output folder (default: generated/<manifest name>)")
     ap.add_argument("--max-images", type=int, default=12, help="refuse to run if more new images are needed")
     ap.add_argument("--dry-run", action="store_true", help="print the plan and estimated cost only")
+    ap.add_argument("--parallel", type=int, metavar="N",
+                    help="Paperwing manifests: up to N (1-8) paid steps at once, overriding PAPERWING_PARALLEL and the "
+                         "manifest's \"parallel\" (default: one at a time, as Paperwing)")
     a = ap.parse_args(argv)
     out = a.out or os.path.join("generated", os.path.splitext(os.path.basename(a.manifest))[0])
     try:
-        r = run(a.manifest, out, a.max_images, a.dry_run)
+        r = run(a.manifest, out, a.max_images, a.dry_run, parallel=a.parallel)
     except AssetError as e:
         print(f"[assets] error: {e}", file=sys.stderr)
         sys.exit(1)

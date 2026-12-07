@@ -31,6 +31,12 @@ python -m paperwing export out/jingwei --locale en                       # -> ma
 Calls are made once, as Paperwing makes them (no retries; running again is the retry). `run --retries N` opts in to
 retrying failed calls; that is a deviation, and the workflow never uses it.
 
+Paperwing makes one call at a time. `run --parallel N` (1–8), or a manifest's `"parallel": N` (`PAPERWING_PARALLEL`
+overrides it), opts in to running up to N independent paid steps at once. The cast sheets after the first are drawn
+together, each beat's clip starts as soon as its keyframe is drawn, and the mood cues are composed alongside. The
+requests are the same, only sent sooner, and the budget check counts the calls in flight. It is a deviation, off by
+default (ARCHITECTURE.md §8, "Deliberate deviations").
+
 In GitHub Actions, run "Generate assets" with a manifest from `runs/` (`"kind": "paperwing"`). Tests:
 `python -m pytest tests/test_paperwing.py` (offline, against a stand-in for the Gemini API in `tests/paperwing_fake.py`).
 
