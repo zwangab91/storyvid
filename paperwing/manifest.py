@@ -40,10 +40,12 @@ import time
 import math
 
 from .genai import Client, Ledger, StopRun
-from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
-from .measure import estimate_speech_seconds
-from .studio import MODES, STAGES, Studio, custom_project, is_placeholder_custom_storyboard, now_ms, pilot_project, \
-    run as run_studio
+from .locales import LOCALES, get_project_audio_locale, is_locale_recorded, switch_project_audio_locale
+from .measure import compute_target_video_duration_sec, estimate_speech_seconds
+from .moods import MUSIC_MOOD_ORDER, get_active_project_moods, get_mood_cue_track
+from .studio import MODES, STAGES, Studio, custom_project, is_placeholder_custom_storyboard, is_scene_video_fresh, \
+    is_scene_voice_fresh, now_ms, pilot_project, run as run_studio
+from .webapp.jobs import CLIP_USD_PER_SEC, CUE_USD, IMAGE_USD, STORYBOARD_USD, VOICE_SESSION_USD
 
 
 class ManifestError(Exception):
@@ -162,22 +164,80 @@ DUB_CHAPTER_USD = 0.11  # one One-Take chapter: a TTS take (~$0.01 seen) and its
                        # for pickups; no image or video calls
 
 
-def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()) -> dict:
+CLIP_SEC = 11  # an Omni clip's length when its beat is not known yet: the r3 films' clips ran 9-12 s on average, most
+              # of them 10-14 s (each is ceil(voice + 0.9 s)), not the 6-10 s the Director aims at
+
+
+def new_beats(speech_sec: float) -> int:
+    """How many beats the Director makes of a manuscript this long ("5 to 8 ... or more beats if the source manuscript
+    is long"): every r3 rebuild came back with 7 or 8, from 48-67 s of speech (the pilots) and 131 s (the Tortoise,
+    retold in 58 s). Past that, about one beat per 22 s of manuscript, as the Tortoise was condensed."""
+    return 7 if speech_sec <= 7 * CLIP_SEC else max(8, round(speech_sec / (2 * CLIP_SEC)))
+
+
+def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = (), stages=None) -> dict:
+    """What a run of these stages (None: all) would pay for, at list prices: only what Auto Produce will make, i.e.
+    what is missing or out of date (everything, in a fresh rebuild), not the film already made. A storyboard the run
+    makes (a fresh rebuild, or a story without one) is priced as new_beats() beats of CLIP_SEC; a known beat's clip at
+    its own target length (ceil(voice + 0.9 s) once voiced)."""
+    stages = tuple(stages or STAGES)
     lang = project["language"]
-    storyboard = mode == "fresh-rebuild" or not project.get("isPilot")
-    if not storyboard:
-        secs = [estimate_speech_seconds(s["narrationText"], lang) for s in project["scenes"]]
-    else:  # the Director aims at 5–8 beats of 6–10 s (more for a long manuscript)
-        total = estimate_speech_seconds(project["sourceText"], lang)
-        secs = [8.0] * max(5, round(total / 8.0))
-    video = sum(min(15, s + 1) for s in secs)
-    images = len(secs) + len(project.get("characters") or []) + (3 if storyboard else 0)
-    usd = video * 12.0 * 5792 / 1e6 + images * 0.045 + 0.6 + 0.12
-    # a dub is one One-Take session per locale: chapters of <= 6 beats / ~55 s, TTS + alignment only
-    chapters = max(math.ceil(len(secs) / 6), math.ceil(sum(secs) / 55), 1)
-    dub_usd = len(dub) * chapters * DUB_CHAPTER_USD
-    return {"beats": len(secs), "video_seconds": round(video), "images": images, "dub_usd": round(dub_usd, 2),
-            "usd": round(usd + dub_usd, 2)}
+    fresh = mode == "fresh-rebuild"
+    storyboard = "storyboard" in stages and (fresh or needs_storyboard(project))
+    if storyboard:  # every asset is new: the Director's beats are not known yet
+        n = new_beats(estimate_speech_seconds(project.get("sourceText") or "", lang))
+        secs = [CLIP_SEC] * n
+        voices = "voices" in stages
+        sheets = len(project.get("characters") or []) + 3 if "sheets" in stages else 0
+        keyframes = n if "keyframes" in stages else 0
+        video = n * CLIP_SEC if "videos" in stages else 0
+        cues = len(MUSIC_MOOD_ORDER) if "music" in stages else 0
+    else:  # Auto Produce's own targets (studio.run): what is missing or stale, everything in a fresh pass
+        scenes = project.get("scenes") or []
+        secs = [estimate_speech_seconds(s.get("narrationText") or "", lang) for s in scenes]
+        active = [s for s in scenes if (s.get("narrationText") or "").strip()]
+        voices = "voices" in stages and bool(active) and (fresh or not all(is_scene_voice_fresh(project, s)
+                                                                           for s in active))
+        chars = project.get("characters") or []
+        sheets = 0
+        if "sheets" in stages:
+            sheets = (len(chars) if fresh else sum(1 for c in chars if not c.get("referenceSheetImage"))) if chars \
+                else int(fresh or not project.get("referenceSheetImage"))
+        keyframes = 0
+        if "keyframes" in stages:
+            keyframes = len(scenes) if fresh else sum(1 for s in scenes if not s.get("keyframeImage"))
+        video = 0
+        if "videos" in stages:  # beats with a keyframe, or that get one in this run
+            drawn = [s for s in scenes if s.get("keyframeImage") or "keyframes" in stages]
+            video = sum(compute_target_video_duration_sec(s, "auto", lang) for s in drawn
+                        if fresh or not is_scene_video_fresh(s))
+        cues = 0
+        if "music" in stages:
+            moods = get_active_project_moods(project) if scenes else []
+            cues = len(moods) if fresh else sum(1 for m in moods if not get_mood_cue_track(project, m).get("audio"))
+    images = sheets + keyframes
+    usd = (STORYBOARD_USD if storyboard else 0) + (VOICE_SESSION_USD if voices else 0) + images * IMAGE_USD \
+        + video * CLIP_USD_PER_SEC + cues * CUE_USD
+    # a dub is one One-Take session per locale (chapters of <= 6 beats / ~55 s, TTS + alignment only), recorded after
+    # the clips and only when not every beat of that locale has a take yet
+    dub_usd = 0.0
+    if "videos" in stages:
+        locales = [d.get("locale") if isinstance(d, dict) else d for d in dub]
+        todo = [loc for loc in locales if storyboard or not _dub_recorded(project, loc)]
+        chapters = max(math.ceil(len(secs) / 6), math.ceil(sum(secs) / 55), 1)
+        dub_usd = len(todo) * chapters * DUB_CHAPTER_USD
+    return {"beats": len(secs), "storyboard": storyboard, "video_seconds": round(video), "images": images, "cues": cues,
+            "dub_usd": round(dub_usd, 2), "usd": round(usd + dub_usd, 2)}
+
+
+def _dub_recorded(project: dict, locale: str) -> bool:
+    """Every beat of this locale already has a take of its line (Studio.dub then records nothing)."""
+    if not project.get("scenes"):
+        return False
+    try:
+        return is_locale_recorded(switch_project_audio_locale(project, locale))
+    except (KeyError, TypeError):
+        return False
 
 
 def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | None = None, log=print) -> dict:
@@ -191,14 +251,15 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
                             f"to work on: run the storyboard stage first (the studio's Make pictures)")
     mode = run_mode(m, project, stages)
-    est = estimate(project, mode, m["_dub"])
+    est = estimate(project, mode, m["_dub"], stages)
     try:
         budget, minutes = caps(m)
         capped = None
     except ManifestError as e:
         budget, minutes, capped = None, None, e
     log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {'pilot ' + project['id'] if project.get('isPilot') else 'custom story'}, {mode}: "
-        f"about {est['beats']} beats, {est['video_seconds']} s of Omni video, {est['images']} images"
+        + (f"a new storyboard of about {est['beats']} beats" if est["storyboard"] else f"{est['beats']} beats")
+        + f"; to make: about {est['video_seconds']} s of Omni video, {est['images']} images, {est['cues']} mood cues"
         + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
         + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
         + (f"; stages: {' '.join(stages)} only" if stages else ""))

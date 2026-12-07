@@ -832,7 +832,12 @@ ever adds objects.
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
 run of a manifest without either, or with one that is not a number above 0, is refused before any call
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
-continues. Different manifests run in parallel (one concurrency group per manifest); the push to `generated-assets`
+continues. The dry run's estimate (`manifest.estimate`, also the hosted studio's "dry run" figure) prices only what
+the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
+existing beat's clip at its own target length (`ceil(voice + 0.9 s)` once voiced), for the run's stages; a finished
+film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech)
+of 11 s clips: the r3 rebuilds came back with 7–8 beats whose clips ran 10–14 s, not the 6–10 s the Director aims at
+(estimates for a new folder: $6.7–6.8 for the r3 pilots, actual $4.57–6.77). Different manifests run in parallel (one concurrency group per manifest); the push to `generated-assets`
 retries on races and leaves out any file over 95 MB. The workflow also renders the film whenever every beat has a clip,
 even when the run stopped on its budget or time limit (the export is free), and then records and exports any `"dub"`
 languages the manifest lists. An export that fails does not stop the run or lose anything: the run finishes and saves,

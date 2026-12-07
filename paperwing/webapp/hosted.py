@@ -559,7 +559,7 @@ class HostedApp:
             exports = mj.get("export", True) is not False
             est_project = project if project is not None else M.new_project(mj)
             mode = M.run_mode(mj, est_project, stages)
-            full = M.estimate(est_project, mode, mj.get("_dub") or ())
+            full = M.estimate(est_project, mode, mj.get("_dub") or (), stages)
         except Exception:
             mode = self.run_mode(m, project, stages)
         est, spent, clips, retakes = None, 0.0, None, []

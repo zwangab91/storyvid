@@ -13,7 +13,6 @@ from paperwing import cinema, genai, manifest as M  # noqa: E402
 from paperwing.genai import Client, GeminiError, Ledger  # noqa: E402
 from paperwing.measure import compute_target_video_duration_sec  # noqa: E402
 
-
 STORY = ("Once a quick brown hare laughed at a slow green tortoise. The tortoise only smiled. "
          "She said they should race to the old oak. The hare agreed at once. The animals gathered at dawn. "
          "The fox waved a red leaf to start. The hare shot ahead like an arrow. The tortoise walked on, step by step. "
@@ -21,8 +20,6 @@ STORY = ("Once a quick brown hare laughed at a slow green tortoise. The tortoise
          "The tortoise passed him without a sound. She kept going all afternoon. "
          "The hare woke as the sun went down. He ran as fast as he could. "
          "But the tortoise was already at the oak. Slow and steady wins the race.")
-
-
 RUNS = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs")
 
 
@@ -65,7 +62,6 @@ def project(out) -> dict:
 
 
 # --------------------------------------------------------------------------- re-runs pay only for what is missing
-
 
 def test_fresh_rebuild_runs_of_some_stages_are_paid_for_once(tmp_path, gem, monkeypatch):
     """A fresh-rebuild manifest run with stages that leave out the storyboard (the studio's Make clips) used to stay
@@ -114,7 +110,7 @@ def test_the_hosted_studio_plans_the_same_mode():
 
 
 def test_a_new_custom_story_gets_its_storyboard_before_any_other_stage(tmp_path, gem, monkeypatch):
-    """Voicing or drawing the one-beat placeholder made it stop looking like a placeholder, so the Director never ran."""
+    """Voicing or drawing the one-beat placeholder made it stop looking like one, so the Director never ran."""
     mf = manifest(tmp_path, custom=True)
     out = str(tmp_path / "out")
     for stages in ("voices", "keyframes", "sheets music", "videos"):
@@ -130,7 +126,6 @@ def test_a_new_custom_story_gets_its_storyboard_before_any_other_stage(tmp_path,
 
 
 # --------------------------------------------------------------------------- the film is rendered, failures are seen
-
 
 def test_a_run_that_stops_after_every_clip_still_renders_the_film(tmp_path, gem, monkeypatch):
     out = str(tmp_path / "out")
@@ -167,7 +162,6 @@ def test_a_failed_export_fails_the_run_command_after_saving(tmp_path, gem, monke
 
 # --------------------------------------------------------------------------- caps
 
-
 def test_a_paid_run_needs_a_budget_and_a_time_limit(tmp_path, gem):
     out = str(tmp_path / "out")
     for kw, field in (({"budget_usd": None}, "budget_usd"), ({"minutes": None}, "minutes"),
@@ -188,8 +182,29 @@ def test_a_paid_run_needs_a_budget_and_a_time_limit(tmp_path, gem):
             assert budget > 0 and minutes > 0, name
 
 
-# --------------------------------------------------------------------------- the spend ledger
+# --------------------------------------------------------------------------- the dry-run estimate
 
+def test_the_estimate_prices_only_what_is_missing(tmp_path, gem, monkeypatch):
+    mf = manifest(tmp_path, pilot="pilot-kuafu", mode="fresh-rebuild")
+    out = str(tmp_path / "out")
+    est = M.estimate(M.new_project(M.load(mf)), "fresh-rebuild")
+    assert est["beats"] >= 7 and est["video_seconds"] >= 11 * est["beats"]  # Omni's clips run 10-14 s
+    assert M.run(mf, out, dry_run=True, log=quiet)["estimated_usd"] == est["usd"]
+    monkeypatch.setenv("PAPERWING_STAGES", "storyboard voices sheets keyframes music")
+    M.run(mf, out, log=quiet)
+    p = project(out)
+    # what is left is the clips, priced at each beat's own length
+    monkeypatch.setenv("PAPERWING_STAGES", "videos")
+    left = M.estimate(p, M.run_mode(M.load(mf), p), stages=M.stages_from_env())
+    targets = sum(compute_target_video_duration_sec(s, "auto", p["language"]) for s in p["scenes"])
+    assert left["video_seconds"] == targets and left["images"] == 0
+    assert M.run(mf, out, dry_run=True, log=quiet)["estimated_usd"] == left["usd"] > 0
+    M.run(mf, out, log=quiet)
+    monkeypatch.delenv("PAPERWING_STAGES")
+    assert M.run(mf, out, dry_run=True, log=quiet)["estimated_usd"] == 0  # a finished film costs nothing more
+
+
+# --------------------------------------------------------------------------- the spend ledger
 
 OMNI_BODY = {"model": "gemini-omni-1.2-flash", "input": [{"type": "text", "text": "Animate"}], "background": False,
              "store": False, "stream": False,

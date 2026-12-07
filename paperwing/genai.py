@@ -92,7 +92,8 @@ class Ledger:
 
     def accepted(self, model: str, purpose: str, usd: float, extra: dict | None = None) -> dict:
         """A paid call Gemini has accepted whose answer is not read yet: recorded at once at an estimated price and
-        flagged `unconfirmed`, so a failure while reading it still leaves the spend in the ledger. `settle` prices it."""
+        flagged `unconfirmed`, so a failure while reading it still leaves the spend in the ledger. `settle` prices
+        it."""
         return self.add(model, purpose, None, {"usd": round(usd, 5), "unconfirmed": True, **(extra or {})})
 
     def settle(self, rec: dict, usage: dict | None, extra: dict | None = None) -> dict:
