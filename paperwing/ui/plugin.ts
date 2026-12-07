@@ -31,11 +31,13 @@ const PATCHES: Record<string, Patch[]> = {
   // so no Delete: films are never deleted (CLAUDE.md). A story's card opens its versions page; the hero's "Open Active
   // Pipeline" still opens the pipeline straight away (onOpenActive). A card's cover plays its film as a YouTube
   // thumbnail does (overrides/FilmThumb.tsx: rest on it for a muted preview, click to watch), in place of Paperwing's
-  // Preview button; a story with no rendered film opens its Screening Room, as Preview did.
+  // Preview button; a story with no rendered film opens its Screening Room, as Preview did. The cover is the story's
+  // first keyframe (storyCover), so it shows the characters the film has (the owner's choice): a pilot's own cover is
+  // Paperwing's bundled art, drawn before the film's characters were.
   'src/components/PilotGallery.tsx': [
     {
       find: "import { ArrowRight, Film, Plus, Trash2 } from 'lucide-react';",
-      replace: "import { ArrowRight, Plus, Trash2 } from 'lucide-react';\nimport { FilmThumb } from '../../../overrides/FilmThumb';",
+      replace: "import { ArrowRight, Plus, Trash2 } from 'lucide-react';\nimport { FilmThumb, storyCover } from '../../../overrides/FilmThumb';",
     },
     {
       find: '  onOpenProject: (projectId: string) => void;\n',
@@ -69,7 +71,7 @@ const PATCHES: Record<string, Patch[]> = {
       replace:
         '                <FilmThumb\n' +
         '                  project={pilot}\n' +
-        '                  cover={pilot.coverImage || pilot.scenes.find((s) => s.keyframeImage)?.keyframeImage || pilot.referenceSheetImage}\n' +
+        '                  cover={storyCover(pilot)}\n' +
         '                  alt={`${pilot.title} tissue-paper collage artwork`}\n' +
         '                  onNoFilm={() => onOpenScreening(pilot.id)}\n' +
         '                  onOpenPipeline={() => onOpenProject(pilot.id)}\n' +
@@ -316,6 +318,54 @@ const PATCHES: Record<string, Patch[]> = {
   // there as a new film). The Series Folder is always films/: experiments are on the versions page. "Reset pilot
   // template" becomes "Discard unsynced edits" (a pilot here is a film in Google Cloud, not Paperwing's bundled copy).
   'src/components/PipelineRail.tsx': [
+    // No story selector (the owner's choice): stories are chosen in the Library (Pilot Stories), through their versions
+    // page; the rail names the story on screen.
+    {
+      find:
+        '        <label\n' +
+        '          htmlFor="active-story-select"\n' +
+        '          className="block text-xs font-medium text-[#57534E]"\n' +
+        '        >\n' +
+        '          Active Story\n' +
+        '        </label>\n' +
+        '        <div className="relative">\n' +
+        '          <select\n' +
+        '            id="active-story-select"\n' +
+        '            value={activeProject.id}\n' +
+        '            onChange={(e) => onSelectProject(e.target.value)}\n' +
+        '            className="w-full appearance-none rounded-lg border border-[#E4E1DA] bg-white py-2.5 pl-3 pr-9 text-sm font-medium text-[#18181B] focus:border-[#18181B] focus:outline-none cursor-pointer"\n' +
+        '          >\n' +
+        '            <optgroup label="Pilot Benchmark Stories">\n' +
+        '              {projects\n' +
+        '                .filter((p) => p.isPilot)\n' +
+        '                .map((p) => (\n' +
+        '                  <option key={p.id} value={p.id}>\n' +
+        '                    {p.nativeTitle === p.title ? p.title : `${p.nativeTitle} (${p.title})`}\n' +
+        '                  </option>\n' +
+        '                ))}\n' +
+        '            </optgroup>\n' +
+        '            {projects.some((p) => !p.isPilot) && (\n' +
+        '              <optgroup label="Custom Stories">\n' +
+        '                {projects\n' +
+        '                  .filter((p) => !p.isPilot)\n' +
+        '                  .map((p) => (\n' +
+        '                    <option key={p.id} value={p.id}>\n' +
+        '                      {p.nativeTitle}\n' +
+        '                    </option>\n' +
+        '                  ))}\n' +
+        '              </optgroup>\n' +
+        '            )}\n' +
+        '          </select>\n' +
+        '          <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#57534E]" />\n' +
+        '        </div>\n',
+      replace:
+        '        <p className="block text-xs font-medium text-[#57534E]">Active Story</p>\n' +
+        '        <p className="text-sm font-medium text-[#18181B]">\n' +
+        '          {activeProject.nativeTitle === activeProject.title\n' +
+        '            ? activeProject.title\n' +
+        '            : `${activeProject.nativeTitle} (${activeProject.title})`}\n' +
+        '        </p>\n',
+    },
     {
       find: '<span className="text-xs font-medium text-[#57534E]">Google Drive</span>',
       replace: '<span className="text-xs font-medium text-[#57534E]">Google Cloud</span>',

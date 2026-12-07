@@ -580,6 +580,10 @@ them.
     length), then fetches the copy while it waits the 0.4 s.
   - Patched screens: the gallery is one list (`PilotGallery`: every story, no "Custom Stories" section and so no
     Delete; a card's Open Pipeline opens the story's versions page, the hero's Open Active Pipeline the pipeline). A
+    card's cover is the story's first keyframe (`storyCover`; Paperwing's cover only when there is none), so it shows
+    the characters the film has: a pilot's own cover is Paperwing's bundled art, drawn before a fresh rebuild
+    redesigned its characters (the owner's choice; the project's `coverImage` is unchanged). The pipeline's rail has no
+    story selector (the owner's choice): it names the story on screen, and stories are chosen in the Library. A
     card's cover plays the story's rendered film as a YouTube thumbnail does, in place of Paperwing's Preview button
     (`overrides/FilmThumb.tsx`, the owner's choice): resting the mouse on it for 0.4 s plays the film from the start,
     muted (a sound button turns it on for every card), with the time left and YouTube's scrub bar (the frame and time

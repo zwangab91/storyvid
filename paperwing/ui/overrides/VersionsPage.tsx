@@ -37,7 +37,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { FilmThumb, filmMedia } from './FilmThumb';
+import { FilmThumb, filmMedia, storyCover } from './FilmThumb';
 import type { StageId, StoryProject } from '../upstream/src/types/studio';
 import { hashKey, setHashKey, VERSIONS_EVENT } from './nav';
 import {
@@ -349,10 +349,6 @@ function progress(p: StoryProject): string {
   return `${lang} · ${p.scenes.length} scenes · ${keyframes}/${p.scenes.length} art · ${videos} AI clips · ${voices} voiceovers`;
 }
 
-function cover(p: StoryProject): string | undefined {
-  return p.coverImage || p.scenes.find((s) => s.keyframeImage)?.keyframeImage || p.referenceSheetImage || undefined;
-}
-
 interface PageProps {
   project: StoryProject;
   onBack: () => void;
@@ -484,7 +480,7 @@ export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) 
   }, [data, flashNext]);
 
   const latest = data?.latest ?? s?.latest ?? 0;
-  const img = cover(project);
+  const img = storyCover(project);
 
   return (
     <main className="mx-auto max-w-[1440px] px-6 py-10 lg:px-8 lg:py-14">

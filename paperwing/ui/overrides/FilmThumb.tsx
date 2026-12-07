@@ -34,6 +34,13 @@ interface FilmMedia {
   storyboard?: FilmStoryboard;
 }
 
+/** The story's cover: its first keyframe, so it shows the characters its film has (the owner's choice), else
+ *  Paperwing's cover. A pilot's own cover is Paperwing's bundled art, drawn before a fresh rebuild redesigned its
+ *  characters. */
+export function storyCover(p: StoryProject): string | undefined {
+  return p.scenes.find((s) => s.keyframeImage)?.keyframeImage || p.coverImage || p.referenceSheetImage || undefined;
+}
+
 /** The story's rendered film and, if made, its small copy and storyboard. */
 export function filmMedia(project: StoryProject): FilmMedia | null {
   const films = (project as StoryvidProject).storyvidStorage?.films || [];
