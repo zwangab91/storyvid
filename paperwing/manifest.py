@@ -7,8 +7,9 @@
       "mode": "fresh-rebuild",                        # Auto Produce mode: "smart-complete" (default) keeps a pilot's
                                                       # storyboard; "fresh-rebuild" re-runs the Director on the
                                                       # manuscript and makes everything new (first run only)
-      "budget_usd": 12,                               # stop starting paid calls past this spend
+      "budget_usd": 12,                               # stop starting paid calls past this spend (required)
       "minutes": 150,                                 # ... or after this long, so the run can save and be resumed
+                                                      # (required; PAPERWING_MINUTES overrides it)
       "export": true,                                 # render the film (WebM as Paperwing exports it, plus MP4)
       "dub": ["en"]                                   # optional: after the main stages, record each listed audio
                                                       # locale's One-Take narration over the same picture and export
@@ -16,7 +17,8 @@
                                                       # {"locale": "en", "voice": "Puck"}
     }
 
-Give either "pilot" or "custom" ("source" is relative to the manifest). The output folder holds project.json, media/,
+Give either "pilot" or "custom" ("source" is relative to the manifest). A paid run needs "budget_usd" and "minutes",
+both above 0 (a dry run only warns without them). The output folder holds project.json, media/,
 spend.json and the film; running the manifest again resumes and pays only for what is missing (a fresh rebuild that
 stopped part-way continues as "smart-complete", so nothing already made is paid for twice; a dub whose every beat is
 already recorded is not recorded again).
@@ -24,7 +26,10 @@ already recorded is not recorded again).
 PAPERWING_STAGES (environment; the workflow's `stages` input) limits a run to some of Auto Produce's stages, e.g.
 "storyboard voices sheets keyframes music" (the studio's Make pictures) or "videos" (Make clips). Unset, a run is
 Auto Produce's whole order, exactly as Paperwing runs it; set, the chosen stages still run in that order and the rest
-are skipped (a deviation the studio asks for, off unless set: docs/ARCHITECTURE.md, "Deviations").
+are skipped (a deviation the studio asks for, off unless set: docs/ARCHITECTURE.md, "Deviations"). A story that has no
+storyboard yet (a new custom story's one placeholder beat) refuses stages without "storyboard". A fresh rebuild of
+stages without "storyboard" is recorded in the project once it starts paying, so a re-run continues as
+"smart-complete"; the first run that includes the storyboard still rebuilds it.
 """
 from __future__ import annotations
 
@@ -35,9 +40,12 @@ import time
 import math
 
 from .genai import Client, Ledger, StopRun
-from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
-from .measure import estimate_speech_seconds
-from .studio import MODES, STAGES, Studio, custom_project, pilot_project, run as run_studio
+from .locales import LOCALES, get_project_audio_locale, is_locale_recorded, switch_project_audio_locale
+from .measure import compute_target_video_duration_sec, estimate_speech_seconds
+from .moods import MUSIC_MOOD_ORDER, get_active_project_moods, get_mood_cue_track
+from .studio import MODES, STAGES, Studio, custom_project, is_placeholder_custom_storyboard, is_scene_video_fresh, \
+    is_scene_voice_fresh, now_ms, pilot_project, run as run_studio
+from .webapp.jobs import CLIP_USD_PER_SEC, CUE_USD, IMAGE_USD, STORYBOARD_USD, VOICE_SESSION_USD
 
 
 class ManifestError(Exception):
@@ -67,6 +75,28 @@ def load(path: str) -> dict:
     m["_dir"] = os.path.dirname(os.path.abspath(path))
     m["_dub"] = dubs(m)
     return m
+
+
+def caps(m: dict, env=None) -> tuple[float, float]:
+    """-> (budget_usd, minutes) for a paid run: the manifest's spend cap and time limit (PAPERWING_MINUTES overrides
+    the time limit). Both must be numbers above 0; without them a run would start paid calls with no cap."""
+    def positive(field: str, v, where: str = "the manifest"):
+        if v is None:
+            raise ManifestError(f'{where} has no "{field}": a paid run needs a spend cap ("budget_usd") and a time '
+                                f'limit ("minutes"), both above 0')
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 < v < float("inf"):
+            raise ManifestError(f'"{field}" must be a number above 0 (got {v!r} in {where})')
+        return float(v)
+    budget = positive("budget_usd", m.get("budget_usd"))
+    minutes = positive("minutes", m.get("minutes"))
+    override = ((env if env is not None else os.environ).get("PAPERWING_MINUTES") or "").strip()
+    if override:
+        try:
+            value = float(override)
+        except ValueError:
+            value = override
+        minutes = positive("minutes", value, "PAPERWING_MINUTES")
+    return budget, minutes
 
 
 def base_locale(m: dict) -> str:
@@ -102,34 +132,112 @@ def new_project(m: dict) -> dict:
     return custom_project(c["title"], c.get("nativeTitle") or c["title"], c.get("language", "en"), text)
 
 
-def run_mode(m: dict, project: dict) -> str:
-    """The manifest's Auto Produce mode for this run: a fresh rebuild happens once per output folder."""
+def run_mode(m: dict, project: dict, stages=None) -> str:
+    """The manifest's Auto Produce mode for a run of these stages (None: all): a fresh rebuild happens once per output
+    folder. The project records it (`autoProduce`) when the rebuilt storyboard lands, or, for a run whose stages leave
+    out the storyboard, as soon as that run starts paying; later runs continue as "smart-complete". A fresh pass that
+    left out the storyboard does not count for a run that includes it: that run still has the Director rebuild it."""
     mode = m.get("mode", "smart-complete")
-    if mode == "fresh-rebuild" and (project.get("autoProduce") or {}).get("mode") == "fresh-rebuild":
-        return "smart-complete"
+    done = project.get("autoProduce") or {}
+    if mode == "fresh-rebuild" and done.get("mode") == "fresh-rebuild":
+        if "storyboardAt" in done or "storyboard" not in (stages or STAGES):
+            return "smart-complete"
     return mode
+
+
+def needs_storyboard(project: dict) -> bool:
+    """No storyboard yet: no beats, or a new custom story's one placeholder beat (Auto Produce's own test)."""
+    return not project.get("scenes") or is_placeholder_custom_storyboard(project)
+
+
+def _record_fresh_pass(studio: Studio, ledger: Ledger, stages) -> None:
+    """A fresh rebuild of stages without the storyboard: record it in the project with the run's first paid call, so a
+    re-run of the manifest continues as "smart-complete" instead of paying for every asset of those stages again."""
+    def mark(_rec):
+        if (studio.p.get("autoProduce") or {}).get("mode") != "fresh-rebuild":
+            studio.p["autoProduce"] = {"mode": "fresh-rebuild", "stages": list(stages), "startedAt": now_ms()}
+            studio.save()
+    ledger.on_record = mark
 
 
 DUB_CHAPTER_USD = 0.11  # one One-Take chapter: a TTS take (~$0.01 seen) and its alignment pass (~$0.015), with room
                        # for pickups; no image or video calls
 
 
-def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()) -> dict:
+CLIP_SEC = 11  # an Omni clip's length when its beat is not known yet: the r3 films' clips ran 9-12 s on average, most
+              # of them 10-14 s (each is ceil(voice + 0.9 s)), not the 6-10 s the Director aims at
+
+
+def new_beats(speech_sec: float) -> int:
+    """How many beats the Director makes of a manuscript this long ("5 to 8 ... or more beats if the source manuscript
+    is long"): every r3 rebuild came back with 7 or 8, from 48-67 s of speech (the pilots) and 131 s (the Tortoise,
+    retold in 58 s). Past that, about one beat per 22 s of manuscript, as the Tortoise was condensed."""
+    return 7 if speech_sec <= 7 * CLIP_SEC else max(8, round(speech_sec / (2 * CLIP_SEC)))
+
+
+def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = (), stages=None) -> dict:
+    """What a run of these stages (None: all) would pay for, at list prices: only what Auto Produce will make, i.e.
+    what is missing or out of date (everything, in a fresh rebuild), not the film already made. A storyboard the run
+    makes (a fresh rebuild, or a story without one) is priced as new_beats() beats of CLIP_SEC; a known beat's clip at
+    its own target length (ceil(voice + 0.9 s) once voiced)."""
+    stages = tuple(stages or STAGES)
     lang = project["language"]
-    storyboard = mode == "fresh-rebuild" or not project.get("isPilot")
-    if not storyboard:
-        secs = [estimate_speech_seconds(s["narrationText"], lang) for s in project["scenes"]]
-    else:  # the Director aims at 5–8 beats of 6–10 s (more for a long manuscript)
-        total = estimate_speech_seconds(project["sourceText"], lang)
-        secs = [8.0] * max(5, round(total / 8.0))
-    video = sum(min(15, s + 1) for s in secs)
-    images = len(secs) + len(project.get("characters") or []) + (3 if storyboard else 0)
-    usd = video * 12.0 * 5792 / 1e6 + images * 0.045 + 0.6 + 0.12
-    # a dub is one One-Take session per locale: chapters of <= 6 beats / ~55 s, TTS + alignment only
-    chapters = max(math.ceil(len(secs) / 6), math.ceil(sum(secs) / 55), 1)
-    dub_usd = len(dub) * chapters * DUB_CHAPTER_USD
-    return {"beats": len(secs), "video_seconds": round(video), "images": images, "dub_usd": round(dub_usd, 2),
-            "usd": round(usd + dub_usd, 2)}
+    fresh = mode == "fresh-rebuild"
+    storyboard = "storyboard" in stages and (fresh or needs_storyboard(project))
+    if storyboard:  # every asset is new: the Director's beats are not known yet
+        n = new_beats(estimate_speech_seconds(project.get("sourceText") or "", lang))
+        secs = [CLIP_SEC] * n
+        voices = "voices" in stages
+        sheets = len(project.get("characters") or []) + 3 if "sheets" in stages else 0
+        keyframes = n if "keyframes" in stages else 0
+        video = n * CLIP_SEC if "videos" in stages else 0
+        cues = len(MUSIC_MOOD_ORDER) if "music" in stages else 0
+    else:  # Auto Produce's own targets (studio.run): what is missing or stale, everything in a fresh pass
+        scenes = project.get("scenes") or []
+        secs = [estimate_speech_seconds(s.get("narrationText") or "", lang) for s in scenes]
+        active = [s for s in scenes if (s.get("narrationText") or "").strip()]
+        voices = "voices" in stages and bool(active) and (fresh or not all(is_scene_voice_fresh(project, s)
+                                                                           for s in active))
+        chars = project.get("characters") or []
+        sheets = 0
+        if "sheets" in stages:
+            sheets = (len(chars) if fresh else sum(1 for c in chars if not c.get("referenceSheetImage"))) if chars \
+                else int(fresh or not project.get("referenceSheetImage"))
+        keyframes = 0
+        if "keyframes" in stages:
+            keyframes = len(scenes) if fresh else sum(1 for s in scenes if not s.get("keyframeImage"))
+        video = 0
+        if "videos" in stages:  # beats with a keyframe, or that get one in this run
+            drawn = [s for s in scenes if s.get("keyframeImage") or "keyframes" in stages]
+            video = sum(compute_target_video_duration_sec(s, "auto", lang) for s in drawn
+                        if fresh or not is_scene_video_fresh(s))
+        cues = 0
+        if "music" in stages:
+            moods = get_active_project_moods(project) if scenes else []
+            cues = len(moods) if fresh else sum(1 for m in moods if not get_mood_cue_track(project, m).get("audio"))
+    images = sheets + keyframes
+    usd = (STORYBOARD_USD if storyboard else 0) + (VOICE_SESSION_USD if voices else 0) + images * IMAGE_USD \
+        + video * CLIP_USD_PER_SEC + cues * CUE_USD
+    # a dub is one One-Take session per locale (chapters of <= 6 beats / ~55 s, TTS + alignment only), recorded after
+    # the clips and only when not every beat of that locale has a take yet
+    dub_usd = 0.0
+    if "videos" in stages:
+        locales = [d.get("locale") if isinstance(d, dict) else d for d in dub]
+        todo = [loc for loc in locales if storyboard or not _dub_recorded(project, loc)]
+        chapters = max(math.ceil(len(secs) / 6), math.ceil(sum(secs) / 55), 1)
+        dub_usd = len(todo) * chapters * DUB_CHAPTER_USD
+    return {"beats": len(secs), "storyboard": storyboard, "video_seconds": round(video), "images": images, "cues": cues,
+            "dub_usd": round(dub_usd, 2), "usd": round(usd + dub_usd, 2)}
+
+
+def _dub_recorded(project: dict, locale: str) -> bool:
+    """Every beat of this locale already has a take of its line (Studio.dub then records nothing)."""
+    if not project.get("scenes"):
+        return False
+    try:
+        return is_locale_recorded(switch_project_audio_locale(project, locale))
+    except (KeyError, TypeError):
+        return False
 
 
 def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | None = None, log=print) -> dict:
@@ -138,22 +246,35 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     pj = os.path.join(out_dir, "project.json")
     fresh = not os.path.isfile(pj)
     project = new_project(m) if fresh else json.load(open(pj, encoding="utf-8"))
-    mode = run_mode(m, project)
     stages = stages_from_env()
-    est = estimate(project, mode, m["_dub"])
-    budget = m.get("budget_usd")
+    if stages and "storyboard" not in stages and needs_storyboard(project):
+        raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
+                            f"to work on: run the storyboard stage first (the studio's Make pictures)")
+    mode = run_mode(m, project, stages)
+    est = estimate(project, mode, m["_dub"], stages)
+    try:
+        budget, minutes = caps(m)
+        capped = None
+    except ManifestError as e:
+        budget, minutes, capped = None, None, e
     log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {'pilot ' + project['id'] if project.get('isPilot') else 'custom story'}, {mode}: "
-        f"about {est['beats']} beats, {est['video_seconds']} s of Omni video, {est['images']} images"
+        + (f"a new storyboard of about {est['beats']} beats" if est["storyboard"] else f"{est['beats']} beats")
+        + f"; to make: about {est['video_seconds']} s of Omni video, {est['images']} images, {est['cues']} mood cues"
         + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
         + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
         + (f"; stages: {' '.join(stages)} only" if stages else ""))
     if dry_run:
+        if capped:
+            log(f"[paperwing] warning: {capped}; a paid run of this manifest is refused")
         return {"estimated_usd": est["usd"], "spent_usd": 0.0}
-    minutes = float(os.environ.get("PAPERWING_MINUTES") or m.get("minutes") or 0) or None
-    ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60 if minutes else None)
+    if capped:
+        raise capped
+    ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60)
     before = ledger.total
     ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
     studio = Studio(project, out_dir, ai, log) if fresh else Studio.open(out_dir, ai, log)
+    if mode == "fresh-rebuild" and stages and "storyboard" not in stages:
+        _record_fresh_pass(studio, ledger, stages)
     base = base_locale(m)
     if get_project_audio_locale(studio.p) != base:  # a run that stopped mid-dub: the picture's own locale first
         log(f"[paperwing] switching audio back to {base}")
@@ -172,8 +293,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     log(f"[paperwing] {len(p['scenes'])} beats, {sum(1 for s in p['scenes'] if s.get('videoClipUrl'))} clips; "
         f"spent ${ledger.total - before:.2f} this run, ${ledger.total:.2f} in all")
     slug = p["slug"]
-    if m.get("export", True) and done and not stopped:
-        _export(studio, None, f"{slug}.webm", f"{slug}.mp4", log)
+    failed = []  # (film, error) for every export that failed
+    if m.get("export", True) and done:  # free, so also after a budget or time stop once every beat has its clip
+        _export(studio, None, f"{slug}.webm", f"{slug}.mp4", log, failed)
     dubbed = []
     for d in m["_dub"] if not stopped and (not stages or "videos" in stages) else []:
         try:  # AudioLocaleSwitcher: the dub's One-Take only (TTS + alignment); the picture stays as it is
@@ -184,17 +306,19 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             break
         dubbed.append(d["locale"])
         if m.get("export", True) and done:
-            _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log)
+            _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log, failed)
     if dubbed:
         log(f"[paperwing] dub {', '.join(dubbed)}: spent ${ledger.total - before:.2f} this run in all")
+    if failed:
+        report_failed_exports(failed, out_dir, log)
     return {"estimated_usd": est["usd"], "spent_usd": round(ledger.total - before, 4), "stopped": stopped,
-            "dubbed": dubbed}
+            "dubbed": dubbed, "export_failed": [f"{name}: {err}" for name, err in failed]}
 
 
-def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log):
+def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed: list | None = None):
     """Export Story Film for one audio locale (StageScreeningRoom names a locale's film master_<locale>), leaving the
-    project in the locale it was in. An export failure is logged, not raised: the paid work is saved either way and
-    the film can be exported again locally."""
+    project in the locale it was in. A failure is logged and added to `failed`, not raised, so the run carries on and
+    saves everything; manifest.run reports it at the end (report_failed_exports) and the run command then fails."""
     from . import cinema
     base = get_project_audio_locale(studio.p)
     try:
@@ -206,6 +330,29 @@ def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log):
         cinema.export_story_film(studio.out, os.path.join(studio.out, webm), os.path.join(studio.out, mp4), log)
     except Exception as e:
         log(f"[paperwing] export failed: {e}")
+        if failed is not None:
+            failed.append((webm, str(e) or type(e).__name__))
     finally:
         if get_project_audio_locale(studio.p) != base:
             studio.switch_audio_locale(base)
+
+
+def report_failed_exports(failed: list[tuple[str, str]], out_dir: str, log, env=None):
+    """Make failed exports visible in GitHub Actions: an error annotation per film (in the log, where Actions reads
+    workflow commands) and a section in the step summary ($GITHUB_STEP_SUMMARY) when there is one."""
+    env = env if env is not None else os.environ
+
+    def command_text(text: str) -> str:  # a workflow command's message is one line, with these escaped
+        return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    for name, err in failed:
+        log(f"::error title=Paperwing export failed::{command_text(f'{name} was not rendered: {err}')}")
+    summary = env.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        lines = ["### Paperwing: the film was not rendered", ""]
+        lines += [f"- `{name}`: {err}".replace("\n", " ") for name, err in failed]
+        lines += ["", f"The paid work is saved; render it again with `python -m paperwing export {out_dir}`.", ""]
+        try:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("\n".join(lines))
+        except OSError as e:
+            log(f"[paperwing] could not write the step summary: {e}")

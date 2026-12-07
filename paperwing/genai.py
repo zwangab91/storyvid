@@ -5,7 +5,10 @@ contents, config, api_version)`: contents are normalised the way the SDK does (a
 with `parts` becomes a user turn), and `config` is split into `generationConfig`, `systemInstruction` and `tools`.
 `generateContentStream` is `streamGenerateContent?alt=sse`, and `ai.interactions.create` is `POST /v1beta/interactions`.
 
-Every call is recorded in a spend ledger (`Ledger`), priced from the response's usage metadata where it has one.
+Every call is recorded in a spend ledger (`Ledger`), priced from the response's usage metadata where it has one. A paid
+call is recorded as soon as Gemini accepts it (an HTTP 200), at an estimated price and flagged `unconfirmed`, and
+priced from its usage once its answer is read: a poll, stream or parse that fails after Gemini took the job leaves the
+spend in the ledger, so the budget check and the next run see it.
 
 Like Paperwing (whose SDK client is built without `retryOptions`, so @google/genai 3.7.0 never retries), a failed call
 is not retried: the error goes to the caller at once. `Client(retries=N)` opts in to retrying 429/5xx answers and
@@ -22,21 +25,23 @@ import time
 BASE = "https://generativelanguage.googleapis.com"
 USER_AGENT = "aistudio-build"  # Paperwing's getAiClient sets this header
 
-# USD per million tokens (input, output) and flat prices, Gemini API standard tier. gemini-4-hydrogen and
-# gemini-3.1-flash-lite prices are estimates (no public price seen); everything else as storyvid already uses.
+# USD per million tokens (input, output) and flat prices, Gemini API standard tier. gemini-4-hydrogen,
+# gemini-3.1-flash-lite and gemini-omni-1.2-flash prices are estimates (no public price seen), and their ledger records
+# say so (`price_is_estimate`); everything else as storyvid already uses.
 PRICES = {
     "gemini-4-hydrogen": {"in": 2.00, "out": 12.00, "estimate": True},
     "gemini-3.1-flash-lite": {"in": 0.10, "out": 0.40, "estimate": True},
     "gemini-3.8-flash-tts": {"in": 0.50, "out": 9.00},
     "gemini-nano-banana-2.1": {"in": 1.50, "out": 7.50, "image_out": 30.00},
     "gemini-3.1-flash-lite-image": {"in": 0.10, "out": 0.40, "image_out": 30.00, "estimate": True},
-    "gemini-omni-1.2-flash": {"in": 1.50, "out": 9.00, "video_out": 12.00},
+    "gemini-omni-1.2-flash": {"in": 1.50, "out": 9.00, "video_out": 12.00, "estimate": True},
     "lyria-3-clip-preview": {"flat": 0.04},
 }
 
-# rough cost of one call, for the budget check before it starts
+# rough cost of one call, for the budget check before it starts (and the price of an accepted call until it is read)
 UPCOMING = {"gemini-4-hydrogen": 0.08, "gemini-3.1-flash-lite": 0.002, "gemini-3.8-flash-tts": 0.03,
             "gemini-nano-banana-2.1": 0.05, "gemini-3.1-flash-lite-image": 0.045, "lyria-3-clip-preview": 0.04}
+VIDEO_TOKENS_PER_SEC = 5792  # Omni bills a clip's video output at this many tokens per second of 720p video
 
 
 class GeminiError(Exception):
@@ -54,6 +59,7 @@ class Ledger:
         self.path = path
         self.budget = budget_usd
         self.deadline = deadline  # epoch seconds after which no new call starts
+        self.on_record = None  # optional callable(record), called after each new record is saved
         self.records: list[dict] = []
         if path and os.path.isfile(path):
             with open(path, encoding="utf-8") as f:
@@ -80,17 +86,41 @@ class Ledger:
             rec.update(extra)
         self.records.append(rec)
         self.save()
+        if self.on_record:
+            self.on_record(rec)
+        return rec
+
+    def accepted(self, model: str, purpose: str, usd: float, extra: dict | None = None) -> dict:
+        """A paid call Gemini has accepted whose answer is not read yet: recorded at once at an estimated price and
+        flagged `unconfirmed`, so a failure while reading it still leaves the spend in the ledger. `settle` prices
+        it."""
+        return self.add(model, purpose, None, {"usd": round(usd, 5), "unconfirmed": True, **(extra or {})})
+
+    def settle(self, rec: dict, usage: dict | None, extra: dict | None = None) -> dict:
+        """The answer of an accepted call was read: price the record from its usage, as `add` does, and confirm it."""
+        usd, tokens = price_of(rec["model"], usage or {})
+        rec.update({"usd": round(usd, 5), "tokens": tokens, **(extra or {})})
+        rec.pop("unconfirmed", None)
+        self.save()
         return rec
 
     def save(self):
+        """Write spend.json whole: to a temporary file first, then moved over the old one, so a run killed mid-write
+        (or a record that cannot be written) never leaves a torn ledger that the next run would read as no spend."""
         if not self.path:
             return
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
         by_model: dict[str, float] = {}
         for r in self.records:
             by_model[r["model"]] = round(by_model.get(r["model"], 0.0) + r.get("usd", 0.0), 4)
-        with open(self.path, "w", encoding="utf-8") as f:
-            json.dump({"total_usd": self.total, "by_model": by_model, "calls": self.records}, f, indent=1)
+        tmp = f"{self.path}.tmp"
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"total_usd": self.total, "by_model": by_model, "calls": self.records}, f, indent=1)
+            os.replace(tmp, self.path)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
 
 
 def price_of(model: str, usage: dict) -> tuple[float, dict]:
@@ -221,8 +251,10 @@ class Client:
                          purpose: str = "") -> dict:
         url = f"{BASE}/{api_version}/models/{model}:generateContent"
         self.ledger.check(UPCOMING.get(model, 0.05), purpose or model)
-        data = self._post(url, build_body(contents, config)).json()
-        self.ledger.add(model, purpose, data.get("usageMetadata"))
+        r = self._post(url, build_body(contents, config))
+        rec = self.ledger.accepted(model, purpose, UPCOMING.get(model, 0.05))
+        data = r.json()
+        self.ledger.settle(rec, data.get("usageMetadata"))
         return data
 
     def generate_content_stream(self, model: str, contents, config: dict | None = None, api_version: str = "v1beta",
@@ -230,6 +262,7 @@ class Client:
         url = f"{BASE}/{api_version}/models/{model}:streamGenerateContent?alt=sse"
         self.ledger.check(UPCOMING.get(model, 0.05), purpose or model)
         r = self._post(url, build_body(contents, config), stream=True)
+        rec = self.ledger.accepted(model, purpose, UPCOMING.get(model, 0.05))
         chunks, usage = [], None
         for line in r.iter_lines(decode_unicode=True):
             if not line or not line.startswith("data:"):
@@ -240,20 +273,31 @@ class Client:
             chunk = json.loads(payload)
             chunks.append(chunk)
             usage = chunk.get("usageMetadata") or usage
-        self.ledger.add(model, purpose, usage)
+        self.ledger.settle(rec, usage)
         return chunks
 
     def interactions_create(self, body: dict, purpose: str = "", timeout: float = 300) -> dict:
+        """POST /v1beta/interactions, then poll it while it is in progress. The clip is recorded as paid the moment the
+        POST is accepted, with the interaction's id (and its video URI, when it has one) kept in its ledger record."""
         url = f"{BASE}/v1beta/interactions"
         self.ledger.check(0.0, purpose or "interaction")
-        data = self._post(url, body, timeout=max(timeout, 900)).json()
+        r = self._post(url, body, timeout=max(timeout, 900))
+        rec = self.ledger.accepted(body.get("model", "?"), purpose, interaction_estimate(body))
+        data = r.json()
+        if data.get("id"):
+            rec["interaction"] = data["id"]
+            self.ledger.save()
         t0 = time.time()
         while data.get("id") and data.get("status") in ("in_progress", "pending", "queued") and not _find_block(data, "video"):
             if time.time() - t0 > 900:
                 raise GeminiError("interaction did not finish in time")
             time.sleep(10)
-            data = self.http.get(f"{url}/{data['id']}", headers=self._headers(), timeout=120).json()
-        self.ledger.add(body.get("model", "?"), purpose, data.get("usage"))
+            g = self.http.get(f"{url}/{data['id']}", headers=self._headers(), timeout=120)
+            if g.status_code != 200:  # not an answer: the record stays unconfirmed rather than read as a $0 clip
+                raise GeminiError(f"Polling interaction {data['id']} failed ({g.status_code}).")
+            data = g.json()
+        video = output_video(data) or {}
+        self.ledger.settle(rec, data.get("usage"), {"video_uri": video["uri"]} if video.get("uri") else None)
         return data
 
     def fetch(self, uri: str) -> tuple[bytes, str]:
@@ -266,6 +310,12 @@ class Client:
             if k < tries - 1:
                 time.sleep(10)
         raise GeminiError(f"Failed to retrieve generated video stream ({r.status_code}).")
+
+
+def interaction_estimate(body: dict) -> float:
+    """An Omni clip request's price before its usage is known: its video output at the list price."""
+    secs = "".join(ch for ch in str((body.get("response_format") or {}).get("duration") or "") if ch.isdigit())
+    return int(secs or 0) * VIDEO_TOKENS_PER_SEC * PRICES.get(body.get("model"), {}).get("video_out", 0.0) / 1e6
 
 
 def _find_block(obj, kind: str):

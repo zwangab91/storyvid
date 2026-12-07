@@ -1,0 +1,305 @@
+"""Manifest runs and the spend ledger (paperwing/manifest.py, paperwing/genai.py): what a run pays for, what it saves
+and what it reports, offline against tests/paperwing_fake.py."""
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from paperwing_fake import FakeGemini, Resp  # noqa: E402
+from paperwing import cinema, genai, manifest as M  # noqa: E402
+from paperwing.genai import Client, GeminiError, Ledger  # noqa: E402
+from paperwing.measure import compute_target_video_duration_sec  # noqa: E402
+
+STORY = ("Once a quick brown hare laughed at a slow green tortoise. The tortoise only smiled. "
+         "She said they should race to the old oak. The hare agreed at once. The animals gathered at dawn. "
+         "The fox waved a red leaf to start. The hare shot ahead like an arrow. The tortoise walked on, step by step. "
+         "Halfway there the hare lay down in the shade. Soon he was fast asleep. "
+         "The tortoise passed him without a sound. She kept going all afternoon. "
+         "The hare woke as the sun went down. He ran as fast as he could. "
+         "But the tortoise was already at the oak. Slow and steady wins the race.")
+RUNS = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs")
+
+
+def quiet(*a, **k):
+    pass
+
+
+def director_calls(calls):
+    return [c for c in calls if "master children's picture-book director" in json.dumps(c[2])]
+
+
+@pytest.fixture
+def gem(monkeypatch):
+    """A fake Gemini behind every manifest run, and a stand-in export that records the films it was asked for."""
+    fake = FakeGemini(long_first_beat=False)
+    monkeypatch.setattr(M, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    fake.exported = []
+    monkeypatch.setattr(cinema, "export_story_film",
+                        lambda d, webm, mp4, log: fake.exported.append(os.path.basename(webm)))
+    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES", "GITHUB_STEP_SUMMARY"):
+        monkeypatch.delenv(var, raising=False)
+    return fake
+
+
+def manifest(tmp_path, name="pw_test", **kw) -> str:
+    m = {"kind": "paperwing", "budget_usd": 60, "minutes": 60, **kw}
+    m = {k: v for k, v in m.items() if v is not None}
+    if m.get("custom"):
+        (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
+        m["custom"] = {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑", "language": "en",
+                       "source": "story.txt"}
+    path = tmp_path / f"{name}.json"
+    path.write_text(json.dumps(m), encoding="utf-8")
+    return str(path)
+
+
+def project(out) -> dict:
+    with open(os.path.join(out, "project.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+# --------------------------------------------------------------------------- re-runs pay only for what is missing
+
+def test_fresh_rebuild_runs_of_some_stages_are_paid_for_once(tmp_path, gem, monkeypatch):
+    """A fresh-rebuild manifest run with stages that leave out the storyboard (the studio's Make clips) used to stay
+    "fresh" on every re-run and pay for everything again."""
+    mf = manifest(tmp_path, pilot="pilot-kuafu", mode="fresh-rebuild")
+    out = str(tmp_path / "out")
+    for stages in ("voices sheets keyframes", "videos"):
+        monkeypatch.setenv("PAPERWING_STAGES", stages)
+        r = M.run(mf, out, log=quiet)
+        assert r["spent_usd"] > 0 and not r["stopped"]
+        n = len(gem.calls)
+        r = M.run(mf, out, log=quiet)
+        assert len(gem.calls) == n and r["spent_usd"] == 0, stages
+    p = project(out)
+    assert p["autoProduce"]["mode"] == "fresh-rebuild" and "storyboardAt" not in p["autoProduce"]
+    assert all(s.get("videoClipUrl") for s in p["scenes"]) and not director_calls(gem.calls)
+    # the manifest still asks for the Director: the first run that includes the storyboard rebuilds it, once
+    monkeypatch.delenv("PAPERWING_STAGES")
+    M.run(mf, out, log=quiet)
+    assert len(director_calls(gem.calls)) == 1 and "storyboardAt" in project(out)["autoProduce"]
+    n = len(gem.calls)
+    M.run(mf, out, log=quiet)
+    assert len(gem.calls) == n
+
+
+def test_a_fresh_rebuild_with_every_stage_is_unchanged(tmp_path, gem):
+    mf = manifest(tmp_path, pilot="pilot-kuafu", mode="fresh-rebuild")
+    out = str(tmp_path / "out")
+    assert M.run_mode(M.load(mf), M.new_project(M.load(mf))) == "fresh-rebuild"
+    M.run(mf, out, log=quiet)
+    p = project(out)
+    assert len(director_calls(gem.calls)) == 1 and set(p["autoProduce"]) == {"mode", "storyboardAt"}
+    assert all(s["id"].startswith("pilot-kuafu-s-") and s.get("videoClipUrl") for s in p["scenes"])
+    assert gem.exported == ["kuafu-chases-the-sun.webm"]
+    assert M.run_mode(M.load(mf), p) == "smart-complete"
+
+
+def test_the_hosted_studio_plans_the_same_mode():
+    from paperwing.webapp.hosted import HostedApp
+    for done in (None, {"mode": "fresh-rebuild", "storyboardAt": 1},
+                 {"mode": "fresh-rebuild", "stages": ["videos"], "startedAt": 1}):
+        p = {"autoProduce": done} if done else {}
+        for stages in (None, ("videos",), ("storyboard", "voices", "sheets", "keyframes", "music")):
+            for mode in ("fresh-rebuild", "smart-complete"):
+                assert HostedApp.run_mode(None, {"mode": mode}, p, stages) == M.run_mode({"mode": mode}, p, stages)
+
+
+def test_a_new_custom_story_gets_its_storyboard_before_any_other_stage(tmp_path, gem, monkeypatch):
+    """Voicing or drawing the one-beat placeholder made it stop looking like one, so the Director never ran."""
+    mf = manifest(tmp_path, custom=True)
+    out = str(tmp_path / "out")
+    for stages in ("voices", "keyframes", "sheets music", "videos"):
+        monkeypatch.setenv("PAPERWING_STAGES", stages)
+        with pytest.raises(M.ManifestError, match="storyboard"):
+            M.run(mf, out, log=quiet)
+        with pytest.raises(M.ManifestError, match="storyboard"):
+            M.run(mf, out, dry_run=True, log=quiet)
+    assert gem.calls == []
+    monkeypatch.setenv("PAPERWING_STAGES", "storyboard voices sheets keyframes music")
+    M.run(mf, out, log=quiet)
+    assert len(director_calls(gem.calls)) == 1 and len(project(out)["scenes"]) > 1
+
+
+# --------------------------------------------------------------------------- the film is rendered, failures are seen
+
+def test_a_run_that_stops_after_every_clip_still_renders_the_film(tmp_path, gem, monkeypatch):
+    out = str(tmp_path / "out")
+    monkeypatch.setenv("PAPERWING_STAGES", "voices sheets keyframes videos")
+    r = M.run(manifest(tmp_path, "pw_a", pilot="pilot-kuafu", export=False), out, log=quiet)
+    assert not r["stopped"] and gem.exported == [] and all(s.get("videoClipUrl") for s in project(out)["scenes"])
+    monkeypatch.delenv("PAPERWING_STAGES")
+    # the budget runs out at the mood cues, after every beat has its clip: the film (free) is still rendered
+    mf = manifest(tmp_path, "pw_b", pilot="pilot-kuafu", budget_usd=round(r["spent_usd"] + 0.01, 4))
+    r = M.run(mf, out, log=quiet)
+    assert r["stopped"] and "budget" in r["stopped"]
+    assert gem.exported == ["kuafu-chases-the-sun.webm"]
+
+
+def test_a_failed_export_fails_the_run_command_after_saving(tmp_path, gem, monkeypatch, capsys):
+    from storyvid import assets
+
+    def boom(*a, **k):
+        raise RuntimeError("no fonts here")
+    monkeypatch.setattr(cinema, "export_story_film", boom)
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    out = str(tmp_path / "out")
+    with pytest.raises(SystemExit) as e:
+        assets.main([manifest(tmp_path, pilot="pilot-kuafu"), "--out", out])
+    assert e.value.code not in (0, None)
+    printed = capsys.readouterr()
+    assert "::error" in printed.out and "no fonts here" in printed.out
+    assert "no fonts here" in summary.read_text(encoding="utf-8")
+    p = project(out)  # the paid work is saved before the command fails
+    assert all(s.get("videoClipUrl") and os.path.isfile(os.path.join(out, s["videoClipUrl"])) for s in p["scenes"])
+    assert json.load(open(os.path.join(out, "spend.json")))["total_usd"] > 0
+
+
+# --------------------------------------------------------------------------- caps
+
+def test_a_paid_run_needs_a_budget_and_a_time_limit(tmp_path, gem):
+    out = str(tmp_path / "out")
+    for kw, field in (({"budget_usd": None}, "budget_usd"), ({"minutes": None}, "minutes"),
+                      ({"budget_usd": 0}, "budget_usd"), ({"minutes": -5}, "minutes"),
+                      ({"budget_usd": "12"}, "budget_usd"), ({"budget_usd": True}, "budget_usd")):
+        mf = manifest(tmp_path, pilot="pilot-kuafu", **kw)
+        with pytest.raises(M.ManifestError, match=field):
+            M.run(mf, out, log=quiet)
+        assert M.run(mf, out, dry_run=True, log=quiet)["spent_usd"] == 0  # a dry run says what it would cost
+    assert gem.calls == []
+    assert M.caps({"budget_usd": 9, "minutes": 150}, {"PAPERWING_MINUTES": "30"}) == (9.0, 30.0)
+    with pytest.raises(M.ManifestError, match="PAPERWING_MINUTES"):
+        M.caps({"budget_usd": 9, "minutes": 150}, {"PAPERWING_MINUTES": "0"})
+    for name in sorted(os.listdir(RUNS)):
+        if name.endswith(".json"):
+            m = M.load(os.path.join(RUNS, name))
+            budget, minutes = M.caps(m)
+            assert budget > 0 and minutes > 0, name
+
+
+# --------------------------------------------------------------------------- the dry-run estimate
+
+def test_the_estimate_prices_only_what_is_missing(tmp_path, gem, monkeypatch):
+    mf = manifest(tmp_path, pilot="pilot-kuafu", mode="fresh-rebuild")
+    out = str(tmp_path / "out")
+    est = M.estimate(M.new_project(M.load(mf)), "fresh-rebuild")
+    assert est["beats"] >= 7 and est["video_seconds"] >= 11 * est["beats"]  # Omni's clips run 10-14 s
+    assert M.run(mf, out, dry_run=True, log=quiet)["estimated_usd"] == est["usd"]
+    monkeypatch.setenv("PAPERWING_STAGES", "storyboard voices sheets keyframes music")
+    M.run(mf, out, log=quiet)
+    p = project(out)
+    # what is left is the clips, priced at each beat's own length
+    monkeypatch.setenv("PAPERWING_STAGES", "videos")
+    left = M.estimate(p, M.run_mode(M.load(mf), p), stages=M.stages_from_env())
+    targets = sum(compute_target_video_duration_sec(s, "auto", p["language"]) for s in p["scenes"])
+    assert left["video_seconds"] == targets and left["images"] == 0
+    assert M.run(mf, out, dry_run=True, log=quiet)["estimated_usd"] == left["usd"] > 0
+    M.run(mf, out, log=quiet)
+    monkeypatch.delenv("PAPERWING_STAGES")
+    assert M.run(mf, out, dry_run=True, log=quiet)["estimated_usd"] == 0  # a finished film costs nothing more
+
+
+# --------------------------------------------------------------------------- the spend ledger
+
+OMNI_BODY = {"model": "gemini-omni-1.2-flash", "input": [{"type": "text", "text": "Animate"}], "background": False,
+             "store": False, "stream": False,
+             "response_format": {"type": "video", "aspect_ratio": "16:9", "duration": "10s", "resolution": "720p"}}
+
+
+class Session:
+    """Answers every POST with `post` and every GET with `get` (callables)."""
+
+    def __init__(self, post, get=None):
+        self._post, self._get, self.posts = post, get, []
+
+    def post(self, url, headers=None, json=None, timeout=None, stream=False):
+        self.posts.append((url, json))
+        return self._post()
+
+    def get(self, url, headers=None, timeout=None):
+        return self._get()
+
+
+class Unreadable(Resp):
+    def json(self):
+        raise ValueError("Expecting value: line 1 column 1 (char 0)")
+
+
+def test_an_accepted_paid_call_is_recorded_even_when_reading_it_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(genai.time, "sleep", lambda s: None)
+    path = str(tmp_path / "spend.json")
+
+    def reset():
+        raise ConnectionError("connection reset by peer")
+
+    def broken_stream():
+        yield "data: " + json.dumps({"candidates": [{"content": {"parts": [{"text": "x"}]}}]})
+        raise ConnectionError("stream cut")
+
+    ledger = Ledger(path, budget_usd=5)
+    cases = [  # Omni accepted the clip and is making it, then the poll fails
+        (lambda: Resp({"id": "int-7", "status": "in_progress"}), reset,
+         lambda ai: ai.interactions_create(dict(OMNI_BODY), purpose="video (10s)")),
+        # the image came back but its body cannot be read
+        (lambda: Unreadable({}), None,
+         lambda ai: ai.generate_content("gemini-nano-banana-2.1", "a hare", {}, purpose="keyframe")),
+        # Lyria's stream breaks part-way
+        (lambda: Resp(lines=broken_stream()), None,
+         lambda ai: ai.generate_content_stream("lyria-3-clip-preview", "a tune", {}, purpose="cue")),
+    ]
+    for post, get, call in cases:
+        ai = Client(api_key="test", ledger=ledger, session=Session(post, get), log=quiet)
+        with pytest.raises(Exception):
+            call(ai)
+    calls = json.load(open(path))["calls"]
+    assert [c["model"] for c in calls] == ["gemini-omni-1.2-flash", "gemini-nano-banana-2.1", "lyria-3-clip-preview"]
+    assert all(c["unconfirmed"] and c["usd"] > 0 for c in calls)
+    assert calls[0]["interaction"] == "int-7" and calls[0]["usd"] >= 10 * 5792 * 12.0 / 1e6
+    # the next budget check counts them
+    assert Ledger(path, budget_usd=5).total == ledger.total >= 0.7
+    # an HTTP error is not a paid call, and is not recorded
+    err = Resp({"error": {"code": 400, "status": "INVALID_ARGUMENT", "message": "Interpolation duration"}}, status=400)
+    ai = Client(api_key="test", ledger=ledger, session=Session(lambda: err), log=quiet)
+    with pytest.raises(GeminiError):
+        ai.interactions_create(dict(OMNI_BODY), purpose="video (10s)")
+    assert len(json.load(open(path))["calls"]) == 3
+
+
+def test_a_completed_call_is_confirmed_at_its_real_price(tmp_path):
+    fake = FakeGemini()
+    ledger = Ledger(str(tmp_path / "spend.json"))
+    ai = Client(api_key="test", ledger=ledger, session=fake, log=quiet)
+    body = dict(OMNI_BODY, input=[{"type": "text", "text": "Animate"}], response_format=dict(
+        OMNI_BODY["response_format"], duration="4s"))
+    sent = json.dumps(body, sort_keys=True)
+    ai.interactions_create(body, purpose="video (4s)")
+    assert json.dumps(fake.calls[-1][2], sort_keys=True) == sent  # the request body is untouched
+    ai.generate_content("gemini-nano-banana-2.1", "a hare", {"responseModalities": ["IMAGE"]}, purpose="keyframe")
+    rec = json.load(open(tmp_path / "spend.json"))["calls"]
+    assert not any("unconfirmed" in r for r in rec)
+    assert rec[0]["interaction"].startswith("int-") and rec[0]["tokens"]["video_out"] == 4 * 5792
+    assert rec[1]["usd"] == round((2000 * 1.5 + 1290 * 30.0) / 1e6, 5)
+
+
+def test_spend_json_is_replaced_whole(tmp_path):
+    path = tmp_path / "spend.json"
+    ledger = Ledger(str(path))
+    ledger.add("lyria-3-clip-preview", "cue heroic-warm")
+    ledger.records.append({"model": "x", "usd": 0.0, "bad": object()})  # cannot be written: fails part-way through
+    with pytest.raises(TypeError):
+        ledger.save()
+    assert [c["purpose"] for c in json.load(open(path))["calls"]] == ["cue heroic-warm"]
+    assert sorted(os.listdir(tmp_path)) == ["spend.json"]
+
+
+def test_omni_records_say_their_price_is_an_estimate():
+    rec = Ledger().add("gemini-omni-1.2-flash", "video (10s)",
+                       {"total_input_tokens": 3000, "total_output_tokens": 57920,
+                        "output_tokens_by_modality": [{"modality": "video", "tokens": 57920}]})
+    assert rec["price_is_estimate"] is True
+    assert genai.PRICES["gemini-omni-1.2-flash"]["estimate"] is True

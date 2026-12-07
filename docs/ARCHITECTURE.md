@@ -380,7 +380,10 @@ pilot keeps the storyboard it ships with. `"fresh-rebuild"` re-runs the Director
 with search grounding, and redraws, re-voices, re-animates and re-scores everything. Paperwing's newest 夸父 (Dec 2,
 2026, on YouTube) was made this way, and so are the `*_r3` manifests. A fresh rebuild happens once per output folder:
 the project records it (`autoProduce`), and a resumed run of the same manifest continues as "smart-complete", so
-nothing is paid for twice. Story Beats' "Keep cast locked" (`castLocked`) sends the existing cast to the Director, which
+nothing is paid for twice (`manifest.run_mode`). A run of all stages records it when the rebuilt storyboard lands, as
+before. A run of stages that leave out the storyboard (`PAPERWING_STAGES`, below) records it with its first paid call
+(`autoProduce.stages`, `startedAt`), so its re-runs continue too; such a pass does not count for a later run that
+includes the storyboard, which still has the Director rebuild it once. Story Beats' "Keep cast locked" (`castLocked`) sends the existing cast to the Director, which
 keeps it verbatim with its sheets; Auto Produce never sends it, as in Paperwing.
 
 **Auto Produce and the stage buttons are different code paths.** Paperwing's Auto Produce (`autoPipelineRunner.ts`)
@@ -415,6 +418,15 @@ Calls are not retried: `@google/genai` 3.7.0 makes one attempt when `retryOption
 give it. A re-run of the manifest is the retry. `Client(retries=N)` (CLI `--retries N`) opts in to retrying after a
 network error, 429 or 5xx (a deviation); the workflow and manifests never set it.
 
+**When a call is recorded as paid.** The ledger (`genai.Ledger`, `<out>/spend.json`) records a paid call the moment
+Gemini accepts it (an HTTP 200), at an estimated price (`genai.UPCOMING`, or an Omni clip's seconds at the video list
+price) and flagged `unconfirmed`; once the answer has been read, the record is priced from its usage and the flag is
+dropped. A poll, stream or parse that fails after Gemini took the job therefore still counts against the budget and in
+the film's cost; an HTTP error is not billed and not recorded. An Omni record also keeps the interaction's id
+(`interaction`) and, when the clip came back as a link rather than inline, its URI (`video_uri`). A clip whose one
+download failed is paid for but not in the project, and a re-run renders it again: re-fetching it instead would skip a
+request Paperwing sends, so it would have to be an opt-in deviation, and it is not built.
+
 **Audio locales (a second language over the same picture).** Paperwing keeps the active language's script and
 narration on the beats and every language's own copy in `audioLocales[<locale>]`. Switching (`locales.py`,
 `Studio.switch_audio_locale`) saves the outgoing language and brings up the other. The first time, each beat's
@@ -447,7 +459,9 @@ The differences are:
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages, for the studio's Make pictures / Make clips. The stages run in Paperwing's order; the music, which Auto
   Produce makes after the clips, is made with the pictures when the studio asks for them. A run with it unset is
-  Paperwing's.
+  Paperwing's. A story with no storyboard yet (a new custom story's one placeholder beat, `manifest.needs_storyboard`)
+  refuses stages without `storyboard` before any call: voicing or drawing the placeholder would make it stop looking
+  like one, and the Director would never run.
 
 **What Paperwing's own film shows.** Paperwing's Dec 2 夸父 (the Drive archive `shanhaijing/kuafu`) has six beats from a
 fresh rebuild: the canonical Kuafu the grounding pass finds (topknot, two snake ear ornaments, a snake on each wrist,
@@ -850,14 +864,26 @@ ever adds objects.
   `tests/test_paperwing_locales.py` (a pictures-then-clips manifest run), `tests/test_paperwing.py`.
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
-with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
-and the next run of the same manifest continues. Different manifests run in parallel (one concurrency group per
-manifest); the push to `generated-assets` retries on races and leaves out any file over 95 MB. The workflow also
-renders the film when every beat has a clip, and then records and exports any `"dub"` languages the manifest lists.
+with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
+run of a manifest without either, or with one that is not a number above 0, is refused before any call
+(`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
+continues. The dry run's estimate (`manifest.estimate`, also the hosted studio's "dry run" figure) prices only what
+the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
+existing beat's clip at its own target length (`ceil(voice + 0.9 s)` once voiced), for the run's stages; a finished
+film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech)
+of 11 s clips: the r3 rebuilds came back with 7–8 beats whose clips ran 10–14 s, not the 6–10 s the Director aims at
+(estimates for a new folder: $6.7–6.8 for the r3 pilots, actual $4.57–6.77). Different manifests run in parallel (one concurrency group per manifest); the push to `generated-assets`
+retries on races and leaves out any file over 95 MB. The workflow also renders the film whenever every beat has a clip,
+even when the run stopped on its budget or time limit (the export is free), and then records and exports any `"dub"`
+languages the manifest lists. An export that fails does not stop the run or lose anything: the run finishes and saves,
+then reports it (an `::error::` annotation per film, a section in the step summary) and `python -m storyvid.assets`
+exits 1, so the Generate step fails; the save steps run anyway (`always()`).
 
 **Measured (2026-11-30, four films).** 精卫 $4.92 (5 beats), 夸父 $4.60 (5), Little Red Riding Hood $5.29 (5; one clip
 paid twice), The Tortoise and the Hare $10.55 (12, custom story). Costs are the ledger's estimates from token usage at
-list prices; the Omni and hydrogen prices in `genai.PRICES` are estimates.
+list prices; the Omni, hydrogen and flash-lite prices in `genai.PRICES` are estimates (no public price seen), and
+their records in `spend.json` say so (`price_is_estimate`). The ledger rewrites `spend.json` whole (a temporary file
+moved over the old one), so a run killed mid-write never leaves a torn ledger.
 
 **Known limits.** Omni clips can drift off-model in the second half of long multi-character clips (a tortoise grows a
 hare's head; a second grandmother appears) and do not always start on the keyframe. Paperwing has no check or retry
@@ -918,7 +944,7 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 | `STORYVID_CACHE` | Texture and TTS cache directory (default `.cache/`) |
 | `STORYVID_FONT_ZH`, `STORYVID_FONT_ZH_TITLE` | Override the Chinese caption and title fonts |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
-| `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` |
+| `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `STUDIO_PASSWORD` | Hosted studio: the sign-in for edits and runs (unset: read-only) |
 | `STUDIO_VIEW_PASSWORD` | Hosted studio, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |
 | `GITHUB_TOKEN` | Hosted studio: fine-grained token for `zwangab91/storyvid` only, Contents and Actions read/write |

@@ -56,7 +56,8 @@ above (`STUDIO_READ_TOKEN` reaches the studio as a network secret of this enviro
 
 A Paperwing manifest has `budget_usd` and `minutes`; a run that hits either saves what it has, and running the same
 manifest again continues from `project.json` without paying twice. The workflow renders the film when every beat has
-a clip; if that fails, export locally with the command above.
+a clip (even after a budget or time stop); if that fails, the run is marked failed after saving everything: export
+locally with the command above.
 
 ## Rules
 

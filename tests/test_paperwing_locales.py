@@ -146,7 +146,8 @@ def test_manifest_dub_runs_after_the_film_and_exports_master_locale(tmp_path, mo
     monkeypatch.setattr(cinema, "export_story_film", export)
     (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
     mf = tmp_path / "pw_test.json"
-    mf.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "dub": [{"locale": "zh", "voice": "Puck"}],
+    mf.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "minutes": 60,
+                              "dub": [{"locale": "zh", "voice": "Puck"}],
                               "custom": {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑",
                                          "language": "en", "source": "story.txt"}}))
     out = tmp_path / "out"
@@ -199,7 +200,7 @@ def test_a_manifest_run_of_some_stages_makes_pictures_first_and_clips_second(tmp
     monkeypatch.setattr(cinema, "export_story_film", lambda d, webm, mp4, log: exported.append(os.path.basename(webm)))
     (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
     mf = tmp_path / "pw_test.json"
-    mf.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "dub": ["zh"],
+    mf.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "minutes": 60, "dub": ["zh"],
                               "custom": {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑",
                                          "language": "en", "source": "story.txt"}}))
     out = tmp_path / "out"

@@ -21,7 +21,8 @@ except Exception:  # the viewer still works without the pipeline's dependencies
 
 CLIENT_FACTORY = None  # tests put a fake Gemini here: a callable(ledger=, log=) -> genai.Client
 
-# Rough prices, the same figures the manifest estimate uses (genai.PRICES list prices; Omni and hydrogen estimated).
+# Rough prices, the same figures the manifest estimate uses (manifest.estimate imports them; genai.PRICES list prices,
+# Omni and hydrogen estimated).
 CLIP_USD_PER_SEC = 12.0 * 5792 / 1e6
 IMAGE_USD = 0.045
 CUE_USD = 0.04
@@ -107,13 +108,17 @@ def estimate_run(project: dict, derived: dict, stages: list[str], mode: str) -> 
     if fresh and "storyboard" in stages:
         try:
             from ..manifest import estimate as manifest_estimate
-            est = manifest_estimate(project, mode)
-            return {"usd": est["usd"], "items": [
-                f"new storyboard from the manuscript: about {est['beats']} beats",
-                f"about {est['images']} images (cast sheets and keyframes)",
-                f"about {est['video_seconds']} s of Omni video",
-                "voices and mood cues for every beat"],
-                "note": "manifest.estimate for a fresh rebuild (the same figure a manifest dry run prints)"}
+            est = manifest_estimate(project, mode, stages=stages)
+            items = [f"new storyboard from the manuscript: about {est['beats']} beats"]
+            if est["images"]:
+                items.append(f"about {est['images']} images (cast sheets and keyframes)")
+            if est["video_seconds"]:
+                items.append(f"about {est['video_seconds']} s of Omni video")
+            extra = [x for x, on in (("voices", "voices" in stages), ("mood cues", est["cues"])) if on]
+            if extra:
+                items.append(f"{' and '.join(extra)} for every beat")
+            return {"usd": est["usd"], "items": items,
+                    "note": "manifest.estimate for a fresh rebuild (the same figure a manifest dry run prints)"}
         except Exception:
             pass
     scenes = derived["scenes"]
