@@ -74,6 +74,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import jobs as J
 from .. import gcs as G
+from .. import previews
 from .. import store as S
 from . import review as R
 from .bucket import BucketFolder, console_url, key_of, parse_key
@@ -432,14 +433,29 @@ class HostedApp:
         rendered films, the story's own first (as on the classic page), MP4 before WebM."""
         if isinstance(f, BucketFolder):
             rec = f.rec
+            films = []
+            for x in f.films(p):
+                e = {"name": x["file"], "url": f.download_url(x["file"]), "bytes": x["bytes"]}
+                pv = self.preview_of(f, x["file"])
+                if pv:
+                    e["preview"] = pv
+                films.append(e)
             return {"where": "bucket", "area": f.area, "film": f.film, "version": f.version, "saved": rec.get("saved"),
                     "by": rec.get("by"), "what": rec.get("what"), "verdict": rec.get("verdict"),
                     "historyUrl": f"/paperwing/#versions={urllib.parse.quote(f.key)}",
                     "console": console_url(getattr(f.st.b, "name", None), f"{f.area}/{f.film}"),
-                    "films": [{"name": x["file"], "url": f.download_url(x["file"]), "bytes": x["bytes"]}
-                              for x in f.films(p)]}
+                    "films": films}
         return {"where": "branch", "branch": self.s.branch, "folder": f.key, "commit": commit,
                 "historyUrl": f"/classic/#/{urllib.parse.quote(f.key)}", "films": []}
+
+    def preview_of(self, f: BucketFolder, name: str) -> dict | None:
+        """The Library card's small copy of a rendered MP4 and its storyboard (paperwing/previews.py), if made."""
+        if not name.lower().endswith(".mp4"):
+            return None
+        try:
+            return previews.for_entry(f.st.b, f._entry(name), previews.cached_index(f.st.b))
+        except (OSError, G.StoreError, ValueError, KeyError):
+            return None  # the card plays the film itself
 
     # ------------------------------------------------------------------ runs
     def runs_for(self, key: str, fresh: bool = False) -> list[dict]:

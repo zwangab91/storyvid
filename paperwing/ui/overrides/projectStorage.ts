@@ -40,7 +40,22 @@ export interface StoryvidStorage {
   usd?: number;
   historyUrl?: string;
   console?: string; // the story's folder in Google Cloud Console (hosted.py console_url)
-  films?: { name: string; url: string; bytes?: number }[]; // rendered films, the story's own MP4 first
+  // rendered films, the story's own MP4 first; an MP4's small copy for the Library card (paperwing/previews.py)
+  films?: { name: string; url: string; bytes?: number; preview?: FilmPreview }[];
+}
+
+export interface FilmStoryboard {
+  url: string; // one sheet of frames, `cols` to a row, a frame every `step` seconds
+  w: number;
+  h: number;
+  cols: number;
+  step: number;
+  count: number;
+}
+
+export interface FilmPreview {
+  url: string; // 360p, a keyframe every second
+  storyboard?: FilmStoryboard;
 }
 
 export type StoryvidProject = StoryProject & { storyvidStorage?: StoryvidStorage; storyvidFolder?: string | null };

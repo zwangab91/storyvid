@@ -46,6 +46,7 @@ gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.j
 git fetch origin generated-assets && git archive FETCH_HEAD pw_<name> | tar -x -C <dir>   # get the outputs (branch)
 gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<name>-<what changed> -f note="<what changed and why>" -f dry_run=false   # an iteration
+gh workflow run assets.yml --ref <branch> -f task=make-previews -f films="pw_<name> ..."   # Library card previews (free)
 ```
 
 Paperwing runs save to the private bucket named in `paperwing/store.json`, not to `generated-assets` (each paid file

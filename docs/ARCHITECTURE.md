@@ -568,14 +568,27 @@ them.
     draft in Google Cloud, below; no IndexedDB projects), `googleDriveArchive.ts` → `cloudArchive.ts` (Paperwing's
     Drive calls, answered by the bucket through the site's API, below) and `googleAuth.ts` (the studio's own sign-in
     stands for Google's).
+  - Previews (`paperwing/previews.py`): the export's film is 720p at about 4.6 Mbit/s with a keyframe every 8 s,
+    too heavy to stream on hover and slow to seek. Each rendered MP4 gets a 360p copy (about 0.5 Mbit/s, a keyframe
+    every second, mono sound; Kuafu: 4.5 MB for the 39 MB film) and a storyboard sheet (a 160x90 frame every second,
+    ten to a row, about 230 KB), under `renders/previews/<the film's sha256, first 16>/` with a day-long
+    `Cache-Control`. They are named by the film's content, so they belong to no version and are never replaced. Every
+    run makes them after its save (`python -m paperwing.store previews <ref>`, a warning if it fails); the workflow's
+    `make-previews` task makes them for films already in the bucket. `hosted.py` (`preview_of`) adds them to each MP4
+    in `storyvidStorage.films` (`preview: {url, storyboard: {url, w, h, cols, step, count}}`) from one listing of the
+    prefix, kept a minute. A card with a storyboard loads no video until the pointer comes (the sheet gives the
+    length), then fetches the copy while it waits the 0.4 s.
   - Patched screens: the gallery is one list (`PilotGallery`: every story, no "Custom Stories" section and so no
     Delete; a card's Open Pipeline opens the story's versions page, the hero's Open Active Pipeline the pipeline). A
     card's cover plays the story's rendered film as a YouTube thumbnail does, in place of Paperwing's Preview button
     (`overrides/FilmThumb.tsx`, the owner's choice): resting the mouse on it for 0.4 s plays the film from the start,
-    muted (a sound button turns it on for every card), with a progress bar and the time left; a click, Enter or a tap
-    opens a player over the page with sound, from where the preview was, with Open Pipeline; the duration shows on
-    the cover once the film's metadata has loaded. The film is the version's MP4 (WebM if the browser cannot play it),
-    through the same signed links as its download; a story without one opens its Screening Room, as Preview did;
+    muted (a sound button turns it on for every card), with the time left and YouTube's scrub bar (the frame and time
+    under the pointer; a click or drag moves the preview); a click elsewhere, Enter or a tap opens a player over the
+    page with sound, from where the preview was, with Open Pipeline. As on YouTube the card plays a small copy of the
+    film and the scrub bar shows frames from a storyboard sheet (`paperwing/previews.py`, below), and the player
+    plays the film itself (the version's MP4, WebM if the browser cannot play it, through the same signed links as
+    its download). A film whose copy is not made yet plays on the card as it is, with a time-only scrub bar. A story
+    without a rendered film opens its Screening Room, as Preview did;
     `App.tsx` renders the versions page and the banner, follows `#versions=<film key>` addresses
     (`overrides/nav.ts`) and wires the Drive panel to the film's draft (below); Paperwing's Drive panel
     (`PipelineRail`), Drive Library (`ArchiveBrowserModal`, one step wider), confirm dialog (`DriveConfirmModal`, plus

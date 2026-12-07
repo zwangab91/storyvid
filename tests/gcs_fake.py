@@ -40,10 +40,12 @@ class FakeGCS:
         self.oidc_audiences: list[str] = []
 
     # ---- helpers for tests
-    def put(self, name: str, data: bytes, metadata: dict | None = None) -> dict:
+    def put(self, name: str, data: bytes, metadata: dict | None = None, cache_control: str | None = None) -> dict:
         self.generation += 1
         obj = {"name": name, "data": data, "generation": str(self.generation), "metadata": dict(metadata or {}),
                "updated": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime())}
+        if cache_control:
+            obj["cacheControl"] = cache_control
         self.objects[name] = obj
         return obj
 
@@ -52,6 +54,8 @@ class FakeGCS:
              "updated": obj["updated"], "md5Hash": base64.b64encode(hashlib.md5(obj["data"]).digest()).decode()}
         if obj["metadata"]:
             r["metadata"] = obj["metadata"]
+        if obj.get("cacheControl"):
+            r["cacheControl"] = obj["cacheControl"]
         return r
 
     def storage_calls(self, method: str | None = None) -> list[str]:
@@ -130,7 +134,7 @@ class FakeGCS:
         refused = self._may_write(name, q)
         if refused:
             return refused
-        metadata = {}
+        metadata, cache_control = {}, None
         if q["uploadType"] == "multipart":
             boundary = headers["Content-Type"].split("boundary=")[1].encode()
             sections = data.split(b"--" + boundary)
@@ -138,13 +142,14 @@ class FakeGCS:
             meta = _json.loads(head)
             assert meta["name"] == name
             metadata = meta.get("metadata") or {}
+            cache_control = meta.get("cacheControl")
             assert all(isinstance(v, str) for v in metadata.values())
             content = sections[2].split(b"\r\n\r\n", 1)[1]
             assert content.endswith(b"\r\n")
             content = content[:-2]
         else:
             content = data
-        return Response(200, self.resource(self.put(name, bytes(content), metadata)))
+        return Response(200, self.resource(self.put(name, bytes(content), metadata, cache_control)))
 
     def _rewrite(self, src, dst, q):
         obj = self.objects.get(src)

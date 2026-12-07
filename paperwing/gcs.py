@@ -338,9 +338,11 @@ class Bucket:
 
     # ---- writes
     def upload(self, name: str, data: bytes | None = None, path: str | None = None, *, create_only: bool = True,
-               metadata: dict | None = None, ctype: str | None = None, if_generation: str | None = None) -> dict:
+               metadata: dict | None = None, ctype: str | None = None, if_generation: str | None = None,
+               cache_control: str | None = None) -> dict:
         """Save bytes (or a file) as `name`. create_only (the default): fail with PreconditionFailed if it exists.
-        if_generation (with create_only=False): replace only that generation of it ("0": only if there is none)."""
+        if_generation (with create_only=False): replace only that generation of it ("0": only if there is none).
+        cache_control: the object's Cache-Control, which its (signed) links are served with."""
         ctype = ctype or content_type(name)
         params = {"name": name}
         if create_only:
@@ -349,10 +351,12 @@ class Bucket:
             params["ifGenerationMatch"] = str(if_generation)
         url = f"{self.base}/upload/storage/v1/b/{_q(self.name)}/o"
         body = data if data is not None else open(path, "rb").read()
-        if metadata:
+        if metadata or cache_control:
             boundary = "paperwing-" + uuid.uuid4().hex
-            head = json.dumps({"name": name, "contentType": ctype,
-                               "metadata": {k: str(v) for k, v in metadata.items()}}).encode("utf-8")
+            res = {"name": name, "contentType": ctype, "metadata": {k: str(v) for k, v in (metadata or {}).items()}}
+            if cache_control:
+                res["cacheControl"] = cache_control
+            head = json.dumps(res).encode("utf-8")
             payload = (f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n").encode() + head + \
                 (f"\r\n--{boundary}\r\nContent-Type: {ctype}\r\n\r\n").encode() + body + \
                 f"\r\n--{boundary}--\r\n".encode()

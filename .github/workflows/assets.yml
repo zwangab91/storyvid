@@ -10,7 +10,9 @@
 # the film is loaded from its latest version, every paid file is uploaded as soon as it is written, and each run ends
 # with a version; area "experiments" saves a pipeline iteration apart from the official film. Signing in to Google
 # Cloud is keyless (this run's OIDC token, hence id-token: write). Hybrid manifests keep using the branch.
-# task "import-films" / "verify-films" copy films from the generated-assets branch into the bucket and check them.
+# task "import-films" / "verify-films" copy films from the generated-assets branch into the bucket and check them;
+# "make-previews" makes the studio Library's small preview copies of films' rendered MP4s (paperwing/previews.py),
+# which every run also does after its save.
 # Different manifests run in parallel; runs of the same manifest queue.
 name: Generate assets
 # The run's title names its manifest, so the studio web app (paperwing/webapp/hosted.py) can tell which output folder a
@@ -52,12 +54,12 @@ on:
         description: What this experiment changes (prompts, code); shown in the studio
         default: ""
       task:
-        description: "generate; or import-films / verify-films: copy films from generated-assets to the bucket"
+        description: "generate; import-films / verify-films: copy films from generated-assets to the bucket; make-previews: the Library's preview copies"
         type: choice
-        options: [generate, import-films, verify-films]
+        options: [generate, import-films, verify-films, make-previews]
         default: generate
       films:
-        description: "import-films / verify-films: film ids (folders on generated-assets), space-separated"
+        description: "import-films / verify-films / make-previews: film ids (folders on generated-assets, or films in the bucket), space-separated"
         default: ""
       stages:
         description: "Paperwing runs: only these Auto Produce stages, e.g. 'storyboard voices sheets keyframes music' or 'videos' (empty: all, as Paperwing)"
@@ -102,6 +104,8 @@ jobs:
           if [ "$TASK" = "generate" ] && grep -q '"kind": *"paperwing"' "$MANIFEST"; then
             pip install skia-python
             sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libegl1 libgl1 libfontconfig1
+          elif [ "$TASK" = "make-previews" ]; then
+            sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
           fi
 
       - name: Check inputs
@@ -155,6 +159,12 @@ jobs:
             echo "::endgroup::"
           done
           exit $failed
+
+      - name: Make the Library's preview copies
+        if: ${{ inputs.task == 'make-previews' }}
+        run: |
+          refs=(); for film in $FILMS; do refs+=("films/$film"); done
+          python -m paperwing.store previews "${refs[@]}"
 
       - name: Check out earlier outputs (generated-assets branch)
         id: prep
@@ -280,6 +290,8 @@ jobs:
             if python -m paperwing.store push "$OUT" "$TARGET" ${BASE:+--base "$BASE"} ${NOTE:+--note "$NOTE"}; then
               python -m paperwing.store history "$TARGET" | tail -5
               { echo "### Saved to the bucket: $TARGET"; echo '```'; python -m paperwing.store history "$TARGET" | tail -5; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+              # the Library card's small copy of the film (free; the card plays the film itself without it)
+              python -m paperwing.store previews "$TARGET" || echo "::warning::no preview copy made for $TARGET"
               exit 0
             fi
             sleep $((attempt * 10))

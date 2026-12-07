@@ -50,6 +50,7 @@ CLI (python -m paperwing.store):
     copy films/<id>[@N] experiments/<new>          start a new film or experiment from a version (refused if taken)
     restore films/<id>@N                           make an old version current again (as a new version)
     mark experiments/<id> --verdict pass --note .. record an experiment's verdict and note
+    previews films/<id> [...]                      make the Library cards' small preview copies (paperwing/previews.py)
 
     --studio <url> (or PAPERWING_STUDIO) reads through the hosted studio instead of the bucket, for a machine with no
     Google Cloud identity (a Claude Code session): films, history, exists, pull and verify only. The studio needs
@@ -1007,6 +1008,9 @@ def main(argv=None, store: Store | None = None) -> int:
     s = sub.add_parser("restore")
     s.add_argument("ref")
     s.add_argument("--by")
+    s = sub.add_parser("previews", help="make the Library cards' preview and storyboard of each film's rendered MP4 "
+                                         "(paperwing/previews.py), where missing")
+    s.add_argument("refs", nargs="+", metavar="ref")
     s = sub.add_parser("mark")
     s.add_argument("ref")
     s.add_argument("--verdict")
@@ -1111,6 +1115,14 @@ def main(argv=None, store: Store | None = None) -> int:
             if not v:
                 raise StoreError(400, "say which version: films/<id>@N")
             print(ref_text(area, film, st.restore(area, film, v, by)))
+        elif a.cmd == "previews":
+            from . import previews
+            failed = []
+            for ref in a.refs:
+                area, film, v = parse_ref(ref)
+                failed += [f"{area}/{film}: {n}" for n in previews.ensure(st, area, film, v or None)[1]]
+            if failed:
+                raise StoreError(500, "no preview made for " + ", ".join(failed))
         elif a.cmd == "mark":
             area, film, _ = parse_ref(a.ref)
             print(ref_text(area, film, st.mark(area, film, by, a.verdict, a.note)))
