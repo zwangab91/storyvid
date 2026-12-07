@@ -603,7 +603,8 @@ them.
     (`PipelineRail`), Drive Library (`ArchiveBrowserModal`, one step wider), confirm dialog (`DriveConfirmModal`, plus
     a version name field) and sign-in button keep their layout, with "Google Cloud" for "Google Drive" and words that
     say what the bucket does; the Screening Room's "Stage Film for Drive" is "Render Film" (in the browser, for
-    download only), and under its header `overrides/PipelineFilm.tsx` offers the film the pipeline rendered (kept
+    download only; `.webm` by default and `.mp4` off, with why: Paperwing's `.mp4` hands the recording to its own
+    server to convert, `/api/export/mp4/*`, which this site does not have), and under its header `overrides/PipelineFilm.tsx` offers the film the pipeline rendered (kept
     with the version; MP4 first, with its size); `index.css` gains `@source` lines for `overrides/` and `plugin.ts`
     so Tailwind generates the classes they bring.
 - **The stories** (`webapp/paperwing_ui.py`, `GET /api/ui/projects`): Paperwing's four pilots in its order, each as

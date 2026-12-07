@@ -501,8 +501,19 @@ const PATCHES: Record<string, Patch[]> = {
     },
     {
       find: 'and stage `.mp4` or `.webm` masters for Google Drive Sync.',
-      replace: 'and render `.mp4` or `.webm` masters in your browser to download, or download the film the pipeline rendered.',
+      replace: 'and render a `.webm` master in your browser to download, or download the film the pipeline rendered.',
     },
+    // .mp4 records the film and then hands the recording to Paperwing's own server to convert (/api/export/mp4/*,
+    // cinemaEngine.ts), which the hosted site does not have: it would fail after the whole recording. .webm is the
+    // default and .mp4 is off, with why.
+    { find: "useState<'mp4' | 'webm'>('mp4')", replace: "useState<'mp4' | 'webm'>('webm')" },
+    {
+      find: '                key={fmt}\n                type="button"\n                disabled={isExporting}\n',
+      replace:
+        '                key={fmt}\n                type="button"\n                disabled={isExporting || fmt === \'mp4\'}\n' +
+        "                title={fmt === 'mp4' ? \"Not on this site: .mp4 needs Paperwing's own server to convert the recording. Render .webm here, or download the pipeline's .mp4 film above.\" : undefined}\n",
+    },
+    { find: 'cursor-pointer disabled:opacity-55 ${', replace: 'cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${' },
     { find: 'Stage Film for Drive (.{exportFormat})', replace: 'Render Film (.{exportFormat})' },
     { find: 'Cancel Staging ({exportPercent}%)', replace: 'Cancel Render ({exportPercent}%)' },
     { find: 'setExportLabel(`Staging ${fileName} for Google Drive sync (06_renders/)...`);', replace: 'setExportLabel(`Finishing ${fileName}...`);' },
