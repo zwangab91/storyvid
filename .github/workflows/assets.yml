@@ -90,6 +90,7 @@ jobs:
       PAPERWING_STAGES: ${{ inputs.stages }}
       TASK: ${{ inputs.task || 'generate' }}
       FILMS: ${{ inputs.films }}
+      PYTHONUNBUFFERED: "1"  # progress shows in the log as it happens, not all at the end
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
