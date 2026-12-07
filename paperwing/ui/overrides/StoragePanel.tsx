@@ -1,10 +1,11 @@
 // Takes the place of the Google Drive panel in Paperwing's left rail (upstream src/components/PipelineRail.tsx,
 // patched in plugin.ts), laid out as that panel is: a heading with the save state, the destination box, two buttons
-// and a status line with an Open link. On this site the films are kept in Google Cloud Storage, so there is nothing to
+// and a status line. On this site the films are kept in Google Cloud Storage, so there is nothing to
 // sign in to. Every change is kept automatically in the film's draft (projectStorage.ts), so nothing is lost; a version
 // is made when you are happy with the film as it is:
-//   destination box, Open  the story's folder in Google Cloud Console (as Drive's box and Open went to its Drive folder;
-//                          the Console opens only for an account with access to the Paperwing project).
+//   destination box  opens the story's folder in Google Cloud Console (where Drive's box edited the folder and its
+//                    status line's Open went to it; a film's folder is fixed, so the box is the one link). The Console
+//                    opens only for an account with access to the Paperwing project.
 //   Save Version  makes the draft the film's next version, with an optional name (kept forever). Drive's Sync.
 //   Versions      opens the story's versions page (VersionsPage.tsx): Drive's Browse for this story (its History,
 //                 Restore and Load). The Library is the other half of Browse: every story in the bucket.
@@ -253,23 +254,7 @@ export function StoragePanel({ project }: { project: StoryProject }) {
       )}
 
       <div className="space-y-0.5 font-mono text-[11px] tabular-nums">
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-[#18181B]" title={statusLine}>
-            {statusLine}
-          </span>
-          {s.console && key && (
-            <a
-              href={s.console}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="This story's folder in Google Cloud Console"
-              className="inline-flex items-center gap-1 text-[#D63A2A] hover:underline shrink-0"
-            >
-              Open
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          )}
-        </div>
+        <p className="text-[#18181B]">{statusLine}</p>
         {detail && (
           <p
             className={`truncate ${error || live?.error ? 'text-[#D63A2A] whitespace-normal' : 'text-[#57534E]'}`}

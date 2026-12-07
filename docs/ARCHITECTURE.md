@@ -630,10 +630,10 @@ included, and its prompts appear as Paperwing has them.
   only; Drive's "Unsynced edits"), the destination box (`Cloud Storage / Paperwing / films / <id>`), **Save Version**
   (Drive's Sync; with an optional name; dark when there is something to save) and **Versions** (Drive's Browse, for
   this story: the versions page, where its History, Restore and Load are; the Library is the rest of Browse), then the
-  version and when it was saved, or the draft's time, with **Open** (Drive's "Synced · Open"), and what it changes.
-  The destination box and Open go to the story's folder in Google Cloud Console's Storage browser
-  (`storyvidStorage.console`, `hosted.console_url`: bucket and project from `paperwing/store.json`), which opens for
-  a Google account with access to the project. There is no sign-in, no editable folder (a film's id is fixed) and no
+  version and when it was saved, or the draft's time, and what it changes. The destination box (marked ↗ where Drive's
+  had a pencil) opens the story's folder in Google Cloud Console's Storage browser (`storyvidStorage.console`,
+  `hosted.console_url`: bucket and project from `paperwing/store.json`), which opens for a Google account with access
+  to the project; it is the one link there, so the status line has no Open as Drive's did. There is no sign-in, no editable folder (a film's id is fixed) and no
   Lock as Golden Master (a version is never overwritten). The film the pipeline rendered is downloaded in the
   Screening Room.
 - Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls still answer 403 here; running them from
