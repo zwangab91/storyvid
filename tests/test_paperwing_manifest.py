@@ -91,6 +91,62 @@ class Unreadable(Resp):
         raise ValueError("Expecting value: line 1 column 1 (char 0)")
 
 
+def test_an_accepted_paid_call_is_recorded_even_when_reading_it_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(genai.time, "sleep", lambda s: None)
+    path = str(tmp_path / "spend.json")
+
+    def reset():
+        raise ConnectionError("connection reset by peer")
+
+    def broken_stream():
+        yield "data: " + json.dumps({"candidates": [{"content": {"parts": [{"text": "x"}]}}]})
+        raise ConnectionError("stream cut")
+
+    ledger = Ledger(path, budget_usd=5)
+    cases = [  # Omni accepted the clip and is making it, then the poll fails
+        (lambda: Resp({"id": "int-7", "status": "in_progress"}), reset,
+         lambda ai: ai.interactions_create(dict(OMNI_BODY), purpose="video (10s)")),
+        # the image came back but its body cannot be read
+        (lambda: Unreadable({}), None,
+         lambda ai: ai.generate_content("gemini-nano-banana-2.1", "a hare", {}, purpose="keyframe")),
+        # Lyria's stream breaks part-way
+        (lambda: Resp(lines=broken_stream()), None,
+         lambda ai: ai.generate_content_stream("lyria-3-clip-preview", "a tune", {}, purpose="cue")),
+    ]
+    for post, get, call in cases:
+        ai = Client(api_key="test", ledger=ledger, session=Session(post, get), log=quiet)
+        with pytest.raises(Exception):
+            call(ai)
+    calls = json.load(open(path))["calls"]
+    assert [c["model"] for c in calls] == ["gemini-omni-1.2-flash", "gemini-nano-banana-2.1", "lyria-3-clip-preview"]
+    assert all(c["unconfirmed"] and c["usd"] > 0 for c in calls)
+    assert calls[0]["interaction"] == "int-7" and calls[0]["usd"] >= 10 * 5792 * 12.0 / 1e6
+    # the next budget check counts them
+    assert Ledger(path, budget_usd=5).total == ledger.total >= 0.7
+    # an HTTP error is not a paid call, and is not recorded
+    err = Resp({"error": {"code": 400, "status": "INVALID_ARGUMENT", "message": "Interpolation duration"}}, status=400)
+    ai = Client(api_key="test", ledger=ledger, session=Session(lambda: err), log=quiet)
+    with pytest.raises(GeminiError):
+        ai.interactions_create(dict(OMNI_BODY), purpose="video (10s)")
+    assert len(json.load(open(path))["calls"]) == 3
+
+
+def test_a_completed_call_is_confirmed_at_its_real_price(tmp_path):
+    fake = FakeGemini()
+    ledger = Ledger(str(tmp_path / "spend.json"))
+    ai = Client(api_key="test", ledger=ledger, session=fake, log=quiet)
+    body = dict(OMNI_BODY, input=[{"type": "text", "text": "Animate"}], response_format=dict(
+        OMNI_BODY["response_format"], duration="4s"))
+    sent = json.dumps(body, sort_keys=True)
+    ai.interactions_create(body, purpose="video (4s)")
+    assert json.dumps(fake.calls[-1][2], sort_keys=True) == sent  # the request body is untouched
+    ai.generate_content("gemini-nano-banana-2.1", "a hare", {"responseModalities": ["IMAGE"]}, purpose="keyframe")
+    rec = json.load(open(tmp_path / "spend.json"))["calls"]
+    assert not any("unconfirmed" in r for r in rec)
+    assert rec[0]["interaction"].startswith("int-") and rec[0]["tokens"]["video_out"] == 4 * 5792
+    assert rec[1]["usd"] == round((2000 * 1.5 + 1290 * 30.0) / 1e6, 5)
+
+
 def test_spend_json_is_replaced_whole(tmp_path):
     path = tmp_path / "spend.json"
     ledger = Ledger(str(path))

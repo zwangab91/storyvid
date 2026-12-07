@@ -415,6 +415,15 @@ Calls are not retried: `@google/genai` 3.7.0 makes one attempt when `retryOption
 give it. A re-run of the manifest is the retry. `Client(retries=N)` (CLI `--retries N`) opts in to retrying after a
 network error, 429 or 5xx (a deviation); the workflow and manifests never set it.
 
+**When a call is recorded as paid.** The ledger (`genai.Ledger`, `<out>/spend.json`) records a paid call the moment
+Gemini accepts it (an HTTP 200), at an estimated price (`genai.UPCOMING`, or an Omni clip's seconds at the video list
+price) and flagged `unconfirmed`; once the answer has been read, the record is priced from its usage and the flag is
+dropped. A poll, stream or parse that fails after Gemini took the job therefore still counts against the budget and in
+the film's cost; an HTTP error is not billed and not recorded. An Omni record also keeps the interaction's id
+(`interaction`) and, when the clip came back as a link rather than inline, its URI (`video_uri`). A clip whose one
+download failed is paid for but not in the project, and a re-run renders it again: re-fetching it instead would skip a
+request Paperwing sends, so it would have to be an opt-in deviation, and it is not built.
+
 **Audio locales (a second language over the same picture).** Paperwing keeps the active language's script and
 narration on the beats and every language's own copy in `audioLocales[<locale>]`. Switching (`locales.py`,
 `Studio.switch_audio_locale`) saves the outgoing language and brings up the other. The first time, each beat's
