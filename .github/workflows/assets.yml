@@ -56,7 +56,7 @@ on:
         description: "Experiment id (area experiments); default <manifest name>-run<N>"
         default: ""
       from:
-        description: "Experiment start: films/<id>[@N] (default: the film's latest version) or new"
+        description: "Experiment start: films/<id>[@N] (default: the film's latest version); new (from scratch); new:films/<id>[@N] (from scratch, shown as a branch of that version)"
         default: ""
       note:
         description: What this experiment changes (prompts, code); shown in the studio
@@ -186,8 +186,8 @@ jobs:
           if [ "$AREA" = "experiments" ]; then
             [ "$store" = bucket ] || { echo "::error::experiments are paperwing runs saved to the bucket (paperwing/store.json)"; exit 1; }
             [ -z "$EXPERIMENT" ] || id_ok "$EXPERIMENT" || { echo "::error::not an experiment id: $EXPERIMENT"; exit 1; }
-            case "$FROM" in ''|new) ;; films/*|experiments/*) id_ok "$(basename "${FROM%@*}")" || { echo "::error::bad from: $FROM"; exit 1; };;
-              *) echo "::error::from must be films/<id>[@N], experiments/<id>[@N] or new"; exit 1;; esac
+            case "$FROM" in ''|new) ;; films/*|experiments/*|new:films/*|new:experiments/*) id_ok "$(basename "${FROM%@*}")" || { echo "::error::bad from: $FROM"; exit 1; };;
+              *) echo "::error::from must be films/<id>[@N], experiments/<id>[@N], new or new:films/<id>[@N]"; exit 1;; esac
           fi
           echo "store=$store" >> "$GITHUB_OUTPUT"
           echo "Outputs are saved to: $store"
@@ -255,7 +255,7 @@ jobs:
             python -m paperwing.store import "$dir" "films/$1"
           }
           mkdir -p "$out"
-          base=""
+          base=""; fresh=""
           if [ "$AREA" = "experiments" ]; then
             target="experiments/${EXPERIMENT:-$name-run$GITHUB_RUN_NUMBER}"
           else
@@ -272,14 +272,21 @@ jobs:
             python -m paperwing.store pull "$target@$v" "$out" "${media[@]}"
           elif [ "$AREA" = "experiments" ] && [ "$FROM" != "new" ]; then
             from="${FROM:-films/$name}"
+            # new:<ref>: start from scratch, linked to that version so its Versions page shows the experiment
+            case "$from" in new:*) from="${from#new:}"; fresh=1;; esac
             src="${from%@*}"
             [ "${src%%/*}" = "films" ] && first_save "${src#films/}"
             if latest "$src"; then
               [ "$from" = "$src" ] && from="$src@$v"
-              echo "Starting $target from $from"
-              python -m paperwing.store pull "$from" "$out" "${media[@]}"
+              if [ -n "$fresh" ]; then
+                echo "Starting $target from scratch, as a branch of $from"
+              else
+                echo "Starting $target from $from"
+                python -m paperwing.store pull "$from" "$out" "${media[@]}"
+              fi
               base="$from"
             else
+              fresh=""
               echo "$src has no versions; $target starts from scratch"
             fi
           elif [ "$AREA" = "films" ]; then
@@ -292,7 +299,7 @@ jobs:
               echo "$target is new"
             fi
           fi
-          { echo "out=$out"; echo "target=$target"; echo "base=$base"; } >> "$GITHUB_OUTPUT"
+          { echo "out=$out"; echo "target=$target"; echo "base=$base"; echo "fresh=$fresh"; } >> "$GITHUB_OUTPUT"
 
       - name: Generate
         if: ${{ inputs.task == 'generate' || inputs.task == '' }}
@@ -302,6 +309,7 @@ jobs:
           OUT: ${{ steps.load.outputs.out }}
           TARGET: ${{ steps.load.outputs.target }}
           BASE: ${{ steps.load.outputs.base }}
+          FRESH: ${{ steps.load.outputs.fresh }}
         run: |
           out="${OUT:-$RUNNER_TEMP/gen/$(basename "$MANIFEST" .json)}"
           if [ "$DRY_RUN" = "true" ]; then
@@ -311,7 +319,7 @@ jobs:
           if [ "$STORE" = "bucket" ]; then
             # Upload each paid file as soon as it is written, and keep the run's checkpoint; the next step saves the
             # run as one version.
-            python -m paperwing.store watch "$out" "$TARGET" ${BASE:+--base "$BASE"} &
+            python -m paperwing.store watch "$out" "$TARGET" ${BASE:+--base "$BASE"} ${FRESH:+--fresh} &
             watcher=$!
             echo "$watcher" > "$RUNNER_TEMP/watcher.pid"
             trap 'kill -TERM "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null || true' EXIT
@@ -330,6 +338,7 @@ jobs:
           OUT: ${{ steps.load.outputs.out }}
           TARGET: ${{ steps.load.outputs.target }}
           BASE: ${{ steps.load.outputs.base }}
+          FRESH: ${{ steps.load.outputs.fresh }}
         run: |
           if [ -f "$RUNNER_TEMP/watcher.pid" ]; then   # a cancelled run may have left the watcher running
             pid=$(cat "$RUNNER_TEMP/watcher.pid"); kill -TERM "$pid" 2>/dev/null || true
@@ -337,7 +346,7 @@ jobs:
           fi
           [ -f "$OUT/project.json" ] || { echo "Nothing to save."; exit 0; }
           for attempt in 1 2 3; do
-            if python -m paperwing.store push "$OUT" "$TARGET" ${BASE:+--base "$BASE"} ${NOTE:+--note "$NOTE"}; then
+            if python -m paperwing.store push "$OUT" "$TARGET" ${BASE:+--base "$BASE"} ${FRESH:+--fresh} ${NOTE:+--note "$NOTE"}; then
               python -m paperwing.store history "$TARGET" | tail -5
               { echo "### Saved to the bucket: $TARGET"; echo '```'; python -m paperwing.store history "$TARGET" | tail -5; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
               # the Library card's small copy of the film (free; the card plays the film itself without it)

@@ -43,7 +43,8 @@ python -m paperwing.cloudrun start paperwing/runs/pw_red_r3.json [--area experim
 python -m paperwing.cloudrun list | status <execution> | logs <execution> | wait <execution> | cancel <execution>
 ```
 
-`from=new` in the workflow also starts a *film* with nothing in the bucket (`--new`). The hosted studio starts runs the
+`from=new` in the workflow also starts a *film* with nothing in the bucket (`--new`); an experiment's
+`from=new:films/<id>[@N]` (`--from new:films/<id>`) starts it from scratch as a branch of that version. The hosted studio starts runs the
 same way (its Run: `POST /api/projects/<key>/run`, which may add `area`, `experiment`, `from`, `note` and `new`) and
 shows an execution as a job card with the end of its log (`GET /api/jobs/cr-<execution>`); see `docs/VERCEL.md`. A
 run's progress is also visible in the bucket as it goes (the checkpoint), and every version it saves names the

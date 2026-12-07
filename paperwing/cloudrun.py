@@ -33,7 +33,7 @@ CONSOLE = "https://console.cloud.google.com"
 STAGES = ("storyboard", "voices", "sheets", "keyframes", "videos", "music")
 ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
 MANIFEST = re.compile(r"^paperwing/runs/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\.json$")
-FROM = re.compile(r"^(?:new|(?:films|experiments)/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}(?:@[0-9]{1,6})?)$")
+FROM = re.compile(r"^(?:new|(?:new:)?(?:films|experiments)/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}(?:@[0-9]{1,6})?)$")
 INPUTS = ("MANIFEST", "AREA", "EXPERIMENT", "FROM", "NOTE", "PAPERWING_STAGES", "MAX_IMAGES", "DRY_RUN", "NEW")
 DEFAULTS = {"region": "us-east1", "job": "paperwing-run"}
 
@@ -70,7 +70,7 @@ def check_inputs(env: dict) -> dict:
         raise ValueError("EXPERIMENT is for AREA=experiments")
     frm = (env.get("FROM") or "").strip()
     if frm and (not FROM.match(frm) or ".." in frm):
-        raise ValueError("FROM must be films/<id>[@N], experiments/<id>[@N] or new")
+        raise ValueError("FROM must be films/<id>[@N], experiments/<id>[@N], new or new:films/<id>[@N]")
     if frm and area != "experiments":
         raise ValueError("FROM is for AREA=experiments (a film run continues the film's latest version)")
     stages = [s for s in re.split(r"[\s,]+", env.get("PAPERWING_STAGES") or "") if s]

@@ -478,6 +478,16 @@ def _ids(xs) -> list | None:
     return ids if len(set(ids)) == len(ids) else None
 
 
+def link_only(rec: dict | None) -> dict | None:
+    """A version as the start of an experiment that starts from scratch (a workflow `from` of new:<area>/<id>[@N]):
+    the link to it without its files, so the experiment's first save records where it branched from (its Versions
+    page draws it there) while holding only what its own run made."""
+    if rec is None:
+        return None
+    return {"area": rec["area"], "film": rec["film"], "version": rec["version"], "records": {}, "files": {},
+            "renders": {}, "fresh": True}
+
+
 def merge3(base, latest, mine):
     """Three-way merge of JSON values: what `mine` changed since `base` goes on top of `latest`, wherever `latest`
     did not change the same thing; where both did, `latest` wins. Objects merge key by key, and lists of objects with
@@ -871,6 +881,8 @@ class Store:
         if latest is None and base is None and cp and cp.get("parent"):  # a resumed experiment's first save
             p = cp["parent"]
             base = self.record(p["area"], p["film"], p["version"])
+            if cp.get("fresh"):
+                base = link_only(base)
         start = latest or base
         rec = self.snapshot(root, area, film, cp or start, renders=renders, mtimes=mtimes)
         for k in ("kind", "state", "base"):
@@ -919,6 +931,8 @@ class Store:
         if latest is None and base is None and resumed and resumed.get("parent"):
             p = resumed["parent"]
             base = self.record(p["area"], p["film"], p["version"])
+            if resumed.get("fresh"):
+                base = link_only(base)
         start = latest or base
         parent = None
         if latest is None and base is not None:
@@ -941,6 +955,7 @@ class Store:
                 if due and rec["records"].get("project.json"):
                     rec.update({"format": FORMAT, "kind": "checkpoint", "state": "open", "area": area, "film": film,
                                 "base": latest["version"] if latest else 0, "parent": parent,
+                                **({"fresh": True} if parent and base.get("fresh") else {}),
                                 "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "by": by or ctx["by"],
                                 "what": describe(start, rec), "commit": ctx["commit"], "link": ctx["link"]})
                     self.put_working(name, rec)
@@ -1332,6 +1347,8 @@ def main(argv=None, store: Store | None = None) -> int:
         s.add_argument("--what")
         s.add_argument("--note")
         s.add_argument("--base", help="the version an experiment started from (area/id@N), for its first save")
+        s.add_argument("--fresh", action="store_true", help="with --base: the experiment started from scratch; "
+                                                            "record the link to --base without its files")
         s.add_argument("--no-renders", action="store_true")
     s = sub.add_parser("watch")
     s.add_argument("dir")
@@ -1339,6 +1356,7 @@ def main(argv=None, store: Store | None = None) -> int:
     s.add_argument("--interval", type=float, default=float(os.environ.get("PAPERWING_WATCH_SECONDS") or 30.0))
     s.add_argument("--project-every", type=float, default=120.0)
     s.add_argument("--base")
+    s.add_argument("--fresh", action="store_true")
     s.add_argument("--by")
     s = sub.add_parser("verify")
     s.add_argument("ref")
@@ -1412,6 +1430,8 @@ def main(argv=None, store: Store | None = None) -> int:
                 base = st.record(ba, bf, bv)
                 if base is None:
                     raise NotFound(f"{a.base} does not exist")
+                if a.fresh:
+                    base = link_only(base)
             mtimes = None
             if a.cmd == "import":
                 if st.latest_number(area, film):
@@ -1433,6 +1453,8 @@ def main(argv=None, store: Store | None = None) -> int:
             if a.base:
                 ba, bf, bv = parse_ref(a.base)
                 base = st.record(ba, bf, bv)
+                if a.fresh:
+                    base = link_only(base)
             stop = threading.Event()
             for sig in (signal.SIGTERM, signal.SIGINT):
                 signal.signal(sig, lambda *_: stop.set())

@@ -842,7 +842,10 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   run that died before saving (`store resume`), runs `store watch` beside the pipeline so each paid file is uploaded
   once it stops changing, and ends with `store push` (renders included), also when the run fails or is cancelled:
   one version per run. Inputs: `area: experiments` (with `experiment`, `from`, `note`) saves a pipeline iteration
-  under `experiments/<id>` starting from the film's latest version, reusing its files; `task: import-films` /
+  under `experiments/<id>` starting from the film's latest version, reusing its files (`from: new` starts it from
+  scratch, unlinked; `from: new:films/<id>[@N]` starts it from scratch as a branch of that version: its first save
+  records the version as its parent without carrying any of its files, `store.link_only`, so the film's versions page
+  shows it); `task: import-films` /
   `verify-films` copy and check films from the branch. Experiment runs are titled `... (experiment <id>)` and do not
   lock the film. Hybrid manifests keep using the branch.
 - The hosted studio with `STUDIO_STORE=gcs` (`webapp/bucket.py`): `BucketFolder` is a `ProjectFolder` over a film's

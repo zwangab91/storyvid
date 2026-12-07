@@ -279,6 +279,46 @@ def test_an_experiment_starts_from_a_film_reuses_its_files_and_is_promoted_by_co
     assert open(f"{check}/media/video-1.mp4", "rb").read() == b"new animation prompt"
 
 
+def test_a_fresh_experiment_is_a_branch_of_the_film_but_holds_only_what_its_run_made(st, tmp_path):
+    """from=new:films/<id>: started from scratch (a timing test), still drawn under the film it branches from."""
+    st.push(film_folder(str(tmp_path / "src")), "films", "f", by="t")
+    run = str(tmp_path / "run")  # nothing pulled: the run makes everything again
+    write(f"{run}/project.json", json.dumps(project(clips=0)))
+    write(f"{run}/media/video-7.mp4", b"made by the fresh run")
+    write(f"{run}/spend.json", json.dumps({"total_usd": 0.75, "calls": []}))
+    stop = threading.Event()
+    base = S.link_only(st.record("films", "f"))
+    t = threading.Thread(target=lambda: st.watch(run, "experiments", "f-par", stop, interval=0.02, base=base))
+    t.start()
+    try:
+        deadline = time.time() + 5
+        while "media/video-7.mp4" not in (st.checkpoint("experiments", "f-par") or {}).get("files", {}) and \
+                time.time() < deadline:
+            time.sleep(0.02)
+    finally:
+        stop.set()
+        t.join(5)
+    cp = st.checkpoint("experiments", "f-par")
+    assert cp["fresh"] and cp["parent"] == {"area": "films", "film": "f", "version": 1}
+    assert set(cp["files"]) == {"media/video-7.mp4"}  # none of the film's files carried in
+    # the runner "dies"; the next run resumes the checkpoint and its push (no --base) keeps it fresh
+    nxt = str(tmp_path / "next")
+    assert S.main(["resume", "experiments/f-par", nxt], store=st) == 0
+    assert st.push(nxt, "experiments", "f-par", by="t", note="parallel 3") == 1
+    rec = st.record("experiments", "f-par")
+    assert rec["parent"] == {"area": "films", "film": "f", "version": 1} and "fresh" not in rec
+    assert set(rec["files"]) == {"media/video-7.mp4"} and rec["renders"] == {}
+    assert S.usd_of(rec) == 0.75 and "kuafu.mp4" not in rec["renders"]
+    # the CLI: --base with --fresh links without carrying files; without it, the film's files come along
+    other = str(tmp_path / "other")
+    write(f"{other}/project.json", json.dumps(project(clips=0)))
+    assert S.main(["push", other, "experiments/f-cli", "--base", "films/f@1", "--fresh"], store=st) == 0
+    rec = st.record("experiments", "f-cli")
+    assert rec["parent"]["film"] == "f" and set(rec["files"]) == set()
+    assert S.main(["push", other, "experiments/f-carry", "--base", "films/f@1"], store=st) == 0
+    assert "media/video-1.mp4" in st.record("experiments", "f-carry")["files"]
+
+
 def test_an_experiment_is_not_promoted_twice_even_after_a_verdict_but_new_work_is(st, tmp_path):
     src = film_folder(str(tmp_path / "src"))
     st.push(src, "films", "f", by="t")

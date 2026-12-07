@@ -308,6 +308,15 @@ def test_an_experiment_starts_from_the_film_and_keeps_its_parent_and_note(jobenv
     assert rc == 3  # its start has no versions: refused rather than made from scratch
     rc, calls = go(4, AREA="experiments", EXPERIMENT="scratch", FROM="new")
     assert rc == 0 and calls[0]["seen"] == [] and st.record("experiments", "scratch")["parent"] is None
+    # from scratch, as a branch of the film: nothing pulled, but its parent is the film's version
+    rc, calls = go(5, AREA="experiments", EXPERIMENT="timing", FROM="new:films/pw_red_r3")
+    rec = st.record("experiments", "timing")
+    assert rc == 0 and calls[0]["seen"] == []
+    assert rec["parent"] == {"area": "films", "film": "pw_red_r3", "version": 1}
+    assert set(rec["files"]) == {"media/video-1.mp4"}  # only what its own run made, uploaded as its own
+    assert rec["files"]["media/video-1.mp4"]["object"].startswith("experiments/timing/")
+    rc, calls = go(6, AREA="experiments", EXPERIMENT="timing2", FROM="new:films/not-in-bucket")
+    assert rc == 0 and st.record("experiments", "timing2")["parent"] is None  # nothing to link: plain from scratch
 
 
 def test_a_failed_run_still_saves_what_it_made_and_reports_the_failure(jobenv, monkeypatch):

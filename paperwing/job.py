@@ -5,8 +5,8 @@ The Cloud Run job `paperwing-run` runs this with its inputs in the environment (
     MANIFEST          a Paperwing manifest in paperwing/runs/ (baked into the image)
     AREA              films (the official film, default) or experiments
     EXPERIMENT        the experiment's id (AREA=experiments)
-    FROM              an experiment's start: films/<id>[@N] (default: the film's latest version), experiments/<id>[@N]
-                      or new
+    FROM              an experiment's start: films/<id>[@N] (default: the film's latest version), experiments/<id>[@N],
+                      new (from scratch), or new:films/<id>[@N] (from scratch, as a branch of that version)
     NOTE              what an experiment changes; kept with its version
     PAPERWING_STAGES  only these Auto Produce stages (empty: all, as Paperwing)
     MAX_IMAGES        storyvid.assets' image cap (default 12)
@@ -33,7 +33,7 @@ import time
 
 from . import cloudrun as C
 from .gcs import StoreError
-from .store import Store, open_store, parse_ref, ref_text
+from .store import Store, link_only, open_store, parse_ref, ref_text
 
 
 class Refused(Exception):
@@ -61,15 +61,23 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
         st.pull(area, film, out, n, media=media)
         return area, film, None
     if area == "experiments" and inputs["FROM"] != "new":
-        sa, sf, sv = parse_ref(inputs["FROM"] or f"films/{name}")
+        frm = inputs["FROM"] or f"films/{name}"
+        fresh = frm.startswith("new:")  # from scratch, linked to that version so its Versions page shows it
+        sa, sf, sv = parse_ref(frm[len("new:"):] if fresh else frm)
         latest = st.latest_number(sa, sf)
         if latest:
             v = sv or latest
+            if fresh:
+                rec = st.record(sa, sf, v)
+                if rec is None:
+                    raise Refused(f"{ref_text(sa, sf, v)} does not exist")
+                log(f"Starting {ref_text(area, film)} from scratch, as a branch of {ref_text(sa, sf, v)}")
+                return area, film, link_only(rec)
             log(f"Starting {ref_text(area, film)} from {ref_text(sa, sf, v)}")
             if st.pull(sa, sf, out, v, media=media) is None:
                 raise Refused(f"{ref_text(sa, sf, v)} does not exist")
             return area, film, st.record(sa, sf, v)
-        if not (new or dry):
+        if not (new or dry or fresh):
             raise Refused(f"{ref_text(sa, sf)} has no versions in the bucket, so {ref_text(area, film)} would start from "
                           "scratch and pay for everything again. If the film is still only on the generated-assets "
                           f"branch, copy it first (gh workflow run assets.yml -f task=import-films -f films={sf}); to "

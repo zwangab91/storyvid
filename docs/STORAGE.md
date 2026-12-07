@@ -95,6 +95,10 @@ renders/current/films.json                 which film each story opens as, after
 - **Branches.** Several experiments can run at once from the same film (a `/goal` session's subagents, each trying
   one direction): each is its own folder under `experiments/`, started from a film version (`-f from=films/<id>@N`,
   default the latest) or from another experiment (`-f from=experiments/<id>@N`), so they never write over each other.
+  An experiment that must make everything again (a timing test, a fresh rebuild) starts from scratch as a branch of a
+  version (`-f from=new:films/<id>[@N]`): it reuses none of that version's files, but records it as where it started,
+  so the film's versions page shows it. A plain `-f from=new` experiment has no film to hang from and does not appear
+  on any versions page.
   The film itself stays one line: promoting an experiment makes the film exactly what the experiment made (versions
   are whole snapshots, not changes), so promoting two parallel experiments keeps only the second. Combining two
   directions means running a new experiment from the better one with the other's change applied; a scene-level merge
