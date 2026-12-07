@@ -63,7 +63,7 @@ const PATCHES: Record<string, Patch[]> = {
       replace:
         "import { createInitialPilotProjects } from './data/pilotStories';\n" +
         "import { VersionBanner, VersionsPage, loadVersion, setHashKey, useStoryvidNav } from '../../overrides/VersionsPage';\n" +
-        "import { cloudHasUnsyncedEdits, cloudSyncState } from '../../overrides/cloudArchive';\n" +
+        "import { cloudHasUnsyncedEdits } from '../../overrides/cloudArchive';\n" +
         "import { discardDraft, getSaveState, useSaveStates, type StoryvidProject } from '../../overrides/projectStorage';",
     },
     {
@@ -161,8 +161,9 @@ const PATCHES: Record<string, Patch[]> = {
         "            {activeStage === 'auto' && (",
     },
     // Paperwing's Drive panel over Google Cloud (overrides/cloudArchive.ts). "Unsynced edits" is the film's draft (or a
-    // destination folder other than its own), not Paperwing's local timestamps; the status line before any Sync is
-    // the version on screen ("Synced · <when it was saved>", Open: its folder in Cloud Console).
+    // destination folder other than its own), not Paperwing's local timestamps. The status line is Paperwing's own:
+    // "Synced · <when the version on screen was saved>" (archiveRef.lastSyncedAt), and after a Sync "Synced N files"
+    // with Open (the folder just synced, in Cloud Console).
     {
       find: `            hasUnsavedChanges={(() => {
               const ref = getDefaultArchiveRef(activeProject);
@@ -184,10 +185,6 @@ const PATCHES: Record<string, Patch[]> = {
       replace: '            hasUnsavedChanges={cloudHasUnsyncedEdits(activeProject)}',
     },
     { find: '            onResetPilot={handleResetPilot}', replace: '            onResetPilot={(id) => void handleDiscardCloudEdits(id)}' },
-    {
-      find: '            driveSyncState={driveSyncByProject[activeProject.id]}',
-      replace: '            driveSyncState={cloudSyncState(activeProject, driveSyncByProject[activeProject.id])}',
-    },
     {
       find: '`https://drive.google.com/drive/folders/${plan.existingProjectFolderId}`',
       replace: 'plan.existingProjectFolderId',

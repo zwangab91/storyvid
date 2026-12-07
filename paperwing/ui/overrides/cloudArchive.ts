@@ -211,20 +211,6 @@ export async function setDriveArchiveLock(params: {
 }
 
 // ---------------------------------------------------------------- the panel's state
-/** The panel's status line before anything is synced in this window, as Paperwing shows a story it loaded from Drive:
- *  "Synced · <when its version was saved>" and Open (the film's folder in Cloud Console). After a Sync, Paperwing's own
- *  state (App.tsx) is shown; Open stays on the film the story is now. */
-export function cloudSyncState<T extends { status?: string; message?: string; folderUrl?: string; lastSyncedAt?: number }>(
-  project: StoryProject,
-  state: T | undefined
-): T | undefined {
-  const s = (project as StoryvidProject).storyvidStorage;
-  if (!s?.key || s.readOnly) return state;
-  const base = { status: 'synced', lastSyncedAt: project.archiveRef?.lastSyncedAt, folderUrl: s.console } as T;
-  if (!state) return base;
-  return { ...base, ...state, folderUrl: s.console || state.folderUrl } as T;
-}
-
 /** "Unsynced edits": changes in the film's draft (or on their way to it), or a destination folder other than the
  *  film's own (Sync then saves a copy there). */
 export function cloudHasUnsyncedEdits(project: StoryProject): boolean {

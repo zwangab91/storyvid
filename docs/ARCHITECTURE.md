@@ -637,9 +637,10 @@ them.
     (or a change on its way to it) or the destination is another folder, and Sign out (of the studio). The
     destination box, `Cloud Storage / Paperwing / films / <film>`, opens Paperwing's folder editor: the Series Folder
     is always `films` (experiments are on the versions page), the Story Folder is the film. The status line is
-    Paperwing's, "Synced · <when the version on screen was saved>", and **Open** goes to the film's folder in Google
-    Cloud Console's Storage browser (`bucket.console_url`: bucket and project from `paperwing/store.json`; it opens for
-    a Google account with access to the project). Paperwing's "Reset pilot template" is **Discard unsynced edits**
+    Paperwing's: "Synced · <when the version on screen was saved>", and after a Sync in this window "Synced N files as
+    version N" with **Open**, the folder just synced in Google Cloud Console's Storage browser (`bucket.console_url`:
+    bucket and project from `paperwing/store.json`; it opens for a Google account with access to the project). As in
+    Paperwing, Open is not there before a Sync; any film's folder is a click away in Browse (Open in Google Cloud). Paperwing's "Reset pilot template" is **Discard unsynced edits**
     (drops the draft, or a destination folder other than the film's, and shows the latest version).
   - **Sync**: `POST /api/ui/plan` compares the draft (or the version on screen) with the destination folder's latest
     version, file by file by SHA-256, and Paperwing's confirm dialog lists what it would write, with notes (a stale
