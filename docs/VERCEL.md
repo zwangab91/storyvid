@@ -72,7 +72,7 @@ Create a new project in the team, separate from any other project there. Use the
 
 `vercel.json` sets everything else:
 - the build: `scripts/build_site.sh` builds Paperwing's screens into `paperwing/ui/dist/paperwing/`.
-- redirects: `/`, `/studio`, `/studio/`, `/classic` and `/classic/*` to `/paperwing/` (temporary), and `/paperwing`
+- redirects: `/`, `/studio`, `/studio/`, `/classic`, `/classic/` and `/classic/*` to `/paperwing/` (temporary), and `/paperwing`
   to its trailing-slash URL.
 - the sign-in gate: `middleware.ts` at the repository root (Vercel Routing Middleware, Node.js) runs before every
   request but `/api/*`. Without the `pw_studio` cookie (or, for a GET, the read token) a page answers the sign-in form.

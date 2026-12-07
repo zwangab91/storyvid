@@ -838,7 +838,7 @@ print('ok')
     moves = {r["source"]: (r["destination"], r["permanent"]) for r in vc["redirects"]}
     assert moves["/"] == ("/paperwing/", False)  # Paperwing's screens are the front door; not permanent, so it can change
     assert moves["/studio/"] == moves["/studio"] == ("/paperwing/", False)  # the unified studio is retired
-    assert moves["/classic"] == moves["/classic/:path*"] == ("/paperwing/", False)  # so is the classic page
+    assert moves["/classic"] == moves["/classic/"] == moves["/classic/:path*"] == ("/paperwing/", False)  # and this
     with open(os.path.join(ROOT, "scripts", "build_site.sh"), encoding="utf-8") as f:
         assert "dist/classic/" not in f.read()  # not on the site
 

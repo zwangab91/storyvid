@@ -37,6 +37,11 @@
       "permanent": false
     },
     {
+      "source": "/classic/",
+      "destination": "/paperwing/",
+      "permanent": false
+    },
+    {
       "source": "/classic/:path*",
       "destination": "/paperwing/",
       "permanent": false
