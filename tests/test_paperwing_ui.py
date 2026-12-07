@@ -210,3 +210,46 @@ def test_versions_show_branches_experiments_from_experiments_and_promotions(stud
     assert js("POST", "/api/ui/commit", {"key": KEY, "draftGen": gen, "force": True})[1]["version"] == 4
     top = js("GET", f"/api/ui/versions?key={KEY}")[1]["versions"]
     assert top[0]["basedOn"] == "2" and top[1]["restoredFrom"] == "1"
+
+
+def test_links_anywhere_in_the_project_go_back_to_references_and_a_stray_signed_link_is_refused(studio, bucket):
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    st = bucket["st"]
+    rec = st.record("films", KEY)
+    p = json.loads(rec["records"]["project.json"])
+    # the active language's own copy, as locales.snapshot_current_audio_locale (and Paperwing) keep it: the same
+    # references a second time, outside the media fields
+    p["activeAudioLocale"] = "en"
+    p["audioLocales"] = {"en": {"language": "en", "scenes": {sc["id"]: {"narrationAudio": sc.get("narrationAudio")}
+                                                              for sc in p["scenes"]}}}
+    new = {k: rec[k] for k in ("records", "files", "renders")}
+    new["records"] = {**new["records"], "project.json": json.dumps(p)}
+    st.save("films", KEY, new, rec["version"], by="t", what="dubbed")
+    film = next(x for x in stories(js) if x["storyvidStorage"]["key"] == KEY)
+    first = film["scenes"][0]["id"]
+    assert p["scenes"][0]["narrationAudio"]
+    assert film["audioLocales"]["en"]["scenes"][first]["narrationAudio"].startswith("https://storage.googleapis.com/")
+    film["scenes"][0]["narrationText"] = "Changed."
+    code, r = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "draftGen": film["storyvidStorage"]["draftGen"],
+                                          "project": film})
+    assert code == 200, r
+    code, c = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": r["draftGen"]})
+    assert code == 200 and c["version"] == 3, c
+    saved = st.record("films", KEY)["records"]["project.json"]
+    assert "X-Goog-Signature" not in saved and "storage.googleapis.com" not in saved
+    assert json.loads(saved)["audioLocales"]["en"]["scenes"][first]["narrationAudio"] == p["scenes"][0]["narrationAudio"]
+    # a signed link to anything else (another bucket, an expired copy pasted in) is refused rather than kept
+    film = stories(js)[-1]
+    film["audioLocales"]["en"]["scenes"][first]["narrationAudio"] = (
+        "https://storage.googleapis.com/another-bucket/x.wav?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Signature=ab")
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 3, "draftGen": film["storyvidStorage"]["draftGen"],
+                                             "project": film})
+    assert code == 400 and "audioLocales.en.scenes" in body["error"], body
+    # a link into this bucket that is not one of the film's files is refused too
+    film["audioLocales"]["en"]["scenes"][first]["narrationAudio"] = \
+        f"https://storage.googleapis.com/{st.b.name}/films/other/media/x.wav?X-Goog-Signature=ab"
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 3, "draftGen": film["storyvidStorage"]["draftGen"],
+                                             "project": film})
+    assert code == 400, body

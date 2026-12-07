@@ -621,8 +621,11 @@ them.
   the generation it replaces (`ifGenerationMatch`), so a second window that read an older draft gets 409 and the
   panel says to reload. The draft lives under `renders/` because that is the only prefix the bucket's service account
   may replace; replaced drafts stay recoverable for 30 days (soft delete). The server undoes the links (signed link →
-  the film's file, raw pilot link → Paperwing's `/src/assets/images/` reference) and refuses media made in the browser
-  (`data:` URLs) for now; a change that returns the film to its version closes the draft.
+  the film's file, raw pilot link → Paperwing's `/src/assets/images/` reference) wherever they are in the project,
+  not only in the media fields: a language's own copy in `audioLocales` holds the active language's voices a second
+  time, and Paperwing's language switcher copies the live links. A signed link still left (one to another bucket or
+  film) is refused, never saved, since it stops working within hours. Media made in the browser (`data:` URLs) are
+  refused for now; a change that returns the film to its version closes the draft.
   - `POST /api/ui/commit` (Save Version, and Sync into the film's own folder; with an optional name, `label`) saves
     the draft as the next version (`exact`), keeping the latest spend ledger, edit log and renders, and closes the
     draft. It is refused while the film is locked as Golden Master, waits while a run of the film is queued or running, and if a version was saved after the draft started (`stale`), it answers 409 and

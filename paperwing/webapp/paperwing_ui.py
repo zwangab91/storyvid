@@ -39,6 +39,10 @@ from .model import PILOT_PREFIX, media_refs, newest_runs, summary, with_media_ur
 ADDED = ("storyvidFolder", "storyvidStorage")  # what this site adds to a project; never saved
 GCS_HOST = "storage.googleapis.com"
 LABEL_MAX = 120
+SIGNED = ("X-Goog-Signature=", "X-Goog-Credential=")  # a V4 signed link: never saved (it dies within 12 hours)
+# fields that hold a media file wherever they appear (a language's own copy in audioLocales keeps the same names)
+MEDIA_KEYS = {"referenceSheetImage", "coverImage", "musicAudio", "narrationAudio", "keyframeImage", "videoClipUrl",
+              "audio"}
 
 
 class BadSave(Exception):
@@ -91,7 +95,11 @@ class PaperwingUI:
         return with_media_urls(p, lambda rel: f.media_url(rel))
 
     def refs_back(self, f: BucketFolder | None, p: dict) -> dict:
-        """Undo `links`: every media link goes back to the reference it was made from."""
+        """Undo `links`: every link to the film's files or to Paperwing's pilot art goes back to the reference it was
+        made from, wherever it is in the project. `links` replaces a reference wherever its text appears, so a copy of
+        it outside the media fields (a language's own copy in audioLocales, which holds the active language's voices a
+        second time) comes back as a link too; and Paperwing's language switcher copies the live links in the browser.
+        A signed link that is left over is refused: it would stop working within hours."""
         bucket = self.app.st.b.name
         by_object = {}
         if f is not None:
@@ -117,7 +125,26 @@ class PaperwingUI:
                     raise BadSave(400, f"{obj} is not one of this film's files.")
                 return rel
             return v  # a reference already (or a link from elsewhere): kept as it is
-        return map_media(p, back)
+
+        def walk(v, where: str, media: bool):
+            if isinstance(v, dict):
+                return {k: walk(x, f"{where}.{k}" if where else k,
+                                k in MEDIA_KEYS or k == "masterNarrationTracks" or (media and where.endswith(
+                                    "masterNarrationTracks"))) for k, x in v.items()}
+            if isinstance(v, list):
+                return [walk(x, f"{where}[{i}]", False) for i, x in enumerate(v)]
+            if not isinstance(v, str) or not v:
+                return v
+            if v.startswith("data:"):
+                return back(v) if media else v  # a file made in the browser is refused where a file goes
+            if not v.startswith(("https://", "http://")):
+                return v
+            got = back(v)
+            if any(s in got for s in SIGNED):
+                raise BadSave(400, f"This change carries a link that stops working within hours ({where}); reload "
+                                   "the story and make the change again.")
+            return got
+        return walk(map_media(p, back), "", False)
 
     # ------------------------------------------------------------------ the Library
     def storage(self, f: BucketFolder | None, p: dict, role: str | None, latest: int | None = None,
