@@ -599,7 +599,8 @@ them.
     without a rendered film opens its Screening Room, as Preview did. The card's `<video>` is keyed on its links, so
     another film (or a fresh link) on the same card plays, not the one it first loaded;
     `App.tsx` renders the versions page and the banner, follows `#versions=<film key>` addresses
-    (`overrides/nav.ts`) and wires the Drive panel to the film's draft (below); Paperwing's Drive panel
+    (`overrides/nav.ts`) and wires the Drive panel to the film's draft (below); a tab of the top bar on a versions page
+    opens that page's story. Paperwing's Drive panel
     (`PipelineRail`), Drive Library (`ArchiveBrowserModal`, one step wider), confirm dialog (`DriveConfirmModal`, plus
     a version name field) and sign-in button keep their layout, with "Google Cloud" for "Google Drive" and words that
     say what the bucket does; the Screening Room's "Stage Film for Drive" is "Render Film" (in the browser, for
@@ -615,6 +616,10 @@ them.
   next write must name), `stale`, `canSave` (signed in for editing, the draft or the latest version, a film not an
   experiment), `canEdit`, `readOnly`, what saved it (`syncedBy`: who saved the version the panel's time is of) and
   the rendered film's download.
+- **Signed links last 6 to 12 hours** (`paperwing/gcs.py`): a tab shown again (or focused, or still open) three hours
+  after the stories were fetched fetches them again (`useFreshStories` in `overrides/pilotStories.ts`). A story with
+  nothing waiting to be saved is taken whole; any other (a change on its way or not kept, or a version or experiment
+  on screen) keeps what is on screen and only gets the new links (`relink`, by object path), so no change is lost.
 - **Drafts and versions.** A version is something meant to be kept: **Sync** (the rail) or **Save Version** (the
   versions page), a pipeline run's end, a restore, a promotion. In between, every change Paperwing hands to `saveProjectToDb` (`overrides/projectStorage.ts`)
   is sent a moment (1.5 s) after the last one, one at a time, to `POST /api/ui/save`, which keeps it in the film's
@@ -626,6 +631,13 @@ them.
   may replace; replaced drafts stay recoverable for 30 days (soft delete). The server undoes the links (signed link →
   the film's file, raw pilot link → Paperwing's `/src/assets/images/` reference) and refuses media made in the browser
   (`data:` URLs) for now; a change that returns the film to its version closes the draft.
+  - What is kept is what the person changed, never a screen's passing state (`forSaving`): a Generate's
+    "generating" or "error" status and message (generation is off on the hosted site until Milestone 2, so every
+    Generate fails; the buttons stay) and a film rendered in the browser (`exportedRenders`) are shown but saved as
+    the version had them, so they make no draft.
+  - A change the studio did not keep (an error other than 409) is not dropped: the banner says "Your last change was
+    not saved" with **Try again**, the panel's status line says "Not saved: …" in red and counts it as Unsynced edits,
+    the next change carries it, Browse → Load and the versions page wait for it (`settle`), and leaving the page warns.
   - `POST /api/ui/commit` (Save Version, and Sync into the film's own folder; with an optional name, `label`) saves
     the draft as the next version (`exact`), keeping the latest spend ledger, edit log and renders, and closes the
     draft. It is refused while the film is locked as Golden Master, waits while a run of the film is queued or running, and if a version was saved after the draft started (`stale`), it answers 409 and
@@ -635,7 +647,8 @@ them.
     before replacing unsaved changes (`replace`).
   - A pilot with no film yet (the caterpillar as Paperwing ships it) becomes film `pw_<slug>` on its first change
     (`film_id_for`: `pw_very_hungry_caterpillar`): version 1 is the pilot as Paperwing ships it, the change its draft.
-    Before that its panel already names that film (the template's `archiveRef`, never synced).
+    Before that its panel already names that film (the template's `archiveRef`, never synced), and when the save
+    answers `created` the screens take on the film's storage (`onStorageChange`), so Sync is that film's version 2.
 - **The versions page** (`overrides/VersionsPage.tsx`; `GET /api/ui/versions?key=`, `GET /api/ui/project?key=&version=`):
   the story's cover, which plays the film as the Library's cards do (`FilmThumb`; there is no Preview button, the
   owner's choice), and **Continue Editing** (the draft) or **Open Latest Version**, then the story as a tree, newest
@@ -661,16 +674,23 @@ them.
   `versions()` in `paperwing_ui.py` lists the experiments whose chain of first parents ends at this film (one listing
   and each experiment's version 1, in parallel). A saved version opens read-only (the latest too while there is a
   draft), under a banner (`VersionBanner`) with **Continue from version N** and Open latest; the banner also offers
-  Save mine anyway / Discard mine for a stale draft, Reload after a 409, and Sign in to edit to a visitor with the
-  view password.
+  Save mine anyway / Discard mine for a stale draft, Reload after a 409, Try again after a change was not kept, and
+  Sign in to edit to a visitor with the view password. On a read-only view a change is not made (`blockReadOnlyEdit`
+  in `App.tsx`'s `updateProjectById`; the inputs stay as they were) and a note at the foot of the window says why for
+  a few seconds; switching the Screening Room's audio track still works (a way of looking, never saved).
+  A version or an experiment opened from here is a visit: it is on screen under the story's id, but the Library and
+  the versions page keep showing the film (its draft or latest version), and going back to either (or All stories)
+  puts the film back on screen with its save state (`isVisit`, `restoreHome`).
 - **Paperwing's Drive panel and Library, over Google Cloud** (`overrides/cloudArchive.ts` in the browser,
   `webapp/cloud_library.py` on the server). Paperwing's controls, one for one:
   - **The panel** (the rail, as Paperwing lays it out): "Google Cloud", **Unsynced edits** when the film has a draft
     (or a change on its way to it) or the destination is another folder, and Sign out (of the studio). The
     destination box, `Cloud Storage / Paperwing / films / <film>`, opens Paperwing's folder editor: the Series Folder
-    is always `films` (experiments are on the versions page), the Story Folder is the film. The status line is
-    Paperwing's: "Synced · <when the version on screen was saved>", and after a Sync in this window "Synced N files as
-    version N" with **Open**, the folder just synced in Google Cloud Console's Storage browser (`bucket.console_url`:
+    is always `films` (experiments are on the versions page), the Story Folder is the film. Sync and the folder editor
+    are off while a read-only view is on screen (Sync would save the draft or the latest version, not what is shown),
+    with why ("Continue from this version to change it"). The status line is Paperwing's, saying which version it
+    means: "Version N · <when the version on screen was saved>" (with the date when not today; its tooltip says who
+    saved it), and after a Sync in this window "Synced N files as version N" with **Open**, the folder just synced in Google Cloud Console's Storage browser (`bucket.console_url`:
     bucket and project from `paperwing/store.json`; it opens for a Google account with access to the project). As in
     Paperwing, Open is not there before a Sync; any film's folder is a click away in Browse (Open in Google Cloud). Paperwing's "Reset pilot template" is **Discard unsynced edits**
     (drops the draft, or a destination folder other than the film's, and shows the latest version).

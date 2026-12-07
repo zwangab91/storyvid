@@ -6,6 +6,12 @@
 // The screens assume at least one project, so this module settles that before the app mounts: when the site asks
 // for a password (STUDIO_VIEW_PASSWORD) it shows a sign-in form first, and when the projects cannot be loaded it
 // shows why and stops there.
+//
+// The media links are signed and last 6 to 12 hours (paperwing/gcs.py), so a tab left open overnight would show
+// broken covers, previews and players. useFreshStories fetches the stories again when the tab is back (or still open)
+// after a few hours; App.tsx (patched in plugin.ts) takes a fresh story whole where nothing is waiting to be saved,
+// and elsewhere only its new links (relink), so no change is lost.
+import { useEffect, useRef } from 'react';
 import type { StoryProject } from '../upstream/src/types/studio';
 import { adoptProject } from './projectStorage';
 
@@ -91,6 +97,87 @@ async function loadProjects(): Promise<StoryProject[]> {
 
 const loaded: StoryProject[] = await loadProjects();
 for (const p of loaded) adoptProject(p); // what later changes are compared with (projectStorage.ts)
+let fetchedAt = Date.now(); // when the stories on screen were fetched
+
+const STALE_AFTER = 3 * 3600 * 1000; // links are good for at least 6 hours after they are handed out
+const CHECK_EVERY = 10 * 60 * 1000;
+
+/** Calls onFresh with the stories as the studio has them now, once the ones on screen are a few hours old: when the
+ *  tab is shown again, gets the focus, or every few minutes while it is shown. */
+export function useFreshStories(onFresh: (projects: StoryProject[]) => void) {
+  const ref = useRef(onFresh);
+  ref.current = onFresh;
+  useEffect(() => {
+    let busy = false;
+    const check = async () => {
+      if (busy || document.visibilityState !== 'visible' || Date.now() - fetchedAt < STALE_AFTER) return;
+      busy = true;
+      try {
+        const a = await getProjects();
+        if (a.status === 200 && Array.isArray(a.body.projects) && a.body.projects.length) {
+          fetchedAt = Date.now();
+          ref.current(a.body.projects);
+        }
+      } catch {
+        // offline for now: the next check tries again
+      } finally {
+        busy = false;
+      }
+    };
+    const onCheck = () => void check();
+    document.addEventListener('visibilitychange', onCheck);
+    window.addEventListener('focus', onCheck);
+    const t = window.setInterval(onCheck, CHECK_EVERY);
+    return () => {
+      document.removeEventListener('visibilitychange', onCheck);
+      window.removeEventListener('focus', onCheck);
+      window.clearInterval(t);
+    };
+  }, []);
+}
+
+// A link's identity: the object it names (its address without the signature), and whether it downloads.
+function linkKey(u: string): string | null {
+  if (!/^(https?:\/\/|\/)/.test(u) || !u.includes('?')) return null;
+  const [path, query] = u.split('?', 2);
+  return `${path}${/(^|&)(response-content-disposition|download)=/.test(query) ? ' (download)' : ''}`;
+}
+
+/** Every signed link in these projects, by the object it names. */
+export function freshLinks(projects: StoryProject[]): Map<string, string> {
+  const out = new Map<string, string>();
+  const walk = (v: unknown) => {
+    if (typeof v === 'string') {
+      const k = linkKey(v);
+      if (k) out.set(k, v);
+    } else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(projects);
+  return out;
+}
+
+/** The project with each signed link that names an object in `links` replaced by the fresh one (nothing else
+ *  changes; the same project when no link did). */
+export function relink<T>(p: T, links: Map<string, string>): T {
+  let changed = false;
+  const walk = (v: unknown): unknown => {
+    if (typeof v === 'string') {
+      const k = linkKey(v);
+      const f = k ? links.get(k) : undefined;
+      if (f && f !== v) {
+        changed = true;
+        return f;
+      }
+      return v;
+    }
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  const out = walk(p) as T;
+  return changed ? out : p;
+}
 
 /** Signed in with the studio password (not the view password): Paperwing's Drive panel shows as connected
  *  (googleAuth.ts). */

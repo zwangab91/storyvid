@@ -37,15 +37,18 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FilmThumb, filmMedia, storyCover } from './FilmThumb';
 import type { StageId, StoryProject } from '../upstream/src/types/studio';
-import { hashKey, setHashKey, VERSIONS_EVENT } from './nav';
+import { hashKey, setHashKey } from './nav';
 import {
   adoptProject,
   continueFrom,
   discardDraft,
+  retrySave,
   saveVersion,
   settle,
+  useRefusedEdit,
   useSaveState,
   type StoryvidProject,
 } from './projectStorage';
@@ -359,9 +362,12 @@ interface PageProps {
 export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) {
   const p = project as StoryvidProject;
   const s = p.storyvidStorage;
-  const live = useSaveState(p.id);
+  // The page shows the story's film (App.tsx hands it the Library's entry, and puts the film back on screen first):
+  // the save state of a visit (an older version, an experiment) is not the film's.
+  const state = useSaveState(p.id);
+  const live = state?.visit ? undefined : state;
   const key = live?.key ?? s?.key ?? null;
-  const filmKey = key?.startsWith('exp~') ? null : key; // an experiment on screen: its film's versions are not known here
+  const filmKey = key?.startsWith('exp~') ? null : key;
   const [data, setData] = useState<VersionsAnswer | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState<string>('');
@@ -583,9 +589,8 @@ export function VersionsPage({ project, onBack, onOpen, onReplace }: PageProps) 
           <div className="rounded-2xl border border-dashed border-[#E4E1DA] bg-white px-6 py-10 text-center">
             <p className="font-display text-lg text-[#18181B]">No versions yet</p>
             <p className="mt-1 text-sm text-[#57534E]">
-              {key?.startsWith('exp~')
-                ? 'An experiment is on screen. Open the story from the Library to see its film’s versions.'
-                : 'This story is as Paperwing ships it. Your first change keeps it in Google Cloud, as version 1 with your change as its draft.'}
+              This story is as Paperwing ships it. Your first change keeps it in Google Cloud, as version 1 with your change
+              as its draft.
             </p>
           </div>
         ) : !data ? (
@@ -912,8 +917,19 @@ interface BannerProps {
 }
 
 /** Over the pipeline when what is on screen is not simply the film to edit: a saved version (read-only), a draft that
- *  a newer version overtook, a draft another window changed, an experiment, or a viewer's visit. */
-export function VersionBanner({ project, onReplace, onShowVersions }: BannerProps) {
+ *  a newer version overtook, a draft another window changed, a change the studio could not keep, an experiment, or a
+ *  viewer's visit. A change refused on a read-only view (projectStorage.ts blockReadOnlyEdit) also says so in a note at
+ *  the foot of the window, where the typing was. */
+export function VersionBanner(props: BannerProps) {
+  return (
+    <>
+      <Banner {...props} />
+      <RefusedNote project={props.project} />
+    </>
+  );
+}
+
+function Banner({ project, onReplace, onShowVersions }: BannerProps) {
   const p = project as StoryvidProject;
   const s = p.storyvidStorage;
   const live = useSaveState(p.id);
@@ -925,11 +941,12 @@ export function VersionBanner({ project, onReplace, onShowVersions }: BannerProp
 
   const experiment = Boolean(s.key?.startsWith('exp~'));
   const conflict = live?.status === 'conflict';
+  const notSaved = !conflict && live?.status === 'error';
   const stale = !experiment && Boolean(live?.draft ?? s.draft) && Boolean(live?.stale ?? s.stale);
   const older = !experiment && !s.draft && s.version < s.latest;
   const drafted = !experiment && !older && Boolean(s.hasDraft); // the latest saved version, while a draft exists
   const viewer = !experiment && !older && !drafted && s.readOnly;
-  if (!experiment && !older && !drafted && !viewer && !conflict && !stale) return null;
+  if (!experiment && !older && !drafted && !viewer && !conflict && !stale && !notSaved) return null;
 
   const run = async (what: string, fn: () => Promise<void>) => {
     setBusy(what);
@@ -982,12 +999,21 @@ export function VersionBanner({ project, onReplace, onShowVersions }: BannerProp
       await discardDraft(p.id);
       onReplace(await loadVersion(s.key!, null, p.id));
     });
+  const tryAgain = () =>
+    run('retry', async () => {
+      const st = await retrySave(p.id);
+      if (st?.status === 'error') throw new Error(st.error || 'Still not saved.');
+    });
 
   let title: string;
   let text: string;
   if (conflict) {
     title = 'This film changed in another window';
     text = `${live?.error || ''} Your last change here was not kept. Reload to see the film as it is now.`;
+  } else if (notSaved) {
+    title = 'Your last change was not saved';
+    const why = (live?.error || 'The studio did not answer').replace(/[.\s]*$/, '.');
+    text = `${why} It stays on screen and is sent again with your next change; leaving the page now would lose it.`;
   } else if (stale) {
     title = `Version ${latestNo} was saved after these changes started`;
     text = `Your unsaved changes are on version ${live?.version ?? s.base ?? s.version}; version ${latestNo} came since (a run, or another window). Save yours as the newest version, or discard them and open version ${latestNo}.`;
@@ -1013,7 +1039,13 @@ export function VersionBanner({ project, onReplace, onShowVersions }: BannerProp
         {error && <p className="text-[13px] text-[#D63A2A]">{error}</p>}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2">
-        {stale && !conflict && s.canEdit && (
+        {notSaved && (
+          <button type="button" disabled={Boolean(busy)} onClick={() => void tryAgain()} className={DARK}>
+            {busy === 'retry' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RotateCcw className="h-3.5 w-3.5" />}
+            Try again
+          </button>
+        )}
+        {stale && !conflict && !notSaved && s.canEdit && (
           <>
             <button type="button" disabled={Boolean(busy)} onClick={() => void saveAnyway()} className={DARK}>
               {busy === 'save' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
@@ -1078,15 +1110,41 @@ export function VersionBanner({ project, onReplace, onShowVersions }: BannerProp
   );
 }
 
-/** Opens the versions page from the Storage panel's button (an event, nav.ts) and from the address (#versions=<key>). */
+/** A change refused on a read-only view: what is on screen stays as it was, and this says why, for a few seconds. */
+function RefusedNote({ project }: { project: StoryProject }) {
+  const p = project as StoryvidProject;
+  const s = p.storyvidStorage;
+  const at = useRefusedEdit(p.id);
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (!at || Date.now() - at > 2000) return; // one refused before this view
+    setShown(at);
+    const t = window.setTimeout(() => setShown(0), 5000);
+    return () => window.clearTimeout(t);
+  }, [at]);
+  if (!shown || !s) return null;
+  const why = s.key?.startsWith('exp~')
+    ? 'an experiment is read-only here. Promote it on the versions page to change the film.'
+    : !s.draft && s.version < s.latest
+      ? `version ${s.version} is read-only. Continue from this version (above) to change it.`
+      : s.hasDraft
+        ? 'this saved version is read-only. Continue editing (above) to go back to your unsaved changes.'
+        : 'view only. Sign in with the studio password to make changes.';
+  return createPortal(
+    <div
+      role="status"
+      className="fixed bottom-6 left-1/2 z-50 max-w-[min(92vw,560px)] -translate-x-1/2 rounded-xl bg-[#18181B] px-4 py-2.5 text-[13px] text-white shadow-lg"
+    >
+      Not changed: {why}
+    </div>,
+    document.body
+  );
+}
+
+/** Opens the versions page from the address (#versions=<key>): after a reload, or from a link (the API's historyUrl). */
 export function useStoryvidNav(projects: StoryProject[], show: (projectId: string) => void) {
   const showRef = useRef(show);
   showRef.current = show;
-  useEffect(() => {
-    const onEvent = (e: Event) => showRef.current((e as CustomEvent<string>).detail);
-    window.addEventListener(VERSIONS_EVENT, onEvent);
-    return () => window.removeEventListener(VERSIONS_EVENT, onEvent);
-  }, []);
   const first = useRef(true);
   useEffect(() => {
     if (!first.current) return;
