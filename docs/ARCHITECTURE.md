@@ -578,7 +578,9 @@ them.
     too heavy to stream on hover and slow to seek. Each rendered MP4 gets a 360p copy (about 0.5 Mbit/s, a keyframe
     every second, mono sound; Kuafu: 4.5 MB for the 39 MB film) and a storyboard sheet (a 160x90 frame every second,
     ten to a row, about 230 KB), under `renders/previews/<the film's sha256, first 16>/` with a day-long
-    `Cache-Control`. They are named by the film's content, so they belong to no version and are never replaced. Every
+    `Cache-Control`. They are named by the film's content, so they belong to no version and are never replaced; so
+    each is made from the render as its version recorded it (read at that generation, its sha256 checked), and a
+    render a later one replaced is reported as not made rather than filed under the older content's name. Every
     run makes them after its save (`python -m paperwing.store previews <ref>`, a warning if it fails); the workflow's
     `make-previews` task makes them for films already in the bucket. `hosted.py` (`preview_of`) adds them to each MP4
     in `storyvidStorage.films` (`preview: {url, storyboard: {url, w, h, cols, step, count}}`) from one listing of the

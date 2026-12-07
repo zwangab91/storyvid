@@ -92,3 +92,42 @@ def test_the_index_reads_the_storyboard_layout_from_its_name(bucket):  # noqa: F
     entry = {"sha256": "0123456789abcdef" + "0" * 48}
     assert P.for_entry(bucket["st"].b, entry, idx)["storyboard"]["count"] == 150
     assert P.for_entry(bucket["st"].b, {"sha256": "f" * 64}, idx) is None
+
+
+def test_a_preview_is_made_from_the_render_its_version_recorded_never_a_later_one(bucket, monkeypatch):  # noqa: F811
+    """Preview names are create-only and named by the content's sha256: a copy of a later render filed under an older
+    version's name would stay wrong for good. ensure reads the render at the generation the version recorded and
+    checks its sha256; a render replaced since is reported as not made."""
+    st, fake = bucket["st"], bucket["fake"]
+    seen = []
+
+    def make(src, out):
+        with open(src, "rb") as f:
+            seen.append(f.read())
+        os.makedirs(out, exist_ok=True)
+        files = {P.PREVIEW: os.path.join(out, P.PREVIEW), "storyboard_160x90_c10_s1_n1.jpg": os.path.join(out, "s.jpg")}
+        for path in files.values():
+            with open(path, "wb") as f:
+                f.write(seen[-1])
+        return files
+    monkeypatch.setattr(P, "make", make)
+    v1 = st.record("films", KEY, 1)
+    old = v1["renders"]["fake-story.mp4"]
+    with open(os.path.join(bucket["folder"], "fake-story.mp4"), "wb") as f:
+        f.write(b"\0\0\0\x18ftypmp42 a later render")
+    st.push(bucket["folder"], "films", KEY, by="test")  # version 2 replaced the render object
+    later = b"\0\0\0\x18ftypmp42 a later render"
+    made, failed = P.ensure(st, "films", KEY, 1, log=lambda *a: None)
+    assert "fake-story.mp4" in failed and later not in seen
+    assert not any(n.startswith(P.folder(old["sha256"])) for n in fake.objects)
+    # a record without a generation (older records): the sha256 check stops it all the same
+    record = st.record
+    monkeypatch.setattr(st, "record", lambda *a, **k: {**v1, "renders": {
+        "fake-story.mp4": {k: v for k, v in old.items() if k != "generation"}}})
+    assert P.ensure(st, "films", KEY, 1, log=lambda *a: None) == (0, ["fake-story.mp4"])
+    assert not any(n.startswith(P.folder(old["sha256"])) for n in fake.objects)
+    monkeypatch.setattr(st, "record", record)
+    made, failed = P.ensure(st, "films", KEY, log=lambda *a: None)  # the latest version: its own render
+    new = st.record("films", KEY)["renders"]["fake-story.mp4"]
+    assert (made, failed) == (1, []) and seen[-1] == later == fake.objects[new["object"]]["data"]
+    assert fake.objects[P.folder(new["sha256"]) + P.PREVIEW]["data"] == later

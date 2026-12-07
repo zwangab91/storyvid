@@ -16,6 +16,7 @@ Cache-Control so the browser keeps them.
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import os
 import re
@@ -133,8 +134,18 @@ def for_entry(bucket, entry: dict | None, idx: dict[str, dict]) -> dict | None:
     return out
 
 
+def _sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def ensure(st, area: str, film: str, version: int | None = None, log=print) -> tuple[int, list[str]]:
-    """Make the preview and storyboard of each rendered MP4 of a film's version that has none.
+    """Make the preview and storyboard of each rendered MP4 of a film's version that has none. Each is made from the
+    render as the version recorded it (its generation, checked against its sha256): one a later render replaced is
+    not made, and is listed with the failures.
     -> (how many made, the renders that could not be made: each is tried, whatever happened to the others)"""
     rec = st.record(area, film, version)
     if not rec:
@@ -152,7 +163,11 @@ def ensure(st, area: str, film: str, version: int | None = None, log=print) -> t
         try:
             with tempfile.TemporaryDirectory(prefix="previews-") as d:
                 src = os.path.join(d, "film.mp4")
-                st.b.download(e["object"], src)
+                # the render as this version recorded it: a later render may have replaced the object since, and its
+                # copy must not be filed under this content's name (preview names are create-only, kept for good)
+                st.b.download(e["object"], src, e.get("generation") or None)
+                if _sha256(src) != e["sha256"]:
+                    raise ValueError(f"{e['object']} no longer holds this version's render (its sha256 differs)")
                 files = make(src, os.path.join(d, "out"))
                 for obj_name, path in files.items():
                     if obj_name == PREVIEW and got.get("preview") or obj_name != PREVIEW and got.get("storyboard"):
