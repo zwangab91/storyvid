@@ -64,6 +64,29 @@ def project(out) -> dict:
         return json.load(f)
 
 
+# --------------------------------------------------------------------------- caps
+
+
+def test_a_paid_run_needs_a_budget_and_a_time_limit(tmp_path, gem):
+    out = str(tmp_path / "out")
+    for kw, field in (({"budget_usd": None}, "budget_usd"), ({"minutes": None}, "minutes"),
+                      ({"budget_usd": 0}, "budget_usd"), ({"minutes": -5}, "minutes"),
+                      ({"budget_usd": "12"}, "budget_usd"), ({"budget_usd": True}, "budget_usd")):
+        mf = manifest(tmp_path, pilot="pilot-kuafu", **kw)
+        with pytest.raises(M.ManifestError, match=field):
+            M.run(mf, out, log=quiet)
+        assert M.run(mf, out, dry_run=True, log=quiet)["spent_usd"] == 0  # a dry run says what it would cost
+    assert gem.calls == []
+    assert M.caps({"budget_usd": 9, "minutes": 150}, {"PAPERWING_MINUTES": "30"}) == (9.0, 30.0)
+    with pytest.raises(M.ManifestError, match="PAPERWING_MINUTES"):
+        M.caps({"budget_usd": 9, "minutes": 150}, {"PAPERWING_MINUTES": "0"})
+    for name in sorted(os.listdir(RUNS)):
+        if name.endswith(".json"):
+            m = M.load(os.path.join(RUNS, name))
+            budget, minutes = M.caps(m)
+            assert budget > 0 and minutes > 0, name
+
+
 # --------------------------------------------------------------------------- the spend ledger
 
 

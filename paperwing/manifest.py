@@ -7,8 +7,9 @@
       "mode": "fresh-rebuild",                        # Auto Produce mode: "smart-complete" (default) keeps a pilot's
                                                       # storyboard; "fresh-rebuild" re-runs the Director on the
                                                       # manuscript and makes everything new (first run only)
-      "budget_usd": 12,                               # stop starting paid calls past this spend
+      "budget_usd": 12,                               # stop starting paid calls past this spend (required)
       "minutes": 150,                                 # ... or after this long, so the run can save and be resumed
+                                                      # (required; PAPERWING_MINUTES overrides it)
       "export": true,                                 # render the film (WebM as Paperwing exports it, plus MP4)
       "dub": ["en"]                                   # optional: after the main stages, record each listed audio
                                                       # locale's One-Take narration over the same picture and export
@@ -16,7 +17,8 @@
                                                       # {"locale": "en", "voice": "Puck"}
     }
 
-Give either "pilot" or "custom" ("source" is relative to the manifest). The output folder holds project.json, media/,
+Give either "pilot" or "custom" ("source" is relative to the manifest). A paid run needs "budget_usd" and "minutes",
+both above 0 (a dry run only warns without them). The output folder holds project.json, media/,
 spend.json and the film; running the manifest again resumes and pays only for what is missing (a fresh rebuild that
 stopped part-way continues as "smart-complete", so nothing already made is paid for twice; a dub whose every beat is
 already recorded is not recorded again).
@@ -67,6 +69,28 @@ def load(path: str) -> dict:
     m["_dir"] = os.path.dirname(os.path.abspath(path))
     m["_dub"] = dubs(m)
     return m
+
+
+def caps(m: dict, env=None) -> tuple[float, float]:
+    """-> (budget_usd, minutes) for a paid run: the manifest's spend cap and time limit (PAPERWING_MINUTES overrides
+    the time limit). Both must be numbers above 0; without them a run would start paid calls with no cap."""
+    def positive(field: str, v, where: str = "the manifest"):
+        if v is None:
+            raise ManifestError(f'{where} has no "{field}": a paid run needs a spend cap ("budget_usd") and a time '
+                                f'limit ("minutes"), both above 0')
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 < v < float("inf"):
+            raise ManifestError(f'"{field}" must be a number above 0 (got {v!r} in {where})')
+        return float(v)
+    budget = positive("budget_usd", m.get("budget_usd"))
+    minutes = positive("minutes", m.get("minutes"))
+    override = ((env if env is not None else os.environ).get("PAPERWING_MINUTES") or "").strip()
+    if override:
+        try:
+            value = float(override)
+        except ValueError:
+            value = override
+        minutes = positive("minutes", value, "PAPERWING_MINUTES")
+    return budget, minutes
 
 
 def base_locale(m: dict) -> str:
@@ -141,16 +165,23 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     mode = run_mode(m, project)
     stages = stages_from_env()
     est = estimate(project, mode, m["_dub"])
-    budget = m.get("budget_usd")
+    try:
+        budget, minutes = caps(m)
+        capped = None
+    except ManifestError as e:
+        budget, minutes, capped = None, None, e
     log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {'pilot ' + project['id'] if project.get('isPilot') else 'custom story'}, {mode}: "
         f"about {est['beats']} beats, {est['video_seconds']} s of Omni video, {est['images']} images"
         + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
         + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
         + (f"; stages: {' '.join(stages)} only" if stages else ""))
     if dry_run:
+        if capped:
+            log(f"[paperwing] warning: {capped}; a paid run of this manifest is refused")
         return {"estimated_usd": est["usd"], "spent_usd": 0.0}
-    minutes = float(os.environ.get("PAPERWING_MINUTES") or m.get("minutes") or 0) or None
-    ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60 if minutes else None)
+    if capped:
+        raise capped
+    ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60)
     before = ledger.total
     ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
     studio = Studio(project, out_dir, ai, log) if fresh else Studio.open(out_dir, ai, log)

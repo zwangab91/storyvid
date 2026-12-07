@@ -824,8 +824,10 @@ ever adds objects.
   `tests/test_paperwing_locales.py` (a pictures-then-clips manifest run), `tests/test_paperwing.py`.
 
 **Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
-with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit; a stopped run saves what it has
-and the next run of the same manifest continues. Different manifests run in parallel (one concurrency group per
+with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
+run of a manifest without either, or with one that is not a number above 0, is refused before any call
+(`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
+continues. Different manifests run in parallel (one concurrency group per
 manifest); the push to `generated-assets` retries on races and leaves out any file over 95 MB. The workflow also
 renders the film when every beat has a clip, and then records and exports any `"dub"` languages the manifest lists.
 
@@ -894,7 +896,7 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 | `STORYVID_CACHE` | Texture and TTS cache directory (default `.cache/`) |
 | `STORYVID_FONT_ZH`, `STORYVID_FONT_ZH_TITLE` | Override the Chinese caption and title fonts |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
-| `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` |
+| `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `STUDIO_PASSWORD` | Hosted studio: the sign-in for edits and runs (unset: read-only) |
 | `STUDIO_VIEW_PASSWORD` | Hosted studio, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |
 | `GITHUB_TOKEN` | Hosted studio: fine-grained token for `zwangab91/storyvid` only, Contents and Actions read/write |
