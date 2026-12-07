@@ -820,7 +820,10 @@ ever adds objects.
   {version, note}` (official films only) copies that version's rendered MP4 and WebM into
   `films/<film>/masters/NNNNNN/` and writes `films/<film>/masters/NNNNNN.json`, both create-only, so a later render
   cannot change what was published. It is refused if the version has no render or a later render replaced it (render
-  objects hold the latest render only). `GET .../masters` lists them; the payload's `master` is the newest, with links.
+  objects hold the latest render only); the copies name the generation the version recorded. A publish that stopped
+  after its copies leaves `masters/NNNNNN/` without a record: the next publish uses a copy there only if it holds the
+  same bytes (md5 and size), otherwise it skips the number. The record carries a publish id, so a write whose reply
+  was lost is not published again under the next number. `GET .../masters` lists them; the payload's `master` is the newest, with links.
 - `GET /api/library`: every film and experiment with its stages, spend, budget (from its manifest), review counts,
   Golden Master and any run in progress.
 - **Run kinds.** The studio's runs are Make pictures (Paperwing's storyboard, voices, cast sheets and keyframes, plus

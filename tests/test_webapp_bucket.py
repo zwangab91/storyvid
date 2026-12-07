@@ -380,6 +380,49 @@ def test_a_golden_master_is_a_frozen_copy_of_a_versions_render(studio, bucket):
     assert d["master"]["master"] == 2 and d["master"]["count"] == 2
 
 
+def test_a_publish_that_stopped_after_its_copies_never_lends_its_film_to_another_versions_master(bucket,
+                                                                                                 monkeypatch):
+    """masters/<n>/ left by a publish that stopped before its record (the function's time ran out) is not taken as
+    the next master's film when it holds other bytes; copies name the generation the version recorded; and a record
+    whose reply was lost is not published a second time."""
+    from paperwing.webapp import review as R
+    st, fake = bucket["st"], bucket["fake"]
+    upload = st.b.upload
+
+    def stopped(name, *a, **kw):
+        if "/masters/" in name and name.endswith(".json"):
+            raise gcs.StoreError(504, "the function ran out of time")
+        return upload(name, *a, **kw)
+    monkeypatch.setattr(st.b, "upload", stopped)
+    with pytest.raises(gcs.StoreError):
+        R.publish(st, KEY, 1, by="test")
+    left = f"films/{KEY}/masters/000001/fake-story.mp4"
+    assert left in fake.objects and R.masters(st, KEY) == []
+    assert all(q.get("sourceGeneration") for src, dst, q in fake.copies if "/masters/" in dst)
+    monkeypatch.setattr(st.b, "upload", upload)
+    # the film is rendered again and saved as version 2; publishing it must give version 2's bytes
+    with open(os.path.join(bucket["folder"], "fake-story.mp4"), "wb") as f:
+        f.write(b"\0\0\0\x18ftypmp42 the new cut")
+    v2 = st.push(bucket["folder"], "films", KEY, by="test")
+    m = R.publish(st, KEY, v2, by="test")
+    assert m["version"] == v2
+    for name, e in m["renders"].items():
+        assert fake.objects[e["object"]]["data"] == fake.objects[f"renders/films/{KEY}/{name}"]["data"], name
+    assert m["renders"]["fake-story.mp4"]["object"] != left and fake.objects[left]["data"] != b"\0\0\0\x18ftypmp42 " \
+                                                                                              b"the new cut"
+    assert [x["master"] for x in R.masters(st, KEY)] == [m["master"]]
+
+    # the record is written but its reply is lost, and the retry is refused as already there: still one master
+    def lost(name, *a, **kw):
+        upload(name, *a, **kw)
+        if "/masters/" in name and name.endswith(".json"):
+            raise gcs.PreconditionFailed("already there")
+    monkeypatch.setattr(st.b, "upload", lost)
+    again = R.publish(st, KEY, v2, by="test", note="second")
+    assert [x["master"] for x in R.masters(st, KEY)] == [m["master"], again["master"]]
+    assert again["master"] == m["master"] + 1
+
+
 def test_the_library_lists_every_film_with_its_stages_spend_reviews_and_master(studio, bucket):
     h = studio()
     h["login"]()

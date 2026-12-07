@@ -315,7 +315,13 @@ def master_record(st: S.Store, film: str, n: int | None = None) -> dict | None:
 def publish(st: S.Store, film: str, version: int, by: str, note: str = "") -> dict:
     """Make a version of a film the Golden Master: copy its rendered films (as that version recorded them) into
     films/<film>/masters/<n>/ and write the master's record. Refused if the version has no render, or if its render
-    was replaced by a later one (render that version again first)."""
+    was replaced by a later one (render that version again first).
+
+    A publish that stopped after its copies (the function's time ran out before masters/<n>.json) leaves
+    masters/<n>/ behind without a record. The next publish may take the same number: a copy already there is used
+    only if it holds the same bytes (md5 and size), otherwise the number is skipped, so a master never records one
+    version while holding another's film. Copies name the source generation the version recorded; the record carries
+    a publish id, so a write whose reply was lost is not published again under the next number."""
     S.check_id("films", film)
     rec = st.record("films", film, version)
     if rec is None:
@@ -323,28 +329,39 @@ def publish(st: S.Store, film: str, version: int, by: str, note: str = "") -> di
     renders = {n: e for n, e in (rec.get("renders") or {}).items() if n.lower().endswith((".mp4", ".webm"))}
     if not renders:
         raise KnobError(f"version {version} has no rendered film; render it before publishing")
+    replaced = KnobError(f"a rendered film of version {version} was replaced by a later render; publish the latest "
+                         "version or render this one again")
+    metas = {}
     for name, e in renders.items():
         meta = st.b.meta(e["object"])
         if not meta or (e.get("generation") and str(meta.get("generation")) != str(e["generation"])):
-            raise KnobError(f"the rendered {name} of version {version} was replaced by a later render; publish the "
-                            "latest version or render this one again")
-    for _ in range(5):
-        ms = masters(st, film)
-        n = (ms[-1]["master"] if ms else 0) + 1
+            raise replaced
+        metas[name] = meta
+    publish_id = uuid.uuid4().hex
+    ms = masters(st, film)
+    n = (ms[-1]["master"] if ms else 0) + 1
+    for _ in range(8):
         folder = f"{_masters_prefix(film)}{n:06d}/"
-        copied = {}
 
         def one(item):
             name, e = item
-            dst = folder + name
+            dst, src = folder + name, metas[name]
+            gen = e.get("generation") or src.get("generation")
             try:
-                res = st.b.copy(e["object"], dst, create_only=True)
-            except G.PreconditionFailed:
+                res = st.b.copy(e["object"], dst, create_only=True, source_generation=gen)
+            except G.NotFound:  # the render changed since it was checked
+                raise replaced
+            except G.PreconditionFailed:  # left by a publish that stopped: use it only if it is the same film
                 res = st.b.meta(dst) or {}
+                if (res.get("md5Hash"), str(res.get("size"))) != (src.get("md5Hash"), str(src.get("size"))):
+                    return name, None
             return name, {"object": dst, "generation": str(res.get("generation") or ""), "bytes": e.get("bytes"),
                           "sha256": e.get("sha256"), "from": e["object"]}
         with ThreadPoolExecutor(max_workers=4) as ex:
             copied = dict(ex.map(one, sorted(renders.items())))
+        if any(v is None for v in copied.values()):  # masters/<n>/ holds another film: skip the number
+            n += 1
+            continue
         saved = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         try:
             p = json.loads(rec["records"].get("project.json") or "{}")
@@ -353,11 +370,17 @@ def publish(st: S.Store, film: str, version: int, by: str, note: str = "") -> di
         body = {"master": n, "film": film, "version": version, "saved": saved, "by": by, "note": note,
                 "title": p.get("title"), "nativeTitle": p.get("nativeTitle"), "renders": copied,
                 "versionSaved": rec.get("saved")}
+        name = f"{_masters_prefix(film)}{n:06d}.json"
         try:
-            st.b.upload(f"{_masters_prefix(film)}{n:06d}.json", json.dumps(body, ensure_ascii=False).encode("utf-8"),
-                        create_only=True, metadata={"version": str(version), "saved": saved, "by": by,
-                                                    "note": note[:300]})
-        except G.PreconditionFailed:  # someone published at the same moment: take the next number
+            st.b.upload(name, json.dumps(body, ensure_ascii=False).encode("utf-8"), create_only=True,
+                        metadata={"version": str(version), "saved": saved, "by": by, "note": note[:300],
+                                  "publishId": publish_id})
+        except G.PreconditionFailed:
+            got = (st.b.meta(name) or {}).get("metadata") or {}
+            if got.get("publishId") == publish_id:  # ours: the reply was lost and the write retried
+                return body
+            ms = masters(st, film)  # someone published at the same moment: take the next number
+            n = max(n, ms[-1]["master"] if ms else 0) + 1
             continue
         return body
     raise S.Conflict("could not find a free Golden Master number; try again")
