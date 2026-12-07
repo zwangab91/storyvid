@@ -98,6 +98,20 @@ export function FilmThumb({
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  // Another film (or a fresh link to it, pilotStories.ts) on the same card: a <video> does not reload when its
+  // <source>s change, so it is a new element (key below), and what was known of the old film goes.
+  const mediaKey = media ? media.card.map((s) => s.url).join(' ') : '';
+  const lastKey = useRef(mediaKey);
+  useEffect(() => {
+    if (lastKey.current === mediaKey) return;
+    lastKey.current = mediaKey;
+    window.clearTimeout(timer.current);
+    setShowing(false);
+    setTime(0);
+    setDuration(media?.storyboard ? media.storyboard.count * media.storyboard.step : 0);
+    if (inside.current && media) timer.current = window.setTimeout(start, HOVER_DELAY);
+  }, [mediaKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // the progress follows every frame (timeupdate comes only about four times a second)
   useEffect(() => {
     if (!showing) return;
@@ -198,6 +212,7 @@ export function FilmThumb({
           )}
           {media && (
             <video
+              key={mediaKey}
               ref={video}
               preload={media.storyboard ? 'none' : 'metadata'}
               playsInline

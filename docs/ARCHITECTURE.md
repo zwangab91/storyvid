@@ -596,7 +596,8 @@ them.
     film and the scrub bar shows frames from a storyboard sheet (`paperwing/previews.py`, below), and the player
     plays the film itself (the version's MP4, WebM if the browser cannot play it, through the same signed links as
     its download). A film whose copy is not made yet plays on the card as it is, with a time-only scrub bar. A story
-    without a rendered film opens its Screening Room, as Preview did;
+    without a rendered film opens its Screening Room, as Preview did. The card's `<video>` is keyed on its links, so
+    another film (or a fresh link) on the same card plays, not the one it first loaded;
     `App.tsx` renders the versions page and the banner, follows `#versions=<film key>` addresses
     (`overrides/nav.ts`) and wires the Drive panel to the film's draft (below); Paperwing's Drive panel
     (`PipelineRail`), Drive Library (`ArchiveBrowserModal`, one step wider), confirm dialog (`DriveConfirmModal`, plus
