@@ -198,7 +198,9 @@ class FakeGitHub:
             self.head = body["sha"]
             return Resp(200, {"ref": "refs/heads/generated-assets", "object": {"sha": self.head}})
         if method == "GET" and path == "actions/workflows/assets.yml/runs":
-            return Resp(200, {"total_count": len(self.runs), "workflow_runs": self.runs})
+            runs = [r for r in self.runs if not params.get("status") or r["status"] == params["status"]]
+            per, page = int(params.get("per_page") or 30), int(params.get("page") or 1)
+            return Resp(200, {"total_count": len(runs), "workflow_runs": runs[(page - 1) * per:page * per]})
         if method == "GET" and path.startswith("actions/runs/"):
             bits = path.split("/")
             run = next((r for r in self.runs if r["id"] == int(bits[2])), None)
@@ -543,6 +545,21 @@ def test_edits_wait_while_a_run_of_the_folder_is_pending(hosted, fake):
     run.update(status="completed", conclusion="success")
     fake.add_run(MANIFEST, "in_progress", dry=True)       # a dry run saves nothing: no lock
     fake.add_run("paperwing/runs/pw_other.json")           # another folder's run: no lock
+    assert h["json"]("PATCH", f"/api/projects/{KEY}", _change())[0] == 200
+
+
+def test_a_long_run_holds_edits_however_many_runs_started_after_it(hosted, fake):
+    h = hosted()
+    h["login"]()
+    long_run = fake.add_run(MANIFEST, "in_progress")  # a 3-hour film run ...
+    for i in range(120):  # ... and a busy session's dry runs and experiments after it, newest first
+        fake.add_run(f"paperwing/runs/pw_other_{i % 7}.json", "completed", "success", dry=i % 2 == 0)
+    assert long_run not in fake.runs[:50]
+    code, err = h["json"]("PATCH", f"/api/projects/{KEY}", _change())
+    assert code == 409 and err["job"]["url"] == long_run["html_url"], err
+    asked = [c[4].get("status") for c in fake.calls if c[1].endswith("/actions/workflows/assets.yml/runs")]
+    assert "in_progress" in asked and "queued" in asked
+    long_run.update(status="completed", conclusion="success")
     assert h["json"]("PATCH", f"/api/projects/{KEY}", _change())[0] == 200
 
 

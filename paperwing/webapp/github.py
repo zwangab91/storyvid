@@ -12,9 +12,10 @@ Writes
     studio.json in one tree, committed on the head the edit was read from, then the branch moved without force. If the
     branch moved meanwhile the update is refused and `Conflict` is raised; the caller re-reads, re-applies and retries.
 Runs
-    `dispatch` starts assets.yml with a manifest; `runs` lists the workflow's runs, each named by its run-name
+    `dispatch` starts assets.yml with a manifest; `runs` lists the workflow's newest runs, each named by its run-name
     ("Generate assets: <manifest>[ (dry run)][ (experiment <id>)]"), so the app can tell which folder a run writes; an
-    experiment run writes the bucket's experiments/ area, not the film.
+    experiment run writes the bucket's experiments/ area, not the film. `active_runs` asks for the runs that have not
+    finished by status, so a long run is found however many runs started after it.
 
 Media URLs point the browser straight at GitHub: raw.githubusercontent.com for images and audio (served with their
 types), cdn.jsdelivr.net for videos up to 20 MB (raw serves video as application/octet-stream, which Safari and Firefox
@@ -44,6 +45,8 @@ WORKFLOW = "assets.yml"
 VIDEO_EXT = (".mp4", ".webm", ".mov", ".m4v")
 RUN_TITLE = re.compile(r"^Generate assets: (\S+\.json)( \(dry run\))?(?: \(experiment ([A-Za-z0-9][A-Za-z0-9_.-]*)\))?$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
+ACTIVE = ("in_progress", "queued", "waiting", "pending", "requested")  # a run in any of these may still save
+ACTIVE_PAGES = 3  # of 100 runs each, per status
 
 
 class GitHubError(Exception):
@@ -149,6 +152,7 @@ class GitHub:
         self.timeout = timeout
         self._head: tuple[float, dict] | None = None
         self._runs: tuple[float, list] | None = None
+        self._active: tuple[float, list] | None = None
         self._lock = threading.Lock()
         self._etags = _LRU(64)
         self._trees = _LRU(8)
@@ -352,6 +356,36 @@ class GitHub:
             self._runs = (time.time(), runs)
         return runs
 
+    def active_runs(self, max_age: float = 8.0) -> list[dict]:
+        """Every run of the workflow that has not finished, newest first, however many runs came after it: asked for
+        by status (one listing each, in parallel; conditional requests, so an unchanged answer costs no API quota),
+        not picked from the newest page, which a busy session's dry runs and experiments can push a 3-hour run off."""
+        with self._lock:
+            if self._active and time.time() - self._active[0] < max_age:
+                return self._active[1]
+        url = f"/repos/{self.repo}/actions/workflows/{self.workflow}/runs"
+
+        def one(status):
+            out = []
+            for page in range(1, ACTIVE_PAGES + 1):
+                _, b, _ = self.call("GET", url, params={"status": status, "per_page": "100", "page": str(page)},
+                                    etag=True)
+                got = (b or {}).get("workflow_runs") or []
+                out += got
+                if len(got) < 100:
+                    break
+            return out
+        with ThreadPoolExecutor(max_workers=len(ACTIVE)) as ex:
+            lists = list(ex.map(one, ACTIVE))
+        seen: dict = {}
+        for r in (r for got in lists for r in got):
+            seen.setdefault(r["id"], self._run(r))
+        runs = sorted(seen.values(), key=lambda r: (-(r["created"] or 0), -r["id"]))
+        runs = [r for r in runs if r["status"] != "completed"]  # finished while it was being asked about
+        with self._lock:
+            self._active = (time.time(), runs)
+        return runs
+
     def run(self, run_id: int) -> dict:
         _, b, _ = self.call("GET", f"/repos/{self.repo}/actions/runs/{int(run_id)}")
         return self._run(b)
@@ -391,6 +425,7 @@ class GitHub:
                                  ok=(200, 201, 204), json={"ref": ref, "inputs": inputs, "return_run_details": True})
         with self._lock:
             self._runs = None
+            self._active = None
         if isinstance(b, dict) and b.get("workflow_run_id"):
             return {"id": int(b["workflow_run_id"]), "url": b.get("html_url")}
         return None

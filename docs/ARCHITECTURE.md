@@ -505,7 +505,9 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
   (the version it replaces) and `studio.json`, committed on the commit it was read from. The branch then moves without
   force. If the branch moved meanwhile, the edit is read again, applied again and committed once more; a second clash
   is a 409. Edits to a folder wait while a non-dry run of its manifest is queued or running, because the workflow's
-  save step (`rsync --delete`) replaces the folder.
+  save step (`rsync --delete`) replaces the folder. Those runs are asked for by status (`GitHub.active_runs`:
+  in progress, queued, waiting, pending, requested; conditional requests), not picked from the newest page of runs,
+  so a 3-hour film run is found however many dry runs and experiments started after it.
 - **Runs.**
   - "Run", "Export" and "Dry run" dispatch `assets.yml`. The inputs are the manifest that writes the folder,
     `max_images=12`, and `dry_run` false or true. Each is dispatched only after a dialog shows:

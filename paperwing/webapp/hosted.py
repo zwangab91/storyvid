@@ -471,7 +471,9 @@ class HostedApp:
                 if _stem(r["manifest"]) == key and not r.get("experiment")]
 
     def active_run(self, key: str, fresh: bool = False) -> dict | None:
-        return next((r for r in self.runs_for(key, fresh) if not r["dryRun"] and r["status"] != "completed"), None)
+        """A queued or running (not dry) run whose manifest saves this folder, however many runs came after it."""
+        return next((r for r in self.gh.active_runs(0.0 if fresh else 8.0)
+                     if _stem(r["manifest"]) == key and not r.get("experiment") and not r["dryRun"]), None)
 
     def run_view(self, run: dict, key: str | None = None, detail: bool = False) -> dict:
         st, concl = run["status"], run["conclusion"]
@@ -730,7 +732,7 @@ class HostedApp:
         """The Library: every film and experiment with its stages, spend, budget, reviews and Golden Master."""
         folders, commit = self.all_folders()
         try:
-            runs = self.gh.runs(8.0) if self.s.token or not self.uses_bucket else []
+            runs = self.gh.active_runs(8.0) if self.s.token or not self.uses_bucket else []
         except GitHubError:
             runs = []
 
