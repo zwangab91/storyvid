@@ -340,12 +340,16 @@ def _change(field="title", value="Fake Story II", target="project", id=None):
 # ---------------------------------------------------------------------------------------------------------- reads
 def test_lists_and_reads_folders_from_the_branch(hosted, fake):
     h = hosted()
+    code, err = h["json"]("GET", "/api/state")  # every read needs a sign-in, as every page does (middleware.ts)
+    assert code == 401 and err["login"] is True and err["auth"]["role"] == "none"
+    assert err["auth"]["editConfigured"] is True
+    h["login"]()
     code, state = h["json"]("GET", "/api/state")
     assert code == 200 and state["mode"] == "hosted" and state["repo"] == REPO and state["commit"] == fake.head
     assert [p["key"] for p in state["projects"]] == ["pw_other", KEY]  # hybrid_step1 has no project.json
     p = next(p for p in state["projects"] if p["key"] == KEY)
     assert p["title"] == "Fake Story" and p["beats"] == 2 and p["clips"] == 2
-    assert state["readOnly"] is True and state["auth"]["role"] == "none" and state["auth"]["editConfigured"] is True
+    assert state["readOnly"] is False and state["auth"]["role"] == "edit"
     code, data = h["json"]("GET", f"/api/projects/{KEY}")
     assert code == 200 and data["project"]["slug"] == "fake-story" and data["frames"] == "video"
     d = data["derived"]
@@ -366,12 +370,16 @@ def test_lists_and_reads_folders_from_the_branch(hosted, fake):
     later = [c[1] for c in fake.calls[n:]]
     assert not [u for u in later if u.startswith(RAW) or "/git/trees/" in u or "/commits" in u]
     # STUDIO_FOLDERS narrows the list
-    code, state = hosted(STUDIO_FOLDERS="pw_*_r3")["json"]("GET", "/api/state")
+    h = hosted(STUDIO_FOLDERS="pw_*_r3")
+    h["login"]()
+    code, state = h["json"]("GET", "/api/state")
     assert [p["key"] for p in state["projects"]] == [KEY]
 
 
 def test_media_urls_follow_the_hosting_rules(hosted, fake):
-    data = hosted()["json"]("GET", f"/api/projects/{KEY}")[1]
+    h = hosted()
+    h["login"]()
+    data = h["json"]("GET", f"/api/projects/{KEY}")[1]
     media, c = data["media"], fake.head
     assert media["media/kf-1.jpg"] == f"{RAW}{c}/{KEY}/media/kf-1.jpg"          # images and audio: raw, by commit
     assert media["media/voice-2.wav"] == f"{RAW}{c}/{KEY}/media/voice-2.wav"
@@ -394,7 +402,9 @@ def test_paperwing_screens_get_the_newest_run_of_each_story_with_media_urls(host
               "pw_tortoise_r2/project.json": json.dumps(dict(mine, scenes=[])),        # run 2
               "pw_third/project.json": json.dumps(dict(mine, title="Third Story", scenes=[], characters=[])),
               "pw_broken/project.json": "{not json"}, time.time() - 60)
-    code, data = hosted()["json"]("GET", "/api/ui/projects")
+    h = hosted()
+    h["login"]()
+    code, data = h["json"]("GET", "/api/ui/projects")
     assert code == 200 and data["readOnly"] is True and data["commit"] == fake.head
     by = {p["storyvidFolder"]: p for p in data["projects"]}
     assert sorted(by) == ["pw_other", "pw_third", KEY]  # older runs and the unreadable folder are left out
@@ -434,6 +444,7 @@ def test_paperwing_screens_are_read_only_for_now(hosted, fake):
 
 def test_staleness_from_commit_history_and_the_edit_log(hosted, fake):
     h = hosted()
+    h["login"]()
     # a later run re-made beat 2's clip but not the film: the film is out of date
     fake.put({f"{KEY}/media/clip-2.mp4": b"\0\0\0\x18ftypmp42" + b"\x07" * 6000}, time.time() - 300,
              "Assets: pw_tortoise_r3 (run 2)")
@@ -538,6 +549,7 @@ def test_edits_wait_while_a_run_of_the_folder_is_pending(hosted, fake):
 # ---------------------------------------------------------------------------------------------------------- runs
 def test_plan_shows_the_manifest_estimate_and_budget(hosted):
     h = hosted()
+    h["login"]()
     code, plan = h["json"]("POST", f"/api/projects/{KEY}/plan", {"manifest": MANIFEST})
     assert code == 200 and plan["manifest"]["path"] == MANIFEST and plan["target"] == KEY and plan["continues"]
     assert plan["budget"] == 14 and plan["spent"] == 3.25 and plan["budgetLeft"] == 10.75 and plan["minutes"] == 150
@@ -553,7 +565,7 @@ def test_plan_shows_the_manifest_estimate_and_budget(hosted):
 def test_run_dispatches_the_manifest_and_follows_the_actions_run(hosted, fake):
     h = hosted()
     code, err = h["json"]("POST", f"/api/projects/{KEY}/run", {"manifest": MANIFEST})
-    assert code == 403 and "sign in" in err["error"].lower() and not fake.dispatched
+    assert code == 401 and "sign in" in err["error"].lower() and not fake.dispatched
     h["login"]()
     code, job = h["json"]("POST", f"/api/projects/{KEY}/run", {"manifest": MANIFEST})
     assert code == 202 and job["status"] == "running" and job["queued"] is True and job["key"] == KEY
@@ -620,10 +632,10 @@ def test_sign_in_cookie_and_rate_limit(hosted):
     for bad in (f"view.{exp}.{sig}", f"edit.{int(exp) + 1}.{sig}", f"edit.{exp}.{'0' * 64}",
                 "pw_studio=" + h["app"].auth.token("edit", now=time.time() - H.SESSION_SECONDS - 5)):
         hdr = bad if bad.startswith("pw_studio=") else f"pw_studio={bad}"
-        assert h["json"]("GET", "/api/state", headers={"Cookie": hdr}, cookie=False)[1]["readOnly"] is True
+        assert h["json"]("GET", "/api/state", headers={"Cookie": hdr}, cookie=False)[0] == 401
     # a new password (or secret) signs everyone out
     h2 = hosted(STUDIO_PASSWORD="new-pass")
-    assert h2["json"]("GET", "/api/state", headers={"Cookie": h["jar"]["c"]}, cookie=False)[1]["readOnly"] is True
+    assert h2["json"]("GET", "/api/state", headers={"Cookie": h["jar"]["c"]}, cookie=False)[0] == 401
     # on https the cookie is Secure
     code, hd, _ = h["call"]("POST", "/api/login", {"password": "edit-pass"},
                             headers={"Host": "studio.example.com", "Origin": "https://studio.example.com"})
@@ -631,7 +643,7 @@ def test_sign_in_cookie_and_rate_limit(hosted):
     # sign out
     code, hd, _ = h["call"]("POST", "/api/logout", {})
     assert code == 200 and "Max-Age=0" in hd["Set-Cookie"]
-    assert h["json"]("GET", "/api/state")[1]["readOnly"] is True
+    assert h["json"]("GET", "/api/state")[0] == 401
     # five failures from one client lock it out for a while, even with the right password; others still get in
     for _ in range(H.FAILS_PER_CLIENT):
         assert h["login"]("guess")[0] == 401
@@ -661,9 +673,9 @@ def test_read_only_without_a_password_or_a_token(hosted, fake):
 def test_an_expired_token_keeps_the_app_viewable_and_turns_edits_off(hosted, fake):
     fake.refuse_token = "test-token"
     h = hosted()
+    assert h["login"]()[0] == 200
     state = h["json"]("GET", "/api/state")[1]
     assert KEY in [p["key"] for p in state["projects"]]  # read again without the token
-    assert h["login"]()[0] == 200
     data = h["json"]("GET", f"/api/projects/{KEY}")[1]
     assert data["readOnly"] is True and data["auth"]["tokenRefused"] is True
     assert "refused GITHUB_TOKEN" in data["auth"]["reason"]
@@ -714,9 +726,31 @@ def test_writes_only_from_this_app(hosted, fake):
     assert h["call"]("OPTIONS", path)[0] in (405, 501)
 
 
+def test_an_answer_given_before_the_body_is_read_keeps_the_connection_usable(hosted):
+    """A refusal or a 404 answered without reading the request body used to leave it on a kept-alive connection,
+    where it was parsed as the next request (a 400 page instead of the autosave that followed a failed Generate)."""
+    import http.client
+    h = hosted()
+    h["login"]()
+    host, port = h["base"].rsplit("/", 1)[1].split(":")
+    conn = http.client.HTTPConnection(host, int(port), timeout=10)
+    body = json.dumps({"scene": "x" * 5000})
+    head = {"Content-Type": "application/json", "Origin": h["base"], "Cookie": h["jar"]["c"]}
+    for path in ("/api/pipeline/keyframe", "/api/nowhere", "/api/logout", "/api/projects/nope/plan"):
+        conn.request("POST", path, body, head)
+        r = conn.getresponse()
+        r.read()
+        assert r.status in (200, 403, 404), (path, r.status)
+        conn.request("GET", "/api/state", headers={"Cookie": h["jar"]["c"]})
+        r = conn.getresponse()
+        assert r.status in (200, 401) and json.loads(r.read())  # a real answer, not the body parsed as a request
+    conn.close()
+
+
 # ---------------------------------------------------------------------------------------------------------- media
 def test_media_proxy_serves_ranges_with_a_video_type(hosted, fake):
     h = hosted()
+    h["login"]()
     c = fake.head
     path = f"/api/media/{KEY}/fake-story.mp4?ref={c}"
     film = fake.file(f"{KEY}/fake-story.mp4")
@@ -743,6 +777,7 @@ def test_media_proxy_serves_ranges_with_a_video_type(hosted, fake):
 
 def test_local_preview_serves_the_pages_with_the_site_headers(hosted, monkeypatch, tmp_path):
     h = hosted()
+    h["login"]()
     # as on Vercel: the classic page at /classic/, calling the API by relative paths
     code, hd, raw = h["call"]("GET", "/classic/")
     assert code == 200 and b"Paperwing Studio" in raw and b'id="lbVid"' in raw

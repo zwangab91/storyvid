@@ -223,6 +223,8 @@ class CloudLibrary:
                 continue
 
     def load(self, body: dict, role) -> dict:
+        if not self.app.can_read(role):
+            raise BadSave(401, "Sign in to open the studio.", login=True)
         f = self._folder(body.get("key"))
         if f.area != "films":
             raise BadSave(400, "An experiment is opened from its film's versions page.")

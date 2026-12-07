@@ -49,6 +49,7 @@ def test_previews_are_made_once_per_film_and_reach_the_library_cards(studio, buc
     tiny_film(os.path.join(bucket["folder"], "fake-story.mp4"))  # the film is rendered again: version 2
     st.push(bucket["folder"], "films", KEY, by="test")
     h = studio()
+    h["login"]()
 
     def card_films():
         code, ui = h["json"]("GET", "/api/ui/projects")

@@ -48,6 +48,27 @@ def test_browse_lists_every_film_with_its_folder_in_cloud_console(studio):
     assert js("POST", "/api/ui/plan", {"key": KEY})[0] == 403
 
 
+def test_nothing_is_read_without_a_sign_in(studio):
+    """The API asks for a sign-in exactly when the pages do (middleware.ts: once any password is set). Load and plan
+    answer whole films with signed links, so they are reads too: a POST that copies the site's Origin gets nothing."""
+    for env in ({}, {"STUDIO_VIEW_PASSWORD": "view-pass"}):  # the studio password alone locks reading as well
+        s = studio(**env)
+        js = s["json"]
+        for method, path, body in (("GET", "/api/ui/projects", None), ("GET", f"/api/ui/versions?key={KEY}", None),
+                                   ("GET", f"/api/ui/project?key={KEY}&version=1", None),
+                                   ("GET", f"/api/ui/takes?key={KEY}", None), ("GET", "/api/ui/archives", None),
+                                   ("POST", "/api/ui/load", {"key": KEY}), ("POST", "/api/ui/plan", {"key": KEY}),
+                                   ("POST", "/api/ui/save", {"key": KEY}), ("POST", "/api/ui/sync", {"key": KEY}),
+                                   ("GET", "/api/state", None), ("GET", f"/api/projects/{KEY}", None)):
+            code, err = js(method, path, body)
+            assert code == 401 and err["login"] is True and "storage.googleapis.com" not in json.dumps(err), (env, path)
+        s["login"]()
+        code, got = js("POST", "/api/ui/load", {"key": KEY})
+        assert code == 200 and got["project"]["storyvidStorage"]["key"] == KEY
+    # with no password at all (a local preview) everything is open, as the pages are
+    assert studio(STUDIO_PASSWORD="")["json"]("GET", "/api/ui/projects")[0] == 200
+
+
 def test_history_lists_earlier_takes_and_restore_puts_one_back_as_a_new_version(studio, bucket):
     st = bucket["st"]
     st.push(bucket["folder"], "films", KEY, by="test")  # version 2: a new take of scene 2's clip

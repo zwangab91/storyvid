@@ -95,7 +95,7 @@ after saving) and the Production environment.
 | `GITHUB_TOKEN` | the fine-grained token (type Secret) | yes, for edits and runs, and for GitHub's higher API limit |
 | `STUDIO_SESSION_SECRET` | 32 or more random characters (type Secret), e.g. from `openssl rand -hex 32` | recommended |
 | `STUDIO_REPO` | `zwangab91/storyvid` | optional (default: the project's Git repository) |
-| `STUDIO_VIEW_PASSWORD` | a second password for viewing only | optional: set it if viewing should need a password too |
+| `STUDIO_VIEW_PASSWORD` | a second password for viewing only | optional: a sign-in that can look but not change anything (once any password is set, every page and every API call needs a sign-in) |
 | `STUDIO_FOLDERS` | e.g. `pw_*` (comma-separated patterns) | optional: which folders to list (default: every folder with a `project.json`) |
 | `STUDIO_WORKFLOW_REF` | e.g. `main` | optional: the branch runs start on (default: the deployed branch) |
 | `STUDIO_STORE` | `gcs` | set once the films are in the bucket: read and edit them there instead of on `generated-assets` |
@@ -133,8 +133,10 @@ still need `GITHUB_TOKEN`.
 - **No key in Vercel.** The function signs in to Google Cloud with the Vercel OIDC token of each request, which
   `scripts/setup_storage.sh` trusts for this project's production environment only. In Settings → Security, "Secure
   backend access with OIDC federation" must be on with issuer mode **Team** (the default for new projects).
-- **Set `STUDIO_VIEW_PASSWORD` too.** The bucket is private, but the signed links work for anyone who has them, so
-  the site must not show them to everyone.
+- **Nothing is readable without a sign-in.** The bucket is private, but the signed links work for anyone who has
+  them, so the site must not show them to everyone: once a password is set, `middleware.ts` locks every page and the
+  API refuses every call without a sign-in (or, for a GET, the read token), `POST /api/ui/load` and `/api/ui/plan`
+  included, since they answer whole films.
 - Preview deployments are not trusted by the bucket; they show an error instead of the films.
 - **Claude Code sessions** read through `GET /api/projects/<key>/record` (a version with a signed link per file) with
   `Authorization: Bearer <STUDIO_READ_TOKEN>`. The token only reads: it never edits or runs. Store the same value as
@@ -143,7 +145,7 @@ still need `GITHUB_TOKEN`.
 
 ## What to know
 
-- On `generated-assets` the repository is public, so the media files are public too. `STUDIO_VIEW_PASSWORD` hides
+- On `generated-assets` the repository is public, so the media files are public too. The sign-in hides
   the app, not the files. In the bucket they are private.
 - Clip frames are the clips themselves, paused at 0, 35, 65 and 97 % in the browser.
 - Videos up to 20 MB play from cdn.jsdelivr.net. Films over 20 MB play through the app's own `/api/media` proxy, in

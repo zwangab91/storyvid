@@ -102,6 +102,7 @@ def signed(url: str, obj_prefix: str) -> bool:
 
 def test_films_and_experiments_are_listed_and_media_comes_from_signed_links(studio, bucket):
     h = studio()
+    h["login"]()
     code, state = h["json"]("GET", "/api/state")
     assert code == 200 and state["storage"] == "bucket" and state["assetsBranch"] == f"gs://{BUCKET}"
     by_key = {p["key"]: p for p in state["projects"]}
@@ -211,6 +212,7 @@ def test_the_vercel_oidc_token_of_each_request_is_kept_for_the_bucket(studio, mo
 
 def test_store_errors_reach_the_page_as_http_errors(studio, bucket):
     h = studio()
+    h["login"]()
     bucket["fake"].fail_next = [403] * 4
     code, d = h["json"]("GET", "/api/state")
     assert code == 403 and "Google Cloud Storage" in d["error"]
@@ -277,6 +279,7 @@ def retake_clip_2(bucket):
 def test_takes_are_found_in_the_versions_and_an_earlier_one_goes_back_in_the_film(studio, bucket):
     retake_clip_2(bucket)
     h = studio()
+    h["login"]()
     code, t = h["json"]("GET", f"/api/projects/{KEY}/takes")
     assert code == 200 and t["version"] == 2
     clips = t["scenes"][S2]["clip"]
@@ -286,9 +289,9 @@ def test_takes_are_found_in_the_versions_and_an_earlier_one_goes_back_in_the_fil
     code, d = h["json"]("GET", f"/api/projects/{KEY}")
     assert d["review"]["current"][S2]["clip"] == clips[1]["id"]
     assert d["review"]["counts"] == {"waiting": 2, "retake": 0, "approved": 0, "missing": 0, "scenes": 2}
-    assert h["json"]("POST", f"/api/projects/{KEY}/take", {"scene": S2, "kind": "clip", "take": clips[0]["id"]})[0] \
+    anon = studio()  # not signed in
+    assert anon["json"]("POST", f"/api/projects/{KEY}/take", {"scene": S2, "kind": "clip", "take": clips[0]["id"]})[0] \
         in (401, 403)
-    h["login"]()
     code, d = h["json"]("POST", f"/api/projects/{KEY}/take",
                         {"scene": S2, "kind": "clip", "take": clips[0]["id"], "approve": True})
     assert code == 200 and d["changed"] == 1 and d["storage"]["version"] == 3
@@ -311,12 +314,13 @@ def test_takes_are_found_in_the_versions_and_an_earlier_one_goes_back_in_the_fil
 
 def test_reviews_are_objects_of_their_own_and_retakes_wait_for_the_run(studio, bucket):
     h = studio()
+    assert h["json"]("GET", f"/api/projects/{KEY}")[0] == 401  # reading needs a sign-in too
+    assert h["json"]("POST", f"/api/projects/{KEY}/review", {"scene": S1, "kind": "clip"})[0] in (401, 403)
+    h["login"]()
     code, d = h["json"]("GET", f"/api/projects/{KEY}")
     cur = d["review"]["current"]
     body = {"scene": S1, "kind": "clip", "take": cur[S1]["clip"], "status": "retake", "note": "the hare drifts",
             "notes": [{"at": 0.97, "text": "ears grow"}, {"at": 0.35, "text": "fine here"}]}
-    assert h["json"]("POST", f"/api/projects/{KEY}/review", body)[0] in (401, 403)
-    h["login"]()
     code, r = h["json"]("POST", f"/api/projects/{KEY}/review", body)
     assert code == 200 and r["review"]["status"] == "retake" and [n["at"] for n in r["review"]["notes"]] == [0.35, 0.97]
     assert r["counts"] == {"waiting": 1, "retake": 1, "approved": 0, "missing": 0, "scenes": 2}
@@ -345,9 +349,9 @@ def test_reviews_are_objects_of_their_own_and_retakes_wait_for_the_run(studio, b
 
 def test_a_golden_master_is_a_frozen_copy_of_a_versions_render(studio, bucket):
     h = studio()
+    h["login"]()
     code, d = h["json"]("GET", f"/api/projects/{KEY}")
     assert d["master"] is None
-    h["login"]()
     assert h["json"]("POST", "/api/projects/exp~tortoise-try/publish", {})[0] == 400
     assert h["json"]("POST", f"/api/projects/{KEY}/publish", {"version": 9})[0] == 400
     code, r = h["json"]("POST", f"/api/projects/{KEY}/publish", {"note": "first cut"})
@@ -437,9 +441,9 @@ def test_a_run_with_nothing_to_pay_for_still_renders_a_stale_film(studio, bucket
     swapped) the studio's Run has a free render to offer instead of "nothing to make"."""
     from paperwing.webapp import model
     h = studio(GITHUB_TOKEN="tok")
+    h["login"]()
     code, plan = h["json"]("POST", f"/api/projects/{KEY}/plan", {"kind": "clips"})
     assert code == 200 and plan["clips"] == [2, 2] and plan["estimate"]["items"][0].startswith("nothing to make")
-    h["login"]()
     monkeypatch.setattr(model, "TOLERANCE", 0.0)  # the fixture's render and the edit land within the same second
     code, d = h["json"]("PATCH", f"/api/projects/{KEY}", {"changes": [
         {"target": "scene", "id": S1, "field": "narrationText", "value": "A new first line."}]})

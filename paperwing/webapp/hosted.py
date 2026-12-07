@@ -25,7 +25,8 @@ load); their generate and export calls are refused for now. What differs:
 
 Access (environment variables):
   STUDIO_PASSWORD       signs in for edits and runs. Unset: the app is read-only.
-  STUDIO_VIEW_PASSWORD  optional; when set, viewing needs a sign-in too (with either password).
+  STUDIO_VIEW_PASSWORD  optional; a sign-in that views only. Once either password is set, every read needs a sign-in
+                        too (as middleware.ts asks for every page); with neither set everything is open.
   GITHUB_TOKEN          fine-grained token, this repository only: Contents and Actions read/write. Without it the app
                         still reads (GitHub's unauthenticated limit, 60 API calls an hour) but cannot edit or run.
   STUDIO_SESSION_SECRET optional extra key for the session cookie (the cookie is also keyed on the passwords, so
@@ -304,7 +305,11 @@ class HostedApp:
 
     # ------------------------------------------------------------------ access
     def can_read(self, role: str | None) -> bool:
-        return not self.auth.view or role in ("view", "edit")
+        """As middleware.ts lets pages through: open only when no password is set (a local preview); otherwise a
+        sign-in with either password (or, for GETs, the read token, which do_GET turns into "view")."""
+        if not (self.auth.view or self.s.edit_password):
+            return True
+        return role in ("view", "edit")
 
     def can_edit(self, role: str | None) -> bool:
         if self.uses_bucket:  # edits are saved to the bucket; GITHUB_TOKEN is needed for runs only
@@ -900,15 +905,21 @@ class HostedHandler(BaseHTTPRequestHandler):
         return None
 
     def _drain(self):
-        n = int(self.headers.get("Content-Length") or 0)
-        if 0 < n <= 2_000_000:
-            self.rfile.read(n)
-        elif n:
-            self.close_connection = True
+        """Read and drop a body nothing read: a kept-alive connection parses the next request right after it, so an
+        answer given before the body was read (a refusal, a 404) would otherwise break the request that follows."""
+        if getattr(self, "_unread", False):
+            self._unread = False
+            n = int(self.headers.get("Content-Length") or 0)
+            if 0 < n <= 2_000_000:
+                self.rfile.read(n)
+            elif n:
+                self.close_connection = True
 
     def _body(self) -> dict:
         n = int(self.headers.get("Content-Length") or 0)
+        self._unread = False
         if n > 2_000_000:
+            self.close_connection = True
             raise KnobError("request too large")
         raw = self.rfile.read(n) if n else b"{}"
         try:
@@ -1130,15 +1141,31 @@ class HostedHandler(BaseHTTPRequestHandler):
 
     # ------------------------------------------------------------------ POST / PATCH
     def do_POST(self):
+        self._unread = True
+        try:
+            return self._do_post()
+        finally:
+            self._drain()
+
+    def do_PATCH(self):
+        self._unread = True
+        try:
+            return self._do_patch()
+        finally:
+            self._drain()
+
+    def _do_post(self):
         parts, q = self._route()
         why = self._write_refusal()
         if why:
-            self._drain()  # a kept-alive connection reads the next request after this body
             return self._error(403, why)
         if parts == ["api", "login"]:
             return self._guard(self._login)
         if parts == ["api", "logout"]:
             return self._json(200, {"ok": True}, {"Set-Cookie": self._cookie("", 0)})
+        if parts[:2] == ["api", "ui"] and not self.A.can_read(self._role()):
+            # every /api/ui/ call needs a sign-in, reads (load, plan) as much as writes
+            return self._error(401, "Sign in to open the studio.", login=True)
         if parts[:2] == ["api", "ui"] and len(parts) == 3 and parts[2] in UI_WRITES and self.A.uses_bucket:
             # Paperwing's screens: keep a change in the draft, Save Version, Discard, Continue from (paperwing_ui.py)
             act = UI_WRITES[parts[2]]
@@ -1153,11 +1180,10 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._error(404, "not found")
         return self._guard(self._post, parts[2], parts[3])
 
-    def do_PATCH(self):
+    def _do_patch(self):
         parts, q = self._route()
         why = self._write_refusal()
         if why:
-            self._drain()  # a kept-alive connection reads the next request after this body
             return self._error(403, why)
         if len(parts) != 3 or parts[:2] != ["api", "projects"]:
             return self._error(404, "not found")

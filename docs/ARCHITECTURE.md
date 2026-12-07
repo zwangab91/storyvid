@@ -519,7 +519,11 @@ has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `gen
     to High and clip length to Auto.
 - **Access.**
   - `STUDIO_PASSWORD` unlocks edits and runs; without it the app is read-only. `STUDIO_VIEW_PASSWORD` (optional) is
-    needed for viewing too.
+    a second sign-in that only views. Once either is set, every page (`middleware.ts`) and every API call needs a
+    sign-in, or for a GET the read token; with neither set (a local preview) everything is open. The API checks this
+    itself (`HostedApp.can_read`), for `POST /api/ui/load` and `/api/ui/plan` too, which answer whole films.
+  - A POST or PATCH body is always read, even when the answer comes first (a refusal, a 404), so a kept-alive
+    connection never parses it as the next request.
   - A sign-in sets an HMAC-signed cookie (role and expiry). It is HttpOnly, Secure and SameSite=Strict, lasts 14 days,
     and its key includes the passwords and `STUDIO_SESSION_SECRET`.
   - Passwords are compared in constant time. After 5 failed sign-ins a client waits 15 minutes; an instance also stops
@@ -881,7 +885,7 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` |
 | `STUDIO_PASSWORD` | Hosted studio: the sign-in for edits and runs (unset: read-only) |
-| `STUDIO_VIEW_PASSWORD` | Hosted studio, optional: viewing needs a sign-in too |
+| `STUDIO_VIEW_PASSWORD` | Hosted studio, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |
 | `GITHUB_TOKEN` | Hosted studio: fine-grained token for `zwangab91/storyvid` only, Contents and Actions read/write |
 | `STUDIO_SESSION_SECRET` | Hosted studio, optional: extra key for the session cookie |
 | `STUDIO_REPO`, `STUDIO_ASSETS_BRANCH`, `STUDIO_WORKFLOW_REF`, `STUDIO_FOLDERS` | Hosted studio, optional: repository (default: the Vercel project's), outputs branch (`generated-assets`), branch runs are dispatched on (default: the deployed branch, else `main`), folder patterns to list |
