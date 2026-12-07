@@ -1,0 +1,94 @@
+# Film runs on Google Cloud Run
+
+Paperwing films are made by a **Cloud Run job**, `paperwing-run`, in the "Paperwing Animation Production" project
+(us-east1, beside the bucket). It replaces the "Generate assets" workflow as the place where paid runs happen: a run
+starts in about 10 seconds instead of GitHub's 30–60, the studio can start one with its own Google identity (no GitHub
+token), and the job's machine is sized for the export (4 vCPU, 8 GiB: a 65-second film exports in about 2 minutes).
+GitHub Actions still builds and deploys the job, and still runs hybrid manifests and the storage tasks.
+
+## What a run does
+
+`paperwing/job.py` does for one Paperwing manifest what the workflow's bucket path does:
+
+1. **Load.** An unfinished checkpoint of the same film (a run that died before its save) first, so nothing paid is
+   paid for again; else the film's latest version; else, for an experiment, the version it starts from. Unlike the
+   workflow it never reads the `generated-assets` branch: a film with no version in the bucket is refused unless the
+   run says `NEW=true`, so a film still only on the branch is not made again from scratch by mistake (copy it first
+   with the workflow's `task=import-films`).
+2. **Run** `python -m storyvid.assets <manifest>` (the same code the workflow runs: budget, time limit, export, dubs),
+   while `store.watch` uploads each paid file as it lands and keeps the run's checkpoint.
+3. **Save** the run as one version (three tries), then the Library card's preview copy. A run that fails still saves
+   what it made, then exits with an error.
+
+Before loading, a run checks that no other execution of the job is making the same film; two would both pay and then
+race to save. Cancelling an execution stops the run with SIGTERM; its checkpoint keeps every paid file, and running the
+same inputs again carries on from it.
+
+**Inputs** are the job's environment, set per run (`paperwing/cloudrun.py`, `check_inputs`, which applies the
+workflow's own checks): `MANIFEST` (a file in `paperwing/runs/`, baked into the image), `AREA` (`films` or
+`experiments`), `EXPERIMENT`, `FROM` (`films/<id>[@N]`, `experiments/<id>[@N]` or `new`), `NOTE`,
+`PAPERWING_STAGES`, `MAX_IMAGES`, `DRY_RUN`, `NEW`. The image, the service account and `GEMINI_API_KEY` (from Secret
+Manager) are the job's own; a run cannot change them, and the image's entrypoint is fixed.
+
+## Starting and following runs
+
+```bash
+# from a Claude session or anywhere with GitHub access: the workflow starts it and ends at once
+gh workflow run assets.yml --ref <branch> -f task=cloud-run -f manifest=paperwing/runs/pw_red_r3.json -f dry_run=false
+gh workflow run assets.yml --ref <branch> -f task=cloud-run -f manifest=paperwing/runs/pw_red_r3.json \
+  -f area=experiments -f experiment=red-warm-light -f note="warmer key light" -f dry_run=false
+# with Google credentials (Cloud Shell: PAPERWING_GCS_TOKEN=$(gcloud auth print-access-token))
+python -m paperwing.cloudrun start paperwing/runs/pw_red_r3.json [--area experiments --experiment ID --from REF \
+  --note TEXT --stages "videos" --dry-run --new]
+python -m paperwing.cloudrun list | status <execution> | logs <execution> | wait <execution> | cancel <execution>
+```
+
+`from=new` in the workflow also starts a *film* with nothing in the bucket (`--new`). The hosted studio starts runs the
+same way (its Run: `POST /api/projects/<key>/run`, which may add `area`, `experiment`, `from`, `note` and `new`) and
+shows an execution as a job card with the end of its log (`GET /api/jobs/cr-<execution>`); see `docs/VERCEL.md`. A
+run's progress is also visible in the bucket as it goes (the checkpoint), and every version it saves names the
+execution (`by`, with a link to it in the Cloud console) and the commit it ran.
+
+## Deploying
+
+`.github/workflows/cloud-run.yml` builds `cloudrun/Dockerfile` (Python 3.12, ffmpeg, Skia, Paperwing's fonts, the
+pipeline and the manifests: about 1.3 GB), checks the image (imports, fonts, ffmpeg), pushes it to Artifact Registry,
+copies the repository secret `GEMINI_API_KEY` into Secret Manager when it changed (the job carries a 16-character
+fingerprint of the key as a label to tell), and points the job at the new image with these settings: 1 task, no
+retries (re-running the same inputs is the retry, and pays for nothing twice), 3-hour task timeout (the manifest's
+`minutes` stops a run long before), 4 vCPU, 8 GiB (Cloud Run has no disk; the film's files, a few hundred MB, live in
+memory). It runs on every push to `main` that changes the pipeline, and for any branch with
+`gh workflow run assets.yml --ref <branch> -f task=deploy-cloud-run`. The job is labelled with the commit it runs, and
+`cloudrun start` prints it.
+
+## One-time setup (the project owner)
+
+`scripts/setup_cloud_run.sh`, in Google Cloud Shell, after `setup_storage.sh`. It is safe to run again. It turns on
+Cloud Run, Artifact Registry, Secret Manager and Logging, and creates:
+
+| What | Who | Can do |
+|---|---|---|
+| Image repository `paperwing` | | keeps the 3 newest images; older ones go after 7 days |
+| Secret `gemini-api-key` | | filled by the deploy workflow, never typed or shown |
+| Job `paperwing-run` (a placeholder until the first deploy) | runs as `paperwing-run` | the bucket as `paperwing-store` has it (read, add, replace `renders/` only), read the Gemini key, read Cloud Run |
+| Service account `paperwing-deploy` | GitHub Actions runs of the repository only (keyless) | push images, update Cloud Run jobs, add versions of the Gemini key |
+| `paperwing-store` (the studio, and Actions' storage identity) | | start `paperwing-run` with a run's inputs (this job only), read Cloud Run and its logs |
+| Budget alert "Paperwing Cloud Run" | billing admins | emails at 50/90/100 % of $5 a month |
+
+Its settings are already in `paperwing/store.json` (`"cloudRun"`); nothing is pasted back.
+
+## Cost
+
+Cloud Run jobs bill per second of CPU and memory while a task runs. A whole film run (10–25 minutes) uses about
+2,400–6,000 vCPU-seconds and 4,800–12,000 GiB-seconds, about 5–15 cents at list prices; the monthly free tier
+(240,000 vCPU-seconds, 450,000 GiB-seconds) covers roughly 40 such runs. Images cost a few cents a month in Artifact Registry.
+The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` caps them as before.
+
+## Status
+
+- Built and tested offline (`tests/test_cloudrun.py`); the image builds and exports a real film identical frame for
+  frame to the GitHub runner's render.
+- Waiting for the owner to run `setup_cloud_run.sh`; until then the deploy workflow stops after building the image
+  (with a notice), and the studio's save checks fall back to the bucket's own answer.
+- Next: Paperwing's own Generate buttons on the hosted site start the job (an owner decision, with the Generate
+  buttons); a Cloud Run *service* for the one-scene fix buttons (Milestone 2).

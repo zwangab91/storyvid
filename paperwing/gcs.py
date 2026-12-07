@@ -33,6 +33,7 @@ STORAGE = "https://storage.googleapis.com"
 STS = "https://sts.googleapis.com/v1/token"
 IAM_CREDENTIALS = "https://iamcredentials.googleapis.com/v1"
 SCOPE = "https://www.googleapis.com/auth/cloud-platform"
+METADATA = "http://metadata.google.internal/computeMetadata/v1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "store.json")
 
@@ -142,9 +143,10 @@ class Credentials:
     static_token: an access token to use as it is (local use); signing then goes through signBlob with that token."""
 
     def __init__(self, cfg: dict, subject_token=None, provider: str | None = None, static_token: str | None = None,
-                 session=None):
+                 session=None, metadata: bool = False):
         self.cfg = cfg
         self.service_account = cfg["serviceAccount"]
+        self.metadata = metadata  # Cloud Run: the attached service account's tokens, from the metadata server
         self.subject_token = subject_token
         self.provider = provider
         self.static_token = static_token
@@ -182,6 +184,8 @@ class Credentials:
     def access_token(self) -> str:
         if self.static_token:
             return self.static_token
+        if self.metadata:
+            return self._metadata_token()
         with self._lock:
             if self._token and self._token[1] - time.time() > 300:
                 return self._token[0]
@@ -193,6 +197,18 @@ class Credentials:
                 raise StoreError(403, f"could not act as {self.service_account}: {_message(r)}")
             b = r.json()
             self._token = (b["accessToken"], _epoch(b.get("expireTime")) or time.time() + 3000)
+            return self._token[0]
+
+    def _metadata_token(self) -> str:
+        with self._lock:
+            if self._token and self._token[1] - time.time() > 300:
+                return self._token[0]
+            r = self.session.request("GET", METADATA + "/instance/service-accounts/default/token",
+                                     headers={"Metadata-Flavor": "Google"}, timeout=10)
+            if r.status_code != 200:
+                raise StoreError(401, f"the metadata server gave no token: {_message(r)}")
+            b = r.json()
+            self._token = (b["access_token"], time.time() + float(b.get("expires_in") or 3000))
             return self._token[0]
 
     def sign(self, data: bytes) -> bytes:
@@ -207,10 +223,13 @@ class Credentials:
 
 
 def credentials_from_env(cfg: dict, env=None, session=None, vercel: bool | None = None) -> Credentials:
-    """Credentials for where this runs: PAPERWING_GCS_TOKEN if set; a GitHub Actions job; the Vercel function."""
+    """Credentials for where this runs: PAPERWING_GCS_TOKEN if set; Cloud Run; a GitHub Actions job; the Vercel
+    function."""
     env = os.environ if env is None else env
     if env.get("PAPERWING_GCS_TOKEN"):
         return Credentials(cfg, static_token=env["PAPERWING_GCS_TOKEN"].strip(), session=session)
+    if env.get("CLOUD_RUN_JOB") or env.get("K_SERVICE"):  # a Cloud Run job or service: its own service account
+        return Credentials(cfg, session=session, metadata=True)
     if env.get("ACTIONS_ID_TOKEN_REQUEST_URL"):
         creds = Credentials(cfg, provider=cfg.get("githubProvider", "github"), session=session)
         creds.subject_token = lambda: github_oidc_token(creds.github_audience(), env, creds.session)
@@ -219,7 +238,7 @@ def credentials_from_env(cfg: dict, env=None, session=None, vercel: bool | None 
         return Credentials(cfg, subject_token=VERCEL_TOKEN, provider=cfg.get("vercelProvider", "vercel"),
                            session=session)
     raise StoreError(401, "no Google Cloud credentials here: set PAPERWING_GCS_TOKEN (gcloud auth print-access-token), "
-                          "or run in GitHub Actions or on the Vercel deployment")
+                          "or run in GitHub Actions, on Cloud Run or on the Vercel deployment")
 
 
 def _message(r) -> str:

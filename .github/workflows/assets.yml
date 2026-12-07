@@ -13,13 +13,21 @@
 # task "import-films" / "verify-films" copy films from the generated-assets branch into the bucket and check them;
 # "make-previews" makes the studio Library's small preview copies of films' rendered MP4s (paperwing/previews.py),
 # which every run also does after its save.
+# task "cloud-run" starts the same Paperwing run on Google Cloud Run instead of in this workflow (docs/CLOUD_RUN.md:
+# the job paperwing/job.py does what the steps below do, and this workflow ends as soon as it has started); from=new
+# there also starts a film that has nothing in the bucket. "deploy-cloud-run" deploys this ref's code to the Cloud Run
+# job (cloud-run.yml, which also deploys every push to main), so a branch can be tried before it is merged.
 # Different manifests run in parallel; runs of the same manifest queue.
 name: Generate assets
 # The run's title names its manifest, so the studio web app (paperwing/webapp/hosted.py) can tell which output folder a
 # run writes, show its status, and hold edits to that folder while the run's save step is pending.
 # An experiment run adds " (experiment <id>)" (default id: <manifest name>-run<run number>).
 run-name: >-
-  ${{ inputs.task != 'generate' && format('Storage: {0} {1}', inputs.task, inputs.films) ||
+  ${{ inputs.task == 'deploy-cloud-run' && 'Cloud Run: deploy' ||
+  inputs.task == 'cloud-run' && format('Cloud Run: start {0}{1}{2}', inputs.manifest,
+  inputs.dry_run && ' (dry run)' || '', inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment
+  || 'new id') || '') ||
+  inputs.task != 'generate' && format('Storage: {0} {1}', inputs.task, inputs.films) ||
   format('Generate assets: {0}{1}{2}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || format('run{0}', github.run_number))
   || '') }}
@@ -54,9 +62,9 @@ on:
         description: What this experiment changes (prompts, code); shown in the studio
         default: ""
       task:
-        description: "generate; import-films / verify-films: copy films from generated-assets to the bucket; make-previews: the Library's preview copies"
+        description: "generate; import-films / verify-films: copy films from generated-assets to the bucket; make-previews: the Library's preview copies; cloud-run: start the run on Cloud Run; deploy-cloud-run: deploy this ref to it"
         type: choice
-        options: [generate, import-films, verify-films, make-previews]
+        options: [generate, import-films, verify-films, make-previews, cloud-run, deploy-cloud-run]
         default: generate
       films:
         description: "import-films / verify-films / make-previews: film ids (folders on generated-assets, or films in the bucket), space-separated"
@@ -76,7 +84,48 @@ concurrency:  # runs that write the same folder queue; experiments with their ow
   cancel-in-progress: false
 
 jobs:
+  cloud-run-deploy:
+    if: ${{ inputs.task == 'deploy-cloud-run' }}
+    uses: ./.github/workflows/cloud-run.yml
+    secrets: inherit
+
+  cloud-run-start:
+    if: ${{ inputs.task == 'cloud-run' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+      MAX_IMAGES: ${{ inputs.max_images }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      AREA: ${{ inputs.area || 'films' }}
+      EXPERIMENT: ${{ inputs.experiment }}
+      FROM: ${{ inputs.from }}
+      NOTE: ${{ inputs.note }}
+      STAGES: ${{ inputs.stages }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Start the run on Cloud Run
+        run: |
+          args=(start "$MANIFEST" --area "$AREA" --max-images "$MAX_IMAGES")
+          [ -n "$EXPERIMENT" ] && args+=(--experiment "$EXPERIMENT")
+          if [ "$FROM" = "new" ] && [ "$AREA" = "films" ]; then args+=(--new)
+          elif [ -n "$FROM" ]; then args+=(--from "$FROM"); fi
+          [ -n "$NOTE" ] && args+=(--note "$NOTE")
+          [ -n "$STAGES" ] && args+=(--stages "$STAGES")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          python -m paperwing.cloudrun "${args[@]}" | tee started.txt
+          {
+            echo "### Started on Cloud Run"
+            echo '```'; cat started.txt; echo '```'
+            echo "Follow it in the studio, with \`python -m paperwing.cloudrun status|logs <execution>\`, or at the link above."
+          } >> "$GITHUB_STEP_SUMMARY"
+
   generate:
+    if: ${{ inputs.task != 'cloud-run' && inputs.task != 'deploy-cloud-run' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:

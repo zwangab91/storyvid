@@ -76,6 +76,7 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import jobs as J
+from .. import cloudrun as CR
 from .. import gcs as G
 from .. import previews
 from .. import store as S
@@ -162,6 +163,9 @@ class Settings:
         self.read_token = env.get("STUDIO_READ_TOKEN") or ""
         self.folders = [p.strip() for p in get("STUDIO_FOLDERS").split(",") if p.strip()]
         self.store = get("STUDIO_STORE", "github").lower()  # "gcs": the films live in the bucket
+        # where runs go: "cloud-run" (the Cloud Run job, docs/CLOUD_RUN.md) or "github" (the Generate assets
+        # workflow); unset: Cloud Run once the films are in the bucket and paperwing/store.json has its settings
+        self.runner = get("STUDIO_RUNNER").lower()
 
 
 def _digest(s: str) -> bytes:
@@ -263,6 +267,15 @@ def log_excerpt(text: str, limit: int = 60) -> list[str]:
     return out[-limit:]
 
 
+def _run_key(run: dict) -> str | None:
+    """The studio key of the film or experiment a Cloud Run execution saves to (its inputs' target)."""
+    t = run.get("target")
+    if not t:
+        return _stem(run.get("manifest"))
+    area, _, film = t.partition("/")
+    return key_of(area, film)
+
+
 def _stem(manifest_path: str | None) -> str | None:
     if not manifest_path:
         return None
@@ -276,9 +289,13 @@ class Busy(Exception):
 
 
 class HostedApp:
-    def __init__(self, settings: Settings | None = None, gh: GitHub | None = None, store: S.Store | None = None):
+    def __init__(self, settings: Settings | None = None, gh: GitHub | None = None, store: S.Store | None = None,
+                 cloud=None):
         self.s = settings or Settings()
         self.gh = gh or GitHub(self.s.repo, self.s.branch, self.s.token)
+        self._cloud = cloud
+        self._cloud_runs: tuple[float, list] | None = None
+        self._cloud_lock = threading.Lock()
         self.auth = Auth(self.s)
         self._store = store
         self._guarded: S.Store | None = None
@@ -327,11 +344,57 @@ class HostedApp:
         return role == "edit" and bool(self.s.edit_password) and bool(self.s.token) and not self.gh.token_refused
 
     def can_run(self, role: str | None) -> bool:
+        if self.runner == "cloud-run":  # the studio's own Google identity starts the job; no GitHub token needed
+            return role == "edit" and bool(self.s.edit_password)
         return role == "edit" and bool(self.s.edit_password) and bool(self.s.token) and not self.gh.token_refused
+
+    # ------------------------------------------------------------------ where runs go
+    @property
+    def runner(self) -> str:
+        """"cloud-run" (paperwing/cloudrun.py) or "github" (the Generate assets workflow): STUDIO_RUNNER, else Cloud
+        Run when the films are in the bucket and the bucket's settings name the job."""
+        if self.s.runner in ("cloud-run", "github"):
+            return self.s.runner
+        if self.uses_bucket and CR.settings(self._cloud_cfg())["configured"]:
+            return "cloud-run"
+        return "github"
+
+    def _cloud_cfg(self) -> dict:
+        try:
+            return getattr(self.st.b.creds, "cfg", None) or {}
+        except G.StoreError:
+            return {}
+
+    @property
+    def cloud(self):
+        """The Cloud Run job's executions, through the studio's own credentials (the storage account)."""
+        with self._cloud_lock:
+            if self._cloud is None:
+                self._cloud = CR.CloudRun(self._cloud_cfg(), creds=self.st.b.creds,
+                                          timeout=G.VERCEL_TIMEOUT if os.environ.get("VERCEL") else 20.0)
+            return self._cloud
+
+    def cloud_runs(self, max_age: float = 8.0) -> list[dict]:
+        """The job's newest executions (cached for max_age seconds), as CloudRun.view gives them."""
+        with self._cloud_lock:
+            if self._cloud_runs and time.time() - self._cloud_runs[0] < max_age:
+                return self._cloud_runs[1]
+        runs = self.cloud.executions(50)
+        with self._cloud_lock:
+            self._cloud_runs = (time.time(), runs)
+        return runs
+
+    def runs_url(self) -> str:
+        if self.runner == "cloud-run":
+            cr = CR.settings(self._cloud_cfg())
+            return f"{CR.CONSOLE}/run/jobs/details/{cr['region']}/{cr['job']}/executions?project={cr['project']}"
+        return f"https://github.com/{self.s.repo}/actions/workflows/{WORKFLOW}"
 
     def read_only_reason(self, role: str | None) -> str | None:
         if not self.s.edit_password:
             return "STUDIO_PASSWORD is not set, so edits and runs are off."
+        if self.uses_bucket and self.runner == "cloud-run":
+            return None if role == "edit" else "Sign in with the studio password to edit and run."
         if self.uses_bucket and role == "edit" and not self.can_run(role):
             return None
         if not self.s.token:
@@ -349,7 +412,7 @@ class HostedApp:
                 "tokenRefused": bool(self.gh.token_refused),
                 "tokenExpiresAt": int(self.gh.token_expires * 1000) if self.gh.token_expires else None,
                 "canEdit": self.can_edit(role), "canRun": self.can_run(role), "reason": self.read_only_reason(role),
-                "storage": "bucket" if self.uses_bucket else "branch"}
+                "storage": "bucket" if self.uses_bucket else "branch", "runner": self.runner}
 
     # ------------------------------------------------------------------ folders
     def _matches(self, name: str) -> bool:
@@ -502,11 +565,16 @@ class HostedApp:
     # ------------------------------------------------------------------ runs
     def runs_for(self, key: str, fresh: bool = False) -> list[dict]:
         """Runs whose manifest writes this folder (the workflow names the folder after the manifest), newest first."""
+        if self.runner == "cloud-run":
+            return [r for r in self.cloud_runs(0.0 if fresh else 8.0) if _run_key(r) == key]
         return [r for r in self.gh.runs(0.0 if fresh else 8.0)
                 if _stem(r["manifest"]) == key and not r.get("experiment")]
 
     def active_run(self, key: str, fresh: bool = False) -> dict | None:
         """A queued or running (not dry) run whose manifest saves this folder, however many runs came after it."""
+        if self.runner == "cloud-run":
+            return next((r for r in self.cloud_runs(0.0 if fresh else 8.0)
+                         if r["status"] != "completed" and not r["dryRun"] and _run_key(r) == key), None)
         return next((r for r in self.gh.active_runs(0.0 if fresh else 8.0)
                      if _stem(r["manifest"]) == key and not r.get("experiment") and not r["dryRun"]), None)
 
@@ -517,7 +585,16 @@ class HostedApp:
         film's latest version, written within the workflow's time limit, is a run going. A run that has not saved
         any progress yet (its first minutes) is not seen that way. Raises GitHubError if GitHub was asked and did not
         answer, StoreError if the bucket did not."""
-        if self.s.token and not self.gh.token_refused:
+        if self.runner == "cloud-run":
+            try:
+                active = self.active_run(key, fresh=True)
+            except G.StoreError as e:
+                if e.status not in (403, 404):
+                    raise
+                active = None  # Cloud Run is not set up (yet), so no run of the job is going
+            if active:
+                return active  # else the bucket's answer below (a run started some other way)
+        elif self.s.token and not self.gh.token_refused:
             return self.active_run(key, fresh=True)
         ref = parse_key(key) if self.uses_bucket else None
         if not ref:
@@ -532,11 +609,13 @@ class HostedApp:
         m = re.search(r"/actions/runs/(\d+)", cp.get("link") or "")
         return {"id": int(m.group(1)) if m else 0, "manifest": None, "dryRun": False, "experiment": None,
                 "status": "in_progress", "conclusion": None, "created": saved, "updated": saved, "started": saved,
-                "url": cp.get("link") or f"https://github.com/{self.s.repo}/actions/workflows/{WORKFLOW}",
+                "url": cp.get("link") or self.runs_url(),
                 "title": f"a run of {key} (its progress was saved {cp.get('saved')}: {cp.get('what') or ''})",
                 "branch": None, "path": ""}
 
     def run_view(self, run: dict, key: str | None = None, detail: bool = False) -> dict:
+        if run.get("runner") == "cloud-run":
+            return self.cloud_run_view(run, key, detail)
         st, concl = run["status"], run["conclusion"]
         status = "running" if st != "completed" else (
             "done" if concl == "success" else "stopped" if concl in ("cancelled", "skipped", "neutral") else "error")
@@ -570,6 +649,33 @@ class HostedApp:
                 "since": 0, "lines": lines, "replace": True, "url": run["url"], "pollMs": JOB_POLL_MS,
                 "manifest": run["manifest"], "dryRun": run["dryRun"], "queued": st in ("queued", "waiting", "pending",
                                                                                     "requested")}
+
+    def cloud_run_view(self, run: dict, key: str | None = None, detail: bool = False) -> dict:
+        """A Cloud Run execution as a job card: its status, and with detail the end of its log (Cloud Logging)."""
+        st, concl = run["status"], run["conclusion"]
+        status = "running" if st != "completed" else (
+            "done" if concl == "success" else "stopped" if concl == "cancelled" else "error")
+        label = f"{'Dry run' if run['dryRun'] else 'Run'}: {run['manifest'] or run['execution']}"
+        lines = [label, f"Cloud Run execution {run['execution']}: {run['url']}",
+                 f"Saves to {run['target']}" if run.get("target") else "",
+                 f"Status: {st.replace('_', ' ')}" + (f" ({concl})" if concl else "")]
+        if run.get("message"):
+            lines.append(run["message"])
+        if detail:
+            try:
+                log = self.cloud.logs(run["execution"], 300)
+            except G.StoreError as e:
+                log = None
+                lines.append(f"(log unavailable: {e.message})")
+            if log:
+                lines += ["", "Log (the newest lines):"] + log[-120:]
+        return {"id": run["id"], "key": key or _run_key(run), "kind": "dry-run" if run["dryRun"] else "run",
+                "label": label, "status": status, "started": run["started"] or run["created"] or time.time(),
+                "finished": run["updated"] if st == "completed" else None, "result": {},
+                "total": len([x for x in lines if x is not None]), "since": 0, "lines": [x for x in lines if x],
+                "replace": True, "url": run["url"], "pollMs": JOB_POLL_MS, "manifest": run["manifest"],
+                "dryRun": run["dryRun"], "runner": "cloud-run", "execution": run["execution"],
+                "queued": st == "queued"}
 
     def run_mode(self, manifest: dict, project: dict | None, stages=None) -> str:
         """The Auto Produce mode a run of these stages (None: all) of this manifest uses on this project: a copy of
@@ -645,22 +751,28 @@ class HostedApp:
                        + [("the film rendered from its clips (no paid calls)" if d["film"]["state"] == "missing"
                            else "the film rendered again from its clips (no paid calls)")]}
         budget = m.get("budget_usd")
-        active = self.active_run(target, fresh=True)
+        try:
+            active = self.active_run(target, fresh=True)
+        except G.StoreError:  # Cloud Run did not answer (or is not set up yet): the run itself checks again
+            active = None
         return {"manifest": m, "target": target, "continues": target == f.key, "targetExists": tf is not None,
                 "kind": kind, "stages": list(stages) if stages else None,
                 "retakes": [{"scene": sid, "kind": k} for sid, k in retakes],
                 "mode": mode, "estimate": est, "dryRunEstimate": full, "spent": round(spent, 2), "budget": budget,
                 "budgetLeft": round(budget - spent, 2) if isinstance(budget, (int, float)) else None,
                 "minutes": m.get("minutes"), "clips": clips, "ref": self.s.workflow_ref,
-                "activeRun": self.run_view(active, target) if active else None,
-                "actionsUrl": f"https://github.com/{self.s.repo}/actions/workflows/{WORKFLOW}"}
+                "activeRun": self.run_view(active, target) if active else None, "runner": self.runner,
+                "actionsUrl": self.runs_url()}
 
     def dispatch(self, f: GitHubFolder, path: str | None, dry_run: bool, kind: str | None = None,
-                 retakes: bool = False) -> dict:
-        """Start a run of a manifest in GitHub Actions. retakes: first clear what is marked for a retake (the studio's
-        Run; the classic page's Run and Export leave the marks alone)."""
+                 retakes: bool = False, options: dict | None = None) -> dict:
+        """Start a run of a manifest: on Cloud Run (the job, paperwing/cloudrun.py) or in GitHub Actions, as `runner`
+        says. retakes: first clear what is marked for a retake (the studio's Run; the classic page's Run and Export
+        leave the marks alone). options (Cloud Run): area, experiment, from, note, new, as the job's inputs."""
         kind, stages = self.run_kind(kind)
         m = self._manifest(f.key, path)
+        if self.runner == "cloud-run":
+            return self._start_cloud_run(f, m, dry_run, stages, retakes, options or {})
         target = m["name"]
         if not dry_run:
             active = self.active_run(target, fresh=True)
@@ -697,6 +809,25 @@ class HostedApp:
                     "lines": [f"Dispatched {m['path']} on {self.s.workflow_ref}.",
                               f"GitHub did not say which run it is; follow it at {url}"]}
         return self.run_view(run, target)
+
+    def _start_cloud_run(self, f, m: dict, dry_run: bool, stages, retakes: bool, options: dict) -> dict:
+        inputs = CR.check_inputs({
+            "MANIFEST": m["path"], "MAX_IMAGES": "12", "DRY_RUN": dry_run, "PAPERWING_STAGES": " ".join(stages or ()),
+            "AREA": str(options.get("area") or "films"), "EXPERIMENT": str(options.get("experiment") or ""),
+            "FROM": str(options.get("from") or ""), "NOTE": str(options.get("note") or ""),
+            "NEW": options.get("new") is True})
+        target = key_of(*CR.target_of(inputs)) if inputs["AREA"] == "films" or inputs["EXPERIMENT"] else None
+        if not dry_run and target:
+            active = self.active_run(target, fresh=True)
+            if active:
+                raise Busy(active, f"a run of {m['path']} is already {active['status'].replace('_', ' ')}; "
+                                   "it saves to the same film, so wait for it")
+            if retakes and target == f.key:
+                self.clear_retakes(f.key)
+        run = self.cloud.start(inputs)
+        with self._cloud_lock:
+            self._cloud_runs = None
+        return self.run_view(run, _run_key(run))
 
     def clear_retakes(self, key: str) -> int | None:
         """Before a run: clear the keyframes and clips marked for a retake, as a new version, so the pipeline makes
@@ -741,7 +872,7 @@ class HostedApp:
             runs = self.runs_for(f.key)
             if runs:
                 job = self.run_view(runs[0], f.key)
-        except GitHubError as e:
+        except (GitHubError, G.StoreError) as e:  # GitHub, or Cloud Run (not set up yet, or not answering)
             notes.append(f"Run status unavailable: {e.message}")
         if f.history_error:
             notes.append("Out-of-date badges are limited: the folder's commit history could not be read "
@@ -796,8 +927,11 @@ class HostedApp:
         """The Library: every film and experiment with its stages, spend, budget, reviews and Golden Master."""
         folders, commit = self.all_folders()
         try:
-            runs = self.gh.active_runs(8.0) if self.s.token or not self.uses_bucket else []
-        except GitHubError:
+            if self.runner == "cloud-run":
+                runs = [r for r in self.cloud_runs(8.0) if r["status"] != "completed"]
+            else:
+                runs = self.gh.active_runs(8.0) if self.s.token or not self.uses_bucket else []
+        except (GitHubError, G.StoreError):
             runs = []
 
         def one(f):
@@ -1144,6 +1278,8 @@ class HostedHandler(BaseHTTPRequestHandler):
             if v and not v.isdigit():
                 return self._error(400, "version must be a number")
             return self._json(200, app.record_links(f, int(v) if v else None))
+        if len(parts) == 2 and parts[0] == "jobs" and parts[1].startswith("cr-"):
+            return self._json(200, app.run_view(app.cloud.execution(parts[1][3:]), detail=True))
         if len(parts) == 2 and parts[0] == "jobs":
             m = re.fullmatch(r"gh-(\d+)", parts[1])
             if not m:
@@ -1303,8 +1439,11 @@ class HostedHandler(BaseHTTPRequestHandler):
             dry = action == "run" and body.get("dry_run") is True
             path = None if action == "export" else (body.get("manifest") or None)
             studio = action == "run" and body.get("studio") is True  # the studio's Run (/studio/)
-            return self._json(202, app.dispatch(f, path, dry, body.get("kind") if action == "run" else None,
-                                                retakes=studio))
+            try:
+                return self._json(202, app.dispatch(f, path, dry, body.get("kind") if action == "run" else None,
+                                                    retakes=studio, options=body if action == "run" else None))
+            except ValueError as e:  # a Cloud Run input that does not pass cloudrun.check_inputs
+                return self._error(400, str(e))
         return self._error(404, "unknown action")
 
     def _bucket_action(self, f, action, body):

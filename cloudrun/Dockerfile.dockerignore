@@ -1,0 +1,25 @@
+# The Cloud Run image needs the Python pipeline and the manifests only (cloudrun/Dockerfile; BuildKit reads this
+# file because it is named after the Dockerfile)
+.git
+.github
+.claude
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+node_modules
+paperwing/ui
+paperwing/webapp/static
+paperwing/parity
+tests
+docs
+api
+hybrid/out
+hybrid/layers
+generated
+out
+models
+.cache
+*.mp4
+*.webm
+cloudrun

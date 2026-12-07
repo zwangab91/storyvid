@@ -766,7 +766,8 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
 
 - `paperwing/gcs.py`: the bucket through Cloud Storage's JSON API with `requests` only (so the Vercel function can use
   it), keyless credentials (a GitHub Actions or Vercel OIDC token, exchanged through Google's STS for a one-hour token
-  of the `paperwing-store` service account; `PAPERWING_GCS_TOKEN` locally) and V4 signed media links signed by that
+  of the `paperwing-store` service account; on Cloud Run the job's own account's token from the metadata server;
+  `PAPERWING_GCS_TOKEN` locally) and V4 signed media links signed by that
   account through IAM `signBlob` (checked against `google-cloud-storage`'s signer). `paperwing/store.json` names the
   bucket; `scripts/setup_storage.sh` creates it. Storage calls (never paid ones) are retried after a timeout, 429 or
   5xx; on Vercel each call times out after 15 s and is tried twice, so one stalled call cannot use up the function's
@@ -887,8 +888,8 @@ ever adds objects.
 - Tests: `tests/test_webapp_bucket.py` (takes, reviews, retakes, Golden Master, library, run kinds),
   `tests/test_paperwing_locales.py` (a pictures-then-clips manifest run), `tests/test_paperwing.py`.
 
-**Running it.** Paid stages run in GitHub Actions (the sandbox cannot reach Gemini): the "Generate assets" workflow
-with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
+**Running it.** Paid stages run in GitHub Actions or on Cloud Run (the sandbox cannot reach Gemini): the
+"Generate assets" workflow with a manifest from `paperwing/runs/`, or the Cloud Run job below with the same manifest. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
 run of a manifest without either, or with one that is not a number above 0, is refused before any call
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
 continues. The dry run's estimate (`manifest.estimate`, also the hosted studio's "dry run" figure) prices only what
@@ -902,6 +903,25 @@ even when the run stopped on its budget or time limit (the export is free), and 
 languages the manifest lists. An export that fails does not stop the run or lose anything: the run finishes and saves,
 then reports it (an `::error::` annotation per film, a section in the step summary) and `python -m storyvid.assets`
 exits 1, so the Generate step fails; the save steps run anyway (`always()`).
+
+**Cloud Run (`docs/CLOUD_RUN.md`).** Paperwing runs move from the workflow to a Cloud Run job, `paperwing-run`, in
+the bucket's project. `paperwing/job.py` is the workflow's bucket path as one program (load: checkpoint, else latest
+version, else an experiment's start; run `storyvid.assets` with `store.watch` beside it; save one version, then the
+preview copy), with two differences: it never reads `generated-assets` (a film with no version in the bucket is
+refused unless the run says `NEW=true`), and it refuses to start while another execution is making the same film.
+`paperwing/cloudrun.py` checks a run's inputs (the workflow's own checks), starts executions with them as
+environment overrides through the Cloud Run Admin API, lists them in the studio's run shape (`id` `cr-<execution>`,
+status, target film), and reads their logs from Cloud Logging; its CLI is `python -m paperwing.cloudrun`. The image
+(`cloudrun/Dockerfile`, fonts baked in, entrypoint fixed) is built, checked and deployed by
+`.github/workflows/cloud-run.yml` (every push to `main` that changes the pipeline; a branch through `assets.yml
+task=deploy-cloud-run`), which also copies `GEMINI_API_KEY` into Secret Manager. `assets.yml task=cloud-run` starts
+a run from GitHub (how a Claude session starts one). `scripts/setup_cloud_run.sh` is the owner's one-time setup:
+service accounts `paperwing-run` (the job: bucket roles, the key) and `paperwing-deploy` (GitHub Actions only), and
+for `paperwing-store` (the studio) the right to start this job with overrides and to read Cloud Run and its logs.
+The hosted studio sends runs to Cloud Run when its films are in the bucket and `store.json` has a `"cloudRun"`
+section (`STUDIO_RUNNER` overrides: `cloud-run` or `github`); before the owner's setup, a refused Cloud Run check
+falls back to the bucket's checkpoint, so saving in the studio is never blocked by it. Tests:
+`tests/test_cloudrun.py`.
 
 **Measured (2026-11-30, four films).** 精卫 $4.92 (5 beats), 夸父 $4.60 (5), Little Red Riding Hood $5.29 (5; one clip
 paid twice), The Tortoise and the Hare $10.55 (12, custom story). Costs are the ledger's estimates from token usage at
@@ -942,13 +962,15 @@ storyvid/
 ├── middleware.ts       # the hosted site's sign-in gate (Vercel Routing Middleware) in front of every page
 ├── stories/            # four pilot storyboards
 ├── docs/               # this document, the storyboard spec, VERCEL.md (hosted studio setup),
-│                       # STORAGE.md (agreed long-term storage design, being built)
+│                       # STORAGE.md (agreed long-term storage design, being built), CLOUD_RUN.md (film runs)
+├── cloudrun/           # Dockerfile (+ its .dockerignore) of the Cloud Run job's image (paperwing/job.py)
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
 ├── tests/              # pytest; test_paperwing*.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
 │                       # test_webapp_hosted.py runs the hosted app against a fake GitHub
-├── .github/workflows/  # assets.yml: the "Generate assets" workflow
+├── .github/workflows/  # assets.yml: the "Generate assets" workflow; cloud-run.yml: build and deploy the Cloud Run job
 ├── scripts/            # fetch_models.py; build_site.sh (the Vercel build); sync_paperwing_ui.sh (copy upstream screens);
-│                       # setup_storage.sh (one-time Google Cloud setup of the bucket); branch_film.sh
+│                       # setup_storage.sh (one-time Google Cloud setup of the bucket); branch_film.sh;
+│                       # setup_cloud_run.sh (one-time setup of the Cloud Run job)
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)
 └── requirements.txt
 ```
@@ -969,6 +991,9 @@ Runtime directories (git-ignored): `models/` (voice models), `.cache/` (textures
 | `STORYVID_FONT_ZH`, `STORYVID_FONT_ZH_TITLE` | Override the Chinese caption and title fonts |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
+| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `MAX_IMAGES`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
+| `PAPERWING_COMMIT` | The commit a Cloud Run image was built from (set by its build; versions record it) |
+| `STUDIO_RUNNER` | Hosted studio, optional: where runs go, `cloud-run` or `github` (default: Cloud Run when the films are in the bucket and `store.json` has `"cloudRun"`) |
 | `STUDIO_PASSWORD` | Hosted studio: the sign-in for edits and runs (unset: read-only) |
 | `STUDIO_VIEW_PASSWORD` | Hosted studio, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |
 | `GITHUB_TOKEN` | Hosted studio: fine-grained token for `zwangab91/storyvid` only, Contents and Actions read/write |

@@ -39,11 +39,15 @@ python -m paperwing.store --studio https://paperwing-studio.vercel.app pull film
 scripts/sync_paperwing_ui.sh <paperwing-studio checkout> <commit>   # re-copy Paperwing's screens when upstream moves
 ```
 
-Paid generation runs only in GitHub Actions, never from the sandbox (it cannot reach Gemini; the key is the repo
-secret `GEMINI_API_KEY`):
+Paid generation runs only in GitHub Actions or on the Cloud Run job, never from the sandbox (it cannot reach Gemini;
+the key is the repo secret `GEMINI_API_KEY`, which the deploy copies into Secret Manager for Cloud Run). Cloud Run
+(docs/CLOUD_RUN.md) starts faster and exports faster; the same inputs with `-f task=cloud-run` send a run there once
+the owner has run `scripts/setup_cloud_run.sh` (until then, use the workflow as before):
 
 ```bash
 gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f max_images=12 -f dry_run=false
+gh workflow run assets.yml --ref <branch> -f task=cloud-run -f manifest=paperwing/runs/pw_<name>.json -f dry_run=false
+gh workflow run assets.yml --ref <branch> -f task=deploy-cloud-run   # put this branch's code in the Cloud Run job first
 git fetch origin generated-assets && git archive FETCH_HEAD pw_<name> | tar -x -C <dir>   # get the outputs (branch)
 gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<name>-<what changed> -f note="<what changed and why>" -f dry_run=false   # an iteration

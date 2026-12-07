@@ -99,6 +99,7 @@ after saving) and the Production environment.
 | `STUDIO_WORKFLOW_REF` | e.g. `main` | optional: the branch runs start on (default: the deployed branch) |
 | `STUDIO_STORE` | `gcs` | set once the films are in the bucket: read and edit them there instead of on `generated-assets` |
 | `STUDIO_READ_TOKEN` | 32 or more random characters (type Secret) | optional: lets Claude Code sessions read films (`python -m paperwing.store --studio`) without the view password |
+| `STUDIO_RUNNER` | `cloud-run` or `github` | optional: where runs go (default: the Cloud Run job, docs/CLOUD_RUN.md, when the films are in the bucket and `paperwing/store.json` has its `"cloudRun"` settings; else GitHub Actions) |
 
 Changing `STUDIO_PASSWORD`, `STUDIO_VIEW_PASSWORD` or `STUDIO_SESSION_SECRET` signs everyone out. Redeploy after
 changing a variable.
@@ -126,9 +127,12 @@ With `STUDIO_STORE=gcs` the app lists the films and experiments in the bucket na
 their media through signed links (each made for a 6-hour step and valid for 12 hours from its start, so a link
 handed out works for 6 to 12 more hours and a page reload in that time gets the same one), saves each edit as the
 film's next version, and adds Versions & History (restore, verdict, note, promote) to the API (Paperwing's screens use
-them from each film's versions page). Edits need only the studio password; runs and exports still need
-`GITHUB_TOKEN`. Before saving a version (Save Version, Sync, a restore, a promotion) the app checks that no run of the
-film is going: with `GITHUB_TOKEN` it asks GitHub (and if GitHub does not answer, the save waits: 503, the changes stay
+them from each film's versions page). Edits need only the studio password. Runs go to the Cloud Run job
+(docs/CLOUD_RUN.md), started with the function's own Google identity (no `GITHUB_TOKEN`; `scripts/setup_cloud_run.sh`
+lets `paperwing-store` start that one job and read its runs and logs); with `STUDIO_RUNNER=github` they go to the
+workflow and need `GITHUB_TOKEN`. Before saving a version (Save Version, Sync, a restore, a promotion) the app checks
+that no run of the film is going: on Cloud Run it asks Cloud Run (a refusal because Cloud Run is not set up yet counts
+as no run there), then the bucket; with `GITHUB_TOKEN` it asks GitHub (and if GitHub does not answer, the save waits: 503, the changes stay
 in the draft); without a token, or with one GitHub refuses, it looks for the run's checkpoint in the bucket instead,
 which a run writes from its first paid file on.
 

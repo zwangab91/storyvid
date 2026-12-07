@@ -1,0 +1,190 @@
+"""One film run on Google Cloud Run (docs/CLOUD_RUN.md): the Generate assets workflow's bucket path, as one program.
+
+The Cloud Run job `paperwing-run` runs this with its inputs in the environment (paperwing/cloudrun.py starts it):
+
+    MANIFEST          a Paperwing manifest in paperwing/runs/ (baked into the image)
+    AREA              films (the official film, default) or experiments
+    EXPERIMENT        the experiment's id (AREA=experiments)
+    FROM              an experiment's start: films/<id>[@N] (default: the film's latest version), experiments/<id>[@N]
+                      or new
+    NOTE              what an experiment changes; kept with its version
+    PAPERWING_STAGES  only these Auto Produce stages (empty: all, as Paperwing)
+    MAX_IMAGES        storyvid.assets' image cap (default 12)
+    DRY_RUN           true: print the plan and estimate only
+    NEW               true: the film (or the experiment's start) has nothing in the bucket yet, and that is intended
+    GEMINI_API_KEY    from Secret Manager (the job's own setting; not an input)
+
+Like the workflow it (1) loads the film: an unfinished checkpoint of the same target first (a run that died before
+its save: nothing paid is paid for again), else the target's latest version, else an experiment's start; (2) runs
+`python -m storyvid.assets` on the manifest while a watcher uploads each paid file as it lands; (3) saves the run as
+one version, then makes the Library card's preview copy. Unlike the workflow it never reads the generated-assets
+branch: a film with no version in the bucket is refused unless NEW=true, so a film still only on that branch is not
+made again from scratch by mistake (copy it first: the workflow's task import-films).
+"""
+from __future__ import annotations
+
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+from . import cloudrun as C
+from .gcs import StoreError
+from .store import Store, open_store, parse_ref, ref_text
+
+
+class Refused(Exception):
+    pass
+
+
+def log(msg: str):
+    print(msg, flush=True)
+
+
+def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
+    """Write what the run starts from into `out`. -> (area, film, base record or None): the workflow's load step."""
+    area, film = C.target_of(inputs)
+    dry = inputs["DRY_RUN"] == "true"
+    media = not dry
+    new = inputs["NEW"] == "true"
+    name = os.path.basename(inputs["MANIFEST"])[:-len(".json")]
+    os.makedirs(out, exist_ok=True)
+    if st.resume(area, film, out, media=media) is not None:
+        log(f"Carrying on from the checkpoint of a run of {ref_text(area, film)} that stopped before it was saved")
+        return area, film, None
+    n = st.latest_number(area, film)
+    if n:
+        log(f"Continuing {ref_text(area, film)} from version {n}")
+        st.pull(area, film, out, n, media=media)
+        return area, film, None
+    if area == "experiments" and inputs["FROM"] != "new":
+        sa, sf, sv = parse_ref(inputs["FROM"] or f"films/{name}")
+        latest = st.latest_number(sa, sf)
+        if latest:
+            v = sv or latest
+            log(f"Starting {ref_text(area, film)} from {ref_text(sa, sf, v)}")
+            if st.pull(sa, sf, out, v, media=media) is None:
+                raise Refused(f"{ref_text(sa, sf, v)} does not exist")
+            return area, film, st.record(sa, sf, v)
+        if not (new or dry):
+            raise Refused(f"{ref_text(sa, sf)} has no versions in the bucket, so {ref_text(area, film)} would start from "
+                          "scratch and pay for everything again. If the film is still only on the generated-assets "
+                          f"branch, copy it first (gh workflow run assets.yml -f task=import-films -f films={sf}); to "
+                          "start from scratch on purpose, run with NEW=true (or FROM=new).")
+        log(f"{ref_text(sa, sf)} has no versions; {ref_text(area, film)} starts from scratch")
+        return area, film, None
+    if area == "films" and not (new or dry):
+        raise Refused(f"{ref_text(area, film)} has no versions in the bucket, so this run would make it from scratch. "
+                      "If the film is still only on the generated-assets branch, copy it first (gh workflow run "
+                      f"assets.yml -f task=import-films -f films={film}); for a new film, run with NEW=true.")
+    log(f"{ref_text(area, film)} is new" + (" (a dry run: its estimate is for a film made from scratch)" if dry else ""))
+    return area, film, None
+
+
+def save(st: Store, out: str, area: str, film: str, base: dict | None, note: str) -> bool:
+    """The workflow's save step: one version of the run (three tries), then the Library card's preview copy."""
+    if not os.path.isfile(os.path.join(out, "project.json")):
+        log("Nothing to save.")
+        return True
+    for attempt in (1, 2, 3):
+        try:
+            st.push(out, area, film, base=base, note=note or None)
+            for h in st.history(area, film)[-5:]:
+                log(f"  v{h['version']:<4} {h.get('saved', '')}  ${float(h.get('usd') or 0):.2f}  {h.get('what', '')}")
+            try:
+                from . import previews
+                failed = previews.ensure(st, area, film, log=log)[1]
+                if failed:
+                    log(f"[job] no preview copy made for {', '.join(failed)}")
+            except Exception as e:  # the card plays the film itself without it
+                log(f"[job] no preview copy made for {ref_text(area, film)}: {e}")
+            return True
+        except StoreError as e:
+            log(f"[job] could not save {ref_text(area, film)} (try {attempt}): {e.message}")
+            time.sleep(attempt * 10)
+    log(f"[job] error: could not save {ref_text(area, film)} to the bucket; its checkpoint keeps the paid files, and "
+        "running the same inputs again carries on from it")
+    return False
+
+
+def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = None, assets_cmd=None) -> int:
+    env = dict(os.environ if env is None else env)
+    try:
+        inputs = C.check_inputs(env)
+    except ValueError as e:
+        log(f"[job] error: {e}")
+        return 2
+    manifest = inputs["MANIFEST"]
+    if not os.path.isfile(manifest):
+        log(f"[job] error: no such manifest in this image: {manifest} (deploy the commit that has it)")
+        return 2
+    import json
+    with open(manifest, encoding="utf-8") as f:
+        if (json.load(f) or {}).get("kind") != "paperwing":
+            log(f"[job] error: {manifest} is not a Paperwing manifest (\"kind\": \"paperwing\")")
+            return 2
+    dry = inputs["DRY_RUN"] == "true"
+    if not dry and not env.get("GEMINI_API_KEY"):
+        log("[job] error: GEMINI_API_KEY is not set (the job's secret gemini-api-key; scripts/setup_cloud_run.sh)")
+        return 2
+    st = st or open_store(log=log)
+    area, film = C.target_of(inputs)
+    log(f"[job] {manifest} -> {ref_text(area, film)}" + (" (dry run)" if dry else "")
+        + (f"; stages: {inputs['PAPERWING_STAGES']}" if inputs["PAPERWING_STAGES"] else "")
+        + (f"; parallel: {env['PAPERWING_PARALLEL']}" if env.get("PAPERWING_PARALLEL") else ""))
+    if not dry:  # two runs saving the same film would both pay and then race to save
+        try:
+            cloud = cloud or C.CloudRun(creds=st.b.creds)
+            others = cloud.active(area, film, exclude=env.get("CLOUD_RUN_EXECUTION"))
+        except StoreError as e:
+            others = []
+            log(f"[job] could not check for other runs of {ref_text(area, film)} ({e.message}); carrying on")
+        if others:
+            log(f"[job] error: {ref_text(area, film)} is already being made by {others[0]['execution']} "
+                f"({others[0]['url']}); wait for it, or cancel it")
+            return 3
+    out = os.path.join(workdir or tempfile.mkdtemp(prefix="paperwing-"), "film", os.path.basename(manifest)[:-5])
+    try:
+        area, film, base = load(st, inputs, out)
+    except Refused as e:
+        log(f"[job] error: {e}")
+        return 3
+    cmd = assets_cmd or [sys.executable, "-m", "storyvid.assets"]
+    args = cmd + [manifest, "--out", out, "--max-images", inputs["MAX_IMAGES"]]
+    child_env = {**env, "PAPERWING_STAGES": inputs["PAPERWING_STAGES"], "PYTHONUNBUFFERED": "1"}
+    if dry:
+        return subprocess.call(args + ["--dry-run"], env=child_env)
+
+    stop = threading.Event()
+    watcher = threading.Thread(target=st.watch, args=(out, area, film, stop),
+                               kwargs={"interval": float(env.get("PAPERWING_WATCH_SECONDS") or 30.0), "base": base},
+                               daemon=True)
+    watcher.start()
+    child = subprocess.Popen(args, env=child_env)
+
+    def stopping(signum, _frame):  # Cloud Run cancels with SIGTERM: stop the run; its checkpoint keeps the paid files
+        log(f"[job] stopping (signal {signum}): saving what is there")
+        try:
+            child.terminate()
+        except OSError:
+            pass
+    old = {sig: signal.signal(sig, stopping) for sig in (signal.SIGTERM, signal.SIGINT)}
+    try:
+        rc = child.wait()
+    finally:
+        for sig, h in old.items():
+            signal.signal(sig, h)
+        stop.set()
+        watcher.join(timeout=300)
+    saved = save(st, out, area, film, base, inputs["NOTE"])
+    if rc:
+        log(f"[job] the run ended with an error (exit {rc}); what it made is saved" if saved else
+            f"[job] the run ended with an error (exit {rc})")
+    return rc or (0 if saved else 1)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

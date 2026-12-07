@@ -7,7 +7,7 @@
   "functions": {
     "api/studio.py": {
       "maxDuration": 60,
-      "excludeFiles": "{.github/**,assets/**,docs/**,hybrid/**,scripts/**,stories/**,storyvid/**,tests/**,paperwing/parity/**,paperwing/webapp/static/**,paperwing/ui/**,**/__pycache__/**,**/*.md}"
+      "excludeFiles": "{.github/**,cloudrun/**,assets/**,docs/**,hybrid/**,scripts/**,stories/**,storyvid/**,tests/**,paperwing/parity/**,paperwing/webapp/static/**,paperwing/ui/**,**/__pycache__/**,**/*.md}"
     }
   },
   "redirects": [

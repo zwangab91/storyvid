@@ -1,0 +1,149 @@
+# Build the film-run image and deploy it to the Cloud Run job (docs/CLOUD_RUN.md).
+#
+# Runs on every push to main that changes the pipeline, and on demand: from the Actions tab, or for a branch with
+#   gh workflow run assets.yml --ref <branch> -f task=deploy-cloud-run
+# (assets.yml calls this workflow, so a branch's code can be deployed and tried before it is merged).
+# It signs in keylessly as the deploy account (scripts/setup_cloud_run.sh), builds cloudrun/Dockerfile, pushes the
+# image to Artifact Registry, copies the repository secret GEMINI_API_KEY into Secret Manager when it changed, and
+# points the job paperwing-run at the new image. Until setup_cloud_run.sh has run it stops after the build, with a
+# notice.
+name: Cloud Run
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - cloudrun/**
+      - storyvid/**
+      - paperwing/**
+      - "!paperwing/ui/**"
+      - "!paperwing/webapp/static/**"
+      - "!paperwing/parity/**"
+      - .github/workflows/cloud-run.yml
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # keyless Google Cloud access (Workload Identity Federation)
+
+concurrency:
+  group: cloud-run-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the settings
+        id: cfg
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open("paperwing/store.json"))
+          cr = c.get("cloudRun") or {}
+          print(f"configured={'true' if cr else 'false'}")
+          if cr:
+              print(f"project={c['project']}")
+              print(f"provider=projects/{c['projectNumber']}/locations/global/workloadIdentityPools/{c['pool']}/providers/{c.get('githubProvider', 'github')}")
+              for k in ("region", "job", "registry", "secret", "runServiceAccount", "deployServiceAccount"):
+                  print(f"{k}={cr[k]}")
+          EOF
+
+      - name: Build the image
+        env:
+          IMAGE: ${{ steps.cfg.outputs.registry || 'paperwing-run' }}/paperwing-run:${{ github.sha }}
+        run: |
+          docker build -f cloudrun/Dockerfile --build-arg COMMIT="$GITHUB_SHA" -t "$IMAGE" .
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          docker image ls "${IMAGE%:*}"
+
+      - name: Check the image
+        run: |
+          docker run --rm --entrypoint python "$IMAGE" -c "
+          import skia, cv2, numpy, requests
+          from paperwing import job, cloudrun, cinema, fonts
+          import storyvid.assets
+          for f in fonts.FILES: fonts.font_path(f)
+          print('image ok: skia', skia.__version__, 'fonts in', fonts.font_dir())"
+          docker run --rm --entrypoint ffmpeg "$IMAGE" -hide_banner -version | head -1
+
+      - id: auth
+        if: steps.cfg.outputs.configured == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ steps.cfg.outputs.provider }}
+          service_account: ${{ steps.cfg.outputs.deployServiceAccount }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+        if: steps.cfg.outputs.configured == 'true'
+
+      - name: Is Cloud Run set up?
+        id: ready
+        if: steps.cfg.outputs.configured == 'true'
+        env:
+          REGION: ${{ steps.cfg.outputs.region }}
+          JOB: ${{ steps.cfg.outputs.job }}
+        run: |
+          if gcloud run jobs describe "$JOB" --region="$REGION" --format='value(metadata.name)' >/dev/null 2>err.txt; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            cat err.txt
+            echo "::notice title=Cloud Run is not set up yet::The image builds; to deploy it, the project owner runs scripts/setup_cloud_run.sh once in Google Cloud Shell (docs/CLOUD_RUN.md)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Push the image
+        if: steps.ready.outputs.ready == 'true'
+        run: |
+          gcloud auth configure-docker "${IMAGE%%/*}" --quiet
+          docker push "$IMAGE"
+
+      - name: Copy the Gemini key into Secret Manager (when it changed)
+        id: key
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REGION: ${{ steps.cfg.outputs.region }}
+          JOB: ${{ steps.cfg.outputs.job }}
+          SECRET: ${{ steps.cfg.outputs.secret }}
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "::error::the repository secret GEMINI_API_KEY is not set"; exit 1; }
+          # The job keeps a short fingerprint of the key it was given (a label; it cannot be turned back into the
+          # key), so a new version of the secret is added only when the key changed.
+          fp=$(printf %s "$GEMINI_API_KEY" | sha256sum | cut -c1-16)
+          had=$(gcloud run jobs describe "$JOB" --region="$REGION" --format='value(metadata.labels.gemini-key)' || true)
+          if [ "$fp" != "$had" ]; then
+            printf %s "$GEMINI_API_KEY" | gcloud secrets versions add "$SECRET" --data-file=- >/dev/null
+            echo "added a new version of $SECRET"
+          else
+            echo "$SECRET already holds this key"
+          fi
+          echo "fp=$fp" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the job
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          REGION: ${{ steps.cfg.outputs.region }}
+          JOB: ${{ steps.cfg.outputs.job }}
+          SECRET: ${{ steps.cfg.outputs.secret }}
+          RUN_SA: ${{ steps.cfg.outputs.runServiceAccount }}
+          PROJECT: ${{ steps.cfg.outputs.project }}
+          FP: ${{ steps.key.outputs.fp }}
+        run: |
+          # 4 vCPU / 8 GiB: the export draws frames on 4 cores; the film's files live in memory (Cloud Run has no
+          # disk), a few hundred MB. No retries: a re-run of the same inputs is the retry, and it pays for nothing
+          # twice. The manifest's own "minutes" stops a run long before the task timeout.
+          gcloud run jobs deploy "$JOB" --region="$REGION" --image="$IMAGE" --service-account="$RUN_SA" \
+            --tasks=1 --max-retries=0 --task-timeout=3h --cpu=4 --memory=8Gi \
+            --set-secrets="GEMINI_API_KEY=$SECRET:latest" \
+            --labels="gemini-key=$FP,commit=${GITHUB_SHA:0:12}"
+          {
+            echo "### Deployed to Cloud Run"
+            echo "Job \`$JOB\` ($REGION) now runs \`$IMAGE\` (commit ${GITHUB_SHA:0:7}, ref $GITHUB_REF_NAME)."
+            echo
+            echo "[The job in the Cloud console](https://console.cloud.google.com/run/jobs/details/$REGION/$JOB/executions?project=$PROJECT)"
+          } >> "$GITHUB_STEP_SUMMARY"

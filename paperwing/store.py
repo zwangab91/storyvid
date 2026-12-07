@@ -561,9 +561,10 @@ def carry_checkpoint(cp: dict, base: dict | None, latest: dict) -> dict:
 
 
 def run_context() -> dict:
-    """Who is saving: the GitHub Actions run (with a link) or this machine, and the code commit."""
+    """Who is saving: the GitHub Actions run or Cloud Run execution (with a link) or this machine, and the code
+    commit (a Cloud Run image has no .git: its build sets PAPERWING_COMMIT)."""
     env = os.environ
-    commit = env.get("GITHUB_SHA")
+    commit = env.get("GITHUB_SHA") or env.get("PAPERWING_COMMIT")
     if not commit:
         try:
             commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10,
@@ -574,6 +575,10 @@ def run_context() -> dict:
         link = f"{env.get('GITHUB_SERVER_URL', 'https://github.com')}/{env.get('GITHUB_REPOSITORY', '')}/actions/runs/" \
                f"{env['GITHUB_RUN_ID']}"
         return {"by": f"GitHub Actions run {env['GITHUB_RUN_ID']}", "link": link, "commit": commit}
+    if env.get("CLOUD_RUN_EXECUTION"):
+        from .cloudrun import execution_link
+        return {"by": f"Cloud Run execution {env['CLOUD_RUN_EXECUTION']}", "link": execution_link(
+            env["CLOUD_RUN_EXECUTION"]), "commit": commit}
     return {"by": "local", "link": None, "commit": commit}
 
 

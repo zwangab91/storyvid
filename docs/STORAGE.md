@@ -159,6 +159,8 @@ generate in Standard, and much less once cold. They are a lab record and labelle
   also when a run fails or is cancelled), loads a film's latest version first, and copies a film from
   `generated-assets` the first time it is used. `area: experiments` runs an iteration; `task: import-films` and
   `verify-films` copy and check films.
+- The Cloud Run job (docs/CLOUD_RUN.md, `paperwing/job.py`) saves runs the same way; it never reads
+  `generated-assets`, so a film still only there is copied with `task: import-films` before its first run there.
 - The hosted studio reads and edits films in the bucket (`STUDIO_STORE=gcs`): Paperwing's screens keep changes in
   the film's draft until Save Version, and each film's versions page has Continue from and Promote. (The classic page,
   where each edit was a version of its own, is no longer on the site.)
