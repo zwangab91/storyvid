@@ -63,7 +63,7 @@ const PATCHES: Record<string, Patch[]> = {
       replace:
         "import { createInitialPilotProjects } from './data/pilotStories';\n" +
         "import { VersionBanner, VersionsPage, loadVersion, setHashKey, useStoryvidNav } from '../../overrides/VersionsPage';\n" +
-        "import { cloudHasUnsyncedEdits } from '../../overrides/cloudArchive';\n" +
+        "import { cloudHasUnsyncedEdits, setBrowseStory } from '../../overrides/cloudArchive';\n" +
         "import { discardDraft, getSaveState, useSaveStates, type StoryvidProject } from '../../overrides/projectStorage';",
     },
     {
@@ -185,6 +185,13 @@ const PATCHES: Record<string, Patch[]> = {
       replace: '            hasUnsavedChanges={cloudHasUnsyncedEdits(activeProject)}',
     },
     { find: '            onResetPilot={handleResetPilot}', replace: '            onResetPilot={(id) => void handleDiscardCloudEdits(id)}' },
+    {
+      // Browse lists the films of the story on screen (cloudArchive.ts), not every story
+      find: '            onOpenArchiveModal={() => setIsArchiveModalOpen(true)}',
+      replace:
+        '            onOpenArchiveModal={() => {\n              setBrowseStory(activeProject);\n' +
+        '              setIsArchiveModalOpen(true);\n            }}',
+    },
     {
       find: '`https://drive.google.com/drive/folders/${plan.existingProjectFolderId}`',
       replace: 'plan.existingProjectFolderId',
@@ -357,7 +364,7 @@ const PATCHES: Record<string, Patch[]> = {
       replace:
         "Sign in with the studio password to load saved films, inspect earlier{' '}\n                    <span className=\"font-mono text-[#18181B]\">History</span> takes, or lock Golden Masters.",
     },
-    { find: 'No productions saved in Google Drive yet.', replace: 'No films saved in Google Cloud yet.' },
+    { find: 'No productions saved in Google Drive yet.', replace: 'This story has no film in Google Cloud yet.' },
     { find: '                            Open in Drive', replace: '                            Open in Google Cloud' },
     { find: "? 'Unlock Golden Master in Google Drive'", replace: "? 'Unlock Golden Master in Google Cloud'" },
     { find: ": 'Lock as Golden Master in Google Drive'", replace: ": 'Lock as Golden Master in Google Cloud'" },

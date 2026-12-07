@@ -36,6 +36,10 @@ def test_browse_lists_every_film_with_its_folder_in_cloud_console(studio):
     assert card["folderUrl"].startswith(f"https://console.cloud.google.com/storage/browser/{BUCKET}/films/{KEY}")
     assert card["sceneCount"] >= 1 and card["version"] == 1 and card["locked"] is False and card["updatedAt"] > 0
     assert card["availableLocales"]
+    # Browse lists the story on screen, not every story
+    story = card["projectId"]
+    assert [c["project"] for c in js("GET", f"/api/ui/archives?story={story}")[1]["archives"]] == [KEY]
+    assert js("GET", "/api/ui/archives?story=another-story")[1]["archives"] == []
     # the panel's destination box: Cloud Storage / Paperwing / films / <film>, synced when the version was saved
     ref = film_of(js)["archiveRef"]
     assert ref["series"] == "films" and ref["project"] == KEY and ref["lastSyncedAt"] > 0
@@ -148,6 +152,9 @@ def test_sync_to_a_new_folder_copies_the_story_there_and_it_opens_as_that_film(s
             by="test")
     code, err = js("POST", "/api/ui/plan", {"key": KEY, "folder": "pw_other"})
     assert code == 409 and "another story" in err["error"], err
+    # Browse for this story: the film and its copy, not the other story's film
+    shown = js("GET", f"/api/ui/archives?story={film['id']}")[1]["archives"]
+    assert sorted(c["project"] for c in shown) == sorted([KEY, "pw_tortoise_alt"])
     code, err = js("POST", "/api/ui/plan", {"key": KEY, "folder": "bad/name"})
     assert code == 400
 

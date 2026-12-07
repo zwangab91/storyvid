@@ -169,8 +169,8 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
 - Paperwing's own screens, now the site, keep Paperwing's Drive panel and Drive Library, over the bucket: Sync (a
   confirm listing the files, then the film's next version; a new Story Folder name saves a copy as a new film),
-  "Synced · time" (after a Sync, Open: the folder in Cloud Console), and Browse: the Google Cloud Library with Open in Google
-  Cloud, History (each scene's earlier keyframes and clips: View, Restore), Lock as Golden Master and Load. Every
+  "Synced · time" (after a Sync, Open: the folder in Cloud Console), and Browse: the Google Cloud Library of the story
+  on screen (its film and any copies) with Open in Google Cloud, History (each scene's earlier keyframes and clips: View, Restore), Lock as Golden Master and Load. Every
   change is kept in the film's draft until a Sync. The story's versions page draws the story as a tree: the film's
   versions on one line, the draft on top (Discard, Save Version, Continue Editing), and each experiment branching off
   the version (or the experiment) it started from, with Promote; "Continue from this version" on an older one. The

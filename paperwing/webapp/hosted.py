@@ -1001,7 +1001,7 @@ class HostedHandler(BaseHTTPRequestHandler):
                 return self._ui(lambda: PaperwingUI(app).stories(role))
             return self._json(200, app.ui_projects())
         if parts == ["ui", "archives"] and app.uses_bucket:  # Browse (cloud_library.py)
-            return self._ui(lambda: CloudLibrary(PaperwingUI(app)).archives(role))
+            return self._ui(lambda: CloudLibrary(PaperwingUI(app)).archives(role, (q.get("story") or [""])[0] or None))
         if parts == ["ui", "takes"] and app.uses_bucket:
             return self._ui(lambda: CloudLibrary(PaperwingUI(app)).takes((q.get("key") or [""])[0]))
         if parts == ["ui", "versions"] and app.uses_bucket:

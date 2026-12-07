@@ -653,8 +653,9 @@ them.
     (`STUDIO_FOLDERS`, 400, saying the name it would need). Paperwing keeps which archive a story is in its browser;
     here it is `renders/current/films.json` (story id → film, with the time), so the Library shows the story as the
     film it was synced or loaded as, until a newer version of another film of that story is saved.
-  - **Browse**, the Google Cloud Library (`GET /api/ui/archives`): every film (experiments are on the versions page)
-    with its path, title, scenes, art, clips, cast, languages and when it was saved; **Open in Google Cloud** (its
+  - **Browse**, the Google Cloud Library (`GET /api/ui/archives?story=<project id>`): the films of the story on screen,
+    that is its film and any copy a Sync saved in a new folder (Paperwing's lists every project in Drive; here other
+    stories are in the gallery, and experiments on the versions page), each with its path, title, scenes, art, clips, cast, languages and when it was saved; **Open in Google Cloud** (its
     Console folder); **History** (`GET /api/ui/takes`): Drive's `_history/` takes are each scene's keyframes and clips
     from earlier versions that the film no longer uses, newest first, with View (a signed link) and **Restore**
     (`POST /api/ui/restore`: a new version with that take back in its scene); **Lock as Golden Master**

@@ -4,7 +4,8 @@
 //   planDriveArchiveSync     Sync, first step: what would be written to the destination folder (POST /api/ui/plan).
 //   executeDriveArchiveSync  Sync: the film's draft becomes the folder's next version; a new folder name saves a copy
 //                            there as a new film (POST /api/ui/sync).
-//   listDriveArchives        Browse: every film in the bucket, with its folder in Cloud Console (GET /api/ui/archives).
+//   listDriveArchives        Browse: the films of the story on screen, each with its folder in Cloud Console
+//                            (GET /api/ui/archives?story=; App.tsx names the story with setBrowseStory).
 //   loadProjectFromDrive     Load: the story opens as that film from now on (POST /api/ui/load).
 //   listDriveHistory         History: each scene's earlier keyframes and clips (GET /api/ui/takes).
 //   restoreDriveTake         Restore: a new version with that take back in its scene (POST /api/ui/restore).
@@ -176,8 +177,18 @@ export async function executeDriveArchiveSync(params: {
 }
 
 // ---------------------------------------------------------------- Browse
+// Paperwing's Library lists every project in Drive; here it lists the story on screen: its film, and any copy a Sync
+// saved in a new folder. Other stories are in the gallery.
+let browseStory: string | null = null;
+
+export function setBrowseStory(project: StoryProject | null) {
+  const s = (project as StoryvidProject | null)?.storyvidStorage;
+  browseStory = project ? (s?.projectId ?? project.id) : null; // the film's own id (the gallery may rename a duplicate)
+}
+
 export async function listDriveArchives(_token: string): Promise<DriveArchiveSummary[]> {
-  const b = await api<{ archives: DriveArchiveSummary[] }>('/api/ui/archives');
+  const q = browseStory ? `?story=${encodeURIComponent(browseStory)}` : '';
+  const b = await api<{ archives: DriveArchiveSummary[] }>(`/api/ui/archives${q}`);
   return b.archives || [];
 }
 

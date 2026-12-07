@@ -4,8 +4,9 @@ Paperwing's own screens are shown as they are. Only Drive is swapped for Google 
 paperwing/ui/overrides/cloudArchive.ts takes the place of upstream src/utils/googleDriveArchive.ts and calls these.
 Where Drive kept one copy of a folder and moved replaced files to _history/, the bucket keeps every version, so:
 
-- `archives`  Browse: every film in films/ as a card (Open in Google Cloud: its folder in Cloud Console; History;
-              Lock as Golden Master; Load).
+- `archives`  Browse: the films of the story on screen (the film, and any copy a Sync saved in a new folder) as
+              cards (Open in Google Cloud: its folder in Cloud Console; History; Lock as Golden Master; Load). Without
+              a story, every film in films/.
 - `takes`     History: each scene's earlier keyframes and clips, from the film's earlier versions (review.Takes).
 - `restore`   Restore: a new version with that take back in its scene (Drive put the take back in the folder).
 - `lock`      Lock as Golden Master: Sync and Restore into the film, and Promote into it, are refused until it is
@@ -125,8 +126,9 @@ class CloudLibrary:
                 "locked": is_locked(self.st, f.area, f.film), "updatedAt": _ms(f.rec.get("saved")),
                 "version": f.version, "projectId": p.get("id")}
 
-    def archives(self, role) -> dict:
-        """Every film in films/ that the site lists, most recently saved first."""
+    def archives(self, role, story: str | None = None) -> dict:
+        """The films of one story (by project id; every film in films/ without one) that the site lists, most recently
+        saved first."""
         app = self.app
         names = [n for n in self.st.films("films") if app._listed(key_of("films", n))]
 
@@ -137,7 +139,7 @@ class CloudLibrary:
             except (OSError, ValueError, KeyError, StoreError):
                 return None
         with ThreadPoolExecutor(max_workers=8) as ex:
-            cards = [c for c in ex.map(one, names) if c]
+            cards = [c for c in ex.map(one, names) if c and (not story or c["projectId"] == story)]
         cards.sort(key=lambda c: -c["updatedAt"])
         return {"archives": cards, "readOnly": not app.can_edit(role)}
 
