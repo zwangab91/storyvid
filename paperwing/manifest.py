@@ -26,7 +26,10 @@ already recorded is not recorded again).
 PAPERWING_STAGES (environment; the workflow's `stages` input) limits a run to some of Auto Produce's stages, e.g.
 "storyboard voices sheets keyframes music" (the studio's Make pictures) or "videos" (Make clips). Unset, a run is
 Auto Produce's whole order, exactly as Paperwing runs it; set, the chosen stages still run in that order and the rest
-are skipped (a deviation the studio asks for, off unless set: docs/ARCHITECTURE.md, "Deviations").
+are skipped (a deviation the studio asks for, off unless set: docs/ARCHITECTURE.md, "Deviations"). A story that has no
+storyboard yet (a new custom story's one placeholder beat) refuses stages without "storyboard". A fresh rebuild of
+stages without "storyboard" is recorded in the project once it starts paying, so a re-run continues as
+"smart-complete"; the first run that includes the storyboard still rebuilds it.
 """
 from __future__ import annotations
 
@@ -39,7 +42,8 @@ import math
 from .genai import Client, Ledger, StopRun
 from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
 from .measure import estimate_speech_seconds
-from .studio import MODES, STAGES, Studio, custom_project, pilot_project, run as run_studio
+from .studio import MODES, STAGES, Studio, custom_project, is_placeholder_custom_storyboard, now_ms, pilot_project, \
+    run as run_studio
 
 
 class ManifestError(Exception):
@@ -126,12 +130,32 @@ def new_project(m: dict) -> dict:
     return custom_project(c["title"], c.get("nativeTitle") or c["title"], c.get("language", "en"), text)
 
 
-def run_mode(m: dict, project: dict) -> str:
-    """The manifest's Auto Produce mode for this run: a fresh rebuild happens once per output folder."""
+def run_mode(m: dict, project: dict, stages=None) -> str:
+    """The manifest's Auto Produce mode for a run of these stages (None: all): a fresh rebuild happens once per output
+    folder. The project records it (`autoProduce`) when the rebuilt storyboard lands, or, for a run whose stages leave
+    out the storyboard, as soon as that run starts paying; later runs continue as "smart-complete". A fresh pass that
+    left out the storyboard does not count for a run that includes it: that run still has the Director rebuild it."""
     mode = m.get("mode", "smart-complete")
-    if mode == "fresh-rebuild" and (project.get("autoProduce") or {}).get("mode") == "fresh-rebuild":
-        return "smart-complete"
+    done = project.get("autoProduce") or {}
+    if mode == "fresh-rebuild" and done.get("mode") == "fresh-rebuild":
+        if "storyboardAt" in done or "storyboard" not in (stages or STAGES):
+            return "smart-complete"
     return mode
+
+
+def needs_storyboard(project: dict) -> bool:
+    """No storyboard yet: no beats, or a new custom story's one placeholder beat (Auto Produce's own test)."""
+    return not project.get("scenes") or is_placeholder_custom_storyboard(project)
+
+
+def _record_fresh_pass(studio: Studio, ledger: Ledger, stages) -> None:
+    """A fresh rebuild of stages without the storyboard: record it in the project with the run's first paid call, so a
+    re-run of the manifest continues as "smart-complete" instead of paying for every asset of those stages again."""
+    def mark(_rec):
+        if (studio.p.get("autoProduce") or {}).get("mode") != "fresh-rebuild":
+            studio.p["autoProduce"] = {"mode": "fresh-rebuild", "stages": list(stages), "startedAt": now_ms()}
+            studio.save()
+    ledger.on_record = mark
 
 
 DUB_CHAPTER_USD = 0.11  # one One-Take chapter: a TTS take (~$0.01 seen) and its alignment pass (~$0.015), with room
@@ -162,8 +186,11 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     pj = os.path.join(out_dir, "project.json")
     fresh = not os.path.isfile(pj)
     project = new_project(m) if fresh else json.load(open(pj, encoding="utf-8"))
-    mode = run_mode(m, project)
     stages = stages_from_env()
+    if stages and "storyboard" not in stages and needs_storyboard(project):
+        raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
+                            f"to work on: run the storyboard stage first (the studio's Make pictures)")
+    mode = run_mode(m, project, stages)
     est = estimate(project, mode, m["_dub"])
     try:
         budget, minutes = caps(m)
@@ -185,6 +212,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     before = ledger.total
     ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
     studio = Studio(project, out_dir, ai, log) if fresh else Studio.open(out_dir, ai, log)
+    if mode == "fresh-rebuild" and stages and "storyboard" not in stages:
+        _record_fresh_pass(studio, ledger, stages)
     base = base_locale(m)
     if get_project_audio_locale(studio.p) != base:  # a run that stopped mid-dub: the picture's own locale first
         log(f"[paperwing] switching audio back to {base}")

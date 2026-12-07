@@ -59,6 +59,7 @@ class Ledger:
         self.path = path
         self.budget = budget_usd
         self.deadline = deadline  # epoch seconds after which no new call starts
+        self.on_record = None  # optional callable(record), called after each new record is saved
         self.records: list[dict] = []
         if path and os.path.isfile(path):
             with open(path, encoding="utf-8") as f:
@@ -85,6 +86,8 @@ class Ledger:
             rec.update(extra)
         self.records.append(rec)
         self.save()
+        if self.on_record:
+            self.on_record(rec)
         return rec
 
     def accepted(self, model: str, purpose: str, usd: float, extra: dict | None = None) -> dict:

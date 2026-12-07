@@ -380,7 +380,10 @@ pilot keeps the storyboard it ships with. `"fresh-rebuild"` re-runs the Director
 with search grounding, and redraws, re-voices, re-animates and re-scores everything. Paperwing's newest 夸父 (Dec 2,
 2026, on YouTube) was made this way, and so are the `*_r3` manifests. A fresh rebuild happens once per output folder:
 the project records it (`autoProduce`), and a resumed run of the same manifest continues as "smart-complete", so
-nothing is paid for twice. Story Beats' "Keep cast locked" (`castLocked`) sends the existing cast to the Director, which
+nothing is paid for twice (`manifest.run_mode`). A run of all stages records it when the rebuilt storyboard lands, as
+before. A run of stages that leave out the storyboard (`PAPERWING_STAGES`, below) records it with its first paid call
+(`autoProduce.stages`, `startedAt`), so its re-runs continue too; such a pass does not count for a later run that
+includes the storyboard, which still has the Director rebuild it once. Story Beats' "Keep cast locked" (`castLocked`) sends the existing cast to the Director, which
 keeps it verbatim with its sheets; Auto Produce never sends it, as in Paperwing.
 
 **Auto Produce and the stage buttons are different code paths.** Paperwing's Auto Produce (`autoPipelineRunner.ts`)
@@ -456,7 +459,9 @@ The differences are:
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages, for the studio's Make pictures / Make clips. The stages run in Paperwing's order; the music, which Auto
   Produce makes after the clips, is made with the pictures when the studio asks for them. A run with it unset is
-  Paperwing's.
+  Paperwing's. A story with no storyboard yet (a new custom story's one placeholder beat, `manifest.needs_storyboard`)
+  refuses stages without `storyboard` before any call: voicing or drawing the placeholder would make it stop looking
+  like one, and the Director would never run.
 
 **What Paperwing's own film shows.** Paperwing's Dec 2 夸父 (the Drive archive `shanhaijing/kuafu`) has six beats from a
 fresh rebuild: the canonical Kuafu the grounding pass finds (topknot, two snake ear ornaments, a snake on each wrist,

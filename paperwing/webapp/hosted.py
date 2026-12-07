@@ -508,12 +508,15 @@ class HostedApp:
                 "manifest": run["manifest"], "dryRun": run["dryRun"], "queued": st in ("queued", "waiting", "pending",
                                                                                     "requested")}
 
-    def run_mode(self, manifest: dict, project: dict | None) -> str:
-        """The Auto Produce mode a run of this manifest uses on this project (manifest.run_mode: a fresh rebuild
-        happens once per folder)."""
+    def run_mode(self, manifest: dict, project: dict | None, stages=None) -> str:
+        """The Auto Produce mode a run of these stages (None: all) of this manifest uses on this project: a copy of
+        manifest.run_mode, which needs the pipeline's dependencies (a fresh rebuild happens once per folder; a fresh
+        pass that left out the storyboard does not count for a run that includes it)."""
         mode = manifest.get("mode") or "smart-complete"
-        if mode == "fresh-rebuild" and ((project or {}).get("autoProduce") or {}).get("mode") == "fresh-rebuild":
-            return "smart-complete"
+        done = (project or {}).get("autoProduce") or {}
+        if mode == "fresh-rebuild" and done.get("mode") == "fresh-rebuild":
+            if "storyboardAt" in done or "storyboard" not in (stages or J.STAGE_ORDER):
+                return "smart-complete"
         return mode
 
     def _manifest(self, key: str, path: str | None) -> dict:
@@ -555,10 +558,10 @@ class HostedApp:
             mj = M.load(os.path.join(REPO, m["path"]))
             exports = mj.get("export", True) is not False
             est_project = project if project is not None else M.new_project(mj)
-            mode = M.run_mode(mj, est_project)
+            mode = M.run_mode(mj, est_project, stages)
             full = M.estimate(est_project, mode, mj.get("_dub") or ())
         except Exception:
-            mode = self.run_mode(m, project)
+            mode = self.run_mode(m, project, stages)
         est, spent, clips, retakes = None, 0.0, None, []
         if tf:
             d = derive(tf, project)

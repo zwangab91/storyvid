@@ -64,6 +64,71 @@ def project(out) -> dict:
         return json.load(f)
 
 
+# --------------------------------------------------------------------------- re-runs pay only for what is missing
+
+
+def test_fresh_rebuild_runs_of_some_stages_are_paid_for_once(tmp_path, gem, monkeypatch):
+    """A fresh-rebuild manifest run with stages that leave out the storyboard (the studio's Make clips) used to stay
+    "fresh" on every re-run and pay for everything again."""
+    mf = manifest(tmp_path, pilot="pilot-kuafu", mode="fresh-rebuild")
+    out = str(tmp_path / "out")
+    for stages in ("voices sheets keyframes", "videos"):
+        monkeypatch.setenv("PAPERWING_STAGES", stages)
+        r = M.run(mf, out, log=quiet)
+        assert r["spent_usd"] > 0 and not r["stopped"]
+        n = len(gem.calls)
+        r = M.run(mf, out, log=quiet)
+        assert len(gem.calls) == n and r["spent_usd"] == 0, stages
+    p = project(out)
+    assert p["autoProduce"]["mode"] == "fresh-rebuild" and "storyboardAt" not in p["autoProduce"]
+    assert all(s.get("videoClipUrl") for s in p["scenes"]) and not director_calls(gem.calls)
+    # the manifest still asks for the Director: the first run that includes the storyboard rebuilds it, once
+    monkeypatch.delenv("PAPERWING_STAGES")
+    M.run(mf, out, log=quiet)
+    assert len(director_calls(gem.calls)) == 1 and "storyboardAt" in project(out)["autoProduce"]
+    n = len(gem.calls)
+    M.run(mf, out, log=quiet)
+    assert len(gem.calls) == n
+
+
+def test_a_fresh_rebuild_with_every_stage_is_unchanged(tmp_path, gem):
+    mf = manifest(tmp_path, pilot="pilot-kuafu", mode="fresh-rebuild")
+    out = str(tmp_path / "out")
+    assert M.run_mode(M.load(mf), M.new_project(M.load(mf))) == "fresh-rebuild"
+    M.run(mf, out, log=quiet)
+    p = project(out)
+    assert len(director_calls(gem.calls)) == 1 and set(p["autoProduce"]) == {"mode", "storyboardAt"}
+    assert all(s["id"].startswith("pilot-kuafu-s-") and s.get("videoClipUrl") for s in p["scenes"])
+    assert gem.exported == ["kuafu-chases-the-sun.webm"]
+    assert M.run_mode(M.load(mf), p) == "smart-complete"
+
+
+def test_the_hosted_studio_plans_the_same_mode():
+    from paperwing.webapp.hosted import HostedApp
+    for done in (None, {"mode": "fresh-rebuild", "storyboardAt": 1},
+                 {"mode": "fresh-rebuild", "stages": ["videos"], "startedAt": 1}):
+        p = {"autoProduce": done} if done else {}
+        for stages in (None, ("videos",), ("storyboard", "voices", "sheets", "keyframes", "music")):
+            for mode in ("fresh-rebuild", "smart-complete"):
+                assert HostedApp.run_mode(None, {"mode": mode}, p, stages) == M.run_mode({"mode": mode}, p, stages)
+
+
+def test_a_new_custom_story_gets_its_storyboard_before_any_other_stage(tmp_path, gem, monkeypatch):
+    """Voicing or drawing the one-beat placeholder made it stop looking like a placeholder, so the Director never ran."""
+    mf = manifest(tmp_path, custom=True)
+    out = str(tmp_path / "out")
+    for stages in ("voices", "keyframes", "sheets music", "videos"):
+        monkeypatch.setenv("PAPERWING_STAGES", stages)
+        with pytest.raises(M.ManifestError, match="storyboard"):
+            M.run(mf, out, log=quiet)
+        with pytest.raises(M.ManifestError, match="storyboard"):
+            M.run(mf, out, dry_run=True, log=quiet)
+    assert gem.calls == []
+    monkeypatch.setenv("PAPERWING_STAGES", "storyboard voices sheets keyframes music")
+    M.run(mf, out, log=quiet)
+    assert len(director_calls(gem.calls)) == 1 and len(project(out)["scenes"]) > 1
+
+
 # --------------------------------------------------------------------------- the film is rendered, failures are seen
 
 
