@@ -118,6 +118,33 @@ def test_discard_continue_from_a_version_and_a_draft_a_run_overtook(studio, buck
     assert h["what"] == "on version 2: from version 1" and h["restoredFrom"] == "1"
 
 
+def test_a_draft_a_run_overtook_still_says_every_change_since_its_own_version(studio, bucket):
+    """A draft started on version 1 and a run then saved version 2: each further change is measured against version
+    1 (the draft's base), not against the draft itself, so the note keeps every change and sending the same content
+    again does not close the draft as "back to version 1"."""
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    st = bucket["st"]
+    film = stories(js)[-1]
+    film["scenes"][0]["narrationText"] = "Change A."
+    code, b = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": "0", "project": film})
+    assert code == 200 and b["what"] == "scene 1: words", b
+    rec = st.record("films", KEY)  # a run saves version 2 meanwhile
+    st.save("films", KEY, {k: rec[k] for k in ("records", "files", "renders")}, 1, by="run", what="run")
+    film["scenes"][1]["narrationText"] = "Change B."
+    code, b = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": b["draftGen"], "project": film})
+    assert code == 200 and b["stale"] and b["what"] == "scene 1: words; scene 2: words", b
+    assert js("GET", f"/api/ui/versions?key={KEY}")[1]["draft"]["what"] == "scene 1: words; scene 2: words"
+    code, again = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": b["draftGen"], "project": film})
+    assert code == 200 and again["draft"] and again["changed"], again
+    draft = js("GET", f"/api/ui/versions?key={KEY}")[1]["draft"]
+    assert draft and draft["what"] == "scene 1: words; scene 2: words", draft
+    code, out = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": again["draftGen"], "force": True})
+    assert code == 200 and out["version"] == 3
+    assert st.history("films", KEY)[-1]["what"] == "on version 1: scene 1: words; scene 2: words"
+
+
 def test_two_windows_and_a_viewer_and_a_browser_made_file_are_refused(studio):
     s = studio(STUDIO_VIEW_PASSWORD="view-pass")
     js = s["json"]

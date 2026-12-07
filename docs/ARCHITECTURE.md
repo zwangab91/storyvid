@@ -619,7 +619,7 @@ them.
   is sent a moment (1.5 s) after the last one, one at a time, to `POST /api/ui/save`, which keeps it in the film's
   **draft**: one object per film, `renders/drafts/films/<id>.json` (`Store.draft_object`), shaped like a version record
   plus `state` (open, saved, discarded), `base` (the version it started from), `what` (what differs from that version:
-  "scene 3: words", "story", "cast"), the browser session and, after Continue from, `restoredFrom`. Each write names
+  "scene 3: words", "story", "cast"; measured against `base` even after a run saved a newer version), the browser session and, after Continue from, `restoredFrom`. Each write names
   the generation it replaces (`ifGenerationMatch`), so a second window that read an older draft gets 409 and the
   panel says to reload. The draft lives under `renders/` because that is the only prefix the bucket's service account
   may replace; replaced drafts stay recoverable for 30 days (soft delete). The server undoes the links (signed link →

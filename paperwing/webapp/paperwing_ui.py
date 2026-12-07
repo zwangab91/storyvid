@@ -418,7 +418,15 @@ class PaperwingUI:
         new = self.refs_back(self.draft_folder(f, on) if d is not None else
                              BucketFolder(app.st, f.area, f.film, on, app.pilot_url), project)
         restored = d.get("restoredFrom") if d else None
-        ref = app.st.record(f.area, f.film, restored) if restored else (f.rec if base == f.version else on)
+        # what the change is measured against: the version the draft started from (or holds), never the draft itself
+        if restored:
+            ref = app.st.record(f.area, f.film, restored)
+        elif base == f.version:
+            ref = f.rec
+        elif d is None or not base:
+            ref = on
+        else:  # a run saved a version since the draft started: still the draft's own base
+            ref = app.st.record(f.area, f.film, base)
         what = describe(json.loads(ref["records"]["project.json"]), new)
         now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         if not what and not restored:  # back to the version it started from: nothing unsaved
