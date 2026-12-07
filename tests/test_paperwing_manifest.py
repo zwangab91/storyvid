@@ -64,6 +64,42 @@ def project(out) -> dict:
         return json.load(f)
 
 
+# --------------------------------------------------------------------------- the film is rendered, failures are seen
+
+
+def test_a_run_that_stops_after_every_clip_still_renders_the_film(tmp_path, gem, monkeypatch):
+    out = str(tmp_path / "out")
+    monkeypatch.setenv("PAPERWING_STAGES", "voices sheets keyframes videos")
+    r = M.run(manifest(tmp_path, "pw_a", pilot="pilot-kuafu", export=False), out, log=quiet)
+    assert not r["stopped"] and gem.exported == [] and all(s.get("videoClipUrl") for s in project(out)["scenes"])
+    monkeypatch.delenv("PAPERWING_STAGES")
+    # the budget runs out at the mood cues, after every beat has its clip: the film (free) is still rendered
+    mf = manifest(tmp_path, "pw_b", pilot="pilot-kuafu", budget_usd=round(r["spent_usd"] + 0.01, 4))
+    r = M.run(mf, out, log=quiet)
+    assert r["stopped"] and "budget" in r["stopped"]
+    assert gem.exported == ["kuafu-chases-the-sun.webm"]
+
+
+def test_a_failed_export_fails_the_run_command_after_saving(tmp_path, gem, monkeypatch, capsys):
+    from storyvid import assets
+
+    def boom(*a, **k):
+        raise RuntimeError("no fonts here")
+    monkeypatch.setattr(cinema, "export_story_film", boom)
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    out = str(tmp_path / "out")
+    with pytest.raises(SystemExit) as e:
+        assets.main([manifest(tmp_path, pilot="pilot-kuafu"), "--out", out])
+    assert e.value.code not in (0, None)
+    printed = capsys.readouterr()
+    assert "::error" in printed.out and "no fonts here" in printed.out
+    assert "no fonts here" in summary.read_text(encoding="utf-8")
+    p = project(out)  # the paid work is saved before the command fails
+    assert all(s.get("videoClipUrl") and os.path.isfile(os.path.join(out, s["videoClipUrl"])) for s in p["scenes"])
+    assert json.load(open(os.path.join(out, "spend.json")))["total_usd"] > 0
+
+
 # --------------------------------------------------------------------------- caps
 
 

@@ -827,9 +827,12 @@ ever adds objects.
 with a manifest from `paperwing/runs/`. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
 run of a manifest without either, or with one that is not a number above 0, is refused before any call
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
-continues. Different manifests run in parallel (one concurrency group per
-manifest); the push to `generated-assets` retries on races and leaves out any file over 95 MB. The workflow also
-renders the film when every beat has a clip, and then records and exports any `"dub"` languages the manifest lists.
+continues. Different manifests run in parallel (one concurrency group per manifest); the push to `generated-assets`
+retries on races and leaves out any file over 95 MB. The workflow also renders the film whenever every beat has a clip,
+even when the run stopped on its budget or time limit (the export is free), and then records and exports any `"dub"`
+languages the manifest lists. An export that fails does not stop the run or lose anything: the run finishes and saves,
+then reports it (an `::error::` annotation per film, a section in the step summary) and `python -m storyvid.assets`
+exits 1, so the Generate step fails; the save steps run anyway (`always()`).
 
 **Measured (2026-11-30, four films).** 精卫 $4.92 (5 beats), 夸父 $4.60 (5), Little Red Riding Hood $5.29 (5; one clip
 paid twice), The Tortoise and the Hare $10.55 (12, custom story). Costs are the ledger's estimates from token usage at

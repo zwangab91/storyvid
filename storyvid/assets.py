@@ -338,9 +338,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = a.out or os.path.join("generated", os.path.splitext(os.path.basename(a.manifest))[0])
     try:
-        run(a.manifest, out, a.max_images, a.dry_run)
+        r = run(a.manifest, out, a.max_images, a.dry_run)
     except AssetError as e:
         print(f"[assets] error: {e}", file=sys.stderr)
+        sys.exit(1)
+    if isinstance(r, dict) and r.get("export_failed"):  # a Paperwing run: everything is saved, the film is not
+        print(f"[assets] error: the film was not rendered ({'; '.join(r['export_failed'])})", file=sys.stderr)
         sys.exit(1)
 
 

@@ -203,8 +203,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     log(f"[paperwing] {len(p['scenes'])} beats, {sum(1 for s in p['scenes'] if s.get('videoClipUrl'))} clips; "
         f"spent ${ledger.total - before:.2f} this run, ${ledger.total:.2f} in all")
     slug = p["slug"]
-    if m.get("export", True) and done and not stopped:
-        _export(studio, None, f"{slug}.webm", f"{slug}.mp4", log)
+    failed = []  # (film, error) for every export that failed
+    if m.get("export", True) and done:  # free, so also after a budget or time stop once every beat has its clip
+        _export(studio, None, f"{slug}.webm", f"{slug}.mp4", log, failed)
     dubbed = []
     for d in m["_dub"] if not stopped and (not stages or "videos" in stages) else []:
         try:  # AudioLocaleSwitcher: the dub's One-Take only (TTS + alignment); the picture stays as it is
@@ -215,17 +216,19 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             break
         dubbed.append(d["locale"])
         if m.get("export", True) and done:
-            _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log)
+            _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log, failed)
     if dubbed:
         log(f"[paperwing] dub {', '.join(dubbed)}: spent ${ledger.total - before:.2f} this run in all")
+    if failed:
+        report_failed_exports(failed, out_dir, log)
     return {"estimated_usd": est["usd"], "spent_usd": round(ledger.total - before, 4), "stopped": stopped,
-            "dubbed": dubbed}
+            "dubbed": dubbed, "export_failed": [f"{name}: {err}" for name, err in failed]}
 
 
-def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log):
+def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed: list | None = None):
     """Export Story Film for one audio locale (StageScreeningRoom names a locale's film master_<locale>), leaving the
-    project in the locale it was in. An export failure is logged, not raised: the paid work is saved either way and
-    the film can be exported again locally."""
+    project in the locale it was in. A failure is logged and added to `failed`, not raised, so the run carries on and
+    saves everything; manifest.run reports it at the end (report_failed_exports) and the run command then fails."""
     from . import cinema
     base = get_project_audio_locale(studio.p)
     try:
@@ -237,6 +240,29 @@ def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log):
         cinema.export_story_film(studio.out, os.path.join(studio.out, webm), os.path.join(studio.out, mp4), log)
     except Exception as e:
         log(f"[paperwing] export failed: {e}")
+        if failed is not None:
+            failed.append((webm, str(e) or type(e).__name__))
     finally:
         if get_project_audio_locale(studio.p) != base:
             studio.switch_audio_locale(base)
+
+
+def report_failed_exports(failed: list[tuple[str, str]], out_dir: str, log, env=None):
+    """Make failed exports visible in GitHub Actions: an error annotation per film (in the log, where Actions reads
+    workflow commands) and a section in the step summary ($GITHUB_STEP_SUMMARY) when there is one."""
+    env = env if env is not None else os.environ
+
+    def command_text(text: str) -> str:  # a workflow command's message is one line, with these escaped
+        return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    for name, err in failed:
+        log(f"::error title=Paperwing export failed::{command_text(f'{name} was not rendered: {err}')}")
+    summary = env.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        lines = ["### Paperwing: the film was not rendered", ""]
+        lines += [f"- `{name}`: {err}".replace("\n", " ") for name, err in failed]
+        lines += ["", f"The paid work is saved; render it again with `python -m paperwing export {out_dir}`.", ""]
+        try:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write("\n".join(lines))
+        except OSError as e:
+            log(f"[paperwing] could not write the step summary: {e}")
