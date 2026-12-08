@@ -17,7 +17,8 @@ import os
 import shutil
 import time
 
-from .locales import LOCALES, get_project_audio_locale, sanitize_archive_segment, switch_project_audio_locale
+from .locales import AUDIO_FIELDS, LOCALES, get_project_audio_locale, sanitize_archive_segment, \
+    switch_project_audio_locale
 from .studio import media_stem
 
 MOODS = ("heroic-warm", "somber-tense", "joyful-finale")
@@ -284,6 +285,28 @@ def archive_locale(archive_dir: str) -> str:
     return loc if loc in LOCALES else "zh" if meta.get("language") == "zh" else "en"
 
 
+def prune_media(project: dict, out_dir: str) -> list[str]:
+    """Delete the copied media files the prepared project no longer refers to (what "remake" left out), so a run's
+    folder holds none of the archive's files it does not use. -> the names deleted."""
+    used = set()
+
+    def walk(v):
+        if isinstance(v, str) and v.startswith("media/"):
+            used.add(v[len("media/"):])
+        elif isinstance(v, dict):
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    walk(project)
+    folder = os.path.join(out_dir, "media")
+    gone = sorted(n for n in (os.listdir(folder) if os.path.isdir(folder) else []) if n not in used)
+    for n in gone:
+        os.remove(os.path.join(folder, n))
+    return gone
+
+
 def prepare(project: dict, locale: str | None = None, remake=()) -> dict:
     """-> the project as a run starts from it: in `locale` (AudioLocaleSwitcher's switch, picture untouched; None:
     as saved) and without the assets of each kind in `remake` (REMAKE), which Auto Produce then makes again."""
@@ -302,8 +325,16 @@ def prepare(project: dict, locale: str | None = None, remake=()) -> dict:
                     s.pop(k, None)
                 else:
                     s[k] = v
-        if kind == "voices":  # the active locale's One-Take chapters go with its takes
+        if kind == "voices":  # the active locale's One-Take chapters go with its takes, also in its saved bundle
             project.pop("masterNarrationTracks", None)
+            bundle = (project.get("audioLocales") or {}).get(get_project_audio_locale(project))
+            if bundle:
+                bundle.pop("masterNarrationTracks", None)
+                for saved in (bundle.get("scenes") or {}).values():
+                    for k in AUDIO_FIELDS:
+                        saved.pop(k, None)
+        elif kind == "keyframes":  # the cover is a keyframe: Auto Produce takes the first new one, as with none
+            project.pop("coverImage", None)
         elif kind == "sheets":
             for c in project.get("characters") or []:
                 c.pop("referenceSheetImage", None)

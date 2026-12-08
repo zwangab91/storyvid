@@ -154,7 +154,34 @@ def test_a_dry_run_of_an_archive_writes_nothing(tmp_path, gem):
 
 
 def test_the_committed_manifests_load(tmp_path):
-    for name in ("pw_kuafu_aistudio", "pw_kuafu_aistudio_keyframes"):
+    for name in ("pw_kuafu_aistudio", "pw_kuafu_aistudio_keyframes", "pw_kuafu_aistudio_prompts"):
         m = M.load(os.path.join(KUAFU, "..", "..", f"{name}.json"))
         assert m["_archive"] == os.path.normpath(KUAFU) and M.base_locale(m) == "zh"
     shutil.rmtree(tmp_path, ignore_errors=True)
+
+
+def test_a_prompts_only_run_keeps_none_of_the_archives_media(tmp_path, gem):
+    """"remake" of every kind: AI Studio's text (storyboard, cast and style bible, music prompts) and nothing else. The
+    run voices, draws, animates and scores everything; its folder holds no file of the archive's, the cover is its own
+    first keyframe, and no locale bundle still points at the archive's takes."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, locale="zh", paperwing="b6556b2", remake=list(A.REMAKE)), out, log=quiet)
+    p = json.load(open(os.path.join(out, "project.json"), encoding="utf-8"))
+    archive_bytes = set()
+    for root, _dirs, files in os.walk(KUAFU):
+        for n in files:
+            if n.endswith((".jpg", ".png", ".wav", ".mp3")):
+                with open(os.path.join(root, n), "rb") as f:
+                    archive_bytes.add(f.read())
+    media = os.listdir(os.path.join(out, "media"))
+    assert media and not [n for n in media if open(os.path.join(out, "media", n), "rb").read() in archive_bytes]
+    assert p["coverImage"] == p["scenes"][0]["keyframeImage"]
+    assert p["characters"][0]["referenceSheetImage"] and all(s["videoClipUrl"] for s in p["scenes"])
+    assert all(c.get("audio") for c in p["musicCues"].values()) and p["masterNarrationTracks"]
+    assert [s["narrationText"] for s in p["scenes"]] == [scene_json(i)["locales"]["zh"]["narrationText"]
+                                                         for i in range(6)]  # the words are AI Studio's
+    for bundle in p["audioLocales"].values():
+        for saved in (bundle.get("scenes") or {}).values():
+            assert not saved.get("narrationAudio") or saved["narrationAudio"] in [s["narrationAudio"] for s in p["scenes"]]
+    image_calls = [c for c in gem.calls if "imageConfig" in json.dumps(c[2])]
+    assert len(image_calls) == 7 and gem.exported  # one cast sheet and six keyframes

@@ -128,7 +128,8 @@ marked failed after saving everything: export locally with the command above.
   clips or master films). A manifest's `"archive"` starts a run from it (`archive.py` opens it as Paperwing's "Load
   from Drive" does), `"locale"` picks the audio locale and `"remake"` names what to make again. `pw_kuafu_aistudio`
   makes only its six clips ($4.38); `pw_kuafu_aistudio_keyframes` with `-f stages=keyframes` redraws only its six
-  keyframes (~$0.27). Use them to compare our generations with AI Studio's on exactly AI Studio's inputs.
+  keyframes (~$0.27); `pw_kuafu_aistudio_prompts` keeps only AI Studio's text and makes everything else ($5.28).
+  Use them to compare our generations with AI Studio's on exactly AI Studio's inputs.
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it.

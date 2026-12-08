@@ -264,11 +264,16 @@ The differences are:
   locale first (`switch_project_audio_locale`, as the locale switcher does; absent: the one the archive was saved in),
   and `"remake"` (any of `voices sheets keyframes clips music`) leaves those assets out so the run makes them again:
   Paperwing has no such switch (in Paperwing one would clear them by hand), so this is the deviation; with neither
-  key, the run is "Load from Drive" followed by Auto Produce. The archive is committed with the manifest, so the
+  key, the run is "Load from Drive" followed by Auto Produce. Remaking voices also clears the takes the active
+  locale's saved bundle points at; remaking keyframes also drops the cover (a keyframe), so Auto Produce takes the
+  first new keyframe, as it does when there is none; and `archive.prune_media` deletes every copied file the
+  prepared project no longer uses, so a run's folder holds none of the archive's media it was told to remake. The archive is committed with the manifest, so the
   Cloud Run image carries it (without its clips and films, which a run of it makes). Manifests:
   `pw_kuafu_aistudio.json` (AI Studio's keyframes and sheet, only the six clips made, Nov 30 requests: $4.38) and
   `pw_kuafu_aistudio_keyframes.json` (its storyboard and sheet, keyframes and clips made again; run it with
-  `stages=keyframes` to draw only the six keyframes, about $0.27). `archive_check.py` checks their requests.
+  `stages=keyframes` to draw only the six keyframes, about $0.27), and `pw_kuafu_aistudio_prompts.json` (AI
+  Studio's text only: its storyboard, cast and style bible and music prompts; narration, sheet, keyframes, clips and
+  cues all made again, $5.28). `archive_check.py` checks the first two's requests.
 - `"parallel": N` (a manifest key, 1–8; `PAPERWING_PARALLEL` overrides it, and `--parallel N` on
   `python -m paperwing run` and `python -m paperwing make` overrides both; absent, 0 or 1 by default, which is
   Paperwing's one call at a time). Paperwing starts each Gemini call when the one before has returned, so a 7–8 beat

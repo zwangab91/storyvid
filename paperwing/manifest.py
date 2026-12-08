@@ -304,7 +304,9 @@ def new_project(m: dict, out_dir: str | None = None) -> dict:
         if not out_dir:
             raise ManifestError('a manifest with "archive" needs an output folder for the archive\'s media')
         try:
-            return A.prepare(A.load_project(m["_archive"], out_dir), base_locale(m), m.get("remake") or ())
+            project = A.prepare(A.load_project(m["_archive"], out_dir), base_locale(m), m.get("remake") or ())
+            A.prune_media(project, out_dir)
+            return project
         except A.ArchiveError as e:
             raise ManifestError(str(e)) from None
     if m.get("pilot"):

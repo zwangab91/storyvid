@@ -1,0 +1,11 @@
+{
+  "kind": "paperwing",
+  "archive": "aistudio/kuafu",
+  "locale": "zh",
+  "remake": ["voices", "sheets", "keyframes", "clips", "music"],
+  "paperwing": "b6556b2",
+  "parallel": 3,
+  "budget_usd": 8,
+  "minutes": 90,
+  "export": true
+}
