@@ -25,6 +25,7 @@ falls in the part of the clip the film shows.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import re
@@ -597,18 +598,80 @@ def judge_story(ai: Client, project: dict) -> dict:
 
 # --------------------------------------------------------------------------- the review
 
-def estimate_usd(project: dict, free_only: bool = False) -> float:
-    """What review() will spend on the film in this project (the ledger records the real price)."""
+def estimate_usd(project: dict, free_only: bool = False, folder: str | None = None) -> float:
+    """What review() will spend on the film in this project (the ledger records the real price); with `folder`, less
+    what its last review judged and can keep (`reusable`)."""
     if free_only:
         return 0.0
     scenes = project.get("scenes") or []
-    clips = sum(1 for s in scenes if s.get("videoClipUrl"))
-    voice = VOICE_USD if any(s.get("narrationAudio") for s in scenes) else 0.0
+    keep = reusable(project, folder) if folder else {"beats": {}, "narration": None, "story": None, "film": None}
+    clips = sum(1 for s in scenes if s.get("videoClipUrl") and s.get("index") not in keep["beats"])
+    voice = VOICE_USD if any(s.get("narrationAudio") for s in scenes) and not keep["narration"] else 0.0
     film = 0.0
-    if clips == len(scenes) and scenes:  # a film is rendered when every beat has its clip
+    if all(s.get("videoClipUrl") for s in scenes) and scenes and not keep["film"]:  # rendered when every beat has a clip
         tl = timeline(project)
         film = FILM_USD + FILM_USD_PER_MIN * (tl[-1]["end"] + END_CARD_DURATION_SEC) / 60
-    return round(clips * CLIP_USD + voice + STORY_USD + film, 2)
+    return round(clips * CLIP_USD + voice + (0.0 if keep["story"] else STORY_USD) + film, 2)
+
+
+def _sha(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _key(*parts) -> str:
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def clip_sha(folder: str, scene: dict) -> str | None:
+    """The clip's content hash: a retake keeps the clip's file name, so the name alone does not say it is the same."""
+    p = os.path.join(folder, scene["videoClipUrl"]) if scene.get("videoClipUrl") else None
+    return _sha(p) if p and os.path.isfile(p) else None
+
+
+def narration_key(project: dict, folder: str) -> str:
+    terms = terms_of(project) if project.get("language") == "zh" else []
+    takes = [(s.get("index"), s.get("narrationText") or "", _sha(os.path.join(folder, s["narrationAudio"]))
+              if s.get("narrationAudio") and os.path.isfile(os.path.join(folder, s["narrationAudio"])) else None)
+             for s in project.get("scenes") or []]
+    return _key(project.get("language"), takes, terms)
+
+
+def story_key(project: dict) -> str:
+    return _key(story_request(project)[0]["text"])
+
+
+def reusable(project: dict, folder: str) -> dict:
+    """What the folder's last review judged and still holds, so a review again pays only for what changed: a beat's
+    clip judgment while the clip is the same (by content), the narration's while every take and line is, the story's
+    while its text is, the film's while the rendered film is. Only judgments by this REVIEW_MODEL are kept."""
+    keep = {"beats": {}, "narration": None, "story": None, "film": None}
+    try:
+        with open(os.path.join(folder, "review.json"), encoding="utf-8") as f:
+            prev = json.load(f)
+    except (OSError, ValueError):
+        return keep
+    if not isinstance(prev, dict) or prev.get("model") != REVIEW_MODEL:
+        return keep
+    scenes = {s.get("index"): s for s in project.get("scenes") or []}
+    for b in prev.get("beats") or []:
+        s = scenes.get(b.get("index"))
+        if not (s and b.get("judge")):
+            continue
+        # by content; a review from before clipSha (the first two, Dec 8 2026) by the clip's file name, as current() did
+        if (b["clipSha"] == clip_sha(folder, s)) if b.get("clipSha") else (b.get("clip") == s.get("videoClipUrl")):
+            keep["beats"][b["index"]] = b
+    if prev.get("narration") and prev.get("narrationKey") == narration_key(project, folder):
+        keep["narration"] = prev["narration"]
+    if prev.get("story") and prev.get("storyKey") == story_key(project):
+        keep["story"] = prev["story"]
+    film, path = prev.get("film") or {}, master_film(project, folder)
+    if film.get("judge") and film.get("sha") and path and film["sha"] == _sha(path):
+        keep["film"] = film["judge"]
+    return keep
 
 
 def planned_usd(beats: int) -> float:
@@ -742,6 +805,8 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
            "story": None, "film": None}
     start_usd = ai.ledger.total if ai else 0.0
     stopped = None
+    keep = reusable(project, folder) if not free_only else {"beats": {}, "narration": None, "story": None, "film": None}
+    reused = []
     for s in project["scenes"]:
         if beats and s.get("index") not in beats:
             continue
@@ -751,8 +816,14 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
             continue
         free = free_checks(project, s, folder)
         findings = free_findings(free)
-        b["free"] = free
-        if not free_only and not stopped:
+        b["free"], b["clipSha"] = free, clip_sha(folder, s)
+        old = keep["beats"].get(s.get("index"))
+        if not free_only and old:  # the same clip: its judgment stands; what the film shows of it may have changed
+            b["judge"] = {**old["judge"], "issues": [{**x, "shown": x["t"] == 0 or x["t"] < free["visibleSec"]}
+                                                     for x in old["judge"].get("issues") or []]}
+            findings += b["judge"]["issues"]
+            reused.append(f"b{s.get('index')}")
+        elif not free_only and not stopped:
             stopped = _guard(b, "judge", lambda: judge_clip(ai, project, s, folder, free["visibleSec"]), log)
             findings += (b["judge"] or {}).get("issues") or []
         b["findings"] = sorted(findings, key=lambda x: (x["t"], x["source"]))
@@ -763,13 +834,19 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
             for x in b["findings"]))
     if not beats:
         film = film_checks(project, folder)
-        out["film"] = {**film, "findings": film_findings(film), "judge": None}
-        if not free_only and not stopped:
+        path = master_film(project, folder)
+        out["film"] = {**film, "findings": film_findings(film), "judge": None, "sha": _sha(path) if path else None}
+        out["narrationKey"], out["storyKey"] = narration_key(project, folder), story_key(project)
+        for part, slot in (("narration", out), ("story", out), ("film", out["film"])):
+            if not free_only and keep[part]:
+                slot["judge" if part == "film" else part] = keep[part]
+                reused.append(part)
+        if not free_only and not stopped and not keep["narration"]:
             terms = terms_of(project) if project.get("language") == "zh" else []
             stopped = _guard(out, "narration", lambda: judge_voice(ai, project, folder, terms), log)
-        if not free_only and not stopped:
+        if not free_only and not stopped and not keep["story"]:
             stopped = _guard(out, "story", lambda: judge_story(ai, project), log)
-        if not free_only and not stopped and film["film"]:
+        if not free_only and not stopped and film["film"] and not keep["film"]:
             stopped = _guard(out["film"], "judge", lambda: judge_film(ai, project, folder, film), log)
         for r in (out["narration"] or {}).get("readings") or []:
             log(f"[review] narration b{r['beat']} {r['term']}: heard {r['heard']}, expected {r['expected']}"
@@ -785,6 +862,9 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
             if v["score"] is not None:
                 log(f"[review] {k:12} {v['score']}/5  {v['why'][:160]}")
     out["usd"] = round((ai.ledger.total if ai else 0.0) - start_usd, 4)
+    if reused:
+        out["reused"] = reused
+        log(f"[review] kept from the last review (unchanged): {', '.join(reused)}")
     if stopped:
         out["stopped"] = stopped
     out["summary"] = summarize(out)
@@ -796,8 +876,9 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
     return out
 
 
-def current(review_json: str | dict | None, project_json: str | dict | None) -> bool:
-    """Whether a saved review is still about the film's clips: every beat it checked still has the same clip."""
+def current(review_json: str | dict | None, project_json: str | dict | None, shas: dict | None = None) -> bool:
+    """Whether a saved review is still about the film's clips: every beat it checked still has the same clip (by its
+    content when `shas`, {clip path: sha256}, are given and the review recorded them; a retake keeps the file name)."""
     try:
         r = json.loads(review_json) if isinstance(review_json, str) else review_json
         p = json.loads(project_json) if isinstance(project_json, str) else project_json
@@ -806,4 +887,6 @@ def current(review_json: str | dict | None, project_json: str | dict | None) -> 
     if not r or not p:
         return False
     clips = {s.get("index"): s.get("videoClipUrl") for s in p.get("scenes") or []}
-    return all(clips.get(b.get("index")) == b.get("clip") for b in r.get("beats") or [])
+    return all(clips.get(b.get("index")) == b.get("clip")
+               and not (shas and b.get("clipSha") and b.get("clip") in shas and shas[b["clip"]] != b["clipSha"])
+               for b in r.get("beats") or [])

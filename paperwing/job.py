@@ -52,6 +52,7 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
     area, film = C.target_of(inputs)
     dry = inputs["DRY_RUN"] == "true"
     media = not dry
+    renders = media and inputs.get("PAPERWING_REVIEW") == "only"  # the review judges the rendered film too
     new = inputs["NEW"] == "true"
     name = os.path.basename(inputs["MANIFEST"])[:-len(".json")]
     os.makedirs(out, exist_ok=True)
@@ -61,7 +62,7 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
     n = st.latest_number(area, film)
     if n:
         log(f"Continuing {ref_text(area, film)} from version {n}")
-        st.pull(area, film, out, n, media=media)
+        st.pull(area, film, out, n, media=media, renders=renders)
         return area, film, None
     if area == "experiments" and inputs["FROM"] != "new":
         frm = inputs["FROM"] or f"films/{name}"
@@ -77,7 +78,7 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
                 log(f"Starting {ref_text(area, film)} from scratch, as a branch of {ref_text(sa, sf, v)}")
                 return area, film, link_only(rec)
             log(f"Starting {ref_text(area, film)} from {ref_text(sa, sf, v)}")
-            if st.pull(sa, sf, out, v, media=media) is None:
+            if st.pull(sa, sf, out, v, media=media, renders=renders) is None:
                 raise Refused(f"{ref_text(sa, sf, v)} does not exist")
             return area, film, st.record(sa, sf, v)
         if not (new or dry or fresh):

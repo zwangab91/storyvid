@@ -139,8 +139,11 @@ def _review_of(rec: dict) -> dict | None:
     if not isinstance(review, dict) or not isinstance(project, dict):
         return None
     clips = {s.get("index"): s.get("videoClipUrl") for s in project.get("scenes") or []}
-    if any(clips.get(b.get("index")) != b.get("clip") for b in review.get("beats") or []):
-        return None
+    shas = {rel: e.get("sha256") for rel, e in (rec.get("files") or {}).items() if isinstance(e, dict)}
+    for b in review.get("beats") or []:  # the same clip: the same file and, a retake keeping the name, the same content
+        if clips.get(b.get("index")) != b.get("clip") or (b.get("clipSha") and shas.get(b.get("clip"))
+                                                          and shas[b["clip"]] != b["clipSha"]):
+            return None
     return review
 
 

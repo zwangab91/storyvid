@@ -617,7 +617,7 @@ def _review_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, api_key: str
         raise ManifestError("PAPERWING_REVIEW=only reviews the film as it is: give no stages or retakes with it")
     with open(os.path.join(out_dir, "project.json"), encoding="utf-8") as f:
         project = json.load(f)
-    usd = R.estimate_usd(project)
+    usd = R.estimate_usd(project, folder=out_dir)
     clips = sum(1 for s in project["scenes"] if s.get("videoClipUrl"))
     title = project.get("title") or "the film"
     if project.get("nativeTitle"):
@@ -626,6 +626,15 @@ def _review_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, api_key: str
         f"estimated ${usd:.2f}")
     if dry_run:
         return {"estimated_usd": usd, "spent_usd": 0.0}
+    if clips == len(project["scenes"]) and project.get("slug") and not R.master_film(project, out_dir):
+        # the film is not here (an experiment's render expires after 30 days): render it again, free, as a run would
+        from . import cinema
+        log("[paperwing] no rendered film to review: rendering it from the clips")
+        try:
+            cinema.export_story_film(out_dir, os.path.join(out_dir, f"{project['slug']}.webm"),
+                                     os.path.join(out_dir, f"{project['slug']}.mp4"), log)
+        except Exception as e:  # the review goes on without the film's checks and judge
+            log(f"[paperwing] export failed: {e}")
     budget, minutes = caps(m)
     ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60)
     before = ledger.total

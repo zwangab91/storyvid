@@ -378,6 +378,17 @@ def test_an_experiment_starts_from_the_film_and_keeps_its_parent_and_note(jobenv
     assert rc == 0 and st.record("experiments", "timing2")["parent"] is None  # nothing to link: plain from scratch
 
 
+def test_a_review_only_run_pulls_the_rendered_film_too(jobenv, monkeypatch):
+    st, go = jobenv["st"], jobenv["go"]
+    assert go(1, NEW="true")[0] == 0
+    real, renders = st.pull, []
+    monkeypatch.setattr(st, "pull", lambda *a, **k: renders.append(k.get("renders", False)) or real(*a, **k))
+    assert go(2, PAPERWING_REVIEW="only")[0] == 0
+    assert go(3)[0] == 0
+    assert go(4, AREA="experiments", EXPERIMENT="judged", PAPERWING_REVIEW="only")[0] == 0
+    assert renders == [True, False, True]
+
+
 def test_a_failed_run_still_saves_what_it_made_and_reports_the_failure(jobenv, monkeypatch):
     st, go = jobenv["st"], jobenv["go"]
     monkeypatch.setenv("FAKE_EXIT", "1")

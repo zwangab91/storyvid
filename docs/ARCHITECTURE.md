@@ -260,11 +260,19 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   in b1, b2"), and `scores` the dimensions compactly ("identity=4,correctness=2,...").
 - Where it runs: a manifest's `"review"` (`true`: free checks and the judges after the run; `"free"`: the free checks
   only) or `PAPERWING_REVIEW` (the workflow's `review` input: `on`, `free`, `only`, `off`) when a run's film is done
-  and nothing stopped it; `only` reviews the film as it is (the experiment's or film's latest version) and runs nothing
-  else, within the manifest's budget and minutes. Estimate (`estimate_usd`, `planned_usd`): ~$0.07 a clip, ~$0.03
+  and nothing stopped it; `only` reviews the film as it is (the experiment's or film's latest version, its rendered film
+  pulled too, and rendered again from the clips, free, when the bucket's copy has expired) and runs nothing else,
+  within the manifest's budget and minutes. Estimate (`estimate_usd`, `planned_usd`): ~$0.07 a clip, ~$0.03
   for the narration, ~$0.03 for the story, ~$0.03 + $0.04 a minute for the film (a 1-minute, 6-beat film: ~$0.55).
   Locally: `python -m paperwing review <dir> [--free] [--beats "3 5"] [--budget 1]` (exits 1 when a beat needs a
   retake; `--beats` checks only those clips). A budget or time stop ends the judging and keeps what was checked.
+- A review again pays only for what changed (`reusable`): it keeps, from the folder's last review by the same
+  `REVIEW_MODEL`, a beat's clip judgment while the clip has the same content (`clipSha`; a retake keeps the clip's file
+  name), the narration's while every take, line and checked word does (`narrationKey`), the story's while its text
+  does (`storyKey`), and the film's while the rendered film does (`film.sha`); `reused` lists what was kept, and
+  `estimate_usd(project, folder=...)` leaves it out. The two reviews made before these keys (Dec 8, 2026) are matched
+  by clip file name. Whether a saved review is still about a version's clips (`current`, `store.check_of`) is decided
+  by the same content hashes against the version's files.
 - Storage and the site: `review.json` is a text record of the version (`store.RECORDS`), so a version's "what" says
   "automatic check", and the version's metadata carries `check` (the summary) and `scores` while every clip it judged
   is still the film's (`store.check_of`, `store.scores_of`; a retake makes them stale). The versions page shows them as

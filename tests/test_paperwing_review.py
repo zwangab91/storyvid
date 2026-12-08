@@ -295,6 +295,38 @@ def test_the_whole_film_is_measured_against_the_target_length_and_for_sound_and_
     assert out["scores"].startswith("coherence=3,duration=1") and "technical=3" in out["scores"]
 
 
+def test_a_review_again_keeps_what_did_not_change_and_tells_a_retake_by_its_content(tmp_path, fake):
+    folder = two_beat_film(tmp_path)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    write_master(folder, R.timeline(p)[-1]["end"] + cinema.END_CARD_DURATION_SEC, freeze=(0, 0), silence=(0, 0))
+    first = R.review(folder, client(fake), log=quiet)
+    assert first["usd"] > 0 and "reused" not in first and R.estimate_usd(p, folder=folder) == 0
+
+    fake.calls.clear()
+    again = R.review(folder, client(fake), log=quiet)
+    assert not [c for c in fake.calls if c[0] == R.REVIEW_MODEL] and again["usd"] == 0
+    assert set(again["reused"]) == {"b1", "b2", "narration", "story", "film"} and again["dimensions"] == first["dimensions"]
+
+    # a retake keeps the clip's file name: by name the old review looks current, by content it is not
+    rel = p["scenes"][1]["videoClipUrl"]
+    write_clip(os.path.join(folder, rel), shot(48, start=30))
+    new_sha = R._sha(os.path.join(folder, rel))
+    assert new_sha != first["beats"][1]["clipSha"]
+    assert R.current(first, p) and not R.current(first, p, {rel: new_sha})
+    rec = {"records": {"review.json": json.dumps(first), "project.json": json.dumps(p)},
+           "files": {rel: {"sha256": new_sha}}}
+    assert S.check_of(rec) == ""
+    rec["files"][rel]["sha256"] = first["beats"][1]["clipSha"]
+    assert S.check_of(rec) == first["summary"]
+    assert R.estimate_usd(p, folder=folder) == R.CLIP_USD
+
+    fake.calls.clear()
+    third = R.review(folder, client(fake), log=quiet)
+    assert len([c for c in fake.calls if c[0] == R.REVIEW_MODEL]) == 1  # beat 2's new clip only
+    assert set(third["reused"]) == {"b1", "narration", "story", "film"} and third["beats"][1]["clipSha"] == new_sha
+    assert R.review(folder, free_only=True, log=quiet).get("reused") is None  # free checks keep nothing
+
+
 def test_the_film_and_story_judges_score_every_dimension(tmp_path, fake):
     folder = two_beat_film(tmp_path)
     p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
@@ -387,7 +419,10 @@ def test_a_run_reviews_its_film_and_review_only_reviews_a_finished_one(tmp_path,
     monkeypatch.setenv("PAPERWING_REVIEW", "only")
     project = json.load(open(os.path.join(out, "project.json"), encoding="utf-8"))
     assert M.run(manifest(tmp_path), out, dry_run=True, log=quiet)["estimated_usd"] == R.estimate_usd(project)
+    rendered = []
+    monkeypatch.setattr(cinema, "export_story_film", lambda d, webm, mp4, log: rendered.append(os.path.basename(mp4)))
     r = M.run(manifest(tmp_path), out, log=quiet)
+    assert rendered == [f"{project['slug']}.mp4"]  # no film here: rendered again from the clips before the review
     # nothing but the review: six clips, the narration and the story (the fake export renders no film to judge)
     assert {c[0] for c in gem.calls} == {R.REVIEW_MODEL} and len(gem.calls) == 8
     assert r["spent_usd"] > 0
