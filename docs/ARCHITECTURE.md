@@ -650,7 +650,8 @@ them.
     connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
     the password page.
 - Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls answer 403 here; running them from the
-  site under each film's budget is Milestone 2 (Paperwing's server API on Vercel through the Python port).
+  site under each film's budget is Milestone 2, on Google Cloud: the buttons start the Cloud Run job, and one-scene
+  fixes go to a Cloud Run service (the owner chose Cloud Run over Vercel Pro on 2026-12-07; docs/CLOUD_RUN.md).
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
   `http://127.0.0.1:8765`). Tests: `tests/test_cloud_library.py` (Browse, History and Restore, Lock, Sync's plan, a
   version, a copy into a new folder, Load) and `tests/test_paperwing_ui.py` (the library order, the draft and Save Version,

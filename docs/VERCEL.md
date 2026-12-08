@@ -7,8 +7,9 @@ the studio password.
 - **`/paperwing/`** (`/` opens it, a temporary redirect): every story, a versions page per story, the pipeline's
   screens and the Screening Room. Every change is kept in the film's draft in Google Cloud, and the Drive panel's
   Sync (Paperwing's own, over the bucket) makes it the film's next version.
-- Paperwing's Generate and export buttons are off until its server API runs here (Milestone 2). Films are made by
-  Cloud Run runs (docs/CLOUD_RUN.md) that a Claude Code session starts.
+- Paperwing's Generate and export buttons are off until Milestone 2, which connects them to Google Cloud Run, not to
+  Vercel (no Vercel Pro; docs/CLOUD_RUN.md). Until then films are made by Cloud Run runs that a Claude Code session
+  starts.
 
 The API is `api/studio.py` (the Vercel function) over `paperwing/webapp/hosted.py`. ARCHITECTURE.md section 4
 describes how it works.

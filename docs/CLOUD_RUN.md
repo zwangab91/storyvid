@@ -115,5 +115,7 @@ The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` 
   ask for a condition on the run account's two plain bucket roles; the script now passes `--condition=None`). The first
   deploy pushed the image, put the Gemini key into Secret Manager (version 1) and updated the job; a dry run started
   from GitHub (execution `paperwing-run-5chvc`) ran in about 12 s end to end.
-- Next: Paperwing's own Generate buttons on the hosted site start the job (an owner decision, with the Generate
-  buttons); a Cloud Run *service* for the one-scene fix buttons (Milestone 2).
+- Who starts a run: today only the workflow, which a Claude Code session dispatches. The site's old run button went
+  with the `/studio/` app on 2026-12-08; the site's storage account can still start the job.
+- Next (Milestone 2; the owner chose Cloud Run over Vercel Pro on 2026-12-07): Paperwing's own Generate, Auto Produce
+  and export buttons on the hosted site start this job, and a Cloud Run *service* takes the one-scene fix buttons.

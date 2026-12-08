@@ -152,8 +152,14 @@ marked failed after saving everything: export locally with the command above.
 - **Storage** (`docs/STORAGE.md`): in the private bucket `gen-lang-client-0687362599-paperwing` (project "Paperwing
   Animation Production") since 2026-12-06. Still to come: a Files view, "Run from this version", reuse of unchanged
   steps, the Drive delivery copy, and the owner's decision on `generated-assets` (STORAGE.md, Status).
-- **Milestone 2:** scene-level fix buttons in Paperwing's screens on the hosted site, calling Gemini from Vercel under
-  each film's budget (needs Vercel Pro, `GEMINI_API_KEY` in Vercel, Gemini credits).
+- **Milestone 2: the site's own buttons make films, on Google Cloud** (the owner chose Cloud Run over Vercel Pro on
+  2026-12-07; Vercel only serves the site's pages and API). Not built yet: today the site refuses generate and export
+  calls, and a Claude session starts every run through `cloud-run.yml`. Still to build:
+  1. Paperwing's Generate / Auto Produce and export start the Cloud Run job for that film. The site's storage account
+     can already start it (`run.jobsExecutorWithOverrides`, `scripts/setup_cloud_run.sh`), and `cloudrun.start` exists.
+     The site's old run button (`/studio/`, a73508a) went with that app on 2026-12-08 (7d83d5b).
+  2. Scene-level fix buttons (one sheet, keyframe or clip) on a Cloud Run *service* that reads the Gemini key from
+     Secret Manager, under each film's budget.
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 
