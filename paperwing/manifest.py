@@ -41,6 +41,13 @@ their usual order with each beat's clip started as soon as its keyframe is drawn
 requests are Paperwing's, only sent sooner; the budget check counts the calls in flight. Absent, 0 or 1, a run is
 Paperwing's one step at a time (studio.run's `parallel`; a deviation, off unless set: docs/ARCHITECTURE.md,
 "Deviations").
+
+PAPERWING_RETAKE (environment; the Cloud Run workflow's `retake` input; `make --retake`) names beats, e.g. "8" or
+"3 8", whose clips the run makes again: it drops each one's clip from the project before the run, so Auto Produce's
+"Complete Missing Steps" animates it again from its keyframe, with the same request as the clip it replaces (one paid
+clip a beat), and the film is rendered again. For a clip that drifted off-model, as Paperwing's per-beat Regenerate
+does. The beats must exist and have a keyframe; a fresh rebuild, which makes every clip again anyway, and stages
+without "videos" refuse it. Unset, nothing changes (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations").
 """
 from __future__ import annotations
 
@@ -79,6 +86,40 @@ def stages_from_env(env=None) -> tuple[str, ...] | None:
     if bad:
         raise ManifestError(f"PAPERWING_STAGES: unknown stage {', '.join(bad)} (stages: {', '.join(STAGES)})")
     return tuple(s for s in STAGES if s in raw)
+
+
+def retake_from_env(env=None) -> tuple[int, ...] | None:
+    """PAPERWING_RETAKE as beat numbers (as the studio and the run's log number them, from 1), or None."""
+    raw = ((env if env is not None else os.environ).get("PAPERWING_RETAKE") or "").replace(",", " ").split()
+    if not raw:
+        return None
+    bad = [x for x in raw if not (x.isascii() and x.isdigit() and 1 <= int(x) <= 999)]
+    if bad:
+        raise ManifestError(f"PAPERWING_RETAKE: not a beat number: {', '.join(bad)} (e.g. \"8\" or \"3 8\")")
+    return tuple(sorted({int(x) for x in raw}))
+
+
+# what a retake drops from a beat, so Auto Produce's clip step (studio.wants_clip) animates it again
+RETAKE_DROPS = {"videoClipUrl": None, "videoDurationSec": None, "videoRenderedNarrationText": None,
+                "videoInteractionId": None, "videoError": None, "videoStatus": "idle"}
+
+
+def retake_scenes(project: dict, beats, mode: str, stages=None) -> list[dict]:
+    """The scenes of the beats a run retakes (PAPERWING_RETAKE), checked; raises ManifestError."""
+    if mode == "fresh-rebuild":
+        raise ManifestError("PAPERWING_RETAKE is for a film that has been made: this run is a fresh rebuild, which "
+                            "makes every clip again anyway")
+    if stages and "videos" not in stages:
+        raise ManifestError(f"PAPERWING_RETAKE needs the videos stage (this run's stages: {' '.join(stages)})")
+    scenes = {s.get("index"): s for s in project.get("scenes") or []}
+    unknown = [str(b) for b in beats if b not in scenes]
+    if unknown:
+        raise ManifestError(f"PAPERWING_RETAKE: {project.get('title')} has no beat {', '.join(unknown)} "
+                            f"(its beats: {', '.join(str(i) for i in sorted(k for k in scenes if k is not None))})")
+    bare = [str(b) for b in beats if not scenes[b].get("keyframeImage")]
+    if bare:
+        raise ManifestError(f"PAPERWING_RETAKE: beat {', '.join(bare)} has no keyframe to animate")
+    return [scenes[b] for b in beats]
 
 
 MAX_PARALLEL = 8  # paid steps in flight at once, at most: a clip pool this wide keeps up with one keyframe at a time
@@ -171,6 +212,15 @@ def new_project(m: dict) -> dict:
     with open(os.path.join(m["_dir"], c["source"]), encoding="utf-8") as f:
         text = f.read().strip()
     return custom_project(c["title"], c.get("nativeTitle") or c["title"], c.get("language", "en"), text)
+
+
+def _patch(s: dict, patch: dict):
+    """Studio.update_scene's patch on a scene dict: None removes the key."""
+    for k, v in patch.items():
+        if v is None:
+            s.pop(k, None)
+        else:
+            s[k] = v
 
 
 def run_mode(m: dict, project: dict, stages=None) -> str:
@@ -283,9 +333,9 @@ def _dub_recorded(project: dict, locale: str) -> bool:
 
 
 def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | None = None, log=print,
-        parallel: int | None = None) -> dict:
+        parallel: int | None = None, retake=None) -> dict:
     """Run a manifest. `parallel` (the command line's --parallel) overrides PAPERWING_PARALLEL and the manifest's
-    "parallel" (parallel_from)."""
+    "parallel" (parallel_from); `retake` (beat numbers, the command line's --retake) overrides PAPERWING_RETAKE."""
     m = load(manifest_path)
     width = parallel_from(m, given=parallel)
     os.makedirs(out_dir, exist_ok=True)
@@ -297,6 +347,12 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
                             f"to work on: run the storyboard stage first (the studio's Make pictures)")
     mode = run_mode(m, project, stages)
+    retake = tuple(sorted(set(retake))) if retake else retake_from_env()
+    if retake:
+        if fresh:
+            raise ManifestError(f"PAPERWING_RETAKE: {out_dir} has no film yet, so there is no clip to make again")
+        for s in retake_scenes(project, retake, mode, stages):  # in memory here: the estimate counts the retakes
+            _patch(s, RETAKE_DROPS)
     est = estimate(project, mode, m["_dub"], stages)
     try:
         budget, minutes = caps(m)
@@ -309,6 +365,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
         + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
         + (f"; stages: {' '.join(stages)} only" if stages else "")
+        + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
         + (f"; up to {width} paid steps at once" if width > 1 else ""))
     if dry_run:
         if capped:
@@ -320,6 +377,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     before = ledger.total
     ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
     studio = Studio(project, out_dir, ai, log) if fresh else Studio.open(out_dir, ai, log)
+    for s in retake_scenes(studio.p, retake, mode, stages) if retake else []:
+        studio.update_scene(s["id"], RETAKE_DROPS)  # saved: a run that stops before the new clip still lacks one
     if mode == "fresh-rebuild" and stages and "storyboard" not in stages:
         _record_fresh_pass(studio, ledger, stages)
     base = base_locale(m)

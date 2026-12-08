@@ -208,6 +208,14 @@ The differences are:
   Paperwing's. A story with no storyboard yet (a new custom story's one placeholder beat, `manifest.needs_storyboard`)
   refuses stages without `storyboard` before any call: voicing or drawing the placeholder would make it stop looking
   like one, and the Director would never run.
+- `PAPERWING_RETAKE` (the workflow's `retake` input, `--retake` on `python -m paperwing make`; unset by default): beats
+  whose clips the run makes again, for a clip that drifted off-model (Omni does, late in long multi-character clips).
+  `manifest.run` drops those beats' clips from the project (`RETAKE_DROPS`) before Auto Produce runs, so its
+  "Complete Missing Steps" clip step animates them again from their keyframes with the request the old clips were made
+  with, as Paperwing's per-beat clip Regenerate would; nothing else is made, and the film is rendered again. The old
+  clip stays in the version it was saved in. Refused before any call for beats that do not exist or have no keyframe,
+  for a fresh rebuild (which makes every clip again anyway) and for stages without `videos`; a dry run prices the
+  retakes. A run with it unset is Paperwing's.
 - `"parallel": N` (a manifest key, 1–8; `PAPERWING_PARALLEL` overrides it, and `--parallel N` on
   `python -m paperwing run` and `python -m paperwing make` overrides both; absent, 0 or 1 by default, which is
   Paperwing's one call at a time). Paperwing starts each Gemini call when the one before has returned, so a 7–8 beat
@@ -549,7 +557,8 @@ workflow (`.github/workflows/cloud-run.yml`) starts the Cloud Run job below with
 run of a manifest without either, or with one that is not a number above 0, is refused before any call
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
 continues. An optional `"parallel": N` (1–8, `PAPERWING_PARALLEL` overrides it) runs up to N independent paid steps at
-once, sending the same requests (the deviation above); a bad value is refused before any call. The dry run's estimate
+once, sending the same requests (the deviation above); a bad value is refused before any call. `PAPERWING_RETAKE`
+(the workflow's `retake`) makes some beats' clips again, one paid clip each (the deviation above). The dry run's estimate
 (`manifest.estimate`) prices only what the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
 existing beat's clip at its own target length (`ceil(voice + 0.9 s)` once voiced), for the run's stages; a finished
 film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech)
@@ -632,7 +641,7 @@ storyvid/
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |
-| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
+| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
 | `PAPERWING_COMMIT` | The commit a Cloud Run image was built from (set by its build; versions record it) |
 | `STUDIO_PASSWORD` | The site: the sign-in for changes (unset: read-only) |
 | `STUDIO_VIEW_PASSWORD` | The site, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |

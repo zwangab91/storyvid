@@ -108,7 +108,9 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
     ok = C.check_inputs({"MANIFEST": "paperwing/runs/pw_red_r3.json", "PAPERWING_STAGES": "videos, music",
                          "DRY_RUN": True})
     assert ok == {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "films", "EXPERIMENT": "", "FROM": "",
-                  "NOTE": "", "PAPERWING_STAGES": "videos music", "DRY_RUN": "true", "NEW": "false"}
+                  "NOTE": "", "PAPERWING_STAGES": "videos music", "PAPERWING_RETAKE": "", "DRY_RUN": "true",
+                  "NEW": "false"}
+    assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_RETAKE": "8, 3 8"})["PAPERWING_RETAKE"] == "3 8"
     assert C.target_of(ok) == ("films", "pw_red_r3")
     exp = C.check_inputs({"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "experiments",
                           "EXPERIMENT": "red-try", "FROM": "films/pw_red_r3@4"})
@@ -119,7 +121,9 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
                 {"MANIFEST": "paperwing/runs/a.json", "AREA": "experiments", "EXPERIMENT": "../x"},
                 {"MANIFEST": "paperwing/runs/a.json", "AREA": "experiments", "FROM": "gs://elsewhere"},
                 {"MANIFEST": "paperwing/runs/a.json", "FROM": "new"},
-                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_STAGES": "render"}):
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_STAGES": "render"},
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_RETAKE": "0"},
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_RETAKE": "beat 8"}):
         with pytest.raises(ValueError):
             C.check_inputs(bad)
 
@@ -129,6 +133,7 @@ def test_the_films_workflow_inputs_become_a_runs_inputs():
            "STAGES": "videos", "EXPERIMENT": "", "NOTE": ""}
     run = C.check_inputs(C.workflow_inputs(env))  # from=new on a film: the film is new
     assert (run["NEW"], run["FROM"], run["PAPERWING_STAGES"], run["DRY_RUN"]) == ("true", "", "videos", "true")
+    assert C.check_inputs(C.workflow_inputs({**env, "RETAKE": "8"}))["PAPERWING_RETAKE"] == "8"
     run = C.check_inputs(C.workflow_inputs({**env, "AREA": "experiments", "FROM": "new:films/pw_red_r3",
                                             "EXPERIMENT": "timing", "DRY_RUN": "false"}))
     assert (run["NEW"], run["FROM"], run["DRY_RUN"]) == ("false", "new:films/pw_red_r3", "false")
@@ -177,7 +182,7 @@ def test_a_run_starts_with_its_inputs_as_the_jobs_environment(cloud, run):
     assert (method, url) == ("POST", f"https://run.googleapis.com/v2/{JOB}:run")
     env = {v["name"]: v["value"] for v in body["overrides"]["containerOverrides"][0]["env"]}
     assert env == {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "films", "EXPERIMENT": "", "FROM": "",
-                   "NOTE": "", "PAPERWING_STAGES": "videos", "DRY_RUN": "false", "NEW": "false"}
+                   "NOTE": "", "PAPERWING_STAGES": "videos", "PAPERWING_RETAKE": "", "DRY_RUN": "false", "NEW": "false"}
     assert "GEMINI_API_KEY" not in env and body["overrides"]["taskCount"] == 1  # the key is the job's own
     assert e["id"] == "cr-paperwing-run-00001" and e["status"] == "queued" and e["target"] == "films/pw_red_r3"
     assert e["url"] == ("https://console.cloud.google.com/run/jobs/executions/details/us-east1/paperwing-run-00001/"

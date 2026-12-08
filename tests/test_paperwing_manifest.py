@@ -115,6 +115,66 @@ def test_a_new_custom_story_gets_its_storyboard_before_any_other_stage(tmp_path,
     assert len(director_calls(gem.calls)) == 1 and len(project(out)["scenes"]) > 1
 
 
+# --------------------------------------------------------------------------- a retake makes one beat's clip again
+
+def clip_calls(calls):
+    return [c for c in calls if c[1].endswith("/interactions")]
+
+
+def test_a_retake_makes_only_those_beats_clips_again_and_renders_the_film(tmp_path, gem, monkeypatch):
+    """PAPERWING_RETAKE (the workflow's `retake`): a clip that drifted is made again with the request it was made with,
+    and nothing else is paid for."""
+    mf = manifest(tmp_path, pilot="pilot-kuafu")
+    out = str(tmp_path / "out")
+    M.run(mf, out, log=quiet)
+    before = project(out)
+    first = [c[2] for c in clip_calls(gem.calls)]
+    n, films = len(gem.calls), len(gem.exported)
+    # the estimate counts the retake, and a dry run changes nothing
+    est = M.run(mf, out, dry_run=True, retake=(2,), log=quiet)["estimated_usd"]
+    beat2 = next(s for s in before["scenes"] if s["index"] == 2)
+    secs = compute_target_video_duration_sec(beat2, "auto", before["language"])
+    assert est == round(secs * M.CLIP_USD_PER_SEC, 2) and project(out) == before and len(gem.calls) == n
+    monkeypatch.setenv("PAPERWING_RETAKE", "2")
+    r = M.run(mf, out, log=quiet)
+    new = gem.calls[n:]
+    assert len(new) == 1 and clip_calls(new) and r["spent_usd"] > 0 and not r["stopped"]
+    assert new[0][2] in first  # the same request as the clip it replaces
+    after = project(out)
+    for a, b in zip(before["scenes"], after["scenes"]):
+        same = {k: v for k, v in a.items() if not k.startswith("video")}
+        assert same == {k: v for k, v in b.items() if not k.startswith("video")}
+        assert (a.get("videoInteractionId") == b.get("videoInteractionId")) == (a["index"] != 2)
+        assert b.get("videoClipUrl") and b["videoStatus"] == "ready"
+    assert len(gem.exported) == films + 1  # the film is rendered again
+    monkeypatch.delenv("PAPERWING_RETAKE")
+    M.run(mf, out, log=quiet)  # without it, nothing is made again
+    assert len(gem.calls) == n + 1
+
+
+def test_a_retake_is_refused_where_it_cannot_mean_what_it_says(tmp_path, gem, monkeypatch):
+    mf = manifest(tmp_path, pilot="pilot-kuafu")
+    out = str(tmp_path / "out")
+    with pytest.raises(M.ManifestError, match="no film yet"):
+        M.run(mf, out, retake=(1,), log=quiet)
+    with pytest.raises(M.ManifestError, match="fresh rebuild"):  # it makes every clip again anyway
+        M.retake_scenes(M.new_project(M.load(mf)), (1,), "fresh-rebuild")
+    M.run(mf, out, log=quiet)
+    n = len(gem.calls)
+    with pytest.raises(M.ManifestError, match="no beat 99"):
+        M.run(mf, out, retake=(2, 99), log=quiet)
+    monkeypatch.setenv("PAPERWING_STAGES", "voices music")
+    with pytest.raises(M.ManifestError, match="videos stage"):
+        M.run(mf, out, retake=(2,), log=quiet)
+    monkeypatch.delenv("PAPERWING_STAGES")
+    for bad in ("x", "0", "2.5"):
+        monkeypatch.setenv("PAPERWING_RETAKE", bad)
+        with pytest.raises(M.ManifestError, match="not a beat number"):
+            M.run(mf, out, log=quiet)
+    assert len(gem.calls) == n and all(s.get("videoClipUrl") for s in project(out)["scenes"])
+    assert M.retake_from_env({"PAPERWING_RETAKE": "8, 3 8"}) == (3, 8) and M.retake_from_env({}) is None
+
+
 # --------------------------------------------------------------------------- the film is rendered, failures are seen
 
 def test_a_run_that_stops_after_every_clip_still_renders_the_film(tmp_path, gem, monkeypatch):
