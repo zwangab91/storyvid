@@ -140,21 +140,16 @@ def test_a_run_that_stops_after_every_clip_still_renders_the_film(tmp_path, gem,
     assert gem.exported == ["kuafu-chases-the-sun.webm"]
 
 
-def test_a_failed_export_fails_the_run_command_after_saving(tmp_path, gem, monkeypatch, capsys):
-    from storyvid import assets
+def test_a_failed_export_fails_the_make_command_after_saving(tmp_path, gem, monkeypatch, capsys):
+    from paperwing import __main__ as cli
 
     def boom(*a, **k):
         raise RuntimeError("no fonts here")
     monkeypatch.setattr(cinema, "export_story_film", boom)
-    summary = tmp_path / "summary.md"
-    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     out = str(tmp_path / "out")
-    with pytest.raises(SystemExit) as e:
-        assets.main([manifest(tmp_path, pilot="pilot-kuafu"), "--out", out])
-    assert e.value.code not in (0, None)
-    printed = capsys.readouterr()
-    assert "::error" in printed.out and "no fonts here" in printed.out
-    assert "no fonts here" in summary.read_text(encoding="utf-8")
+    assert cli.main(["make", manifest(tmp_path, pilot="pilot-kuafu"), "--out", out]) == 1
+    err = capsys.readouterr().err
+    assert "the film was not rendered" in err and "no fonts here" in err
     p = project(out)  # the paid work is saved before the command fails
     assert all(s.get("videoClipUrl") and os.path.isfile(os.path.join(out, s["videoClipUrl"])) for s in p["scenes"])
     assert json.load(open(os.path.join(out, "spend.json")))["total_usd"] > 0

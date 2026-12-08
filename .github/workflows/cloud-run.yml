@@ -23,7 +23,7 @@ run-name: >-
 
 on:
   push:
-    branches: [main, claude/stoic-cerf-qloxr6]
+    branches: [main]
     paths:
       - cloudrun/**
       - paperwing/**

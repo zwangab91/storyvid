@@ -1,13 +1,6 @@
 __pycache__/
 *.pyc
-models/
-.cache/
-out/
-hybrid/layers/
-hybrid/masks.npy
-hybrid/out/
-hybrid/*_overlay.jpg
-hybrid/layers_sheet.jpg
+.pytest_cache/
 
-# local asset runs (CI saves them to the generated-assets branch)
+# local film folders (python -m paperwing make writes generated/<manifest name> by default)
 generated/

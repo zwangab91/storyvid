@@ -193,7 +193,7 @@ def test_pilot_run_keeps_paperwings_storyboard(tmp_path):
 def test_manifest_dry_run(tmp_path):
     from paperwing.manifest import run as run_manifest
     here = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs")
-    for name in ("pw_jingwei", "pw_kuafu", "pw_red", "pw_tortoise"):
+    for name in ("pw_jingwei_r3", "pw_kuafu_r3", "pw_red_r3", "pw_tortoise_r3", "pw_red_r3_parallel"):
         r = run_manifest(os.path.join(here, name + ".json"), str(tmp_path / name), dry_run=True, log=lambda *a: None)
         assert 3 < r["estimated_usd"] < 16 and r["spent_usd"] == 0
 

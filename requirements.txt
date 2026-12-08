@@ -1,12 +1,9 @@
+# The Paperwing pipeline (paperwing/), plus ffmpeg on PATH; cloudrun/Dockerfile installs the same for the Cloud Run
+# job. The hosted site's function needs only requests (api/requirements.txt).
 numpy>=1.26
-scipy>=1.11
-opencv-python-headless>=4.8
-pillow>=10
-soundfile>=0.12
-kokoro-onnx>=0.4
-sherpa-onnx>=1.10
-# optional: storyboard generation through the Anthropic API instead of the `claude` CLI
-# anthropic>=0.40
-# asset generation (storyvid.assets)
 requests>=2.31
-skia-python          # paperwing export (Canvas stand-in)
+skia-python          # the export: Paperwing's Canvas drawing, on Skia
+
+# tests (python -m pytest -q tests/)
+pytest
+pillow>=10           # tests/paperwing_fake.py draws the stand-in pictures a fake Gemini returns

@@ -12,7 +12,7 @@ needs the sign-in (`middleware.ts`), for the view or the studio password.
   web app (`python -m paperwing studio --projects <dirs>`). Runs are dispatched from a Claude Code session (the
   "Generate assets" workflow) until Paperwing's Generate buttons work here.
 
-The API is `api/studio.py`, `paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 8
+The API is `api/studio.py`, `paperwing/webapp/hosted.py` and `paperwing/webapp/github.py`. ARCHITECTURE.md section 4
 describes how it works.
 
 ## The live deployment

@@ -2,7 +2,7 @@
 
 Agreed with the owner in chat, December 2026: Google Cloud Storage, private, in the Google Cloud project
 "Paperwing Animation Production". **Switched on 2026-12-06**: the owner ran `scripts/setup_storage.sh`, and its
-settings are committed as `paperwing/store.json` (bucket `gen-lang-client-0687362599-paperwing`, us-east1). ARCHITECTURE.md section 8
+settings are committed as `paperwing/store.json` (bucket `gen-lang-client-0687362599-paperwing`, us-east1). ARCHITECTURE.md section 4
 describes what was built; this file keeps the reasons. "Status" at the end lists what is built, what differs from the
 plan below, and what is still to come.
 
@@ -187,7 +187,7 @@ generate in Standard, and much less once cold. They are a lab record and labelle
   change is kept in the film's draft until a Sync. The story's versions page draws the story as a tree: the film's
   versions on one line, the draft on top (Discard, Save Version, Continue Editing), and each experiment branching off
   the version (or the experiment) it started from, with Promote; "Continue from this version" on an older one. The
-  film the pipeline rendered is downloaded in the Screening Room. ARCHITECTURE.md section 8 ("Paperwing's own
+  film the pipeline rendered is downloaded in the Screening Room. ARCHITECTURE.md section 4 ("Paperwing's own
   screens: the site").
 
 **Still to come:** Paperwing's paid buttons on the site, saving their outputs to the bucket under each film's budget;

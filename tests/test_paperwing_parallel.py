@@ -501,7 +501,6 @@ def test_paperwing_parallel_is_a_whole_number_from_1_to_8(tmp_path, monkeypatch)
 
 def test_the_command_lines_take_parallel(tmp_path, monkeypatch):
     from paperwing import __main__ as cli
-    from storyvid import assets
     with pytest.raises(SystemExit):
         cli.main(["run", str(tmp_path), "--parallel", "9"])
     seen = []
@@ -511,15 +510,12 @@ def test_the_command_lines_take_parallel(tmp_path, monkeypatch):
     cli.main(["run", str(tmp_path / "proj")])
     cli.main(["run", str(tmp_path / "proj"), "--parallel", "4"])
     assert seen == [{"mode": "smart-complete"}, {"mode": "smart-complete", "parallel": 4}]
-    images = tmp_path / "images.json"
-    images.write_text(json.dumps({"model": "gemini-nano-banana-2.1", "image_size": "1K", "assets": [
-        {"id": "a", "prompt": "a hare"}]}))
-    with pytest.raises(assets.AssetError, match="Paperwing manifests"):
-        assets.run(str(images), str(tmp_path / "img"), dry_run=True, parallel=4)
     got = []
     monkeypatch.setattr(M, "run", lambda *a, **kw: got.append(kw.get("parallel")) or {})
     mf = tmp_path / "pw.json"
     mf.write_text(json.dumps({"kind": "paperwing", "pilot": "pilot-kuafu"}))
-    assets.main([str(mf), "--out", str(tmp_path / "pw"), "--dry-run", "--parallel", "3"])
-    assets.main([str(mf), "--out", str(tmp_path / "pw"), "--dry-run"])
+    cli.main(["make", str(mf), "--out", str(tmp_path / "pw"), "--dry-run", "--parallel", "3"])
+    cli.main(["make", str(mf), "--out", str(tmp_path / "pw"), "--dry-run"])
     assert got == [3, None]
+    with pytest.raises(SystemExit):
+        cli.main(["make", str(mf), "--parallel", "9"])

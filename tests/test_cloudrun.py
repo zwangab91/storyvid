@@ -113,7 +113,7 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
     exp = C.check_inputs({"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "experiments",
                           "EXPERIMENT": "red-try", "FROM": "films/pw_red_r3@4"})
     assert C.target_of(exp) == ("experiments", "red-try")
-    for bad in ({"MANIFEST": "hybrid/assets/x.json"}, {"MANIFEST": "paperwing/runs/../store.json"},
+    for bad in ({"MANIFEST": "elsewhere/x.json"}, {"MANIFEST": "paperwing/runs/../store.json"},
                 {"MANIFEST": "paperwing/runs/a.json", "AREA": "drafts"},
                 {"MANIFEST": "paperwing/runs/a.json", "EXPERIMENT": "x"},
                 {"MANIFEST": "paperwing/runs/a.json", "AREA": "experiments", "EXPERIMENT": "../x"},

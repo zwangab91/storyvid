@@ -5,13 +5,12 @@ what to do and what not to do. Owner: Paperwing Animation Studios (YouTube @Pape
 
 ## What this repo is now
 
-Two pipelines that turn a story into a narrated painted-paper picture-book film:
-
-- **`paperwing/` — the current one.** A Python port of Paperwing Studio
-  (zwangab91/paperwing-studio, pinned at `32bc637`): Gemini storyboard, One-Take TTS, per-character sheets, keyframes,
-  one Omni clip per beat, Lyria mood cues, Paperwing's Screening Room export. ARCHITECTURE.md section 8.
-- **`storyvid/` + `hybrid/` — the earlier procedural and hybrid pipeline** (rigged paper puppets, local TTS). Kept and
-  tested; not where new work goes unless asked.
+One pipeline that turns a public-domain story into a narrated painted-paper picture-book film: **`paperwing/`**, a
+Python port of Paperwing Studio (zwangab91/paperwing-studio, pinned at `32bc637`). It covers the Gemini storyboard,
+One-Take TTS, per-character sheets, keyframes, one Omni clip per beat, Lyria mood cues and Paperwing's Screening Room
+export (ARCHITECTURE.md section 4). Runs happen on Cloud Run, films live in a private Google Cloud Storage bucket, and
+the owner works on them on the hosted site. (The earlier procedural puppet pipeline, `storyvid/` and `hybrid/`, was
+removed on 2026-12-08; it is in the git history.)
 
 ## Commands
 
@@ -102,8 +101,7 @@ marked failed after saving everything: export locally with the command above.
 - skia-python: keep `FontArguments.VariationPosition` coordinates referenced until `makeClone` returns, or the font
   silently stays at its default weight (`canvas.FontBook` checks this).
 - libvpx-vp9 with only `-b:v` overshoots ~7× on full films; the export passes `-qmin 4 -qmax 56`.
-- GitHub rejects files over 100 MB; the workflow's save step drops them with a warning so paid media still lands.
-- Skia on GitHub runners needs `libegl1 libgl1 libfontconfig1` (installed by the workflow).
+- Skia on a bare Linux image needs `libegl1 libgl1 libfontconfig1` (cloudrun/Dockerfile installs them).
 - A pilot manifest without `"mode": "fresh-rebuild"` keeps the pilot's own five-beat storyboard (old prompts, Kuafu in
   only three beats). Paperwing's current films come from a fresh rebuild (the Director re-run on the manuscript with
   search grounding); use the `*_r3` manifests, which do that, to match them.
