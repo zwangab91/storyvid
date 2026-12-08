@@ -98,9 +98,9 @@ make_sa "$DEPLOY_SA_NAME" "$DEPLOY_SA" "Paperwing deploys (GitHub Actions)"
 
 say "What a run can do ($RUN_SA): the bucket as the storage account has it, the Gemini key, read Cloud Run"
 gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$RUN_SA" \
-  --role=roles/storage.objectViewer >/dev/null
+  --role=roles/storage.objectViewer --condition=None >/dev/null
 gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$RUN_SA" \
-  --role=roles/storage.objectCreator >/dev/null
+  --role=roles/storage.objectCreator --condition=None >/dev/null
 gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAccount:$RUN_SA" \
   --role=roles/storage.objectUser \
   --condition="expression=resource.name.startsWith('projects/_/buckets/$BUCKET/objects/renders/'),title=renders-only,description=Replace the latest film render" \
