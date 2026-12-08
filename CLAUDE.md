@@ -40,17 +40,17 @@ scripts/sync_paperwing_ui.sh <paperwing-studio checkout> <commit>   # re-copy Pa
 ```
 
 Paid generation runs only on the Cloud Run job (docs/CLOUD_RUN.md), never from the sandbox (it cannot reach Gemini;
-the key is the repo secret `GEMINI_API_KEY`, which the deploy copies into Secret Manager). The Films workflow starts a
-run and ends at once; it first deploys the run's ref to the job when the job runs other pipeline code. `dry_run`
+the key is the repo secret `GEMINI_API_KEY`, which the deploy copies into Secret Manager). The Cloud Run workflow starts
+a run and ends at once; it first deploys the run's ref to the job when the job runs other pipeline code. `dry_run`
 defaults to true (the plan and estimate only):
 
 ```bash
-gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f dry_run=false   # a film
-gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f dry_run=false   # a film
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<name>-<what changed> -f note="<what changed and why>" -f dry_run=false   # an iteration
-gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f from=new -f dry_run=false
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f from=new -f dry_run=false
                                                  # a film with nothing in the bucket yet
-gh workflow run films.yml --ref <branch> -f task=deploy                 # deploy only
+gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # deploy only
 ```
 
 Follow a run in the studio, or with `python -m paperwing.cloudrun status|logs <execution>` where Google credentials

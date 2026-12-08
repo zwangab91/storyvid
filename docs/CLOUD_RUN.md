@@ -3,8 +3,8 @@
 Paperwing films are made by a **Cloud Run job**, `paperwing-run`, in the "Paperwing Animation Production" project
 (us-east1, beside the bucket). It is the only place paid runs happen: a run starts in about 10 seconds, the studio can
 start one with its own Google identity, and the job's machine is sized for the export (4 vCPU, 8 GiB: a 65-second film
-exports in about 2 minutes). GitHub Actions builds and deploys the job and starts runs (the Films workflow); the films
-themselves never touch GitHub.
+exports in about 2 minutes). GitHub Actions builds and deploys the job and starts runs (`.github/workflows/cloud-run.yml`); the
+films themselves never touch GitHub.
 
 ## What a run does
 
@@ -12,7 +12,7 @@ themselves never touch GitHub.
 
 1. **Load.** An unfinished checkpoint of the same film (a run that died before its save) first, so nothing paid is
    paid for again; else the film's latest version; else, for an experiment, the version it starts from. A film with
-   no version in the bucket is refused unless the run says `NEW=true` (`from=new` in the Films workflow), so a typo
+   no version in the bucket is refused unless the run says `NEW=true` (`from=new` in the workflow), so a typo
    in a manifest's name does not pay for a whole film.
 2. **Run** `python -m paperwing make <manifest>` (budget, time limit, export, dubs), while `store.watch` uploads each
    paid file as it lands and keeps the run's checkpoint.
@@ -31,12 +31,12 @@ Manager) are the job's own; a run cannot change them, and the image's entrypoint
 ## Starting and following runs
 
 ```bash
-# from a Claude session or anywhere with GitHub access: the Films workflow (deploys the ref first if the job runs
+# from a Claude session or anywhere with GitHub access: the workflow (deploys the ref first if the job runs
 # other pipeline code), starts the run and ends at once; dry_run defaults to true (the estimate only)
-gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/pw_red_r3.json -f dry_run=false
-gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/pw_red_r3.json \
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_red_r3.json -f dry_run=false
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_red_r3.json \
   -f area=experiments -f experiment=red-warm-light -f note="warmer key light" -f dry_run=false
-gh workflow run films.yml --ref <branch> -f task=deploy     # deploy only
+gh workflow run cloud-run.yml --ref <branch> -f task=deploy     # deploy only
 # with Google credentials (Cloud Shell: PAPERWING_GCS_TOKEN=$(gcloud auth print-access-token))
 python -m paperwing.cloudrun start paperwing/runs/pw_red_r3.json [--area experiments --experiment ID --from REF \
   --note TEXT --stages "videos" --dry-run --new]
@@ -58,7 +58,7 @@ copies the repository secret `GEMINI_API_KEY` into Secret Manager when it change
 fingerprint of the key as a label to tell), and points the job at the new image with these settings: 1 task, no
 retries (re-running the same inputs is the retry, and pays for nothing twice), 3-hour task timeout (the manifest's
 `minutes` stops a run long before), 4 vCPU, 8 GiB (Cloud Run has no disk; the film's files, a few hundred MB, live in
-memory). It runs on every push to `main` that changes the pipeline, and from the Films workflow: before a run whenever
+memory). It runs on every push to `main` that changes the pipeline, and before a run of the same workflow whenever
 the job's commit and the run's ref differ in the files the image is built from (`python -m paperwing.cloudrun
 needs-deploy`), and on its own with `task=deploy`. The job is labelled with the commit it runs, and `cloudrun start`
 prints it.

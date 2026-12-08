@@ -13,8 +13,8 @@ roles/logging.viewer to follow runs. Standard library plus `requests`, so the Ve
     python -m paperwing.cloudrun start paperwing/runs/pw_tortoise_r3.json [--area experiments --experiment ID
                                        --from films/ID@N|new|new:films/ID --note TEXT --stages "videos" --dry-run
                                        --new] [--check]
-    python -m paperwing.cloudrun dispatch [--check]   the Films workflow: the run its inputs (environment) describe
-    python -m paperwing.cloudrun needs-deploy     does the job run this checkout's pipeline? (the Films workflow)
+    python -m paperwing.cloudrun dispatch [--check]   the run the workflow's inputs (environment) describe
+    python -m paperwing.cloudrun needs-deploy     does the job run this checkout's pipeline? (deploy before a run)
     python -m paperwing.cloudrun list | status EXECUTION | logs EXECUTION | wait EXECUTION | cancel EXECUTION
 """
 from __future__ import annotations
@@ -95,7 +95,7 @@ def check_inputs(env: dict) -> dict:
 
 
 def workflow_inputs(env: dict) -> dict:
-    """The Films workflow's inputs (.github/workflows/films.yml passes them as MANIFEST, DRY_RUN, AREA, EXPERIMENT,
+    """The Cloud Run workflow's inputs (.github/workflows/cloud-run.yml passes them as MANIFEST, DRY_RUN, AREA, EXPERIMENT,
     FROM, NOTE, STAGES) as a run's inputs: from=new on a film means the film has nothing saved yet (NEW)."""
     area = (env.get("AREA") or "films").strip()
     frm = (env.get("FROM") or "").strip()
@@ -303,7 +303,7 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
                                                       "and that is intended: start it from scratch")
     s.add_argument("--check", action="store_true", help="check the inputs and say where the run would save; start "
                                                         "nothing (needs no Google sign-in)")
-    s = sub.add_parser("dispatch", help="the Films workflow: start the run its inputs (environment variables) describe")
+    s = sub.add_parser("dispatch", help="the Cloud Run workflow: start the run its inputs (environment variables) describe")
     s.add_argument("--check", action="store_true", help="check them and say where the run would save; start nothing")
     s = sub.add_parser("needs-deploy", help="exit 0 and print whether the job runs other code than this checkout "
                                             "(writes deploy=true|false to GITHUB_OUTPUT)")

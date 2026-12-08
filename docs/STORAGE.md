@@ -159,8 +159,8 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - `paperwing/gcs.py` (the bucket over Cloud Storage's JSON API, keyless credentials, signed links) and
   `paperwing/store.py` (versions, `pull`, `push`, `watch`, `restore`, `mark`, promote and copy;
   `python -m paperwing.store --help`).
-- Every run is an execution of the Cloud Run job (docs/CLOUD_RUN.md, `paperwing/job.py`), started by the Films
-  workflow (`.github/workflows/films.yml`): it loads the film's latest version first (or the checkpoint of a run that
+- Every run is an execution of the Cloud Run job (docs/CLOUD_RUN.md, `paperwing/job.py`), started by the Cloud Run
+  workflow (`.github/workflows/cloud-run.yml`): it loads the film's latest version first (or the checkpoint of a run that
   died before saving), saves each paid file as it lands (`store watch`) and the run as one version at its end (`store
   push`, also when the run fails or is cancelled). `area: experiments` runs an iteration. Nothing reads or writes
   `generated-assets` any more; the four r3 films were copied from it into the bucket on 2026-12-06.

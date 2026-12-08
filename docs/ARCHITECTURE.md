@@ -929,8 +929,8 @@ ever adds objects.
 - Tests: `tests/test_webapp_bucket.py` (takes, reviews, retakes, Golden Master, library, run kinds),
   `tests/test_paperwing_locales.py` (a pictures-then-clips manifest run), `tests/test_paperwing.py`.
 
-**Running it.** Paid stages run only on Cloud Run (the sandbox cannot reach Gemini): the Films workflow
-(`.github/workflows/films.yml`) starts the Cloud Run job below with a manifest from `paperwing/runs/`; on any machine,
+**Running it.** Paid stages run only on Cloud Run (the sandbox cannot reach Gemini): the Cloud Run
+workflow (`.github/workflows/cloud-run.yml`) starts the Cloud Run job below with a manifest from `paperwing/runs/`; on any machine,
 `python -m paperwing make <manifest> --out <dir> --dry-run` prints the plan and the estimate. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
 run of a manifest without either, or with one that is not a number above 0, is refused before any call
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
@@ -949,14 +949,14 @@ then `python -m paperwing make` exits 1 and the execution is marked failed.
 **Cloud Run (`docs/CLOUD_RUN.md`).** Every paid run is an execution of the Cloud Run job `paperwing-run`, in the
 bucket's project. `paperwing/job.py` is one program: load (checkpoint, else latest version, else an experiment's
 start); run `python -m paperwing make` with `store.watch` beside it; save one version, then the preview copy. A film
-with no version in the bucket is refused unless the run says `NEW=true` (`from=new` in the Films workflow), and a run
+with no version in the bucket is refused unless the run says `NEW=true` (`from=new` in the workflow), and a run
 is refused while another execution is making the same film.
 `paperwing/cloudrun.py` checks a run's inputs (the workflow's own checks), starts executions with them as
 environment overrides through the Cloud Run Admin API, lists them in the studio's run shape (`id` `cr-<execution>`,
 status, target film), and reads their logs from Cloud Logging; its CLI is `python -m paperwing.cloudrun`. The image
 (`cloudrun/Dockerfile`, fonts baked in, entrypoint fixed) is built, checked and deployed by
-`.github/workflows/cloud-run.yml` (every push to `main` that changes the pipeline, and `films.yml task=deploy`), which
-also copies `GEMINI_API_KEY` into Secret Manager and labels the job with the commit it runs. `films.yml` starts a run
+`.github/workflows/cloud-run.yml` (every push to `main` that changes the pipeline, and `task=deploy`), which also
+copies `GEMINI_API_KEY` into Secret Manager and labels the job with the commit it runs. The same workflow starts a run
 from GitHub (how a Claude session starts one): it checks the inputs (`cloudrun dispatch --check`), compares the
 job's commit with the run's ref over the files the image is built from (`cloudrun needs-deploy`: `paperwing/` and
 `cloudrun/`, without the site, the screens and the parity check) and deploys first when they differ, then starts the
@@ -1012,7 +1012,7 @@ storyvid/
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
 ├── tests/              # pytest; test_paperwing*.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
 │                       # test_webapp_hosted.py runs the hosted app against a fake GitHub
-├── .github/workflows/  # films.yml: start a film run on Cloud Run; cloud-run.yml: build and deploy the Cloud Run job
+├── .github/workflows/  # cloud-run.yml: start a film run on Cloud Run; build and deploy the job
 ├── scripts/            # fetch_models.py; build_site.sh (the Vercel build); sync_paperwing_ui.sh (copy upstream screens);
 │                       # setup_storage.sh (one-time Google Cloud setup of the bucket);
 │                       # setup_cloud_run.sh (one-time setup of the Cloud Run job)
