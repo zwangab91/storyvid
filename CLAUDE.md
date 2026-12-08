@@ -49,6 +49,8 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f from=new -f dry_run=false
                                                  # a film with nothing in the bucket yet
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # deploy only
+gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..."   # record a verdict
+gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=pw_<name>   # only when the owner says so
 ```
 
 Follow a run at the Cloud console link the workflow's start step prints, or with
@@ -87,7 +89,7 @@ marked failed after saving everything: export locally with the command above.
   `-f from=new:films/<id>`: from scratch, but still drawn as a branch of that film (plain `from=new` shows nowhere). Promotion replaces the film with one experiment (no merge), so to combine two
   directions, run a new experiment from the better one with the other's change. A run makes one version, at its end. Unsaved changes on the site (the film's draft, shown by
   `store history`) are not in any version, so no run sees them: if a film has one, tell the owner before iterating.
-  Record a verdict with `store mark` (the versions page shows it). Promote one into `films/` only when
+  Record a verdict (`-f task=mark` above, or `store mark`; the versions page shows it). Promote one into `films/` only when
   the owner says so ("promote it if it passes" counts). Never delete anything from the bucket.
 - **Stories must be free to use.** Public-domain tales only (Aesop, Grimm, Andersen, Perrault, Kipling's *Just So
   Stories*, Chinese myths), from translations published before 1931 or retold in our own words. No modern characters

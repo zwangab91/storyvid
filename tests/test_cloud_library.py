@@ -110,9 +110,15 @@ def test_a_golden_master_refuses_sync_restore_and_promote_until_unlocked(studio,
     code, err = js("POST", "/api/projects/exp~tortoise-try/promote", {"film": KEY})
     assert code == 409 and "Golden Master" in err["error"]
     assert bucket["st"].latest_number("films", KEY) == 1
+    from paperwing import store as S  # the CLI (and the workflow's promote task) asks the same lock
+    assert S.main(["promote", "experiments/tortoise-try", f"films/{KEY}", "--by", "test"], store=bucket["st"]) == 2
+    assert S.main(["restore", f"films/{KEY}@1", "--by", "test"], store=bucket["st"]) == 2
+    assert bucket["st"].latest_number("films", KEY) == 1
     js("POST", "/api/ui/lock", {"key": KEY, "locked": False})
     code, out = js("POST", "/api/ui/sync", {"key": KEY, "folder": KEY, "draftGen": saved["draftGen"]})
     assert code == 200 and out["version"] == 2, out
+    assert S.main(["promote", "experiments/tortoise-try", f"films/{KEY}", "--by", "test"], store=bucket["st"]) == 0
+    assert bucket["st"].latest_number("films", KEY) == 3
 
 
 def test_a_golden_master_refuses_every_save_and_fails_closed_when_its_lock_cannot_be_read(studio, bucket,

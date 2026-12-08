@@ -468,8 +468,9 @@ them.
     (`POST /api/ui/lock`, kept in `renders/locks/films/<film>.json`): every version the studio would save into the
     film answers 409 until it is unlocked. The store asks the lock itself (`Store.guard`, set by the site to
     `cloud_library.lock_guard`), so Sync, Save Version, Restore, Promote and a take put back are all refused; if the lock
-    cannot be read the save is refused too (503, nothing saved) and Browse shows the film as locked. Pipeline runs save
-    with their own store and still save versions; **Load** (`POST /api/ui/load`): the story opens as that film.
+    cannot be read the save is refused too (503, nothing saved) and Browse shows the film as locked. The CLI's
+    promote, copy and restore ask it too (`store.respecting_lock`); pipeline runs save with their own store and still
+    save versions; **Load** (`POST /api/ui/load`): the story opens as that film.
   - **Sign-in** (`overrides/googleAuth.ts`): signed in with the studio password, the panel and Library show as
     connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
     the password page.
@@ -573,7 +574,9 @@ copies `GEMINI_API_KEY` into Secret Manager and labels the job with the commit i
 from GitHub (how a Claude session starts one): it checks the inputs (`cloudrun dispatch --check`), compares the
 job's commit with the run's ref over the files the image is built from (`cloudrun needs-deploy`: `paperwing/` and
 `cloudrun/`, without the site, the screens and the parity check) and deploys first when they differ, then starts the
-execution and ends. `scripts/setup_cloud_run.sh` is the owner's one-time setup: service accounts `paperwing-run` (the
+execution and ends. Its `promote` and `mark` tasks run `python -m paperwing.store promote|mark` as the storage
+account, so a Claude Code session can promote an experiment (when the owner says so) or record its verdict without
+Google credentials. `scripts/setup_cloud_run.sh` is the owner's one-time setup: service accounts `paperwing-run` (the
 job: bucket roles, the key) and `paperwing-deploy` (GitHub Actions only), and for `paperwing-store` (the storage
 account GitHub Actions and the site act as) the right to start this job with overrides and to read Cloud Run and its
 logs. The site only reads: it lists executions to hold a save while a run of the film is going (above). Tests:

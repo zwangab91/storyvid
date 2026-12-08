@@ -18,14 +18,10 @@ describes how it works.
 - **URL:** https://paperwing-studio.vercel.app/
 - **Vercel project:** `paperwing-studio` in the ZTW team, linked to `zwangab91/storyvid`. A push to the production
   branch deploys it.
-- **Production branch:** `claude/stoic-cerf-qloxr6`, set in Settings → Git, because this code is not on `main` yet.
-  After the owner merges into `main`, set the production branch back to `main`.
+- **Production branch:** `main` (Settings → Git).
 - **Set:** `STUDIO_SESSION_SECRET` (random, type Secret), and by the owner `STUDIO_PASSWORD`, `STUDIO_VIEW_PASSWORD`
   and `STUDIO_READ_TOKEN` (random, type Secret; the read token is also a network secret of the `storyvid` Claude Code
   environment). The studio password signs in too.
-- **No longer read** (left from when films lived on the `generated-assets` branch and runs were GitHub Actions jobs):
-  `GITHUB_TOKEN`, `STUDIO_STORE`, `STUDIO_RUNNER`, `STUDIO_ASSETS_BRANCH`, `STUDIO_WORKFLOW_REF`. Removing them
-  changes nothing.
 - **What expires:** the Vercel API token Claude Code sessions use for settings and redeploys (network secret for
   `api.vercel.com`, named "storyvid", expires 2026-12-11; pushes still deploy without it, so renew it only when a
   setting must change). The passwords, the session secret and `STUDIO_READ_TOKEN` never expire; Google Cloud access

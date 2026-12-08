@@ -37,6 +37,8 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_red_r
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_red_r3.json \
   -f area=experiments -f experiment=red-warm-light -f note="warmer key light" -f dry_run=false
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy     # deploy only
+gh workflow run cloud-run.yml -f task=mark -f experiment=red-warm-light -f verdict=pass -f note="..."
+gh workflow run cloud-run.yml -f task=promote -f experiment=red-warm-light -f film=pw_red_r3
 # with Google credentials (Cloud Shell: PAPERWING_GCS_TOKEN=$(gcloud auth print-access-token))
 python -m paperwing.cloudrun start paperwing/runs/pw_red_r3.json [--area experiments --experiment ID --from REF \
   --note TEXT --stages "videos" --dry-run --new]
@@ -48,6 +50,11 @@ python -m paperwing.cloudrun list | status <execution> | logs <execution> | wait
 start step prints the execution's link in the Cloud console. A run's progress is also visible in the bucket as it goes
 (the checkpoint), and every version it saves names the execution (`by`, with a link to it in the Cloud console) and
 the commit it ran. While a run of a film is going, the site holds any save to that film (docs/VERCEL.md).
+
+The same workflow records an experiment's verdict and note (`task=mark`) and promotes an experiment into its film
+(`task=promote`, only when the owner says so; refused while the film is locked as Golden Master on the site), with
+`python -m paperwing.store` signed in as the storage account, so a Claude Code session needs no Google credentials or
+site password for either.
 
 ## Deploying
 

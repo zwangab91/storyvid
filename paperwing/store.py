@@ -1192,6 +1192,13 @@ def guarded(st: Store, guard) -> Store:
     return g
 
 
+def respecting_lock(st: Store) -> Store:
+    """`st` asking the Golden Master lock (the Library's Lock on the site) before it saves into an official film, as the
+    site's own saves do: the CLI's promote, copy and restore. Pipeline runs save without it."""
+    from .webapp.cloud_library import lock_guard  # the lock lives with the Library that sets it
+    return guarded(st, lock_guard(st))
+
+
 class _StudioLinks:
     """The `bucket` of a StudioReader: objects are read through the signed links the studio gave with the record."""
 
@@ -1408,6 +1415,7 @@ def main(argv=None, store: Store | None = None) -> int:
             da, df, _ = parse_ref(a.dst)
             if a.cmd == "promote" and da != "films":
                 raise StoreError(400, "promote makes a version of an official film: give films/<id>")
+            st = respecting_lock(st)
             if a.cmd == "promote" and sa == "experiments":
                 n = st.promote(sf, df, by, sv)
             else:
@@ -1417,7 +1425,7 @@ def main(argv=None, store: Store | None = None) -> int:
             area, film, v = parse_ref(a.ref)
             if not v:
                 raise StoreError(400, "say which version: films/<id>@N")
-            print(ref_text(area, film, st.restore(area, film, v, by)))
+            print(ref_text(area, film, respecting_lock(st).restore(area, film, v, by)))
         elif a.cmd == "previews":
             from . import previews
             failed = []

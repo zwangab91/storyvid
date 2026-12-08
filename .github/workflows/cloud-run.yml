@@ -3,6 +3,9 @@
 #   gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/<film>.json                  # the estimate
 #   gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/<film>.json -f dry_run=false # the run
 #   gh workflow run cloud-run.yml --ref <branch> -f task=deploy                                         # deploy only
+#   gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=<film id>   # the experiment becomes the
+#                                                                      # film's next version (only when the owner says)
+#   gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..."   # record a verdict
 #
 # A run first checks its inputs and whether the job runs this ref's pipeline (python -m paperwing.cloudrun
 # needs-deploy: the files the image is built from), deploys this ref if not, then starts the job with the run's inputs
@@ -14,9 +17,15 @@
 # (scripts/setup_cloud_run.sh), builds cloudrun/Dockerfile, pushes the image to Artifact Registry, copies the
 # repository secret GEMINI_API_KEY into Secret Manager when it changed, and points the job paperwing-run at the new
 # image, labelled with its commit. Until setup_cloud_run.sh has run it stops after the build, with a notice.
+#
+# promote and mark change the bucket with python -m paperwing.store, signed in keylessly as the storage account (the
+# same as a run's start): a promotion is refused while the film is locked as Golden Master on the site. Nothing is
+# ever deleted.
 name: Cloud Run
 run-name: >-
   ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'Deploy the pipeline to Cloud Run' ||
+  inputs.task == 'promote' && format('Promote experiment {0} into {1}', inputs.experiment, inputs.film) ||
+  inputs.task == 'mark' && format('Verdict on experiment {0}: {1}', inputs.experiment, inputs.verdict || 'note') ||
   format('Run {0}{1}{2}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '') }}
 
@@ -33,9 +42,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only"
+        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note"
         type: choice
-        options: [run, deploy]
+        options: [run, deploy, promote, mark]
         default: run
       manifest:
         description: "A Paperwing manifest in paperwing/runs/"
@@ -57,6 +66,14 @@ on:
         default: ""
       note:
         description: "What this experiment changes (prompts, code); shown on its film's versions page"
+        default: ""
+      film:
+        description: "promote: the film the experiment becomes the next version of, e.g. pw_red_r3"
+        default: ""
+      verdict:
+        description: "mark: the experiment's verdict"
+        type: choice
+        options: ["", pass, unsure, fail]
         default: ""
       stages:
         description: "Only these Auto Produce stages, e.g. 'storyboard voices sheets keyframes music' or 'videos' (empty: all, as Paperwing)"
@@ -94,6 +111,7 @@ jobs:
         run: python -m paperwing.cloudrun dispatch --check
       - name: Does the job run this ref's pipeline?
         id: code
+        shell: bash  # -o pipefail: a failure before the tee fails the step
         run: python -m paperwing.cloudrun needs-deploy | tee -a "$GITHUB_STEP_SUMMARY"
 
   deploy:
@@ -232,6 +250,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Start the run on Cloud Run
+        shell: bash  # -o pipefail
         run: |
           python -m paperwing.cloudrun dispatch | tee started.txt
           {
@@ -239,3 +258,37 @@ jobs:
             echo '```'; cat started.txt; echo '```'
             echo "Follow it at the link above, or with \`python -m paperwing.cloudrun status|logs <execution>\`."
           } >> "$GITHUB_STEP_SUMMARY"
+
+  store:
+    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.task == 'promote' || inputs.task == 'mark') }}
+    concurrency:
+      group: store-${{ inputs.film || inputs.experiment }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TASK: ${{ inputs.task }}
+      FILM: ${{ inputs.film }}
+      VERDICT: ${{ inputs.verdict }}
+      BY: ${{ github.actor }} via GitHub Actions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Promote the experiment, or record its verdict
+        shell: bash  # -o pipefail
+        run: |
+          [ -n "$EXPERIMENT" ] || { echo "::error::say which experiment (-f experiment=<id>)"; exit 1; }
+          if [ "$TASK" = promote ]; then
+            [ -n "$FILM" ] || { echo "::error::say which film it becomes the next version of (-f film=<id>)"; exit 1; }
+            python -m paperwing.store promote "experiments/$EXPERIMENT" "films/$FILM" --by "$BY" | tee out.txt
+          else
+            [ -n "$VERDICT$NOTE" ] || { echo "::error::give a verdict, a note or both"; exit 1; }
+            args=()
+            [ -n "$VERDICT" ] && args+=(--verdict "$VERDICT")
+            [ -n "$NOTE" ] && args+=(--note "$NOTE")
+            python -m paperwing.store mark "experiments/$EXPERIMENT" "${args[@]}" --by "$BY" | tee out.txt
+          fi
+          { echo "### $TASK"; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
