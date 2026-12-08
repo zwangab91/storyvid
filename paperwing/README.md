@@ -59,11 +59,13 @@ a custom story: `"archive": "aistudio/kuafu"` (AI Studio's own 夸父, committed
 Kuā Fù); a re-run then records the narration again, as Paperwing's "Complete Missing Steps" does after the guide
 changes, and keeps the pictures and clips.
 
-`review.py` is an automatic review of a finished film, not part of Paperwing: free frame checks (the character sheet
-flashing in, cuts, a clip that does not open on its keyframe) and, unless `--free`, a Gemini judge per clip (identity,
-extra characters, props changing hands, anatomy, motion) plus, for a Chinese film, how the names were read. It writes
-`review.json`; `python -m paperwing review <dir> [--free] [--beats "3 5"] [--budget 1]`, a manifest's `"review": true`
-(or `"free"`), or the workflow's `review` input (`only` reviews a saved film as it is). ARCHITECTURE.md section 4.
+`review.py` is an automatic review of a finished film, not part of Paperwing. It scores the owner's evaluation
+dimensions 1-5 (identity, correctness, coherence, style, engaging, duration, aesthetics, music, narration, story, plus
+age-fit and technical) from free checks (the character sheet flashing into a clip, cuts, a clip that does not open on
+its keyframe, the film's length, loudness, silences, frozen pictures) and, unless `--free`, Gemini judges of each clip,
+the narration's readings, the story and the whole film. It writes `review.json`;
+`python -m paperwing review <dir> [--free] [--beats "3 5"] [--budget 1]`, a manifest's `"review": true` (or `"free"`),
+or the workflow's `review` input (`only` reviews a saved film as it is). ARCHITECTURE.md section 4.
 
 Auto Produce has Paperwing's two modes: `"smart-complete"` (default; keeps what is done and a pilot's own storyboard)
 and `"fresh-rebuild"` (re-runs the Director on the manuscript, even for a pilot, and remakes everything). Give a

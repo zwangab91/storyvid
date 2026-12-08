@@ -214,40 +214,70 @@ reads 夸父 as either kuā fù (right) or the literary kuā fǔ, a draw: AI Stu
 `pw_kuafu_aistudio_prompts_guide.json` carry the hint `夸父 (Kuā Fù — 父 is fourth tone fù as in 父亲 / not fǔ)`.
 
 **Automatic review** (`paperwing/review.py`; not part of Paperwing, opt-in, and it changes no Paperwing request). It
-reads a finished project folder and writes `review.json` beside `project.json`; the film itself is not touched.
-- Free checks (ffmpeg and numpy, no calls), per beat with a clip: *jumps*, frames whose grey difference from the frame
-  before is over 12 levels and 8× the clip's median change, told apart as the character sheet itself (the frame looks
-  more like a tagged character's sheet than like the frame before it), a flash (the picture comes back within 0.5 s;
-  the way back is part of the same finding) or a hard cut; the *opening*, the correlation of the first frame's grey
-  picture with the keyframe's (0.92–1.00 measured on clips that open on their keyframe, colour shifts included; 0.51
-  on one that opens on a bust; under 0.8 is a finding); and the *hold*, a clip shorter than the film shows it.
-- The judge (`REVIEW_MODEL`, the storyboard's model): one call per clip with the clip as video (`videoMetadata.fps`
-  4), its keyframe, the tagged characters' sheets (marked as references that must never appear) and descriptions, and
-  the beat's prompts. It reports identity drift, extra or duplicated characters, the sheet in the picture, props that
-  change hands without a handover (it is asked which of the character's own hands holds each prop, told apart by
-  asymmetric accessories), anatomy, cuts, motion against the scene's motion prompt, and whether the clip opens on its
-  keyframe, each with a time and a severity. A Chinese film gets one more call: the One-Take audio of each beat that
-  says a Chinese cast name or a term of the pronunciation guide (`terms_of`), asked how each was read (pinyin with
-  tones as heard, and as it should be; third-tone sandhi counts as right).
-- Every finding carries its clip time and whether the film shows that moment (`visible_seconds`: the beat's length in
-  the export plus the dissolve into the next beat, during which the clip keeps playing). A beat needs a retake when a
-  major finding falls in what the film shows; `summary` is one line for the versions page ("5/6 clips ok: b3 1.8s the
-  staff jumps to the other hand; narration: 夸父 read kuā fǔ (should be kuā fù) in b1, b2").
-- Where it runs: a manifest's `"review"` (`true`: free checks and the judge after the run; `"free"`: the free checks
+reads a finished project folder and writes `review.json` beside `project.json`; the film itself is not touched. It
+scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`dimensions`, `DIMENSIONS`):
+
+| Dimension | Evidence |
+|---|---|
+| identity | film judge (every character the same in every beat, against the sheets); capped at 3 (one beat) or 2 (more) by clips whose judge or frame checks find drift, an extra copy or the sheet in the picture |
+| correctness | the lowest of: pronunciation (narration judge), faithfulness to the source and the tale (story judge), picture matching the words (film judge); capped by garbled text in the picture (clip judge) |
+| coherence | film judge (continuity of props, setting and positions between beats, no action cut mid-motion, an ending); capped by a picture standing still ≥ 3 s (frame checks) |
+| style | film judge, against the intended look: a hand-painted tissue-paper collage picture book in the manner of Eric Carle, and the project's `styleProfile` |
+| engaging | film judge (hook in the first 15 s, pacing, variety, arc, payoff) |
+| duration | the rendered film's length against `TARGET_MINUTES` (5-10): 5 inside, falling in proportion outside |
+| aesthetics | film judge (composition, colour, light); capped by broken anatomy in a clip |
+| music | film judge (fits each mood, changes smoothly, sits under the narration) |
+| narration | film judge (pace, warmth, clarity, emotion, sync) with the narration judge's note on the delivery |
+| story | the lower of the story judge's plot and language scores |
+| age-fit | story judge (content and vocabulary for ages 3-8); capped by frightening pictures (film judge) |
+| technical | frame and sound checks of the rendered film: loudness, true peak, silences, black pictures |
+
+- Free checks (ffmpeg and numpy, no calls). Per beat with a clip: *jumps*, frames whose grey difference from the
+  frame before is over 12 levels and 8× the clip's median change, told apart as the character sheet itself (the frame
+  looks more like a tagged character's sheet than like the frame before it), a flash (the picture comes back within
+  0.5 s; the way back is part of the same finding) or a hard cut; the *opening*, the correlation of the first frame's
+  grey picture with the keyframe's (0.92–1.00 measured on clips that open on their keyframe, colour shifts included;
+  0.51 on one that opens on a bust; under 0.8 is a finding); and the *hold*, a clip shorter than the film shows it.
+  For the whole rendered film (`<slug>.mp4`, `film_checks`): its length; integrated loudness and true peak (EBU R128;
+  outside -18 to -11 LUFS or a peak over -1 dBFS is a finding: YouTube plays films at -14); and silences ≥ 1.5 s,
+  pictures standing still ≥ 1.5 s and black pictures inside the story (the title and end cards are still by design),
+  each placed in its beat (`timeline`, `beat_at`: the title card, then each beat's export length).
+- The judges (`REVIEW_MODEL`, the storyboard's model), each one call: per clip, the clip as video
+  (`videoMetadata.fps` 4) with its keyframe, the tagged characters' sheets (marked as references that must never
+  appear) and descriptions, and the beat's prompts, for identity drift, extra or duplicated characters, the sheet in
+  the picture, props that change hands without a handover (which of the character's own hands holds each prop, told
+  apart by asymmetric accessories), anatomy, cuts, motion against the motion prompt, garbled text, and the opening;
+  the narration, every beat's take, for the readings of the cast's Chinese names, the pronunciation guide's terms and
+  every other name, place, classical or rare word and polyphonic character it finds (柘木 zhè mù, say, which no guide
+  lists), pinyin with tones as heard and as it should be (third-tone sandhi counts as right), with a pronunciation
+  score and a note on the delivery; the story (text only: source, cast, narration and translation) for plot,
+  faithfulness, age-fit and language; and the whole film (`film_proxy`: 1 frame a second with its sound, about
+  1.5 MB a minute, sent inline under 20 MB) with the sheets, the intended look and each beat's place and words,
+  scored on `FILM_SCORES` with timed issues.
+- Every clip finding carries its clip time and whether the film shows that moment (`visible_seconds`: the beat's
+  length in the export plus the dissolve into the next beat, during which the clip keeps playing). A beat needs a
+  retake when a major finding falls in what the film shows; `summary` is one line for the versions page ("5/6 clips
+  ok; 1.0 min (target 5-10): b3 1.8s the staff jumps to the other hand; narration: 夸父 read kuā fǔ (should be kuā fù)
+  in b1, b2"), and `scores` the dimensions compactly ("identity=4,correctness=2,...").
+- Where it runs: a manifest's `"review"` (`true`: free checks and the judges after the run; `"free"`: the free checks
   only) or `PAPERWING_REVIEW` (the workflow's `review` input: `on`, `free`, `only`, `off`) when a run's film is done
   and nothing stopped it; `only` reviews the film as it is (the experiment's or film's latest version) and runs nothing
-  else, within the manifest's budget and minutes (estimate: ~$0.07 a clip, ~$0.03 for the narration). Locally:
-  `python -m paperwing review <dir> [--free] [--beats "3 5"] [--budget 1]` (exits 1 when a beat needs a retake). A
-  budget or time stop ends the judge's part and keeps what was checked.
+  else, within the manifest's budget and minutes. Estimate (`estimate_usd`, `planned_usd`): ~$0.07 a clip, ~$0.03
+  for the narration, ~$0.03 for the story, ~$0.03 + $0.04 a minute for the film (a 1-minute, 6-beat film: ~$0.55).
+  Locally: `python -m paperwing review <dir> [--free] [--beats "3 5"] [--budget 1]` (exits 1 when a beat needs a
+  retake; `--beats` checks only those clips). A budget or time stop ends the judging and keeps what was checked.
 - Storage and the site: `review.json` is a text record of the version (`store.RECORDS`), so a version's "what" says
-  "automatic check", and the version's metadata carries `check`, its summary, while every clip it judged is still the
-  film's (`store.check_of`; a retake makes it stale). The versions page shows it as "Automatic check: ..." under the
-  version or experiment, apart from the verdict. Verdicts record who gave them (`verdictBy`): the workflow's `mark`
-  task writes "<account> via GitHub Actions", or "Claude, dispatched by <account> via GitHub Actions" with
-  `marked_by=claude`, which a Claude session uses for every verdict it records; the page shows "Passed · Claude".
-- Not yet measured: how often the judge agrees with a person. Free checks were tried on AI Studio's six 夸父 clips,
+  "automatic check", and the version's metadata carries `check` (the summary) and `scores` while every clip it judged
+  is still the film's (`store.check_of`, `store.scores_of`; a retake makes them stale). The versions page shows them as
+  "Automatic check: ..." with a chip per dimension (green 4-5, grey 3, red 1-2), apart from the verdict. Verdicts
+  record who gave them (`verdictBy`): the workflow's `mark` task writes "<account> via GitHub Actions", or "Claude,
+  dispatched by <account> via GitHub Actions" with `marked_by=claude`, which a Claude session uses for every verdict
+  it records; the page shows "Passed · Claude".
+- Not yet measured: how often the judges agree with the owner (calibration on films the owner has rated), and
+  "engaging" against real audience retention. Free checks were tried on AI Studio's six 夸父 clips,
   `kuafu-nov30`'s eight and `kuafu-aistudio-prompts`' six: they find the sheet frame at 9.96 s of the last (past what
-  the film shows), `kuafu-nov30` beat 3 opening on a bust (0.53), and the cuts, with no finding on the other clips.
+  the film shows), `kuafu-nov30` beat 3 opening on a bust (0.53), and the cuts, with no finding on the other clips;
+  `kuafu-aistudio-prompts`' film measures -14.1 LUFS with a -0.5 dBFS peak, and every film so far runs 1.0-1.2 min.
 
 **Deliberate deviations.** Everything above that changes a request or the order of steps matches Paperwing by default.
 The differences are:
@@ -727,7 +757,7 @@ storyvid/
 ├── paperwing/          # the pipeline: Python port of Paperwing Studio (section 4)
 │   ├── runs/           # film manifests (pw_<film>_r3.json: the four pilots' fresh rebuilds)
 │   │   └── aistudio/kuafu/  # AI Studio's 夸父 as a Paperwing Studio archive (a manifest's "archive")
-│   ├── review.py       # the automatic review of a film's clips and narration (opt-in; section 4)
+│   ├── review.py       # the automatic review: the owner's evaluation dimensions, scored (opt-in; section 4)
 │   ├── job.py          # one film run on Cloud Run; cloudrun.py starts, lists and follows runs
 │   ├── gcs.py, store.py, previews.py   # the bucket, film versions, the Library's preview copies
 │   ├── parity/         # the parity check against Paperwing's TypeScript server

@@ -31,7 +31,7 @@ def scene_picture(t: int, vertical: bool = False) -> np.ndarray:
     img[...] = (ramp[:, None, None] if vertical else ramp[None, :, None]).astype(np.uint8)
     img[..., 2] = 90
     yy, xx = np.mgrid[0:H, 0:W]
-    disc = (xx - (60 + 2 * t)) ** 2 + (yy - 90) ** 2 < 30 ** 2
+    disc = (xx - (60 + (2 * t) % 200)) ** 2 + (yy - 90) ** 2 < 30 ** 2  # it keeps moving: back to the left
     img[disc] = (230, 200, 40)
     return img
 
@@ -119,7 +119,8 @@ def test_a_finding_the_film_never_shows_needs_no_retake(tmp_path):
     (b,) = out["beats"]
     (f,) = [x for x in b["findings"] if x["kind"] == "sheet"]
     assert f["severity"] == "major" and not f["shown"] and b["verdict"] == "ok"
-    assert out["summary"] == "1/1 clips ok (free checks only)" and out["model"] is None and out["usd"] == 0
+    assert out["summary"] == "1/1 clips ok (free checks only); 0.1 min (target 5-10)"
+    assert out["model"] is None and out["usd"] == 0
     saved = json.load(open(os.path.join(folder, "review.json"), encoding="utf-8"))
     assert saved["beats"][0]["clip"] == "media/clip-1.mp4" and saved["freeOnly"]
 
@@ -157,8 +158,10 @@ def test_the_judge_sees_the_clip_its_keyframe_and_sheets_and_its_findings_decide
     fake.judge_clip = judge
     out = R.review(folder, client(fake), log=quiet)
 
-    calls = [c for c in fake.calls if c[0] == R.REVIEW_MODEL]
-    assert len(calls) == 2  # one per clip; an English film has no narration check
+    calls = [c for c in fake.calls if c[2]["generationConfig"]["responseSchema"] == R.CLIP_SCHEMA]
+    assert len(calls) == 2  # one per clip
+    # and the story; no narration (no takes recorded) and no film judge (nothing rendered)
+    assert len([c for c in fake.calls if c[0] == R.REVIEW_MODEL]) == 3
     parts = calls[0][2]["contents"][0]["parts"]
     kinds = [next(iter(p)) for p in parts]
     assert kinds.count("inlineData") == 3  # keyframe, sheet, clip
@@ -176,7 +179,9 @@ def test_the_judge_sees_the_clip_its_keyframe_and_sheets_and_its_findings_decide
     assert late and not late[0]["shown"] and vis < 3.6  # past what the film shows
     odd = [f for f in b["findings"] if f["what"] == "x"][0]
     assert (odd["kind"], odd["severity"]) == ("other", "minor")
-    assert out["summary"].startswith("0/2 clips ok: b1 1.25s the staff jumps to the left hand; b2 1.25s")
+    assert out["summary"].startswith("0/2 clips ok; 0.2 min (target 5-10): b1 1.25s the staff jumps to the left hand; "
+                                     "b2 1.25s")
+    assert "text: letters, characters, signs" in parts[-1]["text"]
     assert out["usd"] > 0 and out["model"] == R.REVIEW_MODEL
 
 
@@ -192,7 +197,7 @@ def test_a_chinese_film_has_its_names_read_back(tmp_path, fake):
         json.dump(p, f, ensure_ascii=False)
     assert R.terms_of(p) == ["夸父", "精卫"]
 
-    fake.judge_voice = lambda body: {"readings": [
+    fake.judge_voice = lambda body: {"score": 2, "delivery": "a little fast", "readings": [
         {"beat": 1, "term": "夸父", "heard": "kuā fǔ", "expected": "kuā fù", "ok": False, "note": ""}]}
     out = R.review(folder, client(fake), log=quiet)
     voice = [c for c in fake.calls if "readings" in json.dumps(c[2].get("generationConfig", {}))]
@@ -200,8 +205,15 @@ def test_a_chinese_film_has_its_names_read_back(tmp_path, fake):
     parts = voice[0][2]["contents"][0]["parts"]
     assert any(p.get("inlineData", {}).get("mimeType") == "audio/wav" for p in parts)
     assert "夸父 (Kuā Fù" in parts[-1]["text"] and "夸父、精卫" in parts[0]["text"]
-    assert out["summary"] == "1/1 clips ok: narration: 夸父 read kuā fǔ (should be kuā fù) in b1"
-    assert R.estimate_usd(p) == pytest.approx(R.CLIP_USD + R.VOICE_USD)
+    assert "多音字" in parts[-1]["text"]  # it looks for tricky words of its own, beyond the listed ones
+    assert out["summary"] == "1/1 clips ok; 0.2 min (target 5-10): narration: 夸父 read kuā fǔ (should be kuā fù) in b1"
+    d = out["dimensions"]
+    assert d["correctness"]["score"] == 2 and "夸父 read kuā fǔ" in d["correctness"]["why"]
+    assert "a little fast" in d["narration"]["why"]
+    tl = R.timeline(p)
+    film_usd = R.FILM_USD + R.FILM_USD_PER_MIN * (tl[-1]["end"] + cinema.END_CARD_DURATION_SEC) / 60
+    assert R.estimate_usd(p) == pytest.approx(round(R.CLIP_USD + R.VOICE_USD + R.STORY_USD + film_usd, 2))
+    assert R.estimate_usd(p, free_only=True) == 0
 
 
 def test_a_budget_stop_keeps_what_was_checked(tmp_path, fake):
@@ -224,6 +236,106 @@ def test_a_review_is_current_only_while_the_film_keeps_its_clips(tmp_path):
     p["scenes"][0]["videoClipUrl"] = "media/clip-1.mp4"
     rec["records"]["project.json"] = json.dumps(p)
     assert S.check_of(rec) == out["summary"]
+
+
+# ------------------------------------------------------------------ the whole film
+def write_master(folder: str, seconds: float, freeze=(7.0, 10.5), silence=(3.0, 5.0), amp=0.1):
+    """A rendered film: moving pictures that stand still for `freeze`, a tone that stops for `silence`."""
+    n = int(seconds * FPS)
+    frames = [scene_picture(t if not freeze[0] * FPS <= t < freeze[1] * FPS else int(freeze[0] * FPS)) for t in
+              range(n)]
+    sr = 48000
+    t = np.arange(int(seconds * sr)) / sr
+    tone = (amp * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
+    tone[int(silence[0] * sr):int(silence[1] * sr)] = 0
+    wav = os.path.join(folder, "tone.f32")
+    tone.tofile(wav)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+                    "-i", "-", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", wav, "-c:v", "libx264", "-preset",
+                    "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", os.path.join(folder, "kuafu.mp4")],
+                   input=b"".join(f.tobytes() for f in frames), check=True)
+    os.remove(wav)
+
+
+def two_beat_film(tmp_path, language="en") -> str:
+    folder = film(tmp_path, {1: shot(48), 2: shot(48)}, narration_sec=4.0, language=language)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    p["slug"] = "kuafu"
+    p["sourceText"] = "Kuafu chased the sun to Yu Valley and drank the Yellow River dry."
+    p["styleProfile"] = {"paperTexture": "rich-acrylic", "edgeStyle": "torn-deckle"}
+    with open(os.path.join(folder, "project.json"), "w", encoding="utf-8") as f:
+        json.dump(p, f, ensure_ascii=False)
+    return folder
+
+
+def test_the_whole_film_is_measured_against_the_target_length_and_for_sound_and_picture(tmp_path):
+    folder = two_beat_film(tmp_path)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    tl = R.timeline(p)
+    assert [b["start"] for b in tl] == [cinema.TITLE_CARD_DURATION_SEC, round(cinema.TITLE_CARD_DURATION_SEC + 4.15, 2)]
+    write_master(folder, tl[-1]["end"] + cinema.END_CARD_DURATION_SEC)
+    film = R.film_checks(p, folder)
+    assert film["film"] == "kuafu.mp4" and film["minutes"] == pytest.approx(0.25, abs=0.01)
+    assert film["loudness"] < -18 and film["peak"] < -1
+    (fz,) = film["freezes"]
+    assert fz[0] == pytest.approx(7.0, abs=0.1) and R.beat_at(tl, fz[0]) == 2
+    (sl,) = film["silences"]
+    assert sl[0] == pytest.approx(3.0, abs=0.1) and R.beat_at(tl, sl[0]) == 1
+    kinds = {(f["kind"], f["severity"]) for f in R.film_findings(film)}
+    assert kinds == {("duration", "major"), ("technical", "minor"), ("coherence", "major")}
+    assert R.duration_score(0.25) == 1 and R.duration_score(7) == 5 and R.duration_score(3) == 3
+    assert R.duration_score(14) == 4
+
+    out = R.review(folder, free_only=True, log=quiet)
+    d = out["dimensions"]
+    assert list(d) == list(R.DIMENSIONS)
+    assert d["duration"]["score"] == 1 and "0.2 min; the target is 5-10" in d["duration"]["why"]
+    assert d["coherence"]["score"] == 3 and "stands still in beat 2" in d["coherence"]["why"]
+    assert d["technical"]["score"] == 3 and d["style"]["score"] is None  # nothing judged without the judge
+    assert out["scores"].startswith("coherence=3,duration=1") and "technical=3" in out["scores"]
+
+
+def test_the_film_and_story_judges_score_every_dimension(tmp_path, fake):
+    folder = two_beat_film(tmp_path)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    tl = R.timeline(p)
+    write_master(folder, tl[-1]["end"] + cinema.END_CARD_DURATION_SEC, freeze=(0, 0), silence=(0, 0), amp=0.3)
+    fake.judge_clip = lambda body: {"opensOnKeyframe": True, "props": "", "motion": 4, "summary": "",
+                                    "issues": [{"t": 0.5, "kind": "identity", "severity": "major",
+                                                "what": "his topknot becomes a hat"}]}
+    fake.judge_film = lambda body: {"summary": "a gentle film", "scores": [
+        {"dimension": "identity", "score": 5, "why": "steady"}, {"dimension": "coherence", "score": 4, "why": "ok"},
+        {"dimension": "style", "score": 4, "why": "collage"}, {"dimension": "engaging", "score": 2, "why": "slow"},
+        {"dimension": "aesthetics", "score": 4, "why": "pretty"}, {"dimension": "music", "score": 3, "why": "loud"},
+        {"dimension": "narration", "score": 4, "why": "warm"}, {"dimension": "match", "score": 3, "why": "beat 2"},
+        {"dimension": "bogus", "score": 9, "why": "x"}],
+        "issues": [{"t": 8.0, "kind": "match", "severity": "major", "what": "the river is not shown"}]}
+    fake.judge_story = lambda body: {"summary": "", "issues": [], "storyScores": [
+        {"dimension": "plot", "score": 4, "why": "clear"}, {"dimension": "language", "score": 3, "why": "flat"},
+        {"dimension": "faithfulness", "score": 5, "why": "true"}, {"dimension": "age-fit", "score": 4, "why": "ok"}]}
+    out = R.review(folder, client(fake), log=quiet)
+
+    film_call = [c for c in fake.calls if c[2]["generationConfig"]["responseSchema"] == R.FILM_SCHEMA]
+    (fc,) = film_call
+    parts = fc[2]["contents"][0]["parts"]
+    video = [x for x in parts if x.get("inlineData", {}).get("mimeType") == "video/mp4"]
+    assert video and video[0]["videoMetadata"] == {"fps": R.FILM_FPS}
+    assert any(x.get("text", "").startswith("Character sheet of Kuafu") for x in parts)
+    text = parts[-1]["text"]
+    assert "beat 1, 2.6-6.8 s: The giant runs." in text and "Eric Carle" in text and "torn-deckle" in text
+    assert all(f"- {k}:" in text for k in R.FILM_SCORES)
+    story_call = [c for c in fake.calls if c[2]["generationConfig"]["responseSchema"] == R.STORY_SCHEMA]
+    assert "Yellow River dry" in story_call[0][2]["contents"][0]["parts"][0]["text"]
+
+    (issue,) = out["film"]["judge"]["issues"]
+    assert issue["beat"] == 2 and issue["kind"] == "match"
+    d = {k: v["score"] for k, v in out["dimensions"].items()}
+    assert d == {"identity": 2, "correctness": 3, "coherence": 4, "style": 4, "engaging": 2, "duration": 1,
+                 "aesthetics": 4, "music": 3, "narration": 4, "story": 3, "age-fit": 4, "technical": 5}
+    assert "clips drift off-model in beats 1, 2" in out["dimensions"]["identity"]["why"]
+    assert out["scores"].startswith("identity=2,correctness=3,coherence=4")
+    assert "b2 the river is not shown" in out["summary"]
+    assert len([c for c in fake.calls if c[0] == R.REVIEW_MODEL]) == 2 + 2  # two clips, the story, the film
 
 
 # ------------------------------------------------------------------ manifests
@@ -262,7 +374,7 @@ def test_a_run_reviews_its_film_and_review_only_reviews_a_finished_one(tmp_path,
     out = str(tmp_path / "out")
     est = M.run(manifest(tmp_path, review=True), out, dry_run=True, log=quiet)["estimated_usd"]
     plain = M.run(manifest(tmp_path), out, dry_run=True, log=quiet)["estimated_usd"]
-    assert est == pytest.approx(plain + 6 * R.CLIP_USD + R.VOICE_USD)  # six clips and the narration check
+    assert est == pytest.approx(plain + R.planned_usd(6))  # six clips, the narration, the story and the film
 
     M.run(manifest(tmp_path, review="free"), out, log=quiet)
     first = json.load(open(os.path.join(out, "review.json"), encoding="utf-8"))
@@ -271,10 +383,11 @@ def test_a_run_reviews_its_film_and_review_only_reviews_a_finished_one(tmp_path,
     gem.calls.clear()
     spent = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))["total_usd"]
     monkeypatch.setenv("PAPERWING_REVIEW", "only")
-    assert M.run(manifest(tmp_path), out, dry_run=True, log=quiet)["estimated_usd"] == pytest.approx(
-        6 * R.CLIP_USD + R.VOICE_USD)
+    project = json.load(open(os.path.join(out, "project.json"), encoding="utf-8"))
+    assert M.run(manifest(tmp_path), out, dry_run=True, log=quiet)["estimated_usd"] == R.estimate_usd(project)
     r = M.run(manifest(tmp_path), out, log=quiet)
-    assert {c[0] for c in gem.calls} == {R.REVIEW_MODEL} and len(gem.calls) == 7  # nothing but the review
+    # nothing but the review: six clips, the narration and the story (the fake export renders no film to judge)
+    assert {c[0] for c in gem.calls} == {R.REVIEW_MODEL} and len(gem.calls) == 8
     assert r["spent_usd"] > 0
     after = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))["total_usd"]
     assert after == pytest.approx(spent + r["spent_usd"])
@@ -304,7 +417,7 @@ def test_a_version_carries_its_review_and_who_gave_its_verdict(tmp_path):
     rec = st.record("experiments", "kuafu-try", n)
     assert "review.json" in rec["records"] and "automatic check" in rec["what"]
     h = st.history("experiments", "kuafu-try")[-1]
-    assert h["check"] == "1/1 clips ok (free checks only)"
+    assert h["check"] == "1/1 clips ok (free checks only); 0.1 min (target 5-10)" and h["scores"] == "duration=1"
 
     st.mark("experiments", "kuafu-try", "Claude, dispatched by owner via GitHub Actions", verdict="fail")
     h = st.history("experiments", "kuafu-try")[-1]

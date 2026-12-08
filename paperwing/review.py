@@ -1,6 +1,7 @@
-"""An automatic review of a film's clips and narration: opt-in, and not part of Paperwing (ARCHITECTURE.md,
-"Automatic review"). It reads the finished project folder and writes review.json beside project.json; it changes
-nothing in the film.
+"""An automatic review of a finished film: opt-in, and not part of Paperwing (ARCHITECTURE.md, "Automatic review").
+It reads the project folder and writes review.json beside project.json; it changes nothing in the film. It scores the
+owner's evaluation dimensions 1-5 (DIMENSIONS: identity, correctness, coherence, style, engaging, duration, aesthetics,
+music, narration, story, and our age-fit and technical) from the evidence below (`dimensions`).
 
 Free checks (ffmpeg and numpy, no calls), for every beat with a clip:
   - jumps: a frame that differs from the one before far more than the clip's usual motion does: a hard cut inside the
@@ -10,13 +11,15 @@ Free checks (ffmpeg and numpy, no calls), for every beat with a clip:
     count): Omni is asked to open on the keyframe, and sometimes opens on something else (a portrait bust).
   - hold: a clip shorter than the time the film shows it, so the film holds its last frame.
 Each finding carries the clip time, and whether the film shows that moment at all (the export cuts a clip at the end of
-its narration, plus the dissolve into the next beat).
+its narration, plus the dissolve into the next beat). And for the rendered film: its length against TARGET_MINUTES,
+loudness, true peak, silences, frozen and black pictures, each placed in its beat.
 
-The judge (unless free_only): one Gemini call per clip (REVIEW_MODEL) with the clip as video, its keyframe, the tagged
-characters' sheets and descriptions, and the beat's prompts. It reports identity drift, extra or duplicated characters,
-the sheet pasted into the picture, props that change hands or vanish, anatomy errors, cuts, unnatural motion, and
-whether the clip opens on its keyframe. For a Chinese film, one more call listens to the narration of the beats that
-say a cast name or a pronunciation-guide term and reports how each was read. A beat needs a retake when a major finding
+The judges (unless free_only), one Gemini call each (REVIEW_MODEL): per clip, the clip as video with its keyframe, the
+tagged characters' sheets and descriptions, and the beat's prompts (identity drift, extra characters, the sheet in the
+picture, props changing hands, anatomy, cuts, motion, garbled text, the opening); the narration, every beat's take
+(how names, rare words and polyphonic characters were read, and the delivery); the story, as text (plot, faithfulness,
+age-fit, language); and the whole film at 1 frame a second with its sound (identity across beats, coherence, style,
+engagement, aesthetics, music, narration, picture matching the words). A beat needs a retake when a major finding
 falls in the part of the clip the film shows.
 """
 from __future__ import annotations
@@ -28,7 +31,8 @@ import re
 import subprocess
 import time
 
-from .cinema import CROSSFADE_DURATION_SEC, END_CARD_CROSSFADE_SEC, get_effective_scene_duration
+from .cinema import (CROSSFADE_DURATION_SEC, END_CARD_CROSSFADE_SEC, END_CARD_DURATION_SEC, TITLE_CARD_DURATION_SEC,
+                     get_effective_scene_duration)
 from .genai import Client, GeminiError, StopRun, response_text
 
 REVIEW_MODEL = "gemini-4-hydrogen"
@@ -41,7 +45,22 @@ JUMP_ABS, JUMP_REL = 12.0, 8.0  # a jump: mean grey change over 12 levels and 8x
 FLASH_MAX_SEC = 0.5  # a jump that comes back to the picture before it within this long is a flash, not a cut
 OPENING_MIN = 0.8  # correlation of the first frame's grey picture with the keyframe's below which it did not open on it
 # (measured: 0.92-1.00 for clips that open on their keyframe, colour shifts included; 0.51 for one that opens on a bust)
-KINDS = ("identity", "extra-character", "sheet", "prop", "anatomy", "cut", "keyframe", "motion", "other")
+KINDS = ("identity", "extra-character", "sheet", "prop", "anatomy", "cut", "keyframe", "motion", "text", "other")
+# The owner's evaluation dimensions (Dec 2026), in their order, then two of ours; each is scored 1-5 (review.json
+# "dimensions") from the evidence named in ARCHITECTURE.md, "Automatic review".
+DIMENSIONS = ("identity", "correctness", "coherence", "style", "engaging", "duration", "aesthetics", "music",
+              "narration", "story", "age-fit", "technical")
+TARGET_MINUTES = (5.0, 10.0)  # the owner's target length of a film
+FILM_SCORES = ("identity", "coherence", "style", "engaging", "aesthetics", "music", "narration", "match")
+FILM_KINDS = ("identity", "continuity", "transition", "style", "pacing", "music", "narration", "match", "age-fit",
+              "text", "other")
+STORY_SCORES = ("plot", "faithfulness", "age-fit", "language")
+STORY_KINDS = ("plot", "faithfulness", "age-fit", "language", "translation", "other")
+STORY_USD = 0.03  # the story judge: text only
+FILM_USD, FILM_USD_PER_MIN = 0.03, 0.04  # the film judge: the whole film at 1 frame a second, with its sound
+FILM_FPS = 1
+INLINE_MAX = 18 * 1024 * 1024  # a request's inline data stays under Gemini's 20 MB
+LOUDNESS = (-18.0, -11.0)  # integrated LUFS outside this range: noticeably quieter or louder than YouTube's -14
 CJK = re.compile(r"[㐀-鿿]{2,}")
 
 
@@ -155,6 +174,113 @@ def free_findings(free: dict) -> list[dict]:
     return out
 
 
+# --------------------------------------------------------------------------- the whole film, free
+
+def timeline(project: dict) -> list[dict]:
+    """Where each beat is in the rendered film (the title card first): [{"index", "start", "end"}] in seconds."""
+    scenes = project["scenes"]
+    t, out = TITLE_CARD_DURATION_SEC, []
+    for i, s in enumerate(scenes):
+        d = get_effective_scene_duration(s, i == len(scenes) - 1, project.get("masterNarrationTracks"))
+        out.append({"index": s.get("index", i + 1), "start": round(t, 2), "end": round(t + d, 2)})
+        t += d
+    return out
+
+
+def beat_at(tl: list[dict], t: float):
+    """The beat on screen at film time t, or "title" / "end"."""
+    if not tl or t < tl[0]["start"]:
+        return "title"
+    for b in tl:
+        if t < b["end"]:
+            return b["index"]
+    return "end"
+
+
+def master_film(project: dict, folder: str) -> str | None:
+    """The rendered film in the project's own language (the export's <slug>.mp4, else .webm)."""
+    for ext in (".mp4", ".webm"):
+        p = os.path.join(folder, f"{project.get('slug') or ''}{ext}")
+        if project.get("slug") and os.path.isfile(p):
+            return p
+    return None
+
+
+def _scan(path: str, length: float) -> dict:
+    """One ffmpeg pass over a film: loudness (EBU R128), true peak, silences, frozen and black pictures. A silence or
+    freeze still going when the film ends has no end in ffmpeg's log: it ends with the film (`length`)."""
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path,
+                          "-vf", "freezedetect=n=-50dB:d=1.5,blackdetect=d=0.3:pix_th=0.08",
+                          "-af", "ebur128=peak=true,silencedetect=noise=-45dB:d=1.5", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    num = r"(-?\d+(?:\.\d+)?)"
+    out: dict = {"loudness": None, "peak": None, "silences": [], "freezes": [], "black": []}
+    m = re.search(r"Integrated loudness:\s*I:\s*" + num, err)
+    if m:
+        out["loudness"] = float(m.group(1))
+    m = re.search(r"True peak:\s*Peak:\s*" + num, err)
+    if m:
+        out["peak"] = float(m.group(1))
+    for key, name in (("silences", "silence"), ("freezes", "freeze")):
+        starts = re.findall(name + r"_start: " + num, err)
+        ends = re.findall(name + r"_end: " + num, err) + [str(length)]
+        out[key] = [[round(float(a), 2), round(float(b), 2)] for a, b in zip(starts, ends)]
+    for a, b in re.findall(r"black_start:" + num + r" black_end:" + num, err):
+        out["black"].append([round(float(a), 2), round(float(b), 2)])
+    return out
+
+
+def film_checks(project: dict, folder: str, target=TARGET_MINUTES) -> dict:
+    """The film's length against the target, and the free technical checks of the rendered film (spans in film
+    seconds, only those inside the story: the title and end cards are still by design)."""
+    tl = timeline(project)
+    story_end = tl[-1]["end"] if tl else TITLE_CARD_DURATION_SEC
+    out = {"film": None, "minutes": round((story_end + END_CARD_DURATION_SEC) / 60, 2), "target": list(target),
+           "timeline": tl, "loudness": None, "peak": None, "silences": [], "freezes": [], "black": []}
+    path = master_film(project, folder)
+    if not path:
+        return out
+    out["film"] = os.path.relpath(path, folder)
+    length = _probe(path)[1]
+    out["minutes"] = round(length / 60, 2)
+    scan = _scan(path, length)
+    lo, hi = (tl[0]["start"], story_end) if tl else (0.0, 0.0)
+    for k in ("silences", "freezes", "black"):
+        scan[k] = [[max(a, lo), min(b, hi)] for a, b in scan[k] if min(b, hi) - max(a, lo) > 0.25]
+    out.update(scan)
+    return out
+
+
+def duration_score(minutes: float, target=TARGET_MINUTES) -> int:
+    lo, hi = target
+    if lo <= minutes <= hi:
+        return 5
+    return max(1, round(5 * (minutes / lo if minutes < lo else hi / minutes)))
+
+
+def film_findings(film: dict) -> list[dict]:
+    """The film's free checks as findings: {"t" (film seconds or None), "beat", "kind", "severity", "what"}."""
+    out, tl = [], film.get("timeline") or []
+    lo, hi = film["target"]
+    if not lo <= film["minutes"] <= hi:
+        out.append({"t": None, "beat": None, "kind": "duration", "severity": "major", "source": "free",
+                    "what": f"the film runs {film['minutes']:.1f} min; the target is {lo:g}-{hi:g} min"})
+    if film.get("loudness") is not None and not LOUDNESS[0] <= film["loudness"] <= LOUDNESS[1]:
+        out.append({"t": None, "beat": None, "kind": "technical", "severity": "minor", "source": "free",
+                    "what": f"loudness {film['loudness']:g} LUFS (YouTube plays films at -14)"})
+    if film.get("peak") is not None and film["peak"] > -1.0:
+        out.append({"t": None, "beat": None, "kind": "technical", "source": "free",
+                    "severity": "major" if film["peak"] > -0.1 else "minor",
+                    "what": f"true peak {film['peak']:g} dBFS: the sound may clip (keep it under -1)"})
+    for key, sev, what in (("black", "major", "a black picture"), ("freezes", "minor", "the picture stands still"),
+                           ("silences", "minor", "silence")):
+        for a, b in film.get(key) or []:
+            out.append({"t": a, "beat": beat_at(tl, a), "kind": "coherence" if key == "freezes" else "technical",
+                        "severity": "major" if key == "freezes" and b - a >= 3 else sev, "source": "free",
+                        "what": f"{what} for {b - a:.1f} s"})
+    return out
+
+
 # --------------------------------------------------------------------------- the judge
 
 CLIP_SCHEMA = {
@@ -181,8 +307,42 @@ VOICE_SCHEMA = {
         "heard": {"type": "STRING", "description": "Pinyin with tone marks, as actually spoken."},
         "expected": {"type": "STRING", "description": "The standard reading in this story, pinyin with tone marks."},
         "ok": {"type": "BOOLEAN"},
-        "note": {"type": "STRING"}}, "required": ["beat", "term", "heard", "expected", "ok"]}}},
-    "required": ["readings"]}
+        "note": {"type": "STRING"}}, "required": ["beat", "term", "heard", "expected", "ok"]}},
+        "score": {"type": "INTEGER", "description": "Pronunciation, 1 (many wrong readings) to 5 (every reading "
+                                                    "right)."},
+        "delivery": {"type": "STRING", "description": "Pace, warmth, clarity and emotion of the reading, briefly."}},
+    "required": ["readings", "score"]}
+
+SCORE_ITEM = {"type": "OBJECT", "properties": {
+    "dimension": {"type": "STRING"}, "score": {"type": "INTEGER", "description": "1 (poor) to 5 (excellent)."},
+    "why": {"type": "STRING", "description": "One or two sentences, with the moments that decided it."}},
+    "required": ["dimension", "score", "why"]}
+
+FILM_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "scores": {"type": "ARRAY", "items": {**SCORE_ITEM, "properties": {
+            **SCORE_ITEM["properties"], "dimension": {"type": "STRING", "enum": list(FILM_SCORES)}}}},
+        "issues": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+            "t": {"type": "NUMBER", "description": "Seconds from the start of the film."},
+            "kind": {"type": "STRING", "enum": list(FILM_KINDS)},
+            "severity": {"type": "STRING", "enum": ["minor", "major"]},
+            "what": {"type": "STRING"}}, "required": ["t", "kind", "severity", "what"]}},
+        "summary": {"type": "STRING"}},
+    "required": ["scores", "issues", "summary"]}
+
+STORY_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "storyScores": {"type": "ARRAY", "items": {**SCORE_ITEM, "properties": {
+            **SCORE_ITEM["properties"], "dimension": {"type": "STRING", "enum": list(STORY_SCORES)}}}},
+        "issues": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+            "beat": {"type": "INTEGER", "description": "The beat number, or 0 for the whole story."},
+            "kind": {"type": "STRING", "enum": list(STORY_KINDS)},
+            "severity": {"type": "STRING", "enum": ["minor", "major"]},
+            "what": {"type": "STRING"}}, "required": ["beat", "kind", "severity", "what"]}},
+        "summary": {"type": "STRING"}},
+    "required": ["storyScores", "issues", "summary"]}
 
 
 def _inline(path: str, mime: str) -> dict:
@@ -231,6 +391,8 @@ Watch the whole clip frame by frame and report every problem, with the time in s
 6. cut: a hard cut or sudden camera jump inside the shot.
 7. keyframe: the clip does not open on the keyframe's composition.
 8. motion: sliding feet, rubbery or weightless movement, actions that contradict the scene motion.
+9. text: letters, characters, signs, signatures or watermarks in the picture (a picture-book film has none), above all
+   garbled or invented writing.
 Mark a problem major when a viewer would notice it at normal speed; minor otherwise. Do not report the paper-collage
 style itself, small texture shimmer, or camera moves that the scene motion asks for.
 The film shows the first {visible:.1f} s of this clip."""})
@@ -274,20 +436,30 @@ def terms_of(project: dict) -> list[str]:
 
 
 def judge_voice(ai: Client, project: dict, folder: str, terms: list[str]) -> dict:
-    beats = [s for s in project["scenes"] if s.get("narrationAudio") and any(t in (s.get("narrationText") or "")
-                                                                            for t in terms)]
+    """How the narration reads its words: every beat's take, the listed terms (cast names, guide terms) and every
+    other name, place, classical or rare word and polyphonic character the judge finds in the lines (柘木 zhè mù, say,
+    which no guide lists)."""
+    beats = [s for s in project["scenes"] if s.get("narrationAudio")
+             and os.path.isfile(os.path.join(folder, s["narrationAudio"]))]
     if not beats:
-        return {"readings": [], "terms": terms}
-    parts: list[dict] = [{"text": "You check the Mandarin narration of a children's picture-book film for readings and "
-                                  f"tones. Words to check: {'、'.join(terms)}."}]
+        return {"readings": [], "terms": terms, "score": None, "delivery": ""}
+    zh = project.get("language") == "zh"
+    lang = "Mandarin" if zh else "English" if project.get("language") == "en" else (project.get("language") or "")
+    listed = f" Words to check in particular: {'、'.join(terms)}." if terms else ""
+    parts: list[dict] = [{"text": f"You check the {lang} narration of a children's picture-book film for correct "
+                                  f"readings.{listed}"}]
     for s in beats:
-        parts += [{"text": f"Beat {s.get('index')}, written line: {s['narrationText']}"},
+        parts += [{"text": f"Beat {s.get('index')}, written line: {s.get('narrationText') or ''}"},
                   _inline(os.path.join(folder, s["narrationAudio"]), _mime(s["narrationAudio"]))]
     guide = (project.get("pronunciationGuide") or "").strip()
-    parts.append({"text": "For every place a listed word is spoken, give the pinyin with tone marks as you actually hear it "
-                          "(not as it should be), and the standard reading of that word in this story. Third tones "
-                          "before another third tone are heard as second tones: count that as correct. Also list any "
-                          "other character you hear read with a wrong reading or tone, with ok false."
+    how = ("give the pinyin with tone marks as you actually hear it (not as it should be), and the standard reading "
+           "of that word in this story. Third tones before another third tone are heard as second tones: count that "
+           "as correct." if zh else "say how it is actually pronounced and how it should be.")
+    parts.append({"text": "Find in the written lines every name, place, classical or rare word"
+                          + (" and every polyphonic character (多音字)" if zh else "")
+                          + ", plus the words listed above. For each place one of them is spoken, " + how
+                          + " Also list any other word you hear read wrongly, with ok false. Then score the "
+                            "pronunciation 1-5 and describe the delivery (pace, warmth, clarity, emotion) briefly."
                           + (f" The film's pronunciation guide says: {guide}" if guide else "")})
     res = ai.generate_content(REVIEW_MODEL, [{"role": "user", "parts": parts}], {
         "responseMimeType": "application/json", "responseSchema": VOICE_SCHEMA, "temperature": 0.0},
@@ -296,21 +468,224 @@ def judge_voice(ai: Client, project: dict, folder: str, terms: list[str]) -> dic
     readings = [{"beat": r.get("beat"), "term": str(r.get("term") or ""), "heard": str(r.get("heard") or ""),
                  "expected": str(r.get("expected") or ""), "ok": bool(r.get("ok")), "note": str(r.get("note") or "")}
                 for r in data.get("readings") or []]
-    return {"readings": readings, "terms": terms}
+    return {"readings": readings, "terms": terms, "score": _score(data.get("score")),
+            "delivery": str(data.get("delivery") or "")[:400]}
+
+
+def _score(v):
+    return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 5 else None
+
+
+def _scores(items, allowed) -> dict:
+    out = {}
+    for x in items or []:
+        d = x.get("dimension")
+        if d in allowed and _score(x.get("score")) is not None:
+            out[d] = {"score": x["score"], "why": str(x.get("why") or "")[:500]}
+    return out
+
+
+def film_proxy(path: str, out: str) -> str:
+    """The film at FILM_FPS frames a second, small, with its sound: what the film judge watches (Gemini samples a
+    video at 1 frame a second anyway), small enough to send inline."""
+    for scale, crf in (("640:-2", 30), ("426:-2", 36)):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", f"fps={FILM_FPS},scale={scale}",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "48k", "-ac", "1", out], check=True)
+        if os.path.getsize(out) * 4 / 3 < INLINE_MAX:
+            return out
+    raise ReviewError(f"the film is too long to send in one request ({os.path.getsize(out) >> 20} MB)")
+
+
+def film_request(project: dict, folder: str, proxy: str, tl: list[dict]) -> list[dict]:
+    """The film judge's parts: the cast's sheets, the intended style, the beats' place and words, the film."""
+    parts: list[dict] = [{"text": "You review a finished AI-made animated picture-book film for children aged 3-8, as "
+                                  "a demanding film editor would."}]
+    for c in project.get("characters") or []:
+        if c.get("referenceSheetImage") and os.path.isfile(os.path.join(folder, c["referenceSheetImage"])):
+            parts += [{"text": f"Character sheet of {c.get('name') or c['id']}: {c.get('description') or ''}"},
+                      _inline(os.path.join(folder, c["referenceSheetImage"]), _mime(c["referenceSheetImage"]))]
+    style = project.get("styleProfile") or {}
+    look = "; ".join(f"{k}: {v}" for k, v in style.items() if isinstance(v, str) and v)
+    beats = "\n".join(f"- beat {b['index']}, {b['start']:.1f}-{b['end']:.1f} s: {s.get('narrationText') or ''}"
+                       + (f" / {s['translationText']}" if s.get("translationText") else "")
+                       for b, s in zip(tl, project["scenes"]))
+    parts.append({**_inline(proxy, "video/mp4"), "videoMetadata": {"fps": FILM_FPS}})
+    parts.append({"text": f"""The film opens on a title card ({TITLE_CARD_DURATION_SEC:g} s) and ends on an end card; between
+them each beat is one animated shot under its narration, joined by short dissolves, with mood music underneath.
+Intended look: a hand-painted tissue-paper collage picture book in the manner of Eric Carle (textured painted papers,
+cut and torn shapes, bold colour on a light ground). {look}
+Beats and their narration:
+{beats}
+
+Score the whole film 1-5 on each of:
+- identity: every character looks the same in every beat (face, build, costume, colours, accessories), matching the
+  sheets; no character changes species, age or design between beats.
+- coherence: one continuous story: props, setting, time of day and positions carry over between beats; no abrupt cut
+  inside a shot, no action stopped mid-motion when the film moves on, no frozen picture; a proper ending.
+- style: the intended look, held in every beat (no shift to 3D, photo or flat vector looks).
+- engaging: would a child keep watching: the hook in the first 15 s, pacing, variety of shots, emotional arc, payoff.
+- aesthetics: composition, colour, light and beauty of the pictures; no broken anatomy or garbled text.
+- music: the score fits each beat's mood, changes smoothly, and sits under the narration without covering it.
+- narration: the reading's pace, warmth, clarity and emotion, and its sync with what is on screen.
+- match: what the picture shows matches what the narration says at that moment.
+List every problem with its time in seconds from the start of the film. Do not report the paper-collage texture
+itself, or the title and end cards being still."""})
+    return parts
+
+
+def judge_film(ai: Client, project: dict, folder: str, film: dict) -> dict:
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        proxy = film_proxy(os.path.join(folder, film["film"]), os.path.join(tmp, "film.mp4"))
+        res = ai.generate_content(REVIEW_MODEL, [{"role": "user", "parts": film_request(
+            project, folder, proxy, film["timeline"])}], {
+            "responseMimeType": "application/json", "responseSchema": FILM_SCHEMA, "temperature": 0.2},
+            purpose="review film")
+    data = json.loads(response_text(res) or "{}")
+    issues = []
+    for x in data.get("issues") or []:
+        try:
+            t = round(float(x.get("t") or 0), 1)
+        except (TypeError, ValueError):
+            t = 0.0
+        issues.append({"t": t, "beat": beat_at(film["timeline"], t),
+                       "kind": x.get("kind") if x.get("kind") in FILM_KINDS else "other",
+                       "severity": "major" if x.get("severity") == "major" else "minor",
+                       "what": str(x.get("what") or "")[:400], "source": "film"})
+    return {"scores": _scores(data.get("scores"), FILM_SCORES), "issues": issues,
+            "summary": str(data.get("summary") or "")[:600]}
+
+
+def story_request(project: dict) -> list[dict]:
+    lines = "\n".join(f"{s.get('index', i + 1)}. {s.get('narrationText') or ''}"
+                       + (f"\n   ({s['translationText']})" if s.get("translationText") else "")
+                       for i, s in enumerate(project["scenes"]))
+    cast = "\n".join(f"- {c.get('name') or c.get('id')}: {c.get('description') or ''}"
+                      for c in project.get("characters") or [])
+    source = (project.get("sourceText") or "").strip()
+    return [{"text": f"""You review the story of a narrated picture-book film for children aged 3-8.
+Title: {project.get('title') or ''} {project.get('nativeTitle') or ''}
+Language of the narration: {project.get('language') or ''}
+{"Source text it retells:" + chr(10) + source if source else "It is a new story (no source text)."}
+
+Cast:
+{cast or "(none)"}
+
+The narration, beat by beat (a translation in brackets, when the film has one):
+{lines}
+
+Score 1-5:
+- plot: a clear beginning, a goal or problem, rising stakes, a turn and a satisfying ending; every beat earns its place.
+- faithfulness: true to the source text and to the traditional tale (names, events, cultural and period details); for
+  a new story, consistent with itself.
+- age-fit: content and vocabulary suit ages 3-8; nothing frightening, violent or sad is left without comfort.
+- language: natural, vivid, rhythmic narration in its language; the translation is accurate.
+List every problem with its beat (0 for the whole story)."""}]
+
+
+def judge_story(ai: Client, project: dict) -> dict:
+    res = ai.generate_content(REVIEW_MODEL, [{"role": "user", "parts": story_request(project)}], {
+        "responseMimeType": "application/json", "responseSchema": STORY_SCHEMA, "temperature": 0.2},
+        purpose="review story")
+    data = json.loads(response_text(res) or "{}")
+    issues = [{"beat": x.get("beat") or None, "kind": x.get("kind") if x.get("kind") in STORY_KINDS else "other",
+               "severity": "major" if x.get("severity") == "major" else "minor",
+               "what": str(x.get("what") or "")[:400], "source": "story"} for x in data.get("issues") or []]
+    return {"scores": _scores(data.get("storyScores"), STORY_SCORES), "issues": issues,
+            "summary": str(data.get("summary") or "")[:600]}
 
 
 # --------------------------------------------------------------------------- the review
 
 def estimate_usd(project: dict, free_only: bool = False) -> float:
+    """What review() will spend on the film in this project (the ledger records the real price)."""
     if free_only:
         return 0.0
-    clips = sum(1 for s in project.get("scenes") or [] if s.get("videoClipUrl"))
-    voice = VOICE_USD if project.get("language") == "zh" and terms_of(project) else 0.0
-    return round(clips * CLIP_USD + voice, 2)
+    scenes = project.get("scenes") or []
+    clips = sum(1 for s in scenes if s.get("videoClipUrl"))
+    voice = VOICE_USD if any(s.get("narrationAudio") for s in scenes) else 0.0
+    film = 0.0
+    if clips == len(scenes) and scenes:  # a film is rendered when every beat has its clip
+        tl = timeline(project)
+        film = FILM_USD + FILM_USD_PER_MIN * (tl[-1]["end"] + END_CARD_DURATION_SEC) / 60
+    return round(clips * CLIP_USD + voice + STORY_USD + film, 2)
+
+
+def planned_usd(beats: int) -> float:
+    """estimate_usd for a film not made yet: `beats` clips, about 10 s each."""
+    return round(beats * CLIP_USD + VOICE_USD + STORY_USD + FILM_USD + FILM_USD_PER_MIN * (beats * 10 + 6) / 60, 2)
 
 
 def beat_verdict(findings: list[dict]) -> str:
     return "retake" if any(f["severity"] == "major" and f["shown"] for f in findings) else "ok"
+
+
+def _shown_major(rv: dict, kinds) -> list:
+    return [b["index"] for b in rv["beats"] if any(f["severity"] == "major" and f["shown"] and f["kind"] in kinds
+                                                   for f in b.get("findings") or [])]
+
+
+def dimensions(rv: dict) -> dict:
+    """Each of DIMENSIONS scored 1-5 (None: not judged in this review), with the reasons. A judge's score is capped
+    by what the checks found: 3 when one beat has a major problem of that kind in what the film shows, 2 when more."""
+    film = rv.get("film") or {}
+    fs = (film.get("judge") or {}).get("scores") or {}
+    ss = (rv.get("story") or {}).get("scores") or {}
+    voice = rv.get("narration") or {}
+    found = film.get("findings") or []
+    out: dict = {}
+
+    def judged(*pairs):  # (score dict or None, label) -> the lowest score and its reason
+        got = [(x["score"], f"{label}: {x['why']}" if label else x["why"]) for x, label in pairs if x]
+        return min(got, key=lambda g: g[0]) if got else (None, "")
+
+    def cap(score, why, beats, what):
+        if not beats:
+            return score, why
+        c = 3 if len(beats) == 1 else 2
+        note = f"{what} in beat{'s' if len(beats) > 1 else ''} {', '.join(str(b) for b in beats)}"
+        return (min(score, c) if score is not None else c), (f"{note}. {why}" if why else note)
+
+    sc, why = judged((fs.get("identity"), ""))
+    out["identity"] = cap(sc, why, _shown_major(rv, ("identity", "extra-character", "sheet")), "clips drift off-model")
+    wrong = [r for r in voice.get("readings") or [] if not r["ok"]]
+    pron = {"score": voice["score"], "why": "; ".join(f"{r['term']} read {r['heard']} (should be {r['expected']})"
+                                                     for r in wrong[:4]) or "every reading right"} \
+        if voice.get("score") else None
+    sc, why = judged((pron, "pronunciation"), (ss.get("faithfulness"), "faithfulness"), (fs.get("match"), "picture"))
+    out["correctness"] = cap(sc, why, _shown_major(rv, ("text",)), "garbled text in the picture")
+    sc, why = judged((fs.get("coherence"), ""))
+    freezes = [f["beat"] for f in found if f["kind"] == "coherence" and f["severity"] == "major"]
+    out["coherence"] = cap(sc, why, freezes, "the picture stands still")
+    for k in ("style", "engaging", "music"):
+        out[k] = judged((fs.get(k), ""))
+    m = film.get("minutes")
+    out["duration"] = ((duration_score(m, tuple(film.get("target") or TARGET_MINUTES)),
+                        f"{m:.1f} min; the target is {'-'.join(f'{x:g}' for x in film.get('target') or TARGET_MINUTES)}")
+                       if m else (None, ""))
+    sc, why = judged((fs.get("aesthetics"), ""))
+    out["aesthetics"] = cap(sc, why, _shown_major(rv, ("anatomy",)), "broken anatomy")
+    sc, why = judged((fs.get("narration"), ""))
+    if voice.get("delivery"):
+        why = f"{why} {voice['delivery']}".strip()
+    out["narration"] = (sc, why)
+    out["story"] = judged((ss.get("plot"), "plot"), (ss.get("language"), "language"))
+    sc, why = judged((ss.get("age-fit"), ""))
+    scary = [i["beat"] for i in (film.get("judge") or {}).get("issues") or []
+             if i["kind"] == "age-fit" and i["severity"] == "major"]
+    out["age-fit"] = cap(sc, why, scary, "frightening pictures")
+    tech = [f for f in found if f["kind"] == "technical"]
+    out["technical"] = ((max(1, 5 - 2 * sum(f["severity"] == "major" for f in tech)
+                             - sum(f["severity"] == "minor" for f in tech)),
+                         "; ".join(f["what"] for f in tech[:3]) or "sound and picture clean")
+                        if film.get("film") else (None, "no rendered film"))
+    return {k: {"score": out[k][0], "why": out[k][1][:600]} for k in DIMENSIONS}
+
+
+def scores_text(dims: dict) -> str:
+    """The scores in a few characters, for a version's metadata: "identity=4,correctness=2,..." (judged ones)."""
+    return ",".join(f"{k}={v['score']}" for k, v in (dims or {}).items() if v.get("score"))
 
 
 def summarize(review: dict) -> str:
@@ -318,6 +693,10 @@ def summarize(review: dict) -> str:
     bad = [b for b in beats if b["verdict"] == "retake"]
     head = (f"{len(beats) - len(bad)}/{len(beats)} clips ok" + (" (free checks only)" if review.get("freeOnly") else "")
             if beats else "no clips checked")
+    film = review.get("film") or {}
+    if film.get("minutes"):
+        lo, hi = film.get("target") or TARGET_MINUTES
+        head += f"; {film['minutes']:.1f} min" + ("" if lo <= film["minutes"] <= hi else f" (target {lo:g}-{hi:g})")
     parts = []
     for b in bad:
         f = next(x for x in b["findings"] if x["severity"] == "major" and x["shown"])
@@ -332,20 +711,40 @@ def summarize(review: dict) -> str:
                                for (t, h, e), bs in by.items()))
     elif voice.get("readings"):
         parts.append("narration readings ok")
+    for f in [x for x in film.get("findings") or [] if x["kind"] != "duration" and x["severity"] == "major"][:2]:
+        parts.append(f"{f['what']}" + (f" (b{f['beat']})" if isinstance(f.get("beat"), int) else ""))
+    for i in [x for x in ((film.get("judge") or {}).get("issues") or []) + ((review.get("story") or {}).get("issues")
+              or []) if x["severity"] == "major"][:2]:
+        parts.append((f"b{i['beat']} " if isinstance(i.get("beat"), int) else "") + i["what"])
     text = head + (": " + "; ".join(parts) if parts else "")
     return text if len(text) <= 300 else text[:297] + "..."
 
 
+def _guard(out: dict, key: str, call, log):
+    """Run one judge call into out[key]: a budget or time stop ends the judging (-> its message); a failed call is
+    recorded in its place and the review goes on."""
+    try:
+        out[key] = call()
+    except StopRun as e:
+        out[key] = {"error": f"not judged: {e}"}
+        return str(e)
+    except (GeminiError, ValueError, ReviewError, OSError, subprocess.CalledProcessError) as e:
+        out[key] = {"error": str(e)[:300]}
+        log(f"[review] {key}: {str(e)[:200]}")
+    return None
+
+
 def review(folder: str, ai: Client | None = None, log=print, free_only: bool = False, beats=None) -> dict:
     """Review the film in `folder` and write folder/review.json. -> the review. `ai` is needed unless free_only;
-    `beats` (beat numbers) limits it to those beats. A budget or time stop (StopRun) ends the judge's part; what was
-    checked is kept."""
+    `beats` (beat numbers) limits it to those beats' clips (no film, story or narration judging). A budget or time stop
+    (StopRun) ends the judging; what was checked is kept."""
     with open(os.path.join(folder, "project.json"), encoding="utf-8") as f:
         project = json.load(f)
     if not free_only and ai is None:
         raise ReviewError("the judge needs a Gemini client (or review with free_only)")
-    out = {"format": 1, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "model": None if free_only else REVIEW_MODEL, "freeOnly": free_only, "beats": [], "narration": None}
+    out = {"format": 2, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "model": None if free_only else REVIEW_MODEL, "freeOnly": free_only, "beats": [], "narration": None,
+           "story": None, "film": None}
     start_usd = ai.ledger.total if ai else 0.0
     stopped = None
     for s in project["scenes"]:
@@ -359,31 +758,37 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
         findings = free_findings(free)
         b["free"] = free
         if not free_only and not stopped:
-            try:
-                b["judge"] = judge_clip(ai, project, s, folder, free["visibleSec"])
-                findings += b["judge"]["issues"]
-            except StopRun as e:
-                stopped = str(e)
-                b["judge"] = {"error": f"not judged: {e}"}
-            except (GeminiError, ValueError) as e:
-                b["judge"] = {"error": str(e)[:300]}
+            stopped = _guard(b, "judge", lambda: judge_clip(ai, project, s, folder, free["visibleSec"]), log)
+            findings += (b["judge"] or {}).get("issues") or []
         b["findings"] = sorted(findings, key=lambda x: (x["t"], x["source"]))
         b["verdict"] = beat_verdict(findings)
         out["beats"].append(b)
         log(f"[review] beat {b['index']}: {b['verdict']}" + "".join(
             f"\n    {x['t']:5.2f}s {x['severity']:5} {x['kind']}: {x['what']}" + ("" if x["shown"] else " (not in the film)")
             for x in b["findings"]))
-    terms = terms_of(project) if project.get("language") == "zh" else []
-    if terms and not free_only and not stopped:
-        try:
-            out["narration"] = judge_voice(ai, project, folder, terms)
-            for r in out["narration"]["readings"]:
-                log(f"[review] narration b{r['beat']} {r['term']}: heard {r['heard']}, expected {r['expected']}"
-                    + ("" if r["ok"] else "  <- wrong"))
-        except StopRun as e:
-            stopped = str(e)
-        except (GeminiError, ValueError) as e:
-            out["narration"] = {"error": str(e)[:300]}
+    if not beats:
+        film = film_checks(project, folder)
+        out["film"] = {**film, "findings": film_findings(film), "judge": None}
+        if not free_only and not stopped:
+            terms = terms_of(project) if project.get("language") == "zh" else []
+            stopped = _guard(out, "narration", lambda: judge_voice(ai, project, folder, terms), log)
+        if not free_only and not stopped:
+            stopped = _guard(out, "story", lambda: judge_story(ai, project), log)
+        if not free_only and not stopped and film["film"]:
+            stopped = _guard(out["film"], "judge", lambda: judge_film(ai, project, folder, film), log)
+        for r in (out["narration"] or {}).get("readings") or []:
+            log(f"[review] narration b{r['beat']} {r['term']}: heard {r['heard']}, expected {r['expected']}"
+                + ("" if r["ok"] else "  <- wrong"))
+        for x in out["film"]["findings"] + ((out["film"].get("judge") or {}).get("issues") or []) \
+                + ((out["story"] or {}).get("issues") or []):
+            at = f"{x['t']:6.1f}s " if x.get("t") is not None else ""
+            log(f"[review] film {at}{x['severity']:5} {x['kind']}: {x['what']}"
+                + (f" (b{x['beat']})" if isinstance(x.get("beat"), int) else ""))
+        out["dimensions"] = dimensions(out)
+        out["scores"] = scores_text(out["dimensions"])
+        for k, v in out["dimensions"].items():
+            if v["score"] is not None:
+                log(f"[review] {k:12} {v['score']}/5  {v['why'][:160]}")
     out["usd"] = round((ai.ledger.total if ai else 0.0) - start_usd, 4)
     if stopped:
         out["stopped"] = stopped

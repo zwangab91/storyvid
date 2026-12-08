@@ -57,7 +57,8 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
                                                  #   add -f clips="no-sheets settle" to ask without the sheets and
                                                  #   to settle (a deviation; ARCHITECTURE.md, Deviations)
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
-  -f experiment=<id> -f review=only -f dry_run=false   # the automatic review of what <id> holds (~$0.07 a clip)
+  -f experiment=<id> -f review=only -f dry_run=false   # the automatic review of what <id> holds: the owner's
+                                                 #   evaluation dimensions scored 1-5 (~$0.55 for a 1-min film)
                                                  #   review=on: after a run; review=free: frame checks only, $0
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # deploy only
 gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..." -f marked_by=claude

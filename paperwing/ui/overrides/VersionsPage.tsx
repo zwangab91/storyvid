@@ -69,6 +69,7 @@ interface VersionRow {
   verdictBy?: string; // who recorded the verdict: the owner's account, or "Claude, dispatched by ..."
   note?: string;
   check?: string; // the automatic review's summary (paperwing/review.py), when the version has one for its clips
+  scores?: string; // its 1-5 score per evaluation dimension: "identity=4,correctness=2,..."
   restoredFrom?: string | number; // its content started from this older version (Continue from)
   basedOn?: string | number; // its changes were made on this version, though a newer one had been saved
   parent?: string; // where it came from: films/<id>@N (the one before) or experiments/<id>@N (a promotion)
@@ -345,15 +346,41 @@ function verdictWho(by?: string): string {
 
 /** The automatic review's summary under a version: free frame checks and, when asked for, a Gemini judge. It is not a
  *  verdict: the owner (or Claude, marked as such) records those. */
-function CheckLine({ text }: { text?: string }) {
-  if (!text) return null;
+function CheckLine({ text, scores }: { text?: string; scores?: string }) {
+  if (!text && !scores) return null;
+  const chips = (scores || '')
+    .split(',')
+    .map((x) => x.split('='))
+    .filter(([k, v]) => k && Number(v) >= 1);
   return (
-    <p className="flex items-start gap-1.5 text-[12px] text-[#57534E]" title={`Automatic check: ${text}`}>
-      <ScanEye className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-      <span className="line-clamp-2">
-        <span className="font-medium">Automatic check:</span> {text}
-      </span>
-    </p>
+    <div className="space-y-1">
+      {text && (
+        <p className="flex items-start gap-1.5 text-[12px] text-[#57534E]" title={`Automatic check: ${text}`}>
+          <ScanEye className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <span className="line-clamp-2">
+            <span className="font-medium">Automatic check:</span> {text}
+          </span>
+        </p>
+      )}
+      {chips.length > 0 && (
+        <div className="flex flex-wrap gap-1 pl-5" title="Automatic scores, 1 (poor) to 5 (excellent)">
+          {chips.map(([k, v]) => {
+            const n = Number(v);
+            const cls =
+              n >= 4
+                ? 'border-[#2B7A4B]/30 bg-[#2B7A4B]/10 text-[#2B7A4B]'
+                : n <= 2
+                  ? 'border-[#D63A2A]/30 bg-[#D63A2A]/10 text-[#D63A2A]'
+                  : 'border-[#57534E]/30 bg-[#F2F0EB] text-[#57534E]';
+            return (
+              <span key={k} className={`rounded border px-1.5 py-px font-mono text-[10px] tabular-nums ${cls}`}>
+                {k} {n}
+              </span>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -813,7 +840,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                             {detail(r)}
                           </p>
                         )}
-                        <CheckLine text={r.check} />
+                        <CheckLine text={r.check} scores={r.scores} />
                         <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
                           {r.beats ?? 0} scenes · {r.clips ?? 0}/{r.beats ?? 0} clips · {money(r.usd)} spent so far
                           {r.link && (
@@ -886,7 +913,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                             </p>
                           )
                         )}
-                        <CheckLine text={e.check} />
+                        <CheckLine text={e.check} scores={e.scores} />
                         <div className="flex flex-wrap items-center gap-1.5">
                           {fromChip(e.from)}
                           {(e.promotedAs || []).map((x) => (

@@ -328,7 +328,8 @@ class PaperwingUI:
                                  "from": {k: par.get(k) for k in ("area", "film", "version")},
                                  "promotedAs": promoted.get(name, []), "promoted": dones.get(name), **{
                                      k: last.get(k) for k in ("version", "saved", "by", "what", "usd", "beats",
-                                                              "clips", "verdict", "verdictBy", "note", "check")}})
+                                                              "clips", "verdict", "verdictBy", "note", "check",
+                                                              "scores")}})
             exps.sort(key=lambda e: e.get("saved") or "", reverse=True)
         draft = None
         if f.area == "films":

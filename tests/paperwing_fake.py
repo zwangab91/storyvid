@@ -189,6 +189,10 @@ class FakeGemini:
             return Resp(_gen([{"text": __import__("json").dumps(self.judge_clip(body))}]))
         if "readings" in props:  # its narration check
             return Resp(_gen([{"text": __import__("json").dumps(self.judge_voice(body))}]))
+        if "storyScores" in props:  # its story judge
+            return Resp(_gen([{"text": __import__("json").dumps(self.judge_story(body))}]))
+        if "scores" in props:  # its whole-film judge
+            return Resp(_gen([{"text": __import__("json").dumps(self.judge_film(body))}]))
         raise AssertionError(f"unexpected call {url}")
 
     # -------------------------------------------------------------- the automatic review's judge (tests replace these)
@@ -196,7 +200,16 @@ class FakeGemini:
         return {"opensOnKeyframe": True, "issues": [], "props": "", "motion": 4, "summary": "fine"}
 
     def judge_voice(self, body) -> dict:
-        return {"readings": []}
+        return {"readings": [], "score": 5, "delivery": "warm"}
+
+    def judge_story(self, body) -> dict:
+        return {"storyScores": [{"dimension": d, "score": 4, "why": "good"} for d in
+                                ("plot", "faithfulness", "age-fit", "language")], "issues": [], "summary": "fine"}
+
+    def judge_film(self, body) -> dict:
+        return {"scores": [{"dimension": d, "score": 4, "why": "good"} for d in
+                           ("identity", "coherence", "style", "engaging", "aesthetics", "music", "narration", "match")],
+                "issues": [], "summary": "fine"}
 
     def get(self, url, headers=None, timeout=None):
         raise AssertionError(f"unexpected GET {url}")

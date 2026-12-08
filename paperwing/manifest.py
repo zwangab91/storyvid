@@ -519,7 +519,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     est = estimate(project, mode, m["_dub"], stages, version)
     review_usd = 0.0
     if checking == "on":  # every beat will have a clip to watch when the run ends
-        review_usd = round(est["beats"] * R.CLIP_USD + (R.VOICE_USD if project["language"] == "zh" else 0), 2)
+        review_usd = R.planned_usd(est["beats"])
         est["usd"] = round(est["usd"] + review_usd, 2)
     try:
         budget, minutes = caps(m)
