@@ -159,12 +159,11 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 - `paperwing/gcs.py` (the bucket over Cloud Storage's JSON API, keyless credentials, signed links) and
   `paperwing/store.py` (versions, `pull`, `push`, `watch`, `restore`, `mark`, promote and copy;
   `python -m paperwing.store --help`).
-- The workflow saves paperwing runs to the bucket as they go (`store watch` beside the pipeline, a final `store push`
-  also when a run fails or is cancelled), loads a film's latest version first, and copies a film from
-  `generated-assets` the first time it is used. `area: experiments` runs an iteration; `task: import-films` and
-  `verify-films` copy and check films.
-- The Cloud Run job (docs/CLOUD_RUN.md, `paperwing/job.py`) saves runs the same way; it never reads
-  `generated-assets`, so a film still only there is copied with `task: import-films` before its first run there.
+- Every run is an execution of the Cloud Run job (docs/CLOUD_RUN.md, `paperwing/job.py`), started by the Films
+  workflow (`.github/workflows/films.yml`): it loads the film's latest version first (or the checkpoint of a run that
+  died before saving), saves each paid file as it lands (`store watch`) and the run as one version at its end (`store
+  push`, also when the run fails or is cancelled). `area: experiments` runs an iteration. Nothing reads or writes
+  `generated-assets` any more; the four r3 films were copied from it into the bucket on 2026-12-06.
 - The hosted studio reads and edits films in the bucket (`STUDIO_STORE=gcs`): Paperwing's screens keep changes in
   the film's draft until Save Version, and each film's versions page has Continue from and Promote. (The classic page,
   where each edit was a version of its own, is no longer on the site.)
@@ -198,7 +197,8 @@ unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sig
 
 **Switching it on:** the owner runs `scripts/setup_storage.sh` once in Cloud Shell (this session cannot sign in to
 Google Cloud) and passes on the `PAPERWING_STORE {...}` line it prints (bucket and project names, no secrets). Then:
-commit it as `paperwing/store.json`; run the workflow with `task: import-films` for the four r3 films; set
+commit it as `paperwing/store.json`; copy any films made before it into the bucket (`python -m paperwing.store
+import <folder> films/<id>`, which verifies each file); set
 `STUDIO_STORE=gcs`, `STUDIO_VIEW_PASSWORD` and `STUDIO_READ_TOKEN` on the Vercel project and redeploy; give Claude
 Code's environment the read token as a network secret for the studio's host, so sessions can pull films
 (`python -m paperwing.store --studio`).

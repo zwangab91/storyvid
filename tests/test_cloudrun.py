@@ -1,6 +1,6 @@
 """Film runs on Cloud Run, offline: the inputs a run accepts (paperwing.cloudrun), the Admin API calls that start and
 list runs (a fake Cloud Run), the job program that loads, runs and saves a film (paperwing.job, against
-tests/gcs_fake.py with a stand-in for storyvid.assets), the metadata-server sign-in, and the studio's run API."""
+tests/gcs_fake.py with a stand-in for python -m paperwing make), the metadata-server sign-in, and the studio's run API."""
 from __future__ import annotations
 
 import json
@@ -108,8 +108,7 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
     ok = C.check_inputs({"MANIFEST": "paperwing/runs/pw_red_r3.json", "PAPERWING_STAGES": "videos, music",
                          "DRY_RUN": True})
     assert ok == {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "films", "EXPERIMENT": "", "FROM": "",
-                  "NOTE": "", "PAPERWING_STAGES": "videos music", "MAX_IMAGES": "12", "DRY_RUN": "true",
-                  "NEW": "false"}
+                  "NOTE": "", "PAPERWING_STAGES": "videos music", "DRY_RUN": "true", "NEW": "false"}
     assert C.target_of(ok) == ("films", "pw_red_r3")
     exp = C.check_inputs({"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "experiments",
                           "EXPERIMENT": "red-try", "FROM": "films/pw_red_r3@4"})
@@ -120,10 +119,55 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
                 {"MANIFEST": "paperwing/runs/a.json", "AREA": "experiments", "EXPERIMENT": "../x"},
                 {"MANIFEST": "paperwing/runs/a.json", "AREA": "experiments", "FROM": "gs://elsewhere"},
                 {"MANIFEST": "paperwing/runs/a.json", "FROM": "new"},
-                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_STAGES": "render"},
-                {"MANIFEST": "paperwing/runs/a.json", "MAX_IMAGES": "lots"}):
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_STAGES": "render"}):
         with pytest.raises(ValueError):
             C.check_inputs(bad)
+
+
+def test_the_films_workflow_inputs_become_a_runs_inputs():
+    env = {"MANIFEST": "paperwing/runs/pw_red_r3.json", "DRY_RUN": "true", "AREA": "films", "FROM": "new",
+           "STAGES": "videos", "EXPERIMENT": "", "NOTE": ""}
+    run = C.check_inputs(C.workflow_inputs(env))  # from=new on a film: the film is new
+    assert (run["NEW"], run["FROM"], run["PAPERWING_STAGES"], run["DRY_RUN"]) == ("true", "", "videos", "true")
+    run = C.check_inputs(C.workflow_inputs({**env, "AREA": "experiments", "FROM": "new:films/pw_red_r3",
+                                            "EXPERIMENT": "timing", "DRY_RUN": "false"}))
+    assert (run["NEW"], run["FROM"], run["DRY_RUN"]) == ("false", "new:films/pw_red_r3", "false")
+    assert C.target_of(run) == ("experiments", "timing")
+    with pytest.raises(ValueError):  # a film run continues the film: films/<id> is for experiments
+        C.check_inputs(C.workflow_inputs({**env, "FROM": "films/pw_red_r3"}))
+
+
+def test_dispatch_check_needs_no_sign_in(monkeypatch, tmp_path, capsys):
+    (tmp_path / "paperwing" / "runs").mkdir(parents=True)
+    (tmp_path / "paperwing" / "runs" / "pw_red_r3.json").write_text("{}")
+    monkeypatch.chdir(tmp_path)
+    for k, v in {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "experiments", "EXPERIMENT": "timing",
+                 "FROM": "new:films/pw_red_r3", "DRY_RUN": "true"}.items():
+        monkeypatch.setenv(k, v)
+    assert C.main(["dispatch", "--check"]) == 0
+    assert capsys.readouterr().out == "ok: paperwing/runs/pw_red_r3.json -> experiments/timing (dry run)\n"
+    monkeypatch.setenv("MANIFEST", "paperwing/runs/missing.json")
+    assert C.main(["dispatch", "--check"]) == 2
+
+
+def test_a_run_deploys_first_only_when_the_job_runs_other_pipeline_code():
+    def git(results):
+        calls = []
+
+        def run(argv, capture_output=True):
+            calls.append(argv)
+            return type("R", (), {"returncode": results.pop(0)})()
+        return run, calls
+    assert C.needs_deploy(None)[0] is True
+    run, calls = git([1])  # the deployed commit is not in this checkout
+    assert C.needs_deploy("abc123", run=run)[0] is True and calls[0][:3] == ["git", "cat-file", "-e"]
+    run, calls = git([0, 0])
+    deploy, why = C.needs_deploy("abc123", "HEAD", run=run)
+    assert deploy is False and "no deploy needed" in why
+    assert calls[1][:5] == ["git", "diff", "--quiet", "abc123", "HEAD"] and "paperwing" in calls[1]
+    assert ":(exclude)paperwing/webapp" in calls[1]  # the site is not in the image
+    run, _ = git([0, 1])
+    assert C.needs_deploy("abc123", run=run)[0] is True
 
 
 # ---------------------------------------------------------------------------------------------- the API
@@ -133,7 +177,7 @@ def test_a_run_starts_with_its_inputs_as_the_jobs_environment(cloud, run):
     assert (method, url) == ("POST", f"https://run.googleapis.com/v2/{JOB}:run")
     env = {v["name"]: v["value"] for v in body["overrides"]["containerOverrides"][0]["env"]}
     assert env == {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "films", "EXPERIMENT": "", "FROM": "",
-                   "NOTE": "", "PAPERWING_STAGES": "videos", "MAX_IMAGES": "12", "DRY_RUN": "false", "NEW": "false"}
+                   "NOTE": "", "PAPERWING_STAGES": "videos", "DRY_RUN": "false", "NEW": "false"}
     assert "GEMINI_API_KEY" not in env and body["overrides"]["taskCount"] == 1  # the key is the job's own
     assert e["id"] == "cr-paperwing-run-00001" and e["status"] == "queued" and e["target"] == "films/pw_red_r3"
     assert e["url"] == ("https://console.cloud.google.com/run/jobs/executions/details/us-east1/paperwing-run-00001/"
@@ -215,7 +259,7 @@ def test_on_cloud_run_tokens_come_from_the_metadata_server(monkeypatch):
 
 
 # ---------------------------------------------------------------------------------------------- the job
-FAKE_ASSETS = textwrap.dedent('''
+FAKE_MAKE = textwrap.dedent('''
     import json, os, sys
     manifest, out = sys.argv[1], sys.argv[sys.argv.index("--out") + 1]
     os.makedirs(os.path.join(out, "media"), exist_ok=True)
@@ -258,8 +302,8 @@ def jobenv(tmp_path, monkeypatch):
     (repo / "paperwing" / "runs").mkdir(parents=True)
     (repo / "paperwing" / "runs" / "pw_red_r3.json").write_text(json.dumps({"kind": "paperwing", "pilot": "x"}))
     (repo / "paperwing" / "runs" / "hybrid.json").write_text(json.dumps({"kind": "hybrid"}))
-    script = tmp_path / "fake_assets.py"
-    script.write_text(FAKE_ASSETS)
+    script = tmp_path / "fake_make.py"
+    script.write_text(FAKE_MAKE)
     monkeypatch.chdir(repo)
     for name in ("CLOUD_RUN_EXECUTION", "GITHUB_RUN_ID"):
         monkeypatch.delenv(name, raising=False)
@@ -269,7 +313,7 @@ def jobenv(tmp_path, monkeypatch):
         env = {"MANIFEST": "paperwing/runs/pw_red_r3.json", "GEMINI_API_KEY": "k", "PAPERWING_WATCH_SECONDS": "0.05",
                "PATH": os.environ.get("PATH", ""), **env}
         rc = J.main(env, st=st, cloud=NoOthers(env.pop("_active", ())), workdir=str(work / f"w{n}"),
-                    assets_cmd=[sys.executable, str(script)])
+                    make_cmd=[sys.executable, str(script)])
         calls = [json.loads(x) for x in (work / f"w{n}" / "calls.txt").read_text().splitlines()] \
             if (work / f"w{n}" / "calls.txt").exists() else []
         return rc, calls
@@ -279,12 +323,12 @@ def jobenv(tmp_path, monkeypatch):
 def test_a_film_with_nothing_in_the_bucket_is_refused_unless_it_is_new(jobenv, capsys):
     st, go = jobenv["st"], jobenv["go"]
     rc, calls = go(1)
-    assert rc == 3 and calls == [] and "import-films" in capsys.readouterr().out
+    assert rc == 3 and calls == [] and "from=new" in capsys.readouterr().out
     rc, calls = go(2, DRY_RUN="true")  # a dry run costs nothing: it may estimate a film made from scratch
     assert rc == 0 and calls[0]["argv"][-1] == "--dry-run" and st.latest_number("films", "pw_red_r3") == 0
     rc, calls = go(3, NEW="true", PAPERWING_STAGES="videos")
     assert rc == 0 and calls[0]["stages"] == "videos" and calls[0]["key"] == "k"
-    assert calls[0]["argv"] == ["paperwing/runs/pw_red_r3.json", "--out", calls[0]["argv"][2], "--max-images", "12"]
+    assert calls[0]["argv"] == ["paperwing/runs/pw_red_r3.json", "--out", calls[0]["argv"][2]]
     h = st.history("films", "pw_red_r3")
     assert [x["version"] for x in h] == [1] and h[0]["clips"] == 1
 

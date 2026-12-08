@@ -21,13 +21,7 @@ except Exception:  # the viewer still works without the pipeline's dependencies
 
 CLIENT_FACTORY = None  # tests put a fake Gemini here: a callable(ledger=, log=) -> genai.Client
 
-# Rough prices, the same figures the manifest estimate uses (manifest.estimate imports them; genai.PRICES list prices,
-# Omni and hydrogen estimated).
-CLIP_USD_PER_SEC = 12.0 * 5792 / 1e6
-IMAGE_USD = 0.045
-CUE_USD = 0.04
-STORYBOARD_USD = 0.6
-VOICE_SESSION_USD = 0.12
+from ..manifest import CLIP_USD_PER_SEC, CUE_USD, IMAGE_USD, STORYBOARD_USD, VOICE_SESSION_USD  # noqa: E402
 
 
 class Job:

@@ -1,4 +1,4 @@
-"""One film run on Google Cloud Run (docs/CLOUD_RUN.md): the Generate assets workflow's bucket path, as one program.
+"""One film run on Google Cloud Run (docs/CLOUD_RUN.md): how every film is made.
 
 The Cloud Run job `paperwing-run` runs this with its inputs in the environment (paperwing/cloudrun.py starts it):
 
@@ -9,17 +9,15 @@ The Cloud Run job `paperwing-run` runs this with its inputs in the environment (
                       new (from scratch), or new:films/<id>[@N] (from scratch, as a branch of that version)
     NOTE              what an experiment changes; kept with its version
     PAPERWING_STAGES  only these Auto Produce stages (empty: all, as Paperwing)
-    MAX_IMAGES        storyvid.assets' image cap (default 12)
     DRY_RUN           true: print the plan and estimate only
     NEW               true: the film (or the experiment's start) has nothing in the bucket yet, and that is intended
     GEMINI_API_KEY    from Secret Manager (the job's own setting; not an input)
 
-Like the workflow it (1) loads the film: an unfinished checkpoint of the same target first (a run that died before
+It (1) loads the film: an unfinished checkpoint of the same target first (a run that died before
 its save: nothing paid is paid for again), else the target's latest version, else an experiment's start; (2) runs
-`python -m storyvid.assets` on the manifest while a watcher uploads each paid file as it lands; (3) saves the run as
-one version, then makes the Library card's preview copy. Unlike the workflow it never reads the generated-assets
-branch: a film with no version in the bucket is refused unless NEW=true, so a film still only on that branch is not
-made again from scratch by mistake (copy it first: the workflow's task import-films).
+`python -m paperwing make` on the manifest while a watcher uploads each paid file as it lands; (3) saves the run as
+one version, then makes the Library card's preview copy. A film with no version in the bucket is refused unless
+NEW=true, so a typo in a manifest's name does not quietly start a film from scratch.
 """
 from __future__ import annotations
 
@@ -45,7 +43,7 @@ def log(msg: str):
 
 
 def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
-    """Write what the run starts from into `out`. -> (area, film, base record or None): the workflow's load step."""
+    """Write what the run starts from into `out`. -> (area, film, base record or None)."""
     area, film = C.target_of(inputs)
     dry = inputs["DRY_RUN"] == "true"
     media = not dry
@@ -79,21 +77,19 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
             return area, film, st.record(sa, sf, v)
         if not (new or dry or fresh):
             raise Refused(f"{ref_text(sa, sf)} has no versions in the bucket, so {ref_text(area, film)} would start from "
-                          "scratch and pay for everything again. If the film is still only on the generated-assets "
-                          f"branch, copy it first (gh workflow run assets.yml -f task=import-films -f films={sf}); to "
-                          "start from scratch on purpose, run with NEW=true (or FROM=new).")
+                          "scratch and pay for everything again. Check the name; to start from scratch on purpose, "
+                          "run with FROM=new (or FROM=new:films/<id> to show it as a branch of a film).")
         log(f"{ref_text(sa, sf)} has no versions; {ref_text(area, film)} starts from scratch")
         return area, film, None
     if area == "films" and not (new or dry):
         raise Refused(f"{ref_text(area, film)} has no versions in the bucket, so this run would make it from scratch. "
-                      "If the film is still only on the generated-assets branch, copy it first (gh workflow run "
-                      f"assets.yml -f task=import-films -f films={film}); for a new film, run with NEW=true.")
+                      "Check the manifest's name; for a new film, start the run with from=new (NEW=true).")
     log(f"{ref_text(area, film)} is new" + (" (a dry run: its estimate is for a film made from scratch)" if dry else ""))
     return area, film, None
 
 
 def save(st: Store, out: str, area: str, film: str, base: dict | None, note: str) -> bool:
-    """The workflow's save step: one version of the run (three tries), then the Library card's preview copy."""
+    """One version of the run (three tries), then the Library card's preview copy."""
     if not os.path.isfile(os.path.join(out, "project.json")):
         log("Nothing to save.")
         return True
@@ -118,7 +114,7 @@ def save(st: Store, out: str, area: str, film: str, base: dict | None, note: str
     return False
 
 
-def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = None, assets_cmd=None) -> int:
+def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = None, make_cmd=None) -> int:
     env = dict(os.environ if env is None else env)
     try:
         inputs = C.check_inputs(env)
@@ -160,8 +156,8 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
     except Refused as e:
         log(f"[job] error: {e}")
         return 3
-    cmd = assets_cmd or [sys.executable, "-m", "storyvid.assets"]
-    args = cmd + [manifest, "--out", out, "--max-images", inputs["MAX_IMAGES"]]
+    cmd = make_cmd or [sys.executable, "-m", "paperwing", "make"]
+    args = cmd + [manifest, "--out", out]
     child_env = {**env, "PAPERWING_STAGES": inputs["PAPERWING_STAGES"], "PYTHONUNBUFFERED": "1"}
     if dry:
         return subprocess.call(args + ["--dry-run"], env=child_env)

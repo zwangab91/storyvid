@@ -1,8 +1,9 @@
 # Build the film-run image and deploy it to the Cloud Run job (docs/CLOUD_RUN.md).
 #
 # Runs on every push to main that changes the pipeline, and on demand: from the Actions tab, or for a branch with
-#   gh workflow run assets.yml --ref <branch> -f task=deploy-cloud-run
-# (assets.yml calls this workflow, so a branch's code can be deployed and tried before it is merged).
+#   gh workflow run films.yml --ref <branch> -f task=deploy
+# The Films workflow (films.yml) also calls it before a run whenever the job runs other code than the run's ref, so a
+# branch's code can be tried before it is merged.
 # It signs in keylessly as the deploy account (scripts/setup_cloud_run.sh), builds cloudrun/Dockerfile, pushes the
 # image to Artifact Registry, copies the repository secret GEMINI_API_KEY into Secret Manager when it changed, and
 # points the job paperwing-run at the new image. Until setup_cloud_run.sh has run it stops after the build, with a
@@ -14,10 +15,9 @@ on:
     branches: [main]
     paths:
       - cloudrun/**
-      - storyvid/**
       - paperwing/**
       - "!paperwing/ui/**"
-      - "!paperwing/webapp/static/**"
+      - "!paperwing/webapp/**"
       - "!paperwing/parity/**"
       - .github/workflows/cloud-run.yml
   workflow_call:
@@ -64,9 +64,8 @@ jobs:
       - name: Check the image
         run: |
           docker run --rm --entrypoint python "$IMAGE" -c "
-          import skia, cv2, numpy, requests
-          from paperwing import job, cloudrun, cinema, fonts
-          import storyvid.assets
+          import skia, numpy, requests
+          from paperwing import job, cloudrun, cinema, fonts, manifest, pipeline, previews, store, __main__
           for f in fonts.FILES: fonts.font_path(f)
           print('image ok: skia', skia.__version__, 'fonts in', fonts.font_dir())"
           docker run --rm --entrypoint ffmpeg "$IMAGE" -hide_banner -version | head -1

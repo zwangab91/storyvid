@@ -1,5 +1,6 @@
 """Command line for the Paperwing Studio port.
 
+    python -m paperwing make MANIFEST --out OUT [--dry-run] [--parallel N]   a film from a manifest in paperwing/runs/
     python -m paperwing new  OUT --pilot pilot-jingwei
     python -m paperwing new  OUT --title "The Tortoise and the Hare" --language en --source story.txt
     python -m paperwing run  OUT [--stages storyboard,voices,sheets,keyframes,videos,music] [--budget 12] [--minutes 160]
@@ -10,6 +11,11 @@
     python -m paperwing studio [--projects DIR ...] [--port 8765] [--host 127.0.0.1]
     python -m paperwing studio --snapshot OUT_DIR --projects DIR ... [--fit-mb 30] [--video-kbps N]
     python -m paperwing studio --github [--port 8765]   the hosted (Vercel) app over generated-assets, served locally
+
+`make` is how every film is made (the Cloud Run job, paperwing/job.py, runs it): it creates OUT from the manifest
+the first time, or continues OUT's project.json, runs Auto Produce within the manifest's budget_usd and minutes, and
+renders the film when every beat has a clip (paperwing/manifest.py). --dry-run prints the plan and estimate and calls
+nothing. Exit 1 if the manifest is refused or the film could not be rendered (everything paid for is still in OUT).
 
 `run` needs GEMINI_API_KEY. It runs the studio's stages in order, as Paperwing's Auto Produce does. With
 --mode smart-complete (the default, "Complete Missing Steps") it skips what is already done, so running it again
@@ -70,6 +76,21 @@ def cmd_new(a):
     os.makedirs(a.out, exist_ok=True)
     Studio(project, a.out, Client(api_key="", ledger=Ledger()), _log)
     _log(f"new project {project['id']} ({project['title']}) in {a.out}")
+
+
+def cmd_make(a):
+    from .manifest import ManifestError, run as run_manifest
+    out = a.out or os.path.join("generated", os.path.splitext(os.path.basename(a.manifest))[0])
+    try:
+        r = run_manifest(a.manifest, out, a.dry_run, parallel=a.parallel)
+    except ManifestError as e:
+        print(f"[paperwing] error: {e}", file=sys.stderr, flush=True)
+        return 1
+    if r.get("export_failed"):  # everything paid for is saved; the film is not
+        print(f"[paperwing] error: the film was not rendered ({'; '.join(r['export_failed'])})", file=sys.stderr,
+              flush=True)
+        return 1
+    return 0
 
 
 def cmd_run(a):
@@ -156,6 +177,13 @@ def cmd_studio(a):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m paperwing")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    k = sub.add_parser("make", help="make (or continue) a manifest's film: how every film is made")
+    k.add_argument("manifest")
+    k.add_argument("--out", help="the film's folder (default: generated/<manifest name>)")
+    k.add_argument("--dry-run", action="store_true", help="print the plan and the estimate; call nothing")
+    k.add_argument("--parallel", type=_parallel, metavar="N",
+                   help="up to N (1-8) paid steps at once, overriding PAPERWING_PARALLEL and the manifest's "
+                        "\"parallel\" (default: the manifest's, else one at a time as Paperwing)")
     n = sub.add_parser("new")
     n.add_argument("out")
     n.add_argument("--pilot")
@@ -208,7 +236,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "new" and not a.pilot and not (a.title and a.source):
         ap.error("new needs --pilot, or --title and --source")
-    return {"new": cmd_new, "run": cmd_run, "export": cmd_export, "dub": cmd_dub, "status": cmd_status,
+    return {"make": cmd_make, "new": cmd_new, "run": cmd_run, "export": cmd_export, "dub": cmd_dub, "status": cmd_status,
             "studio": cmd_studio}[a.cmd](a)
 
 

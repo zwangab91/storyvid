@@ -370,7 +370,7 @@ returns.
 | `locales.py` | `src/utils/audioLocales.ts`: one picture, a script and narration per language (`audioLocales`, `activeAudioLocale`), archive refs |
 | `moods.py`, `measure.py` | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`, the estimates and media measuring in `apiClient.ts` |
 | `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` | `src/utils/cinemaEngine.ts`: a CanvasRenderingContext2D stand-in on Skia (HarfBuzz shaping, per-character font fallback, the web fonts the page loads with Chrome's weight matching and optical sizing), and Web Audio `AudioParam` automation rendered incrementally |
-| `manifest.py` | `"kind": "paperwing"` manifests for the "Generate assets" workflow (`paperwing/runs/`) |
+| `manifest.py` | `"kind": "paperwing"` manifests (`paperwing/runs/`), made by `python -m paperwing make` on Cloud Run |
 | `gcs.py`, `store.py` | not ported (Paperwing saves to Drive by hand): the bucket and its film versions, below |
 | `pilots.json`, `pilot_assets/` | `src/data/pilotStories.ts` and the pilot art Paperwing ships |
 
@@ -463,7 +463,7 @@ The differences are:
   refuses stages without `storyboard` before any call: voicing or drawing the placeholder would make it stop looking
   like one, and the Director would never run.
 - `"parallel": N` (a manifest key, 1–8; `PAPERWING_PARALLEL` overrides it, and `--parallel N` on
-  `python -m paperwing run` and `python -m storyvid.assets` overrides both; absent, 0 or 1 by default, which is
+  `python -m paperwing run` and `python -m paperwing make` overrides both; absent, 0 or 1 by default, which is
   Paperwing's one call at a time). Paperwing starts each Gemini call when the one before has returned, so a 7–8 beat
   film waits 8–11 minutes on Google. With N > 1, `studio.run(..., parallel=N)` keeps up to N paid steps in flight at
   once. The requests do not change, only when they start: the same functions build the same bodies.
@@ -635,8 +635,8 @@ them.
     `Cache-Control`. They are named by the film's content, so they belong to no version and are never replaced; so
     each is made from the render as its version recorded it (read at that generation, its sha256 checked), and a
     render a later one replaced is reported as not made rather than filed under the older content's name. Every
-    run makes them after its save (`python -m paperwing.store previews <ref>`, a warning if it fails); the workflow's
-    `make-previews` task makes them for films already in the bucket. `hosted.py` (`preview_of`) adds them to each MP4
+    run makes them after its save (a warning if it fails); `python -m paperwing.store previews <ref>` makes them for
+    a film from any machine that can write to the bucket. `hosted.py` (`preview_of`) adds them to each MP4
     in `storyvidStorage.films` (`preview: {url, storyboard: {url, w, h, cols, step, count}}`) from one listing of the
     prefix, kept a minute. A card with a storyboard loads no video until the pointer comes (the sheet gives the
     length), then fetches the copy while it waits the 0.4 s.
@@ -836,18 +836,16 @@ Hybrid manifests still save to `generated-assets`, which keeps the films made be
   recorded, and beside the film's own render, `<stem>.<hash8><ext>`, when the film has one, so a promotion that is
   not saved in the end changes nothing); `restore` re-saves an old version as the
   newest, keeping the latest ledger. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
-- The workflow (`assets.yml`), for paperwing manifests once `store.json` exists: loads the film's latest version
-  (a film still only on `generated-assets` is first saved from it: `scripts/branch_film.sh` checks out that one folder
-  with its history, and `store import` saves and verifies it byte for byte), or carries on from the checkpoint of a
-  run that died before saving (`store resume`), runs `store watch` beside the pipeline so each paid file is uploaded
-  once it stops changing, and ends with `store push` (renders included), also when the run fails or is cancelled:
-  one version per run. Inputs: `area: experiments` (with `experiment`, `from`, `note`) saves a pipeline iteration
-  under `experiments/<id>` starting from the film's latest version, reusing its files (`from: new` starts it from
-  scratch, unlinked; `from: new:films/<id>[@N]` starts it from scratch as a branch of that version: its first save
-  records the version as its parent without carrying any of its files, `store.link_only`, so the film's versions page
-  shows it); `task: import-films` /
-  `verify-films` copy and check films from the branch. Experiment runs are titled `... (experiment <id>)` and do not
-  lock the film. Hybrid manifests keep using the branch.
+- A run (`paperwing/job.py` on Cloud Run, below) carries on from the checkpoint of a run of the same target that died
+  before saving (`store resume`), else loads the film's latest version (or an experiment's start), runs `store watch`
+  beside the pipeline so each paid file is uploaded once it stops changing, and ends with `store push` (renders
+  included), also when the run fails or is cancelled: one version per run. Inputs: `area: experiments` (with
+  `experiment`, `from`, `note`) saves a pipeline iteration under `experiments/<id>` starting from the film's latest
+  version, reusing its files (`from: new` starts it from scratch, unlinked; `from: new:films/<id>[@N]` starts it from
+  scratch as a branch of that version: its first save records the version as its parent without carrying any of its
+  files, `store.link_only`, so the film's versions page shows it). Experiment runs are titled
+  `... (experiment <id>)` and do not lock the film. `store import` saves a folder made elsewhere as a version and
+  verifies it byte for byte.
 - The hosted studio with `STUDIO_STORE=gcs` (`webapp/bucket.py`): `BucketFolder` is a `ProjectFolder` over a film's
   latest version; media are signed links (signed in parallel, cached); an edit is the next version, retried once if
   someone saved first; the gallery of Paperwing's screens shows official films only; `history`, `restore`, `promote`
@@ -931,8 +929,9 @@ ever adds objects.
 - Tests: `tests/test_webapp_bucket.py` (takes, reviews, retakes, Golden Master, library, run kinds),
   `tests/test_paperwing_locales.py` (a pictures-then-clips manifest run), `tests/test_paperwing.py`.
 
-**Running it.** Paid stages run in GitHub Actions or on Cloud Run (the sandbox cannot reach Gemini): the
-"Generate assets" workflow with a manifest from `paperwing/runs/`, or the Cloud Run job below with the same manifest. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
+**Running it.** Paid stages run only on Cloud Run (the sandbox cannot reach Gemini): the Films workflow
+(`.github/workflows/films.yml`) starts the Cloud Run job below with a manifest from `paperwing/runs/`; on any machine,
+`python -m paperwing make <manifest> --out <dir> --dry-run` prints the plan and the estimate. Each manifest has a budget and a time limit (`budget_usd`, `minutes`): a paid
 run of a manifest without either, or with one that is not a number above 0, is refused before any call
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
 continues. An optional `"parallel": N` (1–8, `PAPERWING_PARALLEL` overrides it) runs up to N independent paid steps at
@@ -941,25 +940,27 @@ once, sending the same requests (the deviation above); a bad value is refused be
 existing beat's clip at its own target length (`ceil(voice + 0.9 s)` once voiced), for the run's stages; a finished
 film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech)
 of 11 s clips: the r3 rebuilds came back with 7–8 beats whose clips ran 10–14 s, not the 6–10 s the Director aims at
-(estimates for a new folder: $6.7–6.8 for the r3 pilots, actual $4.57–6.77). Different manifests run in parallel (one concurrency group per manifest); the push to `generated-assets`
-retries on races and leaves out any file over 95 MB. The workflow also renders the film whenever every beat has a clip,
-even when the run stopped on its budget or time limit (the export is free), and then records and exports any `"dub"`
+(estimates for a new folder: $6.7–6.8 for the r3 pilots, actual $4.57–6.77). Different films run at the same time (the
+job refuses a second run of the same film while one is going). A run also renders the film whenever every beat has a
+clip, even when it stopped on its budget or time limit (the export is free), and then records and exports any `"dub"`
 languages the manifest lists. An export that fails does not stop the run or lose anything: the run finishes and saves,
-then reports it (an `::error::` annotation per film, a section in the step summary) and `python -m storyvid.assets`
-exits 1, so the Generate step fails; the save steps run anyway (`always()`).
+then `python -m paperwing make` exits 1 and the execution is marked failed.
 
-**Cloud Run (`docs/CLOUD_RUN.md`).** Paperwing runs move from the workflow to a Cloud Run job, `paperwing-run`, in
-the bucket's project. `paperwing/job.py` is the workflow's bucket path as one program (load: checkpoint, else latest
-version, else an experiment's start; run `storyvid.assets` with `store.watch` beside it; save one version, then the
-preview copy), with two differences: it never reads `generated-assets` (a film with no version in the bucket is
-refused unless the run says `NEW=true`), and it refuses to start while another execution is making the same film.
+**Cloud Run (`docs/CLOUD_RUN.md`).** Every paid run is an execution of the Cloud Run job `paperwing-run`, in the
+bucket's project. `paperwing/job.py` is one program: load (checkpoint, else latest version, else an experiment's
+start); run `python -m paperwing make` with `store.watch` beside it; save one version, then the preview copy. A film
+with no version in the bucket is refused unless the run says `NEW=true` (`from=new` in the Films workflow), and a run
+is refused while another execution is making the same film.
 `paperwing/cloudrun.py` checks a run's inputs (the workflow's own checks), starts executions with them as
 environment overrides through the Cloud Run Admin API, lists them in the studio's run shape (`id` `cr-<execution>`,
 status, target film), and reads their logs from Cloud Logging; its CLI is `python -m paperwing.cloudrun`. The image
 (`cloudrun/Dockerfile`, fonts baked in, entrypoint fixed) is built, checked and deployed by
-`.github/workflows/cloud-run.yml` (every push to `main` that changes the pipeline; a branch through `assets.yml
-task=deploy-cloud-run`), which also copies `GEMINI_API_KEY` into Secret Manager. `assets.yml task=cloud-run` starts
-a run from GitHub (how a Claude session starts one). `scripts/setup_cloud_run.sh` is the owner's one-time setup:
+`.github/workflows/cloud-run.yml` (every push to `main` that changes the pipeline, and `films.yml task=deploy`), which
+also copies `GEMINI_API_KEY` into Secret Manager and labels the job with the commit it runs. `films.yml` starts a run
+from GitHub (how a Claude session starts one): it checks the inputs (`cloudrun dispatch --check`), compares the
+job's commit with the run's ref over the files the image is built from (`cloudrun needs-deploy`: `paperwing/` and
+`cloudrun/`, without the site, the screens and the parity check) and deploys first when they differ, then starts the
+execution and ends. `scripts/setup_cloud_run.sh` is the owner's one-time setup:
 service accounts `paperwing-run` (the job: bucket roles, the key) and `paperwing-deploy` (GitHub Actions only), and
 for `paperwing-store` (the studio) the right to start this job with overrides and to read Cloud Run and its logs.
 The hosted studio sends runs to Cloud Run when its films are in the bucket and `store.json` has a `"cloudRun"`
@@ -1011,9 +1012,9 @@ storyvid/
 ├── hybrid/             # generated-art prototype; asset manifests (hybrid/assets/) and cast files (hybrid/cast/)
 ├── tests/              # pytest; test_paperwing*.py / test_webapp.py run the port and the app offline (paperwing_fake.py)
 │                       # test_webapp_hosted.py runs the hosted app against a fake GitHub
-├── .github/workflows/  # assets.yml: the "Generate assets" workflow; cloud-run.yml: build and deploy the Cloud Run job
+├── .github/workflows/  # films.yml: start a film run on Cloud Run; cloud-run.yml: build and deploy the Cloud Run job
 ├── scripts/            # fetch_models.py; build_site.sh (the Vercel build); sync_paperwing_ui.sh (copy upstream screens);
-│                       # setup_storage.sh (one-time Google Cloud setup of the bucket); branch_film.sh;
+│                       # setup_storage.sh (one-time Google Cloud setup of the bucket);
 │                       # setup_cloud_run.sh (one-time setup of the Cloud Run job)
 ├── assets/fonts/       # Fredoka, Andika (SIL OFL)
 └── requirements.txt

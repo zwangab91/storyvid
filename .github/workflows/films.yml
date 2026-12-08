@@ -1,0 +1,123 @@
+# Films: start a run on Google Cloud Run, or deploy this ref's pipeline to the Cloud Run job (docs/CLOUD_RUN.md).
+#
+#   gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/<film>.json                    # the estimate
+#   gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/<film>.json -f dry_run=false   # the run
+#   gh workflow run films.yml --ref <branch> -f task=deploy                                           # deploy only
+#
+# A run first checks its inputs and whether the job runs this ref's pipeline (python -m paperwing.cloudrun
+# needs-deploy), deploys it if not (cloud-run.yml), then starts the job with the run's inputs and ends. The job
+# (paperwing/job.py) loads the film from the bucket, makes it with python -m paperwing make, uploads each paid file as
+# it lands and saves the run as one version at its end; the film's own budget_usd and minutes cap it. Follow it in the
+# studio, at the link the start step prints, or with python -m paperwing.cloudrun status|logs <execution>.
+# Signing in to Google Cloud is keyless (this run's OIDC token, hence id-token: write).
+name: Films
+run-name: >-
+  ${{ inputs.task == 'deploy' && 'Deploy the pipeline to Cloud Run' ||
+  format('Run {0}{1}{2}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
+  inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '') }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "run: start a run on Cloud Run (deploying this ref first if the job runs other code); deploy: deploy only"
+        type: choice
+        options: [run, deploy]
+        default: run
+      manifest:
+        description: "A Paperwing manifest in paperwing/runs/"
+        default: ""
+      dry_run:
+        description: "Print the plan and the estimate only; nothing is called or paid for"
+        type: boolean
+        default: true
+      area:
+        description: "films = the official film; experiments = a pipeline iteration beside it"
+        type: choice
+        options: [films, experiments]
+        default: films
+      experiment:
+        description: "Experiment id (area experiments); default <manifest name>-<random>"
+        default: ""
+      from:
+        description: "Experiment start: films/<id>[@N] (default: the film's latest version); new (from scratch); new:films/<id>[@N] (from scratch, shown as a branch of that version). For a film: new = it has nothing in the bucket yet"
+        default: ""
+      note:
+        description: "What this experiment changes (prompts, code); shown in the studio"
+        default: ""
+      stages:
+        description: "Only these Auto Produce stages, e.g. 'storyboard voices sheets keyframes music' or 'videos' (empty: all, as Paperwing)"
+        default: ""
+
+concurrency:  # runs that save to the same film queue their start; experiments with their own ids start alongside
+  group: >-
+    films-${{ inputs.task }}-${{ inputs.manifest }}${{ inputs.area == 'experiments' &&
+    format('-experiment-{0}', inputs.experiment || github.run_id) || '' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write   # keyless Google Cloud access (Workload Identity Federation)
+
+jobs:
+  check:
+    if: ${{ inputs.task != 'deploy' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      deploy: ${{ steps.code.outputs.deploy }}
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      AREA: ${{ inputs.area || 'films' }}
+      EXPERIMENT: ${{ inputs.experiment }}
+      FROM: ${{ inputs.from }}
+      NOTE: ${{ inputs.note }}
+      STAGES: ${{ inputs.stages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # needs-deploy compares this ref with the commit the job runs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check the inputs
+        run: python -m paperwing.cloudrun dispatch --check
+      - name: Does the job run this ref's pipeline?
+        id: code
+        run: python -m paperwing.cloudrun needs-deploy | tee -a "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: check
+    if: ${{ always() && (inputs.task == 'deploy' || (needs.check.result == 'success' && needs.check.outputs.deploy == 'true')) }}
+    uses: ./.github/workflows/cloud-run.yml
+    secrets: inherit
+
+  start:
+    needs: [check, deploy]
+    if: ${{ always() && inputs.task != 'deploy' && needs.check.result == 'success' && (needs.deploy.result == 'success' || needs.deploy.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      AREA: ${{ inputs.area || 'films' }}
+      EXPERIMENT: ${{ inputs.experiment }}
+      FROM: ${{ inputs.from }}
+      NOTE: ${{ inputs.note }}
+      STAGES: ${{ inputs.stages }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Start the run on Cloud Run
+        run: |
+          python -m paperwing.cloudrun dispatch | tee started.txt
+          {
+            echo "### Started on Cloud Run"
+            echo '```'; cat started.txt; echo '```'
+            echo "Follow it in the studio, at the link above, or with \`python -m paperwing.cloudrun status|logs <execution>\`."
+          } >> "$GITHUB_STEP_SUMMARY"

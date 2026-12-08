@@ -18,7 +18,7 @@ Two pipelines that turn a story into a narrated painted-paper picture-book film:
 ```bash
 pip install -r requirements.txt                 # plus ffmpeg on PATH
 python -m pytest -q tests/                       # all offline; test_paperwing.py uses tests/paperwing_fake.py
-python -m storyvid.assets paperwing/runs/pw_tortoise.json --out /tmp/x --dry-run   # plan + cost estimate, no calls
+python -m paperwing make paperwing/runs/pw_tortoise_r3.json --out /tmp/x --dry-run   # plan + cost estimate, no calls
 python -m paperwing status <project dir>         # beats, voices, sheets, keyframes, clips, cues, errors
 PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir> --webm film.webm --mp4 film.mp4
 python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
@@ -39,30 +39,30 @@ python -m paperwing.store --studio https://paperwing-studio.vercel.app pull film
 scripts/sync_paperwing_ui.sh <paperwing-studio checkout> <commit>   # re-copy Paperwing's screens when upstream moves
 ```
 
-Paid generation runs only in GitHub Actions or on the Cloud Run job, never from the sandbox (it cannot reach Gemini;
-the key is the repo secret `GEMINI_API_KEY`, which the deploy copies into Secret Manager for Cloud Run). Cloud Run
-(docs/CLOUD_RUN.md, live since 2026-12-08) starts faster and exports faster: send runs there with `-f task=cloud-run`
-and the same inputs, after `-f task=deploy-cloud-run` whenever the pipeline's code changed:
+Paid generation runs only on the Cloud Run job (docs/CLOUD_RUN.md), never from the sandbox (it cannot reach Gemini;
+the key is the repo secret `GEMINI_API_KEY`, which the deploy copies into Secret Manager). The Films workflow starts a
+run and ends at once; it first deploys the run's ref to the job when the job runs other pipeline code. `dry_run`
+defaults to true (the plan and estimate only):
 
 ```bash
-gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f max_images=12 -f dry_run=false
-gh workflow run assets.yml --ref <branch> -f task=cloud-run -f manifest=paperwing/runs/pw_<name>.json -f dry_run=false
-gh workflow run assets.yml --ref <branch> -f task=deploy-cloud-run   # put this branch's code in the Cloud Run job first
-git fetch origin generated-assets && git archive FETCH_HEAD pw_<name> | tar -x -C <dir>   # get the outputs (branch)
-gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
+gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f dry_run=false   # a film
+gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<name>-<what changed> -f note="<what changed and why>" -f dry_run=false   # an iteration
-gh workflow run assets.yml --ref <branch> -f task=make-previews -f films="pw_<name> ..."   # Library card previews (free)
+gh workflow run films.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f from=new -f dry_run=false
+                                                 # a film with nothing in the bucket yet
+gh workflow run films.yml --ref <branch> -f task=deploy                 # deploy only
 ```
 
-Paperwing runs save to the private bucket named in `paperwing/store.json`, not to `generated-assets` (each paid file
-as it lands, and a version at the end; the branch keeps only older outputs and the hybrid pipeline's): read them with `python -m paperwing.store --studio ...`
-above (`STUDIO_READ_TOKEN` reaches the studio as a network secret of this environment), or in the hosted studio.
+Follow a run in the studio, or with `python -m paperwing.cloudrun status|logs <execution>` where Google credentials
+exist. Runs save to the private bucket named in `paperwing/store.json` (each paid file as it lands, a version at the
+end, then the Library card's preview): read them with `python -m paperwing.store --studio ...` above
+(`STUDIO_READ_TOKEN` reaches the studio as a network secret of this environment), or in the hosted studio.
 
 A Paperwing manifest has `budget_usd` and `minutes`; a run that hits either saves what it has, and running the same
 manifest again continues from `project.json` without paying twice. An optional `"parallel": N` (1–8; the
 `PAPERWING_PARALLEL` env var overrides it) overlaps independent paid steps (later sheets together, each clip as soon as
-its keyframe lands, cues alongside) with the same requests; absent, a run is Paperwing's one call at a time. The
-workflow renders the film when every beat has a clip (even after a budget or time stop); if that fails, the run is
+its keyframe lands, cues alongside) with the same requests; absent, a run is Paperwing's one call at a time. A run
+renders the film when every beat has a clip (even after a budget or time stop); if that fails, the run is
 marked failed after saving everything: export locally with the command above.
 
 ## Rules
@@ -78,8 +78,8 @@ marked failed after saving everything: export locally with the command above.
   commit.
 - **Commits** are authored `Claude <noreply@anthropic.com>` and end with a `Co-Authored-By: Claude ...` trailer: the
   owner wants Claude listed as a contributor.
-- **Branches.** `main` is what the owner looks at; `generated-assets` holds paid outputs written by the workflow and is
-  never merged into `main`. Ask before merging or force-pushing anything to `main`.
+- **Branches.** `main` is what the owner looks at; `generated-assets` holds older paid outputs (nothing writes to it any
+  more) and is never merged into `main`. Ask before merging or force-pushing anything to `main`.
 - **Experiments vs films.** Runs that try a change to prompts, settings or code are
   experiments (`-f area=experiments`, with a note saying what changed); they start from the film's latest version and
   reuse its files. Parallel explorations (subagents in a `/goal` session) each get their own experiment id; to build on

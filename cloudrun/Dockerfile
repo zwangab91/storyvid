@@ -5,7 +5,7 @@ FROM python:3.12-slim
 
 RUN apt-get update -q && apt-get install -y -q --no-install-recommends ffmpeg libegl1 libgl1 libfontconfig1 \
     && rm -rf /var/lib/apt/lists/*
-RUN pip install --no-cache-dir requests pillow numpy opencv-python-headless skia-python
+RUN pip install --no-cache-dir requests numpy skia-python
 
 # Paperwing's web fonts, fetched once into the image (paperwing/fonts.py would fetch them on the first export)
 ENV PAPERWING_FONTS=/opt/paperwing/fonts

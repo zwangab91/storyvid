@@ -9,7 +9,7 @@
 .ruff_cache
 node_modules
 paperwing/ui
-paperwing/webapp/static
+paperwing/webapp
 paperwing/parity
 tests
 docs

@@ -812,7 +812,7 @@ class HostedApp:
 
     def _start_cloud_run(self, f, m: dict, dry_run: bool, stages, retakes: bool, options: dict) -> dict:
         inputs = CR.check_inputs({
-            "MANIFEST": m["path"], "MAX_IMAGES": "12", "DRY_RUN": dry_run, "PAPERWING_STAGES": " ".join(stages or ()),
+            "MANIFEST": m["path"], "DRY_RUN": dry_run, "PAPERWING_STAGES": " ".join(stages or ()),
             "AREA": str(options.get("area") or "films"), "EXPERIMENT": str(options.get("experiment") or ""),
             "FROM": str(options.get("from") or ""), "NOTE": str(options.get("note") or ""),
             "NEW": options.get("new") is True})

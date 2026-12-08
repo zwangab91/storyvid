@@ -1,9 +1,9 @@
 """Film runs on Google Cloud Run (docs/CLOUD_RUN.md): start them, list them, read their logs.
 
 The job `paperwing-run` (scripts/setup_cloud_run.sh makes it, .github/workflows/cloud-run.yml deploys its image) runs
-paperwing/job.py, which does for one Paperwing manifest what the Generate assets workflow does: load the film from the
-bucket, run the manifest, save every paid file as it lands and a version at the end. A run is started with the job's
-inputs as environment overrides (MANIFEST, AREA, EXPERIMENT, FROM, NOTE, PAPERWING_STAGES, MAX_IMAGES, DRY_RUN, NEW);
+paperwing/job.py, which makes one Paperwing manifest's film: load the film from the bucket, run the manifest
+(python -m paperwing make), save every paid file as it lands and a version at the end. A run is started with the job's
+inputs as environment overrides (MANIFEST, AREA, EXPERIMENT, FROM, NOTE, PAPERWING_STAGES, DRY_RUN, NEW);
 the image, the service account and the Gemini key (Secret Manager) are the job's own and cannot be overridden.
 
 Who can start one: the storage service account (the hosted studio's identity, and GitHub Actions' through the same
@@ -11,7 +11,10 @@ keyless sign-in) holds roles/run.jobsExecutorWithOverrides on this job only, and
 roles/logging.viewer to follow runs. Standard library plus `requests`, so the Vercel function can import it.
 
     python -m paperwing.cloudrun start paperwing/runs/pw_tortoise_r3.json [--area experiments --experiment ID
-                                       --from films/ID@N|new --note TEXT --stages "videos" --dry-run --new]
+                                       --from films/ID@N|new|new:films/ID --note TEXT --stages "videos" --dry-run
+                                       --new] [--check]
+    python -m paperwing.cloudrun dispatch [--check]   the Films workflow: the run its inputs (environment) describe
+    python -m paperwing.cloudrun needs-deploy     does the job run this checkout's pipeline? (the Films workflow)
     python -m paperwing.cloudrun list | status EXECUTION | logs EXECUTION | wait EXECUTION | cancel EXECUTION
 """
 from __future__ import annotations
@@ -21,6 +24,7 @@ import json
 import os
 import re
 import secrets
+import subprocess
 import sys
 import time
 
@@ -31,10 +35,14 @@ LOGGING_API = "https://logging.googleapis.com/v2"
 CONSOLE = "https://console.cloud.google.com"
 
 STAGES = ("storyboard", "voices", "sheets", "keyframes", "videos", "music")
+# What a run's behaviour comes from: the files the image is built from (cloudrun/Dockerfile and its .dockerignore),
+# as git pathspecs. A change anywhere else (the site, docs, tests) needs no deploy.
+IMAGE_PATHS = ("paperwing", "cloudrun", ":(exclude)paperwing/ui", ":(exclude)paperwing/parity",
+               ":(exclude)paperwing/webapp")
 ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
 MANIFEST = re.compile(r"^paperwing/runs/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\.json$")
 FROM = re.compile(r"^(?:new|(?:new:)?(?:films|experiments)/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}(?:@[0-9]{1,6})?)$")
-INPUTS = ("MANIFEST", "AREA", "EXPERIMENT", "FROM", "NOTE", "PAPERWING_STAGES", "MAX_IMAGES", "DRY_RUN", "NEW")
+INPUTS = ("MANIFEST", "AREA", "EXPERIMENT", "FROM", "NOTE", "PAPERWING_STAGES", "DRY_RUN", "NEW")
 DEFAULTS = {"region": "us-east1", "job": "paperwing-run"}
 
 
@@ -77,16 +85,41 @@ def check_inputs(env: dict) -> dict:
     bad = [s for s in stages if s not in STAGES]
     if bad:
         raise ValueError(f"not a stage: {', '.join(bad)} (stages: {' '.join(STAGES)})")
-    max_images = (env.get("MAX_IMAGES") or "12").strip()
-    if not max_images.isdigit():
-        raise ValueError("MAX_IMAGES must be a whole number")
     note = (env.get("NOTE") or "").strip()
     if len(note) > 2000:
         raise ValueError("NOTE is too long (2000 characters at most)")
     return {"MANIFEST": manifest, "AREA": area, "EXPERIMENT": experiment, "FROM": frm, "NOTE": note,
-            "PAPERWING_STAGES": " ".join(stages), "MAX_IMAGES": max_images,
+            "PAPERWING_STAGES": " ".join(stages),
             "DRY_RUN": "true" if _yes(env.get("DRY_RUN")) else "false",
             "NEW": "true" if _yes(env.get("NEW")) else "false"}
+
+
+def workflow_inputs(env: dict) -> dict:
+    """The Films workflow's inputs (.github/workflows/films.yml passes them as MANIFEST, DRY_RUN, AREA, EXPERIMENT,
+    FROM, NOTE, STAGES) as a run's inputs: from=new on a film means the film has nothing saved yet (NEW)."""
+    area = (env.get("AREA") or "films").strip()
+    frm = (env.get("FROM") or "").strip()
+    new = area == "films" and frm == "new"
+    return {"MANIFEST": env.get("MANIFEST") or "", "AREA": area, "EXPERIMENT": env.get("EXPERIMENT") or "",
+            "FROM": "" if new else frm, "NOTE": env.get("NOTE") or "", "PAPERWING_STAGES": env.get("STAGES") or "",
+            "DRY_RUN": env.get("DRY_RUN") or "", "NEW": new}
+
+
+def needs_deploy(deployed: str | None, ref: str = "HEAD", run=subprocess.run) -> tuple[bool, str]:
+    """Whether the job must be deployed before a run of `ref` (a git commit of this checkout, which needs the history
+    back to the deployed commit): yes when the job has no commit label, when its commit is not in this checkout, or
+    when IMAGE_PATHS changed between the two. -> (deploy?, why)."""
+    if not deployed:
+        return True, "the job has no commit label (never deployed from GitHub): deploy"
+    known = run(["git", "cat-file", "-e", f"{deployed}^{{commit}}"], capture_output=True)
+    if known.returncode:
+        return True, f"the job runs commit {deployed}, which this checkout does not have: deploy"
+    diff = run(["git", "diff", "--quiet", deployed, ref, "--", *IMAGE_PATHS], capture_output=True)
+    if diff.returncode == 0:
+        return False, f"the job runs commit {deployed}; the pipeline has not changed since: no deploy needed"
+    if diff.returncode == 1:
+        return True, f"the job runs commit {deployed}; the pipeline changed since: deploy"
+    return True, f"could not compare {deployed} with {ref} ({(diff.stderr or b'').decode().strip()}): deploy"
 
 
 def _yes(v) -> bool:
@@ -265,10 +298,16 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
     s.add_argument("--from", dest="frm", default="")
     s.add_argument("--note", default="")
     s.add_argument("--stages", default="")
-    s.add_argument("--max-images", default="12")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--new", action="store_true", help="the film (or the experiment's start) has nothing saved yet, "
                                                       "and that is intended: start it from scratch")
+    s.add_argument("--check", action="store_true", help="check the inputs and say where the run would save; start "
+                                                        "nothing (needs no Google sign-in)")
+    s = sub.add_parser("dispatch", help="the Films workflow: start the run its inputs (environment variables) describe")
+    s.add_argument("--check", action="store_true", help="check them and say where the run would save; start nothing")
+    s = sub.add_parser("needs-deploy", help="exit 0 and print whether the job runs other code than this checkout "
+                                            "(writes deploy=true|false to GITHUB_OUTPUT)")
+    s.add_argument("--ref", default="HEAD")
     s = sub.add_parser("list")
     s.add_argument("--limit", type=int, default=20)
     for name in ("status", "logs", "wait", "cancel"):
@@ -280,11 +319,30 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
             s.add_argument("--minutes", type=float, default=240.0)
     a = ap.parse_args(argv)
     try:
-        cloud = cloud or CloudRun()
+        run = None
         if a.cmd == "start":
-            e = cloud.start({"MANIFEST": a.manifest, "AREA": a.area, "EXPERIMENT": a.experiment, "FROM": a.frm,
-                             "NOTE": a.note, "PAPERWING_STAGES": a.stages, "MAX_IMAGES": a.max_images,
-                             "DRY_RUN": a.dry_run, "NEW": a.new})
+            run = {"MANIFEST": a.manifest, "AREA": a.area, "EXPERIMENT": a.experiment, "FROM": a.frm, "NOTE": a.note,
+                   "PAPERWING_STAGES": a.stages, "DRY_RUN": a.dry_run, "NEW": a.new}
+        elif a.cmd == "dispatch":
+            run = workflow_inputs(os.environ)
+        if run is not None and a.check:
+            inputs = check_inputs(run)
+            if not os.path.isfile(inputs["MANIFEST"]):
+                raise ValueError(f"no such manifest: {inputs['MANIFEST']}")
+            area, film = target_of(inputs)
+            print(f"ok: {inputs['MANIFEST']} -> {area}/{film}" + (" (dry run)" if inputs["DRY_RUN"] == "true" else ""))
+            return 0
+        cloud = cloud or CloudRun()
+        if a.cmd == "needs-deploy":
+            deploy, why = needs_deploy(cloud.deployed_commit(), a.ref)
+            print(why)
+            out = os.environ.get("GITHUB_OUTPUT")
+            if out:
+                with open(out, "a", encoding="utf-8") as f:
+                    f.write(f"deploy={'true' if deploy else 'false'}\n")
+            return 0
+        if run is not None:
+            e = cloud.start(run)
             print(f"started {e['execution']}: {e['title']}\n  saves to {e['target']}\n  {e['url']}")
             commit = cloud.deployed_commit()
             print(f"  the job runs commit {commit}" if commit else

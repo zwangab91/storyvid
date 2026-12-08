@@ -1,4 +1,5 @@
-"""Run the Paperwing port from an asset manifest ("kind": "paperwing"), as storyvid's "Generate assets" workflow does.
+"""Make a film from a Paperwing manifest (paperwing/runs/*.json): `python -m paperwing make`, which every film run on
+Cloud Run uses (paperwing/job.py).
 
     {
       "kind": "paperwing",
@@ -56,7 +57,13 @@ from .measure import compute_target_video_duration_sec, estimate_speech_seconds
 from .moods import MUSIC_MOOD_ORDER, get_active_project_moods, get_mood_cue_track
 from .studio import MODES, STAGES, Studio, custom_project, is_placeholder_custom_storyboard, is_scene_video_fresh, \
     is_scene_voice_fresh, now_ms, pilot_project, run as run_studio
-from .webapp.jobs import CLIP_USD_PER_SEC, CUE_USD, IMAGE_USD, STORYBOARD_USD, VOICE_SESSION_USD
+
+# Rough prices for estimates (genai.PRICES has the list prices; Omni and the voice session are estimated from runs).
+CLIP_USD_PER_SEC = 12.0 * 5792 / 1e6
+IMAGE_USD = 0.045
+CUE_USD = 0.04
+STORYBOARD_USD = 0.6
+VOICE_SESSION_USD = 0.12
 
 
 class ManifestError(Exception):
