@@ -14,11 +14,8 @@ paperwing/parity
 tests
 docs
 api
-hybrid/out
-hybrid/layers
 generated
 out
-models
 .cache
 *.mp4
 *.webm

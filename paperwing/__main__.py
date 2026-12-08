@@ -8,9 +8,7 @@
     python -m paperwing export OUT [--webm film.webm] [--mp4 film.mp4] [--locale en]
     python -m paperwing dub  OUT --locale en [--voice Puck] [--force] [--stay] [--budget 1] [--minutes 20]
     python -m paperwing status OUT
-    python -m paperwing studio [--projects DIR ...] [--port 8765] [--host 127.0.0.1]
-    python -m paperwing studio --snapshot OUT_DIR --projects DIR ... [--fit-mb 30] [--video-kbps N]
-    python -m paperwing studio --github [--port 8765]   the hosted (Vercel) app over generated-assets, served locally
+    python -m paperwing studio [--port 8765] [--host 127.0.0.1]
 
 `make` is how every film is made (the Cloud Run job, paperwing/job.py, runs it): it creates OUT from the manifest
 the first time, or continues OUT's project.json, runs Auto Produce within the manifest's budget_usd and minutes, and
@@ -32,11 +30,8 @@ one One-Take session in that language (TTS and alignment only; no beat is split,
 and switches back, so the project stays in the language its picture was made in (--stay keeps the dub active).
 `export --locale en` exports that locale's film (Paperwing names it master_en) and switches back.
 
-`studio` opens the web app (paperwing/webapp/): every stage of each project folder on one page, with its knobs.
-A project folder is a folder holding project.json; --projects takes such folders or folders of them (default: the
-current directory). Paid stage runs from the page need GEMINI_API_KEY in the server's environment and ask for a spend
-cap; without a key the page shows the "Generate assets" workflow command instead. --snapshot writes a static,
-read-only copy of the app and the projects' media (no server needed; works from file:// and as a web page).
+`studio` serves the site locally (paperwing/webapp/hosted.py): Paperwing's screens, built into paperwing/ui/dist by
+bash scripts/build_site.sh, over the films in the bucket (PAPERWING_GCS_TOKEN signs in; STUDIO_PASSWORD to edit).
 """
 from __future__ import annotations
 
@@ -162,16 +157,8 @@ def cmd_dub(a):
 
 
 def cmd_studio(a):
-    if a.github:  # the hosted app (paperwing/webapp/hosted.py): GitHub backend, STUDIO_* and GITHUB_TOKEN from env
-        from .webapp.hosted import serve as serve_hosted
-        return serve_hosted(a.host, a.port)
-    dirs = a.projects or ["."]
-    if a.snapshot:
-        from .webapp.snapshot import build
-        build(dirs, a.snapshot, fit_mb=a.fit_mb, video_kbps=a.video_kbps, log=_log)
-        return 0
-    from .webapp.server import serve
-    return serve(dirs, a.host, a.port)
+    from .webapp.hosted import serve
+    return serve(a.host, a.port)
 
 
 def main(argv=None):
@@ -220,19 +207,9 @@ def main(argv=None):
     d.add_argument("--retries", type=int, default=0)
     s = sub.add_parser("status")
     s.add_argument("out")
-    w = sub.add_parser("studio", help="the web app: every stage of a film, with its knobs")
-    w.add_argument("--projects", nargs="+", help="project folders, or folders of them (default: .)")
+    w = sub.add_parser("studio", help="serve the site locally: Paperwing's screens over the films in the bucket")
     w.add_argument("--port", type=int, default=8765)
     w.add_argument("--host", default="127.0.0.1")
-    w.add_argument("--snapshot", metavar="OUT_DIR", help="write a static read-only build instead of serving")
-    w.add_argument("--github", action="store_true",
-                   help="serve the hosted app: the project folders on the generated-assets branch, edits as commits "
-                        "and runs as workflow dispatches (needs STUDIO_PASSWORD and GITHUB_TOKEN to edit; see "
-                        "docs/VERCEL.md)")
-    w.add_argument("--fit-mb", type=float, default=30.0,
-                   help="snapshot: re-encode any video over this many MB to fit (default 30; 0 keeps every file)")
-    w.add_argument("--video-kbps", type=int, default=0,
-                   help="snapshot: re-encode every clip and film at this bitrate for a lighter build (default: off)")
     a = ap.parse_args(argv)
     if a.cmd == "new" and not a.pilot and not (a.title and a.source):
         ap.error("new needs --pilot, or --title and --source")

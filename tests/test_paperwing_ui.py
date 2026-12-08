@@ -6,8 +6,7 @@ from __future__ import annotations
 import json
 
 from paperwing.studio import pilot_projects
-from tests.test_paperwing_bucket_fixtures import bucket, studio  # noqa: F401  (pytest fixtures)
-from tests.test_webapp_hosted import KEY, PILOT_ART
+from tests.site_fixtures import KEY, PILOT_ART, bucket, studio  # noqa: F401  (pytest fixtures)
 
 
 def stories(js):

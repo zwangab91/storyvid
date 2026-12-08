@@ -33,7 +33,7 @@ def node_ok():
 
 @pytest.mark.skipif(not node_ok(), reason="needs Node 22.6+ (--experimental-strip-types)")
 def test_middleware_matches_python_auth(tmp_path):
-    auth = Auth(Settings({**ENV, "STUDIO_STORE": "gcs"}))
+    auth = Auth(Settings(ENV))
     edit, view = auth.token("edit"), auth.token("view")
     expired = auth.token("view", now=time.time() - 30 * 24 * 3600)
     forged = "edit." + edit.split(".")[1] + "." + "0" * 64

@@ -6,14 +6,15 @@ settings are committed as `paperwing/store.json` (bucket `gen-lang-client-068736
 describes what was built; this file keeps the reasons. "Status" at the end lists what is built, what differs from the
 plan below, and what is still to come.
 
-## Why change
+## Why a bucket
 
-Today every run commits its outputs to the `generated-assets` branch of this (public) repository. That does not scale:
+Until 2026-12-06 every run committed its outputs to the `generated-assets` branch of this (public) repository. That
+did not scale:
 
 - git keeps every version forever, so a re-rendered clip never frees space, and removing files means rewriting history;
 - GitHub wants repositories under about 5 GB and refuses files over 100 MB; the branch was 2.1 GB in December 2026
   (26 folders), and a finished film's folder is 50–155 MB;
-- the repository is public, so every output is public: unreleased films, failed experiments, prompts, costs.
+- the repository is public, so every output was public: unreleased films, failed experiments, prompts, costs.
 
 **The rule:** the repository holds code, docs, tests and the manifests that define a film (story, settings, budget).
 Generated outputs live in object storage.
@@ -22,14 +23,14 @@ Generated outputs live in object storage.
 
 - **Google Cloud Storage** (recommended; Cloudflare R2 was the runner-up), one bucket, in the Google Cloud project of
   the Gemini key.
-- **Private** (recommended). The studio hands out short-lived signed links, so the site needs its view password
+- **Private** (recommended). The site hands out short-lived signed links, so the site needs its view password
   (`STUDIO_VIEW_PASSWORD`) too: a private bucket is only as private as the site that links into it. Publishing is a
   deliberate step (YouTube; optionally a public showcase area that only promoted films are copied into).
-- **Keyless access.** GitHub Actions (Workload Identity Federation) and the Vercel function (Vercel OIDC) get
-  short-lived credentials; no long-lived key in any secret. Claude Code sessions read through the studio's API or a
-  read-only credential.
-- Code reaches it through the existing storage interface (`model.ProjectFolder`, which has a local and a GitHub
-  implementation today): a third implementation for the bucket, used by the workflow, the hosted app and local runs.
+- **Keyless access.** GitHub Actions (Workload Identity Federation), the Vercel function (Vercel OIDC) and the Cloud
+  Run job (its own service account) get short-lived credentials; no long-lived key in any secret. Claude Code
+  sessions read through the site's API with a read-only token.
+- Code reaches it through `paperwing/gcs.py` and `paperwing/store.py`; the site reads and saves a film's version
+  through `paperwing/webapp/bucket.py`.
 
 ## Layout
 
@@ -37,19 +38,19 @@ Generated outputs live in object storage.
 films/<film-id>/          official results, kept forever; the gallery shows only these
   versions/000001.json    one record per save: project.json, spend.json, studio.json, and a map of every file
   media/<stem>.<hash8>.<ext>   content-named files, never overwritten
-experiments/<run-id>/     pipeline iterations, laid out the same; listed after the films in the studio
+experiments/<run-id>/     pipeline iterations, laid out the same; shown on their film's versions page
 renders/films/<film-id>/        the latest rendered film (MP4/WebM), overwritten by the next render of the film; a
                                 promotion or copy puts its render beside it (<stem>.<hash8>.mp4), never over it
 renders/previews/<sha16>/       a rendered film's small copy and storyboard for the Library cards, named by its content
 renders/experiments/<run-id>/   the same for experiments; deleted after 30 days
-renders/drafts/films/<film-id>.json        the studio's unsaved changes to a film (its draft), replaced as you edit
+renders/drafts/films/<film-id>.json        the site's unsaved changes to a film (its draft), replaced as you edit
 renders/checkpoints/<area>/<id>.json      a running run's progress, until its end saves it as one version
-renders/locks/films/<film-id>.json         Lock as Golden Master (every version the studio would save is refused)
+renders/locks/films/<film-id>.json         Lock as Golden Master (every version the site would save is refused)
 renders/current/films.json                 which film each story opens as, after a Sync to a new folder or a Load
 ```
 
 - A film's id is its manifest name today (`pw_kuafu_r3`). The one path typed by hand is the Story Folder in the
-  studio's Google Cloud panel: a new name saves a copy there as a new film, another film of the same story gets its
+  site's Google Cloud panel: a new name saves a copy there as a new film, another film of the same story gets its
   next version, and a folder holding another story is refused, so nothing can save into another story's film.
 - Media files are never overwritten. Names are readable plus a short content hash
   (`media/beat-03-clip-1a2b3c4d.mp4`), so a re-render adds a file and the console listing still makes sense. Files
@@ -66,21 +67,18 @@ renders/current/films.json                 which film each story opens as, after
 ## Saving and loading
 
 - **Nothing is lost, automatically.** Each paid file is uploaded as soon as it is generated, and a run's progress is
-  kept in its checkpoint as it goes; every change in the studio is kept in the film's draft a moment after it is made.
-  There is no Sync button and no path to type.
+  kept in its checkpoint as it goes; every change on the site is kept in the film's draft a moment after it is made.
 - **A version is a deliberate checkpoint** (decided with the owner, December 2026, so the list stays readable): a run's
-  end (one version per run, however many files it made), **Save Version** in the studio (with an optional name), a
-  restore, a promotion. A film's History lists its versions (time, name, what changed, cost); a run's says what it
+  end (one version per run, however many files it made), **Sync** or **Save Version** on the site (with an optional
+  name), a restore, a promotion. A film's History lists its versions (time, name, what changed, cost); a run's says what it
   made ("3 clips, 1 music cue") and what failed ("scene 3 clip failed: refused by the safety filter"). Restore makes an
-  old version current by saving it as a new version, so a restore can be undone; in the studio, "Continue from version N"
+  old version current by saving it as a new version, so a restore can be undone; on the site, "Continue from version N"
   starts a draft from it instead, which Save Version then makes the newest. A re-run continues from the latest version
-  as today, or from the checkpoint of a run that died before saving; "Run from this version" starts from an older one.
-  Runs never read a draft: unsaved studio changes reach a run once they are saved as a version.
-- **Deliberate actions only:** new film; copy a film to try a variation (new id, refused if taken); restore; promote;
-  delete (with confirmation); publish.
-- **Paperwing's own screens** keep their look: the Drive path box shows where the film is stored (editing it means
-  "save a copy as a new film"); Sync becomes "Saved · version N · time"; Browse opens Paperwing's archive browser,
-  filled with the films and their versions from the bucket.
+  as before, or from the checkpoint of a run that died before saving; an experiment can start from an older version
+  (`from=films/<id>@N`). Runs never read a draft: unsaved changes on the site reach a run once they are saved as a
+  version.
+- **Deliberate actions only:** a new film (a run with `from=new`), a copy into a new Story Folder, a restore, a
+  promotion. Nothing is ever deleted from the bucket by the code or by Claude.
 
 ## Takes, iterations and promotion
 
@@ -103,7 +101,7 @@ renders/current/films.json                 which film each story opens as, after
   are whole snapshots, not changes), so promoting two parallel experiments keeps only the second. Combining two
   directions means running a new experiment from the better one with the other's change applied; a scene-level merge
   is not built.
-- **Reuse unchanged steps** (opt-in, off by default because it changes Paperwing's orchestration; on for experiments):
+- **Reuse unchanged steps** (planned; opt-in, off by default because it changes Paperwing's orchestration):
   an iteration that changed only the animation prompts reuses the previous iteration's sheets and keyframes instead of
   paying for them again.
 
@@ -133,52 +131,49 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 
 ## Browsing
 
-- The studio is the main viewer: each film gets a Files view (current version's files with thumbnails, players and
-  downloads; older takes under History) and experiments their own tab with filters (film, date, verdict, pinned).
+- The site is the main viewer: the Library (each story's films, and their History of earlier takes), each story's
+  versions page (versions, experiments, Promote) and the Screening Room's download of the rendered film.
 - Google Cloud Console's Storage browser, or Cyberduck / Mountain Duck on a computer, for managing files directly.
   The Library's Open in Google Cloud, and the panel's Open after a Sync, go straight to a film's folder there.
-- **Drive is a delivery copy, never the store.** When a run finishes an official film, the workflow copies it (with
+- **Drive is a delivery copy, never the store** (planned). When a run finishes an official film, the job copies it (with
   thumbnail and captions) to a Drive folder that only the pipeline writes, for watching and sharing on a phone. That
-  needs one long-lived Google sign-in for the workflow, approved once by the owner.
+  needs one long-lived Google sign-in, approved once by the owner.
 - AI Studio's Paperwing keeps its own manual Drive sync, untouched. Its `drive.file` permission only sees files its own
   app created, so the two libraries stay separate; moving a film between them is an explicit one-way copy.
 
-## Migration
+## Migration (done 2026-12-06)
 
-1. Add the bucket implementation; point the workflow's save step and the hosted app at it.
-2. Copy only the films in use (the four r3 films, about 490 MB), check every file against the branch.
-3. Freeze `generated-assets` read-only. Deleting it, or making the repository private to hide what is already public,
-   is a separate owner decision: neither can be fully undone.
-4. Do this before milestone 2 (scene-level fix buttons in Paperwing's screens), so fixes write to the bucket from the
-   start.
+The bucket went in before milestone 2 (scene-level fix buttons), so fixes write to it from the start. The four r3
+films (about 490 MB) were copied from `generated-assets` and checked file by file; nothing reads or writes the branch
+since. Freezing it read-only, deleting it, or making the repository private to hide what is already public are owner
+decisions: the last two cannot be fully undone.
 
 ## Status (December 2026)
 
-**Built** (tests: `tests/test_store.py`, `tests/test_webapp_bucket.py`, offline against `tests/gcs_fake.py`):
+**Built** (tests: `tests/test_store.py`, `tests/test_site.py`, `tests/test_paperwing_ui.py`,
+`tests/test_cloud_library.py`, offline against `tests/gcs_fake.py`):
 
 - `paperwing/gcs.py` (the bucket over Cloud Storage's JSON API, keyless credentials, signed links) and
   `paperwing/store.py` (versions, `pull`, `push`, `watch`, `restore`, `mark`, promote and copy;
   `python -m paperwing.store --help`).
 - Every run is an execution of the Cloud Run job (docs/CLOUD_RUN.md, `paperwing/job.py`), started by the Cloud Run
   workflow (`.github/workflows/cloud-run.yml`): it loads the film's latest version first (or the checkpoint of a run that
-  died before saving), saves each paid file as it lands (`store watch`) and the run as one version at its end (`store
-  push`, also when the run fails or is cancelled). `area: experiments` runs an iteration. Nothing reads or writes
-  `generated-assets` any more; the four r3 films were copied from it into the bucket on 2026-12-06.
-- The hosted studio reads and edits films in the bucket (`STUDIO_STORE=gcs`): Paperwing's screens keep changes in
-  the film's draft until Save Version, and each film's versions page has Continue from and Promote. (The classic page,
-  where each edit was a version of its own, is no longer on the site.)
-- One version per run: `store watch` uploads paid files and keeps a checkpoint; the run's final `store push` saves the
+  died before saving), saves each paid file as it lands (`Store.watch`) and the run as one version at its end (`store
+  push`, also when the run fails or is cancelled). `area: experiments` runs an iteration.
+- The site reads and edits films in the bucket: Paperwing's screens keep changes in the film's draft until Sync or
+  Save Version, and each film's versions page has Continue from and Promote.
+- One version per run: `Store.watch` uploads paid files and keeps a checkpoint; the run's final `store push` saves the
   version; `store resume` carries on from a checkpoint a dead run left, also when a version was saved after it (its
   paid files, spend and project changes are carried onto that version; where both changed the same thing, the saved
   version wins). `store history` also shows a film's unsaved
-  studio draft, so an iteration started from the film can say that it does not include those changes.
-- Rehearsed against copies of the real branch: two r3 films imported and checked byte for byte, a run with the
-  watcher, an experiment reusing its film's files, a dry run that writes nothing.
+  draft from the site, so an iteration started from the film can say that it does not include those changes.
+- Rehearsed before the switch against copies of the real branch: two r3 films copied in and checked byte for byte, a
+  run with the watcher, an experiment reusing its film's files, a dry run that writes nothing.
 
 **Differs from the plan above:**
 
 - No separate `notebook/`: an experiment's note, verdict, parent, code commit and cost live in its own versions, and
-  the studio lists them from there.
+  the versions page lists them from there.
 - Renders live under their own `renders/` prefix, so the 30-day rule can name experiment renders by prefix alone.
 - Paperwing's own screens, now the site, keep Paperwing's Drive panel and Drive Library, over the bucket: Sync (a
   confirm listing the files, then the film's next version; a new Story Folder name saves a copy as a new film),
@@ -192,13 +187,12 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 
 **Still to come:** Paperwing's paid buttons on the site, saving their outputs to the bucket under each film's budget;
 a Files view; "Run from this version"; the opt-in "reuse
-unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sign-in); freezing `generated-assets`
-(owner decision). Optional: keep MP4 only (halves film storage; YouTube needs only the MP4).
+unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sign-in); what becomes of
+`generated-assets` (owner decision). Optional: keep MP4 only (halves film storage; YouTube needs only the MP4).
 
-**Switching it on:** the owner runs `scripts/setup_storage.sh` once in Cloud Shell (this session cannot sign in to
-Google Cloud) and passes on the `PAPERWING_STORE {...}` line it prints (bucket and project names, no secrets). Then:
-commit it as `paperwing/store.json`; copy any films made before it into the bucket (`python -m paperwing.store
-import <folder> films/<id>`, which verifies each file); set
-`STUDIO_STORE=gcs`, `STUDIO_VIEW_PASSWORD` and `STUDIO_READ_TOKEN` on the Vercel project and redeploy; give Claude
-Code's environment the read token as a network secret for the studio's host, so sessions can pull films
-(`python -m paperwing.store --studio`).
+**Setting it up in a new project:** the owner runs `scripts/setup_storage.sh` once in Cloud Shell (a Claude Code
+session cannot sign in to Google Cloud) and passes on the `PAPERWING_STORE {...}` line it prints (bucket and project
+names, no secrets), which is committed as `paperwing/store.json`; then `scripts/setup_cloud_run.sh` (docs/CLOUD_RUN.md).
+On the Vercel project, set `STUDIO_PASSWORD`, `STUDIO_VIEW_PASSWORD` and `STUDIO_READ_TOKEN` and redeploy
+(docs/VERCEL.md), and give Claude Code's environment the read token as a network secret for the site's host, so
+sessions can pull films (`python -m paperwing.store --studio`).

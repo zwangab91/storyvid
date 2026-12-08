@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
 import threading
 import time
 
@@ -578,27 +577,6 @@ def test_a_working_copy_is_replaced_only_from_the_generation_it_was_read_at(st):
     assert gen == g2 and rec["what"] == "scene 2: words"
     assert st.drafts()["f"]["state"] == "open" and st.drafts()["f"]["base"] == 1
     assert st.films() == []  # a draft is not a film
-
-
-def test_import_keeps_commit_times_and_verifies(st, tmp_path, capsys):
-    repo = str(tmp_path / "repo")
-    os.makedirs(repo)
-    film_folder(f"{repo}/pw_x")
-    os.remove(f"{repo}/pw_x/project.json.bak")
-    os.remove(f"{repo}/pw_x/media/.DS_Store")
-    env = {**os.environ, "GIT_AUTHOR_DATE": "2026-11-01T10:00:00Z", "GIT_COMMITTER_DATE": "2026-11-01T10:00:00Z",
-           "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
-    subprocess.run(["git", "init", "-q", repo], check=True)
-    subprocess.run(["git", "-C", repo, "add", "."], check=True)
-    subprocess.run(["git", "-C", repo, "commit", "-qm", "x"], check=True, env=env)
-    assert S.main(["import", f"{repo}/pw_x", "films/pw_x"], store=st) == 0
-    assert "verified films/pw_x@1" in capsys.readouterr().out
-    rec = st.record("films", "pw_x")
-    assert rec["by"] == "imported from generated-assets"
-    assert rec["files"]["media/video-1.mp4"]["mtime"] == 1793527200.0
-    assert S.main(["import", f"{repo}/pw_x", "films/pw_x"], store=st) == 1  # once only
-    assert S.main(["films"], store=st) == 0
-    assert "films/pw_x  v1" in capsys.readouterr().out
 
 
 def test_ids_and_paths_are_checked():

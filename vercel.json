@@ -7,7 +7,7 @@
   "functions": {
     "api/studio.py": {
       "maxDuration": 60,
-      "excludeFiles": "{.github/**,cloudrun/**,docs/**,scripts/**,tests/**,paperwing/parity/**,paperwing/webapp/static/**,paperwing/ui/**,**/__pycache__/**,**/*.md}"
+      "excludeFiles": "{.github/**,cloudrun/**,docs/**,scripts/**,tests/**,paperwing/parity/**,paperwing/runs/**,paperwing/ui/**,**/__pycache__/**,**/*.md}"
     }
   },
   "redirects": [
@@ -18,31 +18,6 @@
     },
     {
       "source": "/paperwing",
-      "destination": "/paperwing/",
-      "permanent": false
-    },
-    {
-      "source": "/studio",
-      "destination": "/paperwing/",
-      "permanent": false
-    },
-    {
-      "source": "/studio/",
-      "destination": "/paperwing/",
-      "permanent": false
-    },
-    {
-      "source": "/classic",
-      "destination": "/paperwing/",
-      "permanent": false
-    },
-    {
-      "source": "/classic/",
-      "destination": "/paperwing/",
-      "permanent": false
-    },
-    {
-      "source": "/classic/:path*",
       "destination": "/paperwing/",
       "permanent": false
     }

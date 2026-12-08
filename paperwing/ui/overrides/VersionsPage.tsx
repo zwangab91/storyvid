@@ -147,7 +147,7 @@ function money(usd?: string | number): string {
 function who(by?: string): string {
   if (!by) return '';
   if (by === 'studio') return 'Saved in the studio';
-  if (by === 'workflow' || by.startsWith('github')) return 'Pipeline run';
+  if (by === 'workflow' || by.startsWith('GitHub Actions') || by.startsWith('Cloud Run')) return 'Pipeline run';
   return by.charAt(0).toUpperCase() + by.slice(1);
 }
 

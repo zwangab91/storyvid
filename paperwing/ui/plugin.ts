@@ -1,6 +1,5 @@
-// The plugin both builds share (vite.config.ts: Paperwing Studio's own screens, the site at /paperwing/;
-// vite.studio.config.ts: the earlier unified studio, retired). What differs from upstream is here and in overrides/,
-// so upstream/ can be re-synced as it is:
+// The build of Paperwing Studio's own screens for the site at /paperwing/ (vite.config.ts). What differs from upstream
+// is here and in overrides/, so upstream/ can be re-synced as it is:
 //   1. A few modules are swapped: where projects come from (Google Cloud, through the site's API), project storage
 //      (every change kept in the film's draft in Google Cloud), Google Drive (overrides/cloudArchive.ts: the bucket
 //      through the site's API) and Google sign-in (overrides/googleAuth.ts: the studio's own sign-in).
@@ -650,10 +649,7 @@ function rel(id: string): string | null {
   return r.startsWith('..') ? null : r;
 }
 
-// extraOverrides: more modules to swap (the studio swaps apiClient.ts). html is no longer used (upstream's index.html
-// is served as it is).
-export function paperwingHosted(opts: { extraOverrides?: Record<string, string>; html?: boolean } = {}): Plugin {
-  const overrides = { ...OVERRIDES, ...(opts.extraOverrides ?? {}) };
+export function paperwingHosted(): Plugin {
   return {
     name: 'paperwing-hosted',
     enforce: 'pre',
@@ -662,7 +658,7 @@ export function paperwingHosted(opts: { extraOverrides?: Record<string, string>;
       const base = path.resolve(path.dirname(importer.split('?')[0]), source);
       for (const ext of ['', '.ts', '.tsx']) {
         const r = rel(base + ext);
-        if (r && overrides[r]) return path.join(overridesDir, overrides[r]);
+        if (r && OVERRIDES[r]) return path.join(overridesDir, OVERRIDES[r]);
       }
       return null;
     },

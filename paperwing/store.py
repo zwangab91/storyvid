@@ -34,8 +34,8 @@ Nothing is deleted. A file that disappears from the folder keeps its entry (Pape
 reference is a project.json change). Restore saves an old version again as the newest, keeping the latest spend
 ledger and edit log (money spent stays spent) and the latest renders.
 
-While a run goes, `watch` uploads each paid file as it lands and keeps the run's checkpoint; the run's final `push`
-saves one version and closes the checkpoint. If a run dies before its final push, `resume` writes the checkpoint into
+While a run goes, `Store.watch` uploads each paid file as it lands and keeps the run's checkpoint (paperwing/job.py
+runs it beside the pipeline); the run's final `push` saves one version and closes the checkpoint. If a run dies before its final push, `resume` writes the checkpoint into
 the next run's folder, so nothing paid is paid for again; if a version was saved after it meanwhile (the studio), the
 checkpoint is carried onto that version first (carry_checkpoint).
 
@@ -45,9 +45,7 @@ CLI (python -m paperwing.store):
     history films/<id>                             every version: time, who, what, cost
     pull films/<id>[@N] <dir> [--renders]          write a version into a folder (--no-media: records only)
     push <dir> films/<id> [--by ..] [--what ..]    save a folder as the next version (if anything changed)
-    watch <dir> films/<id> [--interval 30]         keep the run's checkpoint while a run writes into the folder
     resume films/<id> <dir>                        write a run's unfinished checkpoint into a folder (exit 1: none)
-    import <dir> films/<id>                        first save of a folder from the generated-assets branch
     verify films/<id> <dir> [--download]           compare a version with a folder, byte for byte
     promote experiments/<id>[@N] films/<id>        make an experiment the next version of a film
     copy films/<id>[@N] experiments/<new>          start a new film or experiment from a version (refused if taken)
@@ -68,7 +66,6 @@ import hashlib
 import json
 import os
 import re
-import signal
 import subprocess
 import sys
 import threading
@@ -195,24 +192,6 @@ def sha256_file(path: str) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
-
-
-def git_mtimes(root: str) -> dict[str, float]:
-    """rel -> time of the last commit that changed it, for a folder inside a git checkout (as GitHubFolder dates
-    files), so an imported film's files keep the times the studio's "outdated" checks compare against."""
-    try:
-        out = subprocess.run(["git", "-C", root, "log", "--format=@%ct", "--name-only", "--relative", "--no-renames",
-                              "--", "."],
-                             capture_output=True, text=True, check=True, timeout=120).stdout
-    except (OSError, subprocess.SubprocessError):
-        return {}
-    times, t = {}, None
-    for line in out.splitlines():
-        if line.startswith("@"):
-            t = float(line[1:])
-        elif line.strip() and t is not None:
-            times.setdefault(line.strip(), t)
-    return times
 
 
 def _copy(rec: dict) -> dict:
@@ -571,20 +550,16 @@ def carry_checkpoint(cp: dict, base: dict | None, latest: dict) -> dict:
 
 
 def run_context() -> dict:
-    """Who is saving: the GitHub Actions run or Cloud Run execution (with a link) or this machine, and the code
-    commit (a Cloud Run image has no .git: its build sets PAPERWING_COMMIT)."""
+    """Who is saving: the Cloud Run execution (with a link) or this machine, and the code commit (a Cloud Run image has
+    no .git: its build sets PAPERWING_COMMIT)."""
     env = os.environ
-    commit = env.get("GITHUB_SHA") or env.get("PAPERWING_COMMIT")
+    commit = env.get("PAPERWING_COMMIT")
     if not commit:
         try:
             commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10,
                                     cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip() or None
         except (OSError, subprocess.SubprocessError):
             commit = None
-    if env.get("GITHUB_RUN_ID"):
-        link = f"{env.get('GITHUB_SERVER_URL', 'https://github.com')}/{env.get('GITHUB_REPOSITORY', '')}/actions/runs/" \
-               f"{env['GITHUB_RUN_ID']}"
-        return {"by": f"GitHub Actions run {env['GITHUB_RUN_ID']}", "link": link, "commit": commit}
     if env.get("CLOUD_RUN_EXECUTION"):
         from .cloudrun import execution_link
         return {"by": f"Cloud Run execution {env['CLOUD_RUN_EXECUTION']}", "link": execution_link(
@@ -764,7 +739,7 @@ class Store:
         return {"object": name, "generation": str(res.get("generation") or ""), "bytes": size, "sha256": sha}
 
     def snapshot(self, root: str, area: str, film: str, base: dict | None, stable: set | None = None,
-                 renders: bool = True, mtimes: dict | None = None) -> dict:
+                 renders: bool = True) -> dict:
         """The folder as a record on top of `base` (whose entries carry over), uploading the files that are new.
         stable: only consider these rel paths (the watcher passes the files that stopped changing)."""
         check_id(area, film)
@@ -802,7 +777,7 @@ class Store:
             if old and old.get("sha256") == sha:
                 return rel, None
             entry = self._upload_file(area, film, rel, full, size, sha)
-            entry["mtime"] = (mtimes or {}).get(rel, mtime)
+            entry["mtime"] = mtime
             return rel, entry
 
         with cf.ThreadPoolExecutor(WORKERS) as pool:
@@ -871,7 +846,7 @@ class Store:
         return {k: v for k, v in meta.items() if v not in ("", None)}
 
     def push(self, root: str, area: str, film: str, by: str | None = None, what: str | None = None,
-             base: dict | None = None, renders: bool = True, mtimes: dict | None = None, force: bool = False,
+             base: dict | None = None, renders: bool = True, force: bool = False,
              note: str | None = None) -> int | None:
         """Save the folder as the next version if it differs from the latest (or, for a film's first version, from
         `base`: the version an experiment started from). -> the new version, or None if nothing changed."""
@@ -884,7 +859,7 @@ class Store:
             if cp.get("fresh"):
                 base = link_only(base)
         start = latest or base
-        rec = self.snapshot(root, area, film, cp or start, renders=renders, mtimes=mtimes)
+        rec = self.snapshot(root, area, film, cp or start, renders=renders)
         for k in ("kind", "state", "base"):
             rec.pop(k, None)
         if note:
@@ -1282,9 +1257,7 @@ class StudioReader(Store):
         try:
             rec = self._get(f"/api/projects/{self.key(area, film)}/record",
                             {"version": str(version)} if version else None)
-        except NotFound as e:
-            if "STUDIO_STORE" in e.message:
-                raise StoreError(400, f"{self.url} does not keep its films in the bucket ({e.message})")
+        except NotFound:
             return None
         for m in ("files", "renders"):
             for e in (rec.get(m) or {}).values():
@@ -1308,8 +1281,7 @@ class StudioReader(Store):
     def films(self, area: str = "films") -> list[str]:
         if area not in AREAS:
             raise StoreError(400, f"area must be one of {', '.join(AREAS)}")
-        state = self._get("/api/state")
-        return sorted(p["film"] for p in state.get("projects") or [] if p.get("area") == area and p.get("film"))
+        return sorted(self._get("/api/films", {"area": area}).get("films") or [])
 
     def save(self, *a, **kw):
         raise StoreError(403, "reading through the studio is read-only")
@@ -1339,25 +1311,16 @@ def main(argv=None, store: Store | None = None) -> int:
     s.add_argument("ref")
     s.add_argument("dir")
     s.add_argument("--no-media", action="store_true")
-    for name in ("push", "import"):
-        s = sub.add_parser(name)
-        s.add_argument("dir")
-        s.add_argument("ref")
-        s.add_argument("--by")
-        s.add_argument("--what")
-        s.add_argument("--note")
-        s.add_argument("--base", help="the version an experiment started from (area/id@N), for its first save")
-        s.add_argument("--fresh", action="store_true", help="with --base: the experiment started from scratch; "
-                                                            "record the link to --base without its files")
-        s.add_argument("--no-renders", action="store_true")
-    s = sub.add_parser("watch")
+    s = sub.add_parser("push")
     s.add_argument("dir")
     s.add_argument("ref")
-    s.add_argument("--interval", type=float, default=float(os.environ.get("PAPERWING_WATCH_SECONDS") or 30.0))
-    s.add_argument("--project-every", type=float, default=120.0)
-    s.add_argument("--base")
-    s.add_argument("--fresh", action="store_true")
     s.add_argument("--by")
+    s.add_argument("--what")
+    s.add_argument("--note")
+    s.add_argument("--base", help="the version an experiment started from (area/id@N), for its first save")
+    s.add_argument("--fresh", action="store_true", help="with --base: the experiment started from scratch; "
+                                                        "record the link to --base without its files")
+    s.add_argument("--no-renders", action="store_true")
     s = sub.add_parser("verify")
     s.add_argument("ref")
     s.add_argument("dir")
@@ -1422,7 +1385,7 @@ def main(argv=None, store: Store | None = None) -> int:
             area, film, _ = parse_ref(a.ref)
             if st.resume(area, film, a.dir, media=not a.no_media) is None:
                 return 1
-        elif a.cmd in ("push", "import"):
+        elif a.cmd == "push":
             area, film, _ = parse_ref(a.ref)
             base = None
             if a.base:
@@ -1432,33 +1395,7 @@ def main(argv=None, store: Store | None = None) -> int:
                     raise NotFound(f"{a.base} does not exist")
                 if a.fresh:
                     base = link_only(base)
-            mtimes = None
-            if a.cmd == "import":
-                if st.latest_number(area, film):
-                    print(f"[store] {ref_text(area, film)} already has versions; use push to add one")
-                    return 1
-                mtimes = git_mtimes(a.dir)
-            n = st.push(a.dir, area, film, by=a.by or (f"imported from generated-assets" if a.cmd == "import" else None),
-                        what=a.what, base=base, renders=not a.no_renders, mtimes=mtimes, note=a.note)
-            if a.cmd == "import" and n:
-                problems = st.verify(area, film, a.dir, n, download=True)
-                for p in problems:
-                    print(f"[store] verify: {p}")
-                if problems:
-                    return 1
-                print(f"[store] verified {ref_text(area, film, n)}: every file matches the folder")
-        elif a.cmd == "watch":
-            area, film, _ = parse_ref(a.ref)
-            base = None
-            if a.base:
-                ba, bf, bv = parse_ref(a.base)
-                base = st.record(ba, bf, bv)
-                if a.fresh:
-                    base = link_only(base)
-            stop = threading.Event()
-            for sig in (signal.SIGTERM, signal.SIGINT):
-                signal.signal(sig, lambda *_: stop.set())
-            st.watch(a.dir, area, film, stop, a.interval, a.project_every, base=base, by=a.by)
+            st.push(a.dir, area, film, by=a.by, what=a.what, base=base, renders=not a.no_renders, note=a.note)
         elif a.cmd == "verify":
             area, film, v = parse_ref(a.ref)
             problems = st.verify(area, film, a.dir, v, download=a.download)

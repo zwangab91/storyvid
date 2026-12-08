@@ -1,4 +1,4 @@
-"""Paperwing's Google Drive panel and Drive Library, over the bucket (docs/ARCHITECTURE.md section 8).
+"""Paperwing's Google Drive panel and Drive Library, over the bucket (docs/ARCHITECTURE.md, "The site").
 
 Paperwing's own screens are shown as they are. Only Drive is swapped for Google Cloud Storage: the site's
 paperwing/ui/overrides/cloudArchive.ts takes the place of upstream src/utils/googleDriveArchive.ts and calls these.
@@ -7,7 +7,7 @@ Where Drive kept one copy of a folder and moved replaced files to _history/, the
 - `archives`  Browse: the films of the story on screen (the film, and any copy a Sync saved in a new folder) as
               cards (Open in Google Cloud: its folder in Cloud Console; History; Lock as Golden Master; Load). Without
               a story, every film in films/.
-- `takes`     History: each scene's earlier keyframes and clips, from the film's earlier versions (review.Takes).
+- `takes`     History: each scene's earlier keyframes and clips, from the film's earlier versions (takes.Takes).
 - `restore`   Restore: a new version with that take back in its scene (Drive put the take back in the folder).
 - `lock`      Lock as Golden Master: Sync and Restore into the film, and Promote into it, are refused until it is
               unlocked (renders/locks/<area>/<film>.json). Pipeline runs are not stopped by it.
@@ -27,9 +27,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .. import store as S
 from ..gcs import PreconditionFailed, StoreError, _epoch
-from . import review as R
+from . import takes as T
 from .bucket import BucketFolder, console_url, key_of
-from .model import KnobError
+from .model import BadRequest
 from .paperwing_ui import BadSave, LABEL_MAX
 
 LOCKS = "renders/locks"
@@ -75,7 +75,7 @@ def refuse_if_locked(st: S.Store, area: str, film: str):
 def lock_guard(st: S.Store):
     """The hosted studio's store guard (store.Store.guard): every version the studio saves into a film, by whatever
     path (Save Version, Sync, an edit, a clear, a take put back, a restore, a promotion, retakes cleared before a run),
-    is refused while the film is locked, and also when the lock cannot be read (fails closed). Runs in GitHub Actions
+    is refused while the film is locked, and also when the lock cannot be read (fails closed). Pipeline runs (Cloud Run)
     save with their own store, without it: the lock does not stop them."""
     def guard(area: str, film: str):
         if area != "films":
@@ -119,7 +119,7 @@ class CloudLibrary:
     def _no_run(self, f: BucketFolder):
         try:
             active = self.app.run_before_save(f.key)
-        except Exception as e:  # GitHub is unreachable: a run might be about to save over this, so do not guess
+        except Exception as e:  # Cloud Run or the bucket did not answer: a run might be about to save over this
             raise BadSave(503, f"Could not check whether a run of this film is going ({e}); try again in a minute.")
         if active:
             raise BadSave(409, "A run of this film is going; its version comes first. Try again when it finishes.",
@@ -127,7 +127,7 @@ class CloudLibrary:
 
     def _folder(self, key) -> BucketFolder:
         f = self.app.folder(str(key or ""), fresh=True)
-        if not isinstance(f, BucketFolder):
+        if f is None:
             raise BadSave(404, "no such film")
         return f
 
@@ -167,7 +167,7 @@ class CloudLibrary:
         def one(name):
             try:
                 f = app.folder(key_of("films", name))
-                return self.card(f, f.load()) if isinstance(f, BucketFolder) else None
+                return self.card(f, f.load()) if f else None
             except (OSError, ValueError, KeyError, StoreError):
                 return None
         with ThreadPoolExecutor(max_workers=8) as ex:
@@ -180,11 +180,11 @@ class CloudLibrary:
         f = self._folder(key)
         p = f.load()
         idx = self.app.takes.index(f.area, f.film)
-        cur = R.current_takes(f.rec, p)
+        cur = T.current_takes(f.rec, p)
         found = []
         for n, s in enumerate(p.get("scenes") or [], 1):
             sid = s.get("id")
-            for kind in R.KINDS:
+            for kind in T.KINDS:
                 for t in (idx.get(sid) or {}).get(kind) or []:
                     if t["id"] != (cur.get(sid) or {}).get(kind):
                         found.append((n, s, kind, t))
@@ -195,7 +195,7 @@ class CloudLibrary:
         for n, s, kind, t in found:
             out.append({"fileId": f"{s.get('id')}:{kind}:{t['id']}", "parentFolderId": f.key,
                         "historyRelPath": f"version {t['version']}: {t['rel']}",
-                        "activeRelPath": s.get(R.FIELD[kind]) or t["rel"], "version": f"v{t['version']:03d}",
+                        "activeRelPath": s.get(T.FIELD[kind]) or t["rel"], "version": f"v{t['version']:03d}",
                         "fileName": posixpath.basename(t["rel"]),
                         "department": f"Scene {n} · {'keyframe' if kind == 'keyframe' else 'clip'}",
                         "sizeBytes": t.get("bytes") or 0, "savedAt": _ms(t.get("saved")),
@@ -217,8 +217,8 @@ class CloudLibrary:
             idx = self.app.takes.index(f.area, f.film)
             p = f.load()
             try:
-                rec = R.use_take(f, p, idx, scene, kind, take)
-            except KnobError as e:
+                rec = T.use_take(f, p, idx, scene, kind, take)
+            except BadRequest as e:
                 raise BadSave(400, str(e))
             if not rec:
                 return {"key": f.key, "version": f.version, "changed": False}

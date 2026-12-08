@@ -1,0 +1,132 @@
+"""A scene's takes: every keyframe and clip it has had, found in the film's versions (Paperwing's Drive Library over
+the bucket, cloud_library.py, shows them and puts one back).
+
+A take is one rendered keyframe or clip of a scene, named by its content (the first 12 hex digits of its sha256), so a
+re-render under the same file name is a new take. Every version record lists its files, and every version's
+project.json says which file each scene used. `Takes` reads them once per version (records never change) and keeps,
+for each take, the scene fields to put back when it is chosen again (`use_take`). Nothing is replaced or deleted:
+putting a take back is a new version.
+"""
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+from .. import store as S
+from .model import BadRequest
+
+KINDS = ("keyframe", "clip")
+FIELD = {"keyframe": "keyframeImage", "clip": "videoClipUrl"}
+# the scene fields that belong to a take: what choosing it again puts back
+TAKE_FIELDS = {
+    "keyframe": ["keyframeImage", "lastResolvedReferenceMode", "keyframeStatus", "keyframeError"],
+    "clip": ["videoClipUrl", "videoDurationSec", "videoRenderedNarrationText", "videoInteractionId", "videoStatus",
+             "motionMode", "videoError"],
+}
+# what the take was made from, shown beside it
+SHOWN = {"keyframe": ["visualPrompt", "characterIds", "referenceMode", "backgroundTone"],
+         "clip": ["motionPrompt", "narrationText", "durationSec"]}
+
+
+def take_id_of(entry: dict | None) -> str | None:
+    sha = (entry or {}).get("sha256")
+    return sha[:12] if isinstance(sha, str) and len(sha) >= 12 else None
+
+
+def current_takes(rec: dict, project: dict) -> dict:
+    """{sceneId: {"keyframe": takeId|None, "clip": takeId|None}} for a version record and its project."""
+    files = rec.get("files") or {}
+    out = {}
+    for s in project.get("scenes") or []:
+        out[s.get("id")] = {k: take_id_of(files.get(s.get(FIELD[k]))) for k in KINDS}
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- takes
+
+
+class Takes:
+    """A film's takes, from its versions. Cached per (area, film, latest version): a new version adds what it adds."""
+
+    def __init__(self, st: S.Store):
+        self.st = st
+        self._cache: dict[tuple, dict] = {}
+        self._lock = threading.Lock()
+
+    def index(self, area: str, film: str) -> dict:
+        hist = self.st.history(area, film)
+        if not hist:
+            return {}
+        key = (area, film, hist[-1]["version"])
+        with self._lock:
+            got = self._cache.get(key)
+        if got is not None:
+            return got
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            recs = list(ex.map(lambda h: self.st.record(area, film, h["version"]), hist))
+        out: dict[str, dict] = {}
+        for rec in recs:
+            if not rec:
+                continue
+            try:
+                p = json.loads((rec.get("records") or {}).get("project.json") or "{}")
+            except ValueError:
+                continue
+            files = rec.get("files") or {}
+            for s in p.get("scenes") or []:
+                sid = s.get("id")
+                for kind in KINDS:
+                    rel = s.get(FIELD[kind])
+                    e = files.get(rel) if isinstance(rel, str) else None
+                    tid = take_id_of(e)
+                    if not tid:
+                        continue
+                    lst = out.setdefault(sid, {"keyframe": [], "clip": []})[kind]
+                    seen = next((t for t in lst if t["id"] == tid), None)
+                    if seen:
+                        seen["lastVersion"] = rec["version"]
+                        continue
+                    lst.append({"id": tid, "rel": rel, "object": e["object"], "sha256": e["sha256"],
+                                "generation": e.get("generation"), "bytes": e.get("bytes"), "mtime": e.get("mtime"),
+                                "version": rec["version"], "lastVersion": rec["version"], "saved": rec.get("saved"),
+                                "by": rec.get("by"),
+                                "fields": {f: s.get(f) for f in TAKE_FIELDS[kind] if s.get(f) is not None},
+                                "shown": {f: s.get(f) for f in SHOWN[kind] if s.get(f) is not None}})
+        with self._lock:
+            if len(self._cache) > 200:
+                self._cache.clear()
+            self._cache[key] = out
+        return out
+
+
+def use_take(folder, project: dict, takes: dict, scene_id: str, kind: str, take_id: str) -> dict:
+    """Put an earlier take back in the film: the scene's fields as they were with it, and its file in the version's
+    file map (under a name of its own when the scene's file name now holds another take). -> the edit record."""
+    if kind not in KINDS:
+        raise BadRequest(f"kind is one of {', '.join(KINDS)}")
+    scene = next((s for s in project.get("scenes") or [] if s.get("id") == scene_id), None)
+    if not scene:
+        raise BadRequest(f"no scene {scene_id!r}")
+    t = next((x for x in (takes.get(scene_id) or {}).get(kind) or [] if x["id"] == take_id), None)
+    if not t:
+        raise BadRequest(f"scene {scene.get('index', scene_id)} has no {kind} take {take_id!r}")
+    files = folder.rec.setdefault("files", {})
+    if take_id_of(files.get(scene.get(FIELD[kind]))) == take_id:
+        return {}
+    rel = t["rel"]
+    held = files.get(rel)
+    if held and take_id_of(held) != take_id:  # the name now holds another take: keep both
+        stem, ext = os.path.splitext(rel)
+        rel = f"{stem}.take-{take_id[:8]}{ext}"
+    files[rel] = {"object": t["object"], "sha256": t["sha256"], "generation": t.get("generation"),
+                  "bytes": t.get("bytes"), "mtime": t.get("mtime")}
+    old = {f: scene.get(f) for f in TAKE_FIELDS[kind] if scene.get(f) is not None}
+    for f in TAKE_FIELDS[kind]:
+        scene.pop(f, None)
+    scene.update({f: v for f, v in t["fields"].items()})
+    scene[FIELD[kind]] = rel
+    return {"t": time.time(), "target": "scene", "id": scene_id, "field": f"take:{kind}", "old": old,
+            "new": {**t["fields"], FIELD[kind]: rel, "take": take_id, "fromVersion": t["version"]}}

@@ -5,8 +5,9 @@ from __future__ import annotations
 
 import json
 
-from tests.test_paperwing_bucket_fixtures import BUCKET, bucket, studio  # noqa: F401  (pytest fixtures)
-from tests.test_webapp_hosted import KEY
+import pytest
+
+from tests.site_fixtures import BUCKET, KEY, bucket, studio  # noqa: F401  (pytest fixtures)
 
 
 def film_of(js, key=KEY):
@@ -59,7 +60,7 @@ def test_nothing_is_read_without_a_sign_in(studio):
                                    ("GET", f"/api/ui/takes?key={KEY}", None), ("GET", "/api/ui/archives", None),
                                    ("POST", "/api/ui/load", {"key": KEY}), ("POST", "/api/ui/plan", {"key": KEY}),
                                    ("POST", "/api/ui/save", {"key": KEY}), ("POST", "/api/ui/sync", {"key": KEY}),
-                                   ("GET", "/api/state", None), ("GET", f"/api/projects/{KEY}", None)):
+                                   ("GET", "/api/films?area=films", None), ("GET", f"/api/projects/{KEY}/history", None)):
             code, err = js(method, path, body)
             assert code == 401 and err["login"] is True and "storage.googleapis.com" not in json.dumps(err), (env, path)
         s["login"]()
@@ -116,26 +117,27 @@ def test_a_golden_master_refuses_sync_restore_and_promote_until_unlocked(studio,
 
 def test_a_golden_master_refuses_every_save_and_fails_closed_when_its_lock_cannot_be_read(studio, bucket,
                                                                                           monkeypatch):
-    """The lock is asked by the store itself (cloud_library.lock_guard), so the older API's edit, clear, restore and
-    verdict cannot go round it; and a lock that cannot be read refuses the save instead of letting it through."""
+    """The lock is asked by the store itself (cloud_library.lock_guard), so no way of saving from the site can go
+    round it; and a lock that cannot be read refuses the save instead of letting it through."""
     from paperwing import store as S
-    from tests.test_webapp_hosted import S1
     st = bucket["st"]
     s = studio()
     js = s["json"]
     s["login"]()
-    code, _ = js("PATCH", f"/api/projects/{KEY}", {"changes": [
-        {"target": "project", "field": "title", "value": "Renamed"}]})
-    assert code == 200 and st.latest_number("films", KEY) == 2
-    assert js("POST", "/api/ui/lock", {"key": KEY, "locked": True})[0] == 200
-    for method, path, body in (
-            ("PATCH", f"/api/projects/{KEY}", {"changes": [{"target": "project", "field": "title", "value": "X"}]}),
-            ("POST", f"/api/projects/{KEY}/clear", {"asset": "clip", "id": S1}),
-            ("POST", f"/api/projects/{KEY}/restore", {"version": 1}),
-            ("POST", f"/api/projects/{KEY}/mark", {"verdict": "pass"})):
-        code, err = js(method, path, body)
-        assert code == 409 and "Golden Master" in err["error"] and err.get("locked") is True, (path, code, err)
+    saved = edit(js, film_of(js))
+    assert js("POST", "/api/ui/commit", {"key": KEY, "draftGen": saved["draftGen"]})[0] == 200
     assert st.latest_number("films", KEY) == 2
+    assert js("POST", "/api/ui/lock", {"key": KEY, "locked": True})[0] == 200
+    saved = edit(js, film_of(js), "Locked words.")
+    code, err = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": saved["draftGen"]})
+    assert code == 409 and "Golden Master" in err["error"] and err.get("locked") is True, (code, err)
+    code, err = js("POST", "/api/projects/exp~tortoise-try/promote", {})
+    assert code == 409 and "Golden Master" in err["error"], (code, err)
+    latest = st.record("films", KEY)
+    with pytest.raises(S.Locked):  # the site's own store refuses, whatever calls it
+        s["app"].st.save("films", KEY, {k: latest[k] for k in ("records", "files", "renders")}, 2, by="studio")
+    assert st.latest_number("films", KEY) == 2
+    js("POST", "/api/ui/discard", {"key": KEY})
     js("POST", "/api/ui/lock", {"key": KEY, "locked": False})
 
     # the lock object cannot be read (the bucket is unwell): nothing is saved, and the cards say "locked"
@@ -146,10 +148,7 @@ def test_a_golden_master_refuses_every_save_and_fails_closed_when_its_lock_canno
             raise S.StoreError(500, "the bucket did not answer")
         return working(self, name)
     monkeypatch.setattr(S.Store, "working", unreadable)
-    code, err = js("PATCH", f"/api/projects/{KEY}", {"changes": [
-        {"target": "project", "field": "title", "value": "Y"}]})
-    assert code == 503 and "Could not check" in err["error"], (code, err)
-    saved = edit(js, film_of(js))  # a draft is not a version: it is kept
+    saved = edit(js, film_of(js), "Words while the lock is unreadable.")  # a draft is not a version: it is kept
     code, err = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": saved["draftGen"]})
     assert code == 503 and "Could not check" in err["error"], (code, err)
     assert js("GET", "/api/ui/archives")[1]["archives"][0]["locked"] is True

@@ -1,9 +1,9 @@
 # Film runs on Google Cloud Run
 
 Paperwing films are made by a **Cloud Run job**, `paperwing-run`, in the "Paperwing Animation Production" project
-(us-east1, beside the bucket). It is the only place paid runs happen: a run starts in about 10 seconds, the studio can
-start one with its own Google identity, and the job's machine is sized for the export (4 vCPU, 8 GiB: a 65-second film
-exports in about 2 minutes). GitHub Actions builds and deploys the job and starts runs (`.github/workflows/cloud-run.yml`); the
+(us-east1, beside the bucket). It is the only place paid runs happen: a run starts in about 10 seconds, and the job's
+machine is sized for the export (4 vCPU, 8 GiB: a 65-second film exports in about 2 minutes). GitHub Actions builds
+and deploys the job and starts runs (`.github/workflows/cloud-run.yml`, which a Claude Code session dispatches); the
 films themselves never touch GitHub.
 
 ## What a run does
@@ -44,11 +44,10 @@ python -m paperwing.cloudrun list | status <execution> | logs <execution> | wait
 ```
 
 `from=new` in the workflow also starts a *film* with nothing in the bucket (`--new`); an experiment's
-`from=new:films/<id>[@N]` (`--from new:films/<id>`) starts it from scratch as a branch of that version. The hosted studio starts runs the
-same way (its Run: `POST /api/projects/<key>/run`, which may add `area`, `experiment`, `from`, `note` and `new`) and
-shows an execution as a job card with the end of its log (`GET /api/jobs/cr-<execution>`); see `docs/VERCEL.md`. A
-run's progress is also visible in the bucket as it goes (the checkpoint), and every version it saves names the
-execution (`by`, with a link to it in the Cloud console) and the commit it ran.
+`from=new:films/<id>[@N]` (`--from new:films/<id>`) starts it from scratch as a branch of that version. The workflow's
+start step prints the execution's link in the Cloud console. A run's progress is also visible in the bucket as it goes
+(the checkpoint), and every version it saves names the execution (`by`, with a link to it in the Cloud console) and
+the commit it ran. While a run of a film is going, the site holds any save to that film (docs/VERCEL.md).
 
 ## Deploying
 
@@ -74,7 +73,7 @@ Cloud Run, Artifact Registry, Secret Manager and Logging, and creates:
 | Secret `gemini-api-key` | | filled by the deploy workflow, never typed or shown |
 | Job `paperwing-run` (a placeholder until the first deploy) | runs as `paperwing-run` | the bucket as `paperwing-store` has it (read, add, replace `renders/` only), read the Gemini key, read Cloud Run |
 | Service account `paperwing-deploy` | GitHub Actions runs of the repository only (keyless) | push images, update Cloud Run jobs, add versions of the Gemini key |
-| `paperwing-store` (the studio, and Actions' storage identity) | | start `paperwing-run` with a run's inputs (this job only), read Cloud Run and its logs |
+| `paperwing-store` (the storage identity of GitHub Actions and the site) | | start `paperwing-run` with a run's inputs (this job only), read Cloud Run and its logs |
 | Budget alert "Paperwing Cloud Run" | billing admins | emails at 50/90/100 % of $5 a month |
 
 Its settings are already in `paperwing/store.json` (`"cloudRun"`); nothing is pasted back.
@@ -89,11 +88,10 @@ The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` 
 ## Status
 
 - Built and tested offline (`tests/test_cloudrun.py`); the image builds and exports a real film identical frame for
-  frame to the GitHub runner's render.
+  frame to the render GitHub Actions made before runs moved here.
 - Live since 2026-12-08: the owner ran `setup_cloud_run.sh` (the bucket's existing conditional binding made gcloud
   ask for a condition on the run account's two plain bucket roles; the script now passes `--condition=None`). The first
   deploy pushed the image, put the Gemini key into Secret Manager (version 1) and updated the job; a dry run started
-  from GitHub (execution `paperwing-run-5chvc`) ran in about 12 s end to end, and the hosted studio showed it as a job
-  with its log.
+  from GitHub (execution `paperwing-run-5chvc`) ran in about 12 s end to end.
 - Next: Paperwing's own Generate buttons on the hosted site start the job (an owner decision, with the Generate
   buttons); a Cloud Run *service* for the one-scene fix buttons (Milestone 2).

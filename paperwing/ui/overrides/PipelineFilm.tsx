@@ -1,8 +1,7 @@
 // The film the pipeline rendered, in the Screening Room (upstream src/components/StageScreeningRoom.tsx, patched in
 // plugin.ts): a strip under the header with a Download link. Paperwing renders films only in the browser (Render Film,
-// which is not stored); on this site the GitHub workflow also renders each story's film and keeps it with the version
-// (hosted.py storage_info `films`). It used to be the rail's Download Film button; the Google Cloud panel now has only
-// what Paperwing's Drive panel had.
+// which is not stored); on this site each pipeline run (Cloud Run) also renders the story's film and keeps it with the
+// version (hosted.py storage_info `films`). The Google Cloud panel has only what Paperwing's Drive panel had.
 import { Download, Film } from 'lucide-react';
 import type { StoryProject } from '../upstream/src/types/studio';
 import type { StoryvidProject } from './projectStorage';

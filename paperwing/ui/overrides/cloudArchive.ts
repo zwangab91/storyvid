@@ -294,7 +294,7 @@ function whenSaved(ts: number): { short: string; long: string } {
 function savedBy(by?: string): string {
   if (!by) return '';
   if (by === 'studio') return ' in the studio';
-  if (by.startsWith('GitHub Actions')) return ` by a pipeline run (${by})`; // paperwing/store.py run_context
+  if (by.startsWith('Cloud Run') || by.startsWith('GitHub Actions')) return ` by a pipeline run (${by})`; // store.run_context (older runs: GitHub Actions)
   if (by === 'local') return ' by a local run';
   return ` by ${by}`;
 }

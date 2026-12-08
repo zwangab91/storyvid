@@ -29,7 +29,7 @@ Mood music loops under the narration. The film is exported the way Paperwing's S
 | Part | What it does | Code |
 |---|---|---|
 | Pipeline | Paperwing's Auto Produce: storyboard, One-Take narration, cast sheets, keyframes, clips, mood cues, export; sends Gemini exactly Paperwing's requests (`paperwing/parity` checks it) | `paperwing/*.py`, manifests in `paperwing/runs/` |
-| Runs | One Cloud Run execution per run, started from GitHub Actions or the site; loads the film, makes it within the manifest's budget and time limit, saves it | `paperwing/job.py`, `paperwing/cloudrun.py`, `cloudrun/`, `.github/workflows/cloud-run.yml` |
+| Runs | One Cloud Run execution per run, started from GitHub Actions (a Claude Code session dispatches it); loads the film, makes it within the manifest's budget and time limit, saves it | `paperwing/job.py`, `paperwing/cloudrun.py`, `cloudrun/`, `.github/workflows/cloud-run.yml` |
 | Storage | The bucket: `films/` (official) and `experiments/` (pipeline iterations); every save a version, each paid file uploaded as it lands, checkpoints for runs in progress, the Library's preview copies | `paperwing/gcs.py`, `paperwing/store.py`, `paperwing/previews.py` (docs/STORAGE.md) |
 | Site | https://paperwing-studio.vercel.app/, behind a sign-in: Paperwing's React screens (gallery, stages, Screening Room) over the bucket, a versions page per film, edits kept in a draft and saved as versions | `paperwing/ui/`, `paperwing/webapp/`, `api/studio.py`, `middleware.ts`, `vercel.json` (docs/VERCEL.md) |
 
@@ -202,8 +202,9 @@ The differences are:
   Paperwing's.
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
-  stages, for the studio's Make pictures / Make clips. The stages run in Paperwing's order; the music, which Auto
-  Produce makes after the clips, is made with the pictures when the studio asks for them. A run with it unset is
+  stages: the pictures first (`storyboard voices sheets keyframes music`), say, and the clips (`videos`) once they
+  have been looked at. The stages run in Paperwing's order; the music, which Auto Produce makes after the clips, is
+  made with the pictures when a run asks for both. A run with it unset is
   Paperwing's. A story with no storyboard yet (a new custom story's one placeholder beat, `manifest.needs_storyboard`)
   refuses stages without `storyboard` before any call: voicing or drawing the placeholder would make it stop looking
   like one, and the Director would never run.
@@ -255,104 +256,50 @@ The port's Nov 30 and Dec 3 runs kept the pilot's five-beat storyboard (Kuafu in
 different, ungrounded design). That storyboard, not the image or video requests, is most of the difference in
 identity and look between the two films.
 
-**The studio web app (`paperwing/webapp/`).** `python -m paperwing studio --projects <folders>` serves Paperwing's
-stage-by-stage view of any project folders on `http://127.0.0.1:8765`. It has the same rail as Paperwing: Story &
-Beats, Voiceover, Collage Style, Scene Keyframes, AI Animation, Music Cues and Screening & Mix, plus a Drift check view
-and Auto Produce. Each view shows what the stage made (grounding trace, takes with beat boundaries, sheets, keyframes
-with the sheets sent, each clip with frames at 0/35/65/97 %, cues, the film with its timeline and spend) next to the
-knobs Paperwing exposes, and those knobs can be edited. The rail's story menu lists each story once. When a story
-has several folders (`pw_kuafu`, `pw_kuafu_r2`, `pw_kuafu_r3`), a Run menu below it picks the folder, newest
-`_rN` first (no suffix counts as r1). A story opens at its newest run.
+**The site's API (`paperwing/webapp/`; the Vercel function `api/studio.py`; setup in `docs/VERCEL.md`).** One JSON
+API, the one Paperwing's screens (below) call, over the films in the bucket. It needs only the standard library and
+`requests`, so the function's bundle holds none of the media pipeline's packages.
 
-- `model.py` holds the edit whitelist. Edits are written atomically to `project.json`, with a `.bak` copy, and logged
-  in `<project>/studio.json`.
-- Each asset gets a badge:
-  - **Redo** when Paperwing's own `is_scene_voice_fresh` / `is_scene_video_fresh` fail, so the next run remakes it.
-  - **Out of date** when an input was edited after the asset was made. Paperwing keeps such assets until they are
-    cleared, and so does the port.
-- `jobs.py` runs the free export in the background. With `GEMINI_API_KEY` in the server's environment it also runs
-  paid stages through `studio.run(stages, mode)`, behind a spend cap and time limit that the page asks for. Without a
-  key, the page shows the "Generate assets" manifests and commands instead.
-- `server.py` uses only the standard library. It serves media with Range support, serves files only from inside a
-  project folder, and refuses any write that is not same-origin JSON on a loopback Host, so other sites cannot edit or
-  spend. It has no authentication, so keep it on 127.0.0.1.
-- `--snapshot OUT` (`snapshot.py`) writes a static, read-only copy of the app with the projects' media. It works from
-  `file://` and as a web page; films over `--fit-mb` are re-encoded.
-- The app changes no request or orchestration: it calls the same stage handlers. Tests are in `tests/test_webapp.py`.
-
-**Hosted mode (Vercel; `hosted.py`, `github.py`, `api/studio.py`, `vercel.json`; setup in `docs/VERCEL.md`).** The same
-page and the same payloads, built by the same `model.py` code. Folder storage is an interface: `model.ProjectFolder`
-has a local `Folder` (a directory) and a `github.GitHubFolder` (a folder on `generated-assets` at one commit).
-
-- **Reads.**
-  - The function lists folders from the branch's recursive git tree (one API call, cached by the tree's sha).
-  - It reads `project.json`, `studio.json` and `spend.json` from raw.githubusercontent.com at that commit, cached by
-    blob sha, so they cost no API calls.
-  - A file's "mtime" is the date of the last commit that changed it, from the folder's commit history. If that history
-    cannot be read, times are unknown: the time-based badges are left off and the page says so. Paperwing's own
-    freshness rules and the edit log still apply.
-  - Media URLs name the commit:
-    - images and audio come from raw.githubusercontent.com (correct types, CORS, ranges);
-    - videos up to 20 MB come from cdn.jsdelivr.net, because raw serves video as `application/octet-stream`, which
-      Safari may refuse;
-    - larger films come through the function's `/api/media` range proxy, in pieces under Vercel's 4.5 MB response
-      limit;
-    - Paperwing's bundled pilot art comes from the code branch.
-- **Frames.** There is no ffmpeg in the function. The page shows each clip at 0/35/65/97 % as a paused `<video>`,
-  loaded when it scrolls into view. The lightbox shows the clip at that point, with controls.
-- **Edits.** A PATCH or clear is one commit through the Git data API: a tree with `project.json`, `project.json.bak`
-  (the version it replaces) and `studio.json`, committed on the commit it was read from. The branch then moves without
-  force. If the branch moved meanwhile, the edit is read again, applied again and committed once more; a second clash
-  is a 409. Edits to a folder wait while a non-dry run of its manifest is queued or running, because the workflow's
-  save step (`rsync --delete`) replaces the folder. Those runs are asked for by status (`GitHub.active_runs`:
-  in progress, queued, waiting, pending, requested; conditional requests), not picked from the newest page of runs,
-  so a 3-hour film run is found however many dry runs and experiments started after it.
-- **Runs.**
-  - "Run", "Export" and "Dry run" dispatch `assets.yml`. The inputs are the manifest that writes the folder,
-    `max_images=12`, and `dry_run` false or true. Each is dispatched only after a dialog shows:
-    - the folder's missing-asset estimate (`jobs.estimate_run`);
-    - the figure `manifest.estimate` prints;
-    - the manifest's budget minus `spend.json`.
-  - A job is the Actions run. The app finds it from the dispatch reply, or else from its title: the workflow's
-    `run-name` is `Generate assets: <manifest>[ (dry run)]`. The app polls the runs API and shows the run's steps,
-    then the `[paperwing]` lines of its log, with a link to the run.
-  - The manifest, not the page, decides the run's mode and stages. Like every Auto Produce run, it resets image quality
-    to High and clip length to Auto.
+- `hosted.py`: the routes, the sign-in (`Auth`, `HostedApp.can_read` / `can_edit`), which films are listed
+  (`STUDIO_FOLDERS`), the check for a run before any save (`run_before_save`, below), promotion, and the read-only
+  routes for Claude Code sessions. `python -m paperwing studio [--port N]` serves the same API and the built pages
+  (`paperwing/ui/dist`) on 127.0.0.1, laid out as on Vercel, with the headers from `vercel.json`.
+- `bucket.py`: `BucketFolder`, one version (or the draft) of a film as a project folder: its `project.json` and
+  `studio.json` (the edit log), its rendered films, and media as signed links (signed in parallel, cached). Saving
+  writes the film's next version (`exact`) with the edit log.
+- `model.py`: what the screens need from a project: its media references (to signed links and back), the summary the
+  story list shows (scenes, art, clips, voices, spend), Paperwing's bundled pilot art.
+- `paperwing_ui.py`: the stories, the versions page, drafts and versions; `cloud_library.py`: Paperwing's Drive panel
+  and Library over the bucket; `takes.py`: each scene's earlier keyframes and clips, found in the film's versions,
+  for the Library's History (all below).
 - **Access.**
-  - `STUDIO_PASSWORD` unlocks edits and runs; without it the app is read-only. `STUDIO_VIEW_PASSWORD` (optional) is
-    a second sign-in that only views. Once either is set, every page (`middleware.ts`) and every API call needs a
+  - `STUDIO_PASSWORD` unlocks changes; without it the site is read-only. `STUDIO_VIEW_PASSWORD` (optional) is a
+    second sign-in that only views. Once either is set, every page (`middleware.ts`) and every API call needs a
     sign-in, or for a GET the read token; with neither set (a local preview) everything is open. The API checks this
     itself (`HostedApp.can_read`), for `POST /api/ui/load` and `/api/ui/plan` too, which answer whole films.
-  - A POST or PATCH body is always read, even when the answer comes first (a refusal, a 404), so a kept-alive
-    connection never parses it as the next request.
   - A sign-in sets an HMAC-signed cookie (role and expiry). It is HttpOnly, Secure and SameSite=Strict, lasts 14 days,
     and its key includes the passwords and `STUDIO_SESSION_SECRET`.
   - Passwords are compared in constant time. After 5 failed sign-ins a client waits 15 minutes; an instance also stops
     taking sign-ins after 30 failures in 15 minutes.
-  - Writes must be JSON with an `Origin` naming the host, as in the local server.
-  - `GITHUB_TOKEN` is a fine-grained token for this repository only, with Contents and Actions read/write.
-    If GitHub refuses it (expired or revoked), the client stops sending it and reads without it, so the app stays
-    viewable and turns edits and runs off. GitHub's token-expiration header reaches the page, which warns from 14
-    days before the token expires.
-- **Packaging.**
-  - `api/requirements.txt` holds only `requests`. It is the nearest dependency file to the function, so the root
-    `requirements.txt` (numpy, skia, opencv, the TTS engines) never reaches the bundle.
-  - The function's import path needs none of them: `measure.py` imports numpy inside the one function that decodes
-    audio, and `model.py` falls back to its own copies of cinema's duration rules when skia is missing.
-  - Vercel builds and serves the pages itself (`scripts/build_site.sh`, run by `vercel.json`), behind the sign-in
-    gate (`middleware.ts`, below): Paperwing's screens (below) at `/paperwing/`, which `/`, the retired studio's
-    `/studio/` and `/classic/` open (temporary redirects). This app's earlier page, `paperwing/webapp/static`, is no
-    longer on the site (the owner's choice, Dec 2026): it is the local web app (`python -m paperwing studio
-    --projects`). Its API (`/api/state`, `/api/projects/*`) stays, for `python -m paperwing.store --studio`.
-    `/api/*` goes to the function. `paperwing/ui/**` (with its `node_modules`) is left out of the function's bundle.
-- **Trying it locally.** `python -m paperwing studio --github` serves the hosted app locally, laid out as on Vercel
-  (Paperwing's screens at `/paperwing/`, which `/` and `/classic/` open, once `paperwing/ui` is built, else the
-  classic page at `/`), with the headers from `vercel.json`.
-- **Tests.** `tests/test_webapp_hosted.py` runs offline against a fake GitHub (a `requests` session stand-in). It
-  covers the folder list and reads, the media URL rules, staleness from commit history, edit commits and the conflict
-  retry, the edit lock, dispatch and run status, sign-in and the rate limit, view-only mode, the media proxy, the
-  projects for Paperwing's screens and their read-only refusals, and the page layout. It also checks that the function
-  imports with the heavy packages blocked, and the `vercel.json` layout.
+  - Writes must be JSON with an `Origin` naming the host. A POST body is always read, even when the answer comes
+    first (a refusal, a 404), so a kept-alive connection never parses it as the next request.
+  - Paperwing's generate, archive and export calls (`/api/pipeline/*`, `/api/archive/*`, `/api/export/*`) answer 403
+    until Milestone 2.
+- **For Claude Code sessions.** `GET /api/films?area=`, `/api/projects/<key>/history` and
+  `/api/projects/<key>/record[?version=N]` (a version with a signed link per file) answer with the read token
+  (`STUDIO_READ_TOKEN`, sent as a bearer token on a GET; it never changes anything). `store.StudioReader`
+  (`python -m paperwing.store --studio <url>`) pulls and verifies films through them on a machine with no Google
+  Cloud identity.
+- **Packaging.** `api/requirements.txt` holds only `requests`. It is the nearest dependency file to the function, so
+  the root `requirements.txt` (NumPy, skia-python) never reaches the bundle, and nothing the function imports needs
+  them. Vercel builds and serves the pages itself (`scripts/build_site.sh`, run by `vercel.json`), behind the sign-in
+  gate (`middleware.ts`, below): Paperwing's screens at `/paperwing/`, which `/` opens (a temporary redirect).
+  `/api/*` goes to the function. `vercel.json` leaves `paperwing/ui/**` (with its `node_modules`), the manifests, the
+  parity check, tests and docs out of the function's bundle.
+- **Tests.** `tests/test_site.py` (the sign-in and its rate limit, view-only and read-token access, the listing and
+  signed media, refused generate calls, promotion, folder patterns, store errors, pulling a film through the site, a
+  save waiting for a run, the local server's pages, and the function importing with the heavy packages blocked) over
+  the fake bucket (`tests/site_fixtures.py`, `tests/gcs_fake.py`).
 
 **Paperwing's own screens: the site (`paperwing/ui`; hosted at `/paperwing/`, which `/` opens).** Paperwing Studio's
 React app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), as the owner
@@ -469,7 +416,7 @@ them.
     versions and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`). Once the film already
     has what the experiment holds (`promoted`: a version it was promoted as, with only verdicts or notes recorded on
     the experiment since; `Store.already_promoted`), the row says Promoted instead, and `Store.promote` refuses a
-    second copy (409, also from the classic page and `store promote`): going back to it is that version's Continue
+    second copy (409, also from `store promote`): going back to it is that version's Continue
     from, or a restore. The question before a promotion says which film versions were
     saved after the experiment's starting point and are not in it: promotion replaces the film with what the
     experiment made; nothing is merged.
@@ -519,16 +466,15 @@ them.
     from earlier versions that the film no longer uses, newest first, with View (a signed link) and **Restore**
     (`POST /api/ui/restore`: a new version with that take back in its scene); **Lock as Golden Master**
     (`POST /api/ui/lock`, kept in `renders/locks/films/<film>.json`): every version the studio would save into the
-    film answers 409 until it is unlocked. The store asks the lock itself (`Store.guard`, set by the hosted app to
-    `cloud_library.lock_guard`), so Sync, Save Version, Restore, Promote, a take put back, the older API's edit
-    (`PATCH`), clear, restore and verdict, and the retakes cleared before a studio run are all refused; if the lock
+    film answers 409 until it is unlocked. The store asks the lock itself (`Store.guard`, set by the site to
+    `cloud_library.lock_guard`), so Sync, Save Version, Restore, Promote and a take put back are all refused; if the lock
     cannot be read the save is refused too (503, nothing saved) and Browse shows the film as locked. Pipeline runs save
     with their own store and still save versions; **Load** (`POST /api/ui/load`): the story opens as that film.
   - **Sign-in** (`overrides/googleAuth.ts`): signed in with the studio password, the panel and Library show as
     connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
     the password page.
-- Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls still answer 403 here; running them from
-  the site under each film's budget is the next step (Paperwing's server API on Vercel through the Python port).
+- Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls answer 403 here; running them from the
+  site under each film's budget is Milestone 2 (Paperwing's server API on Vercel through the Python port).
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
   `http://127.0.0.1:8765`). Tests: `tests/test_cloud_library.py` (Browse, History and Restore, Lock, Sync's plan, a
   version, a copy into a new folder, Load) and `tests/test_paperwing_ui.py` (the library order, the draft and Save Version,
@@ -581,97 +527,20 @@ Production" project, us-east1; written from `scripts/setup_storage.sh`'s output 
   not saved in the end changes nothing); `restore` re-saves an old version as the
   newest, keeping the latest ledger. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
 - A run (`paperwing/job.py` on Cloud Run, below) carries on from the checkpoint of a run of the same target that died
-  before saving (`store resume`), else loads the film's latest version (or an experiment's start), runs `store watch`
+  before saving (`store resume`), else loads the film's latest version (or an experiment's start), runs `Store.watch`
   beside the pipeline so each paid file is uploaded once it stops changing, and ends with `store push` (renders
   included), also when the run fails or is cancelled: one version per run. Inputs: `area: experiments` (with
   `experiment`, `from`, `note`) saves a pipeline iteration under `experiments/<id>` starting from the film's latest
   version, reusing its files (`from: new` starts it from scratch, unlinked; `from: new:films/<id>[@N]` starts it from
   scratch as a branch of that version: its first save records the version as its parent without carrying any of its
   files, `store.link_only`, so the film's versions page shows it). Experiment runs are titled
-  `... (experiment <id>)` and do not lock the film. `store import` saves a folder made elsewhere as a version and
-  verifies it byte for byte.
-- The hosted studio with `STUDIO_STORE=gcs` (`webapp/bucket.py`): `BucketFolder` is a `ProjectFolder` over a film's
-  latest version; media are signed links (signed in parallel, cached); an edit is the next version, retried once if
-  someone saved first; the gallery of Paperwing's screens shows official films only; `history`, `restore`, `promote`
-  and `mark` endpoints. The function's identity is the Vercel OIDC token of each request; edits need only the
-  password, runs still need `GITHUB_TOKEN`. Before it saves a version (Save Version, Sync, an edit, a restore, a
-  promotion) the app asks whether a run of the film is queued or going, since the run's own save would go on top
-  (`run_before_save`): it asks GitHub when it has a `GITHUB_TOKEN` GitHub has not refused (and answers 503 if GitHub
-  does not answer); without one it asks the bucket, where a run's open checkpoint on the latest version written within
-  the workflow's 3-hour limit holds the save (a run in its first minutes, before any paid file, is not seen that way). The classic page (no longer on the site) gained a **Versions & History** tool: every version of
-  the film (who saved it, what changed, its cost), Restore on any earlier one, and for an experiment its verdict
-  (pass / unsure / fail), a note and "Promote to <film>". Experiments are listed after the films in the story list.
-  `GET /api/projects/<key>/record` answers a version with a signed link per file; `STUDIO_READ_TOKEN`, sent as a
-  bearer token on a GET, reads without signing in. `store.StudioReader` (`python -m paperwing.store --studio <url>`)
-  uses them to pull and verify films on a machine with no Google Cloud identity, such as a Claude Code session.
-  Tests: `tests/test_webapp_bucket.py`.
-
-**The studio (`paperwing/ui/studio`; retired on 2026-12-06: `/studio/` opens Paperwing's screens, and the site no
-longer builds it; `npm run build:studio` / `dev:studio` still do; owner's guide: docs/STUDIO.md).** One app for the whole
-film, built on Paperwing's components and the API below: a **Library** of films (cover, the six-step track, what
-waits for the owner, spend against budget, Golden Master, experiments under their film), and a page per film with
-the track (Story, Make pictures, Watch with stills, Make clips, Approve takes, Publish), a **Run…** dialog and four
-tabs.
-
-- **Scenes** is the studio's own screen: a scene board with each scene's status (approved, waiting, retake, out of
-  date, not made yet, failed) and a scene panel with the words and narration, the clip's takes (tabs, side by side,
-  use an earlier take), the classic page's frame strip (the keyframe, then the clip at 0 / 35 / 65 / 97 %, seeked in
-  the browser), approve / retake with notes pinned to points of the clip, the keyframe's takes, the cast sheets and
-  the scene's editable words and prompts.
-- **Screening** and **Story & cast** are Paperwing's own components (`StageScreeningRoom`, `StageStoryBeats`,
-  `StageStyleBible`) over the film's project with media as signed links (`studio/paperwing.ts`). Their
-  `onUpdateProject` edits are diffed against the server's knobs (`payload.knobs`: the project, scene, character and
-  cue fields the studio may edit) and saved a moment after the last keystroke as one PATCH, i.e. one version; other
-  changes (new scenes, a new cast) are not saved and the page says so.
-- **Versions**: the film's history with Restore and Publish, the Golden Master with its downloads, and the
-  experiments with their verdict, note and Promote.
-- **Run…** plans the three run kinds in parallel and shows each estimate, the marked retakes, spend, budget and what
-  is left before one Start (`POST .../run {"kind", "studio": true}`); the page then follows the run.
-- Built by `paperwing/ui/vite.studio.config.ts` (root `studio/`, base `/studio/`, output `dist/studio`) with the same
-  plugin as Paperwing's screens, plus one swap: `overrides/apiClient.studio.ts` re-exports upstream's API client with
-  its paid calls rejecting with a message that points to Run, so Paperwing's paid buttons never spend from the
-  browser. Routes are in the URL hash (`#/film/<key>/<tab>/<scene>`). `npm run dev:studio` serves it with Vite,
-  proxying `/api` to `PAPERWING_API`.
-
-**Reviews, takes and the Golden Master (`webapp/review.py`; for the studio at `/studio/`).** The studio puts a
-studio's reviews around Paperwing's pipeline without changing it. All of it is for films in the bucket, and it only
-ever adds objects.
-
-- A **take** is one rendered keyframe or clip of a scene, named by its content (the first 12 hex digits of its
-  sha256), so a re-render under the same file name is a new take. `review.Takes` finds a film's takes in its versions
-  (each version's file map and project.json), cached per latest version. `GET /api/projects/<key>/takes` lists them
-  per scene with signed links and what each was made from (the motion or visual prompt at the time).
-  `POST .../take {scene, kind, take[, approve]}` puts an earlier take back in the film as a new version: the scene's
-  fields as they were with it, and its object in the file map (as `<stem>.take-<id8><ext>` when the scene's file name
-  now holds another take), logged as a `take:clip` / `take:keyframe` edit.
-- A **review** is the studio's verdict on one take: `approved` or `retake`, a note, and notes pinned to points of the
-  clip (0–1). `POST .../review` adds `<area>/<film>/reviews/<time>-<random>.json`, with the review in its object
-  metadata as well, so one listing reads them all (a review too long for 8 KiB of metadata is read from its body). The
-  newest review of a take counts. Reviews are not part of a version, so a run in progress cannot overwrite them and
-  approving makes no versions. The film payload carries `review` (each scene's current takes, every review, counts of
-  scenes waiting / marked for a retake / approved / missing, and the pending retakes). Once a film has clips, a scene
-  without one is "missing" rather than waiting: the next run makes it.
-- A **retake** is a mark. The studio's Run (`POST .../run {"studio": true}`) first clears the marked keyframes and
-  clips as a new version (`clear_asset`, edits flagged `retake`), so the pipeline makes them again; a keyframe retake
-  takes its clip with it. `POST .../plan` estimates on a copy with the marks applied. The classic page's Run and
-  Export leave the marks alone.
-- The **Golden Master** is the version people get (Paperwing's word for its Drive lock). `POST .../publish
-  {version, note}` (official films only) copies that version's rendered MP4 and WebM into
-  `films/<film>/masters/NNNNNN/` and writes `films/<film>/masters/NNNNNN.json`, both create-only, so a later render
-  cannot change what was published. It is refused if the version has no render or a later render replaced it (render
-  objects hold the latest render only); the copies name the generation the version recorded. A publish that stopped
-  after its copies leaves `masters/NNNNNN/` without a record: the next publish uses a copy there only if it holds the
-  same bytes (md5 and size), otherwise it skips the number. The record carries a publish id, so a write whose reply
-  was lost is not published again under the next number. `GET .../masters` lists them; the payload's `master` is the newest, with links.
-- `GET /api/library`: every film and experiment with its stages, spend, budget (from its manifest), review counts,
-  Golden Master and any run in progress.
-- **Run kinds.** The studio's runs are Make pictures (Paperwing's storyboard, voices, cast sheets and keyframes, plus
-  the music, so the review before the clips has it), Make clips (the clips; the film is rendered when every scene has
-  one) and All the way (Auto Produce as it is). `POST .../plan|run {"kind": "pictures"|"clips"|"all"}` sends the
-  stages as the workflow's `stages` input; `manifest.run` reads it as `PAPERWING_STAGES` and runs only those of
-  `studio.run`'s stages, in Paperwing's order. Unset (the default, and "all"), a run is exactly Paperwing's.
-- Tests: `tests/test_webapp_bucket.py` (takes, reviews, retakes, Golden Master, library, run kinds),
-  `tests/test_paperwing_locales.py` (a pictures-then-clips manifest run), `tests/test_paperwing.py`.
+  `... (experiment <id>)` and do not lock the film.
+- The site (above) reads and saves films through `webapp/bucket.py`. Before it saves a version (Save Version, Sync, a
+  restore, a promotion, a take put back) it asks whether a run of the film is going, since the run's own save would
+  go on top (`run_before_save`): first Cloud Run, for an execution that saves to that film (a refusal because Cloud
+  Run is not set up counts as none; any other failure holds the save, 503); then the bucket, where a run's open
+  checkpoint written within the job's 3-hour limit holds the save (a run in its first minutes, before any paid file,
+  is not seen that way). Tests: `tests/test_site.py`, `tests/test_paperwing_ui.py`.
 
 **Running it.** Paid stages run only on Cloud Run (the sandbox cannot reach Gemini): the Cloud Run
 workflow (`.github/workflows/cloud-run.yml`) starts the Cloud Run job below with a manifest from `paperwing/runs/`; on any machine,
@@ -680,7 +549,7 @@ run of a manifest without either, or with one that is not a number above 0, is r
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
 continues. An optional `"parallel": N` (1–8, `PAPERWING_PARALLEL` overrides it) runs up to N independent paid steps at
 once, sending the same requests (the deviation above); a bad value is refused before any call. The dry run's estimate
-(`manifest.estimate`, also the hosted studio's "dry run" figure) prices only what the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
+(`manifest.estimate`) prices only what the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
 existing beat's clip at its own target length (`ceil(voice + 0.9 s)` once voiced), for the run's stages; a finished
 film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech)
 of 11 s clips: the r3 rebuilds came back with 7–8 beats whose clips ran 10–14 s, not the 6–10 s the Director aims at
@@ -696,7 +565,7 @@ start); run `python -m paperwing make` with `store.watch` beside it; save one ve
 with no version in the bucket is refused unless the run says `NEW=true` (`from=new` in the workflow), and a run
 is refused while another execution is making the same film.
 `paperwing/cloudrun.py` checks a run's inputs (the workflow's own checks), starts executions with them as
-environment overrides through the Cloud Run Admin API, lists them in the studio's run shape (`id` `cr-<execution>`,
+environment overrides through the Cloud Run Admin API, lists them in the site's run shape (`id` `cr-<execution>`,
 status, target film), and reads their logs from Cloud Logging; its CLI is `python -m paperwing.cloudrun`. The image
 (`cloudrun/Dockerfile`, fonts baked in, entrypoint fixed) is built, checked and deployed by
 `.github/workflows/cloud-run.yml` (every push to `main` that changes the pipeline, and `task=deploy`), which also
@@ -704,12 +573,10 @@ copies `GEMINI_API_KEY` into Secret Manager and labels the job with the commit i
 from GitHub (how a Claude session starts one): it checks the inputs (`cloudrun dispatch --check`), compares the
 job's commit with the run's ref over the files the image is built from (`cloudrun needs-deploy`: `paperwing/` and
 `cloudrun/`, without the site, the screens and the parity check) and deploys first when they differ, then starts the
-execution and ends. `scripts/setup_cloud_run.sh` is the owner's one-time setup:
-service accounts `paperwing-run` (the job: bucket roles, the key) and `paperwing-deploy` (GitHub Actions only), and
-for `paperwing-store` (the studio) the right to start this job with overrides and to read Cloud Run and its logs.
-The hosted studio sends runs to Cloud Run when its films are in the bucket and `store.json` has a `"cloudRun"`
-section (`STUDIO_RUNNER` overrides: `cloud-run` or `github`); before the owner's setup, a refused Cloud Run check
-falls back to the bucket's checkpoint, so saving in the studio is never blocked by it. Tests:
+execution and ends. `scripts/setup_cloud_run.sh` is the owner's one-time setup: service accounts `paperwing-run` (the
+job: bucket roles, the key) and `paperwing-deploy` (GitHub Actions only), and for `paperwing-store` (the storage
+account GitHub Actions and the site act as) the right to start this job with overrides and to read Cloud Run and its
+logs. The site only reads: it lists executions to hold a save while a run of the film is going (above). Tests:
 `tests/test_cloudrun.py`.
 
 **Measured (2026-11-30, four films).** 精卫 $4.92 (5 beats), 夸父 $4.60 (5), Little Red Riding Hood $5.29 (5; one clip
@@ -764,9 +631,9 @@ storyvid/
 | `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |
 | `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
 | `PAPERWING_COMMIT` | The commit a Cloud Run image was built from (set by its build; versions record it) |
-| `STUDIO_RUNNER` | Hosted studio, optional: where runs go, `cloud-run` or `github` (default: Cloud Run when the films are in the bucket and `store.json` has `"cloudRun"`) |
-| `STUDIO_PASSWORD` | Hosted studio: the sign-in for edits and runs (unset: read-only) |
-| `STUDIO_VIEW_PASSWORD` | Hosted studio, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |
-| `GITHUB_TOKEN` | Hosted studio: fine-grained token for `zwangab91/storyvid` only, Contents and Actions read/write |
-| `STUDIO_SESSION_SECRET` | Hosted studio, optional: extra key for the session cookie |
-| `STUDIO_REPO`, `STUDIO_ASSETS_BRANCH`, `STUDIO_WORKFLOW_REF`, `STUDIO_FOLDERS` | Hosted studio, optional: repository (default: the Vercel project's), outputs branch (`generated-assets`), branch runs are dispatched on (default: the deployed branch, else `main`), folder patterns to list (matched against a film's id; an experiment is listed when its id, without `exp~`, or the film it was made from matches) |
+| `STUDIO_PASSWORD` | The site: the sign-in for changes (unset: read-only) |
+| `STUDIO_VIEW_PASSWORD` | The site, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |
+| `STUDIO_SESSION_SECRET` | The site, optional: extra key for the session cookie |
+| `STUDIO_READ_TOKEN` | The site, optional: a token Claude Code sessions send (`Authorization: Bearer`) to read films without a password; it never changes anything |
+| `STUDIO_REPO`, `STUDIO_FOLDERS` | The site, optional: the repository Paperwing's pilot art is read from (default: the Vercel project's), and the films to list (fnmatch patterns matched against a film's id; an experiment is listed when its id, or the film it was made from, matches) |
+| `PAPERWING_GCS_TOKEN` | Local use: a Google access token (`gcloud auth print-access-token`) for the bucket, where no keyless credentials exist |

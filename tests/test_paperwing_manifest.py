@@ -39,7 +39,7 @@ def gem(monkeypatch):
     fake.exported = []
     monkeypatch.setattr(cinema, "export_story_film",
                         lambda d, webm, mp4, log: fake.exported.append(os.path.basename(webm)))
-    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES", "GITHUB_STEP_SUMMARY"):
+    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES"):
         monkeypatch.delenv(var, raising=False)
     return fake
 
@@ -97,16 +97,6 @@ def test_a_fresh_rebuild_with_every_stage_is_unchanged(tmp_path, gem):
     assert all(s["id"].startswith("pilot-kuafu-s-") and s.get("videoClipUrl") for s in p["scenes"])
     assert gem.exported == ["kuafu-chases-the-sun.webm"]
     assert M.run_mode(M.load(mf), p) == "smart-complete"
-
-
-def test_the_hosted_studio_plans_the_same_mode():
-    from paperwing.webapp.hosted import HostedApp
-    for done in (None, {"mode": "fresh-rebuild", "storyboardAt": 1},
-                 {"mode": "fresh-rebuild", "stages": ["videos"], "startedAt": 1}):
-        p = {"autoProduce": done} if done else {}
-        for stages in (None, ("videos",), ("storyboard", "voices", "sheets", "keyframes", "music")):
-            for mode in ("fresh-rebuild", "smart-complete"):
-                assert HostedApp.run_mode(None, {"mode": mode}, p, stages) == M.run_mode({"mode": mode}, p, stages)
 
 
 def test_a_new_custom_story_gets_its_storyboard_before_any_other_stage(tmp_path, gem, monkeypatch):

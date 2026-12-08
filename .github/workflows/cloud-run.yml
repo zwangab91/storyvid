@@ -8,8 +8,7 @@
 # needs-deploy: the files the image is built from), deploys this ref if not, then starts the job with the run's inputs
 # and ends. The job (paperwing/job.py) loads the film from the bucket, makes it with python -m paperwing make, uploads
 # each paid file as it lands and saves the run as one version at its end; the manifest's own budget_usd and minutes
-# cap it. Follow it in the studio, at the link the start step prints, or with python -m paperwing.cloudrun
-# status|logs <execution>.
+# cap it. Follow it at the link the start step prints, or with python -m paperwing.cloudrun status|logs <execution>.
 #
 # The deploy (also on every push to main that changes the pipeline) signs in keylessly as the deploy account
 # (scripts/setup_cloud_run.sh), builds cloudrun/Dockerfile, pushes the image to Artifact Registry, copies the

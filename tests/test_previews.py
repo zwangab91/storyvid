@@ -10,8 +10,7 @@ import pytest
 
 from paperwing import previews as P
 from paperwing import store as S
-from tests.test_webapp_bucket import BUCKET, bucket, signed, studio  # noqa: F401 (fixtures)
-from tests.test_webapp_hosted import KEY
+from tests.site_fixtures import KEY, bucket, signed, studio  # noqa: F401 (fixtures)
 
 needs_ffmpeg = pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="needs ffmpeg")
 
@@ -65,7 +64,7 @@ def test_previews_are_made_once_per_film_and_reach_the_library_cards(studio, buc
     assert all(fake.objects[n]["cacheControl"] == P.CACHE for n in made)
 
     assert P.ensure(st, "films", KEY, log=lambda *a: None) == (0, ["master_en.mp4"])  # nothing made again
-    assert S.main(["previews", f"films/{KEY}"], store=st) == 2  # the CLI (the workflow's step) says one failed
+    assert S.main(["previews", f"films/{KEY}"], store=st) == 2  # the CLI says one failed
     assert sorted(n for n in fake.objects if n.startswith(P.PREFIX)) == made
 
     films = card_films()

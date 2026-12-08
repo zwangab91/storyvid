@@ -278,7 +278,7 @@ class PaperwingUI:
         experiment promoted into it); `restoredFrom` / `basedOn` that its content started from an older version."""
         st = self.app.st
         f = self.app.folder(key)
-        if not isinstance(f, BucketFolder):
+        if f is None:
             raise BadSave(404, "no such film")
         hist = list(reversed(st.history(f.area, f.film)))
         exps = []
@@ -342,7 +342,7 @@ class PaperwingUI:
     def project(self, key: str, version: int | None, role) -> dict:
         app = self.app
         f = app.folder(key)
-        if not isinstance(f, BucketFolder):
+        if f is None:
             raise BadSave(404, "no such film")
         latest = f.version
         d, gen = self.draft_of(f)
@@ -363,7 +363,7 @@ class PaperwingUI:
 
     def _film(self, key) -> BucketFolder:
         f = self.app.folder(str(key or ""), fresh=True)
-        if not isinstance(f, BucketFolder):
+        if f is None:
             raise BadSave(404, "no such film")
         if f.area != "films":
             raise BadSave(400, "An experiment is not edited here: promote it into its film first.")
@@ -464,7 +464,7 @@ class PaperwingUI:
         refuse_if_locked(app.st, f.area, f.film)
         try:
             active = app.run_before_save(f.key)
-        except Exception as e:  # GitHub is unreachable: a run might be about to save over this, so do not guess
+        except Exception as e:  # Cloud Run or the bucket did not answer: a run might be about to save over this
             raise BadSave(503, f"Could not check whether a run of this film is going ({e}); try again in a minute.")
         if active:
             raise BadSave(409, "A run of this film is going; its version comes first. Your changes stay in the draft: "

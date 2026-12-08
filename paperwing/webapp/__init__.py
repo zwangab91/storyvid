@@ -1,8 +1,10 @@
-"""Paperwing Studio, the web app (`python -m paperwing studio`): every stage of a film on one page, with its knobs.
+"""The site's API (the Vercel function api/studio.py, or python -m paperwing studio locally): Paperwing's own screens
+over the films in the bucket.
 
-server.py   the local server and JSON API (standard library only)
-model.py    what each stage of a project folder holds, what is out of date, and the whitelisted knobs
-jobs.py     background jobs: the free film export and paid stage runs (only with GEMINI_API_KEY)
-snapshot.py a static read-only build of the app and the projects' media
-static/     the page: index.html, app.css, app.js (no build step)
+hosted.py         the HTTP handler: sign-in, routes, the run check before a save
+paperwing_ui.py   the stories, a film's versions and drafts, Save Version (Paperwing's screens)
+cloud_library.py  Paperwing's Drive panel and Drive Library over the bucket
+takes.py          a scene's earlier keyframes and clips, from the film's versions
+bucket.py         one version of a film in the bucket, as the screens read and save it
+model.py          what the site reads from project.json
 """

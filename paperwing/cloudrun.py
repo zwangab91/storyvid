@@ -6,9 +6,9 @@ paperwing/job.py, which makes one Paperwing manifest's film: load the film from 
 inputs as environment overrides (MANIFEST, AREA, EXPERIMENT, FROM, NOTE, PAPERWING_STAGES, DRY_RUN, NEW);
 the image, the service account and the Gemini key (Secret Manager) are the job's own and cannot be overridden.
 
-Who can start one: the storage service account (the hosted studio's identity, and GitHub Actions' through the same
-keyless sign-in) holds roles/run.jobsExecutorWithOverrides on this job only, and roles/run.viewer and
-roles/logging.viewer to follow runs. Standard library plus `requests`, so the Vercel function can import it.
+Who can start one: the storage service account (the Cloud Run workflow's identity in GitHub Actions, and the site's,
+which follows runs, through the same keyless sign-in) holds roles/run.jobsExecutorWithOverrides on this job only, and
+roles/run.viewer and roles/logging.viewer to follow runs. Standard library plus `requests`, so the Vercel function can import it.
 
     python -m paperwing.cloudrun start paperwing/runs/pw_tortoise_r3.json [--area experiments --experiment ID
                                        --from films/ID@N|new|new:films/ID --note TEXT --stages "videos" --dry-run
@@ -236,7 +236,7 @@ class CloudRun:
         return lines
 
     def view(self, e: dict, inputs: dict | None = None, now: float | None = None) -> dict:
-        """An execution in the shape the studio uses for runs (webapp/github.GitHub._run), plus its inputs."""
+        """An execution as the site follows runs (webapp/hosted.py run_before_save), with its inputs."""
         execution = (e.get("name") or "").rsplit("/", 1)[-1]
         if inputs is None:
             inputs = {}
@@ -267,7 +267,7 @@ class CloudRun:
                 "stages": inputs.get("PAPERWING_STAGES") or None, "target": target, "status": status,
                 "conclusion": conclusion, "message": failed, "url": execution_link(execution, self.cfg),
                 "logs": e.get("logUri"), "created": created, "started": started, "updated": finished or started,
-                "title": title, "branch": None, "path": ""}
+                "title": title}
 
 
 def check_execution(execution: str):

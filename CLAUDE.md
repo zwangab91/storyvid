@@ -9,8 +9,9 @@ One pipeline that turns a public-domain story into a narrated painted-paper pict
 Python port of Paperwing Studio (zwangab91/paperwing-studio, pinned at `32bc637`). It covers the Gemini storyboard,
 One-Take TTS, per-character sheets, keyframes, one Omni clip per beat, Lyria mood cues and Paperwing's Screening Room
 export (ARCHITECTURE.md section 4). Runs happen on Cloud Run, films live in a private Google Cloud Storage bucket, and
-the owner works on them on the hosted site. (The earlier procedural puppet pipeline, `storyvid/` and `hybrid/`, was
-removed on 2026-12-08; it is in the git history.)
+the owner works on them on the hosted site. (Removed on 2026-12-08, and in the git history: the earlier procedural
+puppet pipeline, `storyvid/` and `hybrid/`; storage on the `generated-assets` branch and runs on GitHub's runners; the
+classic studio page and the `/studio/` app.)
 
 ## Commands
 
@@ -21,20 +22,18 @@ python -m paperwing make paperwing/runs/pw_tortoise_r3.json --out /tmp/x --dry-r
 python -m paperwing status <project dir>         # beats, voices, sheets, keyframes, clips, cues, errors
 PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir> --webm film.webm --mp4 film.mp4
 python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
-python -m paperwing studio --projects <dirs>      # web app: every stage + knobs, http://127.0.0.1:8765
-python -m paperwing studio --snapshot <out> --projects <dirs>   # static read-only copy for sharing
-# hosted: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW); docs/VERCEL.md
-#   the whole site is behind the sign-in (middleware.ts); /, /studio/ and /classic/ go to /paperwing/:
-#   /paperwing/ = Paperwing's own screens (paperwing/ui + overrides/): every story, a versions page per story, every
-#     change kept in the film's draft, the Drive panel's Sync makes a version (Paperwing's Drive panel and Library,
-#     over the bucket). Its Generate buttons are off until Milestone 2: runs are dispatched from a Claude session.
-#     The page above (paperwing/webapp/static) is the local web app only; it is no longer on the site.
-#   /studio/ (paperwing/ui/studio, docs/STUDIO.md) is retired: not built (npm run build:studio still builds it)
-bash scripts/build_site.sh                       # build the hosted site's pages into paperwing/ui/dist (npm)
+bash scripts/build_site.sh                       # build the site's pages into paperwing/ui/dist (npm)
+python -m paperwing studio                        # the site locally: built pages + API over the bucket, :8765
+                                                 #   (needs PAPERWING_GCS_TOKEN; docs/VERCEL.md, Trying it locally)
 (cd paperwing/ui && npm run dev)                 # Paperwing's screens with Vite, /api proxied to PAPERWING_API (:8765)
+# the site: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW; docs/VERCEL.md), all of
+#   it behind the sign-in (middleware.ts). / opens /paperwing/, Paperwing's own screens (paperwing/ui + overrides/):
+#   every story, a versions page per story, every change kept in the film's draft, the Drive panel's Sync makes a
+#   version (Paperwing's Drive panel and Library, over the bucket). Its Generate buttons are off until Milestone 2:
+#   runs are dispatched from a Claude session.
 python -m paperwing.store --help                 # films in the bucket (docs/STORAGE.md): history, pull, promote, restore
 python -m paperwing.store --studio https://paperwing-studio.vercel.app pull films/pw_<name> <dir>
-                                                 # read a film from a Claude session: through the studio (read token)
+                                                 # read a film from a Claude session: through the site (read token)
 scripts/sync_paperwing_ui.sh <paperwing-studio checkout> <commit>   # re-copy Paperwing's screens when upstream moves
 ```
 
@@ -52,10 +51,11 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # deploy only
 ```
 
-Follow a run in the studio, or with `python -m paperwing.cloudrun status|logs <execution>` where Google credentials
-exist. Runs save to the private bucket named in `paperwing/store.json` (each paid file as it lands, a version at the
+Follow a run at the Cloud console link the workflow's start step prints, or with
+`python -m paperwing.cloudrun status|logs <execution>` where Google credentials exist; its version then shows on the
+site. Runs save to the private bucket named in `paperwing/store.json` (each paid file as it lands, a version at the
 end, then the Library card's preview): read them with `python -m paperwing.store --studio ...` above
-(`STUDIO_READ_TOKEN` reaches the studio as a network secret of this environment), or in the hosted studio.
+(`STUDIO_READ_TOKEN` reaches the site as a network secret of this environment), or on the site.
 
 A Paperwing manifest has `budget_usd` and `minutes`; a run that hits either saves what it has, and running the same
 manifest again continues from `project.json` without paying twice. An optional `"parallel": N` (1–8; the
@@ -85,13 +85,14 @@ marked failed after saving everything: export locally with the command above.
   one, start the next from it (`-f from=experiments/<id>`; an older film version: `-f from=films/<id>@N`). The
   versions page draws them as branches. One that must make everything again (a timing test, a fresh rebuild) uses
   `-f from=new:films/<id>`: from scratch, but still drawn as a branch of that film (plain `from=new` shows nowhere). Promotion replaces the film with one experiment (no merge), so to combine two
-  directions, run a new experiment from the better one with the other's change. A run makes one version, at its end. Unsaved changes in the studio (the film's draft, shown by
-  `store history`) are not in any version, so no run sees them: if a film has one, tell the owner before iterating. Record a verdict (`store mark`, or the studio's History view). Promote one into `films/` only when
+  directions, run a new experiment from the better one with the other's change. A run makes one version, at its end. Unsaved changes on the site (the film's draft, shown by
+  `store history`) are not in any version, so no run sees them: if a film has one, tell the owner before iterating.
+  Record a verdict with `store mark` (the versions page shows it). Promote one into `films/` only when
   the owner says so ("promote it if it passes" counts). Never delete anything from the bucket.
 - **Stories must be free to use.** Public-domain tales only (Aesop, Grimm, Andersen, Perrault, Kipling's *Just So
   Stories*, Chinese myths), from translations published before 1931 or retold in our own words. No modern characters
   or franchises (e.g. Llama Llama), and nothing from studio versions (Disney names, designs, songs, plot changes).
-  Paperwing's `pilot-caterpillar` retells Eric Carle's *The Very Hungry Caterpillar*: it stays in the private studio
+  Paperwing's `pilot-caterpillar` retells Eric Carle's *The Very Hungry Caterpillar*: it stays on the private site
   (the hosted site is behind its sign-in), with Paperwing's prompts naming Eric Carle as the owner wants, but is never
   published. Keep Eric Carle's name and book titles out of anything public (YouTube titles, descriptions, thumbnails,
   published films).
@@ -113,13 +114,11 @@ marked failed after saving everything: export locally with the command above.
 
 ## Next (agreed with the owner, Dec 2026)
 
-- **Storage migration** (`docs/STORAGE.md`): outputs move from the `generated-assets` branch to a private Google Cloud
-  Storage bucket (project "Paperwing Animation Production"), saved automatically, with `experiments/` for pipeline
-  iterations and promotion to `films/`. Switched on 2026-12-06 (bucket `gen-lang-client-0687362599-paperwing`);
-  still to come: a Files view, "Run from this version", reuse of unchanged steps, the Drive delivery copy, and the
-  owner's decision on freezing `generated-assets` (STORAGE.md, Status).
+- **Storage** (`docs/STORAGE.md`): in the private bucket `gen-lang-client-0687362599-paperwing` (project "Paperwing
+  Animation Production") since 2026-12-06. Still to come: a Files view, "Run from this version", reuse of unchanged
+  steps, the Drive delivery copy, and the owner's decision on `generated-assets` (STORAGE.md, Status).
 - **Milestone 2:** scene-level fix buttons in Paperwing's screens on the hosted site, calling Gemini from Vercel under
-  each film's budget (needs Vercel Pro, `GEMINI_API_KEY` in Vercel, Gemini credits). After the storage migration.
+  each film's budget (needs Vercel Pro, `GEMINI_API_KEY` in Vercel, Gemini credits).
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 

@@ -27,10 +27,10 @@ spend.json and the film; running the manifest again resumes and pays only for wh
 stopped part-way continues as "smart-complete", so nothing already made is paid for twice; a dub whose every beat is
 already recorded is not recorded again).
 
-PAPERWING_STAGES (environment; the workflow's `stages` input) limits a run to some of Auto Produce's stages, e.g.
-"storyboard voices sheets keyframes music" (the studio's Make pictures) or "videos" (Make clips). Unset, a run is
-Auto Produce's whole order, exactly as Paperwing runs it; set, the chosen stages still run in that order and the rest
-are skipped (a deviation the studio asks for, off unless set: docs/ARCHITECTURE.md, "Deviations"). A story that has no
+PAPERWING_STAGES (environment; the Cloud Run workflow's `stages` input) limits a run to some of Auto Produce's
+stages, e.g. "storyboard voices sheets keyframes music" (everything before the clips) or "videos" (the clips). Unset, a
+run is Auto Produce's whole order, exactly as Paperwing runs it; set, the chosen stages still run in that order and
+the rest are skipped (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations"). A story that has no
 storyboard yet (a new custom story's one placeholder beat) refuses stages without "storyboard". A fresh rebuild of
 stages without "storyboard" is recorded in the project once it starts paying, so a re-run continues as
 "smart-complete"; the first run that includes the storyboard still rebuilds it.
@@ -385,22 +385,8 @@ def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed
             studio.switch_audio_locale(base)
 
 
-def report_failed_exports(failed: list[tuple[str, str]], out_dir: str, log, env=None):
-    """Make failed exports visible in GitHub Actions: an error annotation per film (in the log, where Actions reads
-    workflow commands) and a section in the step summary ($GITHUB_STEP_SUMMARY) when there is one."""
-    env = env if env is not None else os.environ
-
-    def command_text(text: str) -> str:  # a workflow command's message is one line, with these escaped
-        return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+def report_failed_exports(failed: list[tuple[str, str]], out_dir: str, log):
+    """Say at the end of the run's log which films were not rendered, and how to render them."""
     for name, err in failed:
-        log(f"::error title=Paperwing export failed::{command_text(f'{name} was not rendered: {err}')}")
-    summary = env.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        lines = ["### Paperwing: the film was not rendered", ""]
-        lines += [f"- `{name}`: {err}".replace("\n", " ") for name, err in failed]
-        lines += ["", f"The paid work is saved; render it again with `python -m paperwing export {out_dir}`.", ""]
-        try:
-            with open(summary, "a", encoding="utf-8") as f:
-                f.write("\n".join(lines))
-        except OSError as e:
-            log(f"[paperwing] could not write the step summary: {e}")
+        log(f"[paperwing] error: {name} was not rendered: {err}".replace("\n", " "))
+    log(f"[paperwing] the paid work is saved; render it again with python -m paperwing export {out_dir}")

@@ -1,6 +1,5 @@
-// Builds Paperwing Studio's own screens (upstream/, copied unchanged by scripts/sync_paperwing_ui.sh), hosted at
-// /paperwing/ (the site's front page is the studio, vite.studio.config.ts). What differs from upstream is in plugin.ts
-// and overrides/.
+// Builds Paperwing Studio's own screens (upstream/, copied unchanged by scripts/sync_paperwing_ui.sh) for the site at
+// /paperwing/, which its root opens. What differs from upstream is in plugin.ts and overrides/.
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
