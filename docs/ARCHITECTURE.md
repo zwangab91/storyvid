@@ -271,9 +271,12 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   `<out>`: the beat's keyframe, then every frame from span/2 before the finding to span/2 after it. It takes every
   frame because a one-frame flash can fall between sparser samples. It fits as many frames to a row as 1920 px allows.
   `<out>` is kept outside the project folder, because a push saves that whole folder. Before a retake is asked for, a
-  Claude session uses the strips to check the judges' major findings by eye. On `kuafu-aistudio-prompts` they confirmed
-  two: the staff jumping from one hand to the other in b3 at 1.7 s, and the snake earring sliding to his mouth in b5
-  at 1.25 s.
+  Claude session uses the strips to check the judges' major findings by eye. On `kuafu-aistudio-prompts@8` (Dec 8,
+  2026), 6 of the clip judge's 8 majors were real and noticeable: in b3 the staff jumping hands at 1.7 s and the
+  topknot turning to loose locks at 4.2 s; the dissolve in b4; in b5 the snake earring sliding to his mouth at 1.25 s,
+  the staff jumping hands at 2.0 s and drifting across his chest at 5.0 s. One was real but minor: a yellow ribbon
+  appearing behind his head in b1. One was no defect: in b2 he keeps running with the staff upright, against the
+  directions. So 3 beats needed a retake, not the 5 the judge's verdicts asked for.
 - A review again pays only for what changed (`reusable`): it keeps, from the folder's last review by the same
   `REVIEW_MODEL`, a beat's clip judgment while the clip has the same content (`clipSha`; a retake keeps the clip's file
   name), the narration's while every take, line and checked word does (`narrationKey`), the story's while its text
