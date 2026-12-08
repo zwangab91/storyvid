@@ -130,6 +130,9 @@ marked failed after saving everything: export locally with the command above.
   makes only its six clips ($4.38); `pw_kuafu_aistudio_keyframes` with `-f stages=keyframes` redraws only its six
   keyframes (~$0.27); `pw_kuafu_aistudio_prompts` keeps only AI Studio's text and makes everything else ($5.28).
   Use them to compare our generations with AI Studio's on exactly AI Studio's inputs.
+- Gemini's TTS reads 夸父 as kuā fù or the literary kuā fǔ, a draw (AI Studio's archive has no pronunciation guide
+  either). A manifest's `"pronunciation"` sets Paperwing's Pronunciation Guide; a re-run then records the narration
+  again and keeps the clips. Check a Chinese film's names by ear (or by pitch) before calling it done.
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it.

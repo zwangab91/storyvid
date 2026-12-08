@@ -154,7 +154,8 @@ def test_a_dry_run_of_an_archive_writes_nothing(tmp_path, gem):
 
 
 def test_the_committed_manifests_load(tmp_path):
-    for name in ("pw_kuafu_aistudio", "pw_kuafu_aistudio_keyframes", "pw_kuafu_aistudio_prompts"):
+    for name in ("pw_kuafu_aistudio", "pw_kuafu_aistudio_keyframes", "pw_kuafu_aistudio_prompts",
+                 "pw_kuafu_aistudio_prompts_guide"):
         m = M.load(os.path.join(KUAFU, "..", "..", f"{name}.json"))
         assert m["_archive"] == os.path.normpath(KUAFU) and M.base_locale(m) == "zh"
     shutil.rmtree(tmp_path, ignore_errors=True)
@@ -185,3 +186,35 @@ def test_a_prompts_only_run_keeps_none_of_the_archives_media(tmp_path, gem):
             assert not saved.get("narrationAudio") or saved["narrationAudio"] in [s["narrationAudio"] for s in p["scenes"]]
     image_calls = [c for c in gem.calls if "imageConfig" in json.dumps(c[2])]
     assert len(image_calls) == 7 and gem.exported  # one cast sheet and six keyframes
+
+
+def test_a_pronunciation_guide_re_voices_the_film_and_keeps_its_pictures(tmp_path, gem):
+    """A manifest's "pronunciation" is Paperwing's Pronunciation Guide: set on the project as an owner types it, so
+    Auto Produce records the One-Take again with the hint in the voice's style and keeps every keyframe and clip."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, locale="zh", paperwing="b6556b2"), out, log=quiet)
+    before = json.load(open(os.path.join(out, "project.json"), encoding="utf-8"))
+    hint = "夸父 (Kuā Fù — 父 is fourth tone fù as in 父亲 / not fǔ)"
+    path = manifest(tmp_path, "pw_fu", locale="zh", paperwing="b6556b2", pronunciation=hint)
+    gem.calls.clear()
+    est = M.run(path, out, dry_run=True, log=quiet)["estimated_usd"]
+    assert est == pytest.approx(M.VOICE_SESSION_USD) and not gem.calls  # only the voice session is counted
+    r = M.run(path, out, log=quiet)
+    assert not r["stopped"]
+    bodies = [json.dumps(c[2], ensure_ascii=False) for c in gem.calls]
+    assert not [b for b in bodies if '"interactions"' in b or "imageConfig" in b or "response_format" in b]
+    styles = [p["speechMetadata"]["style"] for c in gem.calls for part in c[2].get("contents", [])
+              for p in part.get("parts", []) if "speechMetadata" in p]
+    assert styles and all(f"Pronunciation guidance (follow exact readings and tones): {hint}." in s for s in styles)
+    p = json.load(open(os.path.join(out, "project.json"), encoding="utf-8"))
+    assert p["pronunciationGuide"] == hint
+    with_kuafu = [s for s in p["scenes"] if "夸父" in s["narrationText"]]
+    assert len(with_kuafu) == 4 and all(s["recordedPronunciationGuide"] == hint for s in with_kuafu)
+    for a, b in zip(before["scenes"], p["scenes"]):
+        assert (a["keyframeImage"], a["videoClipUrl"]) == (b["keyframeImage"], b["videoClipUrl"])
+    assert p["masterNarrationTracks"] != before["masterNarrationTracks"] and gem.exported[-1].endswith(".webm")
+    gem.calls.clear()
+    M.run(path, out, log=quiet)  # the guide is already the project's: nothing to record again
+    assert not gem.calls
+    with pytest.raises(M.ManifestError, match='"pronunciation" must be text'):
+        M.load(manifest(tmp_path, "pw_bad", pronunciation=["夸父"]))

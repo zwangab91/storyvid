@@ -55,6 +55,10 @@ a custom story: `"archive": "aistudio/kuafu"` (AI Studio's own 夸父, committed
 `"remake": ["keyframes", "clips"]` (what to make again; the rest is reused byte for byte). See
 `runs/pw_kuafu_aistudio*.json` and ARCHITECTURE.md section 4.
 
+`"pronunciation": "<text>"` sets Paperwing's Pronunciation Guide for the film's language (e.g. a hint that 夸父 is
+Kuā Fù); a re-run then records the narration again, as Paperwing's "Complete Missing Steps" does after the guide
+changes, and keeps the pictures and clips.
+
 Auto Produce has Paperwing's two modes: `"smart-complete"` (default; keeps what is done and a pilot's own storyboard)
 and `"fresh-rebuild"` (re-runs the Director on the manuscript, even for a pilot, and remakes everything). Give a
 manifest `"mode": "fresh-rebuild"`; a resumed run of it continues without remaking what the first run made.

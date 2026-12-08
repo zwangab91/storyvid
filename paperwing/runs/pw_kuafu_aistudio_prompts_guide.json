@@ -1,0 +1,12 @@
+{
+  "kind": "paperwing",
+  "archive": "aistudio/kuafu",
+  "locale": "zh",
+  "remake": ["voices", "sheets", "keyframes", "clips", "music"],
+  "paperwing": "b6556b2",
+  "pronunciation": "夸父 (Kuā Fù — 父 is fourth tone fù as in 父亲 / not fǔ)",
+  "parallel": 3,
+  "budget_usd": 8,
+  "minutes": 90,
+  "export": true
+}

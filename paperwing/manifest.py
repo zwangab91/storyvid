@@ -28,8 +28,10 @@ Cloud Run uses (paperwing/job.py).
                                                       # overrides it
       "clips": ["no-sheets", "settle"],               # optional: changes to the Omni clip request (absent: Paperwing's
                                                       # request). PAPERWING_CLIPS overrides it
-      "paperwing": "b6556b2"                          # optional: send the requests of Paperwing as it was on Nov 30
+      "paperwing": "b6556b2",                         # optional: send the requests of Paperwing as it was on Nov 30
                                                       # (absent: 32bc637, the version this port follows)
+      "pronunciation": "夸父 (Kuā Fù: ...)"           # optional: Paperwing's Pronunciation Guide for the film's own
+                                                      # language, set on the project at the start of every run
     }
 
 Give one of "pilot", "custom" ("source" is relative to the manifest) or "archive" (a folder, relative to the
@@ -68,6 +70,14 @@ sends Omni only the keyframe, not the tagged characters' reference sheets (their
 "settle" asks for the choreography to finish by about two thirds of the clip and the final pose to be held, in place
 of Paperwing's "keep moving for the full N seconds". Absent, each clip is Paperwing's request (a deviation, off unless
 set: docs/ARCHITECTURE.md, "Deviations"). Only clips made by the run change: give "retake" for clips already made.
+
+"pronunciation" is the text of Paperwing's Pronunciation Guide (the field in its story stage) for the language the film is
+made in, in Paperwing's own form: entries separated by commas, semicolons or new lines, "A = B" reading B wherever the
+narration has A, and any other entry sent to the voice as a hint ("Pronunciation guidance (follow exact readings and
+tones): ..."), so a hint must not itself contain a comma. Each run sets it on the project before Auto Produce starts,
+as an owner types it into Paperwing; Auto Produce then records the voiceover again (one One-Take, as Paperwing does
+when any beat's reading has changed) and keeps the pictures and clips, whose lines are unchanged. Absent, the project
+keeps the guide it has (a pilot's, an archive's, or one set by an earlier run).
 
 "paperwing": "b6556b2" sends the requests of Paperwing as it was on Nov 30 (b6556b2), the code AI Studio's own Kuafu
 was made with, in place of 32bc637's: its storyboard (the Director's older instructions and schema, the model's own
@@ -233,6 +243,8 @@ def load(path: str) -> dict:
     parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
     clips_from(m, env={})  # the manifest's own "clips", likewise
     paperwing_from(m)
+    if "pronunciation" in m and not isinstance(m["pronunciation"], str):
+        raise ManifestError('"pronunciation" must be text: Paperwing\'s Pronunciation Guide')
     m["_dir"] = os.path.dirname(os.path.abspath(path))
     if m.get("archive"):
         m["_archive"] = os.path.normpath(os.path.join(m["_dir"], m["archive"]))
@@ -453,6 +465,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             project = new_project(m, tmp)
     else:
         project = new_project(m, out_dir) if fresh else json.load(open(pj, encoding="utf-8"))
+    base = base_locale(m)
+    if "pronunciation" in m and get_project_audio_locale(project) == base:  # in memory: the estimate counts the re-voice
+        project["pronunciationGuide"] = m["pronunciation"]
     stages = stages_from_env()
     if stages and "storyboard" not in stages and needs_storyboard(project):
         raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
@@ -499,10 +514,13 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         studio.update_scene(s["id"], RETAKE_DROPS)  # saved: a run that stops before the new clip still lacks one
     if mode == "fresh-rebuild" and stages and "storyboard" not in stages:
         _record_fresh_pass(studio, ledger, stages)
-    base = base_locale(m)
     if get_project_audio_locale(studio.p) != base:  # a run that stopped mid-dub: the picture's own locale first
         log(f"[paperwing] switching audio back to {base}")
         studio.switch_audio_locale(base)
+    if "pronunciation" in m and studio.p.get("pronunciationGuide") != m["pronunciation"]:
+        log(f"[paperwing] pronunciation guide: {m['pronunciation'] or '(none)'}")
+        studio.p["pronunciationGuide"] = m["pronunciation"]  # as typed into Paperwing's field: saved with the project
+        studio.save()
     stopped = None
     wide = {"parallel": width} if width > 1 else {}  # unset: studio.run exactly as it always ran
     try:

@@ -201,6 +201,18 @@ language: its narration, its kicker, and its line first in bilingual captions. P
   made in (they switch back after a dub or export, and a manifest run that stopped mid-dub switches back before the
   main stages), so Auto Produce never sees the dub's lines as changed narration and re-renders clips.
 
+**Pronunciation guide.** Paperwing's story stage has a Pronunciation Guide field (`project.pronunciationGuide`, one per
+audio locale): entries split on commas, semicolons and new lines; `A = B` makes the voice read B wherever the line has
+A (the captions keep A), and any other entry is a hint added to the voice's style as "Pronunciation guidance (follow
+exact readings and tones): ...". Each take records the guide it was read with (`recordedPronunciationGuide`); when the
+guide changes a beat's reading, Auto Produce's "Complete Missing Steps" records the One-Take again and keeps the
+keyframes and clips, whose lines are unchanged (`is_scene_voice_fresh`, `is_scene_video_fresh`). A manifest's
+`"pronunciation"` (text) sets the field for the film's own language at the start of every run, as an owner types it
+into Paperwing; absent, the project keeps its own (Paperwing's pilots and AI Studio's 夸父 have none). Gemini's TTS
+reads 夸父 as either kuā fù (right) or the literary kuā fǔ, a draw: AI Studio's take happened to say fù and
+`kuafu-aistudio-prompts`' said fǔ, both without a guide, so `pw_kuafu_r3.json` and
+`pw_kuafu_aistudio_prompts_guide.json` carry the hint `夸父 (Kuā Fù — 父 is fourth tone fù as in 父亲 / not fǔ)`.
+
 **Deliberate deviations.** Everything above that changes a request or the order of steps matches Paperwing by default.
 The differences are:
 
@@ -273,7 +285,9 @@ The differences are:
   `pw_kuafu_aistudio_keyframes.json` (its storyboard and sheet, keyframes and clips made again; run it with
   `stages=keyframes` to draw only the six keyframes, about $0.27), and `pw_kuafu_aistudio_prompts.json` (AI
   Studio's text only: its storyboard, cast and style bible and music prompts; narration, sheet, keyframes, clips and
-  cues all made again, $5.28). `archive_check.py` checks the first two's requests.
+  cues all made again, $5.28), and `pw_kuafu_aistudio_prompts_guide.json` (the same with a pronunciation guide for
+  夸父: run from `experiments/kuafu-aistudio-prompts`, it records the narration again and keeps the pictures, about
+  $0.12). `archive_check.py` checks the first two's requests.
 - `"parallel": N` (a manifest key, 1–8; `PAPERWING_PARALLEL` overrides it, and `--parallel N` on
   `python -m paperwing run` and `python -m paperwing make` overrides both; absent, 0 or 1 by default, which is
   Paperwing's one call at a time). Paperwing starts each Gemini call when the one before has returned, so a 7–8 beat
