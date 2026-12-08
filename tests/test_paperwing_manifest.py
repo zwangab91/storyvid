@@ -175,6 +175,66 @@ def test_a_retake_is_refused_where_it_cannot_mean_what_it_says(tmp_path, gem, mo
     assert M.retake_from_env({"PAPERWING_RETAKE": "8, 3 8"}) == (3, 8) and M.retake_from_env({}) is None
 
 
+def clip_parts(body):
+    """An Omni clip request -> (how many images it sends, its text)."""
+    images = [i for i in body["input"] if i["type"] == "image"]
+    return len(images), next(i["text"] for i in body["input"] if i["type"] == "text")
+
+
+def test_clip_options_change_only_the_clips_they_are_asked_for(tmp_path, gem, monkeypatch):
+    """The manifest's "clips" / PAPERWING_CLIPS (the workflow's `clips`): "no-sheets" sends Omni the keyframe without
+    the cast's sheets (their descriptions still go), "settle" swaps Paperwing's keep-moving paragraph for SETTLE_RULE;
+    unset, every clip is Paperwing's request."""
+    monkeypatch.delenv("PAPERWING_CLIPS", raising=False)
+    mf = manifest(tmp_path, pilot="pilot-kuafu")
+    out = str(tmp_path / "out")
+    M.run(mf, out, log=quiet)
+    first = [c[2] for c in clip_calls(gem.calls)]
+    cast = [b for b in first if clip_parts(b)[0] > 1]  # beats whose tagged characters have sheets
+    assert cast and all("DYNAMIC ARTICULATION REQUIREMENT" in clip_parts(b)[1] for b in first)
+    assert all("PACING (CRITICAL)" not in clip_parts(b)[1] for b in first)
+    beat = next(s["index"] for s, b in zip(sorted(project(out)["scenes"], key=lambda s: s["index"]), first)
+                if clip_parts(b)[0] > 1)
+    old = first[beat - 1]
+    n = len(gem.calls)
+    monkeypatch.setenv("PAPERWING_CLIPS", "settle, no-sheets")
+    M.run(mf, out, retake=(beat,), log=quiet)
+    new = [c[2] for c in gem.calls[n:]]
+    assert len(new) == 1 and clip_calls(gem.calls[n:])
+    images, text = clip_parts(new[0])
+    assert images == 1 and new[0]["input"][0] == old["input"][0]  # the same keyframe, and only it
+    assert "PACING (CRITICAL)" in text and "DYNAMIC ARTICULATION REQUIREMENT" not in text
+    assert "ACTIVE CHARACTER MODEL SPECIFICATIONS" in text and "IMAGE ROLES" not in text
+    assert {k: v for k, v in new[0].items() if k != "input"} == {k: v for k, v in old.items() if k != "input"}
+    # each option alone; --clips "" (the command line) is Paperwing's request whatever the environment says
+    for given, sheets, settle in (("no-sheets", 1, False), ("settle", clip_parts(old)[0], True), ("", None, None)):
+        n = len(gem.calls)
+        M.run(mf, out, retake=(beat,), clips=given, log=quiet)
+        body = gem.calls[n][2]
+        if not given:
+            assert body == old
+            continue
+        assert clip_parts(body)[0] == sheets and ("PACING (CRITICAL)" in clip_parts(body)[1]) == settle
+
+
+def test_clip_options_are_checked_before_any_call(tmp_path, gem, monkeypatch):
+    monkeypatch.delenv("PAPERWING_CLIPS", raising=False)
+    out = str(tmp_path / "out")
+    for bad in ("no-sheet", ["settle", 3], "sheets"):
+        with pytest.raises(M.ManifestError, match="clip option"):
+            M.run(manifest(tmp_path, pilot="pilot-kuafu", clips=bad), out, log=quiet)
+    monkeypatch.setenv("PAPERWING_CLIPS", "faster")
+    with pytest.raises(M.ManifestError, match="PAPERWING_CLIPS: not a clip option: faster"):
+        M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    assert not gem.calls
+    m = {"clips": ["settle"]}
+    assert M.clips_from(m, env={}) == {"sheets": True, "settle": True}
+    assert M.clips_from(m, env={"PAPERWING_CLIPS": "no-sheets"}) == {"sheets": False, "settle": False}
+    assert M.clips_from(m, env={"PAPERWING_CLIPS": "no-sheets"}, given="") == {"sheets": True, "settle": False}
+    assert M.clips_from({}, env={}) == {"sheets": True, "settle": False}  # Paperwing's request
+    assert M.clips_text({"sheets": False, "settle": True}) == "no-sheets settle"
+
+
 # --------------------------------------------------------------------------- the film is rendered, failures are seen
 
 def test_a_run_that_stops_after_every_clip_still_renders_the_film(tmp_path, gem, monkeypatch):

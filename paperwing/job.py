@@ -10,6 +10,8 @@ The Cloud Run job `paperwing-run` runs this with its inputs in the environment (
     NOTE              what an experiment changes; kept with its version
     PAPERWING_STAGES  only these Auto Produce stages (empty: all, as Paperwing)
     PAPERWING_RETAKE  beats whose clips to make again, e.g. "8" (empty: none; paperwing/manifest.py)
+    PAPERWING_CLIPS   how the clips are asked for: "no-sheets", "settle" or both (empty: the manifest's "clips", else
+                      Paperwing's request; paperwing/manifest.py)
     DRY_RUN           true: print the plan and estimate only
     NEW               true: the film (or the experiment's start) has nothing in the bucket yet, and that is intended
     GEMINI_API_KEY    from Secret Manager (the job's own setting; not an input)
@@ -140,6 +142,7 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
     log(f"[job] {manifest} -> {ref_text(area, film)}" + (" (dry run)" if dry else "")
         + (f"; stages: {inputs['PAPERWING_STAGES']}" if inputs["PAPERWING_STAGES"] else "")
         + (f"; retake: beat {inputs['PAPERWING_RETAKE']}" if inputs["PAPERWING_RETAKE"] else "")
+        + (f"; clips: {inputs['PAPERWING_CLIPS']}" if inputs["PAPERWING_CLIPS"] else "")
         + (f"; parallel: {env['PAPERWING_PARALLEL']}" if env.get("PAPERWING_PARALLEL") else ""))
     if not dry:  # two runs saving the same film would both pay and then race to save
         try:
@@ -161,7 +164,7 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
     cmd = make_cmd or [sys.executable, "-m", "paperwing", "make"]
     args = cmd + [manifest, "--out", out]
     child_env = {**env, "PAPERWING_STAGES": inputs["PAPERWING_STAGES"], "PAPERWING_RETAKE": inputs["PAPERWING_RETAKE"],
-                 "PYTHONUNBUFFERED": "1"}
+                 "PAPERWING_CLIPS": inputs["PAPERWING_CLIPS"], "PYTHONUNBUFFERED": "1"}
     if dry:
         return subprocess.call(args + ["--dry-run"], env=child_env)
 

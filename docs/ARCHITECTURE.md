@@ -216,6 +216,21 @@ The differences are:
   clip stays in the version it was saved in. Refused before any call for beats that do not exist or have no keyframe,
   for a fresh rebuild (which makes every clip again anyway) and for stages without `videos`; a dry run prices the
   retakes. A run with it unset is Paperwing's.
+- `"clips"` (a manifest key, a list of `no-sheets` and `settle`; `PAPERWING_CLIPS`, the workflow's `clips` input,
+  overrides it when set, and `--clips` on `python -m paperwing make` overrides both; unset by default): changes to
+  the Omni clip request (`Studio.clips`, `pipeline.generate_scene_video`), for clips that drift into the character
+  sheets. Paperwing sends each tagged character's reference sheet as Image 2+ (a head-on bust, a full-body pose and
+  swatches on cream paper) and asks Omni to keep everything moving "across the full N seconds", where N is
+  `ceil(voice + 0.9 s)`, often 10–13 s, while the motion prompt describes a few seconds of action. Late in such clips
+  Omni pastes the sheet in: Kuafu stands up from drinking into his sheet's frontal full-body pose, the tortoise grows
+  its sheet's head-on bust as a second head, a second hare appears, and Paperwing's own Kuafu (AI Studio, Dec 2)
+  ends beats 3 and 4 on its sheet's frontal bust. `no-sheets` sends only the keyframe (the characters' written
+  descriptions still go, as `ACTIVE CHARACTER MODEL SPECIFICATIONS`; the keyframe itself was drawn from the sheets).
+  `settle` swaps the keep-moving paragraph for `pipeline.SETTLE_RULE`: finish the choreography by about two thirds of
+  the clip, then hold the last pose with gentle motion; every subject once; no turning to the viewer unless asked.
+  Clip length, keyframes and everything else are Paperwing's. Only clips the run makes change, so give `retake` to
+  try them on clips already made. A run with it unset is Paperwing's, and the parity check still compares that
+  request.
 - `"parallel": N` (a manifest key, 1–8; `PAPERWING_PARALLEL` overrides it, and `--parallel N` on
   `python -m paperwing run` and `python -m paperwing make` overrides both; absent, 0 or 1 by default, which is
   Paperwing's one call at a time). Paperwing starts each Gemini call when the one before has returned, so a 7–8 beat
@@ -558,7 +573,8 @@ run of a manifest without either, or with one that is not a number above 0, is r
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
 continues. An optional `"parallel": N` (1–8, `PAPERWING_PARALLEL` overrides it) runs up to N independent paid steps at
 once, sending the same requests (the deviation above); a bad value is refused before any call. `PAPERWING_RETAKE`
-(the workflow's `retake`) makes some beats' clips again, one paid clip each (the deviation above). The dry run's estimate
+(the workflow's `retake`) makes some beats' clips again, one paid clip each, and `"clips"` (`PAPERWING_CLIPS`, the
+workflow's `clips`) changes how the run's clips are asked for (the deviations above). The dry run's estimate
 (`manifest.estimate`) prices only what the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
 existing beat's clip at its own target length (`ceil(voice + 0.9 s)` once voiced), for the run's stages; a finished
 film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech)
@@ -597,9 +613,11 @@ list prices; the Omni, hydrogen and flash-lite prices in `genai.PRICES` are esti
 their records in `spend.json` say so (`price_is_estimate`). The ledger rewrites `spend.json` whole (a temporary file
 moved over the old one), so a run killed mid-write never leaves a torn ledger.
 
-**Known limits.** Omni clips can drift off-model in the second half of long multi-character clips (a tortoise grows a
-hare's head; a second grandmother appears) and do not always start on the keyframe. Paperwing has no check or retry
-after a clip, so the port has none either; a deviation from Paperwing has to be opt-in. Two pilots carry their own
+**Known limits.** Omni clips can drift off-model in the second half of long clips (a tortoise grows a second, head-on
+head; a second hare appears; a kneeling giant stands up into his sheet's pose) and do not always start on the keyframe.
+The likeliest cause is Paperwing's own request: the reference sheets it sends and its keep-moving instruction (the
+`"clips"` deviation above, which tests both). Paperwing has no check or retry after a clip, so the port has none
+either; a deviation from Paperwing has to be opt-in. Two pilots carry their own
 data problems: 精卫 beat 5 ships Paperwing's cover art as its keyframe (a different bird design from the generated
 sheet), and 夸父 beat 4 is tagged scenery-only although the narration has Kuafu lie down.
 
@@ -641,7 +659,8 @@ storyvid/
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |
-| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
+| `PAPERWING_CLIPS` | How a Paperwing manifest run asks for its clips: `no-sheets`, `settle` or both, overriding the manifest's `"clips"`; unset and no key: Paperwing's request |
+| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `PAPERWING_CLIPS`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
 | `PAPERWING_COMMIT` | The commit a Cloud Run image was built from (set by its build; versions record it) |
 | `STUDIO_PASSWORD` | The site: the sign-in for changes (unset: read-only) |
 | `STUDIO_VIEW_PASSWORD` | The site, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |

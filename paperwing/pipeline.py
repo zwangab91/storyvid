@@ -720,10 +720,27 @@ def normalize_omni_duration_sec(value) -> int:
     return 6
 
 
+# The clip request's "settle" option (a deviation; not Paperwing's text). Paperwing asks Omni to keep every subject
+# moving for the whole clip, which runs ceil(voice + 0.9 s), often 10-13 s: once the motion prompt's action is done,
+# Omni invents more, and it tends to turn the characters to face the viewer in their reference sheets' poses (a frontal
+# bust, a second copy of a character). This asks for the action to finish early and the last pose to be held alive.
+SETTLE_RULE = (
+    "PACING (CRITICAL): Act out the choreography above at a natural, unhurried storybook pace so it reaches its final "
+    "pose by about two thirds of the {dur} seconds, then hold that final pose alive until the clip ends with only gentle "
+    "secondary motion (breathing, blinking, a small head tilt, drifting paper layers). Articulate jointed paper body "
+    "parts, posture, gestures and facial expressions so the action visibly progresses from Start -> Middle -> End. "
+    "Every subject appears exactly once and stays where the choreography puts it. STRICTLY FORBIDDEN: Do NOT merely "
+    "pan, zoom, or slide a frozen still image! Do NOT add actions, poses, or characters the choreography does not ask "
+    "for, do NOT turn a subject to face the viewer unless the choreography says so, do NOT loop, and do NOT cut to a "
+    "different scene.")
+
+
 def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, duration_sec, style_profile: dict,
                          visual_prompt: str | None = None, narration_text: str | None = None,
                          translation_text: str | None = None, language: str = "en",
-                         character_references: list[dict] | None = None) -> dict:
+                         character_references: list[dict] | None = None, settle: bool = False) -> dict:
+    """Paperwing's Omni clip request. `settle` (a deviation, off by default: the manifest's "clips") replaces its
+    "keep every subject moving for the full N seconds" paragraph with SETTLE_RULE: finish the action early and hold."""
     kf = resolve_image_to_inline_data(keyframe_image)
     if not kf:
         raise GeminiError("A valid scene keyframe image is required before rendering AI video.")
@@ -774,6 +791,7 @@ def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, du
         specs,
         context_line,
         f"Primary physical action choreography: {motion_prompt}",
+        SETTLE_RULE.format(dur=dur) if settle else
         f"DYNAMIC ARTICULATION REQUIREMENT (CRITICAL): Bring the cut-paper subjects and environment genuinely alive across "
         f"the full {dur} seconds! Articulate jointed paper body parts, posture, gestures, head turns, facial expressions, "
         f"and moving environmental paper layers appropriate to this scene so the action visibly progresses from Start -> "

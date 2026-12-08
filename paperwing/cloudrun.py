@@ -3,7 +3,7 @@
 The job `paperwing-run` (scripts/setup_cloud_run.sh makes it, .github/workflows/cloud-run.yml deploys its image) runs
 paperwing/job.py, which makes one Paperwing manifest's film: load the film from the bucket, run the manifest
 (python -m paperwing make), save every paid file as it lands and a version at the end. A run is started with the job's
-inputs as environment overrides (MANIFEST, AREA, EXPERIMENT, FROM, NOTE, PAPERWING_STAGES, PAPERWING_RETAKE, DRY_RUN,
+inputs as environment overrides (MANIFEST, AREA, EXPERIMENT, FROM, NOTE, PAPERWING_STAGES, PAPERWING_RETAKE, PAPERWING_CLIPS, DRY_RUN,
 NEW);
 the image, the service account and the Gemini key (Secret Manager) are the job's own and cannot be overridden.
 
@@ -43,7 +43,9 @@ IMAGE_PATHS = ("paperwing", "cloudrun", ":(exclude)paperwing/ui", ":(exclude)pap
 ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
 MANIFEST = re.compile(r"^paperwing/runs/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\.json$")
 FROM = re.compile(r"^(?:new|(?:new:)?(?:films|experiments)/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}(?:@[0-9]{1,6})?)$")
-INPUTS = ("MANIFEST", "AREA", "EXPERIMENT", "FROM", "NOTE", "PAPERWING_STAGES", "PAPERWING_RETAKE", "DRY_RUN", "NEW")
+INPUTS = ("MANIFEST", "AREA", "EXPERIMENT", "FROM", "NOTE", "PAPERWING_STAGES", "PAPERWING_RETAKE", "PAPERWING_CLIPS",
+          "DRY_RUN", "NEW")
+CLIP_WORDS = ("no-sheets", "settle")  # manifest.CLIP_WORDS (this module does not import the pipeline)
 DEFAULTS = {"region": "us-east1", "job": "paperwing-run"}
 
 
@@ -90,25 +92,30 @@ def check_inputs(env: dict) -> dict:
     bad = [s for s in retake if not re.fullmatch(r"[0-9]{1,3}", s) or int(s) < 1]
     if bad:
         raise ValueError(f"not a beat number to retake: {', '.join(bad)} (e.g. 8 or \"3 8\")")
+    clips = [s for s in re.split(r"[\s,]+", str(env.get("PAPERWING_CLIPS") or "")) if s]
+    bad = [s for s in clips if s not in CLIP_WORDS]
+    if bad:
+        raise ValueError(f"not a clip option: {', '.join(bad)} (options: {' '.join(CLIP_WORDS)})")
     note = (env.get("NOTE") or "").strip()
     if len(note) > 2000:
         raise ValueError("NOTE is too long (2000 characters at most)")
     return {"MANIFEST": manifest, "AREA": area, "EXPERIMENT": experiment, "FROM": frm, "NOTE": note,
             "PAPERWING_STAGES": " ".join(stages),
             "PAPERWING_RETAKE": " ".join(str(b) for b in sorted({int(s) for s in retake})),
+            "PAPERWING_CLIPS": " ".join(sorted(set(clips))),
             "DRY_RUN": "true" if _yes(env.get("DRY_RUN")) else "false",
             "NEW": "true" if _yes(env.get("NEW")) else "false"}
 
 
 def workflow_inputs(env: dict) -> dict:
     """The Cloud Run workflow's inputs (.github/workflows/cloud-run.yml passes them as MANIFEST, DRY_RUN, AREA, EXPERIMENT,
-    FROM, NOTE, STAGES, RETAKE) as a run's inputs: from=new on a film means the film has nothing saved yet (NEW)."""
+    FROM, NOTE, STAGES, RETAKE, CLIPS) as a run's inputs: from=new on a film means the film has nothing saved yet (NEW)."""
     area = (env.get("AREA") or "films").strip()
     frm = (env.get("FROM") or "").strip()
     new = area == "films" and frm == "new"
     return {"MANIFEST": env.get("MANIFEST") or "", "AREA": area, "EXPERIMENT": env.get("EXPERIMENT") or "",
             "FROM": "" if new else frm, "NOTE": env.get("NOTE") or "", "PAPERWING_STAGES": env.get("STAGES") or "",
-            "PAPERWING_RETAKE": env.get("RETAKE") or "",
+            "PAPERWING_RETAKE": env.get("RETAKE") or "", "PAPERWING_CLIPS": env.get("CLIPS") or "",
             "DRY_RUN": env.get("DRY_RUN") or "", "NEW": new}
 
 
@@ -272,6 +279,7 @@ class CloudRun:
                 "dryRun": dry, "area": area,
                 "experiment": (inputs.get("EXPERIMENT") or None) if area == "experiments" else None, "from": inputs.get("FROM") or None, "note": inputs.get("NOTE") or None,
                 "stages": inputs.get("PAPERWING_STAGES") or None, "retake": inputs.get("PAPERWING_RETAKE") or None,
+                "clips": inputs.get("PAPERWING_CLIPS") or None,
                 "target": target, "status": status,
                 "conclusion": conclusion, "message": failed, "url": execution_link(execution, self.cfg),
                 "logs": e.get("logUri"), "created": created, "started": started, "updated": finished or started,
@@ -307,6 +315,8 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
     s.add_argument("--note", default="")
     s.add_argument("--stages", default="")
     s.add_argument("--retake", default="", help="beats whose clips to make again, e.g. \"8\" or \"3 8\"")
+    s.add_argument("--clips", default="", help="how the run's clips are asked for: no-sheets, settle, or both "
+                                               "(default: Paperwing's request)")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--new", action="store_true", help="the film (or the experiment's start) has nothing saved yet, "
                                                       "and that is intended: start it from scratch")
@@ -331,7 +341,8 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
         run = None
         if a.cmd == "start":
             run = {"MANIFEST": a.manifest, "AREA": a.area, "EXPERIMENT": a.experiment, "FROM": a.frm, "NOTE": a.note,
-                   "PAPERWING_STAGES": a.stages, "PAPERWING_RETAKE": a.retake, "DRY_RUN": a.dry_run, "NEW": a.new}
+                   "PAPERWING_STAGES": a.stages, "PAPERWING_RETAKE": a.retake, "PAPERWING_CLIPS": a.clips,
+                   "DRY_RUN": a.dry_run, "NEW": a.new}
         elif a.cmd == "dispatch":
             run = workflow_inputs(os.environ)
         if run is not None and a.check:
@@ -340,7 +351,8 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
                 raise ValueError(f"no such manifest: {inputs['MANIFEST']}")
             area, film = target_of(inputs)
             print(f"ok: {inputs['MANIFEST']} -> {area}/{film}" + (" (dry run)" if inputs["DRY_RUN"] == "true" else "")
-                  + (f"; retaking the clip of beat {inputs['PAPERWING_RETAKE']}" if inputs["PAPERWING_RETAKE"] else ""))
+                  + (f"; retaking the clip of beat {inputs['PAPERWING_RETAKE']}" if inputs["PAPERWING_RETAKE"] else "")
+                  + (f"; clips: {inputs['PAPERWING_CLIPS']}" if inputs["PAPERWING_CLIPS"] else ""))
             return 0
         cloud = cloud or CloudRun()
         if a.cmd == "needs-deploy":

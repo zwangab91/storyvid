@@ -1,7 +1,7 @@
 """Command line for the Paperwing Studio port.
 
-    python -m paperwing make MANIFEST --out OUT [--dry-run] [--parallel N] [--retake "8"]   a film from a manifest
-                                                                                in paperwing/runs/
+    python -m paperwing make MANIFEST --out OUT [--dry-run] [--parallel N] [--retake "8"] [--clips "no-sheets settle"]
+                                                                       a film from a manifest in paperwing/runs/
     python -m paperwing new  OUT --pilot pilot-jingwei
     python -m paperwing new  OUT --title "The Tortoise and the Hare" --language en --source story.txt
     python -m paperwing run  OUT [--stages storyboard,voices,sheets,keyframes,videos,music] [--budget 12] [--minutes 160]
@@ -15,7 +15,8 @@
 the first time, or continues OUT's project.json, runs Auto Produce within the manifest's budget_usd and minutes, and
 renders the film when every beat has a clip (paperwing/manifest.py). --dry-run prints the plan and estimate and calls
 nothing. --retake "3 8" makes those beats' clips again (one paid clip each; a deviation, off unless given, as is
-PAPERWING_RETAKE). Exit 1 if the manifest is refused or the film could not be rendered (everything paid for is still
+PAPERWING_RETAKE). --clips "no-sheets settle" changes how the run's clips are asked for (as PAPERWING_CLIPS and the
+manifest's "clips", which it overrides; a deviation, off unless given). Exit 1 if the manifest is refused or the film could not be rendered (everything paid for is still
 in OUT).
 
 `run` needs GEMINI_API_KEY. It runs the studio's stages in order, as Paperwing's Auto Produce does. With
@@ -86,7 +87,7 @@ def cmd_make(a):
     from .manifest import ManifestError, run as run_manifest
     out = a.out or os.path.join("generated", os.path.splitext(os.path.basename(a.manifest))[0])
     try:
-        r = run_manifest(a.manifest, out, a.dry_run, parallel=a.parallel, retake=_beats(a.retake))
+        r = run_manifest(a.manifest, out, a.dry_run, parallel=a.parallel, retake=_beats(a.retake), clips=a.clips)
     except ManifestError as e:
         print(f"[paperwing] error: {e}", file=sys.stderr, flush=True)
         return 1
@@ -183,6 +184,10 @@ def main(argv=None):
     k.add_argument("--retake", metavar="BEATS",
                    help="make these beats' clips again, e.g. \"8\" or \"3 8\" (one paid clip each), overriding "
                         "PAPERWING_RETAKE")
+    k.add_argument("--clips", metavar="OPTIONS",
+                   help="how the run's clips are asked for: \"no-sheets\" (the keyframe without the characters' "
+                        "reference sheets), \"settle\" (finish the action early and hold it), or both; overrides "
+                        "PAPERWING_CLIPS and the manifest's \"clips\" (default: Paperwing's request)")
     n = sub.add_parser("new")
     n.add_argument("out")
     n.add_argument("--pilot")

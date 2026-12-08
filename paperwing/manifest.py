@@ -16,9 +16,11 @@ Cloud Run uses (paperwing/job.py).
                                                       # locale's One-Take narration over the same picture and export
                                                       # it as master_<locale>.webm/.mp4; an entry may also be
                                                       # {"locale": "en", "voice": "Puck"}
-      "parallel": 4                                   # optional: the most paid steps in flight at once (1-8; absent,
+      "parallel": 4,                                  # optional: the most paid steps in flight at once (1-8; absent,
                                                       # 0 or 1: one at a time, as Paperwing). PAPERWING_PARALLEL
                                                       # overrides it
+      "clips": ["no-sheets", "settle"]                # optional: changes to the Omni clip request (absent: Paperwing's
+                                                      # request). PAPERWING_CLIPS overrides it
     }
 
 Give either "pilot" or "custom" ("source" is relative to the manifest). A paid run needs "budget_usd" and "minutes",
@@ -48,6 +50,13 @@ PAPERWING_RETAKE (environment; the Cloud Run workflow's `retake` input; `make --
 clip a beat), and the film is rendered again. For a clip that drifted off-model, as Paperwing's per-beat Regenerate
 does. The beats must exist and have a keyframe; a fresh rebuild, which makes every clip again anyway, and stages
 without "videos" refuse it. Unset, nothing changes (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations").
+
+"clips" (or PAPERWING_CLIPS, environment, the Cloud Run workflow's `clips` input, which overrides it when set; `make
+--clips`) changes how each beat's Omni clip is asked for, for clips that drift into the character sheets: "no-sheets"
+sends Omni only the keyframe, not the tagged characters' reference sheets (their written descriptions still go), and
+"settle" asks for the choreography to finish by about two thirds of the clip and the final pose to be held, in place
+of Paperwing's "keep moving for the full N seconds". Absent, each clip is Paperwing's request (a deviation, off unless
+set: docs/ARCHITECTURE.md, "Deviations"). Only clips made by the run change: give "retake" for clips already made.
 """
 from __future__ import annotations
 
@@ -144,6 +153,45 @@ def parallel_from(m: dict, env=None, given=None) -> int:
     return whole(m["parallel"], 0, 'the manifest\'s "parallel"')  # JSON: a number, not a string of one
 
 
+CLIP_WORDS = ("no-sheets", "settle")  # the clip request's opt-in changes (clips_from); none: Paperwing's request
+
+
+def clip_words(raw, where: str) -> tuple[str, ...]:
+    """'no-sheets settle' (or a JSON list of the words) -> the words, sorted; refuses any other word."""
+    if raw is None:
+        return ()
+    if isinstance(raw, str):
+        words = [w for w in re.split(r"[\s,]+", raw) if w]
+    elif isinstance(raw, list) and all(isinstance(w, str) for w in raw):
+        words = [w.strip() for w in raw if w.strip()]
+    else:
+        raise ManifestError(f"{where} must be a list of clip options ({', '.join(CLIP_WORDS)}), got {raw!r}")
+    bad = [w for w in words if w not in CLIP_WORDS]
+    if bad:
+        raise ManifestError(f"{where}: not a clip option: {', '.join(bad)} (options: {', '.join(CLIP_WORDS)})")
+    return tuple(sorted(set(words)))
+
+
+def clips_from(m: dict, env=None, given: str | None = None) -> dict:
+    """-> how each beat's Omni clip is asked for: {"sheets": bool, "settle": bool}. `given` (the command line's --clips,
+    "" for none) overrides PAPERWING_CLIPS (environment, the Cloud Run workflow's `clips` input), which overrides the
+    manifest's "clips" when set; all are words from CLIP_WORDS, e.g. "no-sheets settle". None: {"sheets": True,
+    "settle": False}, Paperwing's request (studio.Studio.clips)."""
+    raw = ((env if env is not None else os.environ).get("PAPERWING_CLIPS") or "").strip()
+    if given is not None:
+        words = clip_words(given, "--clips")
+    elif raw:
+        words = clip_words(raw, "PAPERWING_CLIPS")
+    else:
+        words = clip_words(m.get("clips"), 'the manifest\'s "clips"')
+    return {"sheets": "no-sheets" not in words, "settle": "settle" in words}
+
+
+def clips_text(clips: dict) -> str:
+    """The clip options a run uses, in CLIP_WORDS' words ("" for Paperwing's request)."""
+    return " ".join(w for w, on in (("no-sheets", not clips["sheets"]), ("settle", clips["settle"])) if on)
+
+
 def load(path: str) -> dict:
     with open(path, encoding="utf-8") as f:
         m = json.load(f)
@@ -154,6 +202,7 @@ def load(path: str) -> dict:
     if m.get("mode", "smart-complete") not in MODES:
         raise ManifestError(f'"mode" must be one of {list(MODES)}')
     parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
+    clips_from(m, env={})  # the manifest's own "clips", likewise
     m["_dir"] = os.path.dirname(os.path.abspath(path))
     m["_dub"] = dubs(m)
     return m
@@ -333,11 +382,13 @@ def _dub_recorded(project: dict, locale: str) -> bool:
 
 
 def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | None = None, log=print,
-        parallel: int | None = None, retake=None) -> dict:
+        parallel: int | None = None, retake=None, clips: str | None = None) -> dict:
     """Run a manifest. `parallel` (the command line's --parallel) overrides PAPERWING_PARALLEL and the manifest's
-    "parallel" (parallel_from); `retake` (beat numbers, the command line's --retake) overrides PAPERWING_RETAKE."""
+    "parallel" (parallel_from); `retake` (beat numbers, the command line's --retake) overrides PAPERWING_RETAKE;
+    `clips` (the command line's --clips) overrides PAPERWING_CLIPS and the manifest's "clips" (clips_from)."""
     m = load(manifest_path)
     width = parallel_from(m, given=parallel)
+    clips = clips_from(m, given=clips)
     os.makedirs(out_dir, exist_ok=True)
     pj = os.path.join(out_dir, "project.json")
     fresh = not os.path.isfile(pj)
@@ -366,6 +417,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
         + (f"; stages: {' '.join(stages)} only" if stages else "")
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
+        + (f"; clips: {clips_text(clips)}" if clips_text(clips) else "")
         + (f"; up to {width} paid steps at once" if width > 1 else ""))
     if dry_run:
         if capped:
@@ -377,6 +429,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     before = ledger.total
     ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
     studio = Studio(project, out_dir, ai, log) if fresh else Studio.open(out_dir, ai, log)
+    studio.clips = clips  # unset: Paperwing's clip request
     for s in retake_scenes(studio.p, retake, mode, stages) if retake else []:
         studio.update_scene(s["id"], RETAKE_DROPS)  # saved: a run that stops before the new clip still lacks one
     if mode == "fresh-rebuild" and stages and "storyboard" not in stages:

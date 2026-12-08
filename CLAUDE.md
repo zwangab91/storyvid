@@ -50,6 +50,8 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
                                                  # a film with nothing in the bucket yet
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<id> -f retake=8 -f dry_run=false   # make beat 8's clip again (drifted off-model), one paid clip
+                                                 #   add -f clips="no-sheets settle" to ask without the sheets and
+                                                 #   to settle (a deviation; ARCHITECTURE.md, Deviations)
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # deploy only
 gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..."   # record a verdict
 gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=pw_<name>   # only when the owner says so
@@ -112,6 +114,9 @@ marked failed after saving everything: export locally with the command above.
   search grounding); use the `*_r3` manifests, which do that, to match them.
 - Omni sometimes ignores the keyframe as frame 0 and drifts off-model late in long multi-character clips. Inspect
   every clip (keyframe vs frames at 0/35/65/97 %) before calling a film done; retake one that drifted (`retake`).
+  The usual drift is the character sheet pasted into the clip (a frontal bust as a second head, a second copy of a
+  character, a pose from the sheet): Paperwing sends the sheets to Omni and asks it to keep moving for 10–13 s. The
+  opt-in `clips` input (`no-sheets`, `settle`) tests both causes; AI Studio's own Kuafu shows the same drift.
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it.

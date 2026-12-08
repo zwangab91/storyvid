@@ -127,6 +127,10 @@ class Studio:
         self.p = project
         self.out = out_dir
         self.ai = ai
+        # how each beat's Omni clip is asked for (manifest.clips_from): Paperwing's request unless a run sets it.
+        # "sheets": False sends no reference sheets (the keyframe and the characters' descriptions only); "settle":
+        # True finishes the action early and holds it (pipeline.generate_scene_video's `settle`). Both deviations.
+        self.clips = {"sheets": True, "settle": False}
         # one lock for every change to the project, media write, save and log line, so steps running at the same time
         # (run's `parallel`) never save a half-changed project or interleave a line; re-entrant, as updates save
         self.lock = threading.RLock()
@@ -1057,13 +1061,16 @@ class Studio:
                                                     "narrationText": scene["narrationText"]}, mode, p["language"])
         tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
         refs = self._refs(tagged, characters if characters is not None else self.characters())
+        if not self.clips["sheets"]:  # "no-sheets": the characters' descriptions go, their sheets do not
+            refs = [{**r, "image": None} for r in refs]
         self.update_scene(scene["id"], {"videoStatus": "generating", "videoError": None})
         self.log(f"  video {scene.get('index', 0):>2} {target:>2}s  {scene['title']}")
         try:
             res = P.generate_scene_video(self.ai, self.path(keyframe), scene["motionPrompt"], target, p["styleProfile"],
                                          visual_prompt=scene["visualPrompt"], narration_text=scene["narrationText"],
                                          translation_text=scene.get("translationText"), language=p["language"],
-                                         character_references=refs or None)
+                                         character_references=refs or None,
+                                         **({"settle": True} if self.clips["settle"] else {}))
         except Exception as e:
             if isinstance(e, StopRun):
                 raise

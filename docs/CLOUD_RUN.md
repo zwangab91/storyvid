@@ -26,7 +26,8 @@ same inputs again carries on from it.
 **Inputs** are the job's environment, set per run (`paperwing/cloudrun.py`, `check_inputs`): `MANIFEST` (a file in
 `paperwing/runs/`, baked into the image), `AREA` (`films` or `experiments`), `EXPERIMENT`, `FROM` (`films/<id>[@N]`,
 `experiments/<id>[@N]`, `new` or `new:films/<id>[@N]`), `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE` (beats whose
-clips to make again, e.g. `8`), `DRY_RUN`, `NEW`. The image, the service account and `GEMINI_API_KEY` (from Secret
+clips to make again, e.g. `8`), `PAPERWING_CLIPS` (how the clips are asked for: `no-sheets`, `settle` or both;
+docs/ARCHITECTURE.md, Deviations), `DRY_RUN`, `NEW`. The image, the service account and `GEMINI_API_KEY` (from Secret
 Manager) are the job's own; a run cannot change them, and the image's entrypoint is fixed.
 
 ## Starting and following runs
@@ -39,12 +40,14 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_red_r
   -f area=experiments -f experiment=red-warm-light -f note="warmer key light" -f dry_run=false
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_tortoise_r3.json \
   -f area=experiments -f experiment=tortoise-r3-fresh -f retake=8 -f dry_run=false   # beat 8's clip again
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu_r3.json -f area=experiments \
+  -f experiment=kuafu-settle -f from=films/pw_kuafu_r3 -f retake="1 3" -f clips="no-sheets settle" -f dry_run=false
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy     # deploy only
 gh workflow run cloud-run.yml -f task=mark -f experiment=red-warm-light -f verdict=pass -f note="..."
 gh workflow run cloud-run.yml -f task=promote -f experiment=red-warm-light -f film=pw_red_r3
 # with Google credentials (Cloud Shell: PAPERWING_GCS_TOKEN=$(gcloud auth print-access-token))
 python -m paperwing.cloudrun start paperwing/runs/pw_red_r3.json [--area experiments --experiment ID --from REF \
-  --note TEXT --stages "videos" --retake "8" --dry-run --new]
+  --note TEXT --stages "videos" --retake "8" --clips "no-sheets settle" --dry-run --new]
 python -m paperwing.cloudrun list | status <execution> | logs <execution> | wait <execution> | cancel <execution>
 ```
 

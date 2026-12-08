@@ -4,6 +4,7 @@
 #   gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/<film>.json -f dry_run=false # the run
 #   gh workflow run cloud-run.yml --ref <branch> -f manifest=... -f area=experiments -f experiment=<id> -f retake=8 \
 #     -f dry_run=false                                     # make beat 8's clip again (it drifted), as a new version
+#   ... -f retake="3 8" -f clips="no-sheets settle"        # ... asking Omni without the character sheets, and to settle
 #   gh workflow run cloud-run.yml --ref <branch> -f task=deploy                                         # deploy only
 #   gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=<film id>   # the experiment becomes the
 #                                                                      # film's next version (only when the owner says)
@@ -28,9 +29,10 @@ run-name: >-
   ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'Deploy the pipeline to Cloud Run' ||
   inputs.task == 'promote' && format('Promote experiment {0} into {1}', inputs.experiment, inputs.film) ||
   inputs.task == 'mark' && format('Verdict on experiment {0}: {1}', inputs.experiment, inputs.verdict || 'note') ||
-  format('Run {0}{1}{2}{3}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
+  format('Run {0}{1}{2}{3}{4}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '',
-  inputs.retake && format(' retaking beat {0}', inputs.retake) || '') }}
+  inputs.retake && format(' retaking beat {0}', inputs.retake) || '',
+  inputs.clips && format(' (clips: {0})', inputs.clips) || '') }}
 
 on:
   push:
@@ -84,6 +86,9 @@ on:
       retake:
         description: "Beats whose clips to make again, e.g. '8' or '3 8': one paid clip each, then the film is rendered again (empty: none)"
         default: ""
+      clips:
+        description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), or both (empty: the manifest's, else Paperwing's)"
+        default: ""
 
 permissions:
   contents: read
@@ -98,6 +103,7 @@ env:  # a run's inputs, as python -m paperwing.cloudrun dispatch reads them
   NOTE: ${{ inputs.note }}
   STAGES: ${{ inputs.stages }}
   RETAKE: ${{ inputs.retake }}
+  CLIPS: ${{ inputs.clips }}
 
 jobs:
   check:
