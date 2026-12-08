@@ -89,7 +89,10 @@ The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` 
 
 - Built and tested offline (`tests/test_cloudrun.py`); the image builds and exports a real film identical frame for
   frame to the GitHub runner's render.
-- Waiting for the owner to run `setup_cloud_run.sh`; until then the deploy workflow stops after building the image
-  (with a notice), and the studio's save checks fall back to the bucket's own answer.
+- Live since 2026-12-08: the owner ran `setup_cloud_run.sh` (the bucket's existing conditional binding made gcloud
+  ask for a condition on the run account's two plain bucket roles; the script now passes `--condition=None`). The first
+  deploy pushed the image, put the Gemini key into Secret Manager (version 1) and updated the job; a dry run started
+  from GitHub (execution `paperwing-run-5chvc`) ran in about 12 s end to end, and the hosted studio showed it as a job
+  with its log.
 - Next: Paperwing's own Generate buttons on the hosted site start the job (an owner decision, with the Generate
   buttons); a Cloud Run *service* for the one-scene fix buttons (Milestone 2).

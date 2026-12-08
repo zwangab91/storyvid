@@ -41,8 +41,8 @@ scripts/sync_paperwing_ui.sh <paperwing-studio checkout> <commit>   # re-copy Pa
 
 Paid generation runs only in GitHub Actions or on the Cloud Run job, never from the sandbox (it cannot reach Gemini;
 the key is the repo secret `GEMINI_API_KEY`, which the deploy copies into Secret Manager for Cloud Run). Cloud Run
-(docs/CLOUD_RUN.md) starts faster and exports faster; the same inputs with `-f task=cloud-run` send a run there once
-the owner has run `scripts/setup_cloud_run.sh` (until then, use the workflow as before):
+(docs/CLOUD_RUN.md, live since 2026-12-08) starts faster and exports faster: send runs there with `-f task=cloud-run`
+and the same inputs, after `-f task=deploy-cloud-run` whenever the pipeline's code changed:
 
 ```bash
 gh workflow run assets.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f max_images=12 -f dry_run=false
