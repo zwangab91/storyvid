@@ -204,7 +204,7 @@ class FakeGemini:
 
     def judge_story(self, body) -> dict:
         return {"storyScores": [{"dimension": d, "score": 4, "why": "good"} for d in
-                                ("plot", "faithfulness", "age-fit", "language")], "issues": [], "summary": "fine"}
+                                ("plot", "faithfulness", "language")], "issues": [], "summary": "fine"}
 
     def judge_film(self, body) -> dict:
         return {"scores": [{"dimension": d, "score": 4, "why": "good"} for d in

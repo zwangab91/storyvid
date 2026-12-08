@@ -61,7 +61,7 @@ changes, and keeps the pictures and clips.
 
 `review.py` is an automatic review of a finished film, not part of Paperwing. It scores the owner's evaluation
 dimensions 1-5 (identity, correctness, coherence, style, engaging, duration, aesthetics, music, narration, story, plus
-age-fit and technical) from free checks (the character sheet flashing into a clip, cuts, a clip that does not open on
+technical) from free checks (the character sheet flashing into a clip, cuts, a clip that does not open on
 its keyframe, the film's length, loudness, silences, frozen pictures) and, unless `--free`, Gemini judges of each clip,
 the narration's readings, the story and the whole film. It writes `review.json`;
 `python -m paperwing review <dir> [--free] [--beats "3 5"] [--budget 1]`, a manifest's `"review": true` (or `"free"`),

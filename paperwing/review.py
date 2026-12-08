@@ -1,7 +1,7 @@
 """An automatic review of a finished film: opt-in, and not part of Paperwing (ARCHITECTURE.md, "Automatic review").
 It reads the project folder and writes review.json beside project.json; it changes nothing in the film. It scores the
 owner's evaluation dimensions 1-5 (DIMENSIONS: identity, correctness, coherence, style, engaging, duration, aesthetics,
-music, narration, story, and our age-fit and technical) from the evidence below (`dimensions`).
+music, narration, story, and our technical) from the evidence below (`dimensions`).
 
 Free checks (ffmpeg and numpy, no calls), for every beat with a clip:
   - jumps: a frame that differs from the one before far more than the clip's usual motion does: a hard cut inside the
@@ -18,7 +18,7 @@ The judges (unless free_only), one Gemini call each (REVIEW_MODEL): per clip, th
 tagged characters' sheets and descriptions, and the beat's prompts (identity drift, extra characters, the sheet in the
 picture, props changing hands, anatomy, cuts, motion, garbled text, the opening); the narration, every beat's take
 (how names, rare words and polyphonic characters were read, and the delivery); the story, as text (plot, faithfulness,
-age-fit, language); and the whole film at 1 frame a second with its sound (identity across beats, coherence, style,
+language); and the whole film at 1 frame a second with its sound (identity across beats, coherence, style,
 engagement, aesthetics, music, narration, picture matching the words). A beat needs a retake when a major finding
 falls in the part of the clip the film shows.
 """
@@ -46,16 +46,16 @@ FLASH_MAX_SEC = 0.5  # a jump that comes back to the picture before it within th
 OPENING_MIN = 0.8  # correlation of the first frame's grey picture with the keyframe's below which it did not open on it
 # (measured: 0.92-1.00 for clips that open on their keyframe, colour shifts included; 0.51 for one that opens on a bust)
 KINDS = ("identity", "extra-character", "sheet", "prop", "anatomy", "cut", "keyframe", "motion", "text", "other")
-# The owner's evaluation dimensions (Dec 2026), in their order, then two of ours; each is scored 1-5 (review.json
+# The owner's evaluation dimensions (Dec 2026), in their order, then one of ours; each is scored 1-5 (review.json
 # "dimensions") from the evidence named in ARCHITECTURE.md, "Automatic review".
 DIMENSIONS = ("identity", "correctness", "coherence", "style", "engaging", "duration", "aesthetics", "music",
-              "narration", "story", "age-fit", "technical")
+              "narration", "story", "technical")
 TARGET_MINUTES = (5.0, 10.0)  # the owner's target length of a film
 FILM_SCORES = ("identity", "coherence", "style", "engaging", "aesthetics", "music", "narration", "match")
-FILM_KINDS = ("identity", "continuity", "transition", "style", "pacing", "music", "narration", "match", "age-fit",
-              "text", "other")
-STORY_SCORES = ("plot", "faithfulness", "age-fit", "language")
-STORY_KINDS = ("plot", "faithfulness", "age-fit", "language", "translation", "other")
+FILM_KINDS = ("identity", "continuity", "transition", "style", "pacing", "music", "narration", "match", "text",
+              "other")
+STORY_SCORES = ("plot", "faithfulness", "language")
+STORY_KINDS = ("plot", "faithfulness", "language", "translation", "other")
 STORY_USD = 0.03  # the story judge: text only
 FILM_USD, FILM_USD_PER_MIN = 0.03, 0.04  # the film judge: the whole film at 1 frame a second, with its sound
 FILM_FPS = 1
@@ -359,7 +359,7 @@ def _mime(path: str) -> str:
 def clip_request(project: dict, scene: dict, folder: str, visible: float) -> list[dict]:
     """The judge's parts for one beat: its keyframe, its characters' sheets and descriptions, the clip, the questions."""
     cast = [c for c in project.get("characters") or [] if c.get("id") in (scene.get("characterIds") or [])]
-    parts: list[dict] = [{"text": "You review one AI-generated animation clip for a children's picture-book film, against "
+    parts: list[dict] = [{"text": "You review one AI-generated animation clip for a narrated picture-book film, against "
                                   "the references it was made from. The keyframe below was given as the clip's first "
                                   "frame."}]
     if scene.get("keyframeImage"):
@@ -446,7 +446,7 @@ def judge_voice(ai: Client, project: dict, folder: str, terms: list[str]) -> dic
     zh = project.get("language") == "zh"
     lang = "Mandarin" if zh else "English" if project.get("language") == "en" else (project.get("language") or "")
     listed = f" Words to check in particular: {'、'.join(terms)}." if terms else ""
-    parts: list[dict] = [{"text": f"You check the {lang} narration of a children's picture-book film for correct "
+    parts: list[dict] = [{"text": f"You check the {lang} narration of a picture-book film for correct "
                                   f"readings.{listed}"}]
     for s in beats:
         parts += [{"text": f"Beat {s.get('index')}, written line: {s.get('narrationText') or ''}"},
@@ -499,8 +499,8 @@ def film_proxy(path: str, out: str) -> str:
 
 def film_request(project: dict, folder: str, proxy: str, tl: list[dict]) -> list[dict]:
     """The film judge's parts: the cast's sheets, the intended style, the beats' place and words, the film."""
-    parts: list[dict] = [{"text": "You review a finished AI-made animated picture-book film for children aged 3-8, as "
-                                  "a demanding film editor would."}]
+    parts: list[dict] = [{"text": "You review a finished AI-made animated picture-book film for a broad "
+                                  "audience (adults as much as families), as a demanding film editor would."}]
     for c in project.get("characters") or []:
         if c.get("referenceSheetImage") and os.path.isfile(os.path.join(folder, c["referenceSheetImage"])):
             parts += [{"text": f"Character sheet of {c.get('name') or c['id']}: {c.get('description') or ''}"},
@@ -524,7 +524,7 @@ Score the whole film 1-5 on each of:
 - coherence: one continuous story: props, setting, time of day and positions carry over between beats; no abrupt cut
   inside a shot, no action stopped mid-motion when the film moves on, no frozen picture; a proper ending.
 - style: the intended look, held in every beat (no shift to 3D, photo or flat vector looks).
-- engaging: would a child keep watching: the hook in the first 15 s, pacing, variety of shots, emotional arc, payoff.
+- engaging: would a viewer keep watching: the hook in the first 15 s, pacing, variety of shots, emotional arc, payoff.
 - aesthetics: composition, colour, light and beauty of the pictures; no broken anatomy or garbled text.
 - music: the score fits each beat's mood, changes smoothly, and sits under the narration without covering it.
 - narration: the reading's pace, warmth, clarity and emotion, and its sync with what is on screen.
@@ -564,7 +564,7 @@ def story_request(project: dict) -> list[dict]:
     cast = "\n".join(f"- {c.get('name') or c.get('id')}: {c.get('description') or ''}"
                       for c in project.get("characters") or [])
     source = (project.get("sourceText") or "").strip()
-    return [{"text": f"""You review the story of a narrated picture-book film for children aged 3-8.
+    return [{"text": f"""You review the story of a narrated picture-book film for a broad audience (adults as much as families).
 Title: {project.get('title') or ''} {project.get('nativeTitle') or ''}
 Language of the narration: {project.get('language') or ''}
 {"Source text it retells:" + chr(10) + source if source else "It is a new story (no source text)."}
@@ -579,7 +579,6 @@ Score 1-5:
 - plot: a clear beginning, a goal or problem, rising stakes, a turn and a satisfying ending; every beat earns its place.
 - faithfulness: true to the source text and to the traditional tale (names, events, cultural and period details); for
   a new story, consistent with itself.
-- age-fit: content and vocabulary suit ages 3-8; nothing frightening, violent or sad is left without comfort.
 - language: natural, vivid, rhythmic narration in its language; the translation is accurate.
 List every problem with its beat (0 for the whole story)."""}]
 
@@ -671,10 +670,6 @@ def dimensions(rv: dict) -> dict:
         why = f"{why} {voice['delivery']}".strip()
     out["narration"] = (sc, why)
     out["story"] = judged((ss.get("plot"), "plot"), (ss.get("language"), "language"))
-    sc, why = judged((ss.get("age-fit"), ""))
-    scary = [i["beat"] for i in (film.get("judge") or {}).get("issues") or []
-             if i["kind"] == "age-fit" and i["severity"] == "major"]
-    out["age-fit"] = cap(sc, why, scary, "frightening pictures")
     tech = [f for f in found if f["kind"] == "technical"]
     out["technical"] = ((max(1, 5 - 2 * sum(f["severity"] == "major" for f in tech)
                              - sum(f["severity"] == "minor" for f in tech)),

@@ -229,7 +229,6 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
 | music | film judge (fits each mood, changes smoothly, sits under the narration) |
 | narration | film judge (pace, warmth, clarity, emotion, sync) with the narration judge's note on the delivery |
 | story | the lower of the story judge's plot and language scores |
-| age-fit | story judge (content and vocabulary for ages 3-8); capped by frightening pictures (film judge) |
 | technical | frame and sound checks of the rendered film: loudness, true peak, silences, black pictures |
 
 - Free checks (ffmpeg and numpy, no calls). Per beat with a clip: *jumps*, frames whose grey difference from the
@@ -251,7 +250,7 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   every other name, place, classical or rare word and polyphonic character it finds (柘木 zhè mù, say, which no guide
   lists), pinyin with tones as heard and as it should be (third-tone sandhi counts as right), with a pronunciation
   score and a note on the delivery; the story (text only: source, cast, narration and translation) for plot,
-  faithfulness, age-fit and language; and the whole film (`film_proxy`: 1 frame a second with its sound, about
+  faithfulness and language; and the whole film (`film_proxy`: 1 frame a second with its sound, about
   1.5 MB a minute, sent inline under 20 MB) with the sheets, the intended look and each beat's place and words,
   scored on `FILM_SCORES` with timed issues.
 - Every clip finding carries its clip time and whether the film shows that moment (`visible_seconds`: the beat's
@@ -273,11 +272,18 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   record who gave them (`verdictBy`): the workflow's `mark` task writes "<account> via GitHub Actions", or "Claude,
   dispatched by <account> via GitHub Actions" with `marked_by=claude`, which a Claude session uses for every verdict
   it records; the page shows "Passed · Claude".
+- Audience: the judges review for a broad audience (adults as much as families), the owner's target (Dec 2026);
+  nothing scores child-suitability.
 - Not yet measured: how often the judges agree with the owner (calibration on films the owner has rated), and
   "engaging" against real audience retention. Free checks were tried on AI Studio's six 夸父 clips,
   `kuafu-nov30`'s eight and `kuafu-aistudio-prompts`' six: they find the sheet frame at 9.96 s of the last (past what
   the film shows), `kuafu-nov30` beat 3 opening on a bust (0.53), and the cuts, with no finding on the other clips;
   `kuafu-aistudio-prompts`' film measures -14.1 LUFS with a -0.5 dBFS peak, and every film so far runs 1.0-1.2 min.
+  Over the 126 distinct clips of 20 real films made so far, the free checks flag 18 (14%; 16 not opening on the
+  keyframe, 2 the sheet in the picture), with no rise later in a film (first third 6/46, middle 6/44, last third
+  6/36): each clip is made from its own keyframe, so a drifted clip does not carry into the next. Longer films need
+  proportionally more retakes; what does carry forward is a keyframe's props and setting (each keyframe is drawn
+  with the latest earlier keyframe that shares a character).
 
 **Deliberate deviations.** Everything above that changes a request or the order of steps matches Paperwing by default.
 The differences are:

@@ -312,7 +312,7 @@ def test_the_film_and_story_judges_score_every_dimension(tmp_path, fake):
         "issues": [{"t": 8.0, "kind": "match", "severity": "major", "what": "the river is not shown"}]}
     fake.judge_story = lambda body: {"summary": "", "issues": [], "storyScores": [
         {"dimension": "plot", "score": 4, "why": "clear"}, {"dimension": "language", "score": 3, "why": "flat"},
-        {"dimension": "faithfulness", "score": 5, "why": "true"}, {"dimension": "age-fit", "score": 4, "why": "ok"}]}
+        {"dimension": "faithfulness", "score": 5, "why": "true"}]}
     out = R.review(folder, client(fake), log=quiet)
 
     film_call = [c for c in fake.calls if c[2]["generationConfig"]["responseSchema"] == R.FILM_SCHEMA]
@@ -325,13 +325,15 @@ def test_the_film_and_story_judges_score_every_dimension(tmp_path, fake):
     assert "beat 1, 2.6-6.8 s: The giant runs." in text and "Eric Carle" in text and "torn-deckle" in text
     assert all(f"- {k}:" in text for k in R.FILM_SCORES)
     story_call = [c for c in fake.calls if c[2]["generationConfig"]["responseSchema"] == R.STORY_SCHEMA]
-    assert "Yellow River dry" in story_call[0][2]["contents"][0]["parts"][0]["text"]
+    story_text = story_call[0][2]["contents"][0]["parts"][0]["text"]
+    assert "Yellow River dry" in story_text and "age-fit" not in story_text and "broad audience" in story_text
+    assert "children" not in text and "broad audience" in parts[0]["text"]
 
     (issue,) = out["film"]["judge"]["issues"]
     assert issue["beat"] == 2 and issue["kind"] == "match"
     d = {k: v["score"] for k, v in out["dimensions"].items()}
     assert d == {"identity": 2, "correctness": 3, "coherence": 4, "style": 4, "engaging": 2, "duration": 1,
-                 "aesthetics": 4, "music": 3, "narration": 4, "story": 3, "age-fit": 4, "technical": 5}
+                 "aesthetics": 4, "music": 3, "narration": 4, "story": 3, "technical": 5}
     assert "clips drift off-model in beats 1, 2" in out["dimensions"]["identity"]["why"]
     assert out["scores"].startswith("identity=2,correctness=3,coherence=4")
     assert "b2 the river is not shown" in out["summary"]
