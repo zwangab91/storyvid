@@ -22,6 +22,7 @@ python -m paperwing make paperwing/runs/pw_tortoise_r3.json --out /tmp/x --dry-r
 python -m paperwing status <project dir>         # beats, voices, sheets, keyframes, clips, cues, errors
 PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir> --webm film.webm --mp4 film.mp4
 python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
+python paperwing/parity/compare.py --paperwing <b6556b2 worktree> --project <...> --version b6556b2   # Nov 30 mode
 bash scripts/build_site.sh                       # build the site's pages into paperwing/ui/dist (npm)
 python -m paperwing studio                        # the site locally: built pages + API over the bucket, :8765
                                                  #   (needs PAPERWING_GCS_TOKEN; docs/VERCEL.md, Trying it locally)
@@ -76,7 +77,9 @@ marked failed after saving everything: export locally with the command above.
   before dispatching. Report each film's actual cost from its `spend.json` when it finishes. Never retry a paid step in
   a loop; a re-run of the manifest is the retry.
 - **Parity with Paperwing.** `paperwing/pipeline.py` and `genai.py` must keep sending exactly what Paperwing sends.
-  After touching them (or when Paperwing changes upstream), run the parity check; all 14 cases must say IDENTICAL.
+  After touching them (or when Paperwing changes upstream), run the parity check; all 15 cases must say IDENTICAL,
+  and also with `--version b6556b2` against a `b6556b2` checkout (the `"paperwing": "b6556b2"` mode, which sends what
+  AI Studio's Nov 30 Kuafu was made with).
   Improvements that change requests or orchestration (identity checks, shorter clips, pilot fixes) go behind an
   explicit option that defaults to Paperwing's behaviour, and are documented as deviations.
 - **Docs move with the code.** Any commit that changes the architecture updates `docs/ARCHITECTURE.md` in the same

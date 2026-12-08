@@ -1,6 +1,10 @@
 """Parity check: Paperwing's real TypeScript server functions vs this port, request by request.
 
     python paperwing/parity/compare.py --paperwing ../paperwing-studio --project generated/pw_tortoise
+    python paperwing/parity/compare.py --paperwing <a b6556b2 checkout> --project ... --version b6556b2
+
+With --version b6556b2 the port sends the Nov 30 requests (a manifest's "paperwing": "b6556b2"): compare it with a
+checkout of b6556b2 (`git worktree add <dir> b6556b2`). That Paperwing had no locked cast, so that case is skipped.
 
 Copies Paperwing's server/ and src/types/ into a work folder, installs @google/genai and tsx there (needs node and
 npm), then calls each of Paperwing's Gemini functions and the port's equivalent with the same inputs (a finished
@@ -27,7 +31,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--paperwing", required=True, help="a checkout of zwangab91/paperwing-studio")
 ap.add_argument("--project", required=True, help="a finished port project folder with at least 9 beats and a cast (e.g. the Tortoise)")
 ap.add_argument("--work", default=os.path.expanduser("~/.cache/paperwing/parity"))
+ap.add_argument("--version", default=P.PAPERWING, choices=P.PAPERWING_VERSIONS,
+                help="the Paperwing whose requests the port sends (match it to the checkout)")
 cli = ap.parse_args()
+V = cli.version
 WORK = cli.work
 os.makedirs(os.path.join(WORK, "src"), exist_ok=True)
 for sub, dst in (("server", "server"), ("src/types", "src/types")):
@@ -109,9 +116,10 @@ class Capture:
 
 def run_ts(fn, args, replies):
     spec = {"fn": fn, "args": args, "canned": replies}
-    with open("/tmp/case.json", "w") as f:
+    case = os.path.join(WORK, "case.json")  # in the work folder, so two checks (e.g. --version) can run at once
+    with open(case, "w") as f:
         json.dump(spec, f)
-    out = subprocess.run(["npx", "tsx", "harness.ts", "/tmp/case.json"], cwd=WORK,
+    out = subprocess.run(["npx", "tsx", "harness.ts", case], cwd=WORK,
                          capture_output=True, text=True, timeout=300)
     if out.returncode:
         raise RuntimeError(out.stderr[-2000:])
@@ -217,7 +225,8 @@ results["keyframe"] = compare(
      "characterReferences": refs8, "previousKeyframeImage": durl(s7["keyframeImage"]), "referenceMode": "full"},
     lambda ai: P.generate_scene_keyframe(ai, proj["title"], s8["title"], s8["visualPrompt"], s8["backgroundTone"], style,
                                          "high", use_cast_mode=True, character_references=refs8,
-                                         previous_keyframe_image=durl(s7["keyframeImage"]), reference_mode="full"),
+                                         previous_keyframe_image=durl(s7["keyframeImage"]), reference_mode="full",
+                                         paperwing=V),
     canned())
 
 results["keyframe-scenery"] = compare(
@@ -227,7 +236,8 @@ results["keyframe-scenery"] = compare(
      "characterReferences": [], "previousKeyframeImage": durl(s7["keyframeImage"]), "referenceMode": "style-only"},
     lambda ai: P.generate_scene_keyframe(ai, proj["title"], "Empty meadow", "A meadow at dusk", "warm-dusk", style, "high",
                                          use_cast_mode=True, character_references=[],
-                                         previous_keyframe_image=durl(s7["keyframeImage"]), reference_mode="style-only"),
+                                         previous_keyframe_image=durl(s7["keyframeImage"]), reference_mode="style-only",
+                                         paperwing=V),
     canned())
 
 results["keyframe-legacy"] = compare(
@@ -238,7 +248,8 @@ results["keyframe-legacy"] = compare(
      "referenceMode": "auto"},
     lambda ai: P.generate_scene_keyframe(ai, proj["title"], s8["title"], s8["visualPrompt"], s8["backgroundTone"], style,
                                          "high", reference_sheet_image=durl(chars["hare"]["referenceSheetImage"]),
-                                         previous_keyframe_image=durl(s7["keyframeImage"]), reference_mode="auto"),
+                                         previous_keyframe_image=durl(s7["keyframeImage"]), reference_mode="auto",
+                                         paperwing=V),
     canned())
 
 tort = chars["tortoise"]
@@ -259,7 +270,8 @@ results["sheet-master"] = compare(
 results["narration"] = compare(
     "Pickup narration with a pronunciation guide", "generateSceneNarration",
     {"text": "精卫衔石填东海。", "language": "zh", "voiceName": "Kore", "mood": "somber-tense", "pronunciationGuide": "精卫=jīng wèi，衔 (xián)"},
-    lambda ai: P.generate_scene_narration(ai, "精卫衔石填东海。", "zh", "Kore", "somber-tense", "精卫=jīng wèi，衔 (xián)"),
+    lambda ai: P.generate_scene_narration(ai, "精卫衔石填东海。", "zh", "Kore", "somber-tense", "精卫=jīng wèi，衔 (xián)",
+                                          paperwing=V),
     canned())
 
 sb = {"characters": [{"id": "Hare", "name": "Hare", "role": "Protagonist", "description": "Brown hare"}],
@@ -279,7 +291,7 @@ for grounding in (False, True):
         "generateStoryboard",
         {"title": proj["title"], "nativeTitle": proj["nativeTitle"], "language": "en", "sourceText": src,
          "useSearchGrounding": grounding},
-        lambda ai, g=grounding: P.generate_storyboard(ai, proj["title"], proj["nativeTitle"], "en", src, g),
+        lambda ai, g=grounding: P.generate_storyboard(ai, proj["title"], proj["nativeTitle"], "en", src, g, paperwing=V),
         canned(storyboard=sb, split=split), check_beats=True)
 
 # Story Beats with "Keep cast locked": the locked cast goes into the prompt and the system instruction (a Chinese
@@ -288,13 +300,21 @@ locked = [{k: c[k] for k in ("id", "name", "role", "description")} for c in proj
 zh_src = "远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，便决心追上太阳。"
 sb_zh = {**sb, "scenes": [{**sb["scenes"][0], "narrationText": "夸父迈开大步跨过高山与峡谷，一路向西奔跑。", "durationSec": 9.6},
                           {**sb["scenes"][0], "narrationText": "桃林", "characterIds": [], "durationSec": "x"}]}
-results["storyboard-locked"] = compare(
+if V == P.PAPERWING:  # b6556b2 had no locked cast
+  results["storyboard-locked"] = compare(
     "Storyboard with a locked cast (Chinese, search grounding on)", "generateStoryboard",
-    {"title": "Kuafu Chases the Sun", "nativeTitle": "夸父逐日", "language": "zh", "sourceText": zh_src,
-     "useSearchGrounding": True, "preserveLockedCast": True, "lockedCharacters": locked},
-    lambda ai: P.generate_storyboard(ai, "Kuafu Chases the Sun", "夸父逐日", "zh", zh_src, True,
-                                     preserve_locked_cast=True, locked_characters=locked),
-    canned(storyboard=sb_zh, split=split), check_beats=True)
+      {"title": "Kuafu Chases the Sun", "nativeTitle": "夸父逐日", "language": "zh", "sourceText": zh_src,
+       "useSearchGrounding": True, "preserveLockedCast": True, "lockedCharacters": locked},
+      lambda ai: P.generate_storyboard(ai, "Kuafu Chases the Sun", "夸父逐日", "zh", zh_src, True,
+                                       preserve_locked_cast=True, locked_characters=locked),
+      canned(storyboard=sb_zh, split=split), check_beats=True)
+else:  # the same Chinese storyboard without the locked cast: the zh schema description and beat timing
+  results["storyboard-zh"] = compare(
+      "Storyboard (Chinese, search grounding on)", "generateStoryboard",
+      {"title": "Kuafu Chases the Sun", "nativeTitle": "夸父逐日", "language": "zh", "sourceText": zh_src,
+       "useSearchGrounding": True},
+      lambda ai: P.generate_storyboard(ai, "Kuafu Chases the Sun", "夸父逐日", "zh", zh_src, True, paperwing=V),
+      canned(storyboard=sb_zh, split=split), check_beats=True)
 
 results["split"] = compare(
     "Split beat", "splitStoryBeat",
@@ -313,9 +333,20 @@ ot_scenes = [{"id": s["id"], "title": s["title"], "narrationText": s["narrationT
 results["one-take"] = compare(
     "One-Take session (chapter TTS + alignment), first three Tortoise beats", "generateOneTakeStoryNarration",
     {"scenes": ot_scenes, "language": "en", "voiceName": "Zephyr", "pronunciationGuide": "Aesop=EE-sop"},
-    lambda ai: P.generate_one_take_story_narration(ai, ot_scenes, "en", "Zephyr", "Aesop=EE-sop"),
+    lambda ai: P.generate_one_take_story_narration(ai, ot_scenes, "en", "Zephyr", "Aesop=EE-sop", paperwing=V),
     canned(align={"segments": [{"sceneId": s["id"], "startSec": i * 2.0, "endSec": i * 2.0 + 1.5}
                                for i, s in enumerate(ot_scenes)]}))
+
+# seven ~10 s beats (19 words each): chapters of <= 55 s and <= 6 beats are 5 + 2 beats; b6556b2's ~65 s, 6 + 1
+words = "the hare ran over the hill and down to the river where the tortoise was still walking slowly along".split()
+ch_scenes = [{"id": f"beat-{i + 1}", "title": f"Beat {i + 1}", "musicMood": "heroic-warm",
+              "narrationText": " ".join([f"Beat{i + 1}"] + words[:18])} for i in range(7)]
+results["one-take-chapters"] = compare(
+    "One-Take session, seven ~10 s beats (chapter limits)", "generateOneTakeStoryNarration",
+    {"scenes": ch_scenes, "language": "en", "voiceName": "Charon"},
+    lambda ai: P.generate_one_take_story_narration(ai, ch_scenes, "en", "Charon", paperwing=V),
+    canned(align={"segments": [{"sceneId": s["id"], "startSec": i * 2.0, "endSec": i * 2.0 + 1.5}
+                               for i, s in enumerate(ch_scenes)]}))
 
 results["music"] = compare(
     "Lyria mood cue", "generateAcousticMusic", {"musicPrompt": "warm glockenspiel", "mood": "somber-tense"},

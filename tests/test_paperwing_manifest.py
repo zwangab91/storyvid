@@ -235,6 +235,41 @@ def test_clip_options_are_checked_before_any_call(tmp_path, gem, monkeypatch):
     assert M.clips_text({"sheets": False, "settle": True}) == "no-sheets settle"
 
 
+def test_a_nov30_run_sends_the_requests_ai_studios_kuafu_was_made_with(tmp_path, gem):
+    """The manifest's "paperwing": "b6556b2": the Director's Nov 30 instructions and schema, the Nov 30 narration
+    style, "facial structure" in the keyframe's identity lock and clips of the voiceover plus 1.0 s; absent, 32bc637's
+    requests (the parity check compares both with Paperwing's own code)."""
+    import math
+    runs = {}
+    for version in (None, "b6556b2"):
+        n = len(gem.calls)
+        out = str(tmp_path / f"out-{version}")
+        M.run(manifest(tmp_path, f"pw_{version}", custom=True, mode="fresh-rebuild", paperwing=version), out, log=quiet)
+        runs[version] = (gem.calls[n:], project(out))
+    for version, (calls, p) in runs.items():
+        nov30 = version == "b6556b2"
+        director = json.dumps(director_calls(calls)[0][2], ensure_ascii=False)
+        assert ("as many poetic, visually distinct beats as needed" in director) == nov30
+        assert ("5 to 8 cohesive visual beats" in director) == (not nov30)
+        assert ("Concise display name for this character or form." in director) == nov30  # b6556b2's schema notes
+        styles = [c[2]["contents"][0]["parts"][0]["speechMetadata"]["style"] for c in calls if "tts" in c[0]]
+        assert styles and all(("natural unhurried pacing" in s) == nov30 for s in styles)
+        locks = [t for t in (json.dumps(c[2]) for c in calls if "banana" in c[0])
+                 if "dedicated reference sheet exactly" in t]
+        assert locks and all(("apparent age, facial structure, surface" in t) == nov30 for t in locks)
+        voiced = [s for s in p["scenes"] if s.get("narrationDurationSec")]
+        pad = 1.0 if nov30 else 0.9
+        assert voiced and all(s["durationSec"] == max(3, min(15, math.ceil(s["narrationDurationSec"] + pad)))
+                              for s in voiced)
+        asked = sorted(int(c[2]["response_format"]["duration"].rstrip("s")) for c in clip_calls(calls))
+        assert asked == sorted(compute_target_video_duration_sec(s, "auto", "en", version or "32bc637")
+                               for s in p["scenes"])
+    with pytest.raises(M.ManifestError, match='"paperwing" must be one of'):
+        M.run(manifest(tmp_path, "pw_bad", custom=True, paperwing="nov30"), str(tmp_path / "bad"), log=quiet)
+    assert compute_target_video_duration_sec({"narrationDurationSec": 9.05}, "auto", "en", "b6556b2") == 11
+    assert compute_target_video_duration_sec({"narrationDurationSec": 9.05}, "auto", "en") == 10
+
+
 # --------------------------------------------------------------------------- the film is rendered, failures are seen
 
 def test_a_run_that_stops_after_every_clip_still_renders_the_film(tmp_path, gem, monkeypatch):

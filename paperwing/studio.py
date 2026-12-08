@@ -37,7 +37,7 @@ from . import pipeline as P
 from .genai import Client, GeminiError, StopRun
 from .locales import get_project_audio_locale, is_locale_recorded, sanitize_archive_segment, \
     snapshot_current_audio_locale, switch_project_audio_locale
-from .measure import compute_target_video_duration_sec, measure_audio_duration, measure_video_duration
+from .measure import compute_target_video_duration_sec, measure_audio_duration, measure_video_duration, shot_padding
 from .moods import get_active_project_moods, get_mood_cue_track, is_scene_pronunciation_outdated, \
     normalize_pronunciation_guide, normalize_scene_music_mood, preview_scene_pronunciation
 
@@ -131,6 +131,9 @@ class Studio:
         # "sheets": False sends no reference sheets (the keyframe and the characters' descriptions only); "settle":
         # True finishes the action early and holds it (pipeline.generate_scene_video's `settle`). Both deviations.
         self.clips = {"sheets": True, "settle": False}
+        # which Paperwing's requests to send (manifest's "paperwing"): 32bc637, or b6556b2, the Nov 30 code AI Studio's
+        # Kuafu was made with (its storyboard, narration style and chapters, keyframe wording and clip length)
+        self.paperwing = P.PAPERWING
         # one lock for every change to the project, media write, save and log line, so steps running at the same time
         # (run's `parallel`) never save a half-changed project or interleave a line; re-entrant, as updates save
         self.lock = threading.RLock()
@@ -245,7 +248,7 @@ class Studio:
         the project's cast is locked."""
         p = self.p
         fresh = auto_mode == "fresh-rebuild"
-        lock = auto_mode is None and bool(p.get("castLocked") and p.get("characters"))
+        lock = auto_mode is None and bool(p.get("castLocked") and p.get("characters")) and self.paperwing != P.NOV30
         self.log(f"[stage 1] storyboard for {p['title']} ({p['nativeTitle']})"
                  + (f", {auto_mode}" if auto_mode else "") + (", cast locked" if lock else ""))
         result = P.generate_storyboard(
@@ -254,7 +257,7 @@ class Studio:
             # an unset value to True first, as resolveAutoParameters does
             preserve_locked_cast=lock,
             locked_characters=[{k: c.get(k) for k in ("id", "name", "role", "description")}
-                               for c in p.get("characters") or []] if lock else None)
+                               for c in p.get("characters") or []] if lock else None, paperwing=self.paperwing)
         if not isinstance(result.get("scenes"), list) or not result["scenes"]:
             raise P.GeminiError("Storyboard generation returned no scenes. Please try again.")
         stamp = now_ms()
@@ -432,7 +435,7 @@ class Studio:
         guide = self._guide(scene)
         try:
             res = P.generate_scene_narration(self.ai, scene["narrationText"], self.p["language"], self.p["voiceName"],
-                                             scene.get("musicMood"), guide or None)
+                                             scene.get("musicMood"), guide or None, self.paperwing)
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
@@ -447,7 +450,7 @@ class Studio:
         self.update_scene(scene["id"], {
             "narrationAudio": rel, "narrationDurationSec": duration, "recordedNarrationText": scene["narrationText"],
             "recordedPronunciationGuide": guide, "oneTakeTrackId": None, "oneTakeStartSec": None, "oneTakeEndSec": None,
-            "durationSec": max(3, min(15, math.ceil(duration + 0.9))), "narrationStatus": "ready", "narrationError": None})
+            "durationSec": max(3, min(15, math.ceil(duration + shot_padding(self.paperwing)))), "narrationStatus": "ready", "narrationError": None})
         self.log(f"  voice {scene['index']:>2} {duration:5.1f}s  {scene['title']}")
 
     def stage1_auto_split(self, scene: dict, measured: float, depth: int = 0):
@@ -482,7 +485,8 @@ class Studio:
         res = P.generate_one_take_story_narration(self.ai, [
             {"id": s["id"], "title": s["title"], "narrationText": s["narrationText"], "musicMood": s.get("musicMood"),
              "pronunciationNotes": s.get("pronunciationNotes")} for s in active],
-            p["language"], p["voiceName"], (p.get("pronunciationGuide") or "").strip() or None)
+            p["language"], p["voiceName"], (p.get("pronunciationGuide") or "").strip() or None,
+            paperwing=self.paperwing)
         if not isinstance(res.get("segments"), list) or not res["segments"]:
             raise GeminiError("One-Take narration session returned no voiceover segments. Please try again.")
         measured = {}
@@ -510,7 +514,7 @@ class Studio:
             s.update({"narrationAudio": self.media(item["audioDataUrl"], self.audio_name(f"voice-{s['id']}")),
                       "narrationDurationSec": item["durationSec"], "recordedNarrationText": s["narrationText"],
                       "recordedPronunciationGuide": self._guide(s),
-                      "durationSec": max(3, min(15, math.ceil(item["durationSec"] + 0.9))),
+                      "durationSec": max(3, min(15, math.ceil(item["durationSec"] + shot_padding(self.paperwing)))),
                       "narrationStatus": "ready"})
             s.pop("narrationError", None)
             for k, v in (("oneTakeTrackId", item.get("masterTrackId") if item["hasMaster"] else None),
@@ -575,7 +579,7 @@ class Studio:
         for sub in subs:
             guide = self._guide(sub)
             res = P.generate_scene_narration(self.ai, sub["narrationText"], p["language"], p["voiceName"],
-                                             sub.get("musicMood"), guide or None)
+                                             sub.get("musicMood"), guide or None, self.paperwing)
             d = measure_audio_duration(res["audioDataUrl"])
             self.update_scene(sub["id"], {
                 "narrationAudio": self.media(res["audioDataUrl"], self.audio_name(f"voice-{sub['id']}")),
@@ -657,7 +661,7 @@ class Studio:
         p = self.p
         animatable = [s for s in p["scenes"] if s.get("keyframeImage")]
         targets = animatable if fresh else [s for s in animatable if not is_scene_video_fresh(s)]
-        est = sum(compute_target_video_duration_sec(s, "auto", p["language"]) for s in targets)
+        est = sum(compute_target_video_duration_sec(s, "auto", p["language"], self.paperwing) for s in targets)
         self.log(f"[stage 4] AI clips: {len(targets)} to render, about {est}s of video (~${est * 0.0695:.2f})"
                  + ("" if animatable else "; no keyframes available to animate"))
         chars = copy.deepcopy(self.characters())
@@ -753,14 +757,14 @@ class Studio:
         def ask(sid):
             scene = self.scene(sid)
             if scene is not None and wants_clip(scene, fresh):
-                asked.append(compute_target_video_duration_sec(scene, "auto", p["language"]))
+                asked.append(compute_target_video_duration_sec(scene, "auto", p["language"], self.paperwing))
                 steps.submit(clip, sid)
 
         try:
             with steps.holding(keyframes):  # the keyframe chain takes one of the `parallel` places throughout
                 if videos:
                     ready = [s for s in p["scenes"] if s["id"] not in drawing and wants_clip(s, fresh)]
-                    est = sum(compute_target_video_duration_sec(s, "auto", p["language"]) for s in ready)
+                    est = sum(compute_target_video_duration_sec(s, "auto", p["language"], self.paperwing) for s in ready)
                     if drawing:  # how many of those get a clip is known only as each keyframe lands
                         self.log(f"[stage 4] AI clips: {len(ready)} to render now (about {est}s of video), then each "
                                  f"beat drawn below as soon as its keyframe is; up to {parallel} paid steps at once")
@@ -952,13 +956,15 @@ class Studio:
                                                 scene["backgroundTone"], p["styleProfile"], p["imageQuality"],
                                                 use_cast_mode=True, character_references=refs or [],
                                                 previous_keyframe_image=self.path(prev),
-                                                reference_mode="full" if tagged else "style-only")
+                                                reference_mode="full" if tagged else "style-only",
+                                                paperwing=self.paperwing)
             else:
                 mode = scene.get("referenceMode") if scene.get("referenceMode") in ("full", "style-only") else "auto"
                 res = P.generate_scene_keyframe(self.ai, p["title"], scene["title"], scene["visualPrompt"],
                                                 scene["backgroundTone"], p["styleProfile"], p["imageQuality"],
                                                 reference_sheet_image=None if mode == "style-only" else self.path(legacy_ref),
-                                                previous_keyframe_image=self.path(prev), reference_mode=mode)
+                                                previous_keyframe_image=self.path(prev), reference_mode=mode,
+                                                paperwing=self.paperwing)
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
@@ -1058,7 +1064,8 @@ class Studio:
         mode = duration_mode or p.get("videoClipDuration") or "auto"
         target = compute_target_video_duration_sec({"durationSec": scene.get("durationSec"),
                                                     "narrationDurationSec": measured_voice,
-                                                    "narrationText": scene["narrationText"]}, mode, p["language"])
+                                                    "narrationText": scene["narrationText"]}, mode, p["language"],
+                                                   self.paperwing)
         tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
         refs = self._refs(tagged, characters if characters is not None else self.characters())
         if not self.clips["sheets"]:  # "no-sheets": the characters' descriptions go, their sheets do not
@@ -1093,7 +1100,7 @@ class Studio:
         self.update_scene(scene["id"], {"narrationStatus": "generating", "narrationError": None})
         try:
             res = P.generate_scene_narration(self.ai, scene["narrationText"], self.p["language"], self.p["voiceName"],
-                                             scene.get("musicMood"), guide or None)
+                                             scene.get("musicMood"), guide or None, self.paperwing)
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
@@ -1137,7 +1144,7 @@ class Studio:
             voice_sec = None
             try:
                 res = P.generate_scene_narration(self.ai, sub["narrationText"], self.p["language"], self.p["voiceName"],
-                                                 sub.get("musicMood"), guide or None)
+                                                 sub.get("musicMood"), guide or None, self.paperwing)
                 voice_sec = measure_audio_duration(res["audioDataUrl"])
                 self.update_scene(sub["id"], {
                     "narrationAudio": self.media(res["audioDataUrl"], self.audio_name(f"voice-{sub['id']}")),
@@ -1192,7 +1199,8 @@ class Studio:
         """StageMotionAudio.handleBatchVideos ("Render all AI clips"): every beat without a clip."""
         lookup = [dict(s) for s in self.p["scenes"]]
         targets = [s for s in lookup if not s.get("videoClipUrl")]
-        est = sum(compute_target_video_duration_sec(s, self.p.get("videoClipDuration") or "auto", self.p["language"])
+        est = sum(compute_target_video_duration_sec(s, self.p.get("videoClipDuration") or "auto", self.p["language"],
+                                                    self.paperwing)
                   for s in targets)
         self.log(f"[stage 4] AI clips: {len(targets)} to render, about {est}s of video (~${est * 0.0695:.2f})")
         for s in targets:
@@ -1262,7 +1270,8 @@ class Studio:
         res = P.generate_one_take_story_narration(self.ai, [
             {"id": s["id"], "title": s["title"], "narrationText": s.get("narrationText") or "",
              "musicMood": s.get("musicMood"), "pronunciationNotes": s.get("pronunciationNotes")} for s in p["scenes"]],
-            loc, p.get("voiceName") or "Kore", (p.get("pronunciationGuide") or "").strip() or None)
+            loc, p.get("voiceName") or "Kore", (p.get("pronunciationGuide") or "").strip() or None,
+            paperwing=self.paperwing)
         segs = res.get("segments") or []
         by_id = {seg["sceneId"]: seg for seg in segs}
         durs = {}

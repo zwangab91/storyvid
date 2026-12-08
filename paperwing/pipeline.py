@@ -1,6 +1,8 @@
 """Port of Paperwing Studio's server/geminiPipeline.ts (zwangab91/paperwing-studio @ 32bc637).
 
-Same models, same prompts, same request shapes, same post-processing. Function names follow the TypeScript in
+Same models, same prompts, same request shapes, same post-processing. The functions that changed upstream between
+Nov 30 (b6556b2, the code AI Studio's Kuafu was made with) and 32bc637 also keep their b6556b2 form, chosen with
+`paperwing="b6556b2"` (a manifest's "paperwing"; ARCHITECTURE.md, Deviations); the default is 32bc637. Function names follow the TypeScript in
 snake_case; inputs and outputs keep the TypeScript's camelCase keys so a project.json reads like Paperwing's
 StoryProject. Images and audio travel as data URLs, as on Paperwing's server; file paths are also accepted wherever
 Paperwing accepts an image.
@@ -16,6 +18,10 @@ import struct
 from decimal import Decimal, ROUND_HALF_UP
 
 from .genai import Client, GeminiError, StopRun, b64, inline_parts, output_video, response_text
+
+PAPERWING = "32bc637"  # the Paperwing commit this port follows
+NOV30 = "b6556b2"  # Paperwing on Nov 30, as AI Studio's Kuafu was made: older storyboard, narration and clip length
+PAPERWING_VERSIONS = (PAPERWING, NOV30)
 
 # --------------------------------------------------------------------------- JavaScript number helpers
 
@@ -183,32 +189,40 @@ def data_url_bytes(url: str) -> tuple[bytes, str]:
 STORYBOARD_MODEL = "gemini-4-hydrogen"
 
 
+def _ground_story(ai: Client, title: str, native_title: str, source_text: str) -> tuple[str, list[dict]]:
+    """The storyboard's search-grounding call (the same in b6556b2 and 32bc637): the fact sheet and its sources."""
+    research = _api(ai, lambda v: ai.generate_content(
+        STORYBOARD_MODEL,
+        f'Verify the canonical source text, physical character descriptions, colors, species, and plot details for '
+        f'the story "{title}" ({native_title}).\nUser draft manuscript:\n{source_text}\n\nSummarize exact canonical '
+        f'facts (including original classical quotes if it is a myth or folktale, exact character appearance details '
+        f'such as colors/anatomy/clothing, and any inaccuracies in the draft that should be corrected). Keep the fact '
+        f'sheet concise and factual.',
+        {"tools": [{"googleSearch": {}}]}, v, "storyboard: search grounding"), "grounding")
+    sources: list[dict] = []
+    chunks = (((research.get("candidates") or [{}])[0].get("groundingMetadata") or {}).get("groundingChunks") or [])
+    seen = set()
+    for ch in chunks:
+        web = ch.get("web") or {}
+        uri, t = web.get("uri"), web.get("title")
+        if uri and uri not in seen:
+            seen.add(uri)
+            sources.append({"title": t or uri, "uri": uri})
+    return response_text(research).strip(), sources
+
+
 def generate_storyboard(ai: Client, title: str, native_title: str, language: str, source_text: str,
                         use_search_grounding: bool = False, preserve_locked_cast: bool = False,
-                        locked_characters: list[dict] | None = None) -> dict:
+                        locked_characters: list[dict] | None = None, paperwing: str = PAPERWING) -> dict:
+    if paperwing == NOV30:  # b6556b2 had no locked cast
+        return _generate_storyboard_b6556b2(ai, title, native_title, language, source_text, use_search_grounding)
     verified_facts = ""
     grounding_sources: list[dict] = []
     locked = ([c for c in locked_characters if c and c.get("id") and c.get("name")]
               if preserve_locked_cast and isinstance(locked_characters, list) else [])
 
     if use_search_grounding:
-        research = _api(ai, lambda v: ai.generate_content(
-            STORYBOARD_MODEL,
-            f'Verify the canonical source text, physical character descriptions, colors, species, and plot details for '
-            f'the story "{title}" ({native_title}).\nUser draft manuscript:\n{source_text}\n\nSummarize exact canonical '
-            f'facts (including original classical quotes if it is a myth or folktale, exact character appearance details '
-            f'such as colors/anatomy/clothing, and any inaccuracies in the draft that should be corrected). Keep the fact '
-            f'sheet concise and factual.',
-            {"tools": [{"googleSearch": {}}]}, v, "storyboard: search grounding"), "grounding")
-        verified_facts = response_text(research).strip()
-        chunks = (((research.get("candidates") or [{}])[0].get("groundingMetadata") or {}).get("groundingChunks") or [])
-        seen = set()
-        for ch in chunks:
-            web = ch.get("web") or {}
-            uri, t = web.get("uri"), web.get("title")
-            if uri and uri not in seen:
-                seen.add(uri)
-                grounding_sources.append({"title": t or uri, "uri": uri})
+        verified_facts, grounding_sources = _ground_story(ai, title, native_title, source_text)
 
     locked_section = "\n".join(
         ["", "LOCKED RECURRING CHARACTER CAST (MUST PRESERVE EXACT IDs & VISUAL IDENTITIES):"]
@@ -345,6 +359,159 @@ Break the provided story into 5 to 8 cohesive visual beats (or more beats if the
             "musicPrompt": str(parsed.get("musicPrompt") or ""), "musicCuePrompts": parsed.get("musicCuePrompts"),
             "palette": parsed["palette"] if isinstance(parsed.get("palette"), list) else [],
             "characters": parsed_characters, "scenes": normalized, "groundingNotes": verified_facts,
+            "groundingSources": grounding_sources, "promptBeforeGrounding": prompt_before,
+            "promptAfterGrounding": prompt_after}
+
+
+def _generate_storyboard_b6556b2(ai: Client, title: str, native_title: str, language: str, source_text: str,
+                                 use_search_grounding: bool = False) -> dict:
+    """generateStoryboard as it was at b6556b2 (Nov 30): "as many beats as needed", 6–11 s narration, schema
+    descriptions, no locked cast, the model's own durationSec, longer beats split in parts of ~10 s, and the raw
+    response spread into the result. The search-grounding call is the same as 32bc637's."""
+    verified_facts = ""
+    grounding_sources: list[dict] = []
+    if use_search_grounding:
+        verified_facts, grounding_sources = _ground_story(ai, title, native_title, source_text)
+
+    lang_name = "Simplified Mandarin Chinese" if language == "zh" else "English"
+    other_lang = "English" if language == "zh" else "Simplified Chinese"
+    system_instruction = f"""You are a master children's picture-book director adapting stories into animated 2D paper-collage films in the exact artistic spirit of Eric Carle's "The Very Hungry Caterpillar" (Illuminated Films adaptation).
+Break the provided story into as many poetic, visually distinct beats as needed so that EVERY single beat fits comfortably inside one continuous 6–11 second animated shot (strictly under the 15s single-shot limit).
+- CRITICAL SHOT-PACING RULE: Each beat becomes one animated shot. Keep each scene's narrationText crisp and lyrical so it reads aloud in 6–11 seconds (roughly 12–24 English words or 18–36 Chinese characters per beat — NEVER long multi-sentence paragraphs). Place scene cuts right at major story reveals, transformations, or location shifts so visual cuts sync naturally with the narration. Always give the final beat a warm, resonant picture-book closing cadence rather than ending abruptly mid-action.
+- CRITICAL CHARACTER CAST & IDENTITY LOCK: Extract EVERY distinct recurring character OR distinct transformation form into the structured "characters" array as its own entry with a short kebab-case id (for example, create separate entries for distinct cast members as well as separate entries for pre-transformation and post-transformation forms). In each character's "description" (and combined in characterBible), explicitly lock IMMUTABLE visual anchors relevant to that subject: exact species/anatomy and build, apparent age, facial features, hair/headwear or surface markings/patterns, exact color palette, attire/garment cut, and recurring signature props. Across EVERY scene's visualPrompt where a character appears (regardless of lighting, weather, or camera angle), explicitly repeat their defining visual anchors so their silhouette, markings, colors, and attire never drift between scenes.
+- CRITICAL PER-SCENE CHARACTER TAGGING ("characterIds"): On EVERY scene, set "characterIds" to the EXACT list of IDs from the "characters" array that visibly appear in that scene's visualPrompt. Use [] (empty array) for pure landscape, environment, or object-only scenes where none of the cast characters visibly appear. NEVER tag a post-transformation form in a pre-transformation scene or vice versa!
+- CRITICAL BACKDROP & LIGHTING CONTINUITY: Consecutive beats happening in the same sequence or time of day MUST share the same backgroundTone and cohesive sky/palette lighting. Never abruptly cut from a saturated painted dusk or night backdrop to a stark blank white studio backdrop on consecutive beats unless the story genuinely shifts time or setting.
+- CRITICAL KEYFRAME-TO-MOTION START-STATE LOCK: Each scene's visualPrompt becomes Frame 0—the exact opening still illustration that AI animation begins from. Therefore, visualPrompt MUST strictly depict the exact START pose and world state of motionPrompt—NEVER the Middle or End outcome! For example, if motionPrompt describes a subject starting in one pose/location, performing an action in the middle, and ending in a new state or transformation, visualPrompt MUST depict the exact opening pose and un-transformed starting state.
+- CRITICAL EXPRESSIVE MOTION CHOREOGRAPHY: Write each scene's motionPrompt in vivid, concrete ENGLISH describing a real Start -> Middle -> End articulated 2D physical action (expressive body posture, jointed limb or appendage movement, head turns, facial expressions, and moving environmental paper layers appropriate to the scene) matching what narrationText describes. NEVER write vague passive descriptions like "gentle cutout motion" or "camera slowly pans".
+- CRITICAL EMOTIONAL ACT SCORING: Assign every scene a musicMood matching its dramatic emotion:
+  * "heroic-warm" — curious openings, wonder, lively journey, determined action
+  * "somber-tense" — danger, hardship, exhaustion, sorrow, quiet sacrifice, suspense
+  * "joyful-finale" — blooming transformation, peaceful reunion, radiant resolution
+  Also craft musicCuePrompts with 3 cohesive instrumental Lyria prompts sharing the same core storybook acoustic ensemble suited to the story's cultural setting and tone, tailored to each mood so the score shifts emotionally with the story.
+- Keep narrationText warm, rhythmic, and read-aloud friendly in the story's native language ({lang_name})—this single script is used for both voiceover narration and native on-screen captions.
+- Provide translationText as the natural {other_lang} translation of narrationText for bilingual subtitles.
+- Write visualPrompt in vivid, concrete ENGLISH describing full-bleed edge-to-edge 16:9 cut-paper shapes, hand-painted acrylic tissue-paper textures, scissor-cut edges, and composition (never mention picture-frame borders or margins).
+- Keep styleNotes focused ONLY on paper textures, backdrops, lighting, and landscape motifs (do not repeat character anatomy in styleNotes).
+- If a Verified Canonical Fact Sheet is provided below, strictly honor its exact physical descriptions (species, anatomy, silhouette, color markings, attire, key props) across narrationText, translationText, characters, characterBible, palette, and every visualPrompt—correcting any contradictions in the draft.
+- Set referenceMode to "full" whenever characterIds is non-empty, and "style-only" whenever characterIds is empty ([]).
+- Suggest 5 cohesive painted tissue-paper color swatches and a gentle 30-second acoustic storybook chamber music prompt (instrumental only, no vocals)."""
+
+    # [...].join('\n'), no filter: the empty line stays
+    prompt_before = "\n".join([f"Story Title: {title} ({native_title})",
+                               f"Native Language: {'Chinese (Mandarin)' if language == 'zh' else 'English'}",
+                               "", "Source Story:", source_text])
+    prompt_after = ("\n".join([prompt_before, "", "Verified Canonical Fact Sheet (from Google Search):", verified_facts])
+                    if verified_facts else prompt_before)
+
+    S, A, O, I = "STRING", "ARRAY", "OBJECT", "INTEGER"
+    schema = {
+        "type": O,
+        "properties": {
+            "characters": {
+                "type": A,
+                "description": "List of distinct recurring characters or distinct transformation forms so each receives "
+                               "its own dedicated cut-paper reference sheet.",
+                "items": {"type": O, "properties": {
+                    "id": {"type": S, "description": 'Short lowercase kebab-case identifier (e.g., "protagonist", '
+                                                     '"companion", "transformed-form").'},
+                    "name": {"type": S, "description": "Concise display name for this character or form."},
+                    "role": {"type": S, "description": 'Brief story role (e.g., "Main protagonist", "Supporting '
+                                                       'character", "Transformed form").'},
+                    "description": {"type": S, "description": "Detailed immutable cut-paper construction guide for THIS "
+                                    "character alone (exact species/anatomy, proportions, apparent age, facial features, "
+                                    "color markings, hair/surface features, attire, and signature props)."},
+                }, "required": ["id", "name", "role", "description"]},
+            },
+            "characterBible": {"type": S, "description": "Combined Eric Carle cut-paper character construction guide "
+                                                         "summarizing all recurring characters."},
+            "styleNotes": {"type": S, "description": "Concise art-direction notes for paper backdrops, lighting, and "
+                                                     "signature visual motifs."},
+            "musicPrompt": {"type": S, "description": "Instrumental 30-second gentle acoustic storybook chamber music "
+                                                      "prompt for Lyria (no vocals)."},
+            "musicCuePrompts": {
+                "type": O,
+                "description": "Three cohesive instrumental Lyria prompts sharing the same core storybook acoustic "
+                               "ensemble for warm/adventurous beats, somber/tense beats, and joyful/uplifting finale beats.",
+                "properties": {"heroicWarm": {"type": S}, "somberTense": {"type": S}, "joyfulFinale": {"type": S}},
+                "required": ["heroicWarm", "somberTense", "joyfulFinale"],
+            },
+            "palette": {"type": A, "items": {"type": O, "properties": {
+                "name": {"type": S}, "hex": {"type": S}, "usage": {"type": S}}, "required": ["name", "hex", "usage"]}},
+            "scenes": {"type": A, "items": {"type": O, "properties": {
+                "title": {"type": S},
+                "narrationText": {"type": S},
+                "translationText": {"type": S, "description": (
+                    "Natural English translation of narrationText for bilingual subtitles." if language == "zh" else
+                    "Natural Simplified Chinese translation of narrationText for bilingual subtitles.")},
+                "visualPrompt": {"type": S},
+                "motionPrompt": {"type": S},
+                "backgroundTone": {"type": S, "description": "One of: daylight-paper, moonlit-indigo, warm-dusk"},
+                "musicMood": {"type": S, "description": "One of: heroic-warm, somber-tense, joyful-finale"},
+                "characterIds": {"type": A, "description": "Exact list of ids from the top-level \"characters\" array "
+                                 "that visibly appear in this scene’s visualPrompt. Use [] for scenery/object-only beats.",
+                                 "items": {"type": S}},
+                "referenceMode": {"type": S, "description": 'Use "full" when characterIds is non-empty, or "style-only" '
+                                                            'when characterIds is empty ([]).'},
+                "durationSec": {"type": I},
+            }, "required": ["title", "narrationText", "translationText", "visualPrompt", "motionPrompt",
+                            "backgroundTone", "musicMood", "characterIds", "referenceMode", "durationSec"]}},
+        },
+        "required": ["characters", "characterBible", "styleNotes", "musicPrompt", "musicCuePrompts", "palette", "scenes"],
+    }
+
+    response = _api(ai, lambda v: ai.generate_content(
+        STORYBOARD_MODEL, prompt_after,
+        {"systemInstruction": system_instruction, "responseMimeType": "application/json", "responseSchema": schema},
+        v, "storyboard"), "storyboard")
+    raw = response_text(response).strip()
+    if not raw:
+        raise GeminiError("Story director returned an empty response.")
+    parsed = json.loads(raw)
+
+    parsed_characters = []
+    if isinstance(parsed.get("characters"), list):
+        for idx, c in enumerate(x for x in parsed["characters"] if isinstance(x, dict)):
+            raw_id = kebab(c.get("id") or c.get("name") or f"character-{idx + 1}")
+            parsed_characters.append({
+                "id": raw_id or f"character-{idx + 1}",
+                "name": str(c.get("name") or f"Character {idx + 1}").strip(),
+                "role": str(c.get("role") or "Story character").strip(),
+                "description": str(c.get("description") or "").strip(),
+            })
+    valid_ids = {c["id"] for c in parsed_characters}
+
+    raw_scenes = []  # the model's durationSec is kept as it is
+    for scene in parsed.get("scenes") if isinstance(parsed.get("scenes"), list) else []:
+        ids = scene.get("characterIds")
+        clean = list(dict.fromkeys(k for k in (kebab(x) for x in ids) if k in valid_ids)) if isinstance(ids, list) else []
+        raw_scenes.append({**scene, "characterIds": clean, "referenceMode": "full" if clean else "style-only"})
+
+    normalized = []
+    for scene in raw_scenes:
+        est = estimate_speech_seconds_server(scene.get("narrationText") or "", language)
+        if est > 13.8:
+            try:
+                parts = max(2, min(5, math.ceil(est / 10)))
+                split = split_story_beat(ai, story_title=title, language=language,
+                                         character_bible=str(parsed.get("characterBible") or ""),
+                                         characters=parsed_characters, target_parts=parts, scene={
+                        "title": scene.get("title"), "narrationText": scene.get("narrationText"),
+                        "translationText": scene.get("translationText") or "",
+                        "visualPrompt": scene.get("visualPrompt"), "motionPrompt": scene.get("motionPrompt"),
+                        "backgroundTone": scene.get("backgroundTone") if scene.get("backgroundTone") in (
+                            "moonlit-indigo", "warm-dusk") else "daylight-paper",
+                        "musicMood": scene.get("musicMood") if scene.get("musicMood") in (
+                            "somber-tense", "joyful-finale") else "heroic-warm",
+                        "characterIds": scene.get("characterIds")})
+                normalized.extend(split["beats"])  # push(...split.beats): no check that it is not empty
+                continue
+            except StopRun:
+                raise
+            except Exception:
+                pass  # keep the original scene if splitting fails
+        normalized.append(scene)
+
+    return {**parsed, "characters": parsed_characters, "scenes": normalized, "groundingNotes": verified_facts,
             "groundingSources": grounding_sources, "promptBeforeGrounding": prompt_before,
             "promptAfterGrounding": prompt_after}
 
@@ -518,7 +685,8 @@ BACKDROP_CUES = {
 def generate_scene_keyframe(ai: Client, story_title: str, scene_title: str, visual_prompt: str, background_tone: str,
                             style_profile: dict, image_quality: str, use_cast_mode: bool = False,
                             character_references: list[dict] | None = None, reference_sheet_image: str | None = None,
-                            previous_keyframe_image: str | None = None, reference_mode: str = "auto") -> dict:
+                            previous_keyframe_image: str | None = None, reference_mode: str = "auto",
+                            paperwing: str = PAPERWING) -> dict:
     model = _image_model(image_quality)
     backdrop_cue = BACKDROP_CUES.get(background_tone, BACKDROP_CUES["daylight-paper"])
     parts: list[dict] = []
@@ -550,7 +718,8 @@ def generate_scene_keyframe(ai: Client, story_title: str, scene_title: str, visu
             ref_instr = " ".join(x for x in [
                 (f"STRICT PER-CHARACTER IDENTITY LOCK: {' '.join(sheet_lines)} Every tagged subject MUST match their "
                  "dedicated reference sheet exactly: preserve their exact species/anatomy, proportions, apparent age, "
-                 "facial features, surface markings/colors, hair or headwear, attire, and signature props without "
+                 f"{'facial structure' if paperwing == NOV30 else 'facial features'}, surface markings/colors, hair or "
+                 "headwear, attire, and signature props without "
                  "drifting or inventing unmentioned features.") if sheet_lines else
                 ("STRICT PER-CHARACTER IDENTITY LOCK: Follow the exact Active Scene Cast Specifications below for every "
                  "tagged subject’s anatomy, proportions, apparent age, facial features, markings/colors, attire, and props."),
@@ -848,17 +1017,31 @@ def apply_pronunciation_guide(text: str, guide: str | None) -> dict:
     return {"spokenText": spoken, "phoneticHint": "; ".join(hints)}
 
 
+# b6556b2's storyteller (one steady storyteller timbre across the whole book so scenes never sound like vocal resets)
+NOV30_STORYTELLER_ZH = ("One steady, warm, articulate standard Mandarin Chinese children’s picture-book storyteller with "
+                        "consistent vocal timbre, natural unhurried pacing, and accurate standard tones (pay careful "
+                        "attention to polyphones and literary characters)")
+NOV30_STORYTELLER_EN = ("One steady, warm, articulate children’s picture-book storyteller in classic animated film style "
+                        "with consistent vocal timbre and natural unhurried pacing")
+NOV30_ONE_TAKE = ("Read the entire story continuously from start to finish as one unbroken, cohesive storybook performance "
+                  "with natural breathing and sentence rhythm—do not insert artificial long pauses between sentences or "
+                  "beats")
+
+
 def build_storyteller_style_cue(language: str, mood: str | None = None, is_one_take: bool = False,
-                                phonetic_hint: str = "") -> str:
+                                phonetic_hint: str = "", paperwing: str = PAPERWING) -> str:
     # ONE steady, unified warm bedtime storyteller timbre across the whole film (Illuminated Films pacing)
-    base = ("One steady, warm, articulate standard Mandarin Chinese children’s picture-book storyteller with consistent "
+    base = ((NOV30_STORYTELLER_ZH if language == "zh" else NOV30_STORYTELLER_EN) if paperwing == NOV30 else
+            "One steady, warm, articulate standard Mandarin Chinese children’s picture-book storyteller with consistent "
             "vocal timbre, a gently unhurried bedtime read-aloud cadence (relaxed, expressive, never rushed), subtle warmth "
             "on dialogue, and accurate standard tones (pay careful attention to polyphones and literary characters)"
             if language == "zh" else
             "One steady, warm, articulate children’s picture-book storyteller in classic Illuminated Films style with "
             "consistent vocal timbre, a gently unhurried bedtime read-aloud cadence (relaxed, expressive, never rushed), and "
             "subtle warmth on dialogue")
-    if is_one_take:
+    if is_one_take and paperwing == NOV30:
+        nuance = NOV30_ONE_TAKE
+    elif is_one_take:
         nuance = ("Read this chapter continuously from start to finish as one unbroken, cohesive storybook performance "
                   "with natural breathing and expressive sentence rhythm—do not insert artificial dead-air gaps between "
                   "sentences")
@@ -896,11 +1079,11 @@ def _np_int16(raw: bytes):
 
 
 def generate_scene_narration(ai: Client, text: str, language: str, voice_name: str = "Kore", mood: str | None = None,
-                             pronunciation_guide: str | None = None) -> dict:
+                             pronunciation_guide: str | None = None, paperwing: str = PAPERWING) -> dict:
     voice = voice_name if voice_name in SAFE_VOICES else "Kore"
     mood = mood if mood in ("somber-tense", "joyful-finale") else "heroic-warm"
     g = apply_pronunciation_guide(text, pronunciation_guide)
-    style = build_storyteller_style_cue(language, mood, False, g["phoneticHint"])
+    style = build_storyteller_style_cue(language, mood, False, g["phoneticHint"], paperwing)
     audio = _tts(ai, g["spokenText"], style, voice, "narration (pickup)")
     if not audio:
         raise GeminiError("Text-to-speech model did not return audio data.")
@@ -1034,7 +1217,8 @@ def _wav_url(raw: bytes) -> str:
 
 
 def generate_one_take_story_narration(ai: Client, scenes: list[dict], language: str, voice_name: str = "Kore",
-                                      pronunciation_guide: str | None = None, stamp: int | None = None) -> dict:
+                                      pronunciation_guide: str | None = None, stamp: int | None = None,
+                                      paperwing: str = PAPERWING) -> dict:
     import time as _time
     voice = voice_name if voice_name in SAFE_VOICES else "Kore"
     active = [s for s in scenes if s.get("narrationText") and s["narrationText"].strip()]
@@ -1042,14 +1226,16 @@ def generate_one_take_story_narration(ai: Client, scenes: list[dict], language: 
         raise GeminiError("At least one scene with narration text is required.")
 
     # chapters of <= 55 s estimated speech and <= 6 scenes, so each One-Take read stays natural and crisp
+    # (b6556b2: <= ~65 s, with 1.0 s between beats)
+    limit, gap = (65, 1.0) if paperwing == NOV30 else (55, 0.8)
     chapters, cur, est_sum = [], [], 0.0
     for s in active:
         est = estimate_speech_seconds_server(s["narrationText"], language)
-        if cur and (est_sum + est > 55 or len(cur) >= 6):
+        if cur and (est_sum + est > limit or len(cur) >= 6):
             chapters.append(cur)
             cur, est_sum = [], 0.0
         cur.append(s)
-        est_sum += est + 0.8
+        est_sum += est + gap
     if cur:
         chapters.append(cur)
 
@@ -1060,7 +1246,8 @@ def generate_one_take_story_narration(ai: Client, scenes: list[dict], language: 
         return "\n".join(x for x in [pronunciation_guide or "", s.get("pronunciationNotes") or ""] if x)
 
     def pickup(s, source="pickup-fallback"):
-        fb = generate_scene_narration(ai, s["narrationText"].strip(), language, voice, s.get("musicMood"), guide_for(s))
+        fb = generate_scene_narration(ai, s["narrationText"].strip(), language, voice, s.get("musicMood"), guide_for(s),
+                                      paperwing)
         pcm = parse_wav_pcm16(data_url_bytes(fb["audioDataUrl"])[0])
         return {"sceneId": s["id"], "audioDataUrl": fb["audioDataUrl"],
                 "durationSec": js_round(pcm["durationSec"] * 100) / 100, "source": source}
@@ -1077,7 +1264,7 @@ def generate_one_take_story_narration(ai: Client, scenes: list[dict], language: 
             continue
 
         script = ("\n" if language == "zh" else " ").join(p["spokenText"] for p in prepared)
-        style = build_storyteller_style_cue(language, None, True, phonetic)
+        style = build_storyteller_style_cue(language, None, True, phonetic, paperwing)
         try:
             chapter_b64 = _tts(ai, script, style, voice, f"one-take chapter {ci + 1}")
         except StopRun:

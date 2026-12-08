@@ -79,8 +79,11 @@ Since 2026-11-30 the films are made with a Python port of Paperwing Studio
 ([zwangab91/paperwing-studio](https://github.com/zwangab91/paperwing-studio), port pinned at `32bc637`). It sends
 Gemini exactly the requests Paperwing's own server sends: `paperwing/parity/compare.py` runs Paperwing's TypeScript
 server functions (with the real `@google/genai` SDK) and the port side by side on the same inputs and canned replies,
-and all 14 request types match byte for byte (URL, JSON body, key headers), as do the beat timings the storyboard
-returns.
+and all 15 request cases match byte for byte (URL, JSON body, key headers), as do the beat timings the storyboard
+returns. The port can also send the requests of Paperwing as it was on Nov 30 (`b6556b2`, the code AI Studio's own
+Kuafu was made with): a manifest's `"paperwing": "b6556b2"`, in the deviations below; `compare.py --version b6556b2`
+checks that against a `b6556b2` checkout, case by case (its 15 cases, with a Chinese storyboard in place of the locked
+cast, which `b6556b2` did not have).
 
 ```text
  pilot storyboard ──or── manuscript ─► [Director: gemini-4-hydrogen, with Google Search grounding]
@@ -231,6 +234,21 @@ The differences are:
   Clip length, keyframes and everything else are Paperwing's. Only clips the run makes change, so give `retake` to
   try them on clips already made. A run with it unset is Paperwing's, and the parity check still compares that
   request.
+- `"paperwing": "b6556b2"` (a manifest key; absent by default, which is `32bc637`): the requests of Paperwing on
+  Nov 30, the code AI Studio's own Kuafu (Nov 30) was made with, so our films and AI Studio's can be compared on the
+  same requests. Between `b6556b2` and `32bc637` (Dec 2) Paperwing changed only these request-making steps, and with
+  this key the port sends their `b6556b2` form (`pipeline.NOV30`, `Studio.paperwing`):
+  the Director (`pipeline._generate_storyboard_b6556b2`: "as many beats as needed" of 6–11 s narration, cuts at
+  reveals, a "for example" in the start-state lock, the fact sheet applied to narration and palette too, the
+  `referenceMode` rule, descriptions on the schema's fields; the model's own `durationSec` kept, a beat over 13.8 s
+  split into parts of about 10 s, and no locked cast); the narration style (`NOV30_STORYTELLER_*`: "natural unhurried
+  pacing" for "a gently unhurried bedtime read-aloud cadence", and a one-take that reads "the entire story" without
+  "artificial long pauses"); one-take chapters of up to ~65 s with 1.0 s between beats (not ~55 s and 0.8 s); "facial
+  structure" for "facial features" in the keyframe's identity lock; and each clip `ceil(voice + 1.0 s)` long
+  (`measure.shot_padding`), not `+ 0.9 s`. The character sheets, clips, music, cast extraction, splitting and every
+  other request were the same on both dates. The Kuafu pilot's own bible and notes also changed, but a fresh rebuild
+  replaces them before they are sent. Use it with `"mode": "fresh-rebuild"` (`runs/pw_kuafu_nov30.json`); AI Studio
+  may also have run edits that were never pushed, and every draw differs, so a comparison is of kind, not of frames.
 - `"parallel": N` (a manifest key, 1–8; `PAPERWING_PARALLEL` overrides it, and `--parallel N` on
   `python -m paperwing run` and `python -m paperwing make` overrides both; absent, 0 or 1 by default, which is
   Paperwing's one call at a time). Paperwing starts each Gemini call when the one before has returned, so a 7–8 beat

@@ -9,7 +9,7 @@ import math
 import re
 import struct
 
-from .pipeline import data_url_bytes, js_round, parse_wav_pcm16
+from .pipeline import NOV30, PAPERWING, data_url_bytes, js_round, parse_wav_pcm16
 
 
 def estimate_speech_seconds(text: str, language: str) -> int:
@@ -21,17 +21,23 @@ def estimate_speech_seconds(text: str, language: str) -> int:
     return max(3, math.ceil(len([w for w in re.split(r"\s+", t) if w]) / 2.15 + 0.6))
 
 
-def compute_target_video_duration_sec(scene: dict, mode: str, language: str) -> int:
+def compute_target_video_duration_sec(scene: dict, mode: str, language: str, paperwing: str = PAPERWING) -> int:
     if mode and mode != "auto":
         digits = re.sub(r"[^0-9]", "", mode)
         if digits:
             return max(3, min(15, int(digits)))
     nd = scene.get("narrationDurationSec")
     if nd and nd > 0:
-        # strictly single-shot 3–15 s Omni Flash clip covering narration + dissolve tail
-        return max(3, min(15, math.ceil(nd + 0.9)))
+        # strictly single-shot 3–15 s Omni Flash clip covering narration + dissolve tail (b6556b2: + 1.0 s)
+        return max(3, min(15, math.ceil(nd + shot_padding(paperwing))))
     est = estimate_speech_seconds(scene.get("narrationText") or "", language)
-    return max(3, min(15, math.ceil(max(scene.get("durationSec") or 6, est))))
+    longest = max(scene.get("durationSec") or 6, est)
+    return max(3, min(15, longest if paperwing == NOV30 else math.ceil(longest)))
+
+
+def shot_padding(paperwing: str = PAPERWING) -> float:
+    """What a beat's clip adds to its voiceover: 0.9 s (b6556b2: 1.0 s)."""
+    return 1.0 if paperwing == NOV30 else 0.9
 
 
 def measure_audio_duration(url: str) -> float:
