@@ -780,7 +780,7 @@ class Store:
         rec = {"records": dict((base or {}).get("records") or {}), "files": dict((base or {}).get("files") or {}),
                "renders": dict((base or {}).get("renders") or {})}
         if base and base.get("area") == area and base.get("film") == film:
-            for k in ("note", "verdict"):
+            for k in ("note", "verdict", "verdictBy"):
                 if base.get(k):
                     rec[k] = base[k]
         local = local_files(root)
@@ -1088,7 +1088,7 @@ class Store:
         for name in ("spend.json", "studio.json"):
             if name in latest.get("records", {}):
                 rec["records"][name] = latest["records"][name]
-        for k in ("note", "verdict"):
+        for k in ("note", "verdict", "verdictBy"):
             if latest.get(k):
                 rec[k] = latest[k]
         ctx = run_context()

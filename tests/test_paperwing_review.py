@@ -465,3 +465,8 @@ def test_a_version_carries_its_review_and_who_gave_its_verdict(tmp_path):
                                                          "looked again")
     st.mark("experiments", "kuafu-try", "owner via GitHub Actions", verdict="pass")
     assert st.history("experiments", "kuafu-try")[-1]["verdictBy"] == "owner via GitHub Actions"
+    with open(os.path.join(folder, "notes.txt"), "w") as f:  # a run's next version keeps the verdict and who gave it
+        f.write("a later run")
+    st.push(folder, "experiments", "kuafu-try", by="t")
+    h = st.history("experiments", "kuafu-try")[-1]
+    assert (h["verdict"], h["verdictBy"]) == ("pass", "owner via GitHub Actions")
