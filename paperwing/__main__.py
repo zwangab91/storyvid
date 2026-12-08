@@ -9,6 +9,7 @@
     python -m paperwing export OUT [--webm film.webm] [--mp4 film.mp4] [--locale en]
     python -m paperwing dub  OUT --locale en [--voice Puck] [--force] [--stay] [--budget 1] [--minutes 20]
     python -m paperwing status OUT
+    python -m paperwing review OUT [--free] [--beats "3 5"] [--budget 1]
     python -m paperwing studio [--port 8765] [--host 127.0.0.1]
 
 `make` is how every film is made (the Cloud Run job, paperwing/job.py, runs it): it creates OUT from the manifest
@@ -42,6 +43,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 
@@ -166,6 +168,17 @@ def cmd_dub(a):
     _status(studio.p, ledger)
 
 
+def cmd_review(a):
+    from .review import review
+    beats = {int(b) for b in re.split(r"[\s,]+", a.beats or "") if b} or None
+    ai = None
+    if not a.free:
+        ai = Client(ledger=Ledger(os.path.join(a.out, "spend.json"), a.budget,
+                                  time.time() + a.minutes * 60 if a.minutes else None), log=_log)
+    r = review(a.out, ai, _log, free_only=a.free, beats=beats)
+    return 1 if any(b["verdict"] == "retake" for b in r["beats"]) else 0
+
+
 def cmd_studio(a):
     from .webapp.hosted import serve
     return serve(a.host, a.port)
@@ -224,6 +237,13 @@ def main(argv=None):
     d.add_argument("--retries", type=int, default=0)
     s = sub.add_parser("status")
     s.add_argument("out")
+    v = sub.add_parser("review", help="check a finished film's clips (and a Chinese film's names) and write "
+                                      "OUT/review.json; exit 1 if a beat needs a retake")
+    v.add_argument("out")
+    v.add_argument("--free", action="store_true", help="only the checks that cost nothing (no Gemini call)")
+    v.add_argument("--beats", help="only these beats, e.g. \"3 5\"")
+    v.add_argument("--budget", type=float, default=2.0, help="stop starting calls past this spend (default $2)")
+    v.add_argument("--minutes", type=float, default=30)
     w = sub.add_parser("studio", help="serve the site locally: Paperwing's screens over the films in the bucket")
     w.add_argument("--port", type=int, default=8765)
     w.add_argument("--host", default="127.0.0.1")
@@ -231,7 +251,7 @@ def main(argv=None):
     if a.cmd == "new" and not a.pilot and not (a.title and a.source):
         ap.error("new needs --pilot, or --title and --source")
     return {"make": cmd_make, "new": cmd_new, "run": cmd_run, "export": cmd_export, "dub": cmd_dub, "status": cmd_status,
-            "studio": cmd_studio}[a.cmd](a)
+            "review": cmd_review, "studio": cmd_studio}[a.cmd](a)
 
 
 if __name__ == "__main__":

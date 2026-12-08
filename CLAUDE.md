@@ -20,6 +20,7 @@ pip install -r requirements.txt                 # plus ffmpeg on PATH
 python -m pytest -q tests/                       # all offline; test_paperwing.py uses tests/paperwing_fake.py
 python -m paperwing make paperwing/runs/pw_tortoise_r3.json --out /tmp/x --dry-run   # plan + cost estimate, no calls
 python -m paperwing status <project dir>         # beats, voices, sheets, keyframes, clips, cues, errors
+python -m paperwing review <project dir> --free  # the automatic review's free frame checks (paperwing/review.py)
 PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir> --webm film.webm --mp4 film.mp4
 python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
 python paperwing/parity/compare.py --paperwing <b6556b2 worktree> --project <...> --version b6556b2   # Nov 30 mode
@@ -55,8 +56,12 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
   -f experiment=<id> -f retake=8 -f dry_run=false   # make beat 8's clip again (drifted off-model), one paid clip
                                                  #   add -f clips="no-sheets settle" to ask without the sheets and
                                                  #   to settle (a deviation; ARCHITECTURE.md, Deviations)
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
+  -f experiment=<id> -f review=only -f dry_run=false   # the automatic review of what <id> holds (~$0.07 a clip)
+                                                 #   review=on: after a run; review=free: frame checks only, $0
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # deploy only
-gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..."   # record a verdict
+gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..." -f marked_by=claude
+                                                 # record a verdict: always marked_by=claude for Claude's own
 gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=pw_<name>   # only when the owner says so
 ```
 
@@ -100,7 +105,9 @@ marked failed after saving everything: export locally with the command above.
   `-f from=new:films/<id>`: from scratch, but still drawn as a branch of that film (plain `from=new` shows nowhere). Promotion replaces the film with one experiment (no merge), so to combine two
   directions, run a new experiment from the better one with the other's change. A run makes one version, at its end. Unsaved changes on the site (the film's draft, shown by
   `store history`) are not in any version, so no run sees them: if a film has one, tell the owner before iterating.
-  Record a verdict (`-f task=mark` above, or `store mark`; the versions page shows it). Promote one into `films/` only when
+  Record a verdict (`-f task=mark` above with `-f marked_by=claude`, or `store mark`; the versions page shows it and
+  who gave it: never record one as if it were the owner's). The automatic review (`review` input) is a separate
+  "Automatic check" line, not a verdict. Promote one into `films/` only when
   the owner says so ("promote it if it passes" counts). Never delete anything from the bucket.
 - **Stories must be free to use.** Public-domain tales only (Aesop, Grimm, Andersen, Perrault, Kipling's *Just So
   Stories*, Chinese myths), from translations published before 1931 or retold in our own words. No modern characters
@@ -120,7 +127,8 @@ marked failed after saving everything: export locally with the command above.
   only three beats). Paperwing's current films come from a fresh rebuild (the Director re-run on the manuscript with
   search grounding); use the `*_r3` manifests, which do that, to match them.
 - Omni sometimes ignores the keyframe as frame 0 and drifts off-model late in long multi-character clips. Inspect
-  every clip (keyframe vs frames at 0/35/65/97 %) before calling a film done; retake one that drifted (`retake`).
+  every clip (keyframe vs frames at 0/35/65/97 %; `python -m paperwing review <dir> --free` flags sheet frames, cuts
+  and wrong openings first) before calling a film done; retake one that drifted (`retake`).
   The usual drift is the character sheet pasted into the clip (a frontal bust as a second head, a second copy of a
   character, a pose from the sheet): Paperwing sends the sheets to Omni and asks it to keep moving for 10–13 s. The
   opt-in `clips` input (`no-sheets`, `settle`) tests both causes; AI Studio's own Kuafu shows the same drift.
@@ -147,7 +155,8 @@ marked failed after saving everything: export locally with the command above.
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 
-1. Identity safeguards, opt-in: cap clips near 8 s by splitting longer beats; after each clip, compare sampled frames
+1. Identity safeguards, opt-in (the automatic review, `paperwing/review.py`, now finds drift after a run; still to
+   come: acting on it): cap clips near 8 s by splitting longer beats; after each clip, compare sampled frames
    with the character sheets (Gemini) and re-render failures within the budget.
 2. Vertical 9:16 Shorts export of each film (60–90 s around its best moment), from the same project.
 3. Caption files (`.srt`, English and Chinese) for YouTube tracks, and an export option without burned-in captions.

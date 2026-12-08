@@ -34,6 +34,7 @@ import {
   PencilLine,
   RotateCcw,
   Save,
+  ScanEye,
   Trash2,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -65,7 +66,9 @@ interface VersionRow {
   session?: string;
   link?: string;
   verdict?: string;
+  verdictBy?: string; // who recorded the verdict: the owner's account, or "Claude, dispatched by ..."
   note?: string;
+  check?: string; // the automatic review's summary (paperwing/review.py), when the version has one for its clips
   restoredFrom?: string | number; // its content started from this older version (Continue from)
   basedOn?: string | number; // its changes were made on this version, though a newer one had been saved
   parent?: string; // where it came from: films/<id>@N (the one before) or experiments/<id>@N (a promotion)
@@ -330,6 +333,27 @@ function Chip({ icon, text, title, onClick }: { icon: 'branch' | 'merge'; text: 
       <Icon className="h-3 w-3 shrink-0" />
       <span className="truncate">{text}</span>
     </button>
+  );
+}
+
+/** Who recorded a verdict, for its badge: "Claude" for one Claude recorded, else the account's name. */
+function verdictWho(by?: string): string {
+  if (!by) return '';
+  if (/^claude\b/i.test(by)) return 'Claude';
+  return by.replace(/ via GitHub Actions$/, '');
+}
+
+/** The automatic review's summary under a version: free frame checks and, when asked for, a Gemini judge. It is not a
+ *  verdict: the owner (or Claude, marked as such) records those. */
+function CheckLine({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <p className="flex items-start gap-1.5 text-[12px] text-[#57534E]" title={`Automatic check: ${text}`}>
+      <ScanEye className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+      <span className="line-clamp-2">
+        <span className="font-medium">Automatic check:</span> {text}
+      </span>
+    </p>
   );
 }
 
@@ -789,6 +813,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                             {detail(r)}
                           </p>
                         )}
+                        <CheckLine text={r.check} />
                         <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
                           {r.beats ?? 0} scenes · {r.clips ?? 0}/{r.beats ?? 0} clips · {money(r.usd)} spent so far
                           {r.link && (
@@ -838,7 +863,13 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                           <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#57534E]">Experiment</span>
                           <h3 className="font-mono text-sm font-semibold text-[#18181B] break-all">{e.film}</h3>
                           {v ? (
-                            <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${v.cls}`}>{v.text}</span>
+                            <span
+                              className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${v.cls}`}
+                              title={e.verdictBy ? `Verdict recorded by ${e.verdictBy}` : undefined}
+                            >
+                              {v.text}
+                              {verdictWho(e.verdictBy) && <span className="font-normal"> · {verdictWho(e.verdictBy)}</span>}
+                            </span>
                           ) : (
                             <span className="text-[11px] text-[#57534E]">no verdict yet</span>
                           )}
@@ -855,6 +886,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                             </p>
                           )
                         )}
+                        <CheckLine text={e.check} />
                         <div className="flex flex-wrap items-center gap-1.5">
                           {fromChip(e.from)}
                           {(e.promotedAs || []).map((x) => (

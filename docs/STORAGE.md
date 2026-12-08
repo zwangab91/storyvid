@@ -36,7 +36,8 @@ Generated outputs live in object storage.
 
 ```text
 films/<film-id>/          official results, kept forever; the gallery shows only these
-  versions/000001.json    one record per save: project.json, spend.json, studio.json, and a map of every file
+  versions/000001.json    one record per save: project.json, spend.json, studio.json, review.json (the automatic
+                          review, when made), and a map of every file
   media/<stem>.<hash8>.<ext>   content-named files, never overwritten
 experiments/<run-id>/     pipeline iterations, laid out the same; shown on their film's versions page
 renders/films/<film-id>/        the latest rendered film (MP4/WebM), overwritten by the next render of the film; a

@@ -1,0 +1,317 @@
+"""The automatic review (paperwing/review.py): free frame checks on synthetic clips, the Gemini judge against
+tests/paperwing_fake.py, a manifest's "review" modes, and how a review reaches the store and the versions page.
+Offline: nothing here calls Gemini."""
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from paperwing_fake import FakeGemini  # noqa: E402
+from paperwing import cinema, manifest as M, review as R, store as S  # noqa: E402
+from paperwing.genai import Client, Ledger  # noqa: E402
+
+W, H, FPS = 320, 180, 24
+KUAFU = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs", "aistudio", "kuafu")
+
+
+def quiet(*a, **k):
+    pass
+
+
+# ------------------------------------------------------------------ synthetic pictures and clips
+def scene_picture(t: int, vertical: bool = False) -> np.ndarray:
+    """A painted backdrop with a disc drifting slowly across it: frame t of an ordinary shot."""
+    ramp = np.linspace(60, 200, H if vertical else W)
+    img = np.empty((H, W, 3), np.uint8)
+    img[...] = (ramp[:, None, None] if vertical else ramp[None, :, None]).astype(np.uint8)
+    img[..., 2] = 90
+    yy, xx = np.mgrid[0:H, 0:W]
+    disc = (xx - (60 + 2 * t)) ** 2 + (yy - 90) ** 2 < 30 ** 2
+    img[disc] = (230, 200, 40)
+    return img
+
+
+def sheet_picture() -> np.ndarray:
+    """A character sheet: a plain white page with a dark figure and colour swatches."""
+    img = np.full((H, W, 3), 250, np.uint8)
+    img[30:150, 40:110] = (40, 30, 30)
+    img[30:150, 140:210] = (40, 30, 30)
+    img[20:50, 250:300] = (214, 58, 42)
+    img[60:90, 250:300] = (43, 122, 75)
+    return img
+
+
+def write_png(path: str, img: np.ndarray):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-i", "-",
+                    "-frames:v", "1", path], input=img.tobytes(), check=True)
+
+
+def write_clip(path: str, frames: list[np.ndarray]):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                    "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12",
+                    "-pix_fmt", "yuv420p", path], input=b"".join(f.tobytes() for f in frames), check=True)
+
+
+def film(tmp_path, clips: dict[int, list[np.ndarray]], narration_sec: float = 3.0, language: str = "en") -> str:
+    """A finished project folder: one beat per clip, each with its keyframe (frame 0 of an ordinary shot) and a
+    character whose sheet is sheet_picture()."""
+    folder = tmp_path / "film"
+    (folder / "media").mkdir(parents=True)
+    write_png(str(folder / "media" / "sheet.png"), sheet_picture())
+    write_png(str(folder / "media" / "key.png"), scene_picture(0))
+    scenes = []
+    for i, frames in clips.items():
+        write_clip(str(folder / "media" / f"clip-{i}.mp4"), frames)
+        scenes.append({"id": f"s{i}", "index": i, "title": f"Beat {i}", "narrationText": "夸父追日。" if language == "zh"
+                       else "The giant runs.", "narrationDurationSec": narration_sec, "characterIds": ["kuafu"],
+                       "keyframeImage": "media/key.png", "videoClipUrl": f"media/clip-{i}.mp4",
+                       "videoDurationSec": len(frames) / FPS, "motionMode": "ai-video",
+                       "visualPrompt": "Kuafu runs across the plain", "motionPrompt": "He runs left to right"})
+    project = {"id": "p", "title": "Kuafu", "language": language, "scenes": scenes,
+               "characters": [{"id": "kuafu", "name": "Kuafu (夸父)", "description": "A giant with a peach-wood staff",
+                               "referenceSheetImage": "media/sheet.png"}]}
+    (folder / "project.json").write_text(json.dumps(project, ensure_ascii=False), encoding="utf-8")
+    return str(folder)
+
+
+def shot(n: int, vertical: bool = False, start: int = 0) -> list[np.ndarray]:
+    return [scene_picture(start + t, vertical) for t in range(n)]
+
+
+# ------------------------------------------------------------------ free checks
+def test_free_checks_find_a_sheet_frame_a_cut_and_a_wrong_opening(tmp_path):
+    good = shot(72)
+    sheet = shot(72)
+    sheet[30] = sheet_picture()  # one frame of the character sheet, 1.25 s in
+    cut = shot(48) + shot(24, vertical=True)  # a hard cut to another shot at 2 s
+    bust = [sheet_picture()] + shot(71, start=1)  # opens on the sheet instead of its keyframe
+    folder = film(tmp_path, {1: good, 2: sheet, 3: cut, 4: bust}, narration_sec=2.0)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    checks = {s["index"]: R.free_checks(p, s, folder) for s in p["scenes"]}
+
+    assert checks[1]["jumps"] == [] and checks[1]["opening"]["ok"]
+    (j,) = checks[2]["jumps"]
+    assert (j["kind"], j["t"]) == ("sheet", 1.25) and "Kuafu (夸父)'s character sheet" in j["what"] and j["shown"]
+    assert [x["kind"] for x in checks[3]["jumps"]] == ["cut"] and checks[3]["jumps"][0]["t"] == 2.0
+    assert checks[4]["opening"] == {"likeness": checks[4]["opening"]["likeness"], "ok": False}
+    assert checks[4]["opening"]["likeness"] < R.OPENING_MIN <= checks[1]["opening"]["likeness"]
+
+    # the film shows each clip for its narration (2 s plus Paperwing's preroll) and the dissolve into the next beat
+    vis = checks[1]["visibleSec"]
+    assert vis == pytest.approx(cinema.get_effective_scene_duration(p["scenes"][0], False) + cinema.CROSSFADE_DURATION_SEC)
+    assert checks[3]["jumps"][0]["shown"] == (2.0 < vis)
+
+    sev = {i: [(f["kind"], f["severity"]) for f in R.free_findings(c)] for i, c in checks.items()}
+    assert sev[1] == [] and sev[2] == [("sheet", "major")] and sev[3] == [("cut", "minor")]
+    assert ("keyframe", "major") in sev[4]
+
+
+def test_a_finding_the_film_never_shows_needs_no_retake(tmp_path):
+    late = shot(96)
+    late[90] = sheet_picture()  # at 3.75 s, after the film has moved on (narration 1 s)
+    folder = film(tmp_path, {1: late}, narration_sec=1.0)
+    out = R.review(folder, free_only=True, log=quiet)
+    (b,) = out["beats"]
+    (f,) = [x for x in b["findings"] if x["kind"] == "sheet"]
+    assert f["severity"] == "major" and not f["shown"] and b["verdict"] == "ok"
+    assert out["summary"] == "1/1 clips ok (free checks only)" and out["model"] is None and out["usd"] == 0
+    saved = json.load(open(os.path.join(folder, "review.json"), encoding="utf-8"))
+    assert saved["beats"][0]["clip"] == "media/clip-1.mp4" and saved["freeOnly"]
+
+
+def test_a_clip_shorter_than_its_beat_is_reported_as_held(tmp_path):
+    folder = film(tmp_path, {1: shot(24)}, narration_sec=4.0)  # a 1 s clip under 4 s of narration
+    (b,) = R.review(folder, free_only=True, log=quiet)["beats"]
+    held = [f for f in b["findings"] if "last frame is held" in f["what"]]
+    assert held and held[0]["severity"] == "minor" and b["verdict"] == "ok"
+
+
+# ------------------------------------------------------------------ the judge
+@pytest.fixture
+def fake():
+    return FakeGemini(long_first_beat=False)
+
+
+def client(fake, budget=5.0, path=None):
+    return Client(session=fake, api_key="test", ledger=Ledger(path, budget))
+
+
+def test_the_judge_sees_the_clip_its_keyframe_and_sheets_and_its_findings_decide_the_beat(tmp_path, fake):
+    folder = film(tmp_path, {1: shot(72), 2: shot(72)}, narration_sec=1.0)
+
+    def judge(body):
+        parts = body["contents"][0]["parts"]
+        last = parts[-1]["text"]
+        if "Kuafu runs" not in last:
+            raise AssertionError("no prompts in the request")
+        return {"opensOnKeyframe": True, "props": "staff: right hand 0-1.2 s, left hand 1.3-3 s", "motion": 2,
+                "summary": "the staff changes hands",
+                "issues": [{"t": 1.25, "kind": "prop", "severity": "major", "what": "the staff jumps to the left hand"},
+                           {"t": 3.6, "kind": "anatomy", "severity": "major", "what": "a melting hand"},
+                           {"t": 0.5, "kind": "bogus", "severity": "huge", "what": "x"}]}
+    fake.judge_clip = judge
+    out = R.review(folder, client(fake), log=quiet)
+
+    calls = [c for c in fake.calls if c[0] == R.REVIEW_MODEL]
+    assert len(calls) == 2  # one per clip; an English film has no narration check
+    parts = calls[0][2]["contents"][0]["parts"]
+    kinds = [next(iter(p)) for p in parts]
+    assert kinds.count("inlineData") == 3  # keyframe, sheet, clip
+    video = [p for p in parts if p.get("inlineData", {}).get("mimeType") == "video/mp4"]
+    assert video and video[0]["videoMetadata"] == {"fps": R.JUDGE_FPS}
+    assert any("must never appear" in p.get("text", "") for p in parts)
+    vis = out["beats"][0]["free"]["visibleSec"]
+    assert f"The film shows the first {vis:.1f} s of this clip." in parts[-1]["text"]
+    cfg = calls[0][2]["generationConfig"]
+    assert cfg["responseMimeType"] == "application/json" and cfg["responseSchema"] == R.CLIP_SCHEMA
+
+    b = out["beats"][0]
+    assert b["verdict"] == "retake" and b["judge"]["motion"] == 2 and "right hand" in b["judge"]["props"]
+    late = [f for f in b["findings"] if f["kind"] == "anatomy"]
+    assert late and not late[0]["shown"] and vis < 3.6  # past what the film shows
+    odd = [f for f in b["findings"] if f["what"] == "x"][0]
+    assert (odd["kind"], odd["severity"]) == ("other", "minor")
+    assert out["summary"].startswith("0/2 clips ok: b1 1.25s the staff jumps to the left hand; b2 1.25s")
+    assert out["usd"] > 0 and out["model"] == R.REVIEW_MODEL
+
+
+def test_a_chinese_film_has_its_names_read_back(tmp_path, fake):
+    folder = film(tmp_path, {1: shot(48)}, language="zh")
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    p["pronunciationGuide"] = "夸父 (Kuā Fù — 父 is fourth tone), 精卫 = jīng wèi, Hare (rhymes with air)"
+    p["scenes"][0]["narrationAudio"] = "media/voice-1.wav"
+    from paperwing_fake import speech_wav
+    with open(os.path.join(folder, "media", "voice-1.wav"), "wb") as f:
+        f.write(speech_wav("夸父追日。"))
+    with open(os.path.join(folder, "project.json"), "w", encoding="utf-8") as f:
+        json.dump(p, f, ensure_ascii=False)
+    assert R.terms_of(p) == ["夸父", "精卫"]
+
+    fake.judge_voice = lambda body: {"readings": [
+        {"beat": 1, "term": "夸父", "heard": "kuā fǔ", "expected": "kuā fù", "ok": False, "note": ""}]}
+    out = R.review(folder, client(fake), log=quiet)
+    voice = [c for c in fake.calls if "readings" in json.dumps(c[2].get("generationConfig", {}))]
+    assert len(voice) == 1
+    parts = voice[0][2]["contents"][0]["parts"]
+    assert any(p.get("inlineData", {}).get("mimeType") == "audio/wav" for p in parts)
+    assert "夸父 (Kuā Fù" in parts[-1]["text"] and "夸父、精卫" in parts[0]["text"]
+    assert out["summary"] == "1/1 clips ok: narration: 夸父 read kuā fǔ (should be kuā fù) in b1"
+    assert R.estimate_usd(p) == pytest.approx(R.CLIP_USD + R.VOICE_USD)
+
+
+def test_a_budget_stop_keeps_what_was_checked(tmp_path, fake):
+    folder = film(tmp_path, {1: shot(48), 2: shot(48)}, narration_sec=1.0)
+    out = R.review(folder, client(fake, budget=0.0), log=quiet)
+    assert out["stopped"] and all("free" in b and "error" in b["judge"] for b in out["beats"][:1])
+    assert not [c for c in fake.calls if c[0] == R.REVIEW_MODEL]
+    assert os.path.isfile(os.path.join(folder, "review.json"))
+
+
+def test_a_review_is_current_only_while_the_film_keeps_its_clips(tmp_path):
+    folder = film(tmp_path, {1: shot(24)}, narration_sec=1.0)
+    out = R.review(folder, free_only=True, log=quiet)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    assert R.current(out, p)
+    p["scenes"][0]["videoClipUrl"] = "media/clip-1-retake.mp4"
+    assert not R.current(out, p) and not R.current("not json", p)
+    rec = {"records": {"review.json": json.dumps(out), "project.json": json.dumps(p)}}
+    assert S.check_of(rec) == ""
+    p["scenes"][0]["videoClipUrl"] = "media/clip-1.mp4"
+    rec["records"]["project.json"] = json.dumps(p)
+    assert S.check_of(rec) == out["summary"]
+
+
+# ------------------------------------------------------------------ manifests
+def test_review_modes_come_from_the_manifest_or_the_run():
+    assert M.review_from({}, env={}) == "off"
+    assert M.review_from({"review": True}, env={}) == "on"
+    assert M.review_from({"review": "free"}, env={}) == "free"
+    assert M.review_from({"review": True}, env={"PAPERWING_REVIEW": "Only"}) == "only"
+    for bad in ({"review": "yes"}, {"review": 1}):
+        with pytest.raises(M.ManifestError):
+            M.review_from(bad, env={})
+    with pytest.raises(M.ManifestError):
+        M.review_from({}, env={"PAPERWING_REVIEW": "judge"})
+
+
+@pytest.fixture
+def gem(monkeypatch):
+    fake = FakeGemini(long_first_beat=False)
+    monkeypatch.setattr(M, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    monkeypatch.setattr(cinema, "export_story_film", lambda d, webm, mp4, log: None)
+    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES", "PAPERWING_RETAKE", "PAPERWING_CLIPS", "PAPERWING_PARALLEL",
+                "PAPERWING_REVIEW"):
+        monkeypatch.delenv(var, raising=False)
+    return fake
+
+
+def manifest(tmp_path, name="pw_rev", **kw) -> str:
+    m = {"kind": "paperwing", "archive": os.path.abspath(KUAFU), "budget_usd": 60, "minutes": 60, "locale": "zh",
+         "paperwing": "b6556b2", **kw}
+    path = tmp_path / f"{name}.json"
+    path.write_text(json.dumps(m), encoding="utf-8")
+    return str(path)
+
+
+def test_a_run_reviews_its_film_and_review_only_reviews_a_finished_one(tmp_path, gem, monkeypatch):
+    out = str(tmp_path / "out")
+    est = M.run(manifest(tmp_path, review=True), out, dry_run=True, log=quiet)["estimated_usd"]
+    plain = M.run(manifest(tmp_path), out, dry_run=True, log=quiet)["estimated_usd"]
+    assert est == pytest.approx(plain + 6 * R.CLIP_USD + R.VOICE_USD)  # six clips and the narration check
+
+    M.run(manifest(tmp_path, review="free"), out, log=quiet)
+    first = json.load(open(os.path.join(out, "review.json"), encoding="utf-8"))
+    assert first["freeOnly"] and len(first["beats"]) == 6 and not [c for c in gem.calls if c[0] == R.REVIEW_MODEL]
+
+    gem.calls.clear()
+    spent = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))["total_usd"]
+    monkeypatch.setenv("PAPERWING_REVIEW", "only")
+    assert M.run(manifest(tmp_path), out, dry_run=True, log=quiet)["estimated_usd"] == pytest.approx(
+        6 * R.CLIP_USD + R.VOICE_USD)
+    r = M.run(manifest(tmp_path), out, log=quiet)
+    assert {c[0] for c in gem.calls} == {R.REVIEW_MODEL} and len(gem.calls) == 7  # nothing but the review
+    assert r["spent_usd"] > 0
+    after = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))["total_usd"]
+    assert after == pytest.approx(spent + r["spent_usd"])
+    again = json.load(open(os.path.join(out, "review.json"), encoding="utf-8"))
+    assert not again["freeOnly"] and again["model"] == R.REVIEW_MODEL
+
+    with pytest.raises(M.ManifestError, match="no film to review"):
+        M.run(manifest(tmp_path), str(tmp_path / "empty"), log=quiet)
+    monkeypatch.setenv("PAPERWING_RETAKE", "3")
+    with pytest.raises(M.ManifestError, match="as it is"):
+        M.run(manifest(tmp_path), out, log=quiet)
+
+
+# ------------------------------------------------------------------ the store
+def test_a_version_carries_its_review_and_who_gave_its_verdict(tmp_path):
+    from tests.gcs_fake import STATIC_TOKEN, FakeGCS
+    from paperwing import gcs
+    cfg = {"project": "proj", "projectNumber": "1", "bucket": "b", "location": "us", "serviceAccount": "sa@x",
+           "pool": "p", "githubProvider": "g", "vercelProvider": "v"}
+    fk = FakeGCS(cfg["bucket"], cfg["serviceAccount"])
+    st = S.Store(gcs.Bucket(cfg["bucket"], gcs.Credentials(cfg, static_token=STATIC_TOKEN, session=fk), session=fk),
+                 log=quiet)
+    folder = film(tmp_path, {1: shot(24)}, narration_sec=1.0)
+    st.push(folder, "experiments", "kuafu-try", by="t", base=None)
+    R.review(folder, free_only=True, log=quiet)
+    n = st.push(folder, "experiments", "kuafu-try", by="t")
+    rec = st.record("experiments", "kuafu-try", n)
+    assert "review.json" in rec["records"] and "automatic check" in rec["what"]
+    h = st.history("experiments", "kuafu-try")[-1]
+    assert h["check"] == "1/1 clips ok (free checks only)"
+
+    st.mark("experiments", "kuafu-try", "Claude, dispatched by owner via GitHub Actions", verdict="fail")
+    h = st.history("experiments", "kuafu-try")[-1]
+    assert h["verdict"] == "fail" and h["verdictBy"].startswith("Claude")
+    st.mark("experiments", "kuafu-try", "owner via GitHub Actions", note="looked again")  # a note keeps the verdict's
+    h = st.history("experiments", "kuafu-try")[-1]
+    assert (h["verdict"], h["verdictBy"], h["note"]) == ("fail", "Claude, dispatched by owner via GitHub Actions",
+                                                         "looked again")
+    st.mark("experiments", "kuafu-try", "owner via GitHub Actions", verdict="pass")
+    assert st.history("experiments", "kuafu-try")[-1]["verdictBy"] == "owner via GitHub Actions"

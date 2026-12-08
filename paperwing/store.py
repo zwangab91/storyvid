@@ -18,8 +18,9 @@ bucket's 30-day soft delete keeps every replaced copy for a month.
 
 A version record is one JSON object:
     {"format": 1, "area", "film", "version", "parent": {"area", "film", "version"} | null,
-     "saved", "by", "what", "commit", "link", "note", "verdict", "restoredFrom", "basedOn", "label", "session",
-     "records": {"project.json": text, "spend.json": text, "studio.json": text},
+     "saved", "by", "what", "commit", "link", "note", "verdict", "verdictBy", "restoredFrom", "basedOn", "label",
+     "session",
+     "records": {"project.json": text, "spend.json": text, "studio.json": text, "review.json": text},
      "files":   {"media/x.mp4": {"object", "bytes", "sha256", "mtime", "generation"}},
      "renders": {"<slug>.mp4": {... the same}}}
 and carries a short summary as object metadata, so a film's History is one listing.
@@ -75,7 +76,7 @@ import uuid
 from .gcs import LINK_EXPIRES, Bucket, NotFound, PreconditionFailed, StoreError, open_bucket
 
 AREAS = ("films", "experiments")
-RECORDS = ("project.json", "spend.json", "studio.json")
+RECORDS = ("project.json", "spend.json", "studio.json", "review.json")  # review.json: paperwing/review.py
 FORMAT = 1
 ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
 WORKERS = 6
@@ -125,6 +126,22 @@ def parse_ref(text: str, default_area: str = "films") -> tuple[str, str, int | N
         raise StoreError(400, f"not a version number: {v!r}")
     check_id(area, film)
     return area, film, int(v) if v else None
+
+
+def check_of(rec: dict) -> str:
+    """The summary of the version's automatic review (review.json, paperwing/review.py), if it is about the clips the
+    version holds: a review whose clips have since been made again says nothing about the film, and is left out."""
+    recs = rec.get("records") or {}
+    try:
+        review, project = json.loads(recs.get("review.json") or "null"), json.loads(recs.get("project.json") or "null")
+    except ValueError:
+        return ""
+    if not isinstance(review, dict) or not isinstance(project, dict):
+        return ""
+    clips = {s.get("index"): s.get("videoClipUrl") for s in project.get("scenes") or []}
+    if any(clips.get(b.get("index")) != b.get("clip") for b in review.get("beats") or []):
+        return ""
+    return str(review.get("summary") or "")[:META_TEXT]
 
 
 def ref_text(area: str, film: str, version: int | None = None) -> str:
@@ -440,6 +457,8 @@ def describe(old: dict | None, new: dict) -> str:
         parts.append(describe_project(before, p) or "project updated")
     if "studio.json" in ch["records"]:
         parts.append("edit log")
+    if "review.json" in ch["records"]:
+        parts.append("automatic check")
     failed = failures(p, before)
     if failed:
         parts.append("; ".join(failed[:3]) + (f"; {len(failed) - 3} more failed" if len(failed) > 3 else ""))
@@ -839,7 +858,8 @@ class Store:
                 "usd": f"{usd_of(rec):.4f}", "beats": beats, "clips": clips,
                 "parent": ref_text(p["area"], p["film"], p["version"]) if p else "",
                 "commit": (rec.get("commit") or "")[:12], "link": rec.get("link") or "",
-                "verdict": rec.get("verdict") or "", "note": (rec.get("note") or "")[:META_TEXT],
+                "verdict": rec.get("verdict") or "", "verdictBy": (rec.get("verdictBy") or "")[:80],
+                "note": (rec.get("note") or "")[:META_TEXT], "check": check_of(rec),
                 "restoredFrom": rec.get("restoredFrom") or "", "basedOn": rec.get("basedOn") or "",
                 "label": (rec.get("label") or "")[:META_TEXT],
                 "session": (rec.get("session") or "")[:40]}
@@ -1067,6 +1087,7 @@ class Store:
             raise NotFound(f"{ref_text(area, film)} does not exist")
         rec = {k: latest[k] for k in ("records", "files", "renders") if k in latest}
         for k, v in (("verdict", verdict if verdict is not None else latest.get("verdict")),
+                     ("verdictBy", by if verdict else latest.get("verdictBy")),
                      ("note", note if note is not None else latest.get("note"))):
             if v:
                 rec[k] = v

@@ -213,6 +213,42 @@ reads 夸父 as either kuā fù (right) or the literary kuā fǔ, a draw: AI Stu
 `kuafu-aistudio-prompts`' said fǔ, both without a guide, so `pw_kuafu_r3.json` and
 `pw_kuafu_aistudio_prompts_guide.json` carry the hint `夸父 (Kuā Fù — 父 is fourth tone fù as in 父亲 / not fǔ)`.
 
+**Automatic review** (`paperwing/review.py`; not part of Paperwing, opt-in, and it changes no Paperwing request). It
+reads a finished project folder and writes `review.json` beside `project.json`; the film itself is not touched.
+- Free checks (ffmpeg and numpy, no calls), per beat with a clip: *jumps*, frames whose grey difference from the frame
+  before is over 12 levels and 8× the clip's median change, told apart as the character sheet itself (the frame looks
+  more like a tagged character's sheet than like the frame before it), a flash (the picture comes back within 0.5 s;
+  the way back is part of the same finding) or a hard cut; the *opening*, the correlation of the first frame's grey
+  picture with the keyframe's (0.92–1.00 measured on clips that open on their keyframe, colour shifts included; 0.51
+  on one that opens on a bust; under 0.8 is a finding); and the *hold*, a clip shorter than the film shows it.
+- The judge (`REVIEW_MODEL`, the storyboard's model): one call per clip with the clip as video (`videoMetadata.fps`
+  4), its keyframe, the tagged characters' sheets (marked as references that must never appear) and descriptions, and
+  the beat's prompts. It reports identity drift, extra or duplicated characters, the sheet in the picture, props that
+  change hands without a handover (it is asked which of the character's own hands holds each prop, told apart by
+  asymmetric accessories), anatomy, cuts, motion against the scene's motion prompt, and whether the clip opens on its
+  keyframe, each with a time and a severity. A Chinese film gets one more call: the One-Take audio of each beat that
+  says a Chinese cast name or a term of the pronunciation guide (`terms_of`), asked how each was read (pinyin with
+  tones as heard, and as it should be; third-tone sandhi counts as right).
+- Every finding carries its clip time and whether the film shows that moment (`visible_seconds`: the beat's length in
+  the export plus the dissolve into the next beat, during which the clip keeps playing). A beat needs a retake when a
+  major finding falls in what the film shows; `summary` is one line for the versions page ("5/6 clips ok: b3 1.8s the
+  staff jumps to the other hand; narration: 夸父 read kuā fǔ (should be kuā fù) in b1, b2").
+- Where it runs: a manifest's `"review"` (`true`: free checks and the judge after the run; `"free"`: the free checks
+  only) or `PAPERWING_REVIEW` (the workflow's `review` input: `on`, `free`, `only`, `off`) when a run's film is done
+  and nothing stopped it; `only` reviews the film as it is (the experiment's or film's latest version) and runs nothing
+  else, within the manifest's budget and minutes (estimate: ~$0.07 a clip, ~$0.03 for the narration). Locally:
+  `python -m paperwing review <dir> [--free] [--beats "3 5"] [--budget 1]` (exits 1 when a beat needs a retake). A
+  budget or time stop ends the judge's part and keeps what was checked.
+- Storage and the site: `review.json` is a text record of the version (`store.RECORDS`), so a version's "what" says
+  "automatic check", and the version's metadata carries `check`, its summary, while every clip it judged is still the
+  film's (`store.check_of`; a retake makes it stale). The versions page shows it as "Automatic check: ..." under the
+  version or experiment, apart from the verdict. Verdicts record who gave them (`verdictBy`): the workflow's `mark`
+  task writes "<account> via GitHub Actions", or "Claude, dispatched by <account> via GitHub Actions" with
+  `marked_by=claude`, which a Claude session uses for every verdict it records; the page shows "Passed · Claude".
+- Not yet measured: how often the judge agrees with a person. Free checks were tried on AI Studio's six 夸父 clips,
+  `kuafu-nov30`'s eight and `kuafu-aistudio-prompts`' six: they find the sheet frame at 9.96 s of the last (past what
+  the film shows), `kuafu-nov30` beat 3 opening on a bust (0.53), and the cuts, with no finding on the other clips.
+
 **Deliberate deviations.** Everything above that changes a request or the order of steps matches Paperwing by default.
 The differences are:
 
@@ -251,6 +287,9 @@ The differences are:
   Clip length, keyframes and everything else are Paperwing's. Only clips the run makes change, so give `retake` to
   try them on clips already made. A run with it unset is Paperwing's, and the parity check still compares that
   request.
+- `"review"` (a manifest key; `PAPERWING_REVIEW`, the workflow's `review` input, overrides it; off by default): the
+  automatic review above, after the run's last Paperwing step. It adds calls (`REVIEW_MODEL`) but changes none of
+  Paperwing's requests or their order; `only` runs nothing of Paperwing's.
 - `"paperwing": "b6556b2"` (a manifest key; absent by default, which is `32bc637`): the requests of Paperwing on
   Nov 30, the code AI Studio's own Kuafu (Nov 30) was made with, so our films and AI Studio's can be compared on the
   same requests. Between `b6556b2` and `32bc637` (Dec 2) Paperwing changed only these request-making steps, and with
@@ -492,8 +531,9 @@ them.
   - **the draft**, if any, on top as an "Unsaved changes" row (what changed, the version it is on, Discard, Save
     Version, Continue Editing), joined with a dashed line to the version it started from (past newer ones when stale).
   - **experiments** branch off the version they started from (`from`, their version 1's parent), and off another
-    experiment when they started from one (a `/goal` session's explorations side by side); each with its verdict, note,
-    versions and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`). Once the film already
+    experiment when they started from one (a `/goal` session's explorations side by side); each with its verdict (and
+    who gave it: "Passed · Claude" for one a Claude session recorded), note, the automatic check's summary, versions
+    and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`). Once the film already
     has what the experiment holds (`promoted`: a version it was promoted as, with only verdicts or notes recorded on
     the experiment since; `Store.already_promoted`), the row says Promoted instead, and `Store.promote` refuses a
     second copy (409, also from `store promote`): going back to it is that version's Continue
@@ -658,7 +698,7 @@ job's commit with the run's ref over the files the image is built from (`cloudru
 `cloudrun/`, without the site, the screens and the parity check) and deploys first when they differ, then starts the
 execution and ends. Its `promote` and `mark` tasks run `python -m paperwing.store promote|mark` as the storage
 account, so a Claude Code session can promote an experiment (when the owner says so) or record its verdict without
-Google credentials. `scripts/setup_cloud_run.sh` is the owner's one-time setup: service accounts `paperwing-run` (the
+Google credentials (with `marked_by=claude`, so the verdict says it is Claude's, not the owner's). `scripts/setup_cloud_run.sh` is the owner's one-time setup: service accounts `paperwing-run` (the
 job: bucket roles, the key) and `paperwing-deploy` (GitHub Actions only), and for `paperwing-store` (the storage
 account GitHub Actions and the site act as) the right to start this job with overrides and to read Cloud Run and its
 logs. The site only reads: it lists executions to hold a save while a run of the film is going (above). Tests:
@@ -687,6 +727,7 @@ storyvid/
 ├── paperwing/          # the pipeline: Python port of Paperwing Studio (section 4)
 │   ├── runs/           # film manifests (pw_<film>_r3.json: the four pilots' fresh rebuilds)
 │   │   └── aistudio/kuafu/  # AI Studio's 夸父 as a Paperwing Studio archive (a manifest's "archive")
+│   ├── review.py       # the automatic review of a film's clips and narration (opt-in; section 4)
 │   ├── job.py          # one film run on Cloud Run; cloudrun.py starts, lists and follows runs
 │   ├── gcs.py, store.py, previews.py   # the bucket, film versions, the Library's preview copies
 │   ├── parity/         # the parity check against Paperwing's TypeScript server

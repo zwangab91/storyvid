@@ -30,8 +30,11 @@ Cloud Run uses (paperwing/job.py).
                                                       # request). PAPERWING_CLIPS overrides it
       "paperwing": "b6556b2",                         # optional: send the requests of Paperwing as it was on Nov 30
                                                       # (absent: 32bc637, the version this port follows)
-      "pronunciation": "夸父 (Kuā Fù: ...)"           # optional: Paperwing's Pronunciation Guide for the film's own
+      "pronunciation": "夸父 (Kuā Fù: ...)",          # optional: Paperwing's Pronunciation Guide for the film's own
                                                       # language, set on the project at the start of every run
+      "review": true                                  # optional: check the film when the run ends (paperwing/review.py;
+                                                      # "free": only the checks that cost nothing). PAPERWING_REVIEW
+                                                      # overrides it
     }
 
 Give one of "pilot", "custom" ("source" is relative to the manifest) or "archive" (a folder, relative to the
@@ -79,6 +82,14 @@ as an owner types it into Paperwing; Auto Produce then records the voiceover aga
 when any beat's reading has changed) and keeps the pictures and clips, whose lines are unchanged. Absent, the project
 keeps the guide it has (a pilot's, an archive's, or one set by an earlier run).
 
+"review" (or PAPERWING_REVIEW, environment, the Cloud Run workflow's `review` input, which overrides it: "on", "free",
+"only" or "off") reviews the film when the run ends (paperwing/review.py): free checks of every clip (a frame of the
+character sheet or a hard cut inside a shot, a clip that does not open on its keyframe, a clip shorter than the film
+shows it) and, unless "free", a Gemini judge that watches each clip against its keyframe and sheets and listens to a
+Chinese film's names, about $0.07 a clip. It writes review.json (a version keeps it; the site shows its summary); it
+changes nothing in the film and sends no request of Paperwing's. "only" reviews the film as it is, without Auto
+Produce, export or dubs. Absent, nothing is reviewed (not part of Paperwing; docs/ARCHITECTURE.md, "Automatic review").
+
 "paperwing": "b6556b2" sends the requests of Paperwing as it was on Nov 30 (b6556b2), the code AI Studio's own Kuafu
 was made with, in place of 32bc637's: its storyboard (the Director's older instructions and schema, the model's own
 beat lengths, long beats split in ~10 s parts), its narration style and one-take chapters (up to ~65 s), "facial
@@ -104,6 +115,7 @@ from .moods import MUSIC_MOOD_ORDER, get_active_project_moods, get_mood_cue_trac
 from .studio import MODES, STAGES, Studio, custom_project, is_placeholder_custom_storyboard, is_scene_video_fresh, \
     is_scene_voice_fresh, now_ms, pilot_project, run as run_studio
 from . import archive as A
+from . import review as R
 
 # Rough prices for estimates (genai.PRICES has the list prices; Omni and the voice session are estimated from runs).
 CLIP_USD_PER_SEC = 12.0 * 5792 / 1e6
@@ -115,6 +127,27 @@ VOICE_SESSION_USD = 0.12
 
 class ManifestError(Exception):
     pass
+
+
+REVIEW_MODES = ("off", "on", "free", "only")
+
+
+def review_from(m: dict, env=None) -> str:
+    """-> "off", "on" (free checks and the judge after the run), "free" (free checks only) or "only" (review the film
+    as it is, nothing else): PAPERWING_REVIEW when set, else the manifest's "review" (true, "free", false or absent)."""
+    raw = ((env if env is not None else os.environ).get("PAPERWING_REVIEW") or "").strip().lower()
+    if raw:
+        if raw not in REVIEW_MODES:
+            raise ManifestError(f"PAPERWING_REVIEW: {raw!r} is not one of {', '.join(REVIEW_MODES)}")
+        return raw
+    v = m.get("review")
+    if v in (None, False):
+        return "off"
+    if v is True or v == "on":
+        return "on"
+    if v == "free":
+        return "free"
+    raise ManifestError('"review" must be true, "free" or false')
 
 
 def stages_from_env(env=None) -> tuple[str, ...] | None:
@@ -243,6 +276,7 @@ def load(path: str) -> dict:
     parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
     clips_from(m, env={})  # the manifest's own "clips", likewise
     paperwing_from(m)
+    review_from(m, env={})  # the manifest's own "review"
     if "pronunciation" in m and not isinstance(m["pronunciation"], str):
         raise ManifestError('"pronunciation" must be text: Paperwing\'s Pronunciation Guide')
     m["_dir"] = os.path.dirname(os.path.abspath(path))
@@ -457,9 +491,12 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     width = parallel_from(m, given=parallel)
     clips = clips_from(m, given=clips)
     version = paperwing_from(m)
+    checking = review_from(m)
     os.makedirs(out_dir, exist_ok=True)
     pj = os.path.join(out_dir, "project.json")
     fresh = not os.path.isfile(pj)
+    if checking == "only":
+        return _review_only(m, out_dir, fresh, dry_run, api_key, log, retake)
     if fresh and dry_run and m.get("archive"):  # a dry run writes nothing: open the archive in a scratch folder
         with tempfile.TemporaryDirectory(prefix="paperwing-archive-") as tmp:
             project = new_project(m, tmp)
@@ -480,6 +517,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         for s in retake_scenes(project, retake, mode, stages):  # in memory here: the estimate counts the retakes
             _patch(s, RETAKE_DROPS)
     est = estimate(project, mode, m["_dub"], stages, version)
+    review_usd = 0.0
+    if checking == "on":  # every beat will have a clip to watch when the run ends
+        review_usd = round(est["beats"] * R.CLIP_USD + (R.VOICE_USD if project["language"] == "zh" else 0), 2)
+        est["usd"] = round(est["usd"] + review_usd, 2)
     try:
         budget, minutes = caps(m)
         capped = None
@@ -497,6 +538,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
         + (f"; clips: {clips_text(clips)}" if clips_text(clips) else "")
         + (f"; Paperwing {version} (Nov 30) requests" if version != PAPERWING else "")
+        + (f"; then a review (~${review_usd:.2f})" if checking == "on" else
+           "; then the free checks" if checking == "free" else "")
         + (f"; up to {width} paid steps at once" if width > 1 else ""))
     if dry_run:
         if capped:
@@ -552,10 +595,43 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log, failed)
     if dubbed:
         log(f"[paperwing] dub {', '.join(dubbed)}: spent ${ledger.total - before:.2f} this run in all")
+    if checking in ("on", "free") and done and not stopped:
+        try:
+            R.review(out_dir, ai, log, free_only=checking == "free")
+        except StopRun as e:
+            log(f"[paperwing] the review stopped: {e}")
+        except Exception as e:  # a review never fails the run: the film is made and saved either way
+            log(f"[paperwing] the review failed: {e}")
     if failed:
         report_failed_exports(failed, out_dir, log)
     return {"estimated_usd": est["usd"], "spent_usd": round(ledger.total - before, 4), "stopped": stopped,
             "dubbed": dubbed, "export_failed": [f"{name}: {err}" for name, err in failed]}
+
+
+def _review_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, api_key: str | None, log, retake) -> dict:
+    """PAPERWING_REVIEW=only: review the film in out_dir as it is (paperwing/review.py), within the manifest's budget
+    and minutes. Nothing else runs."""
+    if fresh:
+        raise ManifestError(f"PAPERWING_REVIEW=only: {out_dir} has no film to review")
+    if retake or retake_from_env() or stages_from_env():
+        raise ManifestError("PAPERWING_REVIEW=only reviews the film as it is: give no stages or retakes with it")
+    with open(os.path.join(out_dir, "project.json"), encoding="utf-8") as f:
+        project = json.load(f)
+    usd = R.estimate_usd(project)
+    clips = sum(1 for s in project["scenes"] if s.get("videoClipUrl"))
+    title = project.get("title") or "the film"
+    if project.get("nativeTitle"):
+        title += f" ({project['nativeTitle']})"
+    log(f"[paperwing] {title}: review only, {clips} of {len(project['scenes'])} beats have a clip; "
+        f"estimated ${usd:.2f}")
+    if dry_run:
+        return {"estimated_usd": usd, "spent_usd": 0.0}
+    budget, minutes = caps(m)
+    ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60)
+    before = ledger.total
+    r = R.review(out_dir, Client(api_key=api_key, ledger=ledger, log=log), log)
+    return {"estimated_usd": usd, "spent_usd": round(ledger.total - before, 4), "stopped": r.get("stopped"),
+            "dubbed": [], "export_failed": []}
 
 
 def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed: list | None = None):

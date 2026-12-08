@@ -331,6 +331,7 @@ class HostedApp:
             films.append(e)
         return {"where": "bucket", "area": f.area, "film": f.film, "version": f.version, "saved": rec.get("saved"),
                 "by": rec.get("by"), "what": rec.get("what"), "verdict": rec.get("verdict"),
+                "verdictBy": rec.get("verdictBy"),
                 "historyUrl": f"/paperwing/#versions={urllib.parse.quote(f.key)}",
                 "console": console_url(getattr(f.st.b, "name", None), f"{f.area}/{f.film}"), "films": films}
 

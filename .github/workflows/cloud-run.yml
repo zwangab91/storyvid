@@ -29,10 +29,11 @@ run-name: >-
   ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'Deploy the pipeline to Cloud Run' ||
   inputs.task == 'promote' && format('Promote experiment {0} into {1}', inputs.experiment, inputs.film) ||
   inputs.task == 'mark' && format('Verdict on experiment {0}: {1}', inputs.experiment, inputs.verdict || 'note') ||
-  format('Run {0}{1}{2}{3}{4}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
+  format('Run {0}{1}{2}{3}{4}{5}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '',
   inputs.retake && format(' retaking beat {0}', inputs.retake) || '',
-  inputs.clips && format(' (clips: {0})', inputs.clips) || '') }}
+  inputs.clips && format(' (clips: {0})', inputs.clips) || '',
+  inputs.review && format(' (review: {0})', inputs.review) || '') }}
 
 on:
   push:
@@ -89,6 +90,16 @@ on:
       clips:
         description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), or both (empty: the manifest's, else Paperwing's)"
         default: ""
+      review:
+        description: "Automatic review (paperwing/review.py): on = check the film when the run ends (~$0.07 a clip); free = only the free checks; only = review the film as it is, nothing else; empty = the manifest's"
+        type: choice
+        options: ["", "on", "free", "only", "off"]
+        default: ""
+      marked_by:
+        description: "mark: who gives this verdict (claude when a Claude session records it)"
+        type: choice
+        options: [owner, claude]
+        default: owner
 
 permissions:
   contents: read
@@ -104,6 +115,7 @@ env:  # a run's inputs, as python -m paperwing.cloudrun dispatch reads them
   STAGES: ${{ inputs.stages }}
   RETAKE: ${{ inputs.retake }}
   CLIPS: ${{ inputs.clips }}
+  REVIEW: ${{ inputs.review }}
 
 jobs:
   check:
@@ -167,7 +179,7 @@ jobs:
         run: |
           docker run --rm --entrypoint python "$IMAGE" -c "
           import skia, numpy, requests
-          from paperwing import job, cloudrun, cinema, fonts, manifest, pipeline, previews, store, __main__
+          from paperwing import job, cloudrun, cinema, fonts, manifest, pipeline, previews, review, store, __main__
           for f in fonts.FILES: fonts.font_path(f)
           print('image ok: skia', skia.__version__, 'fonts in', fonts.font_dir())"
           docker run --rm --entrypoint ffmpeg "$IMAGE" -hide_banner -version | head -1
@@ -283,7 +295,7 @@ jobs:
       TASK: ${{ inputs.task }}
       FILM: ${{ inputs.film }}
       VERDICT: ${{ inputs.verdict }}
-      BY: ${{ github.actor }} via GitHub Actions
+      BY: ${{ inputs.marked_by == 'claude' && format('Claude, dispatched by {0} via GitHub Actions', github.actor) || format('{0} via GitHub Actions', github.actor) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
