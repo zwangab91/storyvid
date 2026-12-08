@@ -56,7 +56,7 @@ on:
         description: "Experiment start: films/<id>[@N] (default: the film's latest version); new (from scratch); new:films/<id>[@N] (from scratch, shown as a branch of that version). For a film: new = it has nothing in the bucket yet"
         default: ""
       note:
-        description: "What this experiment changes (prompts, code); shown in the studio"
+        description: "What this experiment changes (prompts, code); shown on its film's versions page"
         default: ""
       stages:
         description: "Only these Auto Produce stages, e.g. 'storyboard voices sheets keyframes music' or 'videos' (empty: all, as Paperwing)"
@@ -237,5 +237,5 @@ jobs:
           {
             echo "### Started on Cloud Run"
             echo '```'; cat started.txt; echo '```'
-            echo "Follow it in the studio, at the link above, or with \`python -m paperwing.cloudrun status|logs <execution>\`."
+            echo "Follow it at the link above, or with \`python -m paperwing.cloudrun status|logs <execution>\`."
           } >> "$GITHUB_STEP_SUMMARY"
