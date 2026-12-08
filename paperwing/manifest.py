@@ -5,6 +5,13 @@ Cloud Run uses (paperwing/job.py).
       "kind": "paperwing",
       "pilot": "pilot-jingwei",                       # one of Paperwing's pilots, with its own storyboard
       "custom": {"title": "...", "nativeTitle": "...", "language": "en", "source": "tortoise_and_hare.txt"},
+      "archive": "aistudio/kuafu",                    # a Paperwing Studio archive (the folder Paperwing's Drive panel
+                                                      # writes, e.g. a film made on AI Studio): the film starts from
+                                                      # its story, cast, sheets, voices, keyframes, clips and music
+      "locale": "zh",                                 # with "archive": the audio locale to work in (absent: the one
+                                                      # the archive was saved in)
+      "remake": ["clips"],                            # with "archive": what the run makes again instead of taking it
+                                                      # from the archive: voices, sheets, keyframes, clips, music
       "mode": "fresh-rebuild",                        # Auto Produce mode: "smart-complete" (default) keeps a pilot's
                                                       # storyboard; "fresh-rebuild" re-runs the Director on the
                                                       # manuscript and makes everything new (first run only)
@@ -25,7 +32,9 @@ Cloud Run uses (paperwing/job.py).
                                                       # (absent: 32bc637, the version this port follows)
     }
 
-Give either "pilot" or "custom" ("source" is relative to the manifest). A paid run needs "budget_usd" and "minutes",
+Give one of "pilot", "custom" ("source" is relative to the manifest) or "archive" (a folder, relative to the
+manifest; paperwing/archive.py opens it as Paperwing's "Load from Drive" does, then switches to "locale" and leaves out
+what "remake" names; a file the folder lacks is left out too, so Auto Produce makes it). A paid run needs "budget_usd" and "minutes",
 both above 0 (a dry run only warns without them). The output folder holds project.json, media/,
 spend.json and the film; running the manifest again resumes and pays only for what is missing (a fresh rebuild that
 stopped part-way continues as "smart-complete", so nothing already made is paid for twice; a dub whose every beat is
@@ -72,6 +81,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import tempfile
 import time
 
 import math
@@ -83,6 +93,7 @@ from .pipeline import PAPERWING, PAPERWING_VERSIONS
 from .moods import MUSIC_MOOD_ORDER, get_active_project_moods, get_mood_cue_track
 from .studio import MODES, STAGES, Studio, custom_project, is_placeholder_custom_storyboard, is_scene_video_fresh, \
     is_scene_voice_fresh, now_ms, pilot_project, run as run_studio
+from . import archive as A
 
 # Rough prices for estimates (genai.PRICES has the list prices; Omni and the voice session are estimated from runs).
 CLIP_USD_PER_SEC = 12.0 * 5792 / 1e6
@@ -215,14 +226,25 @@ def load(path: str) -> dict:
         m = json.load(f)
     if m.get("kind") != "paperwing":
         raise ManifestError("not a paperwing manifest")
-    if bool(m.get("pilot")) == bool(m.get("custom")):
-        raise ManifestError('give exactly one of "pilot" or "custom"')
+    if sum(bool(m.get(k)) for k in ("pilot", "custom", "archive")) != 1:
+        raise ManifestError('give exactly one of "pilot", "custom" or "archive"')
     if m.get("mode", "smart-complete") not in MODES:
         raise ManifestError(f'"mode" must be one of {list(MODES)}')
     parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
     clips_from(m, env={})  # the manifest's own "clips", likewise
     paperwing_from(m)
     m["_dir"] = os.path.dirname(os.path.abspath(path))
+    if m.get("archive"):
+        m["_archive"] = os.path.normpath(os.path.join(m["_dir"], m["archive"]))
+        if not os.path.isfile(os.path.join(m["_archive"], "project_manifest.json")):
+            raise ManifestError(f'"archive": {m["archive"]} is not a Paperwing Studio archive (no project_manifest.json)')
+        remake = m.get("remake") or []
+        if not isinstance(remake, list) or any(k not in A.REMAKE for k in remake):
+            raise ManifestError(f'"remake" must be a list of {", ".join(A.REMAKE)}')
+        if m.get("locale") is not None and m["locale"] not in LOCALES:
+            raise ManifestError(f'"locale" must be one of {list(LOCALES)}')
+    elif m.get("remake") or m.get("locale"):
+        raise ManifestError('"remake" and "locale" go with "archive"')
     m["_dub"] = dubs(m)
     return m
 
@@ -250,7 +272,10 @@ def caps(m: dict, env=None) -> tuple[float, float]:
 
 
 def base_locale(m: dict) -> str:
-    """The language the film's picture is made in: the pilot's, or the custom story's."""
+    """The language the film's picture is made in: the pilot's, the custom story's, or the archive's ("locale", else
+    the one it was saved in)."""
+    if m.get("archive"):
+        return m.get("locale") or A.archive_locale(m["_archive"])
     return pilot_project(m["pilot"])["language"] if m.get("pilot") else m["custom"].get("language", "en")
 
 
@@ -273,7 +298,15 @@ def dubs(m: dict) -> list[dict]:
     return out
 
 
-def new_project(m: dict) -> dict:
+def new_project(m: dict, out_dir: str | None = None) -> dict:
+    """The project a manifest's first run starts from. An archive's media is copied into out_dir/media (required)."""
+    if m.get("archive"):
+        if not out_dir:
+            raise ManifestError('a manifest with "archive" needs an output folder for the archive\'s media')
+        try:
+            return A.prepare(A.load_project(m["_archive"], out_dir), base_locale(m), m.get("remake") or ())
+        except A.ArchiveError as e:
+            raise ManifestError(str(e)) from None
     if m.get("pilot"):
         return pilot_project(m["pilot"])
     c = m["custom"]
@@ -413,7 +446,11 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     os.makedirs(out_dir, exist_ok=True)
     pj = os.path.join(out_dir, "project.json")
     fresh = not os.path.isfile(pj)
-    project = new_project(m) if fresh else json.load(open(pj, encoding="utf-8"))
+    if fresh and dry_run and m.get("archive"):  # a dry run writes nothing: open the archive in a scratch folder
+        with tempfile.TemporaryDirectory(prefix="paperwing-archive-") as tmp:
+            project = new_project(m, tmp)
+    else:
+        project = new_project(m, out_dir) if fresh else json.load(open(pj, encoding="utf-8"))
     stages = stages_from_env()
     if stages and "storyboard" not in stages and needs_storyboard(project):
         raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
@@ -431,7 +468,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         capped = None
     except ManifestError as e:
         budget, minutes, capped = None, None, e
-    log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {'pilot ' + project['id'] if project.get('isPilot') else 'custom story'}, {mode}: "
+    source = (f"archive {m['archive']} ({get_project_audio_locale(project)}"
+              + (f", remaking {' '.join(m['remake'])}" if m.get("remake") else "") + ")") if m.get("archive") else \
+        "pilot " + project["id"] if project.get("isPilot") else "custom story"
+    log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {source}, {mode}: "
         + (f"a new storyboard of about {est['beats']} beats" if est["storyboard"] else f"{est['beats']} beats")
         + f"; to make: about {est['video_seconds']} s of Omni video, {est['images']} images, {est['cues']} mood cues"
         + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")

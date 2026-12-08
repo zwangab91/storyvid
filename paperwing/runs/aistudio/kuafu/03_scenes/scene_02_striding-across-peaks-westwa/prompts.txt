@@ -1,0 +1,15 @@
+SCENE 02 — Striding Across Peaks Westward (pilot-kuafu-s-1796056021086-2)
+Duration: 11s | Motion: ai-video | Tone: daylight-paper | Mood: heroic-warm
+Cast IDs: kuafu
+
+[NARRATION]
+Gripping his staff and twin snakes, Kuafu faced the golden light and leaped across towering mountains and deep gorges, racing swiftly westward.
+
+[TRANSLATION]
+夸父手握长杖与双蛇，迎着金光跨过层层高山与峡谷，一路向西飞奔。
+
+[VISUAL PROMPT]
+Full-bleed 16:9 Eric Carle cut-paper collage in bright daylight-paper sky streaked with saffron sunbeams. Center-right, Kuafu—towering giant with terracotta-ochre paper skin, clean-shaven jaw, dark ink topknot, hemp-brown tunic with braided sash, two golden-yellow ear-snakes, blue-green snake on his right wrist, golden-yellow snake on his left wrist, holding his tall dark-umber staff diagonally—is poised mid-stride on a high green-and-ochre mountain crest, leaning forward toward the blazing saffron sun descending toward the left horizon over layered cut-paper canyons.
+
+[MOTION PROMPT]
+Start: Kuafu balances on the mountain crest leaning forward toward the sun on the left. Middle: His jointed paper legs pump in massive rhythmic leaps from ridge to ridge as layered canyon silhouettes glide briskly past beneath him and wind ripples his tunic and coiled snakes. End: Kuafu surges westward across a wide gorge, stretching his staff forward into the golden light.

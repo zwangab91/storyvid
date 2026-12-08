@@ -1,0 +1,59 @@
+{
+  "id": "pilot-kuafu-s-1796056021086-2",
+  "index": 2,
+  "title": "Striding Across Peaks Westward",
+  "narrationText": "Gripping his staff and twin snakes, Kuafu faced the golden light and leaped across towering mountains and deep gorges, racing swiftly westward.",
+  "translationText": "夸父手握长杖与双蛇，迎着金光跨过层层高山与峡谷，一路向西飞奔。",
+  "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage in bright daylight-paper sky streaked with saffron sunbeams. Center-right, Kuafu—towering giant with terracotta-ochre paper skin, clean-shaven jaw, dark ink topknot, hemp-brown tunic with braided sash, two golden-yellow ear-snakes, blue-green snake on his right wrist, golden-yellow snake on his left wrist, holding his tall dark-umber staff diagonally—is poised mid-stride on a high green-and-ochre mountain crest, leaning forward toward the blazing saffron sun descending toward the left horizon over layered cut-paper canyons.",
+  "motionPrompt": "Start: Kuafu balances on the mountain crest leaning forward toward the sun on the left. Middle: His jointed paper legs pump in massive rhythmic leaps from ridge to ridge as layered canyon silhouettes glide briskly past beneath him and wind ripples his tunic and coiled snakes. End: Kuafu surges westward across a wide gorge, stretching his staff forward into the golden light.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "kuafu"
+  ],
+  "referenceMode": "full",
+  "lastResolvedReferenceMode": "full",
+  "durationSec": 11,
+  "motionMode": "ai-video",
+  "keyframePath": "03_scenes/scene_02_striding-across-peaks-westwa/keyframe.jpg",
+  "videoClipPath": "03_scenes/scene_02_striding-across-peaks-westwa/clip.mp4",
+  "videoDurationSec": 11,
+  "videoRenderedNarrationText": "夸父手握长杖与双蛇，迎着金光跨过层层高山与峡谷，一路向西飞奔。",
+  "voiceoverPaths": {
+    "zh": "03_scenes/scene_02_striding-across-peaks-westwa/vo_zh.wav",
+    "en": "03_scenes/scene_02_striding-across-peaks-westwa/vo_en.wav"
+  },
+  "narrationDurationSec": 12.96,
+  "recordedNarrationText": "Gripping his staff and twin snakes, Kuafu faced the golden light and leaped across towering mountains and deep gorges, racing swiftly westward.",
+  "recordedPronunciationGuide": "",
+  "oneTakeTrackId": "onetake-1796203027003-ch1",
+  "oneTakeStartSec": 14.26,
+  "oneTakeEndSec": 27.22,
+  "pauseAfterSec": 0.76,
+  "locales": {
+    "zh": {
+      "narrationText": "夸父手握长杖与双蛇，迎着金光跨过层层高山与峡谷，一路向西飞奔。",
+      "translationText": "Gripping his staff and twin snakes, Kuafu faced the golden light and leaped across towering mountains and deep gorges, racing swiftly westward.",
+      "voiceoverPath": "03_scenes/scene_02_striding-across-peaks-westwa/vo_zh.wav",
+      "narrationDurationSec": 9.94,
+      "recordedNarrationText": "夸父手握长杖与双蛇，迎着金光跨过层层高山与峡谷，一路向西飞奔。",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796056021139-ch1",
+      "oneTakeStartSec": 9.72,
+      "oneTakeEndSec": 19.66,
+      "pauseAfterSec": 1.16
+    },
+    "en": {
+      "narrationText": "Gripping his staff and twin snakes, Kuafu faced the golden light and leaped across towering mountains and deep gorges, racing swiftly westward.",
+      "translationText": "夸父手握长杖与双蛇，迎着金光跨过层层高山与峡谷，一路向西飞奔。",
+      "voiceoverPath": "03_scenes/scene_02_striding-across-peaks-westwa/vo_en.wav",
+      "narrationDurationSec": 12.96,
+      "recordedNarrationText": "Gripping his staff and twin snakes, Kuafu faced the golden light and leaped across towering mountains and deep gorges, racing swiftly westward.",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796203027003-ch1",
+      "oneTakeStartSec": 14.26,
+      "oneTakeEndSec": 27.22,
+      "pauseAfterSec": 0.76
+    }
+  }
+}

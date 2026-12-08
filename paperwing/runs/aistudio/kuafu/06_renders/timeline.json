@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 2,
+  "title": "Kuafu Chases the Sun",
+  "nativeTitle": "夸父逐日",
+  "activeLocale": "en",
+  "activeAudioLocale": "en",
+  "resolution": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "titleCardDurationSec": 2.6,
+  "endCardDurationSec": 3.5,
+  "crossfadeDurationSec": 0.9,
+  "narrationPrerollSec": 0.15,
+  "musicVolume": 0.28,
+  "captionMode": "bilingual",
+  "music": {
+    "master": "04_audio/music/master.mp3",
+    "cues": {
+      "heroic-warm": "04_audio/music/heroic-warm.mp3",
+      "somber-tense": "04_audio/music/somber-tense.mp3",
+      "joyful-finale": "04_audio/music/joyful-finale.mp3"
+    }
+  },
+  "locales": {
+    "zh": {
+      "locale": "zh",
+      "totalDurationSec": 61.87,
+      "scenes": [
+        {
+          "id": "pilot-kuafu-s-1796056021086-1",
+          "index": 1,
+          "title": "Mountain Giant Looks to the Sun",
+          "folder": "03_scenes/scene_01_mountain-giant-looks-to-the-",
+          "keyframePath": "03_scenes/scene_01_mountain-giant-looks-to-the-/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_zh.wav",
+            "en": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_en.wav"
+          },
+          "durationSec": 9.72,
+          "narrationDurationSec": 9.72,
+          "videoDurationSec": 11,
+          "motionMode": "ai-video",
+          "backgroundTone": "daylight-paper",
+          "musicMood": "heroic-warm",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_zh.wav",
+          "effectiveDurationSec": 9.72
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-2",
+          "index": 2,
+          "title": "Striding Across Peaks Westward",
+          "folder": "03_scenes/scene_02_striding-across-peaks-westwa",
+          "keyframePath": "03_scenes/scene_02_striding-across-peaks-westwa/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_02_striding-across-peaks-westwa/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_02_striding-across-peaks-westwa/vo_zh.wav",
+            "en": "03_scenes/scene_02_striding-across-peaks-westwa/vo_en.wav"
+          },
+          "durationSec": 9.94,
+          "narrationDurationSec": 9.94,
+          "videoDurationSec": 11,
+          "motionMode": "ai-video",
+          "backgroundTone": "daylight-paper",
+          "musicMood": "heroic-warm",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_02_striding-across-peaks-westwa/vo_zh.wav",
+          "effectiveDurationSec": 9.94
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-3",
+          "index": 3,
+          "title": "Parched in Yugu Sunset Valley",
+          "folder": "03_scenes/scene_03_parched-in-yugu-sunset-valle",
+          "keyframePath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_zh.wav",
+            "en": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_en.wav"
+          },
+          "durationSec": 8.48,
+          "narrationDurationSec": 8.48,
+          "videoDurationSec": 10,
+          "motionMode": "ai-video",
+          "backgroundTone": "warm-dusk",
+          "musicMood": "somber-tense",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_zh.wav",
+          "effectiveDurationSec": 8.48
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-4",
+          "index": 4,
+          "title": "Drinking the Yellow and Wei Rivers",
+          "folder": "03_scenes/scene_04_drinking-the-yellow-and-wei-",
+          "keyframePath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_zh.wav",
+            "en": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_en.wav"
+          },
+          "durationSec": 8.31,
+          "narrationDurationSec": 8.31,
+          "videoDurationSec": 10,
+          "motionMode": "ai-video",
+          "backgroundTone": "warm-dusk",
+          "musicMood": "somber-tense",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_zh.wav",
+          "effectiveDurationSec": 8.31
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-5",
+          "index": 5,
+          "title": "Falling Short of the Great Marsh",
+          "folder": "03_scenes/scene_05_falling-short-of-the-great-m",
+          "keyframePath": "03_scenes/scene_05_falling-short-of-the-great-m/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_05_falling-short-of-the-great-m/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_05_falling-short-of-the-great-m/vo_zh.wav",
+            "en": "03_scenes/scene_05_falling-short-of-the-great-m/vo_en.wav"
+          },
+          "durationSec": 8.82,
+          "narrationDurationSec": 8.82,
+          "videoDurationSec": 10,
+          "motionMode": "ai-video",
+          "backgroundTone": "warm-dusk",
+          "musicMood": "somber-tense",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_05_falling-short-of-the-great-m/vo_zh.wav",
+          "effectiveDurationSec": 8.82
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-6",
+          "index": 6,
+          "title": "The Blooming Denglin Peach Forest",
+          "folder": "03_scenes/scene_06_the-blooming-denglin-peach-f",
+          "keyframePath": "03_scenes/scene_06_the-blooming-denglin-peach-f/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_zh.wav",
+            "en": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_en.wav"
+          },
+          "durationSec": 10.5,
+          "narrationDurationSec": 9.9,
+          "videoDurationSec": 11,
+          "motionMode": "ai-video",
+          "backgroundTone": "daylight-paper",
+          "musicMood": "joyful-finale",
+          "characterIds": [],
+          "referenceMode": "style-only",
+          "voiceoverPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_zh.wav",
+          "effectiveDurationSec": 10.5
+        }
+      ]
+    },
+    "en": {
+      "locale": "en",
+      "totalDurationSec": 81.48,
+      "scenes": [
+        {
+          "id": "pilot-kuafu-s-1796056021086-1",
+          "index": 1,
+          "title": "Mountain Giant Looks to the Sun",
+          "folder": "03_scenes/scene_01_mountain-giant-looks-to-the-",
+          "keyframePath": "03_scenes/scene_01_mountain-giant-looks-to-the-/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_zh.wav",
+            "en": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_en.wav"
+          },
+          "durationSec": 14.26,
+          "narrationDurationSec": 14.26,
+          "videoDurationSec": 11,
+          "motionMode": "ai-video",
+          "backgroundTone": "daylight-paper",
+          "musicMood": "heroic-warm",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_en.wav",
+          "effectiveDurationSec": 14.26
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-2",
+          "index": 2,
+          "title": "Striding Across Peaks Westward",
+          "folder": "03_scenes/scene_02_striding-across-peaks-westwa",
+          "keyframePath": "03_scenes/scene_02_striding-across-peaks-westwa/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_02_striding-across-peaks-westwa/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_02_striding-across-peaks-westwa/vo_zh.wav",
+            "en": "03_scenes/scene_02_striding-across-peaks-westwa/vo_en.wav"
+          },
+          "durationSec": 12.96,
+          "narrationDurationSec": 12.96,
+          "videoDurationSec": 11,
+          "motionMode": "ai-video",
+          "backgroundTone": "daylight-paper",
+          "musicMood": "heroic-warm",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_02_striding-across-peaks-westwa/vo_en.wav",
+          "effectiveDurationSec": 12.96
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-3",
+          "index": 3,
+          "title": "Parched in Yugu Sunset Valley",
+          "folder": "03_scenes/scene_03_parched-in-yugu-sunset-valle",
+          "keyframePath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_zh.wav",
+            "en": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_en.wav"
+          },
+          "durationSec": 10.99,
+          "narrationDurationSec": 10.99,
+          "videoDurationSec": 10,
+          "motionMode": "ai-video",
+          "backgroundTone": "warm-dusk",
+          "musicMood": "somber-tense",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_en.wav",
+          "effectiveDurationSec": 10.99
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-4",
+          "index": 4,
+          "title": "Drinking the Yellow and Wei Rivers",
+          "folder": "03_scenes/scene_04_drinking-the-yellow-and-wei-",
+          "keyframePath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_zh.wav",
+            "en": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_en.wav"
+          },
+          "durationSec": 10.7,
+          "narrationDurationSec": 10.7,
+          "videoDurationSec": 10,
+          "motionMode": "ai-video",
+          "backgroundTone": "warm-dusk",
+          "musicMood": "somber-tense",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_en.wav",
+          "effectiveDurationSec": 10.7
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-5",
+          "index": 5,
+          "title": "Falling Short of the Great Marsh",
+          "folder": "03_scenes/scene_05_falling-short-of-the-great-m",
+          "keyframePath": "03_scenes/scene_05_falling-short-of-the-great-m/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_05_falling-short-of-the-great-m/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_05_falling-short-of-the-great-m/vo_zh.wav",
+            "en": "03_scenes/scene_05_falling-short-of-the-great-m/vo_en.wav"
+          },
+          "durationSec": 11.92,
+          "narrationDurationSec": 11.92,
+          "videoDurationSec": 10,
+          "motionMode": "ai-video",
+          "backgroundTone": "warm-dusk",
+          "musicMood": "somber-tense",
+          "characterIds": [
+            "kuafu"
+          ],
+          "referenceMode": "full",
+          "voiceoverPath": "03_scenes/scene_05_falling-short-of-the-great-m/vo_en.wav",
+          "effectiveDurationSec": 11.92
+        },
+        {
+          "id": "pilot-kuafu-s-1796056021086-6",
+          "index": 6,
+          "title": "The Blooming Denglin Peach Forest",
+          "folder": "03_scenes/scene_06_the-blooming-denglin-peach-f",
+          "keyframePath": "03_scenes/scene_06_the-blooming-denglin-peach-f/keyframe.jpg",
+          "videoClipPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/clip.mp4",
+          "voiceoverPaths": {
+            "zh": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_zh.wav",
+            "en": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_en.wav"
+          },
+          "durationSec": 14.55,
+          "narrationDurationSec": 14.1,
+          "videoDurationSec": 11,
+          "motionMode": "ai-video",
+          "backgroundTone": "daylight-paper",
+          "musicMood": "joyful-finale",
+          "characterIds": [],
+          "referenceMode": "style-only",
+          "voiceoverPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_en.wav",
+          "effectiveDurationSec": 14.55
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "pilot-kuafu-s-1796056021086-1",
+      "index": 1,
+      "title": "Mountain Giant Looks to the Sun",
+      "folder": "03_scenes/scene_01_mountain-giant-looks-to-the-",
+      "keyframePath": "03_scenes/scene_01_mountain-giant-looks-to-the-/keyframe.jpg",
+      "videoClipPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/clip.mp4",
+      "voiceoverPaths": {
+        "zh": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_zh.wav",
+        "en": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_en.wav"
+      },
+      "durationSec": 14.26,
+      "narrationDurationSec": 14.26,
+      "videoDurationSec": 11,
+      "motionMode": "ai-video",
+      "backgroundTone": "daylight-paper",
+      "musicMood": "heroic-warm",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "voiceoverPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_en.wav",
+      "effectiveDurationSec": 14.26
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-2",
+      "index": 2,
+      "title": "Striding Across Peaks Westward",
+      "folder": "03_scenes/scene_02_striding-across-peaks-westwa",
+      "keyframePath": "03_scenes/scene_02_striding-across-peaks-westwa/keyframe.jpg",
+      "videoClipPath": "03_scenes/scene_02_striding-across-peaks-westwa/clip.mp4",
+      "voiceoverPaths": {
+        "zh": "03_scenes/scene_02_striding-across-peaks-westwa/vo_zh.wav",
+        "en": "03_scenes/scene_02_striding-across-peaks-westwa/vo_en.wav"
+      },
+      "durationSec": 12.96,
+      "narrationDurationSec": 12.96,
+      "videoDurationSec": 11,
+      "motionMode": "ai-video",
+      "backgroundTone": "daylight-paper",
+      "musicMood": "heroic-warm",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "voiceoverPath": "03_scenes/scene_02_striding-across-peaks-westwa/vo_en.wav",
+      "effectiveDurationSec": 12.96
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-3",
+      "index": 3,
+      "title": "Parched in Yugu Sunset Valley",
+      "folder": "03_scenes/scene_03_parched-in-yugu-sunset-valle",
+      "keyframePath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/keyframe.jpg",
+      "videoClipPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/clip.mp4",
+      "voiceoverPaths": {
+        "zh": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_zh.wav",
+        "en": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_en.wav"
+      },
+      "durationSec": 10.99,
+      "narrationDurationSec": 10.99,
+      "videoDurationSec": 10,
+      "motionMode": "ai-video",
+      "backgroundTone": "warm-dusk",
+      "musicMood": "somber-tense",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "voiceoverPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_en.wav",
+      "effectiveDurationSec": 10.99
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-4",
+      "index": 4,
+      "title": "Drinking the Yellow and Wei Rivers",
+      "folder": "03_scenes/scene_04_drinking-the-yellow-and-wei-",
+      "keyframePath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/keyframe.jpg",
+      "videoClipPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/clip.mp4",
+      "voiceoverPaths": {
+        "zh": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_zh.wav",
+        "en": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_en.wav"
+      },
+      "durationSec": 10.7,
+      "narrationDurationSec": 10.7,
+      "videoDurationSec": 10,
+      "motionMode": "ai-video",
+      "backgroundTone": "warm-dusk",
+      "musicMood": "somber-tense",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "voiceoverPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_en.wav",
+      "effectiveDurationSec": 10.7
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-5",
+      "index": 5,
+      "title": "Falling Short of the Great Marsh",
+      "folder": "03_scenes/scene_05_falling-short-of-the-great-m",
+      "keyframePath": "03_scenes/scene_05_falling-short-of-the-great-m/keyframe.jpg",
+      "videoClipPath": "03_scenes/scene_05_falling-short-of-the-great-m/clip.mp4",
+      "voiceoverPaths": {
+        "zh": "03_scenes/scene_05_falling-short-of-the-great-m/vo_zh.wav",
+        "en": "03_scenes/scene_05_falling-short-of-the-great-m/vo_en.wav"
+      },
+      "durationSec": 11.92,
+      "narrationDurationSec": 11.92,
+      "videoDurationSec": 10,
+      "motionMode": "ai-video",
+      "backgroundTone": "warm-dusk",
+      "musicMood": "somber-tense",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "voiceoverPath": "03_scenes/scene_05_falling-short-of-the-great-m/vo_en.wav",
+      "effectiveDurationSec": 11.92
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-6",
+      "index": 6,
+      "title": "The Blooming Denglin Peach Forest",
+      "folder": "03_scenes/scene_06_the-blooming-denglin-peach-f",
+      "keyframePath": "03_scenes/scene_06_the-blooming-denglin-peach-f/keyframe.jpg",
+      "videoClipPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/clip.mp4",
+      "voiceoverPaths": {
+        "zh": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_zh.wav",
+        "en": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_en.wav"
+      },
+      "durationSec": 14.55,
+      "narrationDurationSec": 14.1,
+      "videoDurationSec": 11,
+      "motionMode": "ai-video",
+      "backgroundTone": "daylight-paper",
+      "musicMood": "joyful-finale",
+      "characterIds": [],
+      "referenceMode": "style-only",
+      "voiceoverPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_en.wav",
+      "effectiveDurationSec": 14.55
+    }
+  ]
+}

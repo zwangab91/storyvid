@@ -1,0 +1,59 @@
+{
+  "language": "zh",
+  "voiceName": "Charon",
+  "masterTrackPaths": {
+    "onetake-1796056021139-ch1": "04_audio/narration/zh/one_take_onetake-1796056021139-ch1.wav",
+    "onetake-1796056021139-ch2": "04_audio/narration/zh/one_take_onetake-1796056021139-ch2.wav"
+  },
+  "segments": [
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-1",
+      "index": 1,
+      "narrationDurationSec": 9.72,
+      "oneTakeTrackId": "onetake-1796056021139-ch1",
+      "oneTakeStartSec": 0,
+      "oneTakeEndSec": 9.72,
+      "pauseAfterSec": 1.12
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-2",
+      "index": 2,
+      "narrationDurationSec": 9.94,
+      "oneTakeTrackId": "onetake-1796056021139-ch1",
+      "oneTakeStartSec": 9.72,
+      "oneTakeEndSec": 19.66,
+      "pauseAfterSec": 1.16
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-3",
+      "index": 3,
+      "narrationDurationSec": 8.48,
+      "oneTakeTrackId": "onetake-1796056021139-ch1",
+      "oneTakeStartSec": 19.66,
+      "oneTakeEndSec": 28.14,
+      "pauseAfterSec": 0.92
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-4",
+      "index": 4,
+      "narrationDurationSec": 8.31,
+      "oneTakeTrackId": "onetake-1796056021139-ch1",
+      "oneTakeStartSec": 28.14,
+      "oneTakeEndSec": 36.45
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-5",
+      "index": 5,
+      "narrationDurationSec": 8.82,
+      "oneTakeTrackId": "onetake-1796056021139-ch2",
+      "oneTakeStartSec": 0,
+      "oneTakeEndSec": 8.82,
+      "pauseAfterSec": 1.4
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-6",
+      "index": 6,
+      "narrationDurationSec": 9.9
+    }
+  ]
+}

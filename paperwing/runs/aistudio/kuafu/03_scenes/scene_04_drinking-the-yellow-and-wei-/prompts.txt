@@ -1,0 +1,15 @@
+SCENE 04 — Drinking the Yellow and Wei Rivers (pilot-kuafu-s-1796056021086-4)
+Duration: 10s | Motion: ai-video | Tone: warm-dusk | Mood: somber-tense
+Cast IDs: kuafu
+
+[NARRATION]
+He bent low and drank the rushing Yellow River and Wei River dry in one breath, yet his thirst still could not be quenched.
+
+[TRANSLATION]
+他俯下身，一口气喝干了奔腾的黄河与渭河，却依然无法解渴。
+
+[VISUAL PROMPT]
+Full-bleed 16:9 Eric Carle cut-paper collage under the same saturated warm-dusk amber-and-vermilion sky. Kuafu kneels deeply beside two wide, swirling ribbons of marbled turquoise-blue and ochre cut-paper water representing the Yellow and Wei Rivers winding across the valley floor. Still featuring his terracotta-ochre paper skin, clean-shaven jaw, dark topknot, hemp-brown tunic with braided sash, two golden-yellow ear-snakes, blue-green snake on his right wrist holding his dark-umber staff beside him, and golden-yellow snake on his left wrist bracing his knee, Kuafu leans close above the rushing water surface.
+
+[MOTION PROMPT]
+Start: Kuafu kneels above the wide swirling blue-and-ochre river ribbons before dipping down. Middle: He lowers his face to the water and inhales deeply; the layered cut-paper river currents swirl rapidly toward him and shrink away to reveal pale sandy riverbeds beneath. End: Kuafu lifts his head with wide parched eyes, licking his dry lips as the emptied riverbeds lie still under the dusk sky.

@@ -83,7 +83,11 @@ and all 15 request cases match byte for byte (URL, JSON body, key headers), as d
 returns. The port can also send the requests of Paperwing as it was on Nov 30 (`b6556b2`, the code AI Studio's own
 Kuafu was made with): a manifest's `"paperwing": "b6556b2"`, in the deviations below; `compare.py --version b6556b2`
 checks that against a `b6556b2` checkout, case by case (its 15 cases, with a Chinese storyboard in place of the locked
-cast, which `b6556b2` did not have).
+cast, which `b6556b2` did not have). `paperwing/parity/archive_check.py` checks a whole run that starts from a
+Paperwing archive (a manifest's `"archive"`, below): it runs the manifest over canned replies and compares every
+keyframe and clip request with what Paperwing's Auto Produce asks its server for on the same project (its argument
+building transcribed from `autoPipelineRunner.ts`, each clip's length from its `computeTargetVideoDurationSec`, each
+request sent by its real server functions). For AI Studio's Kuafu at `b6556b2` all 12 match (6 keyframes, 6 clips).
 
 ```text
  pilot storyboard ──or── manuscript ─► [Director: gemini-4-hydrogen, with Google Search grounding]
@@ -119,6 +123,7 @@ cast, which `b6556b2` did not have).
 | `moods.py`, `measure.py` | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`, the estimates and media measuring in `apiClient.ts` |
 | `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` | `src/utils/cinemaEngine.ts`: a CanvasRenderingContext2D stand-in on Skia (HarfBuzz shaping, per-character font fallback, the web fonts the page loads with Chrome's weight matching and optical sizing), and Web Audio `AudioParam` automation rendered incrementally |
 | `manifest.py` | `"kind": "paperwing"` manifests (`paperwing/runs/`), made by `python -m paperwing make` on Cloud Run |
+| `archive.py` | `src/utils/googleDriveArchive.ts` `loadProjectFromDrive` ("Load from Drive"): a Paperwing Studio archive folder (`project_manifest.json`, `01_story/` … `06_renders/`) as a project, for a manifest's `"archive"` |
 | `gcs.py`, `store.py` | not ported (Paperwing saves to Drive by hand): the bucket and its film versions, below |
 | `pilots.json`, `pilot_assets/` | `src/data/pilotStories.ts` and the pilot art Paperwing ships |
 
@@ -249,6 +254,21 @@ The differences are:
   other request were the same on both dates. The Kuafu pilot's own bible and notes also changed, but a fresh rebuild
   replaces them before they are sent. Use it with `"mode": "fresh-rebuild"` (`runs/pw_kuafu_nov30.json`); AI Studio
   may also have run edits that were never pushed, and every draw differs, so a comparison is of kind, not of frames.
+- `"archive"` (a manifest key, in place of `"pilot"` or `"custom"`: a folder relative to the manifest), with
+  `"locale"` and `"remake"`: start a run from a Paperwing Studio archive, the folder Paperwing's Drive sync writes,
+  so a run can reuse another studio's exact story, storyboard, cast, sheets, narration, keyframes and cues
+  (`runs/aistudio/kuafu` is AI Studio's own 夸父, the Drive archive `shanhaijing/kuafu`, synced Dec 2, without its
+  clips and master films). `archive.load_project` opens it field by field as Paperwing's "Load from Drive" does
+  (`loadProjectFromDrive`, `googleDriveArchive.ts` @ `32bc637`), copying the media files byte for byte; a file the
+  folder lacks is left out, as one missing from Drive is, so Auto Produce makes it. `"locale"` switches to that audio
+  locale first (`switch_project_audio_locale`, as the locale switcher does; absent: the one the archive was saved in),
+  and `"remake"` (any of `voices sheets keyframes clips music`) leaves those assets out so the run makes them again:
+  Paperwing has no such switch (in Paperwing one would clear them by hand), so this is the deviation; with neither
+  key, the run is "Load from Drive" followed by Auto Produce. The archive is committed with the manifest, so the
+  Cloud Run image carries it (without its clips and films, which a run of it makes). Manifests:
+  `pw_kuafu_aistudio.json` (AI Studio's keyframes and sheet, only the six clips made, Nov 30 requests: $4.38) and
+  `pw_kuafu_aistudio_keyframes.json` (its storyboard and sheet, keyframes and clips made again; run it with
+  `stages=keyframes` to draw only the six keyframes, about $0.27). `archive_check.py` checks their requests.
 - `"parallel": N` (a manifest key, 1–8; `PAPERWING_PARALLEL` overrides it, and `--parallel N` on
   `python -m paperwing run` and `python -m paperwing make` overrides both; absent, 0 or 1 by default, which is
   Paperwing's one call at a time). Paperwing starts each Gemini call when the one before has returned, so a 7–8 beat
@@ -647,6 +667,7 @@ sheet), and 夸父 beat 4 is tagged scenery-only although the narration has Kuaf
 storyvid/
 ├── paperwing/          # the pipeline: Python port of Paperwing Studio (section 4)
 │   ├── runs/           # film manifests (pw_<film>_r3.json: the four pilots' fresh rebuilds)
+│   │   └── aistudio/kuafu/  # AI Studio's 夸父 as a Paperwing Studio archive (a manifest's "archive")
 │   ├── job.py          # one film run on Cloud Run; cloudrun.py starts, lists and follows runs
 │   ├── gcs.py, store.py, previews.py   # the bucket, film versions, the Library's preview copies
 │   ├── parity/         # the parity check against Paperwing's TypeScript server

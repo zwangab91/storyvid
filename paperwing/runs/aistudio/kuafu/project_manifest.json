@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "studio": "Paperwing Studio",
+  "archiveRef": {
+    "series": "shanhaijing",
+    "project": "kuafu",
+    "autoSave": false,
+    "locked": false,
+    "lastSyncedAt": 1796241260072
+  },
+  "project": {
+    "id": "pilot-kuafu",
+    "slug": "kuafu-chases-the-sun",
+    "title": "Kuafu Chases the Sun",
+    "nativeTitle": "夸父逐日",
+    "subtitle": "Chinese myth — racing the blazing sun into a peach grove",
+    "language": "en",
+    "activeAudioLocale": "en",
+    "isPilot": true,
+    "voiceName": "Charon",
+    "imageQuality": "high",
+    "videoClipDuration": "auto",
+    "musicPrompt": "Gentle 30-second acoustic Chinese storybook chamber music featuring a warm bamboo dizi flute, delicate plucked guzheng, soft wooden clappers, and a warm cello drone, playful yet mythic and tender, pure instrumental with no vocals.",
+    "musicVolume": 0.28,
+    "captionMode": "bilingual",
+    "useSearchGrounding": true,
+    "castLocked": false,
+    "updatedAt": 1796241260072
+  },
+  "departments": {
+    "story": {
+      "manuscriptPath": "01_story/manuscript.txt",
+      "pronunciationGuidePath": "01_story/pronunciation_guide.txt",
+      "storyboardPath": "01_story/storyboard.json",
+      "groundingTracePath": "01_story/grounding_trace.json"
+    },
+    "lookdev": {
+      "styleBiblePath": "02_lookdev/style_bible.json",
+      "artDirectionPath": "02_lookdev/art_direction.md",
+      "coverPath": "02_lookdev/cover.jpg",
+      "masterReferenceSheetPath": "02_lookdev/master_reference_sheet.jpg",
+      "characters": [
+        {
+          "id": "kuafu",
+          "name": "Kuafu (夸父)",
+          "role": "Giant deity-descended sun-chaser of the Northern Great Wilderness",
+          "folder": "02_lookdev/characters/kuafu",
+          "referenceSheetPath": "02_lookdev/characters/kuafu/reference_sheet.jpg"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "pilot-kuafu-s-1796056021086-1",
+        "index": 1,
+        "title": "Mountain Giant Looks to the Sun",
+        "folder": "03_scenes/scene_01_mountain-giant-looks-to-the-",
+        "keyframePath": "03_scenes/scene_01_mountain-giant-looks-to-the-/keyframe.jpg",
+        "videoClipPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/clip.mp4",
+        "voiceoverPaths": {
+          "zh": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_zh.wav",
+          "en": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_en.wav"
+        },
+        "durationSec": 11,
+        "narrationDurationSec": 14.26,
+        "videoDurationSec": 11,
+        "motionMode": "ai-video",
+        "backgroundTone": "daylight-paper",
+        "musicMood": "heroic-warm",
+        "characterIds": [
+          "kuafu"
+        ],
+        "referenceMode": "full"
+      },
+      {
+        "id": "pilot-kuafu-s-1796056021086-2",
+        "index": 2,
+        "title": "Striding Across Peaks Westward",
+        "folder": "03_scenes/scene_02_striding-across-peaks-westwa",
+        "keyframePath": "03_scenes/scene_02_striding-across-peaks-westwa/keyframe.jpg",
+        "videoClipPath": "03_scenes/scene_02_striding-across-peaks-westwa/clip.mp4",
+        "voiceoverPaths": {
+          "zh": "03_scenes/scene_02_striding-across-peaks-westwa/vo_zh.wav",
+          "en": "03_scenes/scene_02_striding-across-peaks-westwa/vo_en.wav"
+        },
+        "durationSec": 11,
+        "narrationDurationSec": 12.96,
+        "videoDurationSec": 11,
+        "motionMode": "ai-video",
+        "backgroundTone": "daylight-paper",
+        "musicMood": "heroic-warm",
+        "characterIds": [
+          "kuafu"
+        ],
+        "referenceMode": "full"
+      },
+      {
+        "id": "pilot-kuafu-s-1796056021086-3",
+        "index": 3,
+        "title": "Parched in Yugu Sunset Valley",
+        "folder": "03_scenes/scene_03_parched-in-yugu-sunset-valle",
+        "keyframePath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/keyframe.jpg",
+        "videoClipPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/clip.mp4",
+        "voiceoverPaths": {
+          "zh": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_zh.wav",
+          "en": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_en.wav"
+        },
+        "durationSec": 10,
+        "narrationDurationSec": 10.99,
+        "videoDurationSec": 10,
+        "motionMode": "ai-video",
+        "backgroundTone": "warm-dusk",
+        "musicMood": "somber-tense",
+        "characterIds": [
+          "kuafu"
+        ],
+        "referenceMode": "full"
+      },
+      {
+        "id": "pilot-kuafu-s-1796056021086-4",
+        "index": 4,
+        "title": "Drinking the Yellow and Wei Rivers",
+        "folder": "03_scenes/scene_04_drinking-the-yellow-and-wei-",
+        "keyframePath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/keyframe.jpg",
+        "videoClipPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/clip.mp4",
+        "voiceoverPaths": {
+          "zh": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_zh.wav",
+          "en": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_en.wav"
+        },
+        "durationSec": 10,
+        "narrationDurationSec": 10.7,
+        "videoDurationSec": 10,
+        "motionMode": "ai-video",
+        "backgroundTone": "warm-dusk",
+        "musicMood": "somber-tense",
+        "characterIds": [
+          "kuafu"
+        ],
+        "referenceMode": "full"
+      },
+      {
+        "id": "pilot-kuafu-s-1796056021086-5",
+        "index": 5,
+        "title": "Falling Short of the Great Marsh",
+        "folder": "03_scenes/scene_05_falling-short-of-the-great-m",
+        "keyframePath": "03_scenes/scene_05_falling-short-of-the-great-m/keyframe.jpg",
+        "videoClipPath": "03_scenes/scene_05_falling-short-of-the-great-m/clip.mp4",
+        "voiceoverPaths": {
+          "zh": "03_scenes/scene_05_falling-short-of-the-great-m/vo_zh.wav",
+          "en": "03_scenes/scene_05_falling-short-of-the-great-m/vo_en.wav"
+        },
+        "durationSec": 10,
+        "narrationDurationSec": 11.92,
+        "videoDurationSec": 10,
+        "motionMode": "ai-video",
+        "backgroundTone": "warm-dusk",
+        "musicMood": "somber-tense",
+        "characterIds": [
+          "kuafu"
+        ],
+        "referenceMode": "full"
+      },
+      {
+        "id": "pilot-kuafu-s-1796056021086-6",
+        "index": 6,
+        "title": "The Blooming Denglin Peach Forest",
+        "folder": "03_scenes/scene_06_the-blooming-denglin-peach-f",
+        "keyframePath": "03_scenes/scene_06_the-blooming-denglin-peach-f/keyframe.jpg",
+        "videoClipPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/clip.mp4",
+        "voiceoverPaths": {
+          "zh": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_zh.wav",
+          "en": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_en.wav"
+        },
+        "durationSec": 13,
+        "narrationDurationSec": 14.1,
+        "videoDurationSec": 11,
+        "motionMode": "ai-video",
+        "backgroundTone": "daylight-paper",
+        "musicMood": "joyful-finale",
+        "characterIds": [],
+        "referenceMode": "style-only"
+      }
+    ],
+    "audio": {
+      "locales": {
+        "zh": {
+          "language": "zh",
+          "voiceName": "Charon",
+          "scriptPath": "01_story/scripts/zh.json",
+          "timingMapPath": "04_audio/narration/zh/timing_map.json",
+          "masterTrackPaths": {
+            "onetake-1796056021139-ch1": "04_audio/narration/zh/one_take_onetake-1796056021139-ch1.wav",
+            "onetake-1796056021139-ch2": "04_audio/narration/zh/one_take_onetake-1796056021139-ch2.wav"
+          }
+        },
+        "en": {
+          "language": "en",
+          "voiceName": "Charon",
+          "scriptPath": "01_story/scripts/en.json",
+          "timingMapPath": "04_audio/narration/en/timing_map.json",
+          "masterTrackPaths": {
+            "onetake-1796203027003-ch1": "04_audio/narration/en/one_take_onetake-1796203027003-ch1.wav",
+            "onetake-1796203027003-ch2": "04_audio/narration/en/one_take_onetake-1796203027003-ch2.wav"
+          }
+        }
+      },
+      "musicCuesPath": "04_audio/music/cues.json",
+      "musicMasterPath": "04_audio/music/master.mp3",
+      "musicCuePaths": {
+        "heroic-warm": "04_audio/music/heroic-warm.mp3",
+        "somber-tense": "04_audio/music/somber-tense.mp3",
+        "joyful-finale": "04_audio/music/joyful-finale.mp3"
+      }
+    },
+    "subtitles": {
+      "zh": "05_subtitles/captions_zh.srt",
+      "en": "05_subtitles/captions_en.srt",
+      "bilingual": "05_subtitles/captions_bilingual.srt"
+    },
+    "renders": {
+      "timelinePath": "06_renders/timeline.json",
+      "files": [
+        {
+          "file": "master_en.mp4",
+          "path": "06_renders/master_en.mp4",
+          "locale": "en",
+          "format": "mp4",
+          "fingerprint": "6fc7d007a2fe7f9889459981296a05a81e424f7b79a5555d39ca3a28ac47c095",
+          "exportedAt": 1796241131399
+        },
+        {
+          "file": "master_zh.mp4",
+          "path": "06_renders/master_zh.mp4",
+          "locale": "zh",
+          "format": "mp4",
+          "fingerprint": "2e28b5d23fa0360afbc74addddc5bedd9cf29ef1344bfa2cb780b6b95ed841ab",
+          "exportedAt": 1796240405967
+        }
+      ]
+    }
+  }
+}

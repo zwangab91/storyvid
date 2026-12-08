@@ -1,0 +1,56 @@
+{
+  "id": "pilot-kuafu-s-1796056021086-4",
+  "index": 4,
+  "title": "Drinking the Yellow and Wei Rivers",
+  "narrationText": "He bent low and drank the rushing Yellow River and Wei River dry in one breath, yet his thirst still could not be quenched.",
+  "translationText": "他俯下身，一口气喝干了奔腾的黄河与渭河，却依然无法解渴。",
+  "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage under the same saturated warm-dusk amber-and-vermilion sky. Kuafu kneels deeply beside two wide, swirling ribbons of marbled turquoise-blue and ochre cut-paper water representing the Yellow and Wei Rivers winding across the valley floor. Still featuring his terracotta-ochre paper skin, clean-shaven jaw, dark topknot, hemp-brown tunic with braided sash, two golden-yellow ear-snakes, blue-green snake on his right wrist holding his dark-umber staff beside him, and golden-yellow snake on his left wrist bracing his knee, Kuafu leans close above the rushing water surface.",
+  "motionPrompt": "Start: Kuafu kneels above the wide swirling blue-and-ochre river ribbons before dipping down. Middle: He lowers his face to the water and inhales deeply; the layered cut-paper river currents swirl rapidly toward him and shrink away to reveal pale sandy riverbeds beneath. End: Kuafu lifts his head with wide parched eyes, licking his dry lips as the emptied riverbeds lie still under the dusk sky.",
+  "backgroundTone": "warm-dusk",
+  "musicMood": "somber-tense",
+  "characterIds": [
+    "kuafu"
+  ],
+  "referenceMode": "full",
+  "lastResolvedReferenceMode": "full",
+  "durationSec": 10,
+  "motionMode": "ai-video",
+  "keyframePath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/keyframe.jpg",
+  "videoClipPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/clip.mp4",
+  "videoDurationSec": 10,
+  "videoRenderedNarrationText": "他俯下身，一口气喝干了奔腾的黄河与渭河，却依然无法解渴。",
+  "voiceoverPaths": {
+    "zh": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_zh.wav",
+    "en": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_en.wav"
+  },
+  "narrationDurationSec": 10.7,
+  "recordedNarrationText": "He bent low and drank the rushing Yellow River and Wei River dry in one breath, yet his thirst still could not be quenched.",
+  "recordedPronunciationGuide": "",
+  "oneTakeTrackId": "onetake-1796203027003-ch1",
+  "oneTakeStartSec": 38.21,
+  "oneTakeEndSec": 48.915,
+  "locales": {
+    "zh": {
+      "narrationText": "他俯下身，一口气喝干了奔腾的黄河与渭河，却依然无法解渴。",
+      "translationText": "He bent low and drank the rushing Yellow River and Wei River dry in one breath, yet his thirst still could not be quenched.",
+      "voiceoverPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_zh.wav",
+      "narrationDurationSec": 8.31,
+      "recordedNarrationText": "他俯下身，一口气喝干了奔腾的黄河与渭河，却依然无法解渴。",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796056021139-ch1",
+      "oneTakeStartSec": 28.14,
+      "oneTakeEndSec": 36.45
+    },
+    "en": {
+      "narrationText": "He bent low and drank the rushing Yellow River and Wei River dry in one breath, yet his thirst still could not be quenched.",
+      "translationText": "他俯下身，一口气喝干了奔腾的黄河与渭河，却依然无法解渴。",
+      "voiceoverPath": "03_scenes/scene_04_drinking-the-yellow-and-wei-/vo_en.wav",
+      "narrationDurationSec": 10.7,
+      "recordedNarrationText": "He bent low and drank the rushing Yellow River and Wei River dry in one breath, yet his thirst still could not be quenched.",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796203027003-ch1",
+      "oneTakeStartSec": 38.21,
+      "oneTakeEndSec": 48.915
+    }
+  }
+}

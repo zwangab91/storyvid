@@ -1,0 +1,19 @@
+{
+  "musicPrompt": "Gentle 30-second acoustic Chinese storybook chamber music featuring a warm bamboo dizi flute, delicate plucked guzheng, soft wooden clappers, and a warm cello drone, playful yet mythic and tender, pure instrumental with no vocals.",
+  "musicVolume": 0.28,
+  "masterPath": "04_audio/music/master.mp3",
+  "cues": {
+    "heroic-warm": {
+      "prompt": "Bright, curious Chinese storybook chamber music with an energetic bamboo dizi melody, rhythmic plucked guzheng arpeggios, soft frame drum beats, and warm cello accompaniment, evoking giant strides and mythic wonder, instrumental only.",
+      "path": "04_audio/music/heroic-warm.mp3"
+    },
+    "somber-tense": {
+      "prompt": "Slow, poignant Chinese storybook chamber music with a sustained airy dizi flute, sparse resonant guzheng notes, and deep bowed cello swells, conveying scorching heat, deep thirst, and quiet sacrifice, instrumental only.",
+      "path": "04_audio/music/somber-tense.mp3"
+    },
+    "joyful-finale": {
+      "prompt": "Warm, radiant Chinese storybook chamber music with a lyrical soaring bamboo dizi, lush flowing guzheng chords, gentle chimes, and comforting cello harmonies, celebrating blooming peach blossoms and gentle hope, instrumental only.",
+      "path": "04_audio/music/joyful-finale.mp3"
+    }
+  }
+}

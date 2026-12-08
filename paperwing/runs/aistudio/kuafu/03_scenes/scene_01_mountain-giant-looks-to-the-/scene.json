@@ -1,0 +1,59 @@
+{
+  "id": "pilot-kuafu-s-1796056021086-1",
+  "index": 1,
+  "title": "Mountain Giant Looks to the Sun",
+  "narrationText": "Amid the ancient northern mountains of the Great Wilderness, the giant Kuafu, adorned with twin snakes, gazed at the blazing sun and set off in pursuit.",
+  "translationText": "远古北方大荒的群山间，巨人夸父戴着双蛇，望向耀眼的太阳，迈步追去。",
+  "visualPrompt": "Full-bleed 16:9 Eric Carle painted tissue-paper collage. On the left, standing tall upon jagged indigo-slate and ochre mountain peaks of the Northern Great Wilderness, stands Kuafu: a towering broad-shouldered giant with warm terracotta-ochre paper skin, clean-shaven jaw, dark ink topknot, rough-woven hemp-brown tunic with braided reed sash, two small golden-yellow snakes coiled on his ears, a blue-green snake around his right wrist, a golden-yellow snake around his left wrist, and a tall dark-umber staff held upright in his hand. He stands poised with feet planted, gazing upward toward a huge textured vermilion-and-saffron painted paper sun shining in the bright daylight-paper sky on the upper right.",
+  "motionPrompt": "Start: Kuafu stands rooted on the mountain peak gazing up at the bright paper sun as thin paper clouds drift slowly. Middle: He tightens his grip on his dark-umber staff, leans his massive torso forward, and lifts his right knee high as the ear-snakes and wrist-snakes sway gently. End: Kuafu steps boldly forward off the craggy ridge toward the glowing sun, tunic hem fluttering.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "kuafu"
+  ],
+  "referenceMode": "full",
+  "lastResolvedReferenceMode": "full",
+  "durationSec": 11,
+  "motionMode": "ai-video",
+  "keyframePath": "03_scenes/scene_01_mountain-giant-looks-to-the-/keyframe.jpg",
+  "videoClipPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/clip.mp4",
+  "videoDurationSec": 11,
+  "videoRenderedNarrationText": "远古北方大荒的群山间，巨人夸父戴着双蛇，望向耀眼的太阳，迈步追去。",
+  "voiceoverPaths": {
+    "zh": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_zh.wav",
+    "en": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_en.wav"
+  },
+  "narrationDurationSec": 14.26,
+  "recordedNarrationText": "Amid the ancient northern mountains of the Great Wilderness, the giant Kuafu, adorned with twin snakes, gazed at the blazing sun and set off in pursuit.",
+  "recordedPronunciationGuide": "",
+  "oneTakeTrackId": "onetake-1796203027003-ch1",
+  "oneTakeStartSec": 0,
+  "oneTakeEndSec": 14.26,
+  "pauseAfterSec": 0.8,
+  "locales": {
+    "zh": {
+      "narrationText": "远古北方大荒的群山间，巨人夸父戴着双蛇，望向耀眼的太阳，迈步追去。",
+      "translationText": "Amid the ancient northern mountains of the Great Wilderness, the giant Kuafu, adorned with twin snakes, gazed at the blazing sun and set off in pursuit.",
+      "voiceoverPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_zh.wav",
+      "narrationDurationSec": 9.72,
+      "recordedNarrationText": "远古北方大荒的群山间，巨人夸父戴着双蛇，望向耀眼的太阳，迈步追去。",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796056021139-ch1",
+      "oneTakeStartSec": 0,
+      "oneTakeEndSec": 9.72,
+      "pauseAfterSec": 1.12
+    },
+    "en": {
+      "narrationText": "Amid the ancient northern mountains of the Great Wilderness, the giant Kuafu, adorned with twin snakes, gazed at the blazing sun and set off in pursuit.",
+      "translationText": "远古北方大荒的群山间，巨人夸父戴着双蛇，望向耀眼的太阳，迈步追去。",
+      "voiceoverPath": "03_scenes/scene_01_mountain-giant-looks-to-the-/vo_en.wav",
+      "narrationDurationSec": 14.26,
+      "recordedNarrationText": "Amid the ancient northern mountains of the Great Wilderness, the giant Kuafu, adorned with twin snakes, gazed at the blazing sun and set off in pursuit.",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796203027003-ch1",
+      "oneTakeStartSec": 0,
+      "oneTakeEndSec": 14.26,
+      "pauseAfterSec": 0.8
+    }
+  }
+}

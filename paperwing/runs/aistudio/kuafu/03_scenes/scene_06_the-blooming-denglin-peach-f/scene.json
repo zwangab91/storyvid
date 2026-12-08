@@ -1,0 +1,54 @@
+{
+  "id": "pilot-kuafu-s-1796056021086-6",
+  "index": 6,
+  "title": "The Blooming Denglin Peach Forest",
+  "narrationText": "The fallen staff took root and sprouted, transforming into the vast and radiant Denglin peach forest, laden with blossoms and fruit swaying in the breeze.",
+  "translationText": "落地的长杖生根发芽，化作广袤绚丽的桃林，花果满枝，迎风摇曳。",
+  "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage bathed in a fresh, radiant daylight-paper morning sky of soft sky-blue and warm golden light. Lying peacefully across a gentle swell of rich umber-and-ochre painted paper soil in the foreground is the discarded dark-umber staff, untouched and still before sprouting, surrounded by quiet sunlit meadow grass and distant rolling indigo-blue hills.",
+  "motionPrompt": "Start: The dark-umber staff rests still on the sunlit painted earth under the soft morning sky. Middle: Vibrant mineral-jade paper shoots unfurl rapidly from the staff, rising and branching into lush deciduous peach trees spreading across the entire hillside, bursting with layered pink-and-vermilion blossoms and glowing saffron-gold peaches. End: A wide, sunlit Denglin peach forest sways gently in a warm breeze as pink paper petals drift softly through the golden air.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "joyful-finale",
+  "characterIds": [],
+  "referenceMode": "style-only",
+  "lastResolvedReferenceMode": "style-only",
+  "durationSec": 13,
+  "motionMode": "ai-video",
+  "keyframePath": "03_scenes/scene_06_the-blooming-denglin-peach-f/keyframe.jpg",
+  "videoClipPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/clip.mp4",
+  "videoDurationSec": 11,
+  "videoRenderedNarrationText": "落地的长杖生根发芽，化作广袤绚丽的桃林，花果满枝，迎风摇曳。",
+  "voiceoverPaths": {
+    "zh": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_zh.wav",
+    "en": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_en.wav"
+  },
+  "narrationDurationSec": 14.1,
+  "recordedNarrationText": "The fallen staff took root and sprouted, transforming into the vast and radiant Denglin peach forest, laden with blossoms and fruit swaying in the breeze.",
+  "recordedPronunciationGuide": "",
+  "oneTakeTrackId": "onetake-1796203027003-ch2",
+  "oneTakeStartSec": 11.92,
+  "oneTakeEndSec": 26.017,
+  "locales": {
+    "zh": {
+      "narrationText": "落地的长杖生根发芽，化作广袤绚丽的桃林，花果满枝，迎风摇曳。",
+      "translationText": "The fallen staff took root and sprouted, transforming into the vast and radiant Denglin peach forest, laden with blossoms and fruit swaying in the breeze.",
+      "voiceoverPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_zh.wav",
+      "narrationDurationSec": 9.9,
+      "recordedNarrationText": "落地的长杖生根发芽，化作广袤绚丽的桃林，花果满枝，迎风摇曳。",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796203027003-ch2",
+      "oneTakeStartSec": 11.92,
+      "oneTakeEndSec": 26.017
+    },
+    "en": {
+      "narrationText": "The fallen staff took root and sprouted, transforming into the vast and radiant Denglin peach forest, laden with blossoms and fruit swaying in the breeze.",
+      "translationText": "落地的长杖生根发芽，化作广袤绚丽的桃林，花果满枝，迎风摇曳。",
+      "voiceoverPath": "03_scenes/scene_06_the-blooming-denglin-peach-f/vo_en.wav",
+      "narrationDurationSec": 14.1,
+      "recordedNarrationText": "The fallen staff took root and sprouted, transforming into the vast and radiant Denglin peach forest, laden with blossoms and fruit swaying in the breeze.",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796203027003-ch2",
+      "oneTakeStartSec": 11.92,
+      "oneTakeEndSec": 26.017
+    }
+  }
+}

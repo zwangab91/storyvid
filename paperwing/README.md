@@ -13,6 +13,7 @@ request bodies and post-processing, and the same sequence of steps a person runs
 | Stage components' handlers (One-Take with auto-split, cast sheets, keyframes, clips, mood cues) | `studio.py` (`stage*`) |
 | `src/utils/autoPipelineRunner.ts` (Auto Produce, its own version of each step) | `studio.py` (`run`, `auto_*`) |
 | `src/utils/audioLocales.ts`, `AudioLocaleSwitcher` (a narration per language, One-Take dub) | `locales.py`, `studio.py` |
+| `src/utils/googleDriveArchive.ts` (`loadProjectFromDrive`, "Load from Drive") | `archive.py` (a manifest's `"archive"`) |
 | `src/utils/cinemaEngine.ts` (Export Story Film)           | `cinema.py`, drawn with `canvas.py` (Skia), audio automation in `audio_param.py`, fonts in `fonts.py` |
 
 Media are files under the project folder rather than data URLs; `project.json` keeps Paperwing's `StoryProject` fields.
@@ -45,7 +46,14 @@ stand-in for the Gemini API in `tests/paperwing_fake.py`).
 
 Parity with Paperwing itself: `python paperwing/parity/compare.py --paperwing <checkout> --project <finished project>`
 runs Paperwing's own TypeScript server functions and this port side by side on the same inputs and compares every HTTP
-request they send (URL, body, key headers). All 14 request types match exactly.
+request they send (URL, body, key headers). All 15 request cases match exactly, also with `--version b6556b2` (the
+Nov 30 requests). `parity/archive_check.py --paperwing <checkout> <manifest>` does the same for a whole run that
+starts from a Paperwing archive.
+
+A manifest can start from a Paperwing Studio archive, the folder Paperwing's Drive sync writes, instead of a pilot or
+a custom story: `"archive": "aistudio/kuafu"` (AI Studio's own 夸父, committed under `runs/`), `"locale": "zh"` and
+`"remake": ["keyframes", "clips"]` (what to make again; the rest is reused byte for byte). See
+`runs/pw_kuafu_aistudio*.json` and ARCHITECTURE.md section 4.
 
 Auto Produce has Paperwing's two modes: `"smart-complete"` (default; keeps what is done and a pilot's own storyboard)
 and `"fresh-rebuild"` (re-runs the Director on the manuscript, even for a pilot, and remakes everything). Give a

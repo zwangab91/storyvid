@@ -1,0 +1,59 @@
+{
+  "id": "pilot-kuafu-s-1796056021086-3",
+  "index": 3,
+  "title": "Parched in Yugu Sunset Valley",
+  "narrationText": "Reaching Yugu Valley where the sun descends, the scorching blaze parched the air, and Kuafu felt an unbearable thirst.",
+  "translationText": "追到太阳落下的禺谷，炽热的光芒烤干了空气，夸父感到口渴难耐。",
+  "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage under a saturated warm-dusk sky painted in blazing vermilion, burnt orange, and deep amber tissue paper. Kuafu stands in the dry rocky bowl of Yugu Valley at center frame—his towering terracotta-ochre form, clean-shaven face beaded with subtle painted sweat, dark topknot, hemp-brown tunic, two golden-yellow ear-snakes, blue-green right-wrist snake, golden-yellow left-wrist snake, and tall dark-umber staff—facing the immense glowing red-orange sun hovering low over the western canyon rim, shimmering heat-wave paper strips curling around the cracked valley floor.",
+  "motionPrompt": "Start: Kuafu stands tall in the blazing red-orange valley facing the low giant sun as shimmering paper heat ripples upward. Middle: His broad shoulders slump slightly, he tilts his head back, and raises his left hand with the golden snake toward his dry throat and brow while planting his staff firmly for balance. End: Kuafu pants heavily, eyes squinting in the intense dusk glare before turning toward distant rivers.",
+  "backgroundTone": "warm-dusk",
+  "musicMood": "somber-tense",
+  "characterIds": [
+    "kuafu"
+  ],
+  "referenceMode": "full",
+  "lastResolvedReferenceMode": "full",
+  "durationSec": 10,
+  "motionMode": "ai-video",
+  "keyframePath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/keyframe.jpg",
+  "videoClipPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/clip.mp4",
+  "videoDurationSec": 10,
+  "videoRenderedNarrationText": "追到太阳落下的禺谷，炽热的光芒烤干了空气，夸父感到口渴难耐。",
+  "voiceoverPaths": {
+    "zh": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_zh.wav",
+    "en": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_en.wav"
+  },
+  "narrationDurationSec": 10.99,
+  "recordedNarrationText": "Reaching Yugu Valley where the sun descends, the scorching blaze parched the air, and Kuafu felt an unbearable thirst.",
+  "recordedPronunciationGuide": "",
+  "oneTakeTrackId": "onetake-1796203027003-ch1",
+  "oneTakeStartSec": 27.22,
+  "oneTakeEndSec": 38.21,
+  "pauseAfterSec": 0.86,
+  "locales": {
+    "zh": {
+      "narrationText": "追到太阳落下的禺谷，炽热的光芒烤干了空气，夸父感到口渴难耐。",
+      "translationText": "Reaching Yugu Valley where the sun descends, the scorching blaze parched the air, and Kuafu felt an unbearable thirst.",
+      "voiceoverPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_zh.wav",
+      "narrationDurationSec": 8.48,
+      "recordedNarrationText": "追到太阳落下的禺谷，炽热的光芒烤干了空气，夸父感到口渴难耐。",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796056021139-ch1",
+      "oneTakeStartSec": 19.66,
+      "oneTakeEndSec": 28.14,
+      "pauseAfterSec": 0.92
+    },
+    "en": {
+      "narrationText": "Reaching Yugu Valley where the sun descends, the scorching blaze parched the air, and Kuafu felt an unbearable thirst.",
+      "translationText": "追到太阳落下的禺谷，炽热的光芒烤干了空气，夸父感到口渴难耐。",
+      "voiceoverPath": "03_scenes/scene_03_parched-in-yugu-sunset-valle/vo_en.wav",
+      "narrationDurationSec": 10.99,
+      "recordedNarrationText": "Reaching Yugu Valley where the sun descends, the scorching blaze parched the air, and Kuafu felt an unbearable thirst.",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796203027003-ch1",
+      "oneTakeStartSec": 27.22,
+      "oneTakeEndSec": 38.21,
+      "pauseAfterSec": 0.86
+    }
+  }
+}

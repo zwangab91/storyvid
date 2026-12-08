@@ -1,0 +1,59 @@
+{
+  "id": "pilot-kuafu-s-1796056021086-5",
+  "index": 5,
+  "title": "Falling Short of the Great Marsh",
+  "narrationText": "Kuafu pressed onward toward the Great Marsh in the north, yet succumbed to thirst halfway along the road, letting go of his staff.",
+  "translationText": "夸父继续奔向北方大泽，终因口渴在半路倒下，松开了手中的长杖。",
+  "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage under a quiet fading warm-dusk sky of muted rose, indigo-violet, and pale amber. Across a vast desolate northern plain stretching toward a faint distant blue paper marsh on the horizon, Kuafu staggers forward on trembling knees—his terracotta-ochre body, clean-shaven weary face, dark topknot, hemp-brown tunic, two golden-yellow ear-snakes, blue-green right-wrist snake, and golden-yellow left-wrist snake—leaning heavily upon his tall dark-umber staff just before collapsing.",
+  "motionPrompt": "Start: Kuafu staggers forward on trembling legs leaning on his staff toward the distant northern marsh. Middle: His strength fades, his knees buckle gently downward, and his massive body settles softly onto the painted ochre-and-indigo earth as his eyes close peacefully. End: Kuafu's right fingers slowly uncurl and release the dark-umber staff, which rests squarely upon the quiet ground beside him.",
+  "backgroundTone": "warm-dusk",
+  "musicMood": "somber-tense",
+  "characterIds": [
+    "kuafu"
+  ],
+  "referenceMode": "full",
+  "lastResolvedReferenceMode": "full",
+  "durationSec": 10,
+  "motionMode": "ai-video",
+  "keyframePath": "03_scenes/scene_05_falling-short-of-the-great-m/keyframe.jpg",
+  "videoClipPath": "03_scenes/scene_05_falling-short-of-the-great-m/clip.mp4",
+  "videoDurationSec": 10,
+  "videoRenderedNarrationText": "夸父继续奔向北方大泽，终因口渴在半路倒下，松开了手中的长杖。",
+  "voiceoverPaths": {
+    "zh": "03_scenes/scene_05_falling-short-of-the-great-m/vo_zh.wav",
+    "en": "03_scenes/scene_05_falling-short-of-the-great-m/vo_en.wav"
+  },
+  "narrationDurationSec": 11.92,
+  "recordedNarrationText": "Kuafu pressed onward toward the Great Marsh in the north, yet succumbed to thirst halfway along the road, letting go of his staff.",
+  "recordedPronunciationGuide": "",
+  "oneTakeTrackId": "onetake-1796203027003-ch2",
+  "oneTakeStartSec": 0,
+  "oneTakeEndSec": 11.92,
+  "pauseAfterSec": 0.92,
+  "locales": {
+    "zh": {
+      "narrationText": "夸父继续奔向北方大泽，终因口渴在半路倒下，松开了手中的长杖。",
+      "translationText": "Kuafu pressed onward toward the Great Marsh in the north, yet succumbed to thirst halfway along the road, letting go of his staff.",
+      "voiceoverPath": "03_scenes/scene_05_falling-short-of-the-great-m/vo_zh.wav",
+      "narrationDurationSec": 8.82,
+      "recordedNarrationText": "夸父继续奔向北方大泽，终因口渴在半路倒下，松开了手中的长杖。",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796056021139-ch2",
+      "oneTakeStartSec": 0,
+      "oneTakeEndSec": 8.82,
+      "pauseAfterSec": 1.4
+    },
+    "en": {
+      "narrationText": "Kuafu pressed onward toward the Great Marsh in the north, yet succumbed to thirst halfway along the road, letting go of his staff.",
+      "translationText": "夸父继续奔向北方大泽，终因口渴在半路倒下，松开了手中的长杖。",
+      "voiceoverPath": "03_scenes/scene_05_falling-short-of-the-great-m/vo_en.wav",
+      "narrationDurationSec": 11.92,
+      "recordedNarrationText": "Kuafu pressed onward toward the Great Marsh in the north, yet succumbed to thirst halfway along the road, letting go of his staff.",
+      "recordedPronunciationGuide": "",
+      "oneTakeTrackId": "onetake-1796203027003-ch2",
+      "oneTakeStartSec": 0,
+      "oneTakeEndSec": 11.92,
+      "pauseAfterSec": 0.92
+    }
+  }
+}

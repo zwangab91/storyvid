@@ -1,0 +1,15 @@
+SCENE 05 — Falling Short of the Great Marsh (pilot-kuafu-s-1796056021086-5)
+Duration: 10s | Motion: ai-video | Tone: warm-dusk | Mood: somber-tense
+Cast IDs: kuafu
+
+[NARRATION]
+Kuafu pressed onward toward the Great Marsh in the north, yet succumbed to thirst halfway along the road, letting go of his staff.
+
+[TRANSLATION]
+夸父继续奔向北方大泽，终因口渴在半路倒下，松开了手中的长杖。
+
+[VISUAL PROMPT]
+Full-bleed 16:9 Eric Carle cut-paper collage under a quiet fading warm-dusk sky of muted rose, indigo-violet, and pale amber. Across a vast desolate northern plain stretching toward a faint distant blue paper marsh on the horizon, Kuafu staggers forward on trembling knees—his terracotta-ochre body, clean-shaven weary face, dark topknot, hemp-brown tunic, two golden-yellow ear-snakes, blue-green right-wrist snake, and golden-yellow left-wrist snake—leaning heavily upon his tall dark-umber staff just before collapsing.
+
+[MOTION PROMPT]
+Start: Kuafu staggers forward on trembling legs leaning on his staff toward the distant northern marsh. Middle: His strength fades, his knees buckle gently downward, and his massive body settles softly onto the painted ochre-and-indigo earth as his eyes close peacefully. End: Kuafu's right fingers slowly uncurl and release the dark-umber staff, which rests squarely upon the quiet ground beside him.

@@ -1,0 +1,49 @@
+{
+  "language": "en",
+  "voiceName": "Charon",
+  "pronunciationGuide": "",
+  "scenes": [
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-1",
+      "index": 1,
+      "title": "Mountain Giant Looks to the Sun",
+      "narrationText": "Amid the ancient northern mountains of the Great Wilderness, the giant Kuafu, adorned with twin snakes, gazed at the blazing sun and set off in pursuit.",
+      "translationText": "远古北方大荒的群山间，巨人夸父戴着双蛇，望向耀眼的太阳，迈步追去。"
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-2",
+      "index": 2,
+      "title": "Striding Across Peaks Westward",
+      "narrationText": "Gripping his staff and twin snakes, Kuafu faced the golden light and leaped across towering mountains and deep gorges, racing swiftly westward.",
+      "translationText": "夸父手握长杖与双蛇，迎着金光跨过层层高山与峡谷，一路向西飞奔。"
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-3",
+      "index": 3,
+      "title": "Parched in Yugu Sunset Valley",
+      "narrationText": "Reaching Yugu Valley where the sun descends, the scorching blaze parched the air, and Kuafu felt an unbearable thirst.",
+      "translationText": "追到太阳落下的禺谷，炽热的光芒烤干了空气，夸父感到口渴难耐。"
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-4",
+      "index": 4,
+      "title": "Drinking the Yellow and Wei Rivers",
+      "narrationText": "He bent low and drank the rushing Yellow River and Wei River dry in one breath, yet his thirst still could not be quenched.",
+      "translationText": "他俯下身，一口气喝干了奔腾的黄河与渭河，却依然无法解渴。"
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-5",
+      "index": 5,
+      "title": "Falling Short of the Great Marsh",
+      "narrationText": "Kuafu pressed onward toward the Great Marsh in the north, yet succumbed to thirst halfway along the road, letting go of his staff.",
+      "translationText": "夸父继续奔向北方大泽，终因口渴在半路倒下，松开了手中的长杖。"
+    },
+    {
+      "sceneId": "pilot-kuafu-s-1796056021086-6",
+      "index": 6,
+      "title": "The Blooming Denglin Peach Forest",
+      "narrationText": "The fallen staff took root and sprouted, transforming into the vast and radiant Denglin peach forest, laden with blossoms and fruit swaying in the breeze.",
+      "translationText": "落地的长杖生根发芽，化作广袤绚丽的桃林，花果满枝，迎风摇曳。"
+    }
+  ]
+}

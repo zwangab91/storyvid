@@ -1,0 +1,159 @@
+{
+  "useSearchGrounding": true,
+  "sources": [
+    {
+      "title": "xhd.cn",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEWM3Mieof961dBpbu1Bmra9yPgM5EsXa65nt8GHSyG9kwfipefr2F476T8hVpP7SHFejd68st-uEU41MgZnFEcTH1sApPxhHj1dKhsE_OC09ASGDZLwRiE"
+    },
+    {
+      "title": "wikipedia.org",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDWvhbnPxDp3LHujI6NOP26E_M0sfTBRQY8FtfUwiyqJ39Qsv6dRrgwX9rcj9nEroURB4mIruJpupjUqWxXHUjTWLYQyZosNbivYRF8VAr9vaOyIDPLxvk0wdTYYwz6fIkaw0V3Y3i"
+    },
+    {
+      "title": "guwendao.net",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHm3W5k8zIBpl6nAvq5ZbJz2uRG8_caJhzb4IHhZV7z8PlIMLbMnE7K2kNeNJTT66NiETXm5JEGvg3Sf7yHGc_spVlJWe7enCQgZgjCxSXPHS86Sns1Hd35-GmOTJOv5V0kg0lCvvGsO1uV"
+    },
+    {
+      "title": "guoxue123.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIQpavj5ZB4kiCsTycW0Lp34x7yxuiBhCrkkOgVn4t0Km0zS8wfYF5nMe2HDiugDho-9Fux7q7JC-U5KkANFlIwzTQcn-Md62D-U3oWU6xjMVzaCKnKnYlb_rGDaC_dtWWNml_Wqmlfw=="
+    },
+    {
+      "title": "guoxue.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9hOezgQqU05GRtg_JY4H0wQ9At92_QTj2g8DmcrRP94c42783VlTgOLxvWKsrzwTJq0EUcA6UguomZjmzbyASjwK6UUJMUzWcaFXTth19BQpBgJWrSUse8Q=="
+    },
+    {
+      "title": "cbaigui.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHs0HBOWKpVFK_7LTFCEAG4uCjCdzQw5eTYaDE-XAb4_5KN5-FUn1P-HRlFfmwGRk-Ly_18xHR5wQjXmvz0VhCMKxkZcWIiN_AM-b_lw0t23WP3wGePXLPoKw=="
+    },
+    {
+      "title": "wikisource.org",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVGzWI0nrkHXrDWadl7ppxG4toUBRjA2ef5Z1YIfgeZhs9_xZxATqF7it5lo837TOxIF6_Ss0B_l0VpVO-1mhS9AF53UPpXG2tdoBYMNRZos4f1ujl8gOrE_6YHdhSylBCkgYiTVmr82OGqJfuRgVquZs_UOVWNcOnKy3JlOMOknSZvkRrhw=="
+    },
+    {
+      "title": "kekeshici.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdpCvtfP9_x0BEK7-jN6L3pDuI040MGYZAxCvBk-ufjm4cqZDYmyvS5ylvkS5_L_dds5NYCMjtZFMG_4TmWskYQ2VqXAhZER2LnQniTsidksoAkFN_cFcEi49LCV-F6xB6cMHsAKaT_irsHsyBBAf22HJ9aO7t-llMkPM="
+    },
+    {
+      "title": "wikisource.org",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEymCaaDVK3BS1RACD6A07Bd_owA5xrIiHEQrPEneKmCzOyd6zqrjt8jgEcYICBRkXgIozI_Iznr7AC4RK59zXn0WI1Ukf94lFFqa_dsPEWthvOszfzaqDYbht5T4QH5x0BtlYwALmP7N84r1SaZsIkXJPrpTyQJk2NUvBEZ_wb4egnOOM4kaOaAN5O"
+    },
+    {
+      "title": "ctext.org",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWfp_lj5Kxwrl58I7RWxlZCPRGsDUeXp2lqUsa1h1r-_W9rws4HagzkUEV2yUeR_YfiVRdsapRHok92TUy16Cxo7dgPLW_hW7NgcCCRTK80udAOuYh2nhVUhU7-zLMD0JWMG6HDaa4nlxMDoLWxQ=="
+    },
+    {
+      "title": "wikisource.org",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExr-W7YBq8ZSVqZFUXjW_ILJFLFkCb8EyjLyTDXRWh6xQx1tq8P5ZKSeFWmi0cXBgLf2JLA1xIWJ_hVkC-XWF-41ODxkPaf9JK-SbRV53oUtFRsKN6mh60GRtcGbU7scgrmQVpEbzd89RElEqXOqC17aCA-YCX5-WrSyKyHimXL_wC38tAt1ILO0qy_96Ing=="
+    },
+    {
+      "title": "wenwuchina.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1o4KMwMDY8PunizzkeRaYI8N6LkcfV-JTgIug4sM8kaUZCtt3IMlYvYHzRlV6CIy8Ln45n8XA5e2tYwjT0dhZXGOpo6mOgmwOPP1PYFvRiMWJxSSDos8JpUpe4RtOIYYLIUJGwA=="
+    },
+    {
+      "title": "dongliw.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTeIxBkCl0edgslbt0MwPC31mOfpsXkiQTfN3A1FPpMbF8KwEmZiPYu3lBJEMZHR-oa5OjbazqKsbt6w4ODRRiA1y1G-x4NcypxsAt2YEy0AbLPMn6zriDmt4lqw=="
+    },
+    {
+      "title": "baike.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6vgBkWebXVDpeS9hNrTlcvqzH4uq-L2OmJ3q1qDqadjf4RkJPCV9cWPNt_S3hB0LElE4FVmlTyHywd4q6OMf5WDznHUnrG5YzP8RY3TIhHtNRcaBbFspzRqP7sXZr0i12Qt0="
+    },
+    {
+      "title": "sina.com.cn",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLUA7cxaiToE0Z9oQqp0M_lFsND22Gbm3pYDK5DoVpeAZzEun71p7Z-N7jDQ7niq8pfzkhucfijLA46UZNbG2Fmk29vAYZHnitUWTckvFQeF_-Z0bA-yj6QvRbalgjz1njmQdzxcZEcvCefg=="
+    },
+    {
+      "title": "wikipedia.org",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZKNJ3I4Z7C0zqVlTTUK-0TfttS9VTQlhytYA2tg5Uz8ucbayr8xZiMekzi6LTAj_r-8bmZiYxgxGdzX_xEow5Q6roAAQQYlo-XBIBoCic_luBmfCzeqid_7WP8tqahAQtEbQoe6otWtBFCk1ztP6-RoIqgm2v4f0="
+    },
+    {
+      "title": "toutiao.com",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGpRohwirv7HTwKZVQFKxRqKN4X60-dLhwS2n1br9cTa6Bclyvfc0lpG_RwgwrLnOxhjnjCKOLdwKOEJGcPc9D65EK-JUGLFQHyXDE5YkzfBSCTshnzjCohhk9U29-t7SPwijWnXkwatvg="
+    },
+    {
+      "title": "quanxue.cn",
+      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3eIexzxAK_9Enk4L7jjhlB-KLdrWY0lmJp_U_tK23y_OOhKU0-KcQp90QKKgg1_ID_8GTWpH0XZqtMzpQ34RdftrLJldGXbrPUJuvHRtT_r5aLbilVl02fnjee_yNgMl7qOzWpAPJzZ6_N7Tm0g7Elw=="
+    }
+  ],
+  "trace": {
+    "notes": "### 1. Canonical Source Texts & Classical Quotes\n\n* **《山海经·海外北经》** *(earliest primary narrative)*:\n  > 「夸父与日逐走，入日。渴欲得饮，饮于河、渭；河、渭不足，北饮大泽。未至，道渴而死。弃其杖，化为邓林。」\n  > 「博父国在聂耳东，其为人大，右手操青蛇，左手操黄蛇。邓林在其东，二树木。一曰博父。」 *(Note: \"博父\" is a textual variant of \"夸父\"; several modern annotated editions emend the first instance to \"夸父国\".)*\n* **《山海经·大荒北经》** *(adds lineage, appearance, and a conflicting death tradition)*:\n  > 「大荒之中，有山名曰成都载天。有人珥两黄蛇，把两黄蛇，名曰夸父。后土生信，信生夸父。夸父不量力，欲追日景，逮之于禺谷。将饮河而不足也，将走大泽，未至，死于此。应龙已杀蚩尤，又杀夸父，乃去南方处之，故南方多雨。」\n* **《山海经·大荒东经》**:\n  > 「大荒东北隅中，有山曰凶犁土丘。应龙出南极，杀蚩尤与夸父……」\n* **《列子·汤问》** *(adds corpse-nourishment detail and forest scale)*:\n  > 「夸父不量力，欲追日影，逐之于隅谷之际。渴欲得饮，赴饮河渭。河渭不足，将走北饮大泽。未至，道渴而死。弃其杖，尸膏肉所浸，生邓林，邓林弥广数千里焉。」\n* **《淮南子·墬形训》**:\n  > 「夸父弃其策，是为邓林。」\n* **《山海经·中山经》** *(source of the \"Peach Forest\" identification)*:\n  > 「又西九十里，曰夸父之山……其北有林焉，名曰桃林，是广员三百里，其中多马。」 *(Qing scholar Bi Yuan noted \"邓\" and \"桃\" are phonetically close, identifying Denglin as Taolin/Peach Forest).*\n\n---\n\n### 2. Canonical Character Details\n\n* **Species & Lineage**: A **giant / deity-descended figure** (神人/巨人), not an ordinary mortal. *Dahuang Beijing* identifies him as the son of Xin (信) and grandson of the earth/underworld deity Houtu (后土), and *Haiwai Beijing* associates him with a giant clan/state (夸父国/博父国). *(Note: Elsewhere in the \"Mountain Classics\" of Shan Hai Jing, \"夸父/举父\" also refers to an ape-like mythical beast, though in the sun-chasing myth he is explicitly anthropomorphic: \"有人\" / \"其为人大\".)*\n* **Physical Size**: Massive/giant stature (\"其为人大\"); no specific height is given in the classical texts.\n* **Colors & Accessories (Snakes)**:\n  * *Dahuang Beijing*: Wearing **two yellow snakes** (`两黄蛇`) through/on his ears and holding **two yellow snakes** (`两黄蛇`) in his hands.\n  * *Haiwai Beijing*: Holding a **green/blue-green snake** (`青蛇`) in his right hand and a **yellow snake** (`黄蛇`) in his left hand.\n* **Props**: A staff/rod (\"杖\" in *Shan Hai Jing* and *Liezi*; \"策\" in *Huainanzi*). Its material (e.g., wood) is not explicitly specified in the classical texts.\n* **Clothing, Skin, & Hair Colors**: **Not specified** in any canonical source text (*Shan Hai Jing*, *Liezi*, or *Huainanzi*).\n\n---\n\n### 3. Canonical Plot Details\n\n1. **Origin**: Resides at Mount Chengdu Zaitian (成都载天) in the Northern Great Wilderness (大荒).\n2. **Chase**: Races against the sun or the sun's shadow (\"与日逐走，入日\" / \"欲追日景\") until reaching the sunset valley Yugu (禺谷 / 隅谷). *Dahuang Beijing* and *Liezi* explicitly describe him as overestimating his own strength (\"夸父不量力\").\n3. **Thirst**: Becomes parched and drinks from the Yellow River (河) and Wei River (渭) (*Dahuang Beijing* mentions only the Yellow River), which are not enough to slake his thirst.\n4. **Death**: Heads north to drink from the Great Marsh (大泽), but **dies of thirst on the road** (\"未至，道渴而死\") before reaching it. *(Conflicting tradition in Dahuang Dongjing and Dahuang Beijing: slain by the winged dragon Yinglong [应龙].)*\n5. **Aftermath**: He discards his staff (\"弃其杖\"). In *Haiwai Beijing*, the staff turns into Denglin (邓林), further noted as consisting of two giant trees (\"二树木\"). In *Liezi*, the discarded staff is **soaked by the fat and flesh of his corpse** (\"尸膏肉所浸\"), giving rise to Denglin stretching thousands of *li*.\n\n---\n\n### 4. Inaccuracies & Non-Canonical Embellishments in the Draft\n\n| Draft Element | Status & Correction |\n| :--- | :--- |\n| **“心地善良的巨人”** *(kind-hearted giant)* | **Non-canonical.** No classical text describes Kuafu as kind-hearted. Canonically, he is a wild, Houtu-descended deity-giant adorned with live yellow/green snakes and criticized in *Dahuang Beijing* and *Liezi* as reckless/overreaching (`不量力`). |\n| **“看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们”** *(chased the sun to bring eternal light/warmth to people)* | **Inaccurate / Modern invention.** The canonical texts give **no benevolent or altruistic motive** for the chase. He simply races the sun/sun's shadow (`与日逐走` / `欲追日景`). (Bringing warmth/light or stopping drought are modern children's-story retellings.) |\n| **“手握木杖”** *(holding a wooden staff)* | **Partially embellished.** The staff (`杖` / `策`) is canonical, though \"wood\" (`木`) is inferred rather than stated. Canonically, his iconic hand-held attributes are **snakes** (`珥两黄蛇，把两黄蛇` or `右手操青蛇，左手操黄蛇`). |\n| **“喝干了奔腾的黄河与渭河”** *(drank the Yellow and Wei rivers dry)* | **Mostly accurate.** Matches *Haiwai Beijing* and *Liezi* (`饮于河、渭；河、渭不足`), though *Dahuang Beijing* mentions only the Yellow River (`将饮河而不足也`). |\n| **“力竭倒下”** *(collapsed from exhaustion)* | **Imprecise.** The canonical cause of death is specifically **dying of thirst** (`道渴而死`)—or, in the alternate *Dahuang* tradition, being **slain by Yinglong**. |\n| **“落地的木杖化作了一片……桃林”** *(dropped staff turned into a peach forest)* | **Nuance needed.** He deliberately discards the staff (`弃其杖`); in *Liezi*, the forest grows because the staff is **soaked by his corpse's fat and flesh** (`尸膏肉所浸`). Furthermore, the original text calls it **邓林** (Denglin); \"peach forest\" (`桃林`) is a later philological identification, and *Haiwai Beijing* describes Denglin as only **two trees** (`二树木`). |\n| **“四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望”** *(evergreen, laden with fruit, sheltering travelers with sweetness and hope)* | **Inaccurate / Non-canonical.** None of these details appear in *Shan Hai Jing* or *Liezi* (the \"helping future sun-chasers/travelers\" motif is a later literary/folkloric expansion). Additionally, peach trees are **deciduous**, not **evergreen** (`四季常绿`), making that detail both non-canonical and botanically inaccurate. |",
+    "sources": [
+      {
+        "title": "xhd.cn",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEWM3Mieof961dBpbu1Bmra9yPgM5EsXa65nt8GHSyG9kwfipefr2F476T8hVpP7SHFejd68st-uEU41MgZnFEcTH1sApPxhHj1dKhsE_OC09ASGDZLwRiE"
+      },
+      {
+        "title": "wikipedia.org",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDWvhbnPxDp3LHujI6NOP26E_M0sfTBRQY8FtfUwiyqJ39Qsv6dRrgwX9rcj9nEroURB4mIruJpupjUqWxXHUjTWLYQyZosNbivYRF8VAr9vaOyIDPLxvk0wdTYYwz6fIkaw0V3Y3i"
+      },
+      {
+        "title": "guwendao.net",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHm3W5k8zIBpl6nAvq5ZbJz2uRG8_caJhzb4IHhZV7z8PlIMLbMnE7K2kNeNJTT66NiETXm5JEGvg3Sf7yHGc_spVlJWe7enCQgZgjCxSXPHS86Sns1Hd35-GmOTJOv5V0kg0lCvvGsO1uV"
+      },
+      {
+        "title": "guoxue123.com",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIQpavj5ZB4kiCsTycW0Lp34x7yxuiBhCrkkOgVn4t0Km0zS8wfYF5nMe2HDiugDho-9Fux7q7JC-U5KkANFlIwzTQcn-Md62D-U3oWU6xjMVzaCKnKnYlb_rGDaC_dtWWNml_Wqmlfw=="
+      },
+      {
+        "title": "guoxue.com",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9hOezgQqU05GRtg_JY4H0wQ9At92_QTj2g8DmcrRP94c42783VlTgOLxvWKsrzwTJq0EUcA6UguomZjmzbyASjwK6UUJMUzWcaFXTth19BQpBgJWrSUse8Q=="
+      },
+      {
+        "title": "cbaigui.com",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHs0HBOWKpVFK_7LTFCEAG4uCjCdzQw5eTYaDE-XAb4_5KN5-FUn1P-HRlFfmwGRk-Ly_18xHR5wQjXmvz0VhCMKxkZcWIiN_AM-b_lw0t23WP3wGePXLPoKw=="
+      },
+      {
+        "title": "wikisource.org",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVGzWI0nrkHXrDWadl7ppxG4toUBRjA2ef5Z1YIfgeZhs9_xZxATqF7it5lo837TOxIF6_Ss0B_l0VpVO-1mhS9AF53UPpXG2tdoBYMNRZos4f1ujl8gOrE_6YHdhSylBCkgYiTVmr82OGqJfuRgVquZs_UOVWNcOnKy3JlOMOknSZvkRrhw=="
+      },
+      {
+        "title": "kekeshici.com",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdpCvtfP9_x0BEK7-jN6L3pDuI040MGYZAxCvBk-ufjm4cqZDYmyvS5ylvkS5_L_dds5NYCMjtZFMG_4TmWskYQ2VqXAhZER2LnQniTsidksoAkFN_cFcEi49LCV-F6xB6cMHsAKaT_irsHsyBBAf22HJ9aO7t-llMkPM="
+      },
+      {
+        "title": "wikisource.org",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEymCaaDVK3BS1RACD6A07Bd_owA5xrIiHEQrPEneKmCzOyd6zqrjt8jgEcYICBRkXgIozI_Iznr7AC4RK59zXn0WI1Ukf94lFFqa_dsPEWthvOszfzaqDYbht5T4QH5x0BtlYwALmP7N84r1SaZsIkXJPrpTyQJk2NUvBEZ_wb4egnOOM4kaOaAN5O"
+      },
+      {
+        "title": "ctext.org",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWfp_lj5Kxwrl58I7RWxlZCPRGsDUeXp2lqUsa1h1r-_W9rws4HagzkUEV2yUeR_YfiVRdsapRHok92TUy16Cxo7dgPLW_hW7NgcCCRTK80udAOuYh2nhVUhU7-zLMD0JWMG6HDaa4nlxMDoLWxQ=="
+      },
+      {
+        "title": "wikisource.org",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExr-W7YBq8ZSVqZFUXjW_ILJFLFkCb8EyjLyTDXRWh6xQx1tq8P5ZKSeFWmi0cXBgLf2JLA1xIWJ_hVkC-XWF-41ODxkPaf9JK-SbRV53oUtFRsKN6mh60GRtcGbU7scgrmQVpEbzd89RElEqXOqC17aCA-YCX5-WrSyKyHimXL_wC38tAt1ILO0qy_96Ing=="
+      },
+      {
+        "title": "wenwuchina.com",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1o4KMwMDY8PunizzkeRaYI8N6LkcfV-JTgIug4sM8kaUZCtt3IMlYvYHzRlV6CIy8Ln45n8XA5e2tYwjT0dhZXGOpo6mOgmwOPP1PYFvRiMWJxSSDos8JpUpe4RtOIYYLIUJGwA=="
+      },
+      {
+        "title": "dongliw.com",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTeIxBkCl0edgslbt0MwPC31mOfpsXkiQTfN3A1FPpMbF8KwEmZiPYu3lBJEMZHR-oa5OjbazqKsbt6w4ODRRiA1y1G-x4NcypxsAt2YEy0AbLPMn6zriDmt4lqw=="
+      },
+      {
+        "title": "baike.com",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6vgBkWebXVDpeS9hNrTlcvqzH4uq-L2OmJ3q1qDqadjf4RkJPCV9cWPNt_S3hB0LElE4FVmlTyHywd4q6OMf5WDznHUnrG5YzP8RY3TIhHtNRcaBbFspzRqP7sXZr0i12Qt0="
+      },
+      {
+        "title": "sina.com.cn",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLUA7cxaiToE0Z9oQqp0M_lFsND22Gbm3pYDK5DoVpeAZzEun71p7Z-N7jDQ7niq8pfzkhucfijLA46UZNbG2Fmk29vAYZHnitUWTckvFQeF_-Z0bA-yj6QvRbalgjz1njmQdzxcZEcvCefg=="
+      },
+      {
+        "title": "wikipedia.org",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZKNJ3I4Z7C0zqVlTTUK-0TfttS9VTQlhytYA2tg5Uz8ucbayr8xZiMekzi6LTAj_r-8bmZiYxgxGdzX_xEow5Q6roAAQQYlo-XBIBoCic_luBmfCzeqid_7WP8tqahAQtEbQoe6otWtBFCk1ztP6-RoIqgm2v4f0="
+      },
+      {
+        "title": "toutiao.com",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGpRohwirv7HTwKZVQFKxRqKN4X60-dLhwS2n1br9cTa6Bclyvfc0lpG_RwgwrLnOxhjnjCKOLdwKOEJGcPc9D65EK-JUGLFQHyXDE5YkzfBSCTshnzjCohhk9U29-t7SPwijWnXkwatvg="
+      },
+      {
+        "title": "quanxue.cn",
+        "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3eIexzxAK_9Enk4L7jjhlB-KLdrWY0lmJp_U_tK23y_OOhKU0-KcQp90QKKgg1_ID_8GTWpH0XZqtMzpQ34RdftrLJldGXbrPUJuvHRtT_r5aLbilVl02fnjee_yNgMl7qOzWpAPJzZ6_N7Tm0g7Elw=="
+      }
+    ],
+    "promptBeforeGrounding": "Story Title: Kuafu Chases the Sun (夸父逐日)\nNative Language: Chinese (Mandarin)\n\nSource Story:\n远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们。夸父手握木杖，迈开大步跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑。跑得口渴难耐时，他一口气喝干了奔腾的黄河与渭河，仍未解渴，便继续向北方大泽前行。最终夸父力竭倒下，但他手中落地的木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望。",
+    "promptAfterGrounding": "Story Title: Kuafu Chases the Sun (夸父逐日)\nNative Language: Chinese (Mandarin)\n\nSource Story:\n远古时候，北方住着一位身材高大、心地善良的巨人夸父。他看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们。夸父手握木杖，迈开大步跨过层层高山与峡谷，一路迎着炽热的金光向西奔跑。跑得口渴难耐时，他一口气喝干了奔腾的黄河与渭河，仍未解渴，便继续向北方大泽前行。最终夸父力竭倒下，但他手中落地的木杖化作了一片繁茂绚丽的桃林，四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望。\n\nVerified Canonical Fact Sheet (from Google Search):\n### 1. Canonical Source Texts & Classical Quotes\n\n* **《山海经·海外北经》** *(earliest primary narrative)*:\n  > 「夸父与日逐走，入日。渴欲得饮，饮于河、渭；河、渭不足，北饮大泽。未至，道渴而死。弃其杖，化为邓林。」\n  > 「博父国在聂耳东，其为人大，右手操青蛇，左手操黄蛇。邓林在其东，二树木。一曰博父。」 *(Note: \"博父\" is a textual variant of \"夸父\"; several modern annotated editions emend the first instance to \"夸父国\".)*\n* **《山海经·大荒北经》** *(adds lineage, appearance, and a conflicting death tradition)*:\n  > 「大荒之中，有山名曰成都载天。有人珥两黄蛇，把两黄蛇，名曰夸父。后土生信，信生夸父。夸父不量力，欲追日景，逮之于禺谷。将饮河而不足也，将走大泽，未至，死于此。应龙已杀蚩尤，又杀夸父，乃去南方处之，故南方多雨。」\n* **《山海经·大荒东经》**:\n  > 「大荒东北隅中，有山曰凶犁土丘。应龙出南极，杀蚩尤与夸父……」\n* **《列子·汤问》** *(adds corpse-nourishment detail and forest scale)*:\n  > 「夸父不量力，欲追日影，逐之于隅谷之际。渴欲得饮，赴饮河渭。河渭不足，将走北饮大泽。未至，道渴而死。弃其杖，尸膏肉所浸，生邓林，邓林弥广数千里焉。」\n* **《淮南子·墬形训》**:\n  > 「夸父弃其策，是为邓林。」\n* **《山海经·中山经》** *(source of the \"Peach Forest\" identification)*:\n  > 「又西九十里，曰夸父之山……其北有林焉，名曰桃林，是广员三百里，其中多马。」 *(Qing scholar Bi Yuan noted \"邓\" and \"桃\" are phonetically close, identifying Denglin as Taolin/Peach Forest).*\n\n---\n\n### 2. Canonical Character Details\n\n* **Species & Lineage**: A **giant / deity-descended figure** (神人/巨人), not an ordinary mortal. *Dahuang Beijing* identifies him as the son of Xin (信) and grandson of the earth/underworld deity Houtu (后土), and *Haiwai Beijing* associates him with a giant clan/state (夸父国/博父国). *(Note: Elsewhere in the \"Mountain Classics\" of Shan Hai Jing, \"夸父/举父\" also refers to an ape-like mythical beast, though in the sun-chasing myth he is explicitly anthropomorphic: \"有人\" / \"其为人大\".)*\n* **Physical Size**: Massive/giant stature (\"其为人大\"); no specific height is given in the classical texts.\n* **Colors & Accessories (Snakes)**:\n  * *Dahuang Beijing*: Wearing **two yellow snakes** (`两黄蛇`) through/on his ears and holding **two yellow snakes** (`两黄蛇`) in his hands.\n  * *Haiwai Beijing*: Holding a **green/blue-green snake** (`青蛇`) in his right hand and a **yellow snake** (`黄蛇`) in his left hand.\n* **Props**: A staff/rod (\"杖\" in *Shan Hai Jing* and *Liezi*; \"策\" in *Huainanzi*). Its material (e.g., wood) is not explicitly specified in the classical texts.\n* **Clothing, Skin, & Hair Colors**: **Not specified** in any canonical source text (*Shan Hai Jing*, *Liezi*, or *Huainanzi*).\n\n---\n\n### 3. Canonical Plot Details\n\n1. **Origin**: Resides at Mount Chengdu Zaitian (成都载天) in the Northern Great Wilderness (大荒).\n2. **Chase**: Races against the sun or the sun's shadow (\"与日逐走，入日\" / \"欲追日景\") until reaching the sunset valley Yugu (禺谷 / 隅谷). *Dahuang Beijing* and *Liezi* explicitly describe him as overestimating his own strength (\"夸父不量力\").\n3. **Thirst**: Becomes parched and drinks from the Yellow River (河) and Wei River (渭) (*Dahuang Beijing* mentions only the Yellow River), which are not enough to slake his thirst.\n4. **Death**: Heads north to drink from the Great Marsh (大泽), but **dies of thirst on the road** (\"未至，道渴而死\") before reaching it. *(Conflicting tradition in Dahuang Dongjing and Dahuang Beijing: slain by the winged dragon Yinglong [应龙].)*\n5. **Aftermath**: He discards his staff (\"弃其杖\"). In *Haiwai Beijing*, the staff turns into Denglin (邓林), further noted as consisting of two giant trees (\"二树木\"). In *Liezi*, the discarded staff is **soaked by the fat and flesh of his corpse** (\"尸膏肉所浸\"), giving rise to Denglin stretching thousands of *li*.\n\n---\n\n### 4. Inaccuracies & Non-Canonical Embellishments in the Draft\n\n| Draft Element | Status & Correction |\n| :--- | :--- |\n| **“心地善良的巨人”** *(kind-hearted giant)* | **Non-canonical.** No classical text describes Kuafu as kind-hearted. Canonically, he is a wild, Houtu-descended deity-giant adorned with live yellow/green snakes and criticized in *Dahuang Beijing* and *Liezi* as reckless/overreaching (`不量力`). |\n| **“看见太阳每天东升西落，让大地陷入寒冷的黑夜，便决心追上太阳，把光明永远留给人们”** *(chased the sun to bring eternal light/warmth to people)* | **Inaccurate / Modern invention.** The canonical texts give **no benevolent or altruistic motive** for the chase. He simply races the sun/sun's shadow (`与日逐走` / `欲追日景`). (Bringing warmth/light or stopping drought are modern children's-story retellings.) |\n| **“手握木杖”** *(holding a wooden staff)* | **Partially embellished.** The staff (`杖` / `策`) is canonical, though \"wood\" (`木`) is inferred rather than stated. Canonically, his iconic hand-held attributes are **snakes** (`珥两黄蛇，把两黄蛇` or `右手操青蛇，左手操黄蛇`). |\n| **“喝干了奔腾的黄河与渭河”** *(drank the Yellow and Wei rivers dry)* | **Mostly accurate.** Matches *Haiwai Beijing* and *Liezi* (`饮于河、渭；河、渭不足`), though *Dahuang Beijing* mentions only the Yellow River (`将饮河而不足也`). |\n| **“力竭倒下”** *(collapsed from exhaustion)* | **Imprecise.** The canonical cause of death is specifically **dying of thirst** (`道渴而死`)—or, in the alternate *Dahuang* tradition, being **slain by Yinglong**. |\n| **“落地的木杖化作了一片……桃林”** *(dropped staff turned into a peach forest)* | **Nuance needed.** He deliberately discards the staff (`弃其杖`); in *Liezi*, the forest grows because the staff is **soaked by his corpse's fat and flesh** (`尸膏肉所浸`). Furthermore, the original text calls it **邓林** (Denglin); \"peach forest\" (`桃林`) is a later philological identification, and *Haiwai Beijing* describes Denglin as only **two trees** (`二树木`). |\n| **“四季常绿、硕果累累，为后来所有的旅人遮风挡雨、带来甘甜与希望”** *(evergreen, laden with fruit, sheltering travelers with sweetness and hope)* | **Inaccurate / Non-canonical.** None of these details appear in *Shan Hai Jing* or *Liezi* (the \"helping future sun-chasers/travelers\" motif is a later literary/folkloric expansion). Additionally, peach trees are **deciduous**, not **evergreen** (`四季常绿`), making that detail both non-canonical and botanically inaccurate. |",
+    "characterBibleBefore": "Kuafu is a heroic, youthful-prime folkloric giant (always clean-shaven with smooth jawline, dark expressive eyes, bold black brows—never a beard, mustache, goatee, stubble, or elderly wrinkles) crafted from layered terracotta-sienna, burnt-umber, and indigo hand-painted tissue paper with thick wild dark-indigo cut-paper hair, a draped ochre tunic, and a tall wood-grain painted staff. The Sun is an oversized blazing disc of layered vermilion, tangerine, and cadmium-yellow painted tissue-paper strips.",
+    "characterBibleAfter": "Kuafu (id: kuafu) is a towering, broad-shouldered mythical giant of the Northern Great Wilderness with warm terracotta-ochre hand-painted tissue-paper skin, a clean-shaven strong rounded jaw, dark ink-painted eyes, and thick ink-black hair gathered in a high topknot. He always wears a rough-woven hemp-brown sleeveless tunic belted with a braided reed sash, two small golden-yellow paper snakes coiled gently on his ears, a slender blue-green paper snake around his right wrist, a slender golden-yellow paper snake around his left wrist, and carries a tall rustic dark-umber staff until he discards it in Scene 5.",
+    "generatedAt": 1796056021086
+  }
+}

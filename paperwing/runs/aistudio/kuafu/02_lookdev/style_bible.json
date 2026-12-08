@@ -1,0 +1,34 @@
+{
+  "paperTexture": "rich-acrylic",
+  "edgeStyle": "crisp-scissor",
+  "backdropStyle": "archival-cream",
+  "characterBible": "Kuafu (id: kuafu) is a towering, broad-shouldered mythical giant of the Northern Great Wilderness with warm terracotta-ochre hand-painted tissue-paper skin, a clean-shaven strong rounded jaw, dark ink-painted eyes, and thick ink-black hair gathered in a high topknot. He always wears a rough-woven hemp-brown sleeveless tunic belted with a braided reed sash, two small golden-yellow paper snakes coiled gently on his ears, a slender blue-green paper snake around his right wrist, a slender golden-yellow paper snake around his left wrist, and carries a tall rustic dark-umber staff until he discards it in Scene 5.",
+  "palette": [
+    {
+      "name": "Sunlit Vermilion",
+      "hex": "#E85D2A",
+      "usage": "Blazing sun disc, dusk skies, and warm peach blossom accents"
+    },
+    {
+      "name": "Terracotta Ochre",
+      "hex": "#C8734A",
+      "usage": "Kuafu's painted paper skin and sun-baked mountain cliffs"
+    },
+    {
+      "name": "Mineral Jade",
+      "hex": "#3B8B75",
+      "usage": "Right-hand blue-green snake, sprouting leaves, and river highlights"
+    },
+    {
+      "name": "Saffron Gold",
+      "hex": "#EAB543",
+      "usage": "Ear and left-hand yellow snakes, sunbeams, and ripening peaches"
+    },
+    {
+      "name": "Indigo Slate",
+      "hex": "#2B3D54",
+      "usage": "Northern mountain shadows, ink outlines, and river depth"
+    }
+  ],
+  "styleNotes": "Full-bleed 16:9 hand-painted acrylic tissue-paper collage in the tactile spirit of Eric Carle, featuring visible dry-brush textures, layered translucent paper grains, crisp scissor-cut silhouettes, craggy mountain ridges, swirling marbled-paper rivers, and radiant sun motifs with zero borders or margins."
+}

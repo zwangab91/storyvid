@@ -1,0 +1,15 @@
+SCENE 03 — Parched in Yugu Sunset Valley (pilot-kuafu-s-1796056021086-3)
+Duration: 10s | Motion: ai-video | Tone: warm-dusk | Mood: somber-tense
+Cast IDs: kuafu
+
+[NARRATION]
+Reaching Yugu Valley where the sun descends, the scorching blaze parched the air, and Kuafu felt an unbearable thirst.
+
+[TRANSLATION]
+追到太阳落下的禺谷，炽热的光芒烤干了空气，夸父感到口渴难耐。
+
+[VISUAL PROMPT]
+Full-bleed 16:9 Eric Carle cut-paper collage under a saturated warm-dusk sky painted in blazing vermilion, burnt orange, and deep amber tissue paper. Kuafu stands in the dry rocky bowl of Yugu Valley at center frame—his towering terracotta-ochre form, clean-shaven face beaded with subtle painted sweat, dark topknot, hemp-brown tunic, two golden-yellow ear-snakes, blue-green right-wrist snake, golden-yellow left-wrist snake, and tall dark-umber staff—facing the immense glowing red-orange sun hovering low over the western canyon rim, shimmering heat-wave paper strips curling around the cracked valley floor.
+
+[MOTION PROMPT]
+Start: Kuafu stands tall in the blazing red-orange valley facing the low giant sun as shimmering paper heat ripples upward. Middle: His broad shoulders slump slightly, he tilts his head back, and raises his left hand with the golden snake toward his dry throat and brow while planting his staff firmly for balance. End: Kuafu pants heavily, eyes squinting in the intense dusk glare before turning toward distant rivers.

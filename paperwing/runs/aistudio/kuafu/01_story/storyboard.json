@@ -1,0 +1,108 @@
+{
+  "title": "Kuafu Chases the Sun",
+  "nativeTitle": "夸父逐日",
+  "language": "en",
+  "activeAudioLocale": "en",
+  "scenes": [
+    {
+      "id": "pilot-kuafu-s-1796056021086-1",
+      "index": 1,
+      "title": "Mountain Giant Looks to the Sun",
+      "folder": "03_scenes/scene_01_mountain-giant-looks-to-the-",
+      "backgroundTone": "daylight-paper",
+      "musicMood": "heroic-warm",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "durationSec": 11,
+      "narrationText": "Amid the ancient northern mountains of the Great Wilderness, the giant Kuafu, adorned with twin snakes, gazed at the blazing sun and set off in pursuit.",
+      "translationText": "远古北方大荒的群山间，巨人夸父戴着双蛇，望向耀眼的太阳，迈步追去。",
+      "visualPrompt": "Full-bleed 16:9 Eric Carle painted tissue-paper collage. On the left, standing tall upon jagged indigo-slate and ochre mountain peaks of the Northern Great Wilderness, stands Kuafu: a towering broad-shouldered giant with warm terracotta-ochre paper skin, clean-shaven jaw, dark ink topknot, rough-woven hemp-brown tunic with braided reed sash, two small golden-yellow snakes coiled on his ears, a blue-green snake around his right wrist, a golden-yellow snake around his left wrist, and a tall dark-umber staff held upright in his hand. He stands poised with feet planted, gazing upward toward a huge textured vermilion-and-saffron painted paper sun shining in the bright daylight-paper sky on the upper right.",
+      "motionPrompt": "Start: Kuafu stands rooted on the mountain peak gazing up at the bright paper sun as thin paper clouds drift slowly. Middle: He tightens his grip on his dark-umber staff, leans his massive torso forward, and lifts his right knee high as the ear-snakes and wrist-snakes sway gently. End: Kuafu steps boldly forward off the craggy ridge toward the glowing sun, tunic hem fluttering."
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-2",
+      "index": 2,
+      "title": "Striding Across Peaks Westward",
+      "folder": "03_scenes/scene_02_striding-across-peaks-westwa",
+      "backgroundTone": "daylight-paper",
+      "musicMood": "heroic-warm",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "durationSec": 11,
+      "narrationText": "Gripping his staff and twin snakes, Kuafu faced the golden light and leaped across towering mountains and deep gorges, racing swiftly westward.",
+      "translationText": "夸父手握长杖与双蛇，迎着金光跨过层层高山与峡谷，一路向西飞奔。",
+      "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage in bright daylight-paper sky streaked with saffron sunbeams. Center-right, Kuafu—towering giant with terracotta-ochre paper skin, clean-shaven jaw, dark ink topknot, hemp-brown tunic with braided sash, two golden-yellow ear-snakes, blue-green snake on his right wrist, golden-yellow snake on his left wrist, holding his tall dark-umber staff diagonally—is poised mid-stride on a high green-and-ochre mountain crest, leaning forward toward the blazing saffron sun descending toward the left horizon over layered cut-paper canyons.",
+      "motionPrompt": "Start: Kuafu balances on the mountain crest leaning forward toward the sun on the left. Middle: His jointed paper legs pump in massive rhythmic leaps from ridge to ridge as layered canyon silhouettes glide briskly past beneath him and wind ripples his tunic and coiled snakes. End: Kuafu surges westward across a wide gorge, stretching his staff forward into the golden light."
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-3",
+      "index": 3,
+      "title": "Parched in Yugu Sunset Valley",
+      "folder": "03_scenes/scene_03_parched-in-yugu-sunset-valle",
+      "backgroundTone": "warm-dusk",
+      "musicMood": "somber-tense",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "durationSec": 10,
+      "narrationText": "Reaching Yugu Valley where the sun descends, the scorching blaze parched the air, and Kuafu felt an unbearable thirst.",
+      "translationText": "追到太阳落下的禺谷，炽热的光芒烤干了空气，夸父感到口渴难耐。",
+      "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage under a saturated warm-dusk sky painted in blazing vermilion, burnt orange, and deep amber tissue paper. Kuafu stands in the dry rocky bowl of Yugu Valley at center frame—his towering terracotta-ochre form, clean-shaven face beaded with subtle painted sweat, dark topknot, hemp-brown tunic, two golden-yellow ear-snakes, blue-green right-wrist snake, golden-yellow left-wrist snake, and tall dark-umber staff—facing the immense glowing red-orange sun hovering low over the western canyon rim, shimmering heat-wave paper strips curling around the cracked valley floor.",
+      "motionPrompt": "Start: Kuafu stands tall in the blazing red-orange valley facing the low giant sun as shimmering paper heat ripples upward. Middle: His broad shoulders slump slightly, he tilts his head back, and raises his left hand with the golden snake toward his dry throat and brow while planting his staff firmly for balance. End: Kuafu pants heavily, eyes squinting in the intense dusk glare before turning toward distant rivers."
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-4",
+      "index": 4,
+      "title": "Drinking the Yellow and Wei Rivers",
+      "folder": "03_scenes/scene_04_drinking-the-yellow-and-wei-",
+      "backgroundTone": "warm-dusk",
+      "musicMood": "somber-tense",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "durationSec": 10,
+      "narrationText": "He bent low and drank the rushing Yellow River and Wei River dry in one breath, yet his thirst still could not be quenched.",
+      "translationText": "他俯下身，一口气喝干了奔腾的黄河与渭河，却依然无法解渴。",
+      "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage under the same saturated warm-dusk amber-and-vermilion sky. Kuafu kneels deeply beside two wide, swirling ribbons of marbled turquoise-blue and ochre cut-paper water representing the Yellow and Wei Rivers winding across the valley floor. Still featuring his terracotta-ochre paper skin, clean-shaven jaw, dark topknot, hemp-brown tunic with braided sash, two golden-yellow ear-snakes, blue-green snake on his right wrist holding his dark-umber staff beside him, and golden-yellow snake on his left wrist bracing his knee, Kuafu leans close above the rushing water surface.",
+      "motionPrompt": "Start: Kuafu kneels above the wide swirling blue-and-ochre river ribbons before dipping down. Middle: He lowers his face to the water and inhales deeply; the layered cut-paper river currents swirl rapidly toward him and shrink away to reveal pale sandy riverbeds beneath. End: Kuafu lifts his head with wide parched eyes, licking his dry lips as the emptied riverbeds lie still under the dusk sky."
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-5",
+      "index": 5,
+      "title": "Falling Short of the Great Marsh",
+      "folder": "03_scenes/scene_05_falling-short-of-the-great-m",
+      "backgroundTone": "warm-dusk",
+      "musicMood": "somber-tense",
+      "characterIds": [
+        "kuafu"
+      ],
+      "referenceMode": "full",
+      "durationSec": 10,
+      "narrationText": "Kuafu pressed onward toward the Great Marsh in the north, yet succumbed to thirst halfway along the road, letting go of his staff.",
+      "translationText": "夸父继续奔向北方大泽，终因口渴在半路倒下，松开了手中的长杖。",
+      "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage under a quiet fading warm-dusk sky of muted rose, indigo-violet, and pale amber. Across a vast desolate northern plain stretching toward a faint distant blue paper marsh on the horizon, Kuafu staggers forward on trembling knees—his terracotta-ochre body, clean-shaven weary face, dark topknot, hemp-brown tunic, two golden-yellow ear-snakes, blue-green right-wrist snake, and golden-yellow left-wrist snake—leaning heavily upon his tall dark-umber staff just before collapsing.",
+      "motionPrompt": "Start: Kuafu staggers forward on trembling legs leaning on his staff toward the distant northern marsh. Middle: His strength fades, his knees buckle gently downward, and his massive body settles softly onto the painted ochre-and-indigo earth as his eyes close peacefully. End: Kuafu's right fingers slowly uncurl and release the dark-umber staff, which rests squarely upon the quiet ground beside him."
+    },
+    {
+      "id": "pilot-kuafu-s-1796056021086-6",
+      "index": 6,
+      "title": "The Blooming Denglin Peach Forest",
+      "folder": "03_scenes/scene_06_the-blooming-denglin-peach-f",
+      "backgroundTone": "daylight-paper",
+      "musicMood": "joyful-finale",
+      "characterIds": [],
+      "referenceMode": "style-only",
+      "durationSec": 13,
+      "narrationText": "The fallen staff took root and sprouted, transforming into the vast and radiant Denglin peach forest, laden with blossoms and fruit swaying in the breeze.",
+      "translationText": "落地的长杖生根发芽，化作广袤绚丽的桃林，花果满枝，迎风摇曳。",
+      "visualPrompt": "Full-bleed 16:9 Eric Carle cut-paper collage bathed in a fresh, radiant daylight-paper morning sky of soft sky-blue and warm golden light. Lying peacefully across a gentle swell of rich umber-and-ochre painted paper soil in the foreground is the discarded dark-umber staff, untouched and still before sprouting, surrounded by quiet sunlit meadow grass and distant rolling indigo-blue hills.",
+      "motionPrompt": "Start: The dark-umber staff rests still on the sunlit painted earth under the soft morning sky. Middle: Vibrant mineral-jade paper shoots unfurl rapidly from the staff, rising and branching into lush deciduous peach trees spreading across the entire hillside, bursting with layered pink-and-vermilion blossoms and glowing saffron-gold peaches. End: A wide, sunlit Denglin peach forest sways gently in a warm breeze as pink paper petals drift softly through the golden air."
+    }
+  ]
+}

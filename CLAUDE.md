@@ -23,6 +23,8 @@ python -m paperwing status <project dir>         # beats, voices, sheets, keyfra
 PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir> --webm film.webm --mp4 film.mp4
 python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
 python paperwing/parity/compare.py --paperwing <b6556b2 worktree> --project <...> --version b6556b2   # Nov 30 mode
+python paperwing/parity/archive_check.py --paperwing <b6556b2 worktree> paperwing/runs/pw_kuafu_aistudio.json
+                                                 # a run from a Paperwing archive: every keyframe/clip request
 bash scripts/build_site.sh                       # build the site's pages into paperwing/ui/dist (npm)
 python -m paperwing studio                        # the site locally: built pages + API over the bucket, :8765
                                                  #   (needs PAPERWING_GCS_TOKEN; docs/VERCEL.md, Trying it locally)
@@ -80,6 +82,8 @@ marked failed after saving everything: export locally with the command above.
   After touching them (or when Paperwing changes upstream), run the parity check; all 15 cases must say IDENTICAL,
   and also with `--version b6556b2` against a `b6556b2` checkout (the `"paperwing": "b6556b2"` mode, which sends what
   AI Studio's Nov 30 Kuafu was made with).
+  After touching `studio.py`, `archive.py` or `manifest.py`, also run `archive_check.py` on both
+  `pw_kuafu_aistudio*.json` manifests: every request must say IDENTICAL.
   Improvements that change requests or orchestration (identity checks, shorter clips, pilot fixes) go behind an
   explicit option that defaults to Paperwing's behaviour, and are documented as deviations.
 - **Docs move with the code.** Any commit that changes the architecture updates `docs/ARCHITECTURE.md` in the same
@@ -120,6 +124,11 @@ marked failed after saving everything: export locally with the command above.
   The usual drift is the character sheet pasted into the clip (a frontal bust as a second head, a second copy of a
   character, a pose from the sheet): Paperwing sends the sheets to Omni and asks it to keep moving for 10–13 s. The
   opt-in `clips` input (`no-sheets`, `settle`) tests both causes; AI Studio's own Kuafu shows the same drift.
+- `paperwing/runs/aistudio/kuafu/` is AI Studio's own 夸父 as a Paperwing Studio archive (its Drive folder, without
+  clips or master films). A manifest's `"archive"` starts a run from it (`archive.py` opens it as Paperwing's "Load
+  from Drive" does), `"locale"` picks the audio locale and `"remake"` names what to make again. `pw_kuafu_aistudio`
+  makes only its six clips ($4.38); `pw_kuafu_aistudio_keyframes` with `-f stages=keyframes` redraws only its six
+  keyframes (~$0.27). Use them to compare our generations with AI Studio's on exactly AI Studio's inputs.
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it.
