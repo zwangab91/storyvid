@@ -21,6 +21,7 @@ python -m pytest -q tests/                       # all offline; test_paperwing.p
 python -m paperwing make paperwing/runs/pw_tortoise_r3.json --out /tmp/x --dry-run   # plan + cost estimate, no calls
 python -m paperwing status <project dir>         # beats, voices, sheets, keyframes, clips, cues, errors
 python -m paperwing review <project dir> --free  # the automatic review's free frame checks (paperwing/review.py)
+python -m paperwing review <project dir> --strips <out dir>   # every frame around each major finding (free)
 PAPERWING_FONTS=~/.cache/paperwing/fonts python -m paperwing export <project dir> --webm film.webm --mp4 film.mp4
 python paperwing/parity/compare.py --paperwing <paperwing-studio checkout> --project <finished project dir>
 python paperwing/parity/compare.py --paperwing <b6556b2 worktree> --project <...> --version b6556b2   # Nov 30 mode

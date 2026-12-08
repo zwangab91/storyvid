@@ -10,6 +10,7 @@
     python -m paperwing dub  OUT --locale en [--voice Puck] [--force] [--stay] [--budget 1] [--minutes 20]
     python -m paperwing status OUT
     python -m paperwing review OUT [--free] [--beats "3 5"] [--budget 1]
+    python -m paperwing review OUT --strips DIR [--span 0.5] [--width 640]
     python -m paperwing studio [--port 8765] [--host 127.0.0.1]
 
 `make` is how every film is made (the Cloud Run job, paperwing/job.py, runs it): it creates OUT from the manifest
@@ -169,7 +170,10 @@ def cmd_dub(a):
 
 
 def cmd_review(a):
-    from .review import review
+    from .review import review, strips
+    if a.strips:
+        strips(a.out, a.strips, span=a.span, width=a.width, log=_log)
+        return 0
     beats = {int(b) for b in re.split(r"[\s,]+", a.beats or "") if b} or None
     ai = None
     if not a.free:
@@ -244,6 +248,11 @@ def main(argv=None):
     v.add_argument("--beats", help="only these beats, e.g. \"3 5\"")
     v.add_argument("--budget", type=float, default=2.0, help="stop starting calls past this spend (default $2)")
     v.add_argument("--minutes", type=float, default=30)
+    v.add_argument("--strips", metavar="DIR", help="review nothing: from OUT/review.json, write a close-up of each "
+                                                   "major problem the film shows to DIR (free)")
+    v.add_argument("--span", type=float, default=1.0, help="with --strips: the seconds around each problem (default 1)")
+    v.add_argument("--width", type=int, default=240, help="with --strips: each frame's width in pixels (default 240, "
+                                                           "8 to a row; 640 shows details, 3 to a row)")
     w = sub.add_parser("studio", help="serve the site locally: Paperwing's screens over the films in the bucket")
     w.add_argument("--port", type=int, default=8765)
     w.add_argument("--host", default="127.0.0.1")

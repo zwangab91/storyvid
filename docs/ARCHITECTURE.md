@@ -266,6 +266,14 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   for the narration, ~$0.03 for the story, ~$0.03 + $0.04 a minute for the film (a 1-minute, 6-beat film: ~$0.55).
   Locally: `python -m paperwing review <dir> [--free] [--beats "3 5"] [--budget 1]` (exits 1 when a beat needs a
   retake; `--beats` checks only those clips). A budget or time stop ends the judging and keeps what was checked.
+- Checking a review's findings (`strips`, free): `python -m paperwing review <dir> --strips <out> [--span 0.5]
+  [--width 640]` reviews nothing. For each major problem in `review.json` that the film shows, it writes one PNG to
+  `<out>`: the beat's keyframe, then every frame from span/2 before the finding to span/2 after it. It takes every
+  frame because a one-frame flash can fall between sparser samples. It fits as many frames to a row as 1920 px allows.
+  `<out>` is kept outside the project folder, because a push saves that whole folder. Before a retake is asked for, a
+  Claude session uses the strips to check the judges' major findings by eye. On `kuafu-aistudio-prompts` they confirmed
+  two: the staff jumping from one hand to the other in b3 at 1.7 s, and the snake earring sliding to his mouth in b5
+  at 1.25 s.
 - A review again pays only for what changed (`reusable`): it keeps, from the folder's last review by the same
   `REVIEW_MODEL`, a beat's clip judgment while the clip has the same content (`clipSha`; a retake keeps the clip's file
   name), the narration's while every take, line and checked word does (`narrationKey`), the story's while its text

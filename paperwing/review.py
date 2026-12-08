@@ -876,6 +876,57 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
     return out
 
 
+STRIP_SPAN, STRIP_WIDTH, STRIP_ROW = 1.0, 240, 1920  # every frame of the second around a finding, 8 to a row
+
+
+def strips(folder: str, out_dir: str, span: float = STRIP_SPAN, width: int = STRIP_WIDTH, log=print) -> list[str]:
+    """Close-ups of the major problems the film shows, from folder/review.json, for whoever audits the review: one PNG
+    per finding in out_dir (not the project folder, which a push would save): the beat's keyframe, then every frame
+    from span/2 before the finding to span/2 after it (a one-frame flash falls between samples taken more sparsely),
+    each `width` pixels wide, as many to a row as fit in STRIP_ROW (a wider one shows details, fewer to a row). Free.
+    -> the files written."""
+    columns = max(2, STRIP_ROW // width)
+    with open(os.path.join(folder, "project.json"), encoding="utf-8") as f:
+        project = json.load(f)
+    with open(os.path.join(folder, "review.json"), encoding="utf-8") as f:
+        rv = json.load(f)
+    scenes = {s.get("index"): s for s in project["scenes"]}
+    os.makedirs(out_dir, exist_ok=True)
+    written = []
+    for b in rv.get("beats") or []:
+        s = scenes.get(b.get("index"))
+        clip = s and s.get("videoClipUrl") and os.path.join(folder, s["videoClipUrl"])
+        if not clip or not os.path.isfile(clip):
+            continue
+        info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                          "stream=width,height", "-of", "json", clip],
+                                         capture_output=True, text=True, check=True).stdout)["streams"][0]
+        fps, _ = _probe(clip)
+        h = max(2, round(width * info["height"] / info["width"] / 2) * 2)
+        key = s.get("keyframeImage") and os.path.join(folder, s["keyframeImage"])
+        key = key if key and os.path.isfile(key) else None
+        for x in b.get("findings") or []:
+            if x["severity"] != "major" or not x["shown"] or x.get("t") is None:
+                continue
+            start = max(0.0, round(x["t"] - span / 2, 3))
+            rows = -(-(round(span * fps) + (1 if key else 0)) // columns)
+            out = os.path.join(out_dir, f"b{b['index']}-{x['t']:.2f}s-{x['kind']}.png")
+            size = f"scale={width}:{h},setsar=1"
+            grid = f"tile={columns}x{rows}:padding=2:color=white"
+            if key:
+                cmd = ["-i", key, "-ss", str(start), "-t", str(span), "-i", clip, "-filter_complex",
+                       f"[0:v]{size}[k];[1:v]{size}[c];[k][c]concat=n=2:v=1[a];[a]{grid}"]
+            else:
+                cmd = ["-ss", str(start), "-t", str(span), "-i", clip, "-vf", f"{size},{grid}"]
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *cmd, "-frames:v", "1", out], check=True)
+            written.append(out)
+            log(f"[strips] {out}: " + ("the keyframe, then " if key else "")
+                + f"every frame from {start:.2f} to {start + span:.2f} s ({x['source']}: {x['what']})")
+    if not written:
+        log("[strips] no major problem the film shows")
+    return written
+
+
 def current(review_json: str | dict | None, project_json: str | dict | None, shas: dict | None = None) -> bool:
     """Whether a saved review is still about the film's clips: every beat it checked still has the same clip (by its
     content when `shas`, {clip path: sha256}, are given and the review recorded them; a retake keeps the file name)."""

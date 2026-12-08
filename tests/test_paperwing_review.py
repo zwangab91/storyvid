@@ -132,6 +132,31 @@ def test_a_clip_shorter_than_its_beat_is_reported_as_held(tmp_path):
     assert held and held[0]["severity"] == "minor" and b["verdict"] == "ok"
 
 
+def test_strips_show_each_major_problem_the_film_shows_frame_by_frame(tmp_path):
+    clip = shot(72)
+    clip[30] = sheet_picture()  # 1.25 s in: a major problem the film shows
+    late = shot(96)
+    late[90] = sheet_picture()  # 3.75 s in, after the film has moved on: no strip
+    folder = film(tmp_path, {1: clip, 2: late}, narration_sec=1.0)
+    R.review(folder, free_only=True, log=quiet)
+    out = str(tmp_path / "strips")
+    (path,) = R.strips(folder, out, log=quiet)
+    assert path == os.path.join(out, "b1-1.25s-sheet.png") and not os.listdir(os.path.join(folder, "media")).count("b1")
+    w, h = (int(v) for v in subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of",
+                                            "csv=p=0", path], capture_output=True, text=True, check=True)
+            .stdout.strip().split(","))
+    tw, cols = R.STRIP_WIDTH, R.STRIP_ROW // R.STRIP_WIDTH
+    th = round(tw * H / W / 2) * 2  # an even height for the encoder
+    rows = -(-(1 + FPS) // cols)  # the keyframe, then the 24 frames of the second around 1.25 s
+    assert (w, h) == (cols * tw + (cols - 1) * 2, rows * th + (rows - 1) * 2)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    grid = np.frombuffer(raw, np.uint8).reshape(h, w, 3).astype(float)
+    tile = lambda i: grid[(i // cols) * (th + 2):][:th, (i % cols) * (tw + 2):][:, :tw]
+    white = [i for i in range(1 + FPS) if tile(i).mean() > 150]  # the sheet is a white page
+    assert white == [1 + 12]  # frames from 0.75 s: frame 30 (1.25 s) is the 13th, after the keyframe
+
+
 # ------------------------------------------------------------------ the judge
 @pytest.fixture
 def fake():
