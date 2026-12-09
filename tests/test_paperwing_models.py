@@ -24,6 +24,15 @@ def quiet(*a, **k):
     pass
 
 
+def png(n: int) -> bytes:
+    """A small PNG of its own colour for picture n."""
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (64, 36), ((n * 37) % 256, (n * 91) % 256, (n * 53) % 256)).save(buf, "PNG")
+    return buf.getvalue()
+
+
 @pytest.fixture
 def gem(monkeypatch):
     fake = FakeGemini(long_first_beat=False)
@@ -139,9 +148,10 @@ def test_the_image_model_is_paperwings_unless_a_run_names_another():
 class FakeFal:
     """fal.ai's storage and queue. `fail`: answer the request's status with an error. `upload_status`: the upload's."""
 
-    def __init__(self, fail=None, upload_status=200):
+    def __init__(self, fail=None, upload_status=200, error="content checker refused it"):
         self.calls = []
         self.fail = fail
+        self.error = error
         self.upload_status = upload_status
         self.polls = {}
         self.lock = threading.Lock()
@@ -166,6 +176,8 @@ class FakeFal:
 
     def get(self, url, headers=None, timeout=None):
         self.calls.append(("GET", url, None, headers))
+        if url.startswith("https://media.example/img-"):
+            return Resp(content=png(int(url.rsplit("-", 1)[1].split(".")[0])), ctype="image/png")
         if url.startswith("https://media.example/"):
             secs = int(url.rsplit("-", 1)[1].split(".")[0])
             return Resp(content=mp4(secs), ctype="video/mp4")
@@ -177,8 +189,10 @@ class FakeFal:
             if k == 1:
                 return Resp({"status": "IN_QUEUE", "queue_position": 1})
             if self.fail and self.fail(submitted[2]):
-                return Resp({"status": "COMPLETED", "error": "content checker refused it", "error_type": "content"})
+                return Resp({"status": "COMPLETED", "error": self.error, "error_type": "content"})
             return Resp({"status": "COMPLETED", "metrics": {"inference_time": 40}})
+        if "duration" not in submitted[2]:  # a picture
+            return Resp({"images": [{"url": f"https://media.example/img-{self.calls.index(submitted) + 1}.png"}]})
         secs = int(submitted[2]["duration"])
         return Resp({"video": {"url": f"https://media.example/clip-{secs}.mp4", "content_type": "video/mp4"}})
 
@@ -297,3 +311,68 @@ def test_a_fal_clip_is_counted_against_the_budget_before_it_is_asked(tmp_path):
     with pytest.raises(M.StopRun):
         F.generate_scene_video(led, f, "seedance-2.5", kf, "runs", 9, {})  # 9 s x $0.473 > $0.50
     assert not fake.calls and led.total == 0
+
+
+# --------------------------------------------------------------------------- image_model through fal.ai
+
+def test_a_fal_image_model_draws_the_films_pictures_from_paperwings_own_requests(tmp_path, gem, fal, monkeypatch):
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path), out, log=quiet)
+    before = project(out)
+    sheets = len(before.get("characters") or []) or 1
+    pictures = {s["index"]: picture(out, s["keyframeImage"]) for s in before["scenes"]}
+    n = len(gem.calls)
+    flux = manifest(tmp_path, "pw_flux", image_model="fal:flux-3.1", export=False)
+    monkeypatch.setenv("PAPERWING_STAGES", "sheets keyframes")
+    monkeypatch.setenv("PAPERWING_REMAKE", "sheets keyframes")
+    est = M.run(flux, out, dry_run=True, log=quiet)["estimated_usd"]  # a dry run needs no key
+    assert est == round((sheets + len(before["scenes"])) * F.image_usd("flux-3.1", 2), 2)
+    with pytest.raises(M.ManifestError, match='"image_model": fal:flux-3.1 is asked through fal.ai'):
+        M.run(flux, out, log=quiet)
+    assert project(out) == before and len(gem.calls) == n
+    monkeypatch.setenv("FAL_KEY", "fal-test")
+    r = M.run(flux, out, log=quiet)
+    assert not image_calls(gem.calls[n:])  # no picture went to Gemini (its other calls still do)
+    subs = fal.submits()
+    assert len(subs) == sheets + len(before["scenes"])
+    assert all(a["aspect_ratio"] == "16:9" and a["resolution"] == "1k" and a["enable_prompt_expansion"] is False
+               for _, _, a, _ in subs)
+    edits = [a for _, u, a, _ in subs if u.endswith("/blackforestlabs/flux-3.1/edit-image")]
+    assert edits and all(a["image_urls"] and all(x.startswith("https://files.example/") for x in a["image_urls"])
+                         for a in edits)
+    assert all("image_urls" not in a for _, u, a, _ in subs if u.endswith("/text-to-image"))
+    after = project(out)
+    for a, b in zip(before["scenes"], after["scenes"]):
+        assert b["keyframeStatus"] == "ready" and picture(out, b["keyframeImage"]) != pictures[a["index"]]
+        assert any(f"Scene composition: {b['visualPrompt']}" in x["prompt"] for x in edits + [s[2] for s in subs])
+        assert {k: v for k, v in a.items() if k.startswith("video")} == \
+            {k: v for k, v in b.items() if k.startswith("video")}
+    spend = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))
+    recs = [c for c in spend["calls"] if c["model"] == "fal:flux-3.1"]
+    assert len(recs) == len(subs) and all(c["usd"] == 0.03 and c["request_id"].startswith("req-") for c in recs)
+    assert r["spent_usd"] >= 0.03 * len(subs)
+
+
+def test_a_fal_picture_that_fails_is_asked_for_once(tmp_path):
+    fake = FakeFal(fail=lambda args: True, error="model not found")
+    led = Ledger(str(tmp_path / "spend.json"))
+    ai = Client(api_key="test", session=FakeGemini(), ledger=led)
+    router = F.ImageRouter(ai, FalClient(key="fal-test", session=fake, log=quiet, sleep=lambda s: None))
+    with pytest.raises(F.FalError, match="not found"):  # pipeline._api asks again on "v1" after "not found"
+        P.generate_scene_keyframe(router, "T", "Scene", "a hill", "daylight-paper", {}, "high", reference_mode="style-only",
+                                  image_model="fal:seedream-5.5")
+    assert len(fake.submits()) == 1  # ...which is not sent to fal again
+    rec, = [c for c in led.records if c["model"] == "fal:seedream-5.5"]
+    assert rec["failed"] and rec["usd"] == F.image_usd("seedream-5.5", 0)
+
+
+def test_every_fal_image_model_is_asked_as_its_schema_says():
+    for name, m in F.IMAGE_MODELS.items():
+        endpoint, args = F.image_request(name, "p", [f"u{i}" for i in range(12)])
+        assert endpoint == m["edit"] and len(args["image_urls"]) == min(12, m["max_refs"]) and args["prompt"] == "p"
+        endpoint, args = F.image_request(name, "p", [])
+        assert endpoint == m["t2i"] and "image_urls" not in args
+        assert F.image_usd(name, 2) == round(m["usd"] + 2 * m["usd_per_ref"], 4)
+        assert M.image_model_from({"image_model": f"fal:{name}"}) == f"fal:{name}"
+    with pytest.raises(M.ManifestError):
+        M.image_model_from({"image_model": "flux-3.1"})  # a fal model is named with fal:

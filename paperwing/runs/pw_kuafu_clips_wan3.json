@@ -1,1 +1,1 @@
-{"kind": "paperwing", "film": true, "clip_model": "wan-3.0", "export": true, "review": true, "budget_usd": 40.36, "minutes": 120}
+{"kind": "paperwing", "film": true, "clip_model": "wan-3.0", "export": true, "review": true, "parallel": 5, "budget_usd": 40.36, "minutes": 120}

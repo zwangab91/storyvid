@@ -116,7 +116,7 @@ the job's commit and the run's ref differ in the files the image is built from (
 needs-deploy`), and on its own with `task=deploy`. The job is labelled with the commit it runs, and `cloudrun start`
 prints it. The same deploy points the service `paperwing-api` at the image (`python -m paperwing.service`), once the
 setup below has made it; until then it says so in a notice and deploys the job alone. When the repository has the
-secret `FAL_KEY` (optional: only a manifest's `"clip_model"` uses it, `paperwing/fal.py`), the deploy copies it into
+secret `FAL_KEY` (optional: only a manifest's `"clip_model"`, or an `"image_model"` of `fal:<name>`, uses it, `paperwing/fal.py`), the deploy copies it into
 the secret `fal-api-key` the same way (fingerprint label `fal-key`) and gives it to the job as `FAL_KEY`; if that
 secret is not there yet, it says so in a warning and deploys without it.
 

@@ -62,13 +62,15 @@ def storyboard_usd(beats: int | None = None) -> float:
 
 
 def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = (), stages=None,
-             paperwing: str = PAPERWING, beats=None, clip_usd_per_sec: float | None = None) -> dict:
+             paperwing: str = PAPERWING, beats=None, clip_usd_per_sec: float | None = None,
+             image_usd: float | None = None) -> dict:
     """What a run of these stages (None: all) would pay for, at list prices: only what Auto Produce will make, i.e.
     what is missing or out of date (everything, in a fresh rebuild), not the film already made. A storyboard the run
     makes (a fresh rebuild, or a story without one) is priced as new_beats() beats of CLIP_SEC; a known beat's clip at
     its own target length (ceil(voice + 0.9 s) once voiced). `beats` (a run's "beats": a number, or "story") is how
     many beats a new storyboard is asked for; it changes nothing for a run that keeps its storyboard.
-    `clip_usd_per_sec`: the price of a second of clip when another model makes the clips (fal.MODELS; None: Omni's)."""
+    `clip_usd_per_sec`: the price of a second of clip when another model makes the clips (fal.MODELS; None: Omni's);
+    `image_usd`: the price of a picture when another model draws them (fal.IMAGE_MODELS; None: IMAGE_USD)."""
     stages = tuple(stages or STAGES)
     lang = project["language"]
     fresh = mode == "fresh-rebuild"
@@ -106,7 +108,8 @@ def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()
             moods = get_active_project_moods(project) if scenes else []
             cues = len(moods) if fresh else sum(1 for m in moods if not get_mood_cue_track(project, m).get("audio"))
     images = sheets + keyframes
-    usd = (storyboard_usd(n if beats else None) if storyboard else 0) + (VOICE_SESSION_USD if voices else 0) + images * IMAGE_USD \
+    usd = (storyboard_usd(n if beats else None) if storyboard else 0) + (VOICE_SESSION_USD if voices else 0) \
+        + images * (IMAGE_USD if image_usd is None else image_usd) \
         + video * (CLIP_USD_PER_SEC if clip_usd_per_sec is None else clip_usd_per_sec) + cues * CUE_USD
     # a dub is one One-Take session per locale (chapters of <= 6 beats / ~55 s, TTS + alignment only), recorded after
     # the clips and only when not every beat of that locale has a take yet

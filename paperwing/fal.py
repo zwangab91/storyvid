@@ -1,4 +1,6 @@
-"""Clips from other video models, through fal.ai's queue: the manifest's "clip_model" (a deviation, off unless set).
+"""Clips and pictures from other models, through fal.ai's queue: the manifest's "clip_model", and an "image_model" of
+"fal:<name>" (IMAGE_MODELS, drawn from Paperwing's own picture requests by ImageRouter); both deviations, off unless
+set.
 
 Paperwing animates each keyframe with Gemini Omni (pipeline.generate_scene_video). A run whose manifest names a
 "clip_model" from MODELS asks that model instead, with the same inputs where the model takes them: the keyframe as the
@@ -50,6 +52,32 @@ MODELS = {
     "minimax-h3": {"endpoint": "minimax/h3/image-to-video", "usd_per_sec": 0.06,
                    "frame": "image_url", "seconds": (5, 15), "duration": int,
                    "args": {"resolution": "768P"}},
+}
+# Image models a run may draw its sheets and keyframes with (the manifest's "image_model" as "fal:<name>", a deviation,
+# off unless set), from fal's schemas and model pages on 2026-12-09. Each gets Paperwing's own picture request
+# (pipeline.generate_style_sheet / generate_scene_keyframe): the same text, and the same attached pictures in the same
+# order ("Attached Image 1" is the first of image_urls), at 16:9 near 1K. "edit": the endpoint for a request with
+# pictures, "t2i" for one without; "max_refs": the most pictures it takes; "args": the rest of the request (prompt
+# expansion off where a model has it); "usd" + "usd_per_ref" × pictures: the list price of one picture, which the
+# ledger records ("estimate": a token-priced model whose price per picture fal does not publish).
+SIZE_16_9 = {"width": 1344, "height": 768}
+IMAGE_MODELS = {
+    "gpt-image-2.6": {"edit": "openai/gpt-image-2.6/sunburst/edit", "t2i": "openai/gpt-image-2.6/sunburst/text-to-image",
+                      "max_refs": 16, "usd": 0.06, "usd_per_ref": 0.008, "estimate": True,
+                      "args": {"image_size": SIZE_16_9, "quality": "high", "output_format": "png", "num_images": 1}},
+    "mai-image-2.7": {"edit": "microsoft/mai-image-2.7/edit", "t2i": "microsoft/mai-image-2.7/text-to-image",
+                      "max_refs": 5, "usd": 0.05, "usd_per_ref": 0.006, "estimate": True,
+                      "args": {"image_size": "landscape_16_9", "resolution": "1K", "output_format": "png"}},
+    "flux-3.1": {"edit": "blackforestlabs/flux-3.1/edit-image", "t2i": "blackforestlabs/flux-3.1/text-to-image",
+                 "max_refs": 10, "usd": 0.03, "usd_per_ref": 0.0,
+                 "args": {"aspect_ratio": "16:9", "resolution": "1k", "output_format": "png",
+                          "enable_prompt_expansion": False}},
+    "seedream-5.5": {"edit": "bytedance/seedream/v5.5/edit", "t2i": "bytedance/seedream/v5.5/text-to-image",
+                     "max_refs": 10, "usd": 0.03, "usd_per_ref": 0.012,
+                     "args": {"image_size": SIZE_16_9, "output_format": "png", "num_images": 1}},
+    "kling-image-4": {"edit": "kling/v4/image-to-image", "t2i": "kling/v4/text-to-image",
+                      "max_refs": 10, "usd": 0.063, "usd_per_ref": 0.003,  # its smallest picture is 2K
+                      "args": {"aspect_ratio": "16:9", "resolution": "2K", "num_images": 1}},
 }
 POLL_SECONDS = 5.0
 WAIT_SECONDS = 20 * 60  # the longest a clip may take, queue included, before the run gives up on it
@@ -201,3 +229,86 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
         raise
     return {"videoDataUrl": f"data:{mime};base64,{base64.b64encode(raw).decode()}", "mimeType": mime,
             "interactionId": f"fal:{sub.get('request_id')}", "durationSec": seconds, "prompt": prompt}
+
+
+def image_usd(name: str, refs: int) -> float:
+    m = IMAGE_MODELS[name]
+    return round(m["usd"] + m["usd_per_ref"] * min(refs, m["max_refs"]), 4)
+
+
+def image_request(name: str, prompt: str, ref_urls: list[str]) -> tuple[str, dict]:
+    """-> (endpoint, input) of the picture `name` (IMAGE_MODELS) is asked for."""
+    m = IMAGE_MODELS[name]
+    args = {"prompt": prompt, **m["args"]}
+    if ref_urls:
+        args["image_urls"] = ref_urls[:m["max_refs"]]
+        return m["edit"], args
+    return m["t2i"], args
+
+
+def draw_image(ledger: Ledger, fal: Fal, name: str, parts: list[dict], purpose: str) -> dict:
+    """Paperwing's picture request (a Gemini `parts` list: the attached pictures, then the text) drawn by `name`
+    through fal; -> the answer as Gemini gives it (one inline picture), so pipeline reads it as its own."""
+    if name not in IMAGE_MODELS:
+        raise FalError(f"not a fal image model: {name} (models: {', '.join(IMAGE_MODELS)})")
+    m = IMAGE_MODELS[name]
+    refs = [(base64.b64decode(p["inlineData"]["data"]), p["inlineData"].get("mimeType") or "image/png")
+            for p in parts if p.get("inlineData")][:m["max_refs"]]
+    prompt = "\n".join(p["text"] for p in parts if p.get("text"))
+    usd = image_usd(name, len(refs))
+    ledger.check(usd, f"{purpose} ({name})")
+    try:
+        urls = [fal.upload(b, mime, f"reference-{i}" + (".png" if mime == "image/png" else ".jpg"))
+                for i, (b, mime) in enumerate(refs, 1)]
+        endpoint, args = image_request(name, prompt, urls)
+        sub = fal.submit(endpoint, args)
+    except Exception:
+        ledger.release()
+        raise
+    rec = ledger.add(f"fal:{name}", purpose, None,
+                     {"usd": usd, "endpoint": endpoint, "request_id": sub.get("request_id"), "references": len(refs),
+                      "price_source": (f"estimated from fal's token prices" if m.get("estimate") else
+                                       f"fal list price ${m['usd']} + ${m['usd_per_ref']} a reference")})
+    try:
+        res = fal.wait(sub, f"the {name} picture for {purpose}")
+        url = ((res.get("images") or [{}])[0] or {}).get("url")
+        if not url:
+            raise FalError(f"fal: {name} returned no picture for {purpose}")
+        raw, mime = fal.download(url)
+    except FalError as e:  # fal does not say whether a failed request is charged: the record keeps its price
+        ledger.note(rec, {"failed": str(e)[:300]})
+        raise
+    if not mime.startswith("image/"):
+        mime = "image/png" if raw[:4] == b"\x89PNG" else "image/jpeg"
+    return {"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": mime,
+                                                                  "data": base64.b64encode(raw).decode()}}]}}]}
+
+
+class ImageRouter:
+    """The Gemini client as pipeline's picture functions see it when a run draws with a fal model: generate_content
+    for the model "fal:<name>" draws through fal (draw_image); every other call (the reference-mode decision, ...) goes
+    to Gemini unchanged. pipeline._api asks again on "v1" after an error that mentions "not found": that second ask is
+    not sent to fal again (it was a fal answer, not a Gemini API version); it raises the first error."""
+
+    def __init__(self, ai, fal: Fal):
+        self.ai = ai
+        self.fal = fal
+        self._failed: dict[str, Exception] = {}
+
+    def __getattr__(self, k):
+        return getattr(self.ai, k)
+
+    def generate_content(self, model: str, contents, config: dict | None = None, api_version: str = "v1beta",
+                         purpose: str = "") -> dict:
+        if not model.startswith("fal:"):
+            return self.ai.generate_content(model, contents, config, api_version, purpose)
+        if api_version != "v1beta" and purpose in self._failed:
+            raise self._failed.pop(purpose)
+        parts = contents.get("parts") if isinstance(contents, dict) else contents
+        try:
+            out = draw_image(self.ai.ledger, self.fal, model[4:], parts or [], purpose)
+        except FalError as e:
+            self._failed[purpose] = e
+            raise
+        self._failed.pop(purpose, None)
+        return out

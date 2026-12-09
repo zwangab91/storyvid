@@ -835,11 +835,19 @@ class Studio:
         """The image model a run sets (manifest's "image_model"), as keyword arguments; unset: none, Paperwing's."""
         return {"image_model": self.image_model} if self.image_model else {}
 
+    def _painter(self):
+        """The client the picture requests go to: Gemini, or, for an image model drawn through fal.ai ("fal:<name>"),
+        a router that sends only those pictures to fal (fal.ImageRouter) and every other call to Gemini."""
+        if self.image_model and self.image_model.startswith("fal:"):
+            return F.ImageRouter(self.ai, self.fal)
+        return self.ai
+
     def _sheet(self, char: dict, anchor: str | None, mirror: bool = True) -> str | None:
         """requestStyleSheet for one character, with its status updates."""
         self.update_character(char["id"], {"referenceSheetStatus": "generating", "referenceSheetError": None}, mirror)
         try:
-            res = P.generate_style_sheet(self.ai, self.p["title"], self.p["styleProfile"], self.p["imageQuality"],
+            res = P.generate_style_sheet(self._painter(), self.p["title"], self.p["styleProfile"],
+                                         self.p["imageQuality"],
                                          {k: char[k] for k in ("id", "name", "role", "description")}, self.path(anchor),
                                          **self._drawn_with())
         except Exception as e:
@@ -864,7 +872,7 @@ class Studio:
         p.pop("referenceSheetError", None)
         self.save()
         try:
-            res = P.generate_style_sheet(self.ai, p["title"], p["styleProfile"], p["imageQuality"],
+            res = P.generate_style_sheet(self._painter(), p["title"], p["styleProfile"], p["imageQuality"],
                                          **self._drawn_with())
         except Exception as e:
             if isinstance(e, StopRun):
@@ -973,7 +981,7 @@ class Studio:
         try:
             if cast:
                 tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
-                res = P.generate_scene_keyframe(self.ai, p["title"], scene["title"], scene["visualPrompt"],
+                res = P.generate_scene_keyframe(self._painter(), p["title"], scene["title"], scene["visualPrompt"],
                                                 scene["backgroundTone"], p["styleProfile"], p["imageQuality"],
                                                 use_cast_mode=True, character_references=refs or [],
                                                 previous_keyframe_image=self.path(prev),
@@ -981,7 +989,7 @@ class Studio:
                                                 paperwing=self.paperwing, **self._drawn_with())
             else:
                 mode = scene.get("referenceMode") if scene.get("referenceMode") in ("full", "style-only") else "auto"
-                res = P.generate_scene_keyframe(self.ai, p["title"], scene["title"], scene["visualPrompt"],
+                res = P.generate_scene_keyframe(self._painter(), p["title"], scene["title"], scene["visualPrompt"],
                                                 scene["backgroundTone"], p["styleProfile"], p["imageQuality"],
                                                 reference_sheet_image=None if mode == "style-only" else self.path(legacy_ref),
                                                 previous_keyframe_image=self.path(prev), reference_mode=mode,

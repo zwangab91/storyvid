@@ -74,6 +74,7 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu
   -f experiment=<id> -f from=films/pw_kuafu_r3@11 -f stages="sheets keyframes" -f remake="sheets keyframes" \
   -f dry_run=false                               # redraw a film's sheets and keyframes (remake: voices sheets
                                                  #   keyframes clips music) with the manifest's "image_model"
+                                                 #   (pw_kuafu_pictures_*.json: "fal:<name>", through fal.ai)
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu_clips_kling3.json \
   -f area=experiments -f experiment=<id> -f from=films/pw_kuafu_r3@11 -f retake="2 3 8 12 13" -f dry_run=false
                                                  # those beats' clips from another model through fal.ai (the

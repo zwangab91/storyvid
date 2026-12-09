@@ -1,1 +1,1 @@
-{"kind": "paperwing", "film": true, "clip_model": "minimax-h3", "export": true, "review": true, "budget_usd": 38.36, "minutes": 120}
+{"kind": "paperwing", "film": true, "clip_model": "minimax-h3", "export": true, "review": true, "parallel": 5, "budget_usd": 38.36, "minutes": 120}

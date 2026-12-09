@@ -89,8 +89,10 @@ PAPERWING_RETAKE it applies to the run it is given to: a re-run without it conti
 folder with no film yet, a fresh rebuild, and stages without the stage that makes a named kind refuse it. Unset,
 nothing changes (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations").
 
-"image_model" draws the run's sheets and keyframes with another image model (pipeline.IMAGE_MODELS: Nano Banana 3),
-with Paperwing's request otherwise unchanged; "clip_model" makes the run's clips with another video model through
+"image_model" draws the run's sheets and keyframes with another image model (pipeline.IMAGE_MODELS: Nano Banana 3; or
+"fal:<name>" for one through fal.ai, fal.IMAGE_MODELS: GPT Image 2.6, MAI-Image 2.7, FLUX 3.1, Seedream 5.5, Kling
+Image V4, given the same text and attached pictures, and FAL_KEY), with Paperwing's request otherwise unchanged;
+"clip_model" makes the run's clips with another video model through
 fal.ai (fal.MODELS: Seedance 2.5 and its Flash, Kling 3.0, Wan 3.0, MiniMax H3), from the same keyframe, text and
 length (paperwing/fal.py), and needs FAL_KEY in the environment. Only what the run makes changes: give PAPERWING_REMAKE
 or PAPERWING_RETAKE for what is already made. Absent, a run is Paperwing's (both deviations: docs/ARCHITECTURE.md,
@@ -245,12 +247,21 @@ def check_remake(remake, mode: str, stages=None):
                             f"{' '.join(REMAKE_STAGE[k] for k in missing)} (this run's stages: {' '.join(stages)})")
 
 
+IMAGE_MODEL_NAMES = tuple(P.IMAGE_MODELS) + tuple(f"fal:{n}" for n in F.IMAGE_MODELS)
+
+
 def image_model_from(m: dict) -> str | None:
-    """-> the manifest's "image_model" (pipeline.IMAGE_MODELS), or None: Paperwing's choice."""
+    """-> the manifest's "image_model" (pipeline.IMAGE_MODELS, or "fal:" and a name in fal.IMAGE_MODELS), or None:
+    Paperwing's choice."""
     v = m.get("image_model")
-    if v is not None and v not in P.IMAGE_MODELS:
-        raise ManifestError(f'"image_model" must be one of {list(P.IMAGE_MODELS)}, not {v!r}')
+    if v is not None and v not in IMAGE_MODEL_NAMES:
+        raise ManifestError(f'"image_model" must be one of {list(IMAGE_MODEL_NAMES)}, not {v!r}')
     return v
+
+
+def fal_image(image_model: str | None) -> str | None:
+    """-> the fal.IMAGE_MODELS name of a run's image model drawn through fal.ai, else None."""
+    return image_model[4:] if image_model and image_model.startswith("fal:") else None
 
 
 def clip_model_from(m: dict) -> str | None:
@@ -560,8 +571,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             raise ManifestError(f"PAPERWING_REMAKE: {out_dir} has no film yet, so there is nothing to make again")
         check_remake(remake, mode, stages)
         A.drop_assets(project, remake)  # in memory here: the estimate counts what is made again
+    fal_pictures = fal_image(image_model)
     est = estimate(project, mode, m["_dub"], stages, version, beats=beats,
-                   clip_usd_per_sec=F.MODELS[clip_model]["usd_per_sec"] if clip_model else None)
+                   clip_usd_per_sec=F.MODELS[clip_model]["usd_per_sec"] if clip_model else None,
+                   image_usd=F.image_usd(fal_pictures, 2) if fal_pictures else None)
     review_usd = 0.0
     if checking == "on":  # every beat will have a clip to watch when the run ends
         review_usd = R.planned_usd(est["beats"])
@@ -584,7 +597,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
         + (f"; making the film's {' and '.join(remake)} again" if remake else "")
         + (f"; clips: {clips_text(clips)}" if clips_text(clips) else "")
-        + (f"; pictures drawn with {image_model}" if image_model else "")
+        + (f"; pictures drawn with {image_model}" if image_model and not fal_pictures else "")
+        + (f"; pictures drawn by {fal_pictures} through fal.ai (~${F.image_usd(fal_pictures, 2):.3f} each)"
+           if fal_pictures else "")
         + (f"; clips made by {clip_model} through fal.ai (${F.MODELS[clip_model]['usd_per_sec']}/s)" if clip_model
            else "")
         + ((f"; the Director asked for {beats_text(beats)}" if est["storyboard"] else
@@ -599,8 +614,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         return {"estimated_usd": est["usd"], "spent_usd": 0.0}
     if capped:
         raise capped
-    if clip_model and not os.environ.get("FAL_KEY"):
-        raise ManifestError(f'"clip_model": {clip_model} is asked through fal.ai, and FAL_KEY is not set (the '
+    if (clip_model or fal_pictures) and not os.environ.get("FAL_KEY"):
+        which = f'"clip_model": {clip_model}' if clip_model else f'"image_model": {image_model}'
+        raise ManifestError(f"{which} is asked through fal.ai, and FAL_KEY is not set (the "
                             f"repository secret FAL_KEY, which the deploy copies into Secret Manager as fal-api-key)")
     ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60)
     before = ledger.total
@@ -610,7 +626,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     studio.beats = beats  # unset: Paperwing's "5 to 8" beats
     studio.paperwing = version  # unset: 32bc637's requests
     studio.image_model = image_model  # unset: Paperwing's image model
-    if clip_model:  # unset: Omni, as Paperwing
+    if clip_model or fal_pictures:  # unset: Omni and Gemini's pictures, as Paperwing
         studio.clip_model, studio.fal = clip_model, F.Fal(log=log)
     for s in retake_scenes(studio.p, retake, mode, stages) if retake else []:
         studio.update_scene(s["id"], RETAKE_DROPS)  # saved: a run that stops before the new clip still lacks one

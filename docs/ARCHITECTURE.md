@@ -363,7 +363,18 @@ The differences are:
   `imageQuality` (`gemini-nano-banana-2.1` for "high"). The request is Paperwing's, sent to that model
   (`imageConfig` `16:9`, `1K`, as for 2.1; Nano Banana 3, GA on Dec 8 2026, is priced as 2.1). For a new film, or with
   `PAPERWING_REMAKE` for a film already made. A run with it unset is Paperwing's, and the parity check still compares
-  that request.
+  that request. It may also be `fal:<name>`, a model reached through fal.ai (`fal.IMAGE_MODELS`, from fal's schemas
+  and model pages on Dec 9 2026: `gpt-image-2.6` (OpenAI's GPT Image 2.6 Sunburst, quality high), `mai-image-2.7`
+  (Microsoft), `flux-3.1` (Black Forest Labs, prompt expansion off), `seedream-5.5` (ByteDance), `kling-image-4`
+  (drawn at 2K, its smallest)). The picture functions then get `fal.ImageRouter` in place of the Gemini client
+  (`Studio._painter`): the request pipeline builds is Paperwing's, and only the picture itself goes to fal, its text as
+  the prompt and its attached pictures, in order, as `image_urls` (so "Attached Image 1" is still the first), at 16:9
+  near 1K (1344×768 where a model takes a size); a request without pictures (a master sheet) goes to the model's
+  text-to-image endpoint. Every other call (the reference-mode decision) still goes to Gemini. When a fal picture
+  fails, `pipeline._api`'s second try on `v1` is not sent to fal again. Spend: each picture is recorded as
+  `fal:<name>` when fal accepts it, at the model's list price plus its price per reference picture (GPT Image and MAI
+  are priced by tokens, so theirs is an estimate), and kept if fal then reports a failure. It needs `FAL_KEY`, as
+  `"clip_model"` does.
 - `"clip_model"` (a manifest key, one of `seedance-2.5`, `seedance-2.5-flash`, `kling-3.0`, `wan-3.0`, `minimax-h3`;
   unset by default): the run's clips are made by that video model through fal.ai (`paperwing/fal.py`,
   `Studio.clip_model`) instead of Omni, from the same inputs where the model takes them: the keyframe as the first
@@ -973,7 +984,7 @@ storyvid/
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | The Gemini key: the repository secret, which the deploy copies into Secret Manager for the Cloud Run job and service |
-| `FAL_KEY` | Optional: the fal.ai key a manifest's `"clip_model"` asks with (`paperwing/fal.py`): the repository secret, which the deploy copies into Secret Manager (`fal-api-key`) for the Cloud Run job |
+| `FAL_KEY` | Optional: the fal.ai key a manifest's `"clip_model"`, or an `"image_model"` of `fal:<name>`, asks with (`paperwing/fal.py`): the repository secret, which the deploy copies into Secret Manager (`fal-api-key`) for the Cloud Run job |
 | `PAPERWING_REMAKE` | What a Paperwing manifest run makes again for the whole film (`voices sheets keyframes clips music`); unset: nothing |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
