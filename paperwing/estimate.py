@@ -69,8 +69,8 @@ def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()
     makes (a fresh rebuild, or a story without one) is priced as new_beats() beats of CLIP_SEC; a known beat's clip at
     its own target length (ceil(voice + 0.9 s) once voiced). `beats` (a run's "beats": a number, or "story") is how
     many beats a new storyboard is asked for; it changes nothing for a run that keeps its storyboard.
-    `clip_usd_per_sec`: the price of a second of clip when another model makes the clips (fal.MODELS; None: Omni's);
-    `image_usd`: the price of a picture when another model draws them (fal.IMAGE_MODELS; None: IMAGE_USD)."""
+    `clip_usd_per_sec`: the price of a second of clip when another model makes the clips (models.toml; None: Omni's);
+    `image_usd`: the price of a picture when another model draws them (models.toml; None: IMAGE_USD)."""
     stages = tuple(stages or STAGES)
     lang = project["language"]
     fresh = mode == "fresh-rebuild"

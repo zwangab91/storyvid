@@ -611,12 +611,9 @@ Rules:
 # --------------------------------------------------------------------------- Stage 2: reference sheets
 
 
-# Image models a run may draw its sheets and keyframes with instead of Paperwing's (the manifest's "image_model", a
-# deviation, off unless set): the same request, sent to another model. Absent, _image_model is Paperwing's choice.
-IMAGE_MODELS = ("gemini-nano-banana-3",)
-
-
 def _image_model(image_quality: str, image_model: str | None = None) -> str:
+    """Paperwing's choice, unless a run names another picture model (`image_model`: models.toml's [pictures], a
+    deviation; choices.py), which gets the same request."""
     if image_model:
         return image_model
     return "gemini-nano-banana-2.1" if image_quality == "high" else "gemini-3.1-flash-lite-image"
@@ -624,7 +621,7 @@ def _image_model(image_quality: str, image_model: str | None = None) -> str:
 
 def _image_config(model: str) -> dict:
     cfg = {"aspectRatio": "16:9"}
-    if model in ("gemini-nano-banana-2.1", "gemini-nano-banana-3"):  # 3 draws 1K by default too: sent as for 2.1
+    if model != "gemini-3.1-flash-lite-image":  # Paperwing's Nano Banana 2.1, and a model a run names, are asked 1K
         cfg["imageSize"] = "1K"
     return {"imageConfig": cfg}
 

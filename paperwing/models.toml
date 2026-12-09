@@ -1,0 +1,151 @@
+# The models a run may ask for besides Paperwing's own, and how each one is asked: one place for every such model
+# and its settings. paperwing/models.py reads this file and checks every entry when it loads (an unknown or missing
+# setting is refused); paperwing/choices.py (a run's choices) and paperwing/fal.py (the fal.ai client) take their
+# settings from it. A new model that is asked like one below needs only a new entry here.
+#
+# Films are made with Paperwing's own models, which its ported code chooses (pipeline.py: Nano Banana 2.1 for the
+# sheets and keyframes at high image quality, Gemini 3.1 Flash Lite Image at standard; Gemini Omni 1.2 Flash for the
+# clips) and the parity check compares with Paperwing's requests; they are not listed here. On 2026-12-09 the owner
+# kept films so (CLAUDE.md, Next). An experiment's manifest names a model from this file:
+#
+#   "image_model": a [pictures] entry, which draws the run's sheets and keyframes
+#   "clip_model":  a [clips] entry, which makes the run's clips
+#
+# and may change how the clips are asked: "clips" (no-sheets, settle, heroic, native) and "takes" (1 to 4), which
+# choices.py describes.
+#
+# Prices are list prices from each model's page on the date given. A dry run's estimate counts them, and the run's
+# ledger (spend.json) records them on each call.
+
+
+# ---------------------------------------------------------------------------------------------------------- pictures
+#
+# A Gemini picture model is sent Paperwing's own picture request (pipeline.generate_style_sheet and
+# generate_scene_keyframe) unchanged, as Paperwing asks Nano Banana 2.1 (16:9 at 1K). "prices": Gemini's list prices
+# in dollars per million tokens, which the ledger counts its calls at; "upcoming_usd": the most one call is taken to
+# cost when the budget is checked before it.
+
+[pictures."gemini-nano-banana-3"]   # Gemini's price list, 2026-12-09
+provider = "gemini"
+prices = { in = 1.50, out = 7.50, image_out = 30.00 }
+upcoming_usd = 0.05
+
+# A fal.ai picture model is named "fal:<name>" and gets Paperwing's picture request too: the same text, and the same
+# attached pictures in the same order ("Attached Image 1" is the first of image_urls), at 16:9 near 1K.
+#   edit, t2i       the endpoint for a request with pictures, and for one without (a master sheet)
+#   max_refs        the most pictures it takes
+#   usd, usd_per_ref  the price of one picture: usd + usd_per_ref for each picture sent
+#   estimate        true: a model priced by tokens, whose price per picture fal does not publish (an estimate)
+#   args            the rest of the request (prompt expansion off where a model has it)
+# From fal's schemas and model pages, 2026-12-09.
+
+[pictures."fal:gpt-image-2.6"]
+provider = "fal"
+edit = "openai/gpt-image-2.6/sunburst/edit"
+t2i = "openai/gpt-image-2.6/sunburst/text-to-image"
+max_refs = 16
+usd = 0.06
+usd_per_ref = 0.008
+estimate = true
+args = { image_size = { width = 1344, height = 768 }, quality = "high", output_format = "png", num_images = 1 }
+
+[pictures."fal:mai-image-2.7"]
+provider = "fal"
+edit = "microsoft/mai-image-2.7/edit"
+t2i = "microsoft/mai-image-2.7/text-to-image"
+max_refs = 5
+usd = 0.05
+usd_per_ref = 0.006
+estimate = true
+args = { image_size = "landscape_16_9", resolution = "1K", output_format = "png" }
+
+[pictures."fal:flux-3.1"]
+provider = "fal"
+edit = "blackforestlabs/flux-3.1/edit-image"
+t2i = "blackforestlabs/flux-3.1/text-to-image"
+max_refs = 10
+usd = 0.03
+usd_per_ref = 0.0
+args = { aspect_ratio = "16:9", resolution = "1k", output_format = "png", enable_prompt_expansion = false }
+
+[pictures."fal:seedream-5.5"]
+provider = "fal"
+edit = "bytedance/seedream/v5.5/edit"
+t2i = "bytedance/seedream/v5.5/text-to-image"
+max_refs = 10
+usd = 0.03
+usd_per_ref = 0.012
+args = { image_size = { width = 1344, height = 768 }, output_format = "png", num_images = 1 }
+
+[pictures."fal:kling-image-4"]   # its smallest picture is 2K
+provider = "fal"
+edit = "kling/v4/image-to-image"
+t2i = "kling/v4/text-to-image"
+max_refs = 10
+usd = 0.063
+usd_per_ref = 0.003
+args = { aspect_ratio = "16:9", resolution = "2K", num_images = 1 }
+
+
+# ------------------------------------------------------------------------------------------------------------- clips
+#
+# A fal.ai video model gets each beat's keyframe as its first frame and Paperwing's clip text (pipeline.clip_prompt,
+# the words Omni gets), at Omni's length kept within the model's range. Its own sound is not asked for where it can be
+# turned off: the film's sound is the narration and the music.
+#   endpoint        fal's endpoint
+#   usd_per_sec     fal's list price for a second of clip at the size asked
+#   frame           the request's first-frame field
+#   seconds         [shortest, longest] clip it makes
+#   duration        how the length is sent: "text" ("8") or "number" (8)
+#   sheets          "elements": it takes the characters' sheets beside the first frame (Kling's elements; the text
+#                   then names them @Element1, ...); absent: the first frame only, and the text has no sheets
+#   max_prompt      the longest text it takes; a longer one is sent in its short form (fal.compact_clip_prompt)
+#   args            the rest of the request (720p, or the nearest size the model makes; no sound of its own)
+# From fal's schemas and model pages, 2026-12-09.
+
+[clips."seedance-2.5"]
+provider = "fal"
+endpoint = "bytedance/seedance-2.5/us/image-to-video"
+usd_per_sec = 0.473
+frame = "image_url"
+seconds = [4, 30]
+duration = "text"
+args = { resolution = "720p", generate_audio = false }
+
+[clips."seedance-2.5-flash"]
+provider = "fal"
+endpoint = "bytedance/seedance-2.5/flash/image-to-video"
+usd_per_sec = 0.3024
+frame = "image_url"
+seconds = [4, 30]
+duration = "text"
+args = { resolution = "720p", generate_audio = false }
+
+[clips."kling-3.0"]   # Pro, without sound; it refuses a text over 2,500 characters (a 422), which its schema does not say
+provider = "fal"
+endpoint = "fal-ai/kling-video/v3/pro/image-to-video"
+usd_per_sec = 0.112
+frame = "start_image_url"
+seconds = [3, 15]
+duration = "text"
+sheets = "elements"
+max_prompt = 2500
+args = { generate_audio = false }
+
+[clips."wan-3.0"]
+provider = "fal"
+endpoint = "alibaba/wan-3.0/image-to-video"
+usd_per_sec = 0.10
+frame = "start_image_url"
+seconds = [2, 30]
+duration = "number"
+args = { resolution = "720p", aspect_ratio = "16:9", audio = false }
+
+[clips."minimax-h3"]   # 768p, its nearest size to 720p
+provider = "fal"
+endpoint = "minimax/h3/image-to-video"
+usd_per_sec = 0.06
+frame = "image_url"
+seconds = [5, 15]
+duration = "number"
+args = { resolution = "768P" }

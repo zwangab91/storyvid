@@ -203,7 +203,7 @@ class FakeFal:
 @pytest.fixture
 def fal(monkeypatch):
     fake = FakeFal()
-    monkeypatch.setattr(M.F, "Fal", lambda log=print: FalClient(key="fal-test", session=fake, log=log,
+    monkeypatch.setattr(F, "Fal", lambda log=print: FalClient(key="fal-test", session=fake, log=log,
                                                                      sleep=lambda s: None))
     return fake
 
@@ -250,7 +250,7 @@ def test_a_clip_model_makes_the_retaken_clips_through_fal_with_paperwings_inputs
 
 def test_a_clip_fal_refuses_is_marked_and_the_run_goes_on(tmp_path, gem, monkeypatch):
     fake = FakeFal(fail=lambda args: args["duration"] and True, upload_status=500)
-    monkeypatch.setattr(M.F, "Fal", lambda log=print: FalClient(key="fal-test", session=fake, log=log,
+    monkeypatch.setattr(F, "Fal", lambda log=print: FalClient(key="fal-test", session=fake, log=log,
                                                                      sleep=lambda s: None))
     out = str(tmp_path / "out")
     M.run(manifest(tmp_path), out, log=quiet)
@@ -276,7 +276,7 @@ def test_every_fal_model_is_asked_within_what_it_takes():
             s = F.seconds_for(name, asked)
             assert lo <= s <= hi
             args = F.request_for(name, "https://f/k.jpg", "text", s, ["https://f/s.jpg"])
-            assert args[m["frame"]] == "https://f/k.jpg" and args["duration"] == m["duration"](s)
+            assert args[m["frame"]] == "https://f/k.jpg" and args["duration"] == (str(s) if m["duration"] == "text" else s)
             assert ("elements" in args) == (m.get("sheets") == "elements")
 
 
@@ -514,14 +514,72 @@ def test_takes_make_each_clip_more_than_once_and_the_judge_picks_one(tmp_path, g
 def test_a_take_that_shows_the_sheet_loses_to_a_stiffer_clean_one(tmp_path):
     """Kuafu's first takes (Dec 9): beat 3's two takes tied on four majors and acting 2; movement picked the one that
     opened on the character sheet. A problem a viewer cannot unsee rules a take out first."""
-    from paperwing.studio import Studio, TAKE_SEVERE
-    st = Studio.__new__(Studio)
-    st.takes, st.log, got = 2, quiet, {}
-    st.update_scene = lambda sid, patch: got.update(patch)
+    from paperwing.choices import Choices, TAKE_SEVERE
+
+    class St:  # the studio as Choices._use_take sees it
+        log = staticmethod(quiet)
+
+        def update_scene(self, sid, patch):
+            got.update(patch)
+    got = {}
     sheet = {"clip": "a.mp4", "durationSec": 9, "interactionId": None, "verdict": "retake", "majors": 4, "severe": 1,
              "acting": 2, "movement": 60.5}
     stiff = {"clip": "b.mp4", "durationSec": 9, "interactionId": None, "verdict": "retake", "majors": 4, "severe": 0,
              "acting": 2, "movement": 51.4}
-    st._use_take({"id": "s3", "narrationText": "n"}, [sheet, stiff])
+    Choices(takes=2)._use_take(St(), {"id": "s3", "narrationText": "n"}, [sheet, stiff])
     assert got["videoClipUrl"] == "b.mp4" and [t["chosen"] for t in got["videoTakes"]] == [False, True]
     assert "sheet" in TAKE_SEVERE and "motion" not in TAKE_SEVERE
+
+
+# --------------------------------------------------------------------------- models.toml and a run's choices
+
+def test_models_toml_is_read_and_checked(tmp_path):
+    """Every model a run may name, with its settings, comes from models.toml; an entry the pipeline cannot use is
+    refused when the file loads, naming the entry."""
+    from paperwing import models
+    assert set(F.MODELS) == set(models.CLIPS) and all(f"fal:{n}" in models.PICTURES for n in F.IMAGE_MODELS)
+    assert models.PICTURES["gemini-nano-banana-3"]["provider"] == "gemini"
+    assert F.request_for("wan-3.0", "u", "t", 8, [])["duration"] == 8  # "number"
+    assert F.request_for("kling-3.0", "u", "t", 8, [])["duration"] == "8"  # "text"
+    good = open(models.PATH, encoding="utf-8").read()
+    assert models.load(models.PATH)[1] == models.CLIPS
+    for bad, says in ((good.replace('max_refs = 5', 'max_refs = 5\nmax_ref = 3'), "unknown setting max_ref"),
+                      (good.replace('seconds = [4, 30]', 'seconds = [30, 4]', 1), "seconds must be"),
+                      (good.replace('duration = "number"', 'duration = "int"', 1), "duration must be"),
+                      (good.replace('[pictures."fal:flux-3.1"]', '[pictures."flux-3.1"]'), 'named "fal:<name>"'),
+                      (good.replace('usd_per_sec = 0.06', 'usd_per_sec = "cheap"'), "wrong kind of value"),
+                      (good.replace('endpoint = "minimax/h3/image-to-video"\n', ''), "endpoint is missing"),
+                      (good + '\n[films]\npictures = "x"\n', "unknown table films")):
+        path = tmp_path / "models.toml"
+        path.write_text(bad, encoding="utf-8")
+        with pytest.raises(models.ModelsError, match=says):
+            models.load(str(path))
+
+
+def test_a_run_that_chooses_nothing_is_paperwings(monkeypatch):
+    """No model, clip option or take set: the studio gets no choices and asks Gemini exactly as Paperwing does."""
+    from paperwing import genai as G
+    from paperwing.choices import Choices
+    plain = Choices.from_manifest({}, env={})
+    assert plain.paperwing and plain.paperwing_clips and plain.for_run() is None
+    assert Choices.from_manifest({"clips": ["settle"]}, env={}).paperwing_clips is False
+    nb3 = Choices.from_manifest({"image_model": "gemini-nano-banana-3"}, env={})
+    assert nb3.paperwing_clips and not nb3.paperwing
+    monkeypatch.setattr(G, "PRICES", dict(G.PRICES))
+    monkeypatch.setattr(G, "UPCOMING", dict(G.UPCOMING))
+    G.PRICES.pop("gemini-nano-banana-3", None)
+    assert nb3.for_run() is nb3 and nb3.fal is None  # a Gemini model: no fal.ai key needed
+    assert G.PRICES["gemini-nano-banana-3"]["image_out"] == 30.0 and G.UPCOMING["gemini-nano-banana-3"] == 0.05
+    monkeypatch.delenv("FAL_KEY", raising=False)
+    with pytest.raises(M.ManifestError, match="FAL_KEY is not set"):
+        Choices.from_manifest({"clip_model": "minimax-h3"}, env={}).for_run()
+
+
+def test_every_manifest_names_models_that_models_toml_has():
+    runs = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs")
+    named = 0
+    for name in sorted(os.listdir(runs)):
+        if name.endswith(".json") and json.load(open(os.path.join(runs, name), encoding="utf-8")).get("kind") == "paperwing":
+            m = M.load(os.path.join(runs, name))  # checks "image_model", "clip_model", "clips" and "takes"
+            named += bool(m.get("image_model") or m.get("clip_model"))
+    assert named >= 12

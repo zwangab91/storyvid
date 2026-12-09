@@ -127,6 +127,7 @@ request sent by its real server functions). For AI Studio's Kuafu at `b6556b2` a
 | `moods.py`, `measure.py` | `src/utils/musicMoods.ts`, `pronunciationGuide.ts`, the estimates and media measuring in `apiClient.ts` |
 | `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` | `src/utils/cinemaEngine.ts`: a CanvasRenderingContext2D stand-in on Skia (HarfBuzz shaping, per-character font fallback, the web fonts the page loads with Chrome's weight matching and optical sizing), and Web Audio `AudioParam` automation rendered incrementally |
 | `manifest.py` | `"kind": "paperwing"` manifests (`paperwing/runs/`), made by `python -m paperwing make` on Cloud Run |
+| `models.toml`, `models.py`, `choices.py`, `fal.py` | not ported: the models and ways of asking a manifest may choose in place of Paperwing's (the deviations `image_model`, `clip_model`, `clips`, `takes`, below); the catalogue with settings and prices, its reader, a run's choices, the fal.ai client |
 | `archive.py` | `src/utils/googleDriveArchive.ts` `loadProjectFromDrive` ("Load from Drive"): a Paperwing Studio archive folder (`project_manifest.json`, `01_story/` … `06_renders/`) as a project, for a manifest's `"archive"` |
 | `gcs.py`, `store.py` | not ported (Paperwing saves to Drive by hand): the bucket and its film versions, below |
 | `pilots.json`, `pilot_assets/` | `src/data/pilotStories.ts` and the pilot art Paperwing ships |
@@ -317,7 +318,15 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   with the latest earlier keyframe that shares a character).
 
 **Deliberate deviations.** Everything above that changes a request or the order of steps matches Paperwing by default.
-The differences are:
+The differences are below. The ones that choose other models or another way of asking for clips (`image_model`,
+`clip_model`, `clips`, `takes`) live apart from the port, so the ported code stays as close to Paperwing's as it can:
+`models.toml` lists every model a manifest may name in place of Paperwing's, with its settings and list prices
+(`models.py` reads and checks it), and `choices.py` holds a run's choices (`Choices`: the estimate's prices, the log
+line, the fal.ai client, the picture router, and the clip step with its takes). `studio.py` only asks the run's
+`Choices` at three points: which client draws a picture, what the spend record calls it, and whether to make a clip
+its own way. A run that chooses nothing has no `Choices` and is Paperwing's. Paperwing's own models are not in
+`models.toml`: they stay in `pipeline.py`, written as Paperwing writes them, so the parity check keeps comparing
+the requests and an upstream change ports line by line.
 
 - The MP4. Paperwing records WebM in the browser and transcodes it on the server (`server.ts:400-470`: libx264
   `veryfast` CRF 19, High@4.0, CFR 30 fps, AAC 192k at 48 kHz). The port encodes the same rendered frames straight
@@ -341,7 +350,7 @@ The differences are:
   retakes. A run with it unset is Paperwing's.
 - `"clips"` (a manifest key, a list of `no-sheets`, `settle`, `heroic` and `native`; `PAPERWING_CLIPS`, the workflow's `clips` input,
   overrides it when set, and `--clips` on `python -m paperwing make` overrides both; unset by default): changes to
-  the Omni clip request (`Studio.clips`, `pipeline.generate_scene_video`), for clips that drift into the character
+  the Omni clip request (`choices.Choices.render_clip`, `pipeline.generate_scene_video`), for clips that drift into the character
   sheets. Paperwing sends each tagged character's reference sheet as Image 2+ (a head-on bust, a full-body pose and
   swatches on cream paper) and asks Omni to keep everything moving "across the full N seconds", where N is
   `ceil(voice + 0.9 s)`, often 10–13 s, while the motion prompt describes a few seconds of action. Late in such clips
@@ -369,10 +378,10 @@ The differences are:
   try them on clips already made. A run with it unset is Paperwing's, and the parity check still compares that
   request.
 - `"takes"` (a manifest key, a whole number from 1 to 4; unset: 1): how many clips a run makes of each beat it
-  animates (`Studio.takes`). With more than one, each take is saved as `media/video-<beat>-take<k>.mp4` and checked as
+  animates (`choices.Choices`, `takes`). With more than one, each take is saved as `media/video-<beat>-take<k>.mp4` and checked as
   the automatic review checks a clip (`review.free_checks` and the clip judge, `review.judge_clip`, whose call the
   ledger records as `review clip <n>`), and the best becomes the beat's clip: first the fewest major problems a viewer
-  cannot unsee (`studio.TAKE_SEVERE`: the sheet in the picture, an extra copy of a character, a character off-model,
+  cannot unsee (`choices.TAKE_SEVERE`: the sheet in the picture, an extra copy of a character, a character off-model,
   broken anatomy; on Kuafu's first takes a tie on the number of majors let movement pick beat 3's take that opened on
   the sheet), then an ok verdict, the fewest major problems in what the film shows, the judge's acting score and the
   measured movement (a take the judge could not watch ranks last). The scene keeps every take in `videoTakes` (clip, verdict, majors, acting, movement,
@@ -391,16 +400,18 @@ The differences are:
   twice. Refused before any call for a folder with no film, a fresh rebuild (which makes everything again anyway) and
   stages without the stage that makes a named kind; a dry run prices what is made again. A run with it unset is
   Paperwing's.
-- `"image_model"` (a manifest key, `gemini-nano-banana-3`; unset by default): the model the run's sheets and keyframes
-  are drawn with (`pipeline.IMAGE_MODELS`, `Studio.image_model`), in place of Paperwing's choice by the project's
+- `"image_model"` (a manifest key, a name under `[pictures]` in `models.toml`: `gemini-nano-banana-3` or
+  `fal:<name>`; unset by default): the model the run's sheets and keyframes are drawn with (`pipeline._image_model`,
+  `choices.Choices`), in place of Paperwing's choice by the project's
   `imageQuality` (`gemini-nano-banana-2.1` for "high"). The request is Paperwing's, sent to that model
-  (`imageConfig` `16:9`, `1K`, as for 2.1; Nano Banana 3, GA on Dec 8 2026, is priced as 2.1). For a new film, or with
+  (`imageConfig` `16:9`, `1K`, as for 2.1; Nano Banana 3, GA on Dec 8 2026, is priced as 2.1; its prices are in `models.toml`, and `Choices.for_run` gives
+  them to the spend ledger). For a new film, or with
   `PAPERWING_REMAKE` for a film already made. A run with it unset is Paperwing's, and the parity check still compares
-  that request. It may also be `fal:<name>`, a model reached through fal.ai (`fal.IMAGE_MODELS`, from fal's schemas
+  that request. It may also be `fal:<name>`, a model reached through fal.ai (`models.toml` `[pictures."fal:<name>"]`, from fal's schemas
   and model pages on Dec 9 2026: `gpt-image-2.6` (OpenAI's GPT Image 2.6 Sunburst, quality high), `mai-image-2.7`
   (Microsoft), `flux-3.1` (Black Forest Labs, prompt expansion off), `seedream-5.5` (ByteDance), `kling-image-4`
   (drawn at 2K, its smallest)). The picture functions then get `fal.ImageRouter` in place of the Gemini client
-  (`Studio._painter`): the request pipeline builds is Paperwing's, and only the picture itself goes to fal, its text as
+  (`Choices.painter`): the request pipeline builds is Paperwing's, and only the picture itself goes to fal, its text as
   the prompt and its attached pictures, in order, as `image_urls` (so "Attached Image 1" is still the first), at 16:9
   near 1K (1344×768 where a model takes a size); a request without pictures (a master sheet) goes to the model's
   text-to-image endpoint. Every other call (the reference-mode decision) still goes to Gemini. When a fal picture
@@ -408,9 +419,9 @@ The differences are:
   `fal:<name>` when fal accepts it, at the model's list price plus its price per reference picture (GPT Image and MAI
   are priced by tokens, so theirs is an estimate), and kept if fal then reports a failure. It needs `FAL_KEY`, as
   `"clip_model"` does.
-- `"clip_model"` (a manifest key, one of `seedance-2.5`, `seedance-2.5-flash`, `kling-3.0`, `wan-3.0`, `minimax-h3`;
-  unset by default): the run's clips are made by that video model through fal.ai (`paperwing/fal.py`,
-  `Studio.clip_model`) instead of Omni, from the same inputs where the model takes them: the keyframe as the first
+- `"clip_model"` (a manifest key, a name under `[clips]` in `models.toml`: `seedance-2.5`, `seedance-2.5-flash`,
+  `kling-3.0`, `wan-3.0`, `minimax-h3`; unset by default): the run's clips are made by that video model through
+  fal.ai (`paperwing/fal.py`, `choices.Choices.render_clip`) instead of Omni, from the same inputs where the model takes them: the keyframe as the first
   frame, Paperwing's clip text (`pipeline.clip_prompt`, the words the Omni request carries), the same length
   (Omni's, within the model's range), and, for Kling 3.0, whose `elements` take reference images beside the first
   frame, the tagged characters' sheets (the text names them `@Element1`, ... where Omni's says Image 2, ...). The others
@@ -422,7 +433,7 @@ The differences are:
   where a model lets it be turned off (the film's sound is the narration and music). Each model keeps its own defaults
   otherwise (Wan's and MiniMax's prompt rewriting included). Images go to fal's storage first (else as data: URIs),
   the request goes to fal's queue (`queue.fal.run`), and the clip is downloaded at once. Spend: each clip is recorded
-  as `fal:<model>` at the model's list price for the seconds asked (fal's model pages, Dec 9 2026: Seedance 2.5
+  as `fal:<model>` at the model's list price for the seconds asked (`models.toml`; fal's model pages, Dec 9 2026: Seedance 2.5
   $0.473/s at 720p, its Flash $0.3024/s, Kling 3.0 Pro $0.112/s without sound, Wan 3.0 $0.10/s at 720p, MiniMax H3
   $0.06/s at 768p) when fal accepts the request, and kept if fal then reports a failure (fal does not say a failed
   request is free). The key is `FAL_KEY`: the repository secret, which the deploy copies into the Secret Manager
@@ -997,6 +1008,8 @@ storyvid/
 │   ├── job.py          # one film run on Cloud Run; cloudrun.py starts, lists and follows runs
 │   ├── service.py      # the Generate buttons' Gemini service on Cloud Run; ticket.py, fixes.py (its tickets, budget)
 │   ├── estimate.py     # what a run would pay for (the dry run, the site's Auto Produce dialog, the service)
+│   ├── models.toml     # models a manifest may choose instead of Paperwing's, their settings and prices (models.py)
+│   ├── choices.py      # a run's model and clip choices (image_model, clip_model, clips, takes); fal.py: fal.ai
 │   ├── gcs.py, store.py, previews.py   # the bucket, film versions, the Library's preview copies
 │   ├── parity/         # the parity check against Paperwing's TypeScript server
 │   ├── webapp/         # the site's API (hosted.py, served by api/studio.py; runs.py: runs, tickets) and its preview
@@ -1023,7 +1036,7 @@ storyvid/
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | The Gemini key: the repository secret, which the deploy copies into Secret Manager for the Cloud Run job and service |
-| `FAL_KEY` | Optional: the fal.ai key a manifest's `"clip_model"`, or an `"image_model"` of `fal:<name>`, asks with (`paperwing/fal.py`): the repository secret, which the deploy copies into Secret Manager (`fal-api-key`) for the Cloud Run job |
+| `FAL_KEY` | Optional: the fal.ai key a manifest's `"clip_model"`, or an `"image_model"` of `fal:<name>`, asks with (`paperwing/fal.py`; the models are in `paperwing/models.toml`): the repository secret, which the deploy copies into Secret Manager (`fal-api-key`) for the Cloud Run job |
 | `PAPERWING_REMAKE` | What a Paperwing manifest run makes again for the whole film (`voices sheets keyframes clips music`); unset: nothing |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |

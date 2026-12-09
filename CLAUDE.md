@@ -193,6 +193,12 @@ marked failed after saving everything: export locally with the command above.
   had the staff changing hands and openings that miss the keyframe. The fal.ai models and the `heroic`, `native` and
   `takes` options stay as opt-in tools for experiments. Don't propose another clip-model comparison, or make any of
   them a film's default, without new evidence and the owner's say.
+- **Where model choices live.** `paperwing/models.toml` lists every model a manifest may name instead of Paperwing's
+  (`image_model`, `clip_model`), with its settings and list prices: to try a new one, add an entry there and name it
+  in a manifest. `paperwing/choices.py` holds a run's choices (those two, `clips`, `takes`); `studio.py` only calls it
+  at three hooks. Paperwing's own models stay in `pipeline.py` as Paperwing writes them (the parity check compares
+  those requests), so changing what films use by default is a code change, a documented deviation and the owner's
+  call.
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 

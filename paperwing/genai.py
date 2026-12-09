@@ -39,7 +39,6 @@ PRICES = {
     "gemini-3.1-flash-lite": {"in": 0.10, "out": 0.40, "estimate": True},
     "gemini-3.8-flash-tts": {"in": 0.50, "out": 9.00},
     "gemini-nano-banana-2.1": {"in": 1.50, "out": 7.50, "image_out": 30.00},
-    "gemini-nano-banana-3": {"in": 1.50, "out": 7.50, "image_out": 30.00},
     "gemini-3.1-flash-lite-image": {"in": 0.10, "out": 0.40, "image_out": 30.00, "estimate": True},
     "gemini-omni-1.2-flash": {"in": 1.50, "out": 9.00, "video_out": 12.00, "estimate": True},
     "lyria-3-clip-preview": {"flat": 0.04},
@@ -47,7 +46,7 @@ PRICES = {
 
 # rough cost of one call, for the budget check before it starts (and the price of an accepted call until it is read)
 UPCOMING = {"gemini-4-hydrogen": 0.08, "gemini-3.1-flash-lite": 0.002, "gemini-3.8-flash-tts": 0.03,
-            "gemini-nano-banana-2.1": 0.05, "gemini-nano-banana-3": 0.05, "gemini-3.1-flash-lite-image": 0.045, "lyria-3-clip-preview": 0.04}
+            "gemini-nano-banana-2.1": 0.05, "gemini-3.1-flash-lite-image": 0.045, "lyria-3-clip-preview": 0.04}
 VIDEO_TOKENS_PER_SEC = 5792  # Omni bills a clip's video output at this many tokens per second of 720p video
 
 

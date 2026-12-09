@@ -33,7 +33,6 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from . import fal as F
 from . import pipeline as P
 from .genai import Client, GeminiError, StopRun
 from .locales import get_project_audio_locale, is_locale_recorded, sanitize_archive_segment, \
@@ -123,39 +122,20 @@ def media_stem(name: str) -> str:
     return re.sub(r'[^A-Za-z0-9._-]+', '-', name)
 
 
-# a take's major problems that rule it out before any other is weighed (Studio._use_take): the character sheet in the
-# picture, a second copy of a character, a character off-model, broken anatomy. On Kuafu's first takes (Dec 9) a tie
-# on the count of majors let movement pick beat 3's take that opened on the sheet over a stiffer clean one.
-TAKE_SEVERE = ("sheet", "extra-character", "identity", "anatomy")
-
-
 class Studio:
     def __init__(self, project: dict, out_dir: str, ai: Client, log=print):
         self.p = project
         self.out = out_dir
         self.ai = ai
-        # how each beat's Omni clip is asked for (manifest.clips_from): Paperwing's request unless a run sets it.
-        # "sheets": False sends no reference sheets (the keyframe and the characters' descriptions only); "settle":
-        # True finishes the action early and holds it (pipeline.generate_scene_video's `settle`); "heroic": True asks
-        # for the action played big (pipeline.HEROIC_RULE); "native": True, with a clip_model, sends that model's own
-        # kind of prompt (fal.native_clip_prompt). All deviations.
-        self.clips = {"sheets": True, "settle": False, "heroic": False, "native": False}
-        # how many takes of each clip the run makes (manifest's "takes", a deviation): 1, Paperwing's one clip; more,
-        # each take is checked (review.free_checks and the clip judge) and the best one becomes the beat's clip
-        self.takes = 1
+        # the run's other picture or clip model, clip options or takes (a choices.Choices, from the manifest; all
+        # deviations): None, Paperwing's models and requests
+        self.choices = None
         # which Paperwing's requests to send (manifest's "paperwing"): 32bc637, or b6556b2, the Nov 30 code AI Studio's
         # Kuafu was made with (its storyboard, narration style and chapters, keyframe wording and clip length)
         self.paperwing = P.PAPERWING
         # how many beats a storyboard this run makes is asked for (manifest's "beats", a deviation): None, Paperwing's
         # "5 to 8"; a number from P.BEATS_RANGE; or "story", the whole manuscript (P.story_beats)
         self.beats = None
-        # the image model the sheets and keyframes are drawn with (manifest's "image_model", a deviation): None,
-        # Paperwing's choice by the project's imageQuality (pipeline._image_model)
-        self.image_model = None
-        # the video model the clips are made with instead of Omni (manifest's "clip_model", a deviation): None, Omni;
-        # a name from fal.MODELS, asked through fal.ai (`fal`, a fal.Fal)
-        self.clip_model = None
-        self.fal = None
         # one lock for every change to the project, media write, save and log line, so steps running at the same time
         # (run's `parallel`) never save a half-changed project or interleave a line; re-entrant, as updates save
         self.lock = threading.RLock()
@@ -842,16 +822,13 @@ class Studio:
 
     # ----------------------------------------------------------------- Stage 2
 
-    def _drawn_with(self) -> dict:
-        """The image model a run sets (manifest's "image_model"), as keyword arguments; unset: none, Paperwing's."""
-        return {"image_model": self.image_model} if self.image_model else {}
-
     def _painter(self):
-        """The client the picture requests go to: Gemini, or, for an image model drawn through fal.ai ("fal:<name>"),
-        a router that sends only those pictures to fal (fal.ImageRouter) and every other call to Gemini."""
-        if self.image_model and self.image_model.startswith("fal:"):
-            return F.ImageRouter(self.ai, self.fal)
-        return self.ai
+        """The client the picture requests go to: Gemini, or the run's picture model's (choices.Choices.painter)."""
+        return self.choices.painter(self.ai) if self.choices else self.ai
+
+    def _drawn_with(self) -> dict:
+        """The run's picture model as keyword arguments (choices.Choices.drawn_with); none: Paperwing's choice."""
+        return self.choices.drawn_with() if self.choices else {}
 
     def _sheet(self, char: dict, anchor: str | None, mirror: bool = True) -> str | None:
         """requestStyleSheet for one character, with its status updates."""
@@ -1108,108 +1085,28 @@ class Studio:
                                                    self.paperwing)
         tagged = scene.get("characterIds") if isinstance(scene.get("characterIds"), list) else []
         refs = self._refs(tagged, characters if characters is not None else self.characters())
-        if not self.clips["sheets"]:  # "no-sheets": the characters' descriptions go, their sheets do not
-            refs = [{**r, "image": None} for r in refs]
         self.update_scene(scene["id"], {"videoStatus": "generating", "videoError": None})
         self.log(f"  video {scene.get('index', 0):>2} {target:>2}s  {scene['title']}")
-        many = self.takes > 1
-        takes, error = [], None
-        for k in range(1, self.takes + 1):  # Paperwing: one; the run's "takes": each a planned clip, not a retry
-            try:
-                res = self._clip(scene, keyframe, target, refs)
-            except Exception as e:
-                if isinstance(e, StopRun):
-                    if takes:  # the takes already paid for are kept: the best of them becomes the clip
-                        self._use_take(scene, takes)
-                    raise
-                error = e
-                self.log(f"    failed: {e}" + (f" (take {k} of {self.takes})" if many else ""))
-                continue
-            actual = measure_video_duration(res["videoDataUrl"]) or res["durationSec"] or target
-            take = {"clip": self.media(res["videoDataUrl"], f"video-{scene['id']}" + (f"-take{k}" if many else "")),
-                    "durationSec": actual, "interactionId": res.get("interactionId")}
-            takes.append(take)
-            if many:
-                try:
-                    take.update(self._judge_take(scene, take["clip"]))
-                except Exception as e:
-                    if isinstance(e, StopRun):
-                        self._use_take(scene, takes)
-                        raise
-                    take["judgeError"] = str(e)[:300]
-                    self.log(f"    take {k}: not judged: {e}")
-        if not takes:
-            self.update_scene(scene["id"], {"videoStatus": "error", "videoError": str(error)})
+        if self.choices and not self.choices.paperwing_clips:  # the run's clip model, options or takes (choices.py)
+            return self.choices.render_clip(self, scene, keyframe, target, refs)
+        try:
+            res = P.generate_scene_video(self.ai, self.path(keyframe), scene["motionPrompt"], target, p["styleProfile"],
+                                         visual_prompt=scene["visualPrompt"], narration_text=scene["narrationText"],
+                                         translation_text=scene.get("translationText"), language=p["language"],
+                                         character_references=refs or None)
+        except Exception as e:
+            if isinstance(e, StopRun):
+                raise
+            self.update_scene(scene["id"], {"videoStatus": "error", "videoError": str(e)})
+            self.log(f"    failed: {e}")
             return
-        self._use_take(scene, takes)
-
-    def _clip(self, scene: dict, keyframe: str, target: int, refs: list[dict]) -> dict:
-        """One clip of the beat: Omni (Paperwing's request, with the run's clip options), or the run's clip_model
-        through fal.ai with the same inputs."""
-        p, c = self.p, self.clips
-        extra = {**({"heroic": True} if c.get("heroic") else {})}
-        if self.clip_model:  # another video model through fal.ai (fal.py), with the same inputs
-            return F.generate_scene_video(self.ai.ledger, self.fal, self.clip_model, self.path(keyframe),
-                                          scene["motionPrompt"], target, p["styleProfile"],
-                                          visual_prompt=scene["visualPrompt"], narration_text=scene["narrationText"],
-                                          translation_text=scene.get("translationText"), language=p["language"],
-                                          character_references=refs or None, settle=c["settle"], **extra,
-                                          **({"native": True} if c.get("native") else {}))
-        return P.generate_scene_video(self.ai, self.path(keyframe), scene["motionPrompt"], target,
-                                      p["styleProfile"], visual_prompt=scene["visualPrompt"],
-                                      narration_text=scene["narrationText"],
-                                      translation_text=scene.get("translationText"), language=p["language"],
-                                      character_references=refs or None,
-                                      **({"settle": True} if c["settle"] else {}), **extra)
-
-    def _judge_take(self, scene: dict, clip: str) -> dict:
-        """One take checked as the automatic review checks a beat's clip (review.free_checks and the clip judge, whose
-        call the ledger records): its verdict, the major problems in what the film shows, acting and movement."""
-        from . import review as R  # review imports nothing of the studio; here only when a run makes takes
-        with self.lock:
-            project = copy.deepcopy(self.p)
-        s = next(x for x in project["scenes"] if x.get("id") == scene["id"])
-        s["videoClipUrl"] = clip
-
-        def file(rel):  # a pilot's pictures are the app's own (/src/...): the review opens files
-            got = self.path(rel)
-            return got if got and not got.startswith("data:") and os.path.isfile(got) else None
-        s["keyframeImage"] = file(s.get("keyframeImage"))
-        for c in project.get("characters") or []:
-            c["referenceSheetImage"] = file(c.get("referenceSheetImage"))
-        free = R.free_checks(project, s, self.out)
-        judged = R.judge_clip(self.ai, project, s, self.out, free["visibleSec"])
-        findings = R.free_findings(free) + judged["issues"]
-        shown = [f for f in findings if f["severity"] == "major" and f["shown"]]
-        return {"verdict": R.beat_verdict(findings), "majors": len(shown),
-                "severe": sum(1 for f in shown if f["kind"] in TAKE_SEVERE),
-                "acting": judged.get("acting"), "movement": (free.get("still") or {}).get("movement"),
-                "summary": judged.get("summary"),
-                "findings": [f"{f['t']:g}s {f['severity']} {f['kind']}: {f['what']}" for f in findings if f["shown"]]}
-
-    def _use_take(self, scene: dict, takes: list[dict]):
-        """The beat's clip from its takes: Paperwing's one clip, or the best take (the fewest major problems a viewer
-        cannot unsee, TAKE_SEVERE; then an ok verdict, the fewest major problems the film shows, acting, movement; an
-        unjudged take ranks last), the rest kept in the scene's "videoTakes"."""
-        def rank(t):
-            judged = "verdict" in t
-            return (judged, -t.get("severe", 0), t.get("verdict") == "ok", -t.get("majors", 0), t.get("acting") or 0,
-                    t.get("movement") or 0)
-        best = max(takes, key=rank)
-        patch = {"videoClipUrl": best["clip"], "videoDurationSec": best["durationSec"],
-                 "videoRenderedNarrationText": scene["narrationText"], "videoInteractionId": best["interactionId"],
-                 "motionMode": "ai-video", "videoStatus": "ready", "videoError": None,
-                 "videoTakes": None}  # one clip: an earlier run's takes no longer describe it
-        if self.takes > 1:
-            patch["videoTakes"] = [{**{k: v for k, v in t.items() if k != "interactionId"}, "chosen": t is best}
-                                   for t in takes]
-            n = takes.index(best) + 1
-            self.log(f"    take {n} of {len(takes)} chosen" + (
-                f": {best['verdict']}, {best['majors']} major, acting {best.get('acting')}, movement "
-                f"{best.get('movement')}" if "verdict" in best else " (not judged)") + "".join(
-                f"; take {i}: {t['verdict']}, {t['majors']} major, acting {t.get('acting')}" if "verdict" in t else
-                f"; take {i}: not judged" for i, t in enumerate(takes, 1) if t is not best))
-        self.update_scene(scene["id"], patch)
+        actual = measure_video_duration(res["videoDataUrl"]) or res["durationSec"] or target
+        rel = self.media(res["videoDataUrl"], f"video-{scene['id']}")
+        self.update_scene(scene["id"], {"videoClipUrl": rel, "videoDurationSec": actual,
+                                        "videoRenderedNarrationText": scene["narrationText"],
+                                        "videoInteractionId": res.get("interactionId"), "motionMode": "ai-video",
+                                        "videoStatus": "ready", "videoError": None,
+                                        "videoTakes": None})  # an earlier run's takes (choices.py) no longer apply
 
     def stage4_voice_for_scene(self, scene: dict, also_render_video: bool = False,
                                lookup: list[dict] | None = None) -> dict:

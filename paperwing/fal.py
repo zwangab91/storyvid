@@ -16,7 +16,7 @@ expires, so it is downloaded at once. Images go up first to fal's storage (POST 
 initiate, then a PUT of the bytes, as fal's own Python client uploads), else as a data: URI in the request.
 
 Spend: each clip is recorded in the run's ledger as `fal:<name>` at the model's list price for the seconds asked
-(MODELS' usd_per_sec, from fal's model pages on 2026-12-09), when fal accepts the request; the budget check before it
+(its usd_per_sec in models.toml, from fal's model pages), when fal accepts the request; the budget check before it
 counts that price. fal does not report a price per request, so the record says `price_source`.
 """
 from __future__ import annotations
@@ -28,60 +28,18 @@ import time
 
 import requests
 
+from . import models
 from . import pipeline as P
 from .genai import GeminiError, Ledger, StopRun  # noqa: F401 (StopRun re-raised by callers)
 
 QUEUE = "https://queue.fal.run"
 REST = "https://rest.fal.ai"
 
-# name -> the fal endpoint and how it is asked. "frame": the first-frame field; "seconds": the lengths it takes, and
-# "duration" how it is sent (Seedance and Kling take "8", Wan and MiniMax 8); "args": the rest of the request (720p or
-# the nearest size the model makes; no generated sound); "sheets": "elements" for Kling's reference images;
-# "max_prompt": the longest text the model takes (Kling 3.0 refuses more than 2,500 characters with a 422, which its
-# schema does not say), for which a longer Paperwing text is sent in its compact form (compact_clip_prompt).
-MODELS = {
-    "seedance-2.5": {"endpoint": "bytedance/seedance-2.5/us/image-to-video", "usd_per_sec": 0.473,
-                     "frame": "image_url", "seconds": (4, 30), "duration": str,
-                     "args": {"resolution": "720p", "generate_audio": False}},
-    "seedance-2.5-flash": {"endpoint": "bytedance/seedance-2.5/flash/image-to-video", "usd_per_sec": 0.3024,
-                           "frame": "image_url", "seconds": (4, 30), "duration": str,
-                           "args": {"resolution": "720p", "generate_audio": False}},
-    "kling-3.0": {"endpoint": "fal-ai/kling-video/v3/pro/image-to-video", "usd_per_sec": 0.112,
-                  "frame": "start_image_url", "seconds": (3, 15), "duration": str,
-                  "args": {"generate_audio": False}, "sheets": "elements", "max_prompt": 2500},
-    "wan-3.0": {"endpoint": "alibaba/wan-3.0/image-to-video", "usd_per_sec": 0.10,
-                "frame": "start_image_url", "seconds": (2, 30), "duration": int,
-                "args": {"resolution": "720p", "aspect_ratio": "16:9", "audio": False}},
-    "minimax-h3": {"endpoint": "minimax/h3/image-to-video", "usd_per_sec": 0.06,
-                   "frame": "image_url", "seconds": (5, 15), "duration": int,
-                   "args": {"resolution": "768P"}},
-}
-# Image models a run may draw its sheets and keyframes with (the manifest's "image_model" as "fal:<name>", a deviation,
-# off unless set), from fal's schemas and model pages on 2026-12-09. Each gets Paperwing's own picture request
-# (pipeline.generate_style_sheet / generate_scene_keyframe): the same text, and the same attached pictures in the same
-# order ("Attached Image 1" is the first of image_urls), at 16:9 near 1K. "edit": the endpoint for a request with
-# pictures, "t2i" for one without; "max_refs": the most pictures it takes; "args": the rest of the request (prompt
-# expansion off where a model has it); "usd" + "usd_per_ref" × pictures: the list price of one picture, which the
-# ledger records ("estimate": a token-priced model whose price per picture fal does not publish).
-SIZE_16_9 = {"width": 1344, "height": 768}
-IMAGE_MODELS = {
-    "gpt-image-2.6": {"edit": "openai/gpt-image-2.6/sunburst/edit", "t2i": "openai/gpt-image-2.6/sunburst/text-to-image",
-                      "max_refs": 16, "usd": 0.06, "usd_per_ref": 0.008, "estimate": True,
-                      "args": {"image_size": SIZE_16_9, "quality": "high", "output_format": "png", "num_images": 1}},
-    "mai-image-2.7": {"edit": "microsoft/mai-image-2.7/edit", "t2i": "microsoft/mai-image-2.7/text-to-image",
-                      "max_refs": 5, "usd": 0.05, "usd_per_ref": 0.006, "estimate": True,
-                      "args": {"image_size": "landscape_16_9", "resolution": "1K", "output_format": "png"}},
-    "flux-3.1": {"edit": "blackforestlabs/flux-3.1/edit-image", "t2i": "blackforestlabs/flux-3.1/text-to-image",
-                 "max_refs": 10, "usd": 0.03, "usd_per_ref": 0.0,
-                 "args": {"aspect_ratio": "16:9", "resolution": "1k", "output_format": "png",
-                          "enable_prompt_expansion": False}},
-    "seedream-5.5": {"edit": "bytedance/seedream/v5.5/edit", "t2i": "bytedance/seedream/v5.5/text-to-image",
-                     "max_refs": 10, "usd": 0.03, "usd_per_ref": 0.012,
-                     "args": {"image_size": SIZE_16_9, "output_format": "png", "num_images": 1}},
-    "kling-image-4": {"edit": "kling/v4/image-to-image", "t2i": "kling/v4/text-to-image",
-                      "max_refs": 10, "usd": 0.063, "usd_per_ref": 0.003,  # its smallest picture is 2K
-                      "args": {"aspect_ratio": "16:9", "resolution": "2K", "num_images": 1}},
-}
+# The fal.ai models a run may name, with how each is asked: models.toml's fal entries (paperwing/models.py checks them).
+# MODELS: a manifest's "clip_model" -> its settings; IMAGE_MODELS: the <name> of an "image_model" of "fal:<name>" -> its
+# settings. What each setting means is written in models.toml.
+MODELS = {name: spec for name, spec in models.CLIPS.items() if spec["provider"] == "fal"}
+IMAGE_MODELS = {name[4:]: spec for name, spec in models.PICTURES.items() if spec["provider"] == "fal"}
 POLL_SECONDS = 5.0
 WAIT_SECONDS = 20 * 60  # the longest a clip may take, queue included, before the run gives up on it
 
@@ -179,7 +137,8 @@ def _bytes(image: str) -> tuple[bytes, str] | None:
 def request_for(name: str, frame_url: str, prompt: str, seconds: int, sheet_urls: list[str]) -> dict:
     """The input fal's endpoint for `name` is sent."""
     m = MODELS[name]
-    args = {"prompt": prompt, m["frame"]: frame_url, "duration": m["duration"](seconds), **m["args"]}
+    args = {"prompt": prompt, m["frame"]: frame_url,
+            "duration": str(seconds) if m["duration"] == "text" else seconds, **m["args"]}
     if sheet_urls and m.get("sheets") == "elements":
         args["elements"] = [{"frontal_image_url": u, "reference_image_urls": [u]} for u in sheet_urls]
     return args
@@ -325,7 +284,7 @@ def native_clip_prompt(motion_prompt: str, dur: int, visual_prompt: str | None =
     as a timeline in seconds ("0-2 seconds: ...", from Paperwing's Start / Middle / End), what stays the same, and
     the "No ..." constraints at the end. The same inputs as Paperwing's text: the motion and visual prompts, the
     narration (its translation for a Chinese film), the tagged characters' descriptions, and the sheets' names when
-    the model takes them (`label`, as fal.MODELS' "sheets")."""
+    the model takes them (`label`, as a model's "sheets" in models.toml)."""
     narr, trans = (narration_text or "").strip(), (translation_text or "").strip()
     context = (trans or narr) if language == "zh" else (narr or trans)
     active = active or []
