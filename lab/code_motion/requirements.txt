@@ -1,0 +1,6 @@
+# lab/code_motion only (not the pipeline): plus ffmpeg on PATH
+playwright          # then: playwright install chromium (or set CHROME_PATH)
+rembg[cpu]          # make_mask.py
+opencv-python-headless
+numpy
+pillow

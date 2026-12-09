@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}canvas{display:block}</style></head>
+<body><canvas id="c" width="1376" height="768"></canvas>
+<script>
+// Code-only rendering of 夸父 beat 2: no image model, no video model.
+// Everything below is procedural: paper, painted tissue textures, sun, mountains and a rigged figure.
+const W = 1376, H = 768;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+function mulberry(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const lerp = (a, b, t) => a + (b - a) * t;
+const add = (p, q) => [p[0] + q[0], p[1] + q[1]];
+const dir = (ang, len) => [Math.sin(ang) * len, Math.cos(ang) * len]; // angle from straight down, + = forward (right)
+
+// ---------- painted tissue-paper textures ----------
+function texture(pal, o = {}) {
+  const size = o.size || 512, r = mulberry(o.seed || 7);
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
+  g.fillStyle = pal[0]; g.fillRect(0, 0, size, size);
+  const n = o.strokes || 380, len = o.len || [60, 300], wid = o.wid || [4, 18], al = o.alpha || [0.18, 0.6], aj = o.angJ ?? 0.18;
+  const dirs = o.dirs || [0];
+  for (let i = 0; i < n; i++) {
+    const col = pal[1 + Math.floor(r() * (pal.length - 1))];
+    const x = r() * size, y = r() * size, L = lerp(len[0], len[1], r()), w = lerp(wid[0], wid[1], r());
+    const a = dirs[Math.floor(r() * dirs.length)] + (r() - 0.5) * 2 * aj, alpha = lerp(al[0], al[1], r());
+    const bristles = 2 + Math.floor(w / 2.2), parts = [];
+    for (let b = 0; b < bristles; b++) parts.push([-w / 2 + (b + 0.5) * w / bristles + (r() - 0.5) * 1.4, -L / 2 + r() * L * 0.18, L / 2 - r() * L * 0.35, (w / bristles) * lerp(0.5, 1.4, r()), (r() - 0.5) * 3]);
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) {
+      g.save(); g.translate(x + dx, y + dy); g.rotate(a); g.globalAlpha = alpha; g.strokeStyle = col; g.lineCap = 'round';
+      for (const [by, s0, s1, bw, wob] of parts) { g.beginPath(); g.moveTo(s0, by); g.quadraticCurveTo(0, by + wob, s1, by + wob * 0.6); g.lineWidth = bw; g.stroke(); }
+      g.restore();
+    }
+  }
+  const id = g.getImageData(0, 0, size, size), d = id.data, gr = o.grain ?? 14;
+  for (let i = 0; i < d.length; i += 4) { const k = (r() - 0.5) * gr; d[i] += k; d[i + 1] += k; d[i + 2] += k * 0.9; }
+  g.putImageData(id, 0, 0);
+  return c;
+}
+
+const PAPER = '#F6F1E4';
+const M = {
+  skin: texture(['#C2643A', '#A94E2C', '#D07A4A', '#B85A33', '#9E4529', '#D98B5C'], { seed: 11, dirs: [0.4, -0.8], len: [40, 160], wid: [5, 16] }),
+  skinLight: texture(['#D88654', '#E39B68', '#C9714A', '#EBAA78'], { seed: 12, dirs: [0.3], len: [30, 120] }),
+  skinDark: texture(['#A04A2C', '#8C3E25', '#B5583A', '#7E3520'], { seed: 13, dirs: [1.2], len: [30, 120] }),
+  indigo: texture(['#3E4EA0', '#2F3A86', '#5465B6', '#6153A0', '#283276', '#7270C0'], { seed: 21, dirs: [1.57], len: [50, 220], wid: [5, 16] }),
+  ochre: texture(['#C6A043', '#AE8A2F', '#D9B85A', '#9D7C2A', '#E2C56C'], { seed: 31, dirs: [1.45], len: [50, 200] }),
+  wood: texture(['#8C5B2C', '#6B421F', '#A5713A', '#5A361A', '#B98247'], { seed: 41, dirs: [0], aj: 0.05, len: [80, 360], wid: [2, 8], strokes: 520 }),
+  hair: texture(['#2B2632', '#3B4C9C', '#1E1B24', '#4A5AB0', '#35303F'], { seed: 51, dirs: [0], aj: 0.1, len: [80, 300], wid: [3, 10] }),
+  olive: texture(['#7A8B3F', '#6A7A32', '#8E9C50', '#5D6C2A', '#A0AB5E'], { seed: 61, dirs: [1.2, 1.9], len: [60, 240] }),
+  oliveLight: texture(['#97A15E', '#87924F', '#A9B26E', '#7E8A48'], { seed: 62, dirs: [1.3, 1.8], len: [60, 240] }),
+  oliveDark: texture(['#5B6A2C', '#4C5A22', '#6C7B36', '#424F1D'], { seed: 63, dirs: [1.25, 1.85], len: [60, 240] }),
+  umber: texture(['#5E4431', '#4C3524', '#73543B', '#3F2B1D', '#86644A'], { seed: 71, dirs: [1.1, 2.0], len: [60, 240] }),
+  sun: texture(['#F07A2B', '#E2452A', '#F7B13A', '#F59A2E', '#D93A26', '#FAD04A'], { seed: 81, dirs: [0.5, -0.4, 1.4], aj: 0.3, len: [60, 260], wid: [8, 26], strokes: 300 }),
+  rayRed: texture(['#E04A2C', '#C9352A', '#EE6B34', '#D33D2B'], { seed: 91, dirs: [1.5708], aj: 0.03, len: [120, 420], wid: [2, 7], strokes: 600 }),
+  rayOrange: texture(['#F2852D', '#E96A2B', '#F6A23A', '#E0572A'], { seed: 92, dirs: [1.5708], aj: 0.03, len: [120, 420], wid: [2, 7], strokes: 600 }),
+  rayYellow: texture(['#F7C23A', '#F4A934', '#FAD75A', '#EF9530'], { seed: 93, dirs: [1.5708], aj: 0.03, len: [120, 420], wid: [2, 7], strokes: 600 }),
+  white: texture(['#FBF8EF', '#F1EBDC', '#FFFFFF'], { seed: 99, len: [20, 60], strokes: 60, grain: 6 }),
+  dark: texture(['#2A2220', '#3A2E2A', '#1E1816'], { seed: 98, len: [20, 60], strokes: 60 }),
+};
+
+function path(g, pts) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); }
+// scissor-cut edge: subdivide and nudge, so straight edges are slightly irregular
+function cut(pts, jit = 1.6, seed = 3, step = 22) {
+  const r = mulberry(seed), out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / step));
+    const nx = -(b[1] - a[1]) / (L || 1), ny = (b[0] - a[0]) / (L || 1);
+    for (let k = 0; k < n; k++) { const t = k / n, j = k === 0 ? 0 : (r() - 0.5) * 2 * jit; out.push([lerp(a[0], b[0], t) + nx * j, lerp(a[1], b[1], t) + ny * j]); }
+  }
+  return out;
+}
+let SEED = 1;
+function piece(pts, mat, o = {}) {
+  const g = ctx; g.save();
+  if (o.shadow !== false) { g.shadowColor = 'rgba(70,40,15,0.25)'; g.shadowBlur = o.blur ?? 5; g.shadowOffsetX = 2; g.shadowOffsetY = 3; }
+  const p = g.createPattern(mat, 'repeat');
+  p.setTransform(new DOMMatrix().translateSelf(o.ox || 0, o.oy || 0).rotateSelf(o.angle || 0).scaleSelf(o.scale || 1));
+  g.fillStyle = p; path(g, o.raw ? pts : cut(pts, o.jit ?? 1.6, SEED++)); g.fill();
+  g.restore();
+}
+// a tapered limb segment with a muscle bulge
+function limb(a, b, wa, wm, wb, mat, o = {}) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, m = [lerp(a[0], b[0], o.at || 0.4), lerp(a[1], b[1], o.at || 0.4)];
+  const bu = o.bulge || 0; // shift the bulge to one side
+  const pts = [[a[0] + nx * wa / 2, a[1] + ny * wa / 2], [m[0] + nx * (wm / 2 + bu), m[1] + ny * (wm / 2 + bu)], [b[0] + nx * wb / 2, b[1] + ny * wb / 2],
+    [b[0] - nx * wb / 2, b[1] - ny * wb / 2], [m[0] - nx * (wm / 2 - bu), m[1] - ny * (wm / 2 - bu)], [a[0] - nx * wa / 2, a[1] - ny * wa / 2]];
+  piece(pts, mat, { angle: Math.atan2(dy, dx) * 180 / Math.PI, ...o });
+  if (o.highlight) { // a lighter paper sliver along one side
+    const s = o.highlight, hp = [[a[0] + nx * wa * 0.45 * s, a[1] + ny * wa * 0.45 * s], [m[0] + nx * (wm * 0.5 * s), m[1] + ny * (wm * 0.5 * s)], [lerp(m[0], b[0], 0.7) + nx * wb * 0.45 * s, lerp(m[1], b[1], 0.7) + ny * wb * 0.45 * s], [m[0] + nx * wm * 0.12 * s, m[1] + ny * wm * 0.12 * s]];
+    piece(hp, o.hmat || M.skinLight, { shadow: false, angle: Math.atan2(dy, dx) * 180 / Math.PI });
+  }
+}
+
+// ---------- background ----------
+function paper(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const r = mulberry(5);
+  for (let i = 0; i < 26; i++) { // soft watercolour washes
+    const x = r() * W, y = r() * H * 0.55, rad = lerp(80, 260, r()), warm = r() < 0.55;
+    const gr = ctx.createRadialGradient(x, y, rad * 0.1, x, y, rad);
+    gr.addColorStop(0, warm ? 'rgba(236,214,170,0.20)' : 'rgba(170,190,196,0.16)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  }
+}
+
+// ---------- sun ----------
+function sun(t) {
+  const cx = 1030, cy = 250, R = 150, spin = t * 0.08, r = mulberry(17);
+  const mats = [M.rayRed, M.rayOrange, M.rayYellow, M.rayOrange, M.rayRed];
+  const N = 30;
+  for (let i = 0; i < N; i++) {
+    const a = spin + i / N * Math.PI * 2 + (r() - 0.5) * 0.08, r0 = R * 0.9, r1 = R + lerp(150, 360, r()), w = lerp(20, 36, r());
+    const mat = mats[Math.floor(r() * mats.length)];
+    const ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+    // ray as a bundle of dry-brush fingers so the far end feathers like a real painted strip
+    const fingers = 5, fr = mulberry(100 + i);
+    ctx.save(); ctx.shadowColor = 'rgba(120,50,10,0.18)'; ctx.shadowBlur = 3; ctx.shadowOffsetX = 1.5; ctx.shadowOffsetY = 2;
+    const p = ctx.createPattern(mat, 'repeat'); p.setTransform(new DOMMatrix().translateSelf(cx, cy).rotateSelf(a * 180 / Math.PI)); ctx.fillStyle = p;
+    for (let f = 0; f < fingers; f++) {
+      const o0 = -w / 2 + f * w / fingers, o1 = o0 + w / fingers + 0.8, end = r1 - fr() * (f === 0 || f === fingers - 1 ? 70 : 35);
+      const q = [[cx + ux * r0 + nx * o0, cy + uy * r0 + ny * o0], [cx + ux * end + nx * o0 * 1.05, cy + uy * end + ny * o0 * 1.05],
+        [cx + ux * (end - 8) + nx * o1 * 1.05, cy + uy * (end - 8) + ny * o1 * 1.05], [cx + ux * r0 + nx * o1, cy + uy * r0 + ny * o1]];
+      path(ctx, q); ctx.fill();
+    }
+    ctx.restore();
+  }
+  const poly = (rad, rot) => Array.from({ length: 14 }, (_, k) => { const a = rot + k / 14 * Math.PI * 2; return [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]; });
+  piece(poly(R + 14, 0.1 + spin * 0.3), M.white, { shadow: false, jit: 0.8 });
+  piece(poly(R, 0.1 + spin * 0.3), M.sun, { angle: 20, jit: 1.2, blur: 6 });
+}
+
+// ---------- mountains ----------
+function range(seed, baseY, hMin, hMax, wMin, wMax, mat, scroll, angle) {
+  SEED = seed * 100; // stable edge jitter per peak while the range scrolls
+  const r = mulberry(seed); let x = -400 + (((-scroll) % 1600) + 1600) % 1600 - 1600; const peaks = [];
+  while (x < W + 400) { const w = lerp(wMin, wMax, r()), h = lerp(hMin, hMax, r() * r() * 0.6 + r() * 0.4); peaks.push([x, w, h, r()]); x += w * lerp(0.7, 1.15, r()); }
+  for (const [x0, w, h, k] of peaks) {
+    const apex = [x0 + w * lerp(0.35, 0.65, k), baseY - h];
+    const pts = [[x0, H + 20], [x0 + w * 0.12, baseY - h * 0.25], apex, [x0 + w * 0.86, baseY - h * 0.3], [x0 + w, H + 20]];
+    piece(pts, mat, { angle: angle + (k - 0.5) * 30, jit: 2.2, blur: 6 });
+  }
+}
+function mountains(t, feet) {
+  const s = t * 60;
+  range(201, 690, 120, 300, 240, 380, M.oliveLight, s * 0.4, 75);
+  range(202, 750, 100, 260, 220, 340, M.olive, s * 0.7, 95);
+  range(203, 800, 90, 230, 170, 260, M.umber, s * 0.85, 70);
+  // ledges under the figure's feet
+  SEED = 80000;
+  for (const f of feet) piece([[f[0] - 150, H + 20], [f[0] - 40, f[1] + 30], [f[0] + 10, f[1] + 18], [f[0] + 60, f[1] + 40], [f[0] + 170, H + 20]], M.oliveDark, { angle: 100, jit: 2 });
+  range(204, 850, 60, 150, 200, 320, M.oliveDark, s * 1.1, 105);
+}
+
+// ---------- the figure (forward kinematics) ----------
+function pose(phi, t) {
+  const lean = 0.22, bob = -10 * Math.abs(Math.sin(phi));
+  const hip = [430, 430 + bob];
+  const L = (ph) => { const th = 0.6 * Math.sin(ph) + 0.05, flex = 0.18 + 0.72 * (0.5 + 0.5 * Math.sin(ph - 1.9)); return [th, th - flex]; };
+  const [tf, sf] = L(phi), [tb, sb] = L(phi + Math.PI);
+  const T = (p) => { const c = Math.cos(lean), s = Math.sin(lean); return [hip[0] + p[0] * c - p[1] * s, hip[1] + p[0] * s + p[1] * c]; };
+  const hf = add(hip, [12, 8]), hb = add(hip, [-22, 4]);
+  const kf = add(hf, dir(tf, 150)), af = add(kf, dir(sf, 152));
+  const kb = add(hb, dir(tb, 150)), ab = add(kb, dir(sb, 152));
+  const sw = Math.sin(phi);
+  const sF = T([52, -202]), eF = add(sF, dir(0.55 - 0.25 * sw, 108)), wF = add(eF, dir(1.75 - 0.15 * sw, 92));
+  const sB = T([-38, -206]), eB = add(sB, dir(-0.25 + 0.65 * sw, 105)), wB = add(eB, dir(0.5 + 0.6 * sw, 92));
+  const neck = T([8, -238]);
+  return { lean, hip, T, hf, hb, kf, af, kb, ab, sF, eF, wF, sB, eB, wB, neck, tf, sf, tb, sb, phi };
+}
+
+function foot(ankle, shinAng, mat, flat) {
+  const a = flat ? -0.05 : shinAng * 0.6 - 0.5; // toe angle
+  const c = Math.cos(a), s = Math.sin(a), P = (x, y) => [ankle[0] + x * c - y * s, ankle[1] + x * s + y * c];
+  piece([P(-18, -18), P(12, -20), P(24, -4), P(50, 3), P(64, 12), P(60, 22), P(-14, 22), P(-26, 8)], mat, { angle: 0 });
+}
+
+function figure(P, t) {
+  const { T } = P;
+  // staff (behind the near hand, in front of everything else of the body)
+  const staffAng = -0.32 + 0.06 * Math.sin(P.phi), su = [Math.sin(staffAng), -Math.cos(staffAng)];
+  const staffTop = add(P.wF, [su[0] * 200, su[1] * 200]), staffBot = add(P.wF, [-su[0] * 410, -su[1] * 410]);
+
+  // far arm, far leg
+  limb(P.sB, P.eB, 40, 44, 32, M.skinDark, { highlight: 1, hmat: M.skin });
+  limb(P.eB, P.wB, 32, 34, 24, M.skinDark, {});
+  piece(fist(P.wB, 0.9), M.skinDark, {});
+  limb(P.hb, P.kb, 60, 62, 40, M.skinDark, { highlight: -1, hmat: M.skin });
+  limb(P.kb, P.ab, 40, 42, 22, M.skinDark, { at: 0.3, bulge: -4 });
+  foot(P.ab, P.sb, M.skinDark, false);
+
+  // torso, in leaned body space
+  const torso = [[-50, -212], [-8, -236], [34, -230], [66, -206], [76, -160], [70, -104], [54, -54], [46, -6], [40, 20], [-54, 20], [-52, -32], [-44, -92], [-52, -150], [-60, -196]].map(T);
+  piece(torso, M.skin, { angle: 70 });
+  piece([[6, -206], [62, -200], [72, -158], [42, -140], [8, -156]].map(T), M.skinLight, { angle: 20, shadow: false });
+  piece([[12, -128], [60, -124], [52, -66], [18, -72]].map(T), M.skin, { angle: -30, blur: 3 });
+  piece([[-50, -200], [-14, -214], [-20, -120], [-46, -110]].map(T), M.skinDark, { angle: 80, shadow: false });
+  piece([[30, -180], [40, -176], [38, -170], [30, -172]].map(T), M.skinDark, { shadow: false, raw: true }); // nipple
+  // neck and head
+  head(P.neck, P.lean * 0.4, t);
+  // kilt and waist wrap (hip space, no lean)
+  const H0 = P.hip, hp = (x, y) => [H0[0] + x, H0[1] + y];
+  piece([[-62, -14], [56, -14], [74, 46], [52, 60], [36, 52], [16, 70], [-8, 56], [-30, 70], [-48, 54], [-66, 62]].map(([x, y]) => hp(x, y)), M.ochre, { angle: 80 });
+  piece([[-64, -38], [58, -40], [62, -8], [-62, -6]].map(([x, y]) => hp(x, y)), M.indigo, { angle: 0 });
+  piece([[6, -12], [34, -12], [40, 74], [10, 72]].map(([x, y]) => hp(x, y)), M.indigo, { angle: 88 });
+  // sash over the chest
+  piece([[22, -232], [52, -226], [-34, -16], [-60, -30]].map(T), M.indigo, { angle: -60 });
+  // near leg
+  limb(P.hf, P.kf, 64, 70, 44, M.skin, { highlight: 1, bulge: 4 });
+  limb(P.kf, P.af, 44, 46, 24, M.skin, { at: 0.3, bulge: 5, highlight: 1 });
+  piece(kneeCap(P.kf), M.skinLight, { shadow: false });
+  foot(P.af, P.sf, M.skin, P.af[1] > 690);
+  // staff, then near arm over it
+  limb(staffBot, staffTop, 15, 17, 12, M.wood, { blur: 4, jit: 1 });
+  piece(knot(add(P.wF, [su[0] * 120, su[1] * 120])), M.wood, { shadow: false });
+  limb(P.sF, P.eF, 44, 48, 34, M.skin, { highlight: 1, bulge: 4 });
+  limb(P.eF, P.wF, 34, 38, 26, M.skin, { highlight: 1 });
+  piece(fist(P.wF, 1.8), M.skin, {});
+  piece(fingers(P.wF, 1.8), M.skinDark, { shadow: false, raw: true });
+  return [P.af, P.ab];
+}
+const rot = (c, a, pts) => pts.map(([x, y]) => [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]);
+const fist = (c, a) => rot(c, a, [[-20, -16], [8, -20], [22, -10], [24, 10], [10, 20], [-16, 18], [-24, 2]]);
+const fingers = (c, a) => rot(c, a, [[2, -14], [5, -14], [5, 14], [2, 14]]);
+const kneeCap = (k) => rot(k, 0.2, [[-14, -16], [16, -18], [20, 6], [-6, 14]]);
+const knot = (c) => rot(c, 0.5, [[-10, -5], [12, -6], [14, 4], [-8, 6]]);
+
+function head(neck, tilt, t) {
+  const c = add(neck, [16, -6]), H = (pts) => rot(c, tilt, pts);
+  // hair streaming back in the wind
+  const r = mulberry(303), wave = t * 6;
+  for (let i = 0; i < 9; i++) {
+    const y0 = -110 + i * 9, len = lerp(110, 190, r()), ph = r() * 6;
+    const pts = [[-10, y0 - 6]];
+    for (let k = 1; k <= 6; k++) { const x = -10 - len * k / 6, y = y0 + Math.sin(k * 0.9 + ph + wave) * 9 * k / 6 - k * 3 + i * 1.5; pts.push([x, y - 7 * (1 - k / 6)]); }
+    for (let k = 6; k >= 1; k--) { const x = -10 - len * k / 6 * 0.98, y = y0 + Math.sin(k * 0.9 + ph + wave) * 9 * k / 6 - k * 3 + i * 1.5; pts.push([x, y + 8 * (1 - k / 6) + 2]); }
+    piece(H(pts), M.hair, { angle: 180, jit: 0.8, blur: 3 });
+  }
+  piece(H([[-6, -8], [24, -10], [30, 22], [0, 24]]), M.skinDark, {}); // neck
+  const face = [[-52, -86], [-30, -116], [6, -122], [34, -110], [48, -90], [52, -72], [54, -66], [70, -46], [68, -40], [56, -38], [60, -28], [55, -24], [59, -16], [54, -6], [40, 4], [12, 6], [-18, -6], [-40, -30], [-56, -58]];
+  piece(H(face), M.skin, { angle: 60, jit: 0.6 });
+  piece(H([[18, -56], [52, -64], [60, -46], [54, -38], [56, -26], [32, -22], [16, -36]]), M.skinLight, { shadow: false, jit: 0.4 }); // cheek/nose light
+  piece(H([[-8, -62], [6, -66], [10, -44], [-4, -38]]), M.skinDark, { shadow: false, jit: 0.4 }); // ear
+  piece(H([[-50, -88], [-26, -120], [8, -126], [38, -112], [46, -94], [20, -100], [-10, -98], [-30, -84], [-44, -72]]), M.hair, { angle: 10, jit: 0.8 }); // hair cap
+  piece(H([[-54, -86], [44, -98], [48, -84], [-50, -70]]), M.indigo, { angle: 0, jit: 0.8 }); // headband
+  piece(H([[-50, -86], [-110, -104], [-118, -94], [-52, -72]]), M.indigo, { angle: 190, jit: 1 }); // band tail
+  piece(H([[-50, -80], [-100, -74], [-104, -64], [-48, -70]]), M.indigo, { angle: 175, jit: 1 });
+  piece(H([[26, -64], [46, -68], [48, -62], [28, -58]]), M.dark, { shadow: false, raw: true }); // brow
+  piece(H([[28, -54], [40, -58], [47, -53], [38, -49]]), M.white, { shadow: false, raw: true }); // eye
+  piece(H([[36, -57], [42, -57], [42, -50], [36, -50]]), M.dark, { shadow: false, raw: true });
+  piece(H([[46, -20], [56, -21], [55, -18], [47, -17]]), M.skinDark, { shadow: false, raw: true }); // mouth
+}
+
+function dust(f, t) {
+  const r = mulberry(707);
+  for (let i = 0; i < 5; i++) {
+    const age = ((t * 1.3 + i / 5) % 1), c = [f[0] - 30 - age * 90 - r() * 30, f[1] + 30 - age * 40 - r() * 20], rad = 10 + age * 18 + r() * 8;
+    const pts = Array.from({ length: 9 }, (_, k) => { const a = k / 9 * Math.PI * 2; return [c[0] + Math.cos(a) * rad * lerp(0.75, 1.15, r()), c[1] + Math.sin(a) * rad * 0.8 * lerp(0.75, 1.15, r())]; });
+    ctx.save(); ctx.globalAlpha = 0.85 * (1 - age); piece(pts, M.ochre, { shadow: false, jit: 1.5 }); ctx.restore();
+  }
+}
+const GRAIN = (() => { // precomputed paper grain, laid over each frame
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const id = g.createImageData(W, H), d = id.data, r = mulberry(4242);
+  for (let i = 0; i < d.length; i += 4) { const v = 128 + (r() - 0.5) * 34; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  g.putImageData(id, 0, 0); return c;
+})();
+function grain() { ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.35; ctx.drawImage(GRAIN, 0, 0); ctx.restore(); }
+
+window.renderFrame = function (t, phi) {
+  SEED = 1;
+  const P = pose(phi ?? (Math.PI / 2 + t * Math.PI * 2 * 1.3), t);
+  paper(t); sun(t);
+  mountains(t, [P.af, P.ab].filter(f => f[1] > 660));
+  SEED = 90000;
+  dust(P.ab, t);
+  figure(P, t);
+  grain();
+  return cv.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

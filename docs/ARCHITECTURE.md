@@ -927,6 +927,7 @@ storyvid/
 │                       # setup_storage.sh, setup_cloud_run.sh (the owner's one-time Google Cloud setup)
 ├── docs/               # this document; STORAGE.md (the bucket), CLOUD_RUN.md (runs), VERCEL.md (the site)
 ├── tests/              # pytest, all offline: a fake Gemini (paperwing_fake.py), a fake bucket (gcs_fake.py)
+├── lab/code_motion/    # exploration, not the pipeline: code-made motion vs Omni clips (BRIEF.md; no tests)
 └── requirements.txt
 ```
 
