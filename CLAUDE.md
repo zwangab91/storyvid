@@ -58,11 +58,14 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
   -f experiment=<id> -f retake=8 -f dry_run=false   # make beat 8's clip again (drifted off-model), one paid clip
                                                  #   add -f clips="no-sheets settle" to ask without the sheets and
                                                  #   to settle (a deviation; ARCHITECTURE.md, Deviations)
-gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
-  -f experiment=<name>-story-beats -f from=new:films/pw_<name> -f beats=story -f dry_run=false
-                                                 # a rebuild with as many beats as the story text needs (one per
-                                                 #   ~8 s of it read aloud), not Paperwing's 5 to 8 (a deviation;
-                                                 #   the site's Auto Produce offers it as Film length)
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_rebuild_story_beats.json \
+  -f area=experiments -f experiment=<name>-story-beats -f from=films/pw_<name> -f dry_run=false
+                                                 # Rebuild From Scratch of the film's current story text with as
+                                                 #   many beats as it needs (one per ~8 s of it read aloud), not
+                                                 #   Paperwing's 5 to 8 (a deviation; the site's Auto Produce offers
+                                                 #   it as Film length). Its budget_usd is absolute (the film's
+                                                 #   spend.json total + this run's): set it first. (from=new:... would
+                                                 #   start from the manifest's pilot text, not the film's.)
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<id> -f review=only -f dry_run=false   # the automatic review of what <id> holds: the owner's
                                                  #   evaluation dimensions scored 1-5 (~$0.55 for a 1-min film)
