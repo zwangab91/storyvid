@@ -84,8 +84,8 @@ sends Omni only the keyframe, not the tagged characters' reference sheets (their
 of Paperwing's "keep moving for the full N seconds"; "heroic" asks for the action played big, as a myth
 (pipeline.HEROIC_RULE); "native", with a "clip_model", sends that model a prompt written its own way
 (fal.native_clip_prompt: a timed shot, plain camera, constraints last) in place of Paperwing's Omni text. "takes" (2-4)
-makes that many clips of each beat the run animates, judges each as the automatic review would, and keeps the best
-(the others stay in the scene's "videoTakes"). Absent, each clip is Paperwing's request (a deviation, off unless
+makes that many clips of each beat the run animates, judges each as the automatic review would, and keeps the best:
+the fewest sheet, extra-character, identity or anatomy problems first (the others stay in the scene's "videoTakes"). Absent, each clip is Paperwing's request (a deviation, off unless
 set: docs/ARCHITECTURE.md, "Deviations"). Only clips made by the run change: give "retake" for clips already made.
 
 PAPERWING_REMAKE (environment; the Cloud Run workflow's `remake` input) names kinds of asset the run makes again for

@@ -123,6 +123,12 @@ def media_stem(name: str) -> str:
     return re.sub(r'[^A-Za-z0-9._-]+', '-', name)
 
 
+# a take's major problems that rule it out before any other is weighed (Studio._use_take): the character sheet in the
+# picture, a second copy of a character, a character off-model, broken anatomy. On Kuafu's first takes (Dec 9) a tie
+# on the count of majors let movement pick beat 3's take that opened on the sheet over a stiffer clean one.
+TAKE_SEVERE = ("sheet", "extra-character", "identity", "anatomy")
+
+
 class Studio:
     def __init__(self, project: dict, out_dir: str, ai: Client, log=print):
         self.p = project
@@ -1174,19 +1180,21 @@ class Studio:
         free = R.free_checks(project, s, self.out)
         judged = R.judge_clip(self.ai, project, s, self.out, free["visibleSec"])
         findings = R.free_findings(free) + judged["issues"]
-        return {"verdict": R.beat_verdict(findings),
-                "majors": sum(1 for f in findings if f["severity"] == "major" and f["shown"]),
+        shown = [f for f in findings if f["severity"] == "major" and f["shown"]]
+        return {"verdict": R.beat_verdict(findings), "majors": len(shown),
+                "severe": sum(1 for f in shown if f["kind"] in TAKE_SEVERE),
                 "acting": judged.get("acting"), "movement": (free.get("still") or {}).get("movement"),
                 "summary": judged.get("summary"),
                 "findings": [f"{f['t']:g}s {f['severity']} {f['kind']}: {f['what']}" for f in findings if f["shown"]]}
 
     def _use_take(self, scene: dict, takes: list[dict]):
-        """The beat's clip from its takes: Paperwing's one clip, or the best take (an ok verdict, then the fewest major
-        problems the film shows, then acting, then movement; an unjudged take ranks last), the rest kept in the
-        scene's "videoTakes"."""
+        """The beat's clip from its takes: Paperwing's one clip, or the best take (the fewest major problems a viewer
+        cannot unsee, TAKE_SEVERE; then an ok verdict, the fewest major problems the film shows, acting, movement; an
+        unjudged take ranks last), the rest kept in the scene's "videoTakes"."""
         def rank(t):
             judged = "verdict" in t
-            return (judged, t.get("verdict") == "ok", -t.get("majors", 0), t.get("acting") or 0, t.get("movement") or 0)
+            return (judged, -t.get("severe", 0), t.get("verdict") == "ok", -t.get("majors", 0), t.get("acting") or 0,
+                    t.get("movement") or 0)
         best = max(takes, key=rank)
         patch = {"videoClipUrl": best["clip"], "videoDurationSec": best["durationSec"],
                  "videoRenderedNarrationText": scene["narrationText"], "videoInteractionId": best["interactionId"],

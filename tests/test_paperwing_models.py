@@ -509,3 +509,19 @@ def test_takes_make_each_clip_more_than_once_and_the_judge_picks_one(tmp_path, g
     # a run of one clip a beat leaves no stale takes behind
     M.run(manifest(tmp_path, "pw_one2"), out, log=quiet)
     assert "videoTakes" not in next(s for s in project(out)["scenes"] if s["index"] == 2)
+
+
+def test_a_take_that_shows_the_sheet_loses_to_a_stiffer_clean_one(tmp_path):
+    """Kuafu's first takes (Dec 9): beat 3's two takes tied on four majors and acting 2; movement picked the one that
+    opened on the character sheet. A problem a viewer cannot unsee rules a take out first."""
+    from paperwing.studio import Studio, TAKE_SEVERE
+    st = Studio.__new__(Studio)
+    st.takes, st.log, got = 2, quiet, {}
+    st.update_scene = lambda sid, patch: got.update(patch)
+    sheet = {"clip": "a.mp4", "durationSec": 9, "interactionId": None, "verdict": "retake", "majors": 4, "severe": 1,
+             "acting": 2, "movement": 60.5}
+    stiff = {"clip": "b.mp4", "durationSec": 9, "interactionId": None, "verdict": "retake", "majors": 4, "severe": 0,
+             "acting": 2, "movement": 51.4}
+    st._use_take({"id": "s3", "narrationText": "n"}, [sheet, stiff])
+    assert got["videoClipUrl"] == "b.mp4" and [t["chosen"] for t in got["videoTakes"]] == [False, True]
+    assert "sheet" in TAKE_SEVERE and "motion" not in TAKE_SEVERE

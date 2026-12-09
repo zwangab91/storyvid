@@ -371,9 +371,11 @@ The differences are:
 - `"takes"` (a manifest key, a whole number from 1 to 4; unset: 1): how many clips a run makes of each beat it
   animates (`Studio.takes`). With more than one, each take is saved as `media/video-<beat>-take<k>.mp4` and checked as
   the automatic review checks a clip (`review.free_checks` and the clip judge, `review.judge_clip`, whose call the
-  ledger records as `review clip <n>`), and the best becomes the beat's clip: an ok verdict first, then the fewest
-  major problems in what the film shows, then the judge's acting score, then the measured movement (a take the judge
-  could not watch ranks last). The scene keeps every take in `videoTakes` (clip, verdict, majors, acting, movement,
+  ledger records as `review clip <n>`), and the best becomes the beat's clip: first the fewest major problems a viewer
+  cannot unsee (`studio.TAKE_SEVERE`: the sheet in the picture, an extra copy of a character, a character off-model,
+  broken anatomy; on Kuafu's first takes a tie on the number of majors let movement pick beat 3's take that opened on
+  the sheet), then an ok verdict, the fewest major problems in what the film shows, the judge's acting score and the
+  measured movement (a take the judge could not watch ranks last). The scene keeps every take in `videoTakes` (clip, verdict, majors, acting, movement,
   summary, the shown findings, which was chosen), which a later one-clip run of that beat clears. A take that fails is
   logged and the next is asked (each take is planned, not a retry); a budget or time stop keeps the best of the takes
   already made. The estimate counts every take and its judging. Professional AI films are cut from several
