@@ -348,6 +348,39 @@ The differences are:
   Clip length, keyframes and everything else are Paperwing's. Only clips the run makes change, so give `retake` to
   try them on clips already made. A run with it unset is Paperwing's, and the parity check still compares that
   request.
+- `PAPERWING_REMAKE` (the workflow's `remake` input, `--remake` on `python -m paperwing.cloudrun start`; unset by
+  default): kinds of asset the run makes again for the whole film, from `voices sheets keyframes clips music`
+  (`archive.REMAKE`). `manifest.run` takes them out of the project before Auto Produce runs (`archive.drop_assets`,
+  what an archive manifest's `"remake"` does to the archive), so "Complete Missing Steps" makes them again with
+  Paperwing's requests; with `stages` `sheets keyframes` it redraws a film's sheets and keyframes and keeps its clips
+  (the clips then no longer open on the new keyframes: such a version is for comparing pictures, not a film to
+  promote). It applies to the run it is given to, like `retake`: a re-run without it continues and pays for nothing
+  twice. Refused before any call for a folder with no film, a fresh rebuild (which makes everything again anyway) and
+  stages without the stage that makes a named kind; a dry run prices what is made again. A run with it unset is
+  Paperwing's.
+- `"image_model"` (a manifest key, `gemini-nano-banana-3`; unset by default): the model the run's sheets and keyframes
+  are drawn with (`pipeline.IMAGE_MODELS`, `Studio.image_model`), in place of Paperwing's choice by the project's
+  `imageQuality` (`gemini-nano-banana-2.1` for "high"). The request is Paperwing's, sent to that model
+  (`imageConfig` `16:9`, `1K`, as for 2.1; Nano Banana 3, GA on Dec 8 2026, is priced as 2.1). For a new film, or with
+  `PAPERWING_REMAKE` for a film already made. A run with it unset is Paperwing's, and the parity check still compares
+  that request.
+- `"clip_model"` (a manifest key, one of `seedance-2.5`, `seedance-2.5-flash`, `kling-3.0`, `wan-3.0`, `minimax-h3`;
+  unset by default): the run's clips are made by that video model through fal.ai (`paperwing/fal.py`,
+  `Studio.clip_model`) instead of Omni, from the same inputs where the model takes them: the keyframe as the first
+  frame, Paperwing's clip text (`pipeline.clip_prompt`, the words the Omni request carries), the same length
+  (Omni's, within the model's range), and, for Kling 3.0, whose `elements` take reference images beside the first
+  frame, the tagged characters' sheets (the text names them `@Element1`, ... where Omni's says Image 2, ...). The others
+  take only the first frame, so their text is Paperwing's without sheets (as with `no-sheets`). No sound is asked for
+  where a model lets it be turned off (the film's sound is the narration and music). Each model keeps its own defaults
+  otherwise (Wan's and MiniMax's prompt rewriting included). Images go to fal's storage first (else as data: URIs),
+  the request goes to fal's queue (`queue.fal.run`), and the clip is downloaded at once. Spend: each clip is recorded
+  as `fal:<model>` at the model's list price for the seconds asked (fal's model pages, Dec 9 2026: Seedance 2.5
+  $0.473/s at 720p, its Flash $0.3024/s, Kling 3.0 Pro $0.112/s without sound, Wan 3.0 $0.10/s at 720p, MiniMax H3
+  $0.06/s at 768p) when fal accepts the request, and kept if fal then reports a failure (fal does not say a failed
+  request is free). The key is `FAL_KEY`: the repository secret, which the deploy copies into the Secret Manager
+  secret `fal-api-key` (made by `setup_cloud_run.sh`) and gives the job; a paid run with a `clip_model` and no key
+  stops before any call. Only clips the run makes change: give `retake` for clips already made. A run with it unset
+  is Paperwing's.
 - `"beats"` (a manifest key, a whole number from 5 to 60 or `"story"`; `PAPERWING_BEATS`, the workflow's `beats`
   input and the site's Film length, overrides it when set, and `--beats` on `python -m paperwing make` overrides both;
   unset by default): how many beats the Director is asked for when a run makes a storyboard (a fresh rebuild, or a
@@ -940,6 +973,8 @@ storyvid/
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | The Gemini key: the repository secret, which the deploy copies into Secret Manager for the Cloud Run job and service |
+| `FAL_KEY` | Optional: the fal.ai key a manifest's `"clip_model"` asks with (`paperwing/fal.py`): the repository secret, which the deploy copies into Secret Manager (`fal-api-key`) for the Cloud Run job |
+| `PAPERWING_REMAKE` | What a Paperwing manifest run makes again for the whole film (`voices sheets keyframes clips music`); unset: nothing |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |

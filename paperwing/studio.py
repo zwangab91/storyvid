@@ -33,6 +33,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+from . import fal as F
 from . import pipeline as P
 from .genai import Client, GeminiError, StopRun
 from .locales import get_project_audio_locale, is_locale_recorded, sanitize_archive_segment, \
@@ -137,6 +138,13 @@ class Studio:
         # how many beats a storyboard this run makes is asked for (manifest's "beats", a deviation): None, Paperwing's
         # "5 to 8"; a number from P.BEATS_RANGE; or "story", the whole manuscript (P.story_beats)
         self.beats = None
+        # the image model the sheets and keyframes are drawn with (manifest's "image_model", a deviation): None,
+        # Paperwing's choice by the project's imageQuality (pipeline._image_model)
+        self.image_model = None
+        # the video model the clips are made with instead of Omni (manifest's "clip_model", a deviation): None, Omni;
+        # a name from fal.MODELS, asked through fal.ai (`fal`, a fal.Fal)
+        self.clip_model = None
+        self.fal = None
         # one lock for every change to the project, media write, save and log line, so steps running at the same time
         # (run's `parallel`) never save a half-changed project or interleave a line; re-entrant, as updates save
         self.lock = threading.RLock()
@@ -823,12 +831,17 @@ class Studio:
 
     # ----------------------------------------------------------------- Stage 2
 
+    def _drawn_with(self) -> dict:
+        """The image model a run sets (manifest's "image_model"), as keyword arguments; unset: none, Paperwing's."""
+        return {"image_model": self.image_model} if self.image_model else {}
+
     def _sheet(self, char: dict, anchor: str | None, mirror: bool = True) -> str | None:
         """requestStyleSheet for one character, with its status updates."""
         self.update_character(char["id"], {"referenceSheetStatus": "generating", "referenceSheetError": None}, mirror)
         try:
             res = P.generate_style_sheet(self.ai, self.p["title"], self.p["styleProfile"], self.p["imageQuality"],
-                                         {k: char[k] for k in ("id", "name", "role", "description")}, self.path(anchor))
+                                         {k: char[k] for k in ("id", "name", "role", "description")}, self.path(anchor),
+                                         **self._drawn_with())
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
@@ -851,7 +864,8 @@ class Studio:
         p.pop("referenceSheetError", None)
         self.save()
         try:
-            res = P.generate_style_sheet(self.ai, p["title"], p["styleProfile"], p["imageQuality"])
+            res = P.generate_style_sheet(self.ai, p["title"], p["styleProfile"], p["imageQuality"],
+                                         **self._drawn_with())
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
@@ -964,14 +978,14 @@ class Studio:
                                                 use_cast_mode=True, character_references=refs or [],
                                                 previous_keyframe_image=self.path(prev),
                                                 reference_mode="full" if tagged else "style-only",
-                                                paperwing=self.paperwing)
+                                                paperwing=self.paperwing, **self._drawn_with())
             else:
                 mode = scene.get("referenceMode") if scene.get("referenceMode") in ("full", "style-only") else "auto"
                 res = P.generate_scene_keyframe(self.ai, p["title"], scene["title"], scene["visualPrompt"],
                                                 scene["backgroundTone"], p["styleProfile"], p["imageQuality"],
                                                 reference_sheet_image=None if mode == "style-only" else self.path(legacy_ref),
                                                 previous_keyframe_image=self.path(prev), reference_mode=mode,
-                                                paperwing=self.paperwing)
+                                                paperwing=self.paperwing, **self._drawn_with())
         except Exception as e:
             if isinstance(e, StopRun):
                 raise
@@ -1080,11 +1094,19 @@ class Studio:
         self.update_scene(scene["id"], {"videoStatus": "generating", "videoError": None})
         self.log(f"  video {scene.get('index', 0):>2} {target:>2}s  {scene['title']}")
         try:
-            res = P.generate_scene_video(self.ai, self.path(keyframe), scene["motionPrompt"], target, p["styleProfile"],
-                                         visual_prompt=scene["visualPrompt"], narration_text=scene["narrationText"],
-                                         translation_text=scene.get("translationText"), language=p["language"],
-                                         character_references=refs or None,
-                                         **({"settle": True} if self.clips["settle"] else {}))
+            if self.clip_model:  # another video model through fal.ai (fal.py), with the same inputs
+                res = F.generate_scene_video(self.ai.ledger, self.fal, self.clip_model, self.path(keyframe),
+                                             scene["motionPrompt"], target, p["styleProfile"],
+                                             visual_prompt=scene["visualPrompt"], narration_text=scene["narrationText"],
+                                             translation_text=scene.get("translationText"), language=p["language"],
+                                             character_references=refs or None, settle=self.clips["settle"])
+            else:
+                res = P.generate_scene_video(self.ai, self.path(keyframe), scene["motionPrompt"], target,
+                                             p["styleProfile"], visual_prompt=scene["visualPrompt"],
+                                             narration_text=scene["narrationText"],
+                                             translation_text=scene.get("translationText"), language=p["language"],
+                                             character_references=refs or None,
+                                             **({"settle": True} if self.clips["settle"] else {}))
         except Exception as e:
             if isinstance(e, StopRun):
                 raise

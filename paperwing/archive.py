@@ -318,6 +318,13 @@ def prepare(project: dict, locale: str | None = None, remake=()) -> dict:
     if locale and locale != get_project_audio_locale(project):
         project = switch_project_audio_locale(project, locale)
     project = json.loads(json.dumps(project))
+    drop_assets(project, remake)
+    return project
+
+
+def drop_assets(project: dict, remake=()) -> dict:
+    """Take the assets of each kind in `remake` (REMAKE) out of `project`, in place, so Auto Produce makes them again:
+    an archive's (prepare) or a film's (a run's PAPERWING_REMAKE, manifest.remake_from_env). -> the project."""
     for kind in remake:
         for s in project["scenes"]:
             for k, v in _SCENE_DROPS.get(kind, {}).items():

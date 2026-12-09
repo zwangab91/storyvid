@@ -28,6 +28,10 @@ Cloud Run uses (paperwing/job.py).
                                                       # overrides it
       "clips": ["no-sheets", "settle"],               # optional: changes to the Omni clip request (absent: Paperwing's
                                                       # request). PAPERWING_CLIPS overrides it
+      "image_model": "gemini-nano-banana-3",          # optional: draw the sheets and keyframes with this model
+                                                      # (absent: Paperwing's, by the project's imageQuality)
+      "clip_model": "kling-3.0",                      # optional: make the clips with this model through fal.ai
+                                                      # (paperwing/fal.py; absent: Omni, as Paperwing)
       "beats": "story",                               # optional: how many beats a new storyboard is asked for:
                                                       # "story", as many as the story text needs, or 5-60 (absent:
                                                       # Paperwing's "5 to 8"). PAPERWING_BEATS overrides it
@@ -76,6 +80,21 @@ sends Omni only the keyframe, not the tagged characters' reference sheets (their
 "settle" asks for the choreography to finish by about two thirds of the clip and the final pose to be held, in place
 of Paperwing's "keep moving for the full N seconds". Absent, each clip is Paperwing's request (a deviation, off unless
 set: docs/ARCHITECTURE.md, "Deviations"). Only clips made by the run change: give "retake" for clips already made.
+
+PAPERWING_REMAKE (environment; the Cloud Run workflow's `remake` input) names kinds of asset the run makes again for
+the film in its folder, from "voices sheets keyframes clips music" (archive.REMAKE): it takes them out of the project
+before the run (archive.drop_assets, as an archive manifest's "remake" does), so Auto Produce makes them again, e.g.
+"sheets keyframes" with stages "sheets keyframes" to redraw a film's pictures and keep its clips. Like
+PAPERWING_RETAKE it applies to the run it is given to: a re-run without it continues, paying for nothing twice. A
+folder with no film yet, a fresh rebuild, and stages without the stage that makes a named kind refuse it. Unset,
+nothing changes (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations").
+
+"image_model" draws the run's sheets and keyframes with another image model (pipeline.IMAGE_MODELS: Nano Banana 3),
+with Paperwing's request otherwise unchanged; "clip_model" makes the run's clips with another video model through
+fal.ai (fal.MODELS: Seedance 2.5 and its Flash, Kling 3.0, Wan 3.0, MiniMax H3), from the same keyframe, text and
+length (paperwing/fal.py), and needs FAL_KEY in the environment. Only what the run makes changes: give PAPERWING_REMAKE
+or PAPERWING_RETAKE for what is already made. Absent, a run is Paperwing's (both deviations: docs/ARCHITECTURE.md,
+"Deviations").
 
 "beats" (or PAPERWING_BEATS, environment, the Cloud Run workflow's `beats` input and the studio's Film length, which
 overrides it when set; `make --beats`) is how many beats the Director is asked for when the run makes a storyboard (a
@@ -126,6 +145,7 @@ from .pipeline import PAPERWING, PAPERWING_VERSIONS
 from . import pipeline as P
 from .studio import MODES, STAGES, Studio, custom_project, now_ms, pilot_project, run as run_studio
 from . import archive as A
+from . import fal as F
 from . import review as R
 
 
@@ -197,6 +217,48 @@ def retake_scenes(project: dict, beats, mode: str, stages=None) -> list[dict]:
     if bare:
         raise ManifestError(f"PAPERWING_RETAKE: beat {', '.join(bare)} has no keyframe to animate")
     return [scenes[b] for b in beats]
+
+
+REMAKE_STAGE = {"voices": "voices", "sheets": "sheets", "keyframes": "keyframes", "clips": "videos", "music": "music"}
+
+
+def remake_from_env(env=None) -> tuple[str, ...] | None:
+    """PAPERWING_REMAKE as kinds of asset (archive.REMAKE) in that order, or None (nothing made again)."""
+    raw = ((env if env is not None else os.environ).get("PAPERWING_REMAKE") or "").replace(",", " ").split()
+    if not raw:
+        return None
+    bad = [x for x in raw if x not in A.REMAKE]
+    if bad:
+        raise ManifestError(f"PAPERWING_REMAKE: not something a run makes again: {', '.join(bad)} "
+                            f"(choose from {', '.join(A.REMAKE)})")
+    return tuple(k for k in A.REMAKE if k in raw)
+
+
+def check_remake(remake, mode: str, stages=None):
+    """A run's PAPERWING_REMAKE, checked against its mode and stages; raises ManifestError."""
+    if mode == "fresh-rebuild":
+        raise ManifestError("PAPERWING_REMAKE is for a film that has been made: this run is a fresh rebuild, which "
+                            "makes everything again anyway")
+    missing = [k for k in remake if stages and REMAKE_STAGE[k] not in stages]
+    if missing:
+        raise ManifestError(f"PAPERWING_REMAKE: {' '.join(missing)} need the stage "
+                            f"{' '.join(REMAKE_STAGE[k] for k in missing)} (this run's stages: {' '.join(stages)})")
+
+
+def image_model_from(m: dict) -> str | None:
+    """-> the manifest's "image_model" (pipeline.IMAGE_MODELS), or None: Paperwing's choice."""
+    v = m.get("image_model")
+    if v is not None and v not in P.IMAGE_MODELS:
+        raise ManifestError(f'"image_model" must be one of {list(P.IMAGE_MODELS)}, not {v!r}')
+    return v
+
+
+def clip_model_from(m: dict) -> str | None:
+    """-> the manifest's "clip_model" (fal.MODELS), or None: Omni, as Paperwing."""
+    v = m.get("clip_model")
+    if v is not None and v not in F.MODELS:
+        raise ManifestError(f'"clip_model" must be one of {list(F.MODELS)}, not {v!r}')
+    return v
 
 
 MAX_PARALLEL = 8  # paid steps in flight at once, at most: a clip pool this wide keeps up with one keyframe at a time
@@ -321,6 +383,8 @@ def load(path: str) -> dict:
     clips_from(m, env={})  # the manifest's own "clips", likewise
     beats_from(m, env={})  # and its "beats"
     paperwing_from(m)
+    image_model_from(m)
+    clip_model_from(m)
     review_from(m, env={})  # the manifest's own "review"
     if "pronunciation" in m and not isinstance(m["pronunciation"], str):
         raise ManifestError('"pronunciation" must be text: Paperwing\'s Pronunciation Guide')
@@ -461,14 +525,16 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     clips = clips_from(m, given=clips)
     beats = beats_from(m, given=beats)
     version = paperwing_from(m)
+    image_model = image_model_from(m)
+    clip_model = clip_model_from(m)
     checking = review_from(m)
     os.makedirs(out_dir, exist_ok=True)
     pj = os.path.join(out_dir, "project.json")
     fresh = not os.path.isfile(pj)
     if checking == "only":
-        return _review_only(m, out_dir, fresh, dry_run, api_key, log, retake)
+        return _review_only(m, out_dir, fresh, dry_run, api_key, log, retake or remake_from_env())
     if m.get("export_only"):
-        return _export_only(m, out_dir, fresh, dry_run, log, retake)
+        return _export_only(m, out_dir, fresh, dry_run, log, retake or remake_from_env())
     if fresh and dry_run and m.get("archive"):  # a dry run writes nothing: open the archive in a scratch folder
         with tempfile.TemporaryDirectory(prefix="paperwing-archive-") as tmp:
             project = new_project(m, tmp)
@@ -488,7 +554,14 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             raise ManifestError(f"PAPERWING_RETAKE: {out_dir} has no film yet, so there is no clip to make again")
         for s in retake_scenes(project, retake, mode, stages):  # in memory here: the estimate counts the retakes
             _patch(s, RETAKE_DROPS)
-    est = estimate(project, mode, m["_dub"], stages, version, beats=beats)
+    remake = remake_from_env()
+    if remake:
+        if fresh:
+            raise ManifestError(f"PAPERWING_REMAKE: {out_dir} has no film yet, so there is nothing to make again")
+        check_remake(remake, mode, stages)
+        A.drop_assets(project, remake)  # in memory here: the estimate counts what is made again
+    est = estimate(project, mode, m["_dub"], stages, version, beats=beats,
+                   clip_usd_per_sec=F.MODELS[clip_model]["usd_per_sec"] if clip_model else None)
     review_usd = 0.0
     if checking == "on":  # every beat will have a clip to watch when the run ends
         review_usd = R.planned_usd(est["beats"])
@@ -504,12 +577,16 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         "custom story"
     log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {source}, {mode}: "
         + (f"a new storyboard of about {est['beats']} beats" if est["storyboard"] else f"{est['beats']} beats")
-        + f"; to make: about {est['video_seconds']} s of Omni video, {est['images']} images, {est['cues']} mood cues"
+        + f"; to make: about {est['video_seconds']} s of {'clip' if clip_model else 'Omni'} video, {est['images']} images, {est['cues']} mood cues"
         + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
         + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
         + (f"; stages: {' '.join(stages)} only" if stages else "")
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
+        + (f"; making the film's {' and '.join(remake)} again" if remake else "")
         + (f"; clips: {clips_text(clips)}" if clips_text(clips) else "")
+        + (f"; pictures drawn with {image_model}" if image_model else "")
+        + (f"; clips made by {clip_model} through fal.ai (${F.MODELS[clip_model]['usd_per_sec']}/s)" if clip_model
+           else "")
         + ((f"; the Director asked for {beats_text(beats)}" if est["storyboard"] else
             f"; beats: {beats_text(beats)} is for a new storyboard, and this run keeps the film's") if beats else "")
         + (f"; Paperwing {version} (Nov 30) requests" if version != PAPERWING else "")
@@ -522,6 +599,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         return {"estimated_usd": est["usd"], "spent_usd": 0.0}
     if capped:
         raise capped
+    if clip_model and not os.environ.get("FAL_KEY"):
+        raise ManifestError(f'"clip_model": {clip_model} is asked through fal.ai, and FAL_KEY is not set (the '
+                            f"repository secret FAL_KEY, which the deploy copies into Secret Manager as fal-api-key)")
     ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60)
     before = ledger.total
     ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
@@ -529,8 +609,16 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     studio.clips = clips  # unset: Paperwing's clip request
     studio.beats = beats  # unset: Paperwing's "5 to 8" beats
     studio.paperwing = version  # unset: 32bc637's requests
+    studio.image_model = image_model  # unset: Paperwing's image model
+    if clip_model:  # unset: Omni, as Paperwing
+        studio.clip_model, studio.fal = clip_model, F.Fal(log=log)
     for s in retake_scenes(studio.p, retake, mode, stages) if retake else []:
         studio.update_scene(s["id"], RETAKE_DROPS)  # saved: a run that stops before the new clip still lacks one
+    if remake:  # saved: a run that stops part-way still lacks what it had not made again
+        with studio.lock:
+            A.drop_assets(studio.p, remake)
+            studio.save()
+        log(f"[paperwing] making the film's {' and '.join(remake)} again")
     if mode == "fresh-rebuild" and stages and "storyboard" not in stages:
         _record_fresh_pass(studio, ledger, stages)
     if get_project_audio_locale(studio.p) != base:  # a run that stopped mid-dub: the picture's own locale first

@@ -70,6 +70,15 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
   -f experiment=<id> -f review=only -f dry_run=false   # the automatic review of what <id> holds: the owner's
                                                  #   evaluation dimensions scored 1-5 (~$0.55 for a 1-min film)
                                                  #   review=on: after a run; review=free: frame checks only, $0
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu_nb3.json -f area=experiments \
+  -f experiment=<id> -f from=films/pw_kuafu_r3@11 -f stages="sheets keyframes" -f remake="sheets keyframes" \
+  -f dry_run=false                               # redraw a film's sheets and keyframes (remake: voices sheets
+                                                 #   keyframes clips music) with the manifest's "image_model"
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu_clips_kling3.json \
+  -f area=experiments -f experiment=<id> -f from=films/pw_kuafu_r3@11 -f retake="2 3 8 12 13" -f dry_run=false
+                                                 # those beats' clips from another model through fal.ai (the
+                                                 #   manifest's "clip_model"; needs the repo secret FAL_KEY and the
+                                                 #   fal-api-key secret setup_cloud_run.sh makes; docs/CLOUD_RUN.md)
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # deploy only
 gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..." -f marked_by=claude
                                                  # record a verdict: always marked_by=claude for Claude's own

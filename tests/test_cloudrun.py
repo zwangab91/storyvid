@@ -111,7 +111,7 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
                   "NOTE": "", "PAPERWING_STAGES": "videos music", "PAPERWING_RETAKE": "", "PAPERWING_CLIPS": "",
                   "PAPERWING_REVIEW": "", "DRY_RUN": "true", "NEW": "false", "FILM": "", "BUDGET_USD": "",
                   "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false",
-                  "PAPERWING_BEATS": ""}
+                  "PAPERWING_BEATS": "", "PAPERWING_REMAKE": ""}
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "Only"})["PAPERWING_REVIEW"] == "only"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_RETAKE": "8, 3 8"})["PAPERWING_RETAKE"] == "3 8"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json",
@@ -233,7 +233,7 @@ def test_a_run_starts_with_its_inputs_as_the_jobs_environment(cloud, run):
                    "NOTE": "", "PAPERWING_STAGES": "videos", "PAPERWING_RETAKE": "", "PAPERWING_CLIPS": "",
                    "PAPERWING_REVIEW": "", "DRY_RUN": "false", "NEW": "false", "FILM": "", "BUDGET_USD": "",
                    "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false",
-                   "PAPERWING_BEATS": ""}
+                   "PAPERWING_BEATS": "", "PAPERWING_REMAKE": ""}
     assert "GEMINI_API_KEY" not in env and body["overrides"]["taskCount"] == 1  # the key is the job's own
     assert e["id"] == "cr-paperwing-run-00001" and e["status"] == "queued" and e["target"] == "films/pw_red_r3"
     assert e["url"] == ("https://console.cloud.google.com/run/jobs/executions/details/us-east1/paperwing-run-00001/"

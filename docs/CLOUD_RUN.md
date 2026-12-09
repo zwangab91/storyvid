@@ -115,7 +115,10 @@ memory). It runs on every push to `main` that changes the pipeline, and before a
 the job's commit and the run's ref differ in the files the image is built from (`python -m paperwing.cloudrun
 needs-deploy`), and on its own with `task=deploy`. The job is labelled with the commit it runs, and `cloudrun start`
 prints it. The same deploy points the service `paperwing-api` at the image (`python -m paperwing.service`), once the
-setup below has made it; until then it says so in a notice and deploys the job alone.
+setup below has made it; until then it says so in a notice and deploys the job alone. When the repository has the
+secret `FAL_KEY` (optional: only a manifest's `"clip_model"` uses it, `paperwing/fal.py`), the deploy copies it into
+the secret `fal-api-key` the same way (fingerprint label `fal-key`) and gives it to the job as `FAL_KEY`; if that
+secret is not there yet, it says so in a warning and deploys without it.
 
 ## One-time setup (the project owner)
 
@@ -126,9 +129,10 @@ Cloud Run, Artifact Registry, Secret Manager and Logging, and creates:
 |---|---|---|
 | Image repository `paperwing` | | keeps the 3 newest images; older ones go after 7 days |
 | Secret `gemini-api-key` | | filled by the deploy workflow, never typed or shown |
+| Secret `fal-api-key` | | likewise, from the repository secret `FAL_KEY` when there is one |
 | Job `paperwing-run` (a placeholder until the first deploy) | runs as `paperwing-run` | the bucket as `paperwing-store` has it (read, add, replace `renders/` only), read the Gemini key, read Cloud Run |
 | Service `paperwing-api` (a placeholder until the next deploy) | runs as `paperwing-run`; anyone may call it (Cloud Run's sign-in check off), the service refuses calls without the site's ticket | `paperwing-run` may also sign links to the bucket's files as itself |
-| Service account `paperwing-deploy` | GitHub Actions runs of the repository only (keyless) | push images, update the Cloud Run job and service, add versions of the Gemini key |
+| Service account `paperwing-deploy` | GitHub Actions runs of the repository only (keyless) | push images, update the Cloud Run job and service, add versions of the Gemini and fal.ai keys |
 | `paperwing-store` (the storage identity of GitHub Actions and the site) | | start `paperwing-run` with a run's inputs (this job only), read Cloud Run and its logs |
 | Budget alert "Paperwing Cloud Run" | billing admins | emails at 50/90/100 % of $5 a month |
 

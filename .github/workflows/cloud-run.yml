@@ -32,9 +32,10 @@ run-name: >-
   inputs.task == 'promote' && format('Promote experiment {0} into {1}', inputs.experiment, inputs.film) ||
   inputs.task == 'mark' && format('Verdict on experiment {0}: {1}', inputs.experiment, inputs.verdict || 'note') ||
   inputs.task == 'story' && format('Story text of {0} from {1}', inputs.film, inputs.story) ||
-  format('Run {0}{1}{2}{3}{4}{5}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
+  format('Run {0}{1}{2}{3}{4}{5}{6}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '',
   inputs.retake && format(' retaking beat {0}', inputs.retake) || '',
+  inputs.remake && format(' remaking {0}', inputs.remake) || '',
   inputs.clips && format(' (clips: {0})', inputs.clips) || '',
   inputs.review && format(' (review: {0})', inputs.review) || '') }}
 
@@ -93,6 +94,9 @@ on:
       retake:
         description: "Beats whose clips to make again, e.g. '8' or '3 8': one paid clip each, then the film is rendered again (empty: none)"
         default: ""
+      remake:
+        description: "What to make again for the whole film: voices, sheets, keyframes, clips, music, e.g. 'sheets keyframes' (with stages 'sheets keyframes': redraw the pictures, keep the clips; empty: nothing)"
+        default: ""
       clips:
         description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), or both (empty: the manifest's, else Paperwing's)"
         default: ""
@@ -123,6 +127,7 @@ env:  # a run's inputs, as python -m paperwing.cloudrun dispatch reads them
   NOTE: ${{ inputs.note }}
   STAGES: ${{ inputs.stages }}
   RETAKE: ${{ inputs.retake }}
+  REMAKE: ${{ inputs.remake }}
   CLIPS: ${{ inputs.clips }}
   REVIEW: ${{ inputs.review }}
   BEATS: ${{ inputs.beats }}
@@ -249,6 +254,34 @@ jobs:
           fi
           echo "fp=$fp" >> "$GITHUB_OUTPUT"
 
+      - name: Copy the fal.ai key into Secret Manager (when the repository has one and it changed)
+        id: fal
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          REGION: ${{ steps.cfg.outputs.region }}
+          JOB: ${{ steps.cfg.outputs.job }}
+          FAL_SECRET: fal-api-key
+        run: |
+          # Optional: only a manifest's "clip_model" (paperwing/fal.py) uses it. Without the repository secret
+          # FAL_KEY the job has no fal.ai key, and such a run stops before paying for anything.
+          if [ -z "$FAL_KEY" ]; then echo "has=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fp=$(printf %s "$FAL_KEY" | sha256sum | cut -c1-16)
+          had=$(gcloud run jobs describe "$JOB" --region="$REGION" --format='value(metadata.labels.fal-key)' || true)
+          if [ "$fp" != "$had" ]; then
+            if ! printf %s "$FAL_KEY" | gcloud secrets versions add "$FAL_SECRET" --data-file=- >/dev/null 2>err.txt; then
+              cat err.txt
+              echo "::warning title=The fal.ai key is not in Secret Manager yet::The repository has the secret FAL_KEY, but this deploy cannot add it to the Secret Manager secret $FAL_SECRET: the project owner runs scripts/setup_cloud_run.sh again in Google Cloud Shell (docs/CLOUD_RUN.md), then deploys again (gh workflow run cloud-run.yml -f task=deploy). Every run works without it except one with a clip_model."
+              echo "has=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "added a new version of $FAL_SECRET"
+          else
+            echo "$FAL_SECRET already holds this key"
+          fi
+          echo "has=true" >> "$GITHUB_OUTPUT"
+          echo "fp=$fp" >> "$GITHUB_OUTPUT"
+
       - name: Deploy the job
         if: steps.ready.outputs.ready == 'true'
         env:
@@ -258,14 +291,21 @@ jobs:
           RUN_SA: ${{ steps.cfg.outputs.runServiceAccount }}
           PROJECT: ${{ steps.cfg.outputs.project }}
           FP: ${{ steps.key.outputs.fp }}
+          HAS_FAL: ${{ steps.fal.outputs.has }}
+          FAL_FP: ${{ steps.fal.outputs.fp }}
         run: |
           # 4 vCPU / 8 GiB: the export draws frames on 4 cores; the film's files live in memory (Cloud Run has no
           # disk), a few hundred MB. No retries: a re-run of the same inputs is the retry, and it pays for nothing
           # twice. The manifest's own "minutes" stops a run long before the task timeout.
+          secrets="GEMINI_API_KEY=$SECRET:latest"
+          labels="gemini-key=$FP,commit=${GITHUB_SHA:0:12}"
+          if [ "$HAS_FAL" = "true" ]; then  # the fal.ai key, for a manifest's clip_model
+            secrets="$secrets,FAL_KEY=fal-api-key:latest"
+            labels="$labels,fal-key=$FAL_FP"
+          fi
           gcloud run jobs deploy "$JOB" --region="$REGION" --image="$IMAGE" --service-account="$RUN_SA" \
             --tasks=1 --max-retries=0 --task-timeout=3h --cpu=4 --memory=8Gi \
-            --set-secrets="GEMINI_API_KEY=$SECRET:latest" \
-            --labels="gemini-key=$FP,commit=${GITHUB_SHA:0:12}"
+            --set-secrets="$secrets" --labels="$labels"
           {
             echo "### Deployed to Cloud Run"
             echo "Job \`$JOB\` ($REGION) now runs \`$IMAGE\` (commit ${GITHUB_SHA:0:7}, ref $GITHUB_REF_NAME)."

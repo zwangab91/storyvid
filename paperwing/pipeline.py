@@ -611,13 +611,20 @@ Rules:
 # --------------------------------------------------------------------------- Stage 2: reference sheets
 
 
-def _image_model(image_quality: str) -> str:
+# Image models a run may draw its sheets and keyframes with instead of Paperwing's (the manifest's "image_model", a
+# deviation, off unless set): the same request, sent to another model. Absent, _image_model is Paperwing's choice.
+IMAGE_MODELS = ("gemini-nano-banana-3",)
+
+
+def _image_model(image_quality: str, image_model: str | None = None) -> str:
+    if image_model:
+        return image_model
     return "gemini-nano-banana-2.1" if image_quality == "high" else "gemini-3.1-flash-lite-image"
 
 
 def _image_config(model: str) -> dict:
     cfg = {"aspectRatio": "16:9"}
-    if model == "gemini-nano-banana-2.1":
+    if model in ("gemini-nano-banana-2.1", "gemini-nano-banana-3"):  # 3 draws 1K by default too: sent as for 2.1
         cfg["imageSize"] = "1K"
     return {"imageConfig": cfg}
 
@@ -630,8 +637,9 @@ def _first_image(response: dict) -> str | None:
 
 
 def generate_style_sheet(ai: Client, title: str, style_profile: dict, image_quality: str,
-                         character: dict | None = None, style_anchor_image: str | None = None) -> dict:
-    model = _image_model(image_quality)
+                         character: dict | None = None, style_anchor_image: str | None = None,
+                         image_model: str | None = None) -> dict:
+    model = _image_model(image_quality, image_model)
     dedicated = bool(character and character.get("description", "").strip())
     style_block = compile_carle_style_block(style_profile, include_character_bible=not dedicated)
     anchor = resolve_image_to_inline_data(style_anchor_image) if dedicated and style_anchor_image else None
@@ -731,8 +739,8 @@ def generate_scene_keyframe(ai: Client, story_title: str, scene_title: str, visu
                             style_profile: dict, image_quality: str, use_cast_mode: bool = False,
                             character_references: list[dict] | None = None, reference_sheet_image: str | None = None,
                             previous_keyframe_image: str | None = None, reference_mode: str = "auto",
-                            paperwing: str = PAPERWING) -> dict:
-    model = _image_model(image_quality)
+                            paperwing: str = PAPERWING, image_model: str | None = None) -> dict:
+    model = _image_model(image_quality, image_model)
     backdrop_cue = BACKDROP_CUES.get(background_tone, BACKDROP_CUES["daylight-paper"])
     parts: list[dict] = []
     resolved = "full"
@@ -949,16 +957,14 @@ SETTLE_RULE = (
     "different scene.")
 
 
-def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, duration_sec, style_profile: dict,
-                         visual_prompt: str | None = None, narration_text: str | None = None,
-                         translation_text: str | None = None, language: str = "en",
-                         character_references: list[dict] | None = None, settle: bool = False) -> dict:
-    """Paperwing's Omni clip request. `settle` (a deviation, off by default: the manifest's "clips") replaces its
-    "keep every subject moving for the full N seconds" paragraph with SETTLE_RULE: finish the action early and hold."""
-    kf = resolve_image_to_inline_data(keyframe_image)
-    if not kf:
-        raise GeminiError("A valid scene keyframe image is required before rendering AI video.")
-    dur = normalize_omni_duration_sec(duration_sec)
+def clip_prompt(motion_prompt: str, dur: int, visual_prompt: str | None = None, narration_text: str | None = None,
+                translation_text: str | None = None, language: str = "en", active: list[dict] | None = None,
+                sheets: list[str] | None = None, settle: bool = False, label=None, rest: str = "Image 2+") -> str:
+    """The text of Paperwing's Omni clip request for a clip of `dur` seconds. `active`: the tagged characters (at most
+    four, as sent), `sheets`: the names of those whose reference sheet is attached, in order (Images 2, 3, ...).
+    `label` (n -> how the n-th image is named, from 2) and `rest` (how the attached sheets are named together) are
+    for another video model that names its reference images otherwise (fal.py); unset, Paperwing's "Image n"."""
+    label = label or (lambda n: f"Image {n}")
     narr = (narration_text or "").strip()
     trans = (translation_text or "").strip()
     context = (trans or narr) if language == "zh" else (narr or trans)
@@ -967,28 +973,17 @@ def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, du
                     f'separately): "{context}"' if context else
                     "AUDIO & TEXT RULE: Generate purely visual animation with no spoken voiceover, dialogue, narration, "
                     "or on-screen text/subtitles (the voiceover is recorded separately).")
-
-    active = (character_references or [])[:4]
-    inputs = [{"type": "image", "mime_type": kf["mimeType"], "data": kf["data"]}]
-    role_lines, nxt = [], 2
-    for ref in active:
-        if not ref.get("image"):
-            continue
-        sheet = resolve_image_to_inline_data(ref["image"])
-        if not sheet:
-            continue
-        inputs.append({"type": "image", "mime_type": sheet["mimeType"], "data": sheet["data"]})
-        role_lines.append(f'- Image {nxt}: Character Model Reference Sheet for "{ref["name"]}" (identity reference ONLY — '
-                          f"match this subject's exact anatomy, proportions, colors, surface markings, facial features, "
-                          f"attire, and cut-paper silhouette across every angle and pose).")
-        nxt += 1
+    active = active or []
+    role_lines = [f'- {label(n)}: Character Model Reference Sheet for "{name}" (identity reference ONLY — '
+                  f"match this subject's exact anatomy, proportions, colors, surface markings, facial features, "
+                  f"attire, and cut-paper silhouette across every angle and pose)." for n, name in enumerate(sheets or [], 2)]
     roles = ("\n".join(["IMAGE ROLES (CRITICAL — DO NOT INTERPOLATE TO REFERENCE SHEETS):",
                         "- Image 1: The EXACT opening frame (Frame 0) of this continuous full-bleed 16:9 animated shot. "
                         "Stay inside Image 1’s painted scene, environment, and lighting for the entire clip."]
                        + role_lines +
-                       ["- NEVER cut to, fade into, interpolate toward, or morph the background into the blank cream "
-                        "paper layout or turnaround sheet of Image 2+. Use Image 2+ strictly to keep each subject’s design "
-                        "100% faithful while moving inside Image 1’s world."]) if role_lines else "")
+                       [f"- NEVER cut to, fade into, interpolate toward, or morph the background into the blank cream "
+                        f"paper layout or turnaround sheet of {rest}. Use {rest} strictly to keep each subject’s design "
+                        f"100% faithful while moving inside Image 1’s world."]) if role_lines else "")
     if active:
         specs = "\n".join(["ACTIVE CHARACTER MODEL SPECIFICATIONS (LOCK EVERY DETAIL ACROSS THE ENTIRE CLIP):"] + [
             f"- {r['name']}: {(r.get('description') or '').strip() or 'Match exact visual design from Image 1 and its Character Model Sheet.'}"
@@ -997,7 +992,7 @@ def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, du
         specs = f"Scene visual grounding (preserve exact character & prop design from Frame 0): {visual_prompt}"
     else:
         specs = ""
-    prompt = "\n".join(x for x in [
+    return "\n".join(x for x in [
         f"Animate Image 1 (this exact hand-painted acrylic tissue-paper collage illustration) as ONE continuous, lively "
         f"{dur}-second animated 2D paper-cutout film shot in the handcrafted stop-motion spirit of classic 2D Eric Carle "
         f"cut-paper animation.",
@@ -1018,6 +1013,31 @@ def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, du
         "appearance mid-shot, NEVER shift defining colors or markings during turns, NEVER switch to 3D CGI, and NEVER add "
         "text, captions, or watermarks.",
     ] if x)
+
+
+def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, duration_sec, style_profile: dict,
+                         visual_prompt: str | None = None, narration_text: str | None = None,
+                         translation_text: str | None = None, language: str = "en",
+                         character_references: list[dict] | None = None, settle: bool = False) -> dict:
+    """Paperwing's Omni clip request. `settle` (a deviation, off by default: the manifest's "clips") replaces its
+    "keep every subject moving for the full N seconds" paragraph with SETTLE_RULE: finish the action early and hold."""
+    kf = resolve_image_to_inline_data(keyframe_image)
+    if not kf:
+        raise GeminiError("A valid scene keyframe image is required before rendering AI video.")
+    dur = normalize_omni_duration_sec(duration_sec)
+    active = (character_references or [])[:4]
+    inputs = [{"type": "image", "mime_type": kf["mimeType"], "data": kf["data"]}]
+    sheets = []
+    for ref in active:
+        if not ref.get("image"):
+            continue
+        sheet = resolve_image_to_inline_data(ref["image"])
+        if not sheet:
+            continue
+        inputs.append({"type": "image", "mime_type": sheet["mimeType"], "data": sheet["data"]})
+        sheets.append(ref["name"])
+    prompt = clip_prompt(motion_prompt, dur, visual_prompt, narration_text, translation_text, language, active, sheets,
+                         settle)
     inputs.append({"type": "text", "text": prompt})
     body = {"model": "gemini-omni-1.2-flash", "input": inputs, "background": False, "store": False, "stream": False,
             "response_format": {"type": "video", "aspect_ratio": "16:9", "duration": f"{dur}s", "resolution": "720p"}}

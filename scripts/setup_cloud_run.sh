@@ -10,7 +10,8 @@
 #   - an image repository "paperwing" (Artifact Registry) that keeps the 3 newest images and drops older ones after
 #     7 days;
 #   - a secret "gemini-api-key" (Secret Manager), empty: the deploy workflow copies the Gemini key into it from the
-#     GitHub repository secret GEMINI_API_KEY, so the key is never typed or shown here;
+#     GitHub repository secret GEMINI_API_KEY, so the key is never typed or shown here; and "fal-api-key", likewise
+#     from FAL_KEY (optional: a manifest's clip_model asks fal.ai with it);
 #   - the job "paperwing-run" (a placeholder until the first deploy puts the pipeline's image in it), which runs as a
 #     new service account paperwing-run: the bucket roles the storage account has (read, add, replace renders/
 #     only), the Gemini key, and read access to Cloud Run (so a run can see whether another run of its film is
@@ -37,6 +38,7 @@ JOB=paperwing-run
 SERVICE=paperwing-api
 AR_REPO=paperwing
 SECRET=gemini-api-key
+FAL_SECRET=fal-api-key  # the fal.ai key (optional: a manifest's clip_model), filled from GitHub's FAL_KEY
 RUN_SA_NAME=paperwing-run
 DEPLOY_SA_NAME=paperwing-deploy
 STORE_SA_NAME=paperwing-store
@@ -115,6 +117,13 @@ else
   gcloud secrets create "$SECRET" --replication-policy=user-managed --locations="$REGION"
 fi
 
+say "Secret $FAL_SECRET (the deploy workflow fills it from GitHub's FAL_KEY, when the repository has it)"
+if gcloud secrets describe "$FAL_SECRET" --format='value(name)' >/dev/null 2>&1; then
+  echo "already there"
+else
+  gcloud secrets create "$FAL_SECRET" --replication-policy=user-managed --locations="$REGION"
+fi
+
 say "Service accounts"
 make_sa() {
   if gcloud iam service-accounts describe "$2" --format='value(email)' >/dev/null 2>&1; then
@@ -138,6 +147,8 @@ gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" --member="serviceAc
   >/dev/null
 gcloud secrets add-iam-policy-binding "$SECRET" --member="serviceAccount:$RUN_SA" \
   --role=roles/secretmanager.secretAccessor >/dev/null
+gcloud secrets add-iam-policy-binding "$FAL_SECRET" --member="serviceAccount:$RUN_SA" \
+  --role=roles/secretmanager.secretAccessor >/dev/null
 gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$RUN_SA" --role=roles/run.viewer \
   --condition=None >/dev/null
 gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" --member="serviceAccount:$RUN_SA" \
@@ -152,6 +163,8 @@ gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$D
 gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" --member="serviceAccount:$DEPLOY_SA" \
   --role=roles/iam.serviceAccountUser >/dev/null
 gcloud secrets add-iam-policy-binding "$SECRET" --member="serviceAccount:$DEPLOY_SA" \
+  --role=roles/secretmanager.secretVersionAdder >/dev/null
+gcloud secrets add-iam-policy-binding "$FAL_SECRET" --member="serviceAccount:$DEPLOY_SA" \
   --role=roles/secretmanager.secretVersionAdder >/dev/null
 gcloud iam service-accounts add-iam-policy-binding "$DEPLOY_SA" --role=roles/iam.workloadIdentityUser \
   --member="principalSet://iam.googleapis.com/$POOL_PATH/attribute.repository_id/$REPO_ID" >/dev/null

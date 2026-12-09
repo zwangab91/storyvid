@@ -1,0 +1,299 @@
+"""Other models for a run's pictures and clips (both deviations, off unless a manifest sets them): "image_model" (Nano
+Banana 3 for the sheets and keyframes), "clip_model" (another video model through fal.ai, paperwing/fal.py), and
+PAPERWING_REMAKE, which makes a film's sheets, keyframes (or other assets) again. Offline, against
+tests/paperwing_fake.py and a fake fal.ai."""
+import base64
+import json
+import os
+import sys
+import threading
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from paperwing_fake import FakeGemini, Resp, mp4  # noqa: E402
+from paperwing import cinema, cloudrun as C, fal as F, manifest as M, pipeline as P  # noqa: E402
+from paperwing.genai import Client, Ledger  # noqa: E402
+
+FalClient = F.Fal  # the real client, over a fake session (the fixtures replace F.Fal for manifest runs)
+from paperwing.measure import compute_target_video_duration_sec  # noqa: E402
+
+
+def quiet(*a, **k):
+    pass
+
+
+@pytest.fixture
+def gem(monkeypatch):
+    fake = FakeGemini(long_first_beat=False)
+    monkeypatch.setattr(M, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    fake.exported = []
+    monkeypatch.setattr(cinema, "export_story_film",
+                        lambda d, webm, mp4, log: fake.exported.append(os.path.basename(webm)))
+    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES", "PAPERWING_BEATS", "PAPERWING_RETAKE", "PAPERWING_REMAKE",
+                "PAPERWING_CLIPS", "PAPERWING_PARALLEL", "PAPERWING_REVIEW", "FAL_KEY"):
+        monkeypatch.delenv(var, raising=False)
+    return fake
+
+
+def manifest(tmp_path, name="pw_test", **kw) -> str:
+    m = {"kind": "paperwing", "pilot": "pilot-kuafu", "budget_usd": 60, "minutes": 60, **kw}
+    path = tmp_path / f"{name}.json"
+    path.write_text(json.dumps({k: v for k, v in m.items() if v is not None}), encoding="utf-8")
+    return str(path)
+
+
+def project(out) -> dict:
+    with open(os.path.join(out, "project.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def picture(out, ref):
+    """A keyframe's bytes (a pilot's own pictures are named by their path in Paperwing's app)."""
+    path = os.path.join(out, ref)
+    return open(path, "rb").read() if os.path.isfile(path) else ref
+
+
+def image_calls(calls):
+    return [c for c in calls if "banana" in (c[0] or "") or "image" in (c[0] or "")]
+
+
+def clip_calls(calls):
+    return [c for c in calls if c[1].endswith("/interactions")]
+
+
+# --------------------------------------------------------------------------- image_model and PAPERWING_REMAKE
+
+def test_remake_redraws_a_films_pictures_with_the_image_model_and_keeps_its_clips(tmp_path, gem, monkeypatch):
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path), out, log=quiet)  # the film, made as Paperwing makes it
+    assert {c[0] for c in image_calls(gem.calls)} == {"gemini-nano-banana-2.1"}
+    before = project(out)
+    pictures = {s["index"]: picture(out, s["keyframeImage"]) for s in before["scenes"]}
+    n = len(gem.calls)
+    nb3 = manifest(tmp_path, "pw_nb3", image_model="gemini-nano-banana-3", export=False)
+    monkeypatch.setenv("PAPERWING_STAGES", "sheets keyframes")
+    monkeypatch.setenv("PAPERWING_REMAKE", "keyframes sheets")
+    sheets = len(before.get("characters") or []) or 1
+    est = M.run(nb3, out, dry_run=True, log=quiet)
+    assert est["estimated_usd"] == round((sheets + len(before["scenes"])) * M.IMAGE_USD, 2)
+    assert project(out) == before and len(gem.calls) == n  # a dry run changes nothing
+    r = M.run(nb3, out, log=quiet)
+    new = gem.calls[n:]
+    drawn = image_calls(new)
+    assert {c[0] for c in drawn} == {"gemini-nano-banana-3"} and len(drawn) == sheets + len(before["scenes"])
+    assert all(c[2]["generationConfig"]["imageConfig"] == {"aspectRatio": "16:9", "imageSize": "1K"} for c in drawn)
+    assert not clip_calls(new) and r["spent_usd"] > 0 and not r["stopped"]
+    after = project(out)
+    for a, b in zip(before["scenes"], after["scenes"]):
+        assert picture(out, b["keyframeImage"]) != pictures[a["index"]]
+        assert b["keyframeStatus"] == "ready"
+        assert {k: v for k, v in a.items() if k.startswith("video")} == \
+            {k: v for k, v in b.items() if k.startswith("video")}  # the clips are the film's own
+    spend = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))
+    assert spend["by_model"]["gemini-nano-banana-3"] > 0
+    # it applies to the run it is given to: without it, a re-run makes nothing again
+    monkeypatch.delenv("PAPERWING_REMAKE")
+    m = len(gem.calls)
+    M.run(nb3, out, log=quiet)
+    assert len(gem.calls) == m
+
+
+def test_remake_is_refused_where_it_cannot_mean_what_it_says(tmp_path, gem, monkeypatch):
+    out = str(tmp_path / "out")
+    mf = manifest(tmp_path)
+    monkeypatch.setenv("PAPERWING_REMAKE", "keyframes")
+    with pytest.raises(M.ManifestError, match="no film yet"):
+        M.run(mf, out, log=quiet)
+    monkeypatch.delenv("PAPERWING_REMAKE")
+    M.run(mf, out, log=quiet)
+    n = len(gem.calls)
+    monkeypatch.setenv("PAPERWING_REMAKE", "keyframes clips")
+    monkeypatch.setenv("PAPERWING_STAGES", "keyframes")
+    with pytest.raises(M.ManifestError, match="clips need the stage videos"):
+        M.run(mf, out, log=quiet)
+    monkeypatch.delenv("PAPERWING_STAGES")
+    monkeypatch.setenv("PAPERWING_REMAKE", "pictures")
+    with pytest.raises(M.ManifestError, match="not something a run makes again"):
+        M.run(mf, out, log=quiet)
+    with pytest.raises(M.ManifestError, match="fresh rebuild"):
+        M.check_remake(("keyframes",), "fresh-rebuild")
+    assert len(gem.calls) == n
+    assert M.remake_from_env({"PAPERWING_REMAKE": "keyframes, sheets"}) == ("sheets", "keyframes")
+    assert M.remake_from_env({}) is None
+    for bad in ({"image_model": "gemini-nano-banana-9"}, {"clip_model": "veo-9"}):
+        with pytest.raises(M.ManifestError):
+            M.load(manifest(tmp_path, "bad", **bad))
+
+
+def test_the_image_model_is_paperwings_unless_a_run_names_another():
+    assert P._image_model("high") == "gemini-nano-banana-2.1"
+    assert P._image_model("standard") == "gemini-3.1-flash-lite-image"
+    assert P._image_model("standard", "gemini-nano-banana-3") == "gemini-nano-banana-3"
+    assert P._image_config("gemini-3.1-flash-lite-image") == {"imageConfig": {"aspectRatio": "16:9"}}
+
+
+# --------------------------------------------------------------------------- clip_model through fal.ai
+
+class FakeFal:
+    """fal.ai's storage and queue. `fail`: answer the request's status with an error. `upload_status`: the upload's."""
+
+    def __init__(self, fail=None, upload_status=200):
+        self.calls = []
+        self.fail = fail
+        self.upload_status = upload_status
+        self.polls = {}
+        self.lock = threading.Lock()
+
+    def post(self, url, json=None, headers=None, timeout=None):
+        with self.lock:
+            self.calls.append(("POST", url, json, headers))
+            n = len(self.calls)
+        assert headers["Authorization"] == "Key fal-test"
+        if url.startswith(F.REST + "/storage/upload/initiate"):
+            if self.upload_status != 200:
+                return Resp({"detail": "no"}, status=self.upload_status)
+            return Resp({"upload_url": f"https://upload.example/{n}", "file_url": f"https://files.example/{n}/{json['file_name']}"})
+        assert url.startswith(F.QUEUE + "/")
+        rid = f"req-{n}"
+        base = f"{F.QUEUE}/owner/app/requests/{rid}"
+        return Resp({"request_id": rid, "status_url": base + "/status", "response_url": base, "queue_position": 0})
+
+    def put(self, url, data=None, headers=None, timeout=None):
+        self.calls.append(("PUT", url, len(data or b""), headers))
+        return Resp({}, status=200)
+
+    def get(self, url, headers=None, timeout=None):
+        self.calls.append(("GET", url, None, headers))
+        if url.startswith("https://media.example/"):
+            secs = int(url.rsplit("-", 1)[1].split(".")[0])
+            return Resp(content=mp4(secs), ctype="video/mp4")
+        rid = url.split("/requests/")[1].split("/")[0]
+        submitted = next(c for c in self.calls if c[0] == "POST" and c[1].startswith(F.QUEUE)
+                         and f"req-{self.calls.index(c) + 1}" == rid)
+        if url.endswith("/status"):
+            k = self.polls[rid] = self.polls.get(rid, 0) + 1
+            if k == 1:
+                return Resp({"status": "IN_QUEUE", "queue_position": 1})
+            if self.fail and self.fail(submitted[2]):
+                return Resp({"status": "COMPLETED", "error": "content checker refused it", "error_type": "content"})
+            return Resp({"status": "COMPLETED", "metrics": {"inference_time": 40}})
+        secs = int(submitted[2]["duration"])
+        return Resp({"video": {"url": f"https://media.example/clip-{secs}.mp4", "content_type": "video/mp4"}})
+
+    def submits(self):
+        return [c for c in self.calls if c[0] == "POST" and c[1].startswith(F.QUEUE)]
+
+
+@pytest.fixture
+def fal(monkeypatch):
+    fake = FakeFal()
+    monkeypatch.setattr(M.F, "Fal", lambda log=print: FalClient(key="fal-test", session=fake, log=log,
+                                                                     sleep=lambda s: None))
+    return fake
+
+
+def test_a_clip_model_makes_the_retaken_clips_through_fal_with_paperwings_inputs(tmp_path, gem, fal, monkeypatch):
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path), out, log=quiet)
+    before = project(out)
+    n = len(gem.calls)
+    kling = manifest(tmp_path, "pw_kling", clip_model="kling-3.0")
+    monkeypatch.setenv("PAPERWING_RETAKE", "2 3")
+    # a dry run needs no key, and prices the clips at the model's list price
+    est = M.run(kling, out, dry_run=True, log=quiet)["estimated_usd"]
+    secs = {s["index"]: compute_target_video_duration_sec(s, "auto", before["language"])
+            for s in before["scenes"] if s["index"] in (2, 3)}
+    assert est == round(sum(secs.values()) * F.MODELS["kling-3.0"]["usd_per_sec"], 2)
+    with pytest.raises(M.ManifestError, match="FAL_KEY is not set"):  # before paying for anything
+        M.run(kling, out, log=quiet)
+    assert len(gem.calls) == n and project(out) == before
+    monkeypatch.setenv("FAL_KEY", "fal-test")
+    r = M.run(kling, out, log=quiet)
+    assert not clip_calls(gem.calls[n:]) and len(gem.calls) == n  # nothing went to Omni
+    subs = fal.submits()
+    assert [s[1] for s in subs] == [f"{F.QUEUE}/fal-ai/kling-video/v3/pro/image-to-video"] * 2
+    after = project(out)
+    by = {s["index"]: s for s in after["scenes"]}
+    for (_, _, args, _), beat in zip(subs, (2, 3)):
+        assert args["start_image_url"].startswith("https://files.example/") and args["generate_audio"] is False
+        assert args["duration"] == str(secs[beat])
+        tagged = [c for c in before.get("characters") or [] if c["id"] in (by[beat].get("characterIds") or [])
+                  and c.get("referenceSheetImage")]
+        assert len(args.get("elements") or []) == len(tagged)
+        if tagged:  # the sheets go as Kling's elements, and the text names them as Kling does
+            assert "@Element1: Character Model Reference Sheet" in args["prompt"] and "Image 2" not in args["prompt"]
+        assert by[beat]["videoInteractionId"].startswith("fal:req-") and by[beat]["videoStatus"] == "ready"
+    assert any(args.get("elements") for _, _, args, _ in subs)  # the pilot's Kuafu is tagged and has a sheet
+    spend = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))
+    recs = [c for c in spend["calls"] if c["model"] == "fal:kling-3.0"]
+    assert [c["usd"] for c in recs] == [round(secs[b] * 0.112, 4) for b in (2, 3)]
+    assert r["spent_usd"] == pytest.approx(sum(c["usd"] for c in recs), abs=1e-3)
+    assert len(gem.exported) >= 2  # the film is rendered again with the new clips
+
+
+def test_a_clip_fal_refuses_is_marked_and_the_run_goes_on(tmp_path, gem, monkeypatch):
+    fake = FakeFal(fail=lambda args: args["duration"] and True, upload_status=500)
+    monkeypatch.setattr(M.F, "Fal", lambda log=print: FalClient(key="fal-test", session=fake, log=log,
+                                                                     sleep=lambda s: None))
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path), out, log=quiet)
+    monkeypatch.setenv("FAL_KEY", "fal-test")
+    monkeypatch.setenv("PAPERWING_RETAKE", "2")
+    r = M.run(manifest(tmp_path, "pw_wan", clip_model="wan-3.0"), out, log=quiet)
+    (_, _, args, _), = fake.submits()
+    assert args["start_image_url"].startswith("data:image/")  # the upload failed: the image goes in the request
+    assert args["resolution"] == "720p" and args["audio"] is False and isinstance(args["duration"], int)
+    assert "elements" not in args and "IMAGE ROLES" not in args["prompt"]  # Wan takes no sheets beside the frame
+    beat = next(s for s in project(out)["scenes"] if s["index"] == 2)
+    assert beat["videoStatus"] == "error" and "content checker" in beat["videoError"]
+    spend = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))
+    rec = next(c for c in spend["calls"] if c["model"] == "fal:wan-3.0")
+    assert rec["failed"] and rec["usd"] > 0  # fal does not say a failed request is free: it stays counted
+    assert r["spent_usd"] > 0
+
+
+def test_every_fal_model_is_asked_within_what_it_takes():
+    for name, m in F.MODELS.items():
+        lo, hi = m["seconds"]
+        for asked in (2, 8, 13, 40):
+            s = F.seconds_for(name, asked)
+            assert lo <= s <= hi
+            args = F.request_for(name, "https://f/k.jpg", "text", s, ["https://f/s.jpg"])
+            assert args[m["frame"]] == "https://f/k.jpg" and args["duration"] == m["duration"](s)
+            assert ("elements" in args) == (m.get("sheets") == "elements")
+
+
+def test_the_omni_clip_text_is_paperwings():
+    """pipeline.clip_prompt with Paperwing's labels is the text the Omni request sends (the parity check compares the
+    whole request with Paperwing's); another model's labels change only the names of the sheets."""
+    refs = [{"name": "Kuafu", "description": "a giant"}]
+    omni = P.clip_prompt("runs", 9, "v", "narr", "trans", "zh", refs, ["Kuafu"])
+    assert "- Image 2: Character Model Reference Sheet for \"Kuafu\"" in omni and "sheet of Image 2+." in omni
+    kling = P.clip_prompt("runs", 9, "v", "narr", "trans", "zh", refs, ["Kuafu"], label=lambda n: f"@Element{n - 1}",
+                          rest="the @Element sheets")
+    assert kling.replace("@Element1", "Image 2").replace("the @Element sheets", "Image 2+") == omni
+    assert "IMAGE ROLES" not in P.clip_prompt("runs", 9, "v", "narr", "trans", "zh", refs, [])
+
+
+def test_the_workflow_passes_remake_to_the_run():
+    env = {"MANIFEST": "paperwing/runs/a.json", "AREA": "experiments", "EXPERIMENT": "x"}
+    assert C.check_inputs(C.workflow_inputs({**env, "REMAKE": "keyframes, sheets"}))["PAPERWING_REMAKE"] == \
+        "sheets keyframes"
+    assert C.check_inputs(env)["PAPERWING_REMAKE"] == ""
+    with pytest.raises(ValueError, match="not something a run makes again"):
+        C.check_inputs({**env, "PAPERWING_REMAKE": "pictures"})
+    with pytest.raises(ValueError, match="review only"):
+        C.check_inputs({**env, "PAPERWING_REMAKE": "keyframes", "PAPERWING_REVIEW": "only"})
+    assert C.REMAKE == M.A.REMAKE
+
+
+def test_a_fal_clip_is_counted_against_the_budget_before_it_is_asked(tmp_path):
+    led = Ledger(str(tmp_path / "spend.json"), budget_usd=0.5)
+    fake = FakeFal()
+    f = FalClient(key="fal-test", session=fake, log=quiet, sleep=lambda s: None)
+    kf = "data:image/png;base64," + base64.b64encode(b"\x89PNG fake").decode()
+    with pytest.raises(M.StopRun):
+        F.generate_scene_video(led, f, "seedance-2.5", kf, "runs", 9, {})  # 9 s x $0.473 > $0.50
+    assert not fake.calls and led.total == 0

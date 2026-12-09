@@ -4,8 +4,9 @@ The job `paperwing-run` (scripts/setup_cloud_run.sh makes it, .github/workflows/
 paperwing/job.py, which makes one Paperwing manifest's film: load the film from the bucket, run the manifest
 (python -m paperwing make), save every paid file as it lands and a version at the end. A run is started with the job's
 inputs as environment overrides (MANIFEST, AREA, EXPERIMENT, FROM, NOTE, PAPERWING_STAGES, PAPERWING_RETAKE, PAPERWING_CLIPS,
-PAPERWING_REVIEW, PAPERWING_BEATS, DRY_RUN, NEW);
-the image, the service account and the Gemini key (Secret Manager) are the job's own and cannot be overridden.
+PAPERWING_REVIEW, PAPERWING_BEATS, PAPERWING_REMAKE, DRY_RUN, NEW);
+the image, the service account and the Gemini and fal.ai keys (Secret Manager) are the job's own and cannot be
+overridden.
 
 Who can start one: the storage service account (the Cloud Run workflow's identity in GitHub Actions, and the site's,
 which follows runs, through the same keyless sign-in) holds roles/run.jobsExecutorWithOverrides on this job only, and
@@ -13,7 +14,8 @@ roles/run.viewer and roles/logging.viewer to follow runs. Standard library plus 
 
     python -m paperwing.cloudrun start paperwing/runs/pw_tortoise_r3.json [--area experiments --experiment ID
                                        --from films/ID@N|new|new:films/ID --note TEXT --stages "videos" --retake "8"
-                                       --review on|free|only --beats N|story --dry-run --new] [--check]
+                                       --remake "sheets keyframes" --review on|free|only --beats N|story --dry-run
+                                       --new] [--check]
     python -m paperwing.cloudrun dispatch [--check]   the run the workflow's inputs (environment) describe
     python -m paperwing.cloudrun needs-deploy     does the job run this checkout's pipeline? (deploy before a run)
     python -m paperwing.cloudrun list | status EXECUTION | logs EXECUTION | wait EXECUTION | cancel EXECUTION
@@ -45,7 +47,7 @@ MANIFEST = re.compile(r"^paperwing/runs/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\.json$"
 FROM = re.compile(r"^(?:new|(?:new:)?(?:films|experiments)/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}(?:@[0-9]{1,6})?)$")
 INPUTS = ("MANIFEST", "AREA", "EXPERIMENT", "FROM", "NOTE", "PAPERWING_STAGES", "PAPERWING_RETAKE", "PAPERWING_CLIPS",
           "PAPERWING_REVIEW", "DRY_RUN", "NEW", "FILM", "BUDGET_USD", "MINUTES", "MODE", "PAPERWING_PARALLEL",
-          "EXPORT_ONLY", "PAPERWING_BEATS")
+          "EXPORT_ONLY", "PAPERWING_BEATS", "PAPERWING_REMAKE")
 # A run the studio starts (paperwing/webapp/runs.py) names the film itself instead of a manifest (FILM): it works on the
 # film as the bucket has it, and spends at most BUDGET_USD in this run
 MODES = ("smart-complete", "fresh-rebuild")  # studio.MODES
@@ -53,6 +55,7 @@ MAX_RUN_USD = 100.0  # the most one run the studio starts may be given to spend
 RUN_MINUTES = 150  # a studio run's time limit (the job's task timeout is 3 h)
 REVIEW_MODES = ("off", "on", "free", "only")  # manifest.REVIEW_MODES
 CLIP_WORDS = ("no-sheets", "settle")  # manifest.CLIP_WORDS (this module does not import the pipeline)
+REMAKE = ("voices", "sheets", "keyframes", "clips", "music")  # archive.REMAKE: what a run may make again
 BEATS_RANGE = (5, 60)  # pipeline.BEATS_RANGE: the beats a run may ask the Director for (or "story")
 DEFAULTS = {"region": "us-east1", "job": "paperwing-run"}
 
@@ -106,6 +109,11 @@ def check_inputs(env: dict) -> dict:
     bad = [s for s in retake if not re.fullmatch(r"[0-9]{1,3}", s) or int(s) < 1]
     if bad:
         raise ValueError(f"not a beat number to retake: {', '.join(bad)} (e.g. 8 or \"3 8\")")
+    remake = [s for s in re.split(r"[\s,]+", str(env.get("PAPERWING_REMAKE") or "")) if s]
+    bad = [s for s in remake if s not in REMAKE]
+    if bad:
+        raise ValueError(f"not something a run makes again: {', '.join(bad)} (choose from {' '.join(REMAKE)})")
+    remake = [k for k in REMAKE if k in remake]
     clips = [s for s in re.split(r"[\s,]+", str(env.get("PAPERWING_CLIPS") or "")) if s]
     bad = [s for s in clips if s not in CLIP_WORDS]
     if bad:
@@ -113,8 +121,8 @@ def check_inputs(env: dict) -> dict:
     review = str(env.get("PAPERWING_REVIEW") or "").strip().lower()
     if review and review not in REVIEW_MODES:
         raise ValueError(f"not a review mode: {review} (modes: {' '.join(REVIEW_MODES)})")
-    if review == "only" and (stages or retake):
-        raise ValueError("review only reviews the film as it is: give no stages or retakes with it")
+    if review == "only" and (stages or retake or remake):
+        raise ValueError("review only reviews the film as it is: give no stages, retakes or remakes with it")
     beats = str(env.get("PAPERWING_BEATS") or "").strip().lower()
     if beats and beats != "story" and not (beats.isdigit() and BEATS_RANGE[0] <= int(beats) <= BEATS_RANGE[1]):
         raise ValueError(f"PAPERWING_BEATS must be a whole number of beats from {BEATS_RANGE[0]} to {BEATS_RANGE[1]}, "
@@ -133,8 +141,9 @@ def check_inputs(env: dict) -> dict:
             raise ValueError("a FILM run works on that film as the bucket has it: give no EXPERIMENT, FROM or NEW")
         if mode and mode not in MODES:
             raise ValueError(f"MODE must be one of {', '.join(MODES)}")
-        if export_only and (stages or retake or review or beats or mode == "fresh-rebuild"):
-            raise ValueError("EXPORT_ONLY renders the film as it is: give no stages, retakes, review, beats or rebuild")
+        if export_only and (stages or retake or remake or review or beats or mode == "fresh-rebuild"):
+            raise ValueError("EXPORT_ONLY renders the film as it is: give no stages, retakes, remakes, review, beats or "
+                             "rebuild")
         if budget:
             try:
                 usd = float(budget)
@@ -158,12 +167,13 @@ def check_inputs(env: dict) -> dict:
             "PAPERWING_CLIPS": " ".join(sorted(set(clips))), "PAPERWING_REVIEW": review,
             "DRY_RUN": "true" if dry else "false", "NEW": "true" if new else "false",
             "FILM": film, "BUDGET_USD": budget, "MINUTES": minutes, "MODE": mode, "PAPERWING_PARALLEL": parallel,
-            "EXPORT_ONLY": "true" if export_only else "false", "PAPERWING_BEATS": beats}
+            "EXPORT_ONLY": "true" if export_only else "false", "PAPERWING_BEATS": beats,
+            "PAPERWING_REMAKE": " ".join(remake)}
 
 
 def workflow_inputs(env: dict) -> dict:
     """The Cloud Run workflow's inputs (.github/workflows/cloud-run.yml passes them as MANIFEST, DRY_RUN, AREA, EXPERIMENT,
-    FROM, NOTE, STAGES, RETAKE, CLIPS, REVIEW, BEATS) as a run's inputs: from=new on a film means the film has nothing saved yet (NEW)."""
+    FROM, NOTE, STAGES, RETAKE, REMAKE, CLIPS, REVIEW, BEATS) as a run's inputs: from=new on a film means the film has nothing saved yet (NEW)."""
     area = (env.get("AREA") or "films").strip()
     frm = (env.get("FROM") or "").strip()
     new = area == "films" and frm == "new"
@@ -171,7 +181,7 @@ def workflow_inputs(env: dict) -> dict:
             "FROM": "" if new else frm, "NOTE": env.get("NOTE") or "", "PAPERWING_STAGES": env.get("STAGES") or "",
             "PAPERWING_RETAKE": env.get("RETAKE") or "", "PAPERWING_CLIPS": env.get("CLIPS") or "",
             "PAPERWING_REVIEW": env.get("REVIEW") or "", "PAPERWING_BEATS": env.get("BEATS") or "",
-            "DRY_RUN": env.get("DRY_RUN") or "", "NEW": new}
+            "PAPERWING_REMAKE": env.get("REMAKE") or "", "DRY_RUN": env.get("DRY_RUN") or "", "NEW": new}
 
 
 def needs_deploy(deployed: str | None, ref: str = "HEAD", run=subprocess.run) -> tuple[bool, str]:
@@ -342,6 +352,7 @@ class CloudRun:
                 "dryRun": dry, "area": area,
                 "experiment": (inputs.get("EXPERIMENT") or film) if area == "experiments" else None, "from": inputs.get("FROM") or None, "note": inputs.get("NOTE") or None,
                 "stages": inputs.get("PAPERWING_STAGES") or None, "retake": inputs.get("PAPERWING_RETAKE") or None,
+                "remake": inputs.get("PAPERWING_REMAKE") or None,
                 "clips": inputs.get("PAPERWING_CLIPS") or None, "review": inputs.get("PAPERWING_REVIEW") or None,
                 "film": film, "budget": inputs.get("BUDGET_USD") or None, "mode": inputs.get("MODE") or None,
                 "parallel": inputs.get("PAPERWING_PARALLEL") or None, "exportOnly": export_only,
@@ -381,6 +392,7 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
     s.add_argument("--note", default="")
     s.add_argument("--stages", default="")
     s.add_argument("--retake", default="", help="beats whose clips to make again, e.g. \"8\" or \"3 8\"")
+    s.add_argument("--remake", default="", help="what to make again for the whole film, e.g. \"sheets keyframes\"")
     s.add_argument("--clips", default="", help="how the run's clips are asked for: no-sheets, settle, or both "
                                                "(default: Paperwing's request)")
     s.add_argument("--review", default="", help="on (review the film when the run ends), free (only the free checks), "
@@ -412,7 +424,8 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
         if a.cmd == "start":
             run = {"MANIFEST": a.manifest, "AREA": a.area, "EXPERIMENT": a.experiment, "FROM": a.frm, "NOTE": a.note,
                    "PAPERWING_STAGES": a.stages, "PAPERWING_RETAKE": a.retake, "PAPERWING_CLIPS": a.clips,
-                   "PAPERWING_REVIEW": a.review, "PAPERWING_BEATS": a.beats, "DRY_RUN": a.dry_run, "NEW": a.new}
+                   "PAPERWING_REVIEW": a.review, "PAPERWING_BEATS": a.beats, "PAPERWING_REMAKE": a.remake,
+                   "DRY_RUN": a.dry_run, "NEW": a.new}
         elif a.cmd == "dispatch":
             run = workflow_inputs(os.environ)
         if run is not None and a.check:
@@ -422,6 +435,7 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
             area, film = target_of(inputs)
             print(f"ok: {inputs['MANIFEST']} -> {area}/{film}" + (" (dry run)" if inputs["DRY_RUN"] == "true" else "")
                   + (f"; retaking the clip of beat {inputs['PAPERWING_RETAKE']}" if inputs["PAPERWING_RETAKE"] else "")
+                  + (f"; making again: {inputs['PAPERWING_REMAKE']}" if inputs["PAPERWING_REMAKE"] else "")
                   + (f"; clips: {inputs['PAPERWING_CLIPS']}" if inputs["PAPERWING_CLIPS"] else "")
                   + (f"; review: {inputs['PAPERWING_REVIEW']}" if inputs["PAPERWING_REVIEW"] else "")
                   + (f"; beats: {inputs['PAPERWING_BEATS']}" if inputs["PAPERWING_BEATS"] else ""))
