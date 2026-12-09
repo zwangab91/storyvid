@@ -31,6 +31,7 @@ run-name: >-
   ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'Deploy the pipeline to Cloud Run' ||
   inputs.task == 'promote' && format('Promote experiment {0} into {1}', inputs.experiment, inputs.film) ||
   inputs.task == 'mark' && format('Verdict on experiment {0}: {1}', inputs.experiment, inputs.verdict || 'note') ||
+  inputs.task == 'story' && format('Story text of {0} from {1}', inputs.film, inputs.story) ||
   format('Run {0}{1}{2}{3}{4}{5}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '',
   inputs.retake && format(' retaking beat {0}', inputs.retake) || '',
@@ -50,9 +51,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note"
+        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`"
         type: choice
-        options: [run, deploy, promote, mark]
+        options: [run, deploy, promote, mark, story]
         default: run
       manifest:
         description: "A Paperwing manifest in paperwing/runs/"
@@ -76,7 +77,10 @@ on:
         description: "What this experiment changes (prompts, code); shown on its film's versions page"
         default: ""
       film:
-        description: "promote: the film the experiment becomes the next version of, e.g. pw_red_r3"
+        description: "promote: the film the experiment becomes the next version of, e.g. pw_red_r3; story: the film"
+        default: ""
+      story:
+        description: "story: a text file in this ref, e.g. paperwing/runs/kuafu_zh.txt (the film's Source Story Manuscript)"
         default: ""
       verdict:
         description: "mark: the experiment's verdict"
@@ -319,7 +323,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   store:
-    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.task == 'promote' || inputs.task == 'mark') }}
+    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.task == 'promote' || inputs.task == 'mark' ||
+            inputs.task == 'story') }}
     concurrency:
       group: store-${{ inputs.film || inputs.experiment }}
       cancel-in-progress: false
@@ -328,6 +333,7 @@ jobs:
     env:
       TASK: ${{ inputs.task }}
       FILM: ${{ inputs.film }}
+      STORY: ${{ inputs.story }}
       VERDICT: ${{ inputs.verdict }}
       BY: ${{ inputs.marked_by == 'claude' && format('Claude, dispatched by {0} via GitHub Actions', github.actor) || format('{0} via GitHub Actions', github.actor) }}
     steps:
@@ -336,9 +342,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Promote the experiment, or record its verdict
+      - name: Promote the experiment, record its verdict, or set a film's story text
         shell: bash  # -o pipefail
         run: |
+          if [ "$TASK" = story ]; then
+            [ -n "$FILM" ] && [ -n "$STORY" ] || { echo "::error::say which film and which text (-f film=<id> -f story=<file>)"; exit 1; }
+            [ -f "$STORY" ] || { echo "::error::no such file in this ref: $STORY"; exit 1; }
+            python -m paperwing.store story "films/$FILM" "$STORY" --by "$BY" | tee out.txt
+            { echo "### story"; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           [ -n "$EXPERIMENT" ] || { echo "::error::say which experiment (-f experiment=<id>)"; exit 1; }
           if [ "$TASK" = promote ]; then
             [ -n "$FILM" ] || { echo "::error::say which film it becomes the next version of (-f film=<id>)"; exit 1; }

@@ -240,6 +240,29 @@ def test_restore_brings_back_an_old_version_but_keeps_the_spend(st, tmp_path):
     assert json.loads(rec["records"]["spend.json"])["total_usd"] == 3.0
 
 
+def test_set_story_saves_the_film_again_with_only_its_story_text_changed(st, tmp_path):
+    src = film_folder(str(tmp_path / "src"))
+    st.push(src, "films", "f", by="t")
+    before = st.record("films", "f")
+    story = tmp_path / "kuafu_zh.txt"
+    story.write_text("\n远古的时候，北方住着一个巨人。\n", encoding="utf-8")
+    assert S.main(["story", "films/f", str(story), "--by", "Claude"], store=st) == 0
+    rec = st.record("films", "f")
+    assert rec["version"] == 2 and rec["by"] == "Claude" and rec["what"] == f"story text from {story}"
+    p = json.loads(rec["records"]["project.json"])
+    assert p["sourceText"] == "远古的时候，北方住着一个巨人。"
+    assert {k: v for k, v in p.items() if k not in ("sourceText", "updatedAt")} == \
+        json.loads(before["records"]["project.json"])
+    assert rec["files"] == before["files"] and rec["renders"] == before["renders"]
+    assert rec["records"]["spend.json"] == before["records"]["spend.json"]
+    assert st.set_story("films", "f", "远古的时候，北方住着一个巨人。", "Claude") == 2  # the same text: no new version
+
+    st.put_working(st.draft_object("films", "f"), {"state": "open", "base": 2, "what": "scene 1: words"}, "0")
+    with pytest.raises(S.Conflict, match="unsaved changes"):
+        st.set_story("films", "f", "another text", "Claude")
+    assert st.latest_number("films", "f") == 2
+
+
 def test_an_experiment_starts_from_a_film_reuses_its_files_and_is_promoted_by_copying(st, fake, tmp_path):
     src = film_folder(str(tmp_path / "src"))
     st.push(src, "films", "f", by="t")

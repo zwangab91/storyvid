@@ -1,7 +1,8 @@
 # Story texts
 
-Fuller retellings to paste into a film's story text ("Edit Story & Pronunciation" on the site) before Rebuild From
-Scratch. Each is retold in our own words from public-domain sources (CLAUDE.md, "Stories must be free to use"). A
+Fuller retellings for a film's story text ("Edit Story & Pronunciation" on the site), for Rebuild From Scratch.
+`-f task=story -f film=pw_<name> -f story=paperwing/runs/<file>` (cloud-run.yml) saves one as the film's next
+version; pasting it on the site does the same. Each is retold in our own words from public-domain sources (CLAUDE.md, "Stories must be free to use"). A
 rebuild sends only this text to the Director, which writes the beats' narration from it.
 
 | File | Film | Sources | Our choices |

@@ -66,6 +66,10 @@ gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # de
 gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..." -f marked_by=claude
                                                  # record a verdict: always marked_by=claude for Claude's own
 gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=pw_<name>   # only when the owner says so
+gh workflow run cloud-run.yml -f task=story -f film=pw_<name> -f story=paperwing/runs/<text>.txt
+                                                 # the film's next version with that story text (paperwing/runs/
+                                                 #   stories.md), for Rebuild From Scratch; free, refused while the
+                                                 #   film has unsaved changes on the site
 ```
 
 Follow a run at the Cloud console link the workflow's start step prints, or with

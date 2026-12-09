@@ -654,7 +654,7 @@ them.
     film answers 409 until it is unlocked. The store asks the lock itself (`Store.guard`, set by the site to
     `cloud_library.lock_guard`), so Sync, Save Version, Restore, Promote and a take put back are all refused; if the lock
     cannot be read the save is refused too (503, nothing saved) and Browse shows the film as locked. The CLI's
-    promote, copy and restore ask it too (`store.respecting_lock`); pipeline runs save with their own store and still
+    promote, copy, restore and story ask it too (`store.respecting_lock`); pipeline runs save with their own store and still
     save versions; **Load** (`POST /api/ui/load`): the story opens as that film.
   - **Sign-in** (`overrides/googleAuth.ts`): signed in with the studio password, the panel and Library show as
     connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
@@ -782,7 +782,9 @@ Production" project, us-east1; written from `scripts/setup_storage.sh`'s output 
   experiment or copies a film (files copied inside the bucket; each render copied at the generation its version
   recorded, and beside the film's own render, `<stem>.<hash8><ext>`, when the film has one, so a promotion that is
   not saved in the end changes nothing); `restore` re-saves an old version as the
-  newest, keeping the latest ledger. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
+  newest, keeping the latest ledger; `set_story` (`store story`, the workflow's `task=story`) re-saves the latest
+  version with a new story text (`project.json` `sourceText`, what a Rebuild From Scratch sends to the Director) and
+  nothing else changed, refused while the film has an open draft, which would be saved over it. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
 - A run (`paperwing/job.py` on Cloud Run, below) carries on from the checkpoint of a run of the same target that died
   before saving (`store resume`), else loads the film's latest version (or an experiment's start), runs `Store.watch`
   beside the pipeline so each paid file is uploaded once it stops changing, and ends with `store push` (renders

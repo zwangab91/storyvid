@@ -1095,6 +1095,37 @@ class Store:
         return self.save(area, film, rec, latest["version"], by, f"restored version {version}", exact=True,
                          commit=ctx["commit"])
 
+    def set_story(self, area: str, film: str, text: str, by: str, source: str = "") -> int:
+        """Save the film's latest version again with this story text (Paperwing's "Source Story Manuscript", which a
+        Rebuild From Scratch sends to the Director), nothing else changed. Refused while the film has unsaved changes
+        on the site: its draft would be saved on top and bring the old text back. -> the version (the latest one,
+        unchanged, when it already has this text)."""
+        text = text.strip()
+        if not text:
+            raise StoreError(400, "the story text is empty")
+        latest = self.record(area, film)
+        if latest is None:
+            raise NotFound(f"{ref_text(area, film)} does not exist")
+        d, _ = self.working(self.draft_object(area, film))
+        if d and d.get("state") == "open":
+            raise Conflict(f"{ref_text(area, film)} has unsaved changes on the site (its draft, from version "
+                           f"{d.get('base')}): save or discard them there first, then set the story text")
+        project = json.loads((latest.get("records") or {}).get("project.json") or "{}")
+        if not project:
+            raise StoreError(400, f"{ref_text(area, film, latest['version'])} has no project.json")
+        if (project.get("sourceText") or "").strip() == text:
+            return latest["version"]
+        project["sourceText"] = text
+        project["updatedAt"] = int(time.time() * 1000)
+        rec = {k: latest[k] for k in ("records", "files", "renders") if k in latest}
+        rec["records"] = {**rec.get("records", {}), "project.json": json.dumps(project, ensure_ascii=False, indent=1)}
+        for k in ("note", "verdict", "verdictBy"):
+            if latest.get(k):
+                rec[k] = latest[k]
+        return self.save(area, film, rec, latest["version"], by,
+                         f"story text{f' from {source}' if source else ''}", exact=True,
+                         commit=run_context()["commit"])
+
     def mark(self, area: str, film: str, by: str, verdict: str | None = None, note: str | None = None) -> int:
         """Record an experiment's verdict or note as a new version (the files are the same)."""
         latest = self.record(area, film)
@@ -1379,6 +1410,10 @@ def main(argv=None, store: Store | None = None) -> int:
     s = sub.add_parser("previews", help="make the Library cards' preview and storyboard of each film's rendered MP4 "
                                          "(paperwing/previews.py), where missing")
     s.add_argument("refs", nargs="+", metavar="ref")
+    s = sub.add_parser("story", help="save the film again with this story text (a file), for Rebuild From Scratch")
+    s.add_argument("ref")
+    s.add_argument("file")
+    s.add_argument("--by")
     s = sub.add_parser("mark")
     s.add_argument("ref")
     s.add_argument("--verdict")
@@ -1470,6 +1505,11 @@ def main(argv=None, store: Store | None = None) -> int:
                 failed += [f"{area}/{film}: {n}" for n in previews.ensure(st, area, film, v or None)[1]]
             if failed:
                 raise StoreError(500, "no preview made for " + ", ".join(failed))
+        elif a.cmd == "story":
+            area, film, _ = parse_ref(a.ref)
+            with open(a.file, encoding="utf-8") as f:
+                text = f.read()
+            print(ref_text(area, film, respecting_lock(st).set_story(area, film, text, by, a.file)))
         elif a.cmd == "mark":
             area, film, _ = parse_ref(a.ref)
             print(ref_text(area, film, st.mark(area, film, by, a.verdict, a.note)))

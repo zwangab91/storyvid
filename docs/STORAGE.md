@@ -83,7 +83,7 @@ renders/fixes/<area>/<id>.json             what the film's Generate buttons may 
   (`from=films/<id>@N`). Runs never read a draft: unsaved changes on the site reach a run once they are saved as a
   version.
 - **Deliberate actions only:** a new film (a run with `from=new`), a copy into a new Story Folder, a restore, a
-  promotion. Nothing is ever deleted from the bucket by the code or by Claude.
+  promotion, a new story text (`store story`). Nothing is ever deleted from the bucket by the code or by Claude.
 
 ## Takes, iterations and promotion
 
@@ -159,7 +159,7 @@ decisions: the last two cannot be fully undone.
 `tests/test_cloud_library.py`, offline against `tests/gcs_fake.py`):
 
 - `paperwing/gcs.py` (the bucket over Cloud Storage's JSON API, keyless credentials, signed links) and
-  `paperwing/store.py` (versions, `pull`, `push`, `watch`, `restore`, `mark`, promote and copy;
+  `paperwing/store.py` (versions, `pull`, `push`, `watch`, `restore`, `mark`, `story`, promote and copy;
   `python -m paperwing.store --help`).
 - Every run is an execution of the Cloud Run job (docs/CLOUD_RUN.md, `paperwing/job.py`), started by the Cloud Run
   workflow (`.github/workflows/cloud-run.yml`): it loads the film's latest version first (or the checkpoint of a run that
