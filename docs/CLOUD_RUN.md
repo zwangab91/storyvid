@@ -150,8 +150,11 @@ The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` 
   deploy pushed the image, put the Gemini key into Secret Manager (version 1) and updated the job; a dry run started
   from GitHub (execution `paperwing-run-5chvc`) ran in about 12 s end to end.
 - Milestone 2 (the owner chose Cloud Run over Vercel Pro on 2026-12-07), built 2026-12-09: the site's Auto Produce
-  and .mp4 render start this job, and its Generate buttons go to the service `paperwing-api`. The service needs the
-  owner to run `setup_cloud_run.sh` once more (it adds the service and lets `paperwing-run` sign links), then a deploy.
+  and .mp4 render start this job, and its Generate buttons go to the service `paperwing-api`. The owner ran
+  `setup_cloud_run.sh` again on 2026-12-09 (it added the service and lets `paperwing-run` sign links) and the next
+  deploy put the pipeline in it (revision `paperwing-api-00002`): it has the key, answers the site's preflight only,
+  and refuses calls without a ticket, with a forged one, or from another site's page. The site's part goes live with
+  `main`.
   Its first try stopped on Google's "Quota exceeded" (429) for project 618104708054: gcloud in Cloud Shell counts calls
   against a shared project unless told otherwise. The script now counts them against this project
   (`CLOUDSDK_BILLING_QUOTA_PROJECT`, for the script only) and tries a call refused as over quota again.

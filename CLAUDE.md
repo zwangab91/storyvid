@@ -156,9 +156,9 @@ marked failed after saving everything: export locally with the command above.
 - **Milestone 2: the site's own buttons make films, on Google Cloud** (the owner chose Cloud Run over Vercel Pro on
   2026-12-07; Vercel only serves the site's pages and API). Built 2026-12-09 (ARCHITECTURE.md, "Making films from the
   site"): Auto Produce and the .mp4 render start the Cloud Run job (`webapp/runs.py`, the job's `FILM` runs), the
-  Generate buttons go to the Cloud Run service `paperwing-api` (`service.py`, `ticket.py`, `fixes.py`). The service
-  goes live once the owner re-runs `scripts/setup_cloud_run.sh` and a deploy follows; the site's part goes live with
-  `main`. A Claude session still starts manifest runs and experiments through `cloud-run.yml`.
+  Generate buttons go to the Cloud Run service `paperwing-api` (`service.py`, `ticket.py`, `fixes.py`; live since
+  2026-12-09 at https://paperwing-api-720381184131.us-east1.run.app, deployed with the job). The site's part goes live
+  with `main`. A Claude session still starts manifest runs and experiments through `cloud-run.yml`.
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 
