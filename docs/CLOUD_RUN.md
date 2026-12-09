@@ -153,8 +153,9 @@ The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` 
   and .mp4 render start this job, and its Generate buttons go to the service `paperwing-api`. The owner ran
   `setup_cloud_run.sh` again on 2026-12-09 (it added the service and lets `paperwing-run` sign links) and the next
   deploy put the pipeline in it (revision `paperwing-api-00002`): it has the key, answers the site's preflight only,
-  and refuses calls without a ticket, with a forged one, or from another site's page. The site's part goes live with
-  `main`.
+  and refuses calls without a ticket, with a forged one, or from another site's page. The site's part went live
+  with `main` (`cde99da`) on 2026-12-09; that push redeployed the job and the service (revision `paperwing-api-00003`),
+  and the same checks passed again on it.
   Its first try stopped on Google's "Quota exceeded" (429) for project 618104708054: gcloud in Cloud Shell counts calls
   against a shared project unless told otherwise. The script now counts them against this project
   (`CLOUDSDK_BILLING_QUOTA_PROJECT`, for the script only) and tries a call refused as over quota again.
