@@ -237,7 +237,8 @@ def test_a_clip_model_makes_the_retaken_clips_through_fal_with_paperwings_inputs
                   and c.get("referenceSheetImage")]
         assert len(args.get("elements") or []) == len(tagged)
         if tagged:  # the sheets go as Kling's elements, and the text names them as Kling does
-            assert "@Element1: Character Model Reference Sheet" in args["prompt"] and "Image 2" not in args["prompt"]
+            assert '@Element1: model sheet of "' in args["prompt"] and "Image 2" not in args["prompt"]
+        assert len(args["prompt"]) <= 2500  # Kling's limit: the compact form of Paperwing's text
         assert by[beat]["videoInteractionId"].startswith("fal:req-") and by[beat]["videoStatus"] == "ready"
     assert any(args.get("elements") for _, _, args, _ in subs)  # the pilot's Kuafu is tagged and has a sheet
     spend = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))
@@ -289,6 +290,39 @@ def test_the_omni_clip_text_is_paperwings():
                           rest="the @Element sheets")
     assert kling.replace("@Element1", "Image 2").replace("the @Element sheets", "Image 2+") == omni
     assert "IMAGE ROLES" not in P.clip_prompt("runs", 9, "v", "narr", "trans", "zh", refs, [])
+
+
+def test_a_model_with_a_prompt_limit_gets_paperwings_text_in_its_compact_form(tmp_path):
+    """Kling 3.0 refuses more than 2,500 characters (a 422 its schema does not mention); Paperwing's clip text for a
+    beat with a described character runs to about 3,500. The scene's own words go whole, the fixed rules shortly."""
+    refs = [{"name": "Kuafu", "description": "A towering giant with terracotta paper skin. " * 12, "image": None}]
+    motion = "Start: Kuafu stands. Middle: the snakes weave. End: he nods."
+    narr = "Two yellow snakes hung from Kuafu's ears. " * 6
+    full = P.clip_prompt(motion, 10, "v", narr, None, "en", refs, ["Kuafu"], label=lambda n: f"@Element{n - 1}",
+                         rest="the @Element sheets")
+    assert len(full) > 2500
+    led = Ledger(str(tmp_path / "spend.json"), budget_usd=10)
+    fake = FakeFal()
+    f = FalClient(key="fal-test", session=fake, log=quiet, sleep=lambda s: None)
+    kf = "data:image/png;base64," + base64.b64encode(png(1)).decode()
+    sheet = "data:image/png;base64," + base64.b64encode(png(2)).decode()
+    F.generate_scene_video(led, f, "kling-3.0", kf, motion, 10, {}, visual_prompt="v", narration_text=narr,
+                           character_references=[{**refs[0], "image": sheet}])
+    sent = fake.submits()[0][2]["prompt"]
+    assert len(sent) <= 2500 and motion in sent and narr.strip() in sent and refs[0]["description"].strip() in sent
+    assert '@Element1: model sheet of "Kuafu"' in sent and "Image 2" not in sent
+    rec = json.load(open(tmp_path / "spend.json", encoding="utf-8"))["calls"][0]
+    assert rec["prompt"] == f"compact: {len(sent)} of Paperwing's {len(full)} characters"
+    # a model without a limit gets Paperwing's text as it is
+    F.generate_scene_video(led, f, "minimax-h3", kf, motion, 10, {}, visual_prompt="v", narration_text=narr,
+                           character_references=refs)
+    assert fake.submits()[1][2]["prompt"] == P.clip_prompt(motion, 10, "v", narr, None, "en", refs, [])
+    # however long the scene's words, the text fits, and the choreography stays whole
+    huge = [{"name": n, "description": "painted paper " * 200} for n in ("Kuafu", "Sun", "Crow", "River")]
+    for zh in (False, True):
+        t = F.compact_clip_prompt(2500, motion, 12, "v", "beat " * 600, "节拍" * 600 if zh else None,
+                                  "zh" if zh else "en", huge, ["Kuafu", "Sun"])
+        assert len(t) <= 2500 and motion in t and all(f"- {r['name']}: painted" in t for r in huge)
 
 
 def test_the_workflow_passes_remake_to_the_run():

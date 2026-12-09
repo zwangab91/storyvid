@@ -35,7 +35,9 @@ REST = "https://rest.fal.ai"
 
 # name -> the fal endpoint and how it is asked. "frame": the first-frame field; "seconds": the lengths it takes, and
 # "duration" how it is sent (Seedance and Kling take "8", Wan and MiniMax 8); "args": the rest of the request (720p or
-# the nearest size the model makes; no generated sound); "sheets": "elements" for Kling's reference images.
+# the nearest size the model makes; no generated sound); "sheets": "elements" for Kling's reference images;
+# "max_prompt": the longest text the model takes (Kling 3.0 refuses more than 2,500 characters with a 422, which its
+# schema does not say), for which a longer Paperwing text is sent in its compact form (compact_clip_prompt).
 MODELS = {
     "seedance-2.5": {"endpoint": "bytedance/seedance-2.5/us/image-to-video", "usd_per_sec": 0.473,
                      "frame": "image_url", "seconds": (4, 30), "duration": str,
@@ -45,7 +47,7 @@ MODELS = {
                            "args": {"resolution": "720p", "generate_audio": False}},
     "kling-3.0": {"endpoint": "fal-ai/kling-video/v3/pro/image-to-video", "usd_per_sec": 0.112,
                   "frame": "start_image_url", "seconds": (3, 15), "duration": str,
-                  "args": {"generate_audio": False}, "sheets": "elements"},
+                  "args": {"generate_audio": False}, "sheets": "elements", "max_prompt": 2500},
     "wan-3.0": {"endpoint": "alibaba/wan-3.0/image-to-video", "usd_per_sec": 0.10,
                 "frame": "start_image_url", "seconds": (2, 30), "duration": int,
                 "args": {"resolution": "720p", "aspect_ratio": "16:9", "audio": False}},
@@ -203,8 +205,13 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
                 sheets.append(ref["name"])
                 sheet_files.append(got)
     label = (lambda n: f"@Element{n - 1}") if m.get("sheets") == "elements" else None
+    rest = "the @Element sheets" if label else "Image 2+"
     prompt = P.clip_prompt(motion_prompt, seconds, visual_prompt, narration_text, translation_text, language, active,
-                           sheets, settle, label=label, rest="the @Element sheets" if label else "Image 2+")
+                           sheets, settle, label=label, rest=rest)
+    full_chars = len(prompt)
+    if m.get("max_prompt") and full_chars > m["max_prompt"]:
+        prompt = compact_clip_prompt(m["max_prompt"], motion_prompt, seconds, visual_prompt, narration_text,
+                                     translation_text, language, active, sheets, settle, label=label, rest=rest)
     usd = usd_for(name, seconds)
     ledger.check(usd, f"a {seconds}s {name} clip")
     try:
@@ -217,7 +224,9 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
         raise
     rec = ledger.add(f"fal:{name}", f"video ({seconds}s)", None,
                      {"usd": usd, "seconds": seconds, "endpoint": m["endpoint"], "request_id": sub.get("request_id"),
-                      "price_source": f"fal list price ${m['usd_per_sec']}/s"})
+                      "price_source": f"fal list price ${m['usd_per_sec']}/s",
+                      **({"prompt": f"compact: {len(prompt)} of Paperwing's {full_chars} characters"}
+                         if len(prompt) < full_chars else {})})
     try:
         res = fal.wait(sub, f"the {seconds}s {name} clip")
         video = (res.get("video") or {}).get("url")
@@ -229,6 +238,57 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
         raise
     return {"videoDataUrl": f"data:{mime};base64,{base64.b64encode(raw).decode()}", "mimeType": mime,
             "interactionId": f"fal:{sub.get('request_id')}", "durationSec": seconds, "prompt": prompt}
+
+
+def compact_clip_prompt(limit: int, motion_prompt: str, dur: int, visual_prompt: str | None = None,
+                        narration_text: str | None = None, translation_text: str | None = None, language: str = "en",
+                        active: list[dict] | None = None, sheets: list[str] | None = None, settle: bool = False,
+                        label=None, rest: str = "Image 2+") -> str:
+    """Paperwing's clip text (pipeline.clip_prompt) in at most `limit` characters, for a model that takes no more: the
+    same parts in the same order, the scene's own words (choreography, characters, story beat) whole and the fixed
+    rules said shortly. If that is still too long, the character descriptions are cut to share what is left, then the
+    story beat line."""
+    label = label or (lambda n: f"Image {n}")
+    narr, trans = (narration_text or "").strip(), (translation_text or "").strip()
+    context = (trans or narr) if language == "zh" else (narr or trans)
+    active = active or []
+    head = (f"Animate Image 1 (this exact hand-painted acrylic tissue-paper collage illustration) as ONE continuous "
+            f"{dur}-second 2D paper-cutout animation in the handcrafted spirit of classic 2D Eric Carle cut-paper "
+            f"animation.")
+    roles = ["Image 1 is the exact opening frame: stay inside its painted scene, environment and lighting."]
+    roles += [f'{label(n)}: model sheet of "{name}", identity reference only (anatomy, proportions, colors, markings, '
+              f"face, attire, silhouette)." for n, name in enumerate(sheets or [], 2)]
+    if sheets:
+        roles.append(f"Never cut, fade or morph into the blank sheet layout of {rest}.")
+    action = f"Action: {motion_prompt}"
+    alive = (P.SETTLE_RULE.format(dur=dur) if settle else
+             f"Keep the paper subjects and scene genuinely moving for all {dur} seconds (jointed limbs, posture, "
+             f"gestures, head turns, expressions, drifting paper layers) from Start -> Middle -> End. No mere pan or "
+             f"zoom of a still, no freezing, no snapping back, no loop, no cut.")
+    identity = ("Through every move and turn keep each subject's exact species, anatomy, proportions, face, colors, "
+                "markings, attire and props; never morph, never 3D CGI, never add text, captions or watermarks.")
+
+    def build(descs: list[str], beat: str) -> str:
+        if active:
+            specs = "\n".join(["Characters (lock every detail):"] + [f"- {r['name']}: {d}" for r, d in zip(active, descs)])
+        elif visual_prompt:
+            specs = f"Scene (keep Frame 0's designs): {visual_prompt}"
+        else:
+            specs = ""
+        beat_line = (f'Story beat, acted purely visually (no speech, narration or on-screen text): "{beat}"' if beat
+                     else "Purely visual: no speech, narration or on-screen text.")
+        return "\n".join(x for x in [head, " ".join(roles), specs, beat_line, action, alive, identity] if x)
+
+    descs = [(r.get("description") or "").strip() or "match Image 1." for r in active]
+    text = build(descs, context)
+    if len(text) > limit and descs:  # share what is left among the character descriptions
+        room = max(40, (sum(map(len, descs)) - (len(text) - limit)) // len(descs))
+        descs = [d if len(d) <= room else d[:room - 1].rstrip() + "…" for d in descs]
+        text = build(descs, context)
+    if len(text) > limit and context:
+        keep = max(0, len(context) - (len(text) - limit) - 1)
+        text = build(descs, context[:keep].rstrip() + "…" if keep else "")
+    return text[:limit]
 
 
 def image_usd(name: str, refs: int) -> float:

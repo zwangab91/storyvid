@@ -381,7 +381,11 @@ The differences are:
   frame, Paperwing's clip text (`pipeline.clip_prompt`, the words the Omni request carries), the same length
   (Omni's, within the model's range), and, for Kling 3.0, whose `elements` take reference images beside the first
   frame, the tagged characters' sheets (the text names them `@Element1`, ... where Omni's says Image 2, ...). The others
-  take only the first frame, so their text is Paperwing's without sheets (as with `no-sheets`). No sound is asked for
+  take only the first frame, so their text is Paperwing's without sheets (as with `no-sheets`). A model that takes a
+  shorter text (Kling 3.0: at most 2,500 characters, which its schema does not say; fal answers more with a 422, and
+  Paperwing's text for a beat with a described character runs to about 3,500) gets it in a compact form
+  (`fal.compact_clip_prompt`): the same parts in the same order, the beat's own words whole (choreography, character
+  descriptions, story line) and the fixed rules said shortly; the clip's spend record says so. No sound is asked for
   where a model lets it be turned off (the film's sound is the narration and music). Each model keeps its own defaults
   otherwise (Wan's and MiniMax's prompt rewriting included). Images go to fal's storage first (else as data: URIs),
   the request goes to fal's queue (`queue.fal.run`), and the clip is downloaded at once. Spend: each clip is recorded
