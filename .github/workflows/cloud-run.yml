@@ -96,6 +96,9 @@ on:
       clips:
         description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), or both (empty: the manifest's, else Paperwing's)"
         default: ""
+      beats:
+        description: "How many beats a new storyboard is asked for: story = as many as the story text needs (a beat per ~8 s of it read aloud), or 5-60 (empty: the manifest's, else Paperwing's 5 to 8)"
+        default: ""
       review:
         description: "Automatic review (paperwing/review.py): on = check the film when the run ends (~$0.07 a clip); free = only the free checks; only = review the film as it is, nothing else; empty = the manifest's"
         type: choice
@@ -122,6 +125,7 @@ env:  # a run's inputs, as python -m paperwing.cloudrun dispatch reads them
   RETAKE: ${{ inputs.retake }}
   CLIPS: ${{ inputs.clips }}
   REVIEW: ${{ inputs.review }}
+  BEATS: ${{ inputs.beats }}
 
 jobs:
   check:

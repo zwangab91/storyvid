@@ -110,11 +110,14 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
     assert ok == {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "films", "EXPERIMENT": "", "FROM": "",
                   "NOTE": "", "PAPERWING_STAGES": "videos music", "PAPERWING_RETAKE": "", "PAPERWING_CLIPS": "",
                   "PAPERWING_REVIEW": "", "DRY_RUN": "true", "NEW": "false", "FILM": "", "BUDGET_USD": "",
-                  "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false"}
+                  "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false",
+                  "PAPERWING_BEATS": ""}
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "Only"})["PAPERWING_REVIEW"] == "only"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_RETAKE": "8, 3 8"})["PAPERWING_RETAKE"] == "3 8"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json",
                            "PAPERWING_CLIPS": "settle, no-sheets settle"})["PAPERWING_CLIPS"] == "no-sheets settle"
+    assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "Story"})["PAPERWING_BEATS"] == "story"
+    assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "035"})["PAPERWING_BEATS"] == "35"
     assert C.target_of(ok) == ("films", "pw_red_r3")
     exp = C.check_inputs({"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "experiments",
                           "EXPERIMENT": "red-try", "FROM": "films/pw_red_r3@4"})
@@ -131,7 +134,11 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_CLIPS": "no sheets"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "judge"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "only", "PAPERWING_RETAKE": "3"},
-                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "only", "PAPERWING_STAGES": "videos"}):
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "only", "PAPERWING_STAGES": "videos"},
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "4"},
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "61"},
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "many"},
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "only", "PAPERWING_BEATS": "story"}):
         with pytest.raises(ValueError):
             C.check_inputs(bad)
 
@@ -159,6 +166,7 @@ def test_a_run_the_studio_starts_names_its_film_and_its_budget():
                 {"FILM": "custom-moon", "BUDGET_USD": "1", "PAPERWING_PARALLEL": "9"},
                 {"FILM": "custom-moon", "EXPORT_ONLY": "true", "PAPERWING_STAGES": "videos"},
                 {"FILM": "custom-moon", "EXPORT_ONLY": "true", "PAPERWING_REVIEW": "on"},
+                {"FILM": "custom-moon", "EXPORT_ONLY": "true", "PAPERWING_BEATS": "story"},
                 {"MANIFEST": "paperwing/runs/pw_red_r3.json", "BUDGET_USD": "5"},  # a manifest has its own
                 {"MANIFEST": "paperwing/runs/pw_red_r3.json", "EXPORT_ONLY": "true"}):
         with pytest.raises(ValueError):
@@ -173,6 +181,7 @@ def test_the_films_workflow_inputs_become_a_runs_inputs():
     assert C.check_inputs(C.workflow_inputs({**env, "RETAKE": "8"}))["PAPERWING_RETAKE"] == "8"
     assert C.check_inputs(C.workflow_inputs({**env, "CLIPS": "settle"}))["PAPERWING_CLIPS"] == "settle"
     assert C.check_inputs(C.workflow_inputs({**env, "REVIEW": "free"}))["PAPERWING_REVIEW"] == "free"
+    assert C.check_inputs(C.workflow_inputs({**env, "BEATS": "story"}))["PAPERWING_BEATS"] == "story"
     run = C.check_inputs(C.workflow_inputs({**env, "AREA": "experiments", "FROM": "new:films/pw_red_r3",
                                             "EXPERIMENT": "timing", "DRY_RUN": "false"}))
     assert (run["NEW"], run["FROM"], run["DRY_RUN"]) == ("false", "new:films/pw_red_r3", "false")
@@ -223,7 +232,8 @@ def test_a_run_starts_with_its_inputs_as_the_jobs_environment(cloud, run):
     assert env == {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "films", "EXPERIMENT": "", "FROM": "",
                    "NOTE": "", "PAPERWING_STAGES": "videos", "PAPERWING_RETAKE": "", "PAPERWING_CLIPS": "",
                    "PAPERWING_REVIEW": "", "DRY_RUN": "false", "NEW": "false", "FILM": "", "BUDGET_USD": "",
-                   "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false"}
+                   "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false",
+                   "PAPERWING_BEATS": ""}
     assert "GEMINI_API_KEY" not in env and body["overrides"]["taskCount"] == 1  # the key is the job's own
     assert e["id"] == "cr-paperwing-run-00001" and e["status"] == "queued" and e["target"] == "films/pw_red_r3"
     assert e["url"] == ("https://console.cloud.google.com/run/jobs/executions/details/us-east1/paperwing-run-00001/"
@@ -321,6 +331,7 @@ FAKE_MAKE = textwrap.dedent('''
     seen = sorted(os.listdir(os.path.join(out, "media")))
     with open(log, "a") as f:
         f.write(json.dumps({"argv": sys.argv[1:], "seen": seen, "stages": os.environ.get("PAPERWING_STAGES"),
+                            "beats": os.environ.get("PAPERWING_BEATS"),
                             "key": os.environ.get("GEMINI_API_KEY")}) + "\\n")
     if "--dry-run" in sys.argv:
         print("[paperwing] dry run: estimate $1.00")
@@ -454,6 +465,9 @@ def test_a_studio_run_works_on_the_film_as_saved_with_its_own_manifest(jobenv, c
     assert "this run may spend $4.00 (the film had spent $0.50)" in capsys.readouterr().out
     rc, calls = go(3, MANIFEST="", FILM="pw_red_r3", EXPORT_ONLY="true")
     assert rc == 0 and json.loads(open(calls[0]["argv"][0]).read())["export_only"] is True
+    assert calls[0]["beats"] is None  # unset: the manifest's own "beats", else Paperwing's 5 to 8
+    rc, calls = go(5, MANIFEST="", FILM="pw_red_r3", BUDGET_USD="9", MODE="fresh-rebuild", PAPERWING_BEATS="story")
+    assert rc == 0 and calls[0]["beats"] == "story"  # the studio's Film length reaches the make command
     # a film the bucket does not have is refused: the studio runs only films it has saved
     rc, calls = go(4, MANIFEST="", FILM="not-saved", BUDGET_USD="1")
     assert rc == 3 and calls == [] and "has no versions" in capsys.readouterr().out

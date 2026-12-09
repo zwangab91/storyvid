@@ -211,11 +211,54 @@ def _ground_story(ai: Client, title: str, native_title: str, source_text: str) -
     return response_text(research).strip(), sources
 
 
+# A run's "beats" (a deviation, docs/ARCHITECTURE.md "Deviations"): how many beats the Director is asked for, in place
+# of Paperwing's "5 to 8 ... (or more beats if the source manuscript is long)", which condenses any manuscript into a
+# film of about a minute. A number, or "story": the whole manuscript, a beat for about every STORY_BEAT_SEC of it read
+# aloud (the Director's 18-34 characters or 12-22 words a beat).
+BEATS_RANGE = (5, 60)
+STORY_BEAT_SEC = 8
+
+
+def story_beats(source_text: str, language: str) -> int:
+    """The beats that tell this manuscript whole (a run's "beats": "story")."""
+    secs = estimate_speech_seconds_server(source_text or "", language)
+    return max(BEATS_RANGE[0], min(BEATS_RANGE[1], round(secs / STORY_BEAT_SEC)))
+
+
+def beats_rule(n: int) -> str:
+    """The Director's beat-count sentence when a run asks for `n` beats (in place of Paperwing's)."""
+    if isinstance(n, bool) or not isinstance(n, int) or not BEATS_RANGE[0] <= n <= BEATS_RANGE[1]:
+        raise ValueError(f"beats must be a whole number from {BEATS_RANGE[0]} to {BEATS_RANGE[1]}, not {n!r}")
+    spread = max(1, n // 10)
+    return (f"Break the provided story into about {n} cohesive visual beats (no fewer than {n - spread} and no more "
+            f"than {n + spread}) so that EVERY single beat fits comfortably inside one continuous 6–11 second animated "
+            "shot (strictly under the 15s single-shot limit). Tell the WHOLE story in order and never condense it into "
+            "a summary: every event, place and image of the source story gets a beat of its own. If the source story "
+            "is short for that many beats, linger on its moments (a journey, a place, a feeling or a turning point can "
+            "each have a beat) without inventing events the source story does not tell.")
+
+
+def _ask_beats(system_instruction: str, beats: int | None) -> str:
+    """The Director's instructions with their beat-count sentence (the second line) asking for `beats`; unchanged
+    without."""
+    if not beats:
+        return system_instruction
+    lines = system_instruction.split("\n")
+    if not lines[1].startswith("Break the provided story into "):
+        raise ValueError("the Director's instructions have no beat-count sentence to replace")
+    lines[1] = beats_rule(beats)
+    return "\n".join(lines)
+
+
 def generate_storyboard(ai: Client, title: str, native_title: str, language: str, source_text: str,
                         use_search_grounding: bool = False, preserve_locked_cast: bool = False,
-                        locked_characters: list[dict] | None = None, paperwing: str = PAPERWING) -> dict:
+                        locked_characters: list[dict] | None = None, paperwing: str = PAPERWING,
+                        beats: int | None = None) -> dict:
+    """generateStoryboard. `beats` (a deviation; None: Paperwing's request) asks the Director for about that many
+    beats (beats_rule)."""
     if paperwing == NOV30:  # b6556b2 had no locked cast
-        return _generate_storyboard_b6556b2(ai, title, native_title, language, source_text, use_search_grounding)
+        return _generate_storyboard_b6556b2(ai, title, native_title, language, source_text, use_search_grounding,
+                                            beats)
     verified_facts = ""
     grounding_sources: list[dict] = []
     locked = ([c for c in locked_characters if c and c.get("id") and c.get("name")]
@@ -301,7 +344,8 @@ Break the provided story into 5 to 8 cohesive visual beats (or more beats if the
 
     response = _api(ai, lambda v: ai.generate_content(
         STORYBOARD_MODEL, prompt_after,
-        {"systemInstruction": system_instruction, "responseMimeType": "application/json", "responseSchema": schema},
+        {"systemInstruction": _ask_beats(system_instruction, beats), "responseMimeType": "application/json",
+         "responseSchema": schema},
         v, "storyboard"), "storyboard")
     raw = response_text(response).strip()
     if not raw:
@@ -364,7 +408,7 @@ Break the provided story into 5 to 8 cohesive visual beats (or more beats if the
 
 
 def _generate_storyboard_b6556b2(ai: Client, title: str, native_title: str, language: str, source_text: str,
-                                 use_search_grounding: bool = False) -> dict:
+                                 use_search_grounding: bool = False, beats: int | None = None) -> dict:
     """generateStoryboard as it was at b6556b2 (Nov 30): "as many beats as needed", 6–11 s narration, schema
     descriptions, no locked cast, the model's own durationSec, longer beats split in parts of ~10 s, and the raw
     response spread into the result. The search-grounding call is the same as 32bc637's."""
@@ -461,7 +505,8 @@ Break the provided story into as many poetic, visually distinct beats as needed 
 
     response = _api(ai, lambda v: ai.generate_content(
         STORYBOARD_MODEL, prompt_after,
-        {"systemInstruction": system_instruction, "responseMimeType": "application/json", "responseSchema": schema},
+        {"systemInstruction": _ask_beats(system_instruction, beats), "responseMimeType": "application/json",
+         "responseSchema": schema},
         v, "storyboard"), "storyboard")
     raw = response_text(response).strip()
     if not raw:

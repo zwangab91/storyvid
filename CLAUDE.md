@@ -59,6 +59,11 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
                                                  #   add -f clips="no-sheets settle" to ask without the sheets and
                                                  #   to settle (a deviation; ARCHITECTURE.md, Deviations)
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
+  -f experiment=<name>-story-beats -f from=new:films/pw_<name> -f beats=story -f dry_run=false
+                                                 # a rebuild with as many beats as the story text needs (one per
+                                                 #   ~8 s of it read aloud), not Paperwing's 5 to 8 (a deviation;
+                                                 #   the site's Auto Produce offers it as Film length)
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<id> -f review=only -f dry_run=false   # the automatic review of what <id> holds: the owner's
                                                  #   evaluation dimensions scored 1-5 (~$0.55 for a 1-min film)
                                                  #   review=on: after a run; review=free: frame checks only, $0

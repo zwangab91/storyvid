@@ -96,6 +96,35 @@ def test_options_reach_the_run(studio, bucket):
     env = started(run)
     assert (env["MODE"], env["BUDGET_USD"], env["PAPERWING_REVIEW"], env["PAPERWING_PARALLEL"]) == \
         ("fresh-rebuild", "12.00", "", "")
+    assert env["PAPERWING_BEATS"] == ""  # no Film length given: Paperwing's 5 to 8
+
+
+def test_auto_produce_offers_beats_from_the_story_text_when_the_director_is_asked(studio, bucket):
+    """A run that makes a new storyboard (a fresh rebuild) is priced for each Film length: "story", as many beats as the
+    story text needs (first: what the dialog picks), and Paperwing's 5 to 8; the choice reaches the job."""
+    from paperwing import pipeline as P
+    h, run = site(studio)
+    js = h["json"]
+    h["login"]()
+    code, est = js("POST", "/api/ui/run/estimate", {"key": KEY, "mode": "smart-complete"})
+    assert code == 200 and "lengths" not in est  # the film keeps its storyboard: no Director, no length to pick
+    code, est = js("POST", "/api/ui/run/estimate", {"key": KEY, "mode": "fresh-rebuild"})
+    assert code == 200 and [x["beats"] for x in est["lengths"]] == ["story", None], est
+    story, paperwing = est["lengths"]
+    assert paperwing["estimate"] == est["estimate"] and paperwing["totalUsd"] == est["totalUsd"]
+    film = js("GET", f"/api/ui/project?key={KEY}")[1]["project"]
+    assert story["estimate"]["beats"] == P.story_beats(film["sourceText"], film["language"])
+    for x in est["lengths"]:
+        assert x["minutes"] == round((x["estimate"]["beats"] * R.BEAT_SEC + 6) / 60, 1)
+        assert x["totalUsd"] == round(x["estimate"]["usd"] + x["reviewUsd"], 2) <= x["suggestedBudgetUsd"]
+    for bad in (35, "all", True):
+        code, err = js("POST", "/api/ui/run/start", {"key": KEY, "kind": "produce", "budget": 9, "beats": bad})
+        assert code == 400 and "story" in err["error"], (bad, err)
+    code, out = js("POST", "/api/ui/run/start", {"key": KEY, "kind": "produce", "mode": "fresh-rebuild",
+                                                 "budget": 30, "beats": "story"})
+    assert code == 200, out
+    env = started(run)
+    assert env["PAPERWING_BEATS"] == "story" and "beats from the story text" in env["NOTE"]
 
 
 def test_the_render_is_a_run_that_needs_every_clip(studio, bucket):

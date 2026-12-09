@@ -1,8 +1,9 @@
 """What the site's Generate buttons start: Paperwing's Auto Produce and the Screening Room's .mp4 render as runs of the
 Cloud Run job, and tickets for the studio's Gemini service, which makes one scene's picture, clip or sound at a time.
 
-  POST /api/ui/run/estimate  {key, mode, review}           what Auto Produce would make and pay for, and a budget
-  POST /api/ui/run/start     {key, kind, mode, budget, review, parallel, draftGen, force}
+  POST /api/ui/run/estimate  {key, mode, review}           what Auto Produce would make and pay for, and a budget;
+                                                           with a new storyboard, the same for each Film length
+  POST /api/ui/run/start     {key, kind, mode, budget, review, parallel, beats, draftGen, force}
                                                            kind "produce": Auto Produce on Cloud Run (the job's FILM
                                                            run, paperwing/job.py); "export": render the film (.mp4 and
                                                            .webm) from its clips, at no cost. The film's draft is saved
@@ -35,6 +36,11 @@ from .paperwing_ui import BadSave, PaperwingUI
 MODES = ("smart-complete", "fresh-rebuild")
 PARALLEL = 3  # Auto Produce on the site overlaps independent calls three at a time (a deviation: Paperwing makes one
              # call at a time); the dialog can turn it off
+# The dialog's Film length, when the run makes a storyboard: how many beats the Director is asked for (a run's "beats",
+# a deviation; paperwing/manifest.py): "story", as many as the story text needs (pipeline.story_beats: a beat for about
+# every 8 s of it read aloud), or None, Paperwing's "5 to 8", which condenses any text into a film of about a minute
+LENGTHS = ("story", None)
+BEAT_SEC = 9  # about how long a beat runs in the film (Dec 9 films: 8.6 s), for the dialog's minutes
 LOG_LINES = 12
 LOG_EVERY = 10.0  # seconds between reads of a run's log (Cloud Logging allows 60 reads a minute per project)
 _logs: dict[str, tuple[float, list[str]]] = {}
@@ -48,6 +54,15 @@ def service_url(cfg: dict) -> str | None:
     if not (cr.get("service") and cfg.get("projectNumber") and cr.get("region")):
         return None
     return f"https://{cr['service']}-{cfg['projectNumber']}.{cr['region']}.run.app"
+
+
+def _priced(est: dict, review: bool) -> dict:
+    """An estimate with its review, total and suggested budget: room for the estimate's error (a clip's length, a
+    retried pickup), a third more, at least a dollar more, rounded up to the next 50 cents."""
+    review_usd = review_planned_usd(est["beats"]) if review else 0.0
+    total = round(est["usd"] + review_usd, 2)
+    suggested = min(CR.MAX_RUN_USD, max(1.0, math.ceil(max(total * 4 / 3, total + 1.0) * 2) / 2))
+    return {"estimate": est, "reviewUsd": round(review_usd, 2), "totalUsd": total, "suggestedBudgetUsd": suggested}
 
 
 def _money(v, what: str, top: float) -> float:
@@ -86,18 +101,18 @@ class Runs:
         project, draft = self._project(f)
         if not project.get("scenes") and not project.get("sourceText"):
             raise BadSave(400, "This story has no text to make a film from yet.")
-        est = estimate(project, mode)
         review = body.get("review") is not False
-        review_usd = review_planned_usd(est["beats"]) if review else 0.0
-        total = round(est["usd"] + review_usd, 2)
-        # room for the estimate's error (a clip's length, a retried pickup): a third more, at least a dollar more,
-        # rounded up to the next 50 cents
-        suggested = min(CR.MAX_RUN_USD, max(1.0, math.ceil(max(total * 4 / 3, total + 1.0) * 2) / 2))
+        est = _priced(estimate(project, mode), review)
         spent = round(sum(float(c.get("usd") or 0) for c in json.loads(
             (f.rec.get("records") or {}).get("spend.json") or "{}").get("calls", [])), 2)
-        return {"key": f.key, "film": f.film, "mode": mode, "estimate": est, "reviewUsd": round(review_usd, 2),
-                "totalUsd": total, "suggestedBudgetUsd": suggested, "maxBudgetUsd": CR.MAX_RUN_USD,
-                "draft": draft, "spentUsd": spent, "parallel": PARALLEL, "latest": f.version}
+        out = {"key": f.key, "film": f.film, "mode": mode, **est, "maxBudgetUsd": CR.MAX_RUN_USD,
+               "draft": draft, "spentUsd": spent, "parallel": PARALLEL, "latest": f.version}
+        if est["estimate"]["storyboard"]:  # the Director will be asked: what each Film length would make and cost
+            out["lengths"] = [{"beats": b, **(est if b is None else _priced(estimate(project, mode, beats=b), review))}
+                              for b in LENGTHS]
+            for x in out["lengths"]:
+                x["minutes"] = round((x["estimate"]["beats"] * BEAT_SEC + 6) / 60, 1)
+        return out
 
     def start(self, body: dict, role) -> dict:
         app = self.app
@@ -118,9 +133,14 @@ class Runs:
             if parallel not in (1, 2, 3, 4) or isinstance(parallel, bool):
                 raise BadSave(400, "parallel is 1 to 4")
             review = "on" if body.get("review") is not False else ""
+            beats = body.get("beats")
+            if beats not in LENGTHS:
+                raise BadSave(400, 'beats is "story" (as many as the story text needs) or null (Paperwing\'s 5 to 8)')
             inputs.update(BUDGET_USD=f"{budget:.2f}", MODE=mode, PAPERWING_REVIEW=review,
                           PAPERWING_PARALLEL=str(parallel) if parallel > 1 else "",
-                          NOTE=f"Auto Produce from the studio ({mode}, budget ${budget:.2f})")
+                          PAPERWING_BEATS="" if beats is None else str(beats),
+                          NOTE=f"Auto Produce from the studio ({mode}, budget ${budget:.2f}"
+                               + (", beats from the story text" if beats else "") + ")")
         else:
             project, _ = self._project(f)
             missing = [s.get("index") or i + 1 for i, s in enumerate(project.get("scenes") or [])

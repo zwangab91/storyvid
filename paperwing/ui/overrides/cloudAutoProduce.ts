@@ -284,7 +284,15 @@ export async function runAutoEndToEndPipeline({
         );
       fromVersion = saved.version ?? fromVersion;
     }
-    started = await runStart({ key, kind: 'produce', mode, budget: choice.budget, review: choice.review, parallel: choice.parallel });
+    started = await runStart({
+      key,
+      kind: 'produce',
+      mode,
+      budget: choice.budget,
+      review: choice.review,
+      parallel: choice.parallel,
+      beats: choice.beats,
+    });
     if (started.savedVersion) fromVersion = started.savedVersion;
   } catch (e) {
     asking = false;

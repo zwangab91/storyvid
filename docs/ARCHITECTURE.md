@@ -348,6 +348,25 @@ The differences are:
   Clip length, keyframes and everything else are Paperwing's. Only clips the run makes change, so give `retake` to
   try them on clips already made. A run with it unset is Paperwing's, and the parity check still compares that
   request.
+- `"beats"` (a manifest key, a whole number from 5 to 60 or `"story"`; `PAPERWING_BEATS`, the workflow's `beats`
+  input and the site's Film length, overrides it when set, and `--beats` on `python -m paperwing make` overrides both;
+  unset by default): how many beats the Director is asked for when a run makes a storyboard (a fresh rebuild, or a
+  story without one). Paperwing's Director instruction asks for "5 to 8 cohesive visual beats (or more beats if the
+  source manuscript is long)" of one 6–11 s shot each; in practice it condenses any manuscript, however long, into
+  7–8 beats of about 25 characters or 20 words of narration, a film of about a minute (the Dec 9 rebuilds of Kuafu
+  and Jingwei from 2.3–2.6 min retellings came back with 7 beats, using about a third of the text). `"story"` asks
+  for as many beats as the story text needs: one for about every 8 s of it read aloud (`pipeline.story_beats`,
+  `STORY_BEAT_SEC`; the speech estimate is Paperwing's own, so Kuafu's 470-character retelling gets 19, Jingwei's 17,
+  Red's 24), so a longer text makes a longer film. `pipeline.beats_rule` replaces that one sentence (the Director
+  instruction's second line, in both the `32bc637` and the `b6556b2` form) with "about N cohesive visual beats (no
+  fewer than N−10 % and no more than N+10 %) ... Tell the WHOLE story in order and never condense it into a summary:
+  every event, place and image of the source story gets a beat of its own", plus, for a story short for that many
+  beats, to linger on its moments without inventing events. The shot rule, the narration pacing (18–34 characters or
+  12–22 words a beat), every other instruction, the schema and every later step are Paperwing's; long films need no
+  other change (One-Take records in chapters of six beats, the mood cues loop, the run's 150-minute limit and the
+  job's 3-hour timeout cover about 60 beats). The estimate prices the beats asked for, and `autoProduce.beats` in
+  `project.json` records them. A run that keeps its storyboard ignores it. A run with it unset is Paperwing's, and
+  the parity check still compares that request.
 - `"review"` (a manifest key; `PAPERWING_REVIEW`, the workflow's `review` input, overrides it; off by default): the
   automatic review above, after the run's last Paperwing step. It adds calls (`REVIEW_MODEL`) but changes none of
   Paperwing's requests or their order; `only` runs nothing of Paperwing's.
@@ -734,9 +753,13 @@ and the pages refuse before asking). A film locked as Golden Master starts nothi
     `PAPERWING_GCS_TOKEN`, `GEMINI_API_KEY`, `python -m paperwing.service --port 8080`, and `PAPERWING_SERVICE_URL`
     for the site to point the pages at it. Tests: `tests/test_service.py` (each step against the fake Gemini, tickets,
     the budget, refusals, CORS).
-- **Deviations on the site** (the pipeline's requests are Paperwing's; these change orchestration only). Auto Produce
-  from the site overlaps independent calls three at a time (`parallel` above; the dialog can turn it off), and runs
-  the automatic review at its end unless the dialog turns it off. Both show in the estimate before it starts.
+- **Deviations on the site.** Auto Produce from the site overlaps independent calls three at a time (`parallel`
+  above; the dialog can turn it off), and runs the automatic review at its end unless the dialog turns it off. When
+  the run makes a new storyboard (Rebuild From Scratch, or a story without one), the dialog's Film length asks the
+  Director for as many beats as the story text needs (`"beats": "story"` above; the owner's choice, Dec 9: "the
+  number of beats should be determined by the story text"), with Paperwing's 5 to 8 as the other choice; the estimate
+  (`/api/ui/run/estimate`'s `lengths`) prices each, and the choice reaches the job as `PAPERWING_BEATS`. All of these
+  show in the estimate before the run starts.
 
 **The sign-in gate (`middleware.ts`).** Vercel Routing Middleware in front of every page and file except `/api/`
 (which checks the same itself): a request passes with the studio's session cookie (`pw_studio`, for the view or the
@@ -810,12 +833,13 @@ run of a manifest without either, or with one that is not a number above 0, is r
 (`manifest.caps`; a dry run only warns). A stopped run saves what it has and the next run of the same manifest
 continues. An optional `"parallel": N` (1–8, `PAPERWING_PARALLEL` overrides it) runs up to N independent paid steps at
 once, sending the same requests (the deviation above); a bad value is refused before any call. `PAPERWING_RETAKE`
-(the workflow's `retake`) makes some beats' clips again, one paid clip each, and `"clips"` (`PAPERWING_CLIPS`, the
-workflow's `clips`) changes how the run's clips are asked for (the deviations above). The dry run's estimate
+(the workflow's `retake`) makes some beats' clips again, one paid clip each, `"clips"` (`PAPERWING_CLIPS`, the
+workflow's `clips`) changes how the run's clips are asked for, and `"beats"` (`PAPERWING_BEATS`, the workflow's
+`beats`) how many beats a new storyboard is asked for (the deviations above). The dry run's estimate
 (`manifest.estimate`) prices only what the run would make, by Auto Produce's own tests: what is missing or out of date (everything in a fresh rebuild), each
 existing beat's clip at its own target length (`ceil(voice + 0.9 s)` once voiced), for the run's stages; a finished
-film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech)
-of 11 s clips: the r3 rebuilds came back with 7–8 beats whose clips ran 10–14 s, not the 6–10 s the Director aims at
+film estimates $0. A storyboard the run makes is priced as 7 beats (8 or more for a manuscript over ~77 s of speech;
+with `"beats"`, the beats asked for) of 11 s clips: the r3 rebuilds came back with 7–8 beats whose clips ran 10–14 s, not the 6–10 s the Director aims at
 (estimates for a new folder: $6.7–6.8 for the r3 pilots, actual $4.57–6.77). Different films run at the same time (the
 job refuses a second run of the same film while one is going). A run also renders the film whenever every beat has a
 clip, even when it stopped on its budget or time limit (the export is free), and then records and exports any `"dub"`
@@ -905,7 +929,8 @@ storyvid/
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |
 | `PAPERWING_CLIPS` | How a Paperwing manifest run asks for its clips: `no-sheets`, `settle` or both, overriding the manifest's `"clips"`; unset and no key: Paperwing's request |
-| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `PAPERWING_CLIPS`, `PAPERWING_REVIEW`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
+| `PAPERWING_BEATS` | How many beats a Paperwing manifest run's new storyboard is asked for: `story` (as many as the story text needs) or 5–60, overriding the manifest's `"beats"`; unset and no key: Paperwing's 5 to 8 |
+| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `PAPERWING_CLIPS`, `PAPERWING_REVIEW`, `PAPERWING_BEATS`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
 | `FILM`, `BUDGET_USD`, `MINUTES`, `MODE`, `PAPERWING_PARALLEL`, `EXPORT_ONLY` | The inputs of a run the site starts (Auto Produce, the .mp4 render): the film instead of a manifest |
 | `PAPERWING_SERVICE_URL` | The site, optional: the Gemini service's address (default: Cloud Run's address for `cloudRun.service` in `paperwing/store.json`) |
 | `PAPERWING_ORIGINS` | The Gemini service, optional: more page origins it answers (comma-separated), besides the site and local servers |

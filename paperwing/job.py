@@ -14,6 +14,8 @@ The Cloud Run job `paperwing-run` runs this with its inputs in the environment (
                       Paperwing's request; paperwing/manifest.py)
     PAPERWING_REVIEW  "on": review the film when the run ends; "free": only the free checks; "only": review the film
                       as it is, nothing else (empty: the manifest's "review"; paperwing/review.py)
+    PAPERWING_BEATS   how many beats a new storyboard is asked for: 5-60, or "story" (the whole manuscript; empty: the
+                      manifest's "beats", else Paperwing's "5 to 8"; paperwing/manifest.py)
     DRY_RUN           true: print the plan and estimate only
     NEW               true: the film (or the experiment's start) has nothing in the bucket yet, and that is intended
     GEMINI_API_KEY    from Secret Manager (the job's own setting; not an input)
@@ -185,6 +187,7 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
         + (f"; retake: beat {inputs['PAPERWING_RETAKE']}" if inputs["PAPERWING_RETAKE"] else "")
         + (f"; clips: {inputs['PAPERWING_CLIPS']}" if inputs["PAPERWING_CLIPS"] else "")
         + (f"; review: {inputs['PAPERWING_REVIEW']}" if inputs["PAPERWING_REVIEW"] else "")
+        + (f"; beats: {inputs['PAPERWING_BEATS']}" if inputs.get("PAPERWING_BEATS") else "")
         + (f"; parallel: {inputs['PAPERWING_PARALLEL'] or env.get('PAPERWING_PARALLEL')}"
            if inputs["PAPERWING_PARALLEL"] or env.get("PAPERWING_PARALLEL") else ""))
     if not dry:  # two runs saving the same film would both pay and then race to save
@@ -214,6 +217,8 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
                  "PYTHONUNBUFFERED": "1"}
     if inputs["PAPERWING_PARALLEL"]:
         child_env["PAPERWING_PARALLEL"] = inputs["PAPERWING_PARALLEL"]
+    if inputs.get("PAPERWING_BEATS"):  # unset: the manifest's own "beats"
+        child_env["PAPERWING_BEATS"] = inputs["PAPERWING_BEATS"]
     if dry:
         return subprocess.call(args + ["--dry-run"], env=child_env)
 

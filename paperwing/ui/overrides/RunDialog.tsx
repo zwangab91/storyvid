@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AlertTriangle, CloudUpload, Film, Square, X } from 'lucide-react';
-import { money, type RunEstimate } from './cloudService';
+import { money, type RunEstimate, type RunPrice } from './cloudService';
 
 function open<T>(render: (done: (v: T) => void) => ReactNode, none: T): Promise<T> {
   return new Promise((resolve) => {
@@ -77,9 +77,10 @@ export interface ProduceChoice {
   budget: number;
   review: boolean;
   parallel: number;
+  beats: 'story' | null;
 }
 
-function what(est: RunEstimate): string[] {
+function what(est: RunPrice): string[] {
   const e = est.estimate;
   const out: string[] = [];
   if (e.storyboard) out.push('a new storyboard from the manuscript (the Director, with Google Search)');
@@ -89,22 +90,31 @@ function what(est: RunEstimate): string[] {
   return out;
 }
 
-function ProduceForm({ est, title, done }: { est: RunEstimate; title: string; done: (v: ProduceChoice | null) => void }) {
+function ProduceForm({ est: all, title, done }: { est: RunEstimate; title: string; done: (v: ProduceChoice | null) => void }) {
+  const lengths = all.lengths;
+  const [length, setLength] = useState(0); // the first Film length: beats from the story text
+  const est: RunPrice = lengths ? lengths[length] : all;
   const [review, setReview] = useState(true);
-  const [overlap, setOverlap] = useState(est.parallel > 1);
+  const [overlap, setOverlap] = useState(all.parallel > 1);
   const [budget, setBudget] = useState(String(est.suggestedBudgetUsd));
   const total = Math.round((est.estimate.usd + (review ? est.reviewUsd : 0)) * 100) / 100;
   const n = Number(budget);
-  const bad = !Number.isFinite(n) || n <= 0 || n > est.maxBudgetUsd;
+  const bad = !Number.isFinite(n) || n <= 0 || n > all.maxBudgetUsd;
   const low = !bad && n < total;
   const items = what(est);
-  const rebuild = est.mode === 'fresh-rebuild';
+  const rebuild = all.mode === 'fresh-rebuild';
   return (
     <form
       className="space-y-4"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!bad) done({ budget: Math.round(n * 100) / 100, review, parallel: overlap ? est.parallel : 1 });
+        if (!bad)
+          done({
+            budget: Math.round(n * 100) / 100,
+            review,
+            parallel: overlap ? all.parallel : 1,
+            beats: lengths ? lengths[length].beats : null,
+          });
       }}
     >
       <div className="space-y-1 pr-8">
@@ -118,9 +128,40 @@ function ProduceForm({ est, title, done }: { est: RunEstimate; title: string; do
         </p>
       </div>
 
+      {lengths && (
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">Film length</legend>
+          {lengths.map((x, i) => (
+            <label key={String(x.beats)} className="flex items-start gap-2 text-sm cursor-pointer">
+              <input
+                type="radio"
+                name="film-length"
+                checked={length === i}
+                onChange={() => {
+                  setLength(i);
+                  setBudget(String(x.suggestedBudgetUsd));
+                }}
+                className="mt-1"
+              />
+              <span className="flex-1">
+                {x.beats === 'story'
+                  ? `From the story text: about ${x.estimate.beats} beats, about ${x.minutes} min`
+                  : `Paperwing's: 5 to 8 beats, about ${x.minutes} min`}
+                <span className="block text-xs text-[#57534E]">
+                  {x.beats === 'story'
+                    ? 'A beat for about every 8 seconds of the story text read aloud, so the film tells the whole story; a longer text makes more beats.'
+                    : "The Director condenses the story into a short film, as Paperwing's Auto Produce does."}
+                </span>
+              </span>
+              <span className="font-mono text-sm tabular-nums">{money(review ? x.totalUsd : x.estimate.usd)}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+
       <div className="space-y-1.5 rounded-xl border border-[#E4E1DA] bg-[#FAFAF8] px-4 py-3">
         {items.length ? (
-          <p className="text-xs text-[#57534E] leading-relaxed">It will make {items.join(', ')}, for {est.estimate.beats} beats.</p>
+          <p className="text-xs text-[#57534E] leading-relaxed">It will make {items.join(', ')}, for {est.estimate.storyboard ? 'about ' : ''}{est.estimate.beats} beats.</p>
         ) : (
           <p className="text-xs text-[#57534E] leading-relaxed">
             Everything is made already: the run checks each beat, renders the film and keeps it as a new version.
@@ -129,7 +170,7 @@ function ProduceForm({ est, title, done }: { est: RunEstimate; title: string; do
         <Row label="Estimate (Gemini list prices)" value={money(est.estimate.usd)} />
         {review && <Row label="Automatic review at the end" value={money(est.reviewUsd)} />}
         <Row label="Estimated total" value={money(total)} strong />
-        {est.spentUsd > 0 && <Row label="Spent on this film's saved versions so far" value={money(est.spentUsd)} />}
+        {all.spentUsd > 0 && <Row label="Spent on this film's saved versions so far" value={money(all.spentUsd)} />}
       </div>
 
       <label className="block space-y-1">
@@ -139,13 +180,13 @@ function ProduceForm({ est, title, done }: { est: RunEstimate; title: string; do
           <input
             type="number"
             min={0.5}
-            max={est.maxBudgetUsd}
+            max={all.maxBudgetUsd}
             step={0.5}
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
             className="w-28 rounded-lg border border-[#E4E1DA] px-3 py-1.5 font-mono text-sm tabular-nums focus:border-[#18181B] focus:outline-none"
           />
-          <span className="text-xs text-[#57534E]">at most {money(est.maxBudgetUsd)}</span>
+          <span className="text-xs text-[#57534E]">at most {money(all.maxBudgetUsd)}</span>
         </div>
         <span className="block text-xs text-[#57534E] leading-relaxed">
           The run never spends more: at this amount it stops, keeps everything it made and saves it as a version, and
@@ -171,11 +212,11 @@ function ProduceForm({ est, title, done }: { est: RunEstimate; title: string; do
             </span>
           </span>
         </label>
-        {est.parallel > 1 && (
+        {all.parallel > 1 && (
           <label className="flex items-start gap-2 text-sm cursor-pointer">
             <input type="checkbox" checked={overlap} onChange={(e) => setOverlap(e.target.checked)} className="mt-1" />
             <span>
-              Overlap independent steps ({est.parallel} at a time)
+              Overlap independent steps ({all.parallel} at a time)
               <span className="block text-xs text-[#57534E]">
                 Faster, with the same requests; off makes one call at a time, as Paperwing does.
               </span>
@@ -185,8 +226,8 @@ function ProduceForm({ est, title, done }: { est: RunEstimate; title: string; do
       </div>
 
       <p className="text-xs text-[#57534E] leading-relaxed">
-        {est.draft ? `Your unsaved changes are saved as version ${est.latest + 1} first: the run works on the film as saved. ` : ''}
-        A run takes about 5 to 20 minutes. You can leave this page: it keeps going, and opening the film again follows
+        {all.draft ? `Your unsaved changes are saved as version ${all.latest + 1} first: the run works on the film as saved. ` : ''}
+        A run takes about 5 to 20 minutes{lengths && lengths[length].beats === 'story' ? ', or up to an hour for a long film' : ''}. You can leave this page: it keeps going, and opening the film again follows
         it. While it runs, changes to this film wait until it has saved its version.
       </p>
 

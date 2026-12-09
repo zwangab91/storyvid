@@ -173,14 +173,25 @@ export async function pipelineFetch(url: string, init: RequestInit): Promise<Res
 }
 
 // ---------------------------------------------------------------- runs of the film on Cloud Run
-export interface RunEstimate {
-  key: string;
-  film: string;
-  mode: string;
+export interface RunPrice {
   estimate: { beats: number; storyboard: boolean; video_seconds: number; images: number; cues: number; usd: number };
   reviewUsd: number;
   totalUsd: number;
   suggestedBudgetUsd: number;
+}
+
+// A Film length the dialog offers when the run makes a new storyboard: "story", as many beats as the story text needs;
+// null, Paperwing's 5 to 8 (paperwing/webapp/runs.py LENGTHS)
+export interface RunLength extends RunPrice {
+  beats: 'story' | null;
+  minutes: number;
+}
+
+export interface RunEstimate extends RunPrice {
+  key: string;
+  film: string;
+  mode: string;
+  lengths?: RunLength[];
   maxBudgetUsd: number;
   draft: boolean;
   spentUsd: number;

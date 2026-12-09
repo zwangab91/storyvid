@@ -35,7 +35,8 @@ def gem(monkeypatch):
     fake.exported = []
     monkeypatch.setattr(cinema, "export_story_film",
                         lambda d, webm, mp4, log: fake.exported.append(os.path.basename(webm)))
-    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES", "PAPERWING_RETAKE", "PAPERWING_CLIPS", "PAPERWING_PARALLEL"):
+    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES", "PAPERWING_RETAKE", "PAPERWING_CLIPS", "PAPERWING_PARALLEL",
+                "PAPERWING_BEATS"):
         monkeypatch.delenv(var, raising=False)
     return fake
 

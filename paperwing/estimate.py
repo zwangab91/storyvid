@@ -11,7 +11,7 @@ import math
 from .locales import is_locale_recorded, switch_project_audio_locale
 from .measure import compute_target_video_duration_sec, estimate_speech_seconds
 from .moods import MUSIC_MOOD_ORDER, get_active_project_moods, get_mood_cue_track
-from .pipeline import PAPERWING
+from .pipeline import PAPERWING, story_beats
 from .studio import STAGES, is_placeholder_custom_storyboard, is_scene_video_fresh, is_scene_voice_fresh
 
 # Rough prices for estimates (genai.PRICES has the list prices; Omni and the voice session are estimated from runs).
@@ -56,17 +56,19 @@ def new_beats(speech_sec: float) -> int:
 
 
 def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = (), stages=None,
-             paperwing: str = PAPERWING) -> dict:
+             paperwing: str = PAPERWING, beats=None) -> dict:
     """What a run of these stages (None: all) would pay for, at list prices: only what Auto Produce will make, i.e.
     what is missing or out of date (everything, in a fresh rebuild), not the film already made. A storyboard the run
     makes (a fresh rebuild, or a story without one) is priced as new_beats() beats of CLIP_SEC; a known beat's clip at
-    its own target length (ceil(voice + 0.9 s) once voiced)."""
+    its own target length (ceil(voice + 0.9 s) once voiced). `beats` (a run's "beats": a number, or "story") is how
+    many beats a new storyboard is asked for; it changes nothing for a run that keeps its storyboard."""
     stages = tuple(stages or STAGES)
     lang = project["language"]
     fresh = mode == "fresh-rebuild"
     storyboard = "storyboard" in stages and (fresh or needs_storyboard(project))
     if storyboard:  # every asset is new: the Director's beats are not known yet
-        n = new_beats(estimate_speech_seconds(project.get("sourceText") or "", lang))
+        n = (story_beats(project.get("sourceText") or "", lang) if beats == "story" else int(beats)) if beats else \
+            new_beats(estimate_speech_seconds(project.get("sourceText") or "", lang))
         secs = [CLIP_SEC] * n
         voices = "voices" in stages
         sheets = len(project.get("characters") or []) + 3 if "sheets" in stages else 0

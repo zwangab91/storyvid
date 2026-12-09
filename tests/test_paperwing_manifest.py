@@ -39,7 +39,7 @@ def gem(monkeypatch):
     fake.exported = []
     monkeypatch.setattr(cinema, "export_story_film",
                         lambda d, webm, mp4, log: fake.exported.append(os.path.basename(webm)))
-    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES"):
+    for var in ("PAPERWING_STAGES", "PAPERWING_MINUTES", "PAPERWING_BEATS"):
         monkeypatch.delenv(var, raising=False)
     return fake
 
@@ -502,3 +502,66 @@ def test_omni_records_say_their_price_is_an_estimate():
                         "output_tokens_by_modality": [{"modality": "video", "tokens": 57920}]})
     assert rec["price_is_estimate"] is True
     assert genai.PRICES["gemini-omni-1.2-flash"]["estimate"] is True
+
+
+def test_beats_ask_the_director_for_as_many_beats_as_the_story_text_needs(tmp_path, gem, monkeypatch):
+    """The manifest's "beats" / PAPERWING_BEATS (the studio's Film length, the workflow's `beats`): "story" asks the
+    Director for a beat per ~8 s of the manuscript read aloud (pipeline.story_beats) and to tell all of it, in place of
+    Paperwing's "5 to 8" sentence, a number for that many; nothing else in the request changes. Unset, Paperwing's."""
+    from paperwing import pipeline as P
+    runs = {}
+    for beats in (None, "story", 12):
+        n = len(gem.calls)
+        out = str(tmp_path / f"out-{beats}")
+        M.run(manifest(tmp_path, f"pw_{beats}", custom=True, mode="fresh-rebuild", beats=beats), out, log=quiet)
+        runs[beats] = (director_calls(gem.calls[n:]), project(out))
+    text = lambda body: body["systemInstruction"]["parts"][0]["text"]  # noqa: E731
+    (plain,), p = runs[None]
+    assert "5 to 8 cohesive visual beats" in text(plain[2]) and "beats" not in p["autoProduce"]
+    lines = text(plain[2]).split("\n")
+    for beats, n in (("story", P.story_beats(STORY, "en")), (12, 12)):
+        (asked,), p = runs[beats]
+        got = text(asked[2]).split("\n")
+        assert got[1] == P.beats_rule(n) and f"about {n} cohesive visual beats" in got[1]
+        assert got[:1] + got[2:] == lines[:1] + lines[2:]  # every other instruction is Paperwing's
+        assert {k: v for k, v in asked[2].items() if k != "systemInstruction"} == \
+            {k: v for k, v in plain[2].items() if k != "systemInstruction"}
+        assert p["autoProduce"]["beats"] == beats
+    # a longer story text, more beats; within 5 to 60
+    assert P.story_beats("word " * 100, "en") < P.story_beats("word " * 400, "en") <= P.BEATS_RANGE[1]
+    assert P.story_beats("短。", "zh") == P.BEATS_RANGE[0]
+    zh = "夸父追赶太阳，一直追到禺谷。" * 40  # 560 characters: about 3 min read aloud
+    assert P.story_beats(zh, "zh") == round(P.estimate_speech_seconds_server(zh, "zh") / P.STORY_BEAT_SEC)
+
+
+def test_beats_are_checked_and_priced_and_only_change_a_new_storyboard(tmp_path, gem, monkeypatch):
+    from paperwing import pipeline as P
+    out = str(tmp_path / "out")
+    for bad in (4, 61, "lots", True, 12.5):
+        with pytest.raises(M.ManifestError, match="whole number of beats"):
+            M.run(manifest(tmp_path, pilot="pilot-kuafu", beats=bad), out, log=quiet)
+    monkeypatch.setenv("PAPERWING_BEATS", "9000")
+    with pytest.raises(M.ManifestError, match="PAPERWING_BEATS must be"):
+        M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    assert not gem.calls
+    m = {"beats": 12}
+    assert M.beats_from(m, env={}) == 12 and M.beats_from({}, env={}) is None
+    assert M.beats_from(m, env={"PAPERWING_BEATS": "story"}) == "story"
+    assert M.beats_from(m, env={"PAPERWING_BEATS": "story"}, given="") is None  # --beats "": Paperwing's
+    assert M.beats_from({}, env={}, given="20") == 20
+    # the estimate prices the beats asked for, when the run makes a storyboard
+    from paperwing.estimate import estimate
+    from paperwing.studio import pilot_project
+    pr = pilot_project("pilot-kuafu")
+    pr["sourceText"] = "夸父追赶太阳，一直追到禺谷。" * 40
+    want = P.story_beats(pr["sourceText"], "zh")
+    rebuild = estimate(pr, "fresh-rebuild", beats="story")
+    assert rebuild["storyboard"] and rebuild["beats"] == want > estimate(pr, "fresh-rebuild")["beats"]
+    assert rebuild["usd"] > estimate(pr, "fresh-rebuild")["usd"]
+    assert estimate(pr, "smart-complete", beats="story") == estimate(pr, "smart-complete")  # keeps its storyboard
+    # a run that keeps its storyboard sends no Director call and says the beats are not used
+    monkeypatch.delenv("PAPERWING_BEATS")
+    lines = []
+    M.run(manifest(tmp_path, pilot="pilot-kuafu", beats="story"), out, log=lines.append)
+    assert not director_calls(gem.calls)
+    assert any("is for a new storyboard, and this run keeps the film's" in x for x in lines)

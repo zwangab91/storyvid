@@ -18,7 +18,9 @@ the first time, or continues OUT's project.json, runs Auto Produce within the ma
 renders the film when every beat has a clip (paperwing/manifest.py). --dry-run prints the plan and estimate and calls
 nothing. --retake "3 8" makes those beats' clips again (one paid clip each; a deviation, off unless given, as is
 PAPERWING_RETAKE). --clips "no-sheets settle" changes how the run's clips are asked for (as PAPERWING_CLIPS and the
-manifest's "clips", which it overrides; a deviation, off unless given). Exit 1 if the manifest is refused or the film could not be rendered (everything paid for is still
+manifest's "clips", which it overrides; a deviation, off unless given). --beats 35 (or "story", the whole manuscript)
+asks the Director for that many beats when the run makes a storyboard (as PAPERWING_BEATS and the manifest's "beats",
+which it overrides; a deviation, off unless given). Exit 1 if the manifest is refused or the film could not be rendered (everything paid for is still
 in OUT).
 
 `run` needs GEMINI_API_KEY. It runs the studio's stages in order, as Paperwing's Auto Produce does. With
@@ -90,7 +92,8 @@ def cmd_make(a):
     from .manifest import ManifestError, run as run_manifest
     out = a.out or os.path.join("generated", os.path.splitext(os.path.basename(a.manifest))[0])
     try:
-        r = run_manifest(a.manifest, out, a.dry_run, parallel=a.parallel, retake=_beats(a.retake), clips=a.clips)
+        r = run_manifest(a.manifest, out, a.dry_run, parallel=a.parallel, retake=_beats(a.retake), clips=a.clips,
+                         beats=a.beats)
     except ManifestError as e:
         print(f"[paperwing] error: {e}", file=sys.stderr, flush=True)
         return 1
@@ -205,6 +208,10 @@ def main(argv=None):
                    help="how the run's clips are asked for: \"no-sheets\" (the keyframe without the characters' "
                         "reference sheets), \"settle\" (finish the action early and hold it), or both; overrides "
                         "PAPERWING_CLIPS and the manifest's \"clips\" (default: Paperwing's request)")
+    k.add_argument("--beats", metavar="N",
+                   help="ask the Director for about N beats (5-60), or \"story\" for the whole manuscript, when the "
+                        "run makes a storyboard; overrides PAPERWING_BEATS and the manifest's \"beats\" (default: "
+                        "Paperwing's 5 to 8)")
     n = sub.add_parser("new")
     n.add_argument("out")
     n.add_argument("--pilot")

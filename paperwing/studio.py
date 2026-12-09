@@ -134,6 +134,9 @@ class Studio:
         # which Paperwing's requests to send (manifest's "paperwing"): 32bc637, or b6556b2, the Nov 30 code AI Studio's
         # Kuafu was made with (its storyboard, narration style and chapters, keyframe wording and clip length)
         self.paperwing = P.PAPERWING
+        # how many beats a storyboard this run makes is asked for (manifest's "beats", a deviation): None, Paperwing's
+        # "5 to 8"; a number from P.BEATS_RANGE; or "story", the whole manuscript (P.story_beats)
+        self.beats = None
         # one lock for every change to the project, media write, save and log line, so steps running at the same time
         # (run's `parallel`) never save a half-changed project or interleave a line; re-entrant, as updates save
         self.lock = threading.RLock()
@@ -249,15 +252,19 @@ class Studio:
         p = self.p
         fresh = auto_mode == "fresh-rebuild"
         lock = auto_mode is None and bool(p.get("castLocked") and p.get("characters")) and self.paperwing != P.NOV30
+        beats = P.story_beats(p["sourceText"], p["language"]) if self.beats == "story" else self.beats
         self.log(f"[stage 1] storyboard for {p['title']} ({p['nativeTitle']})"
-                 + (f", {auto_mode}" if auto_mode else "") + (", cast locked" if lock else ""))
+                 + (f", {auto_mode}" if auto_mode else "") + (", cast locked" if lock else "")
+                 + (f", about {beats} beats" + (" (the whole manuscript)" if self.beats == "story" else "")
+                    if beats else ""))
         result = P.generate_storyboard(
             self.ai, p["title"], p["nativeTitle"], p["language"], p["sourceText"],
             bool(p.get("useSearchGrounding")),  # StageStoryBeats: Boolean(project.useSearchGrounding); run() resolves
             # an unset value to True first, as resolveAutoParameters does
             preserve_locked_cast=lock,
             locked_characters=[{k: c.get(k) for k in ("id", "name", "role", "description")}
-                               for c in p.get("characters") or []] if lock else None, paperwing=self.paperwing)
+                               for c in p.get("characters") or []] if lock else None, paperwing=self.paperwing,
+            **({"beats": beats} if beats else {}))
         if not isinstance(result.get("scenes"), list) or not result["scenes"]:
             raise P.GeminiError("Storyboard generation returned no scenes. Please try again.")
         stamp = now_ms()
@@ -1461,7 +1468,8 @@ def run(studio: Studio, stages=STAGES, mode: str = "smart-complete", parallel: i
                     raise P.GeminiError("Source Story Manuscript is empty. Paste a story first.")
                 studio.stage1_storyboard(auto_mode=mode)
                 if fresh:  # a resumed run (manifest re-run) continues with "Complete Missing Steps"
-                    studio.p["autoProduce"] = {"mode": mode, "storyboardAt": now_ms()}
+                    studio.p["autoProduce"] = {"mode": mode, "storyboardAt": now_ms(),
+                                               **({"beats": studio.beats} if studio.beats else {})}
                     studio.save()
             elif not p.get("characters"):
                 studio.stage1_extract_cast()

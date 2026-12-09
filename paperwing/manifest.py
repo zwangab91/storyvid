@@ -28,6 +28,9 @@ Cloud Run uses (paperwing/job.py).
                                                       # overrides it
       "clips": ["no-sheets", "settle"],               # optional: changes to the Omni clip request (absent: Paperwing's
                                                       # request). PAPERWING_CLIPS overrides it
+      "beats": "story",                               # optional: how many beats a new storyboard is asked for:
+                                                      # "story", as many as the story text needs, or 5-60 (absent:
+                                                      # Paperwing's "5 to 8"). PAPERWING_BEATS overrides it
       "paperwing": "b6556b2",                         # optional: send the requests of Paperwing as it was on Nov 30
                                                       # (absent: 32bc637, the version this port follows)
       "pronunciation": "夸父 (Kuā Fù: ...)",          # optional: Paperwing's Pronunciation Guide for the film's own
@@ -74,6 +77,16 @@ sends Omni only the keyframe, not the tagged characters' reference sheets (their
 of Paperwing's "keep moving for the full N seconds". Absent, each clip is Paperwing's request (a deviation, off unless
 set: docs/ARCHITECTURE.md, "Deviations"). Only clips made by the run change: give "retake" for clips already made.
 
+"beats" (or PAPERWING_BEATS, environment, the Cloud Run workflow's `beats` input and the studio's Film length, which
+overrides it when set; `make --beats`) is how many beats the Director is asked for when the run makes a storyboard (a
+fresh rebuild, or a story without one): a whole number from 5 to 60, or "story", a beat for about every 8 s of the
+manuscript read aloud (pipeline.story_beats), so the film tells the whole manuscript. The Director's beat-count
+sentence, Paperwing's "5 to 8 cohesive visual beats (or more beats if the source manuscript is long)", which condenses
+any manuscript into a film of about a minute, is replaced by "about N beats ... Tell the WHOLE story in order"
+(pipeline.beats_rule); every other instruction, and every later step, is Paperwing's. Each beat is still one shot of
+6-11 s, so N beats make a film of about N x 9 s. A run that keeps its storyboard ignores it. Absent, the Director gets
+Paperwing's sentence (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations").
+
 "pronunciation" is the text of Paperwing's Pronunciation Guide (the field in its story stage) for the language the film is
 made in, in Paperwing's own form: entries separated by commas, semicolons or new lines, "A = B" reading B wherever the
 narration has A, and any other entry sent to the voice as a hint ("Pronunciation guidance (follow exact readings and
@@ -110,6 +123,7 @@ from .estimate import CLIP_SEC, CLIP_USD_PER_SEC, CUE_USD, DUB_CHAPTER_USD, IMAG
 from .genai import Client, Ledger, StopRun
 from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
 from .pipeline import PAPERWING, PAPERWING_VERSIONS
+from . import pipeline as P
 from .studio import MODES, STAGES, Studio, custom_project, now_ms, pilot_project, run as run_studio
 from . import archive as A
 from . import review as R
@@ -241,6 +255,40 @@ def clips_from(m: dict, env=None, given: str | None = None) -> dict:
     return {"sheets": "no-sheets" not in words, "settle": "settle" in words}
 
 
+def beats_word(raw, where: str):
+    """'35', 35 or 'story' -> 35 or "story"; None or '' -> None (Paperwing's "5 to 8"); refuses anything else."""
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return None
+    if isinstance(raw, str):
+        raw = raw.strip()
+        if raw == "story":
+            return raw
+        if re.fullmatch(r"[0-9]+", raw):
+            raw = int(raw)
+    lo, hi = P.BEATS_RANGE
+    if isinstance(raw, bool) or not isinstance(raw, int) or not lo <= raw <= hi:
+        raise ManifestError(f'{where} must be a whole number of beats from {lo} to {hi}, or "story" (the whole '
+                            f"manuscript), not {raw!r}")
+    return raw
+
+
+def beats_from(m: dict, env=None, given=None):
+    """-> how many beats a storyboard the run makes is asked for: None (Paperwing's "5 to 8"), a number, or "story".
+    `given` (the command line's --beats) overrides PAPERWING_BEATS (environment: the Cloud Run workflow's `beats`
+    input, the studio's Film length), which overrides the manifest's "beats" when set."""
+    if given is not None:
+        return beats_word(given, "--beats")
+    raw = ((env if env is not None else os.environ).get("PAPERWING_BEATS") or "").strip()
+    if raw:
+        return beats_word(raw, "PAPERWING_BEATS")
+    return beats_word(m.get("beats"), 'the manifest\'s "beats"')
+
+
+def beats_text(beats) -> str:
+    """A run's "beats" in words ("" for Paperwing's "5 to 8")."""
+    return "" if not beats else "the whole manuscript" if beats == "story" else f"{beats} beats"
+
+
 def paperwing_from(m: dict) -> str:
     """-> the Paperwing whose requests a run sends: the manifest's "paperwing", or PAPERWING (32bc637) without one."""
     version = m.get("paperwing", PAPERWING)
@@ -271,6 +319,7 @@ def load(path: str) -> dict:
         raise ManifestError(f'"mode" must be one of {list(MODES)}')
     parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
     clips_from(m, env={})  # the manifest's own "clips", likewise
+    beats_from(m, env={})  # and its "beats"
     paperwing_from(m)
     review_from(m, env={})  # the manifest's own "review"
     if "pronunciation" in m and not isinstance(m["pronunciation"], str):
@@ -402,13 +451,15 @@ def _record_fresh_pass(studio: Studio, ledger: Ledger, stages) -> None:
 
 
 def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | None = None, log=print,
-        parallel: int | None = None, retake=None, clips: str | None = None) -> dict:
+        parallel: int | None = None, retake=None, clips: str | None = None, beats=None) -> dict:
     """Run a manifest. `parallel` (the command line's --parallel) overrides PAPERWING_PARALLEL and the manifest's
     "parallel" (parallel_from); `retake` (beat numbers, the command line's --retake) overrides PAPERWING_RETAKE;
-    `clips` (the command line's --clips) overrides PAPERWING_CLIPS and the manifest's "clips" (clips_from)."""
+    `clips` (the command line's --clips) overrides PAPERWING_CLIPS and the manifest's "clips" (clips_from); `beats`
+    (the command line's --beats) overrides PAPERWING_BEATS and the manifest's "beats" (beats_from)."""
     m = load(manifest_path)
     width = parallel_from(m, given=parallel)
     clips = clips_from(m, given=clips)
+    beats = beats_from(m, given=beats)
     version = paperwing_from(m)
     checking = review_from(m)
     os.makedirs(out_dir, exist_ok=True)
@@ -437,7 +488,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             raise ManifestError(f"PAPERWING_RETAKE: {out_dir} has no film yet, so there is no clip to make again")
         for s in retake_scenes(project, retake, mode, stages):  # in memory here: the estimate counts the retakes
             _patch(s, RETAKE_DROPS)
-    est = estimate(project, mode, m["_dub"], stages, version)
+    est = estimate(project, mode, m["_dub"], stages, version, beats=beats)
     review_usd = 0.0
     if checking == "on":  # every beat will have a clip to watch when the run ends
         review_usd = R.planned_usd(est["beats"])
@@ -459,6 +510,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; stages: {' '.join(stages)} only" if stages else "")
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
         + (f"; clips: {clips_text(clips)}" if clips_text(clips) else "")
+        + ((f"; the Director asked for {beats_text(beats)}" if est["storyboard"] else
+            f"; beats: {beats_text(beats)} is for a new storyboard, and this run keeps the film's") if beats else "")
         + (f"; Paperwing {version} (Nov 30) requests" if version != PAPERWING else "")
         + (f"; then a review (~${review_usd:.2f})" if checking == "on" else
            "; then the free checks" if checking == "free" else "")
@@ -474,6 +527,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
     studio = Studio(project, out_dir, ai, log) if fresh else Studio.open(out_dir, ai, log)
     studio.clips = clips  # unset: Paperwing's clip request
+    studio.beats = beats  # unset: Paperwing's "5 to 8" beats
     studio.paperwing = version  # unset: 32bc637's requests
     for s in retake_scenes(studio.p, retake, mode, stages) if retake else []:
         studio.update_scene(s["id"], RETAKE_DROPS)  # saved: a run that stops before the new clip still lacks one
