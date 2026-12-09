@@ -5,8 +5,8 @@
 #
 #   bash <(curl -fsSL https://raw.githubusercontent.com/zwangab91/storyvid/claude/stoic-cerf-qloxr6/scripts/setup_cloud_run.sh)
 #
-# It is safe to run again: every step checks what is already there. It creates, in that project (us-east1, next to
-# the bucket):
+# It is safe to run again: every step checks what is already there, and a call Google refuses as over quota is
+# tried again. It creates, in that project (us-east1, next to the bucket):
 #   - an image repository "paperwing" (Artifact Registry) that keeps the 3 newest images and drops older ones after
 #     7 days;
 #   - a secret "gemini-api-key" (Secret Manager), empty: the deploy workflow copies the Gemini key into it from the
@@ -45,6 +45,26 @@ PLACEHOLDER_SERVICE_IMAGE=us-docker.pkg.dev/cloudrun/container/hello:latest
 
 say() { printf '\n== %s\n' "$*"; }
 
+# Google's APIs sometimes answer "Quota exceeded" (429, RESOURCE_EXHAUSTED) for a minute, above all before the calls
+# count against this project (below): every gcloud call here waits and tries again, up to 5 times.
+gcloud() {
+  local err rc i
+  err=$(mktemp)
+  for i in 1 2 3 4 5; do
+    if command gcloud "$@" 2>"$err"; then
+      cat "$err" >&2; rm -f "$err"; return 0
+    else
+      rc=$?
+    fi
+    if [ "$i" -lt 5 ] && grep -q -e RESOURCE_EXHAUSTED -e "Quota exceeded" "$err"; then
+      echo "(Google's API is busy: trying again in $((i * 20)) s)" >&2
+      sleep $((i * 20))
+      continue
+    fi
+    cat "$err" >&2; rm -f "$err"; return "$rc"
+  done
+}
+
 say "Finding the project \"$PROJECT_NAME\""
 PROJECT_ID=$(gcloud projects list --filter="name='$PROJECT_NAME'" --format='value(projectId)' | head -1)
 if [ -z "$PROJECT_ID" ]; then
@@ -63,9 +83,13 @@ echo "project $PROJECT_ID (number $PROJECT_NUMBER), region $REGION"
 gcloud iam service-accounts describe "$STORE_SA" --format='value(email)' >/dev/null 2>&1 || {
   echo "The storage account $STORE_SA is missing: run scripts/setup_storage.sh first." >&2; exit 1; }
 
-say "Turning on the APIs (Cloud Run, Artifact Registry, Secret Manager, Logging)"
+say "Turning on the APIs (Cloud Run, Artifact Registry, Secret Manager, Logging, and the ones setup uses)"
 gcloud services enable run.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com \
-  logging.googleapis.com
+  logging.googleapis.com cloudresourcemanager.googleapis.com iam.googleapis.com iamcredentials.googleapis.com \
+  cloudbilling.googleapis.com billingbudgets.googleapis.com
+# Count this script's calls against this project's own quota, not the shared one gcloud uses by default (which is
+# sometimes used up: "Quota exceeded ... for consumer 'project_number:618104708054'"). Only for this script.
+export CLOUDSDK_BILLING_QUOTA_PROJECT="$PROJECT_ID"
 
 say "Image repository $AR_REPO"
 if gcloud artifacts repositories describe "$AR_REPO" --location="$REGION" --format='value(name)' >/dev/null 2>&1; then

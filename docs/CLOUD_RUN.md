@@ -152,5 +152,8 @@ The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` 
 - Milestone 2 (the owner chose Cloud Run over Vercel Pro on 2026-12-07), built 2026-12-09: the site's Auto Produce
   and .mp4 render start this job, and its Generate buttons go to the service `paperwing-api`. The service needs the
   owner to run `setup_cloud_run.sh` once more (it adds the service and lets `paperwing-run` sign links), then a deploy.
+  Its first try stopped on Google's "Quota exceeded" (429) for project 618104708054: gcloud in Cloud Shell counts calls
+  against a shared project unless told otherwise. The script now counts them against this project
+  (`CLOUDSDK_BILLING_QUOTA_PROJECT`, for the script only) and tries a call refused as over quota again.
   Tested offline (`tests/test_runs.py`, `tests/test_service.py`) and in a local copy of the site with the real pages,
   a fake bucket, a fake Gemini and a fake Cloud Run.
