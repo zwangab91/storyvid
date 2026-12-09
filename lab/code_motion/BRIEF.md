@@ -3,6 +3,9 @@
 For Claude Code. Written 2026-12-09 from the owner's chat with Claude, where the first experiments were run (2026-12-06).
 Read the repo's `CLAUDE.md` first: its rules (spending, parity, docs, commits, branches, experiments) all apply here.
 
+**Results so far (2026-12-09): `FINDINGS.md`.** It covers the code that animates a keyframe (`cm/`), recipes for 12 beats of
+夸父, the pose-swap test (`pose_swap.py`), the evaluation loop (`evaluate.py`), the routing proposal and the next paid step.
+
 ## 1. The ask
 
 The owner, 2026-12-09: *"Now I want to continue the exploration of using code to exactly reproduce the video quality

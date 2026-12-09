@@ -1,6 +1,8 @@
 # lab/code_motion only (not the pipeline): plus ffmpeg on PATH
 playwright          # then: playwright install chromium (or set CHROME_PATH)
-rembg[cpu]          # make_mask.py
+rembg[cpu]          # make_mask.py, cm/models.py (isnet-general-use segmentation)
+onnxruntime         # cm/models.py: LaMa, Depth Anything V2 small, DWPose (weights fetched by cm.models.fetch_models)
+scikit-image        # cm/clip.py: SLIC superpixels for the depth bands
 opencv-python-headless
 numpy
 pillow
