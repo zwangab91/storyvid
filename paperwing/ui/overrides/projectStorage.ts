@@ -35,6 +35,10 @@ export interface StoryvidStorage {
   draft?: boolean; // what is on screen is the film's draft: changes not saved as a version yet
   draftGen?: string; // the draft's generation, which the next write replaces ("0": there is none)
   hasDraft?: boolean; // a saved version on screen while the film has a draft
+  // a run of the film is making it (cloudAutoProduce.ts): what is on screen is the run's progress so far, read-only,
+  // until the version it saves opens; runShown says which of its checkpoints is on screen
+  running?: boolean;
+  runShown?: string;
   stale?: boolean; // the draft started from an older version than the latest
   restoredFrom?: number;
   projectId?: string;
@@ -197,7 +201,7 @@ export function forSaving(p: StoryvidProject, base?: StoryvidProject): StoryvidP
 export function isVisit(p: StoryProject | null | undefined): boolean {
   const s = (p as StoryvidProject | null | undefined)?.storyvidStorage;
   if (!s?.key) return false;
-  return s.key.startsWith('exp~') || Boolean(s.hasDraft) || (!s.draft && s.version < s.latest);
+  return s.key.startsWith('exp~') || Boolean(s.running) || Boolean(s.hasDraft) || (!s.draft && s.version < s.latest);
 }
 
 /** The project as it came from Google Cloud: what later changes are compared with, and where they are kept. */

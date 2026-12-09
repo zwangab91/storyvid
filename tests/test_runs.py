@@ -10,7 +10,7 @@ import time
 from paperwing import cloudrun as C
 from paperwing import fixes, ticket
 from paperwing.webapp import runs as R
-from tests.site_fixtures import KEY, bucket, studio  # noqa: F401  (pytest fixtures)
+from tests.site_fixtures import KEY, bucket, signed, studio  # noqa: F401  (pytest fixtures)
 from tests.test_cloudrun import CFG as RUN_CFG, FakeRun, Token
 
 SA = "paperwing-store@proj.iam.gserviceaccount.com"  # tests/site_fixtures.py's storage account
@@ -39,11 +39,14 @@ def draft_change(h, change) -> dict:
     return out
 
 
-def checkpoint(st, base, what, project, usd, by="local"):
+def checkpoint(st, base, what, project, usd, by="local", files=None):
+    """A run's checkpoint on version `base`: its spend.json goes on from that version's (as a run's does)."""
+    rec = st.record("films", KEY, base) or {}
+    calls = json.loads((rec.get("records") or {}).get("spend.json") or "{}").get("calls") or []
     st.put_working(st.checkpoint_object("films", KEY), {
         "format": 1, "kind": "checkpoint", "state": "open", "area": "films", "film": KEY, "base": base,
-        "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "what": what, "by": by,
-        "records": {"project.json": json.dumps(project), "spend.json": json.dumps({"calls": [{"usd": usd}]})}})
+        "saved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "what": what, "by": by, "files": files or {},
+        "records": {"project.json": json.dumps(project), "spend.json": json.dumps({"calls": [*calls, {"usd": usd}]})}})
 
 
 # ---------------------------------------------------------------------------------------------- Auto Produce
@@ -160,12 +163,20 @@ def test_progress_comes_from_the_runs_checkpoint_and_its_log(studio, bucket, mon
     st = js("GET", f"/api/ui/run?key={KEY}")[1]
     assert st["active"] and st["run"]["execution"] == "r-going" and "progress" not in st
     assert st["log"] == ["starting", "beat 1: keyframe", "beat 1: clip"]
-    checkpoint(bucket["st"], 1, "1 clip", {"title": "Fake Story", "scenes": [{"videoClipUrl": "media/c.mp4"}]}, 0.73,
-               by="Cloud Run execution r-going")
+    v1 = bucket["st"].record("films", KEY)
+    kf = v1["files"]["media/kf-1.jpg"]
+    checkpoint(bucket["st"], 1, "1 clip", {"title": "Fake Story", "scenes": [
+        {"keyframeImage": "media/kf-1.jpg", "videoClipUrl": "media/c.mp4"}]}, 0.73,
+        by="Cloud Run execution r-going", files={"media/kf-1.jpg": kf})
     h["app"]._cloud_runs = None
     st = js("GET", f"/api/ui/run?key={KEY}")[1]
-    assert st["progress"]["what"] == "1 clip" and st["progress"]["spentUsd"] == 0.73
-    assert st["progress"]["project"]["scenes"][0]["videoClipUrl"] == "media/c.mp4"
+    # what this run spent (the film had spent $3.25 before it), not the film's total, beside the run's budget
+    assert st["progress"]["what"] == "1 clip" and st["progress"]["base"] == 1
+    assert st["progress"]["spentUsd"] == 0.73 and st["progress"]["filmSpentUsd"] == 3.98
+    # the film as the run has it, with links, so every screen can show it: a file the run has uploaded is a link,
+    # one it has not uploaded yet is null, as one not made
+    scene = st["progress"]["project"]["scenes"][0]
+    assert signed(scene["keyframeImage"], kf["object"]) and scene["videoClipUrl"] is None
 
     # the view password follows progress but stops nothing
     hv, _ = site(studio, STUDIO_VIEW_PASSWORD="view-pass")

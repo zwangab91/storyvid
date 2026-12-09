@@ -71,6 +71,15 @@ def _money(v, what: str, top: float) -> float:
     return round(float(v), 2)
 
 
+
+def _spent(rec: dict | None) -> float:
+    """What a version's (or a checkpoint's) spend.json adds up to: the sum of its calls."""
+    try:
+        spend = json.loads(((rec or {}).get("records") or {}).get("spend.json") or "{}")
+        return sum(float(c.get("usd") or 0) for c in spend.get("calls") or [])
+    except (ValueError, TypeError, AttributeError):
+        return 0.0
+
 class Runs:
     def __init__(self, ui: PaperwingUI):
         self.ui = ui
@@ -177,15 +186,26 @@ class Runs:
         if run and out["active"]:
             cp, _ = app.st.working(app.st.checkpoint_object(f.area, f.film))
             if cp and cp.get("state") == "open":
-                try:
-                    project = json.loads((cp.get("records") or {}).get("project.json") or "null")
-                except ValueError:
-                    project = None
-                spend = json.loads((cp.get("records") or {}).get("spend.json") or "{}") if cp.get("records") else {}
-                out["progress"] = {"saved": cp.get("saved"), "what": cp.get("what"), "project": project,
-                                   "spentUsd": round(sum(float(c.get("usd") or 0) for c in spend.get("calls", [])), 2)}
+                out["progress"] = self._progress(f, cp)
             out["log"] = self._log(run["execution"])
         return out
+
+    def _progress(self, f: BucketFolder, cp: dict) -> dict:
+        """What the run has made so far, from its checkpoint: the film as the run has it, with links to the files it
+        has uploaded (a file not uploaded yet is null, as one not made), so the page can show it on every screen while
+        the run goes; what this run has spent (spend.json goes on from the version the run started from, so the film's
+        total less that version's) and the film's total."""
+        app = self.app
+        base = cp.get("base") or 0
+        cf = BucketFolder(app.st, f.area, f.film, {**cp, "version": base}, app.pilot_url)
+        try:
+            project = self.ui.links(cf, cf.load())
+        except (FileNotFoundError, ValueError, TypeError, AttributeError):
+            project = None
+        start = f.rec if base == f.version else (app.st.record(f.area, f.film, base) if base else None)
+        total = _spent(cp)
+        return {"saved": cp.get("saved"), "what": cp.get("what"), "base": base, "project": project,
+                "spentUsd": round(max(0.0, total - _spent(start)), 2), "filmSpentUsd": round(total, 2)}
 
     def _log(self, execution: str) -> list[str]:
         got = _logs.get(execution)

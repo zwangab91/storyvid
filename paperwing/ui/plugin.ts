@@ -133,7 +133,7 @@ const PATCHES: Record<string, Patch[]> = {
         "import { freshLinks, relink, useFreshStories } from '../../overrides/pilotStories';\n" +
         "import { VersionBanner, VersionsPage, loadVersion, setHashKey, useStoryvidNav } from '../../overrides/VersionsPage';\n" +
         "import { cloudHasUnsyncedEdits, cloudRailState, setBrowseStory } from '../../overrides/cloudArchive';\n" +
-        "import { attachCloudRun, cloudFollowing, stopCloudRun } from '../../overrides/cloudAutoProduce';\n" +
+        "import { attachCloudRun, cloudFollowing, setProjectReplacer, stopCloudRun } from '../../overrides/cloudAutoProduce';\n" +
         "import { setActiveStory } from '../../overrides/cloudService';\n" +
         "import { FixBudgetBar } from '../../overrides/CloudRuns';\n" +
         'import {\n  adoptProject,\n  blockReadOnlyEdit,\n  discardDraft,\n  getSaveState,\n  hasUnsavedWork,\n  isQuiet,\n' +
@@ -189,6 +189,11 @@ const PATCHES: Record<string, Patch[]> = {
   const replaceProject = (loaded: StoryProject) => {
     setProjects((prev) => prev.map((p) => (p.id === loaded.id ? loaded : p)));
   };
+  // A run's progress, then the version it saved, take a story's place on screen (overrides/cloudAutoProduce.ts).
+  useEffect(() => {
+    setProjectReplacer((id, fn) => setProjects((prev) => prev.map((p) => (p.id === id ? fn(p) : p))));
+    return () => setProjectReplacer(null);
+  }, []);
   // A story's first change makes it a film (projectStorage.ts): from then on the screens show it as that film.
   useEffect(
     () =>

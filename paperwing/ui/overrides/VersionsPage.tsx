@@ -998,14 +998,15 @@ function Banner({ project, onReplace, onShowVersions }: BannerProps) {
   const [signing, setSigning] = useState(false);
   if (!s) return null;
 
-  const experiment = Boolean(s.key?.startsWith('exp~'));
-  const conflict = live?.status === 'conflict';
-  const notSaved = !conflict && live?.status === 'error';
-  const stale = !experiment && Boolean(live?.draft ?? s.draft) && Boolean(live?.stale ?? s.stale);
-  const older = !experiment && !s.draft && s.version < s.latest;
-  const drafted = !experiment && !older && Boolean(s.hasDraft); // the latest saved version, while a draft exists
-  const viewer = !experiment && !older && !drafted && s.readOnly;
-  if (!experiment && !older && !drafted && !viewer && !conflict && !stale && !notSaved) return null;
+  const running = Boolean(s.running); // a run's progress (cloudAutoProduce.ts showProgress)
+  const experiment = !running && Boolean(s.key?.startsWith('exp~'));
+  const conflict = !running && live?.status === 'conflict';
+  const notSaved = !running && !conflict && live?.status === 'error';
+  const stale = !running && !experiment && Boolean(live?.draft ?? s.draft) && Boolean(live?.stale ?? s.stale);
+  const older = !running && !experiment && !s.draft && s.version < s.latest;
+  const drafted = !running && !experiment && !older && Boolean(s.hasDraft); // the latest saved version, while a draft exists
+  const viewer = !running && !experiment && !older && !drafted && s.readOnly;
+  if (!running && !experiment && !older && !drafted && !viewer && !conflict && !stale && !notSaved) return null;
 
   const run = async (what: string, fn: () => Promise<void>) => {
     setBusy(what);
@@ -1066,7 +1067,12 @@ function Banner({ project, onReplace, onShowVersions }: BannerProps) {
 
   let title: string;
   let text: string;
-  if (conflict) {
+  if (running) {
+    title = 'Auto Produce is making this film on Cloud Run';
+    text =
+      'What is on screen is the film as the run has it so far, read-only: changes and Generate wait until it ends. ' +
+      'When it ends, the version it saves opens here. Auto Produce shows its progress and can stop it.';
+  } else if (conflict) {
     title = 'This film changed in another window';
     text = `${live?.error || ''} Your last change here was not kept. Reload to see the film as it is now.`;
   } else if (notSaved) {
@@ -1182,7 +1188,9 @@ function RefusedNote({ project }: { project: StoryProject }) {
     return () => window.clearTimeout(t);
   }, [at]);
   if (!shown || !s) return null;
-  const why = s.key?.startsWith('exp~')
+  const why = s.running
+    ? 'Auto Produce is making this film on Cloud Run. Change it when the run ends, or stop the run.'
+    : s.key?.startsWith('exp~')
     ? 'an experiment is read-only here. Promote it on the versions page to change the film.'
     : !s.draft && s.version < s.latest
       ? `version ${s.version} is read-only. Continue from this version (above) to change it.`

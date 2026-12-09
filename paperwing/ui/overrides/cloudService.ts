@@ -8,7 +8,7 @@
 // apiClient.ts's postJson sends through pipelineFetch (plugin.ts); App.tsx tells this module which story is on screen.
 import { useSyncExternalStore } from 'react';
 import type { StoryProject } from '../upstream/src/types/studio';
-import { ensureFilm, isReadOnly } from './projectStorage';
+import { ensureFilm, isReadOnly, type StoryvidProject } from './projectStorage';
 
 // ---------------------------------------------------------------- the site's API
 export class StudioError extends Error {
@@ -130,6 +130,8 @@ export async function pipelineFetch(url: string, init: RequestInit): Promise<Res
   if (!url.startsWith('/api/pipeline/')) return fetch(url, init);
   const story = onScreen;
   if (!story) return refused(400, 'Open a story first.');
+  if ((story as StoryvidProject).storyvidStorage?.running)
+    return refused(409, 'Auto Produce is making this film on Cloud Run: generate when the run ends, or stop the run.');
   if (isReadOnly(story))
     return refused(
       403,
@@ -221,7 +223,9 @@ export interface RunStatus {
   latest: number;
   run: CloudRunView | null;
   active: boolean;
-  progress?: { saved?: string; what?: string; project?: StoryProject | null; spentUsd: number };
+  // what the run has made so far (its checkpoint): the film as the run has it, with links; what this run has spent
+  // (spentUsd) and the film's total since it was first made (filmSpentUsd)
+  progress?: { saved?: string; what?: string; base?: number; project?: StoryProject | null; spentUsd: number; filmSpentUsd?: number };
   log?: string[];
 }
 

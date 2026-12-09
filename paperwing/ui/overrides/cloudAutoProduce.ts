@@ -3,8 +3,10 @@
 // server. Here it is a run of the film on Cloud Run (paperwing/job.py: the same pipeline as python -m paperwing make),
 // which spends at most the budget given in RunDialog and saves the film's next version at its end. The page follows
 // it: each step's progress from the run's checkpoint in the bucket (the film as the run has it so far), the log's last
-// line, and at the end the new version is opened. Leaving the page leaves the run going; opening the film again
-// follows it again (App.tsx, attachCloudRun). The Screening Room's .mp4 render is a run too (renderOnCloudRun).
+// line, and at the end the new version is opened. While it goes, every screen (the rail, the storyboard, the cast,
+// keyframes, clips) shows the film as the run has it so far, read-only, as Paperwing's own Auto Produce fills them in
+// as it works (showProgress). Leaving the page leaves the run going; opening the film again follows it again (App.tsx,
+// attachCloudRun). The Screening Room's .mp4 render is a run too (renderOnCloudRun).
 import { useSyncExternalStore } from 'react';
 import {
   buildIdleStepsForProject,
@@ -25,13 +27,23 @@ import {
   type CloudRunView,
   type RunStatus,
 } from './cloudService';
-import { ensureFilm, getSaveState, isReadOnly, saveVersion, type StoryvidProject } from './projectStorage';
+import { adoptProject, ensureFilm, getSaveState, isReadOnly, saveVersion, type StoryvidProject } from './projectStorage';
 import { askAutoProduce, askRender, askStop, tell } from './RunDialog';
 import { loadVersion } from './VersionsPage';
 
 export * from '../upstream/src/utils/autoPipelineRunner';
 
 const POLL_MS = 5000;
+
+// ---------------------------------------------------------------- the screens' stories (App.tsx)
+type Replace = (id: string, fn: (cur: StoryProject) => StoryProject) => void;
+let replaceOnScreen: Replace | null = null;
+
+/** App.tsx: how a story on screen is replaced whole (setProjects, past the read-only guard: a run's progress is
+ *  read-only, and each new checkpoint, then the version the run saved, takes its place). */
+export function setProjectReplacer(fn: Replace | null) {
+  replaceOnScreen = fn;
+}
 
 // ---------------------------------------------------------------- the runs this page follows
 export interface Followed {
@@ -45,6 +57,8 @@ export interface Followed {
   done?: boolean;
   version?: number; // the version it saved
   wake?: () => void;
+  home?: StoryvidProject; // the film as it was on screen before the run's progress took its place
+  shown?: boolean; // the run's progress has been on screen
 }
 
 const followed = new Map<string, Followed>(); // project id ->
@@ -130,11 +144,50 @@ function stepsOf(p: StoryProject | null | undefined, fallback: StoryProject): Au
   }));
 }
 
+/** The film as this run has it, from its checkpoint: null while the checkpoint is still the film the run started
+ *  from, i.e. a Rebuild From Scratch whose new storyboard has not landed (the run records when it did: autoProduce's
+ *  storyboardAt; Google's clock and the job's may be a little apart). */
+function madeByThisRun(f: Followed, mode: AutoPipelineMode): StoryProject | null {
+  const p = f.status?.progress?.project;
+  if (!p || !Array.isArray(p.scenes)) return null;
+  if ((f.run.mode ?? mode) !== 'fresh-rebuild') return p;
+  const at = (p as StoryProject & { autoProduce?: { storyboardAt?: number } }).autoProduce?.storyboardAt;
+  const t0 = (f.run.created ?? f.run.started ?? 0) * 1000;
+  return typeof at === 'number' && at >= t0 - 120_000 ? p : null;
+}
+
+/** Every screen shows the film as the run has it so far, read-only (a visit: projectStorage.ts isVisit, and the
+ *  banner says why), as Paperwing's Auto Produce fills the screens in as it works; before the run has made anything,
+ *  the film as it was, read-only. Each new checkpoint takes the place of the last. */
+function showProgress(f: Followed, mode: AutoPipelineMode, project: StoryProject) {
+  if (!replaceOnScreen || f.kind !== 'produce' || f.run.status === 'completed') return;
+  const mine = madeByThisRun(f, mode);
+  const marker = mine ? `run:${f.run.execution}:${f.status?.progress?.saved ?? ''}` : `run:${f.run.execution}:film`;
+  replaceOnScreen(f.projectId, (cur) => {
+    const s = (cur as StoryvidProject).storyvidStorage;
+    if (s?.running && s.runShown === marker) return cur;
+    if (!s?.running) f.home = cur as StoryvidProject;
+    const home = f.home ?? (project as StoryvidProject);
+    const hs = home.storyvidStorage;
+    if (!hs) return cur;
+    const next = {
+      ...(mine ?? home),
+      id: cur.id,
+      storyvidFolder: home.storyvidFolder,
+      archiveRef: home.archiveRef,
+      storyvidStorage: { ...hs, readOnly: true, canSave: false, draft: false, hasDraft: false, running: true, runShown: marker },
+    } as StoryvidProject;
+    adoptProject(next);
+    f.shown = true;
+    return next;
+  });
+}
+
 /** The steps as the run has them so far: done by what its checkpoint holds, the first one not done running, with how
  *  much the run has spent and its log's last line. */
 function progressState(f: Followed, mode: AutoPipelineMode, project: StoryProject): AutoPipelineRunState {
   const st = f.status;
-  const checkpoint = st?.progress?.project ?? null;
+  const checkpoint = madeByThisRun(f, mode);
   const steps = stepsOf(checkpoint ?? (mode === 'fresh-rebuild' ? null : project), project);
   const spent = st?.progress ? `${money(st.progress.spentUsd)}${f.run.budget ? ` of ${money(f.run.budget)}` : ''} spent` : '';
   const line = (st?.log ?? []).filter((l) => l.trim()).at(-1);
@@ -183,6 +236,7 @@ async function follow(f: Followed, o: FollowOptions): Promise<AutoPipelineRunSta
       }
       emit();
       if (f.run.status === 'completed') break;
+      showProgress(f, o.mode, o.project);
       if (o.onProgress) o.onProgress(progressState(f, o.mode, o.project));
     } catch (e) {
       if (o.signal.aborted) break;
@@ -195,6 +249,7 @@ async function follow(f: Followed, o: FollowOptions): Promise<AutoPipelineRunSta
   if (o.signal.aborted && f.run.status !== 'completed') {
     f.done = true;
     followed.delete(f.projectId);
+    if (f.shown) void putBack(f, o);
     emit();
     return null;
   }
@@ -202,14 +257,18 @@ async function follow(f: Followed, o: FollowOptions): Promise<AutoPipelineRunSta
   const conclusion = f.run.conclusion;
   const latest = f.status?.latest ?? f.fromVersion;
   let project = o.project;
-  if (latest > f.fromVersion) {
+  if (latest > f.fromVersion || f.shown) {
+    // the version the run saved; or, after a run that saved none, the film as it is (its progress was on screen)
     try {
       const loaded = await loadVersion(f.key, null, f.projectId);
-      o.updateProject(() => loaded);
+      put(f, o, loaded);
       project = loaded;
-      f.version = latest;
+      if (latest > f.fromVersion) f.version = latest;
     } catch (e) {
-      f.error = `The run saved version ${latest}, but it could not be opened here (${message(e)}): reload the page.`;
+      f.error =
+        latest > f.fromVersion
+          ? `The run saved version ${latest}, but it could not be opened here (${message(e)}): reload the page.`
+          : `The film could not be opened again here (${message(e)}): reload the page.`;
     }
   }
   f.done = true;
@@ -236,6 +295,25 @@ async function follow(f: Followed, o: FollowOptions): Promise<AutoPipelineRunSta
   }
   o.onProgress(state);
   return state;
+}
+
+/** Put a loaded version on screen in place of the run's progress (read-only, so past the guard), or as an update. */
+function put(f: Followed, o: FollowOptions, loaded: StoryProject) {
+  if (replaceOnScreen && f.shown) replaceOnScreen(f.projectId, () => loaded);
+  else o.updateProject(() => loaded);
+}
+
+/** No longer following (the page left the film): the film as it is goes back on screen. */
+async function putBack(f: Followed, o: FollowOptions) {
+  try {
+    put(f, o, await loadVersion(f.key, null, f.projectId));
+  } catch {
+    if (f.home) {
+      const home = f.home;
+      adoptProject(home);
+      put(f, o, home);
+    }
+  }
 }
 
 // ---------------------------------------------------------------- Auto Produce

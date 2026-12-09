@@ -716,9 +716,18 @@ and the pages refuse before asking). A film locked as Golden Master starts nothi
      drawn from that checkpoint (`buildIdleStepsForProject`: a step is done when the checkpoint has it), the first
      step not done says what is being made, what has been spent of the budget and the last log line, and the
      Auto Produce stage shows the run's card (`overrides/CloudRuns.tsx`: status, clock, spend, budget, review, the
-     Cloud Console link, the last six log lines). At the end the new version is opened in place of the screen's copy.
-     Leaving the page leaves the run going; opening the film again follows it again (`attachCloudRun`, patched into
-     App.tsx). Paperwing's Stop asks first, then `POST /api/ui/run/cancel` stops the execution: what it made is in
+     Cloud Console link, the last six log lines). The spend shown is this run's (`progress.spentUsd`: the checkpoint's
+     `spend.json` less the version it started from, so it is measured against this run's budget); the film's total
+     is `progress.filmSpentUsd` (`webapp/runs.py`, `_progress`). The checkpoint's film comes with signed links to its
+     files (`PaperwingUI.links` over a `BucketFolder` of the checkpoint), and every screen shows it while the run
+     goes, as Paperwing's own Auto Produce fills the rail, the storyboard, the cast, keyframes and clips as it works
+     (`cloudAutoProduce.ts` `showProgress`, through the replacer `App.tsx` registers with `setProjectReplacer`): a
+     read-only visit (`storyvidStorage.running`; `projectStorage.ts` `isVisit`), whose banner says Auto Produce is
+     making the film, and whose changes and Generate presses are refused with that reason. A Rebuild From Scratch
+     shows the film as it was until its new storyboard lands (the run records it: `project.json`'s
+     `autoProduce.storyboardAt`). At the end the version the run saved is opened in place of the screen's copy (after
+     a run that saved none, the film as it is). Leaving the page leaves the run going, and the film as it is goes back
+     on screen; opening the film again follows it again (`attachCloudRun`, patched into App.tsx). Paperwing's Stop asks first, then `POST /api/ui/run/cancel` stops the execution: what it made is in
      the bucket (its checkpoint, which the next run carries on from without paying again), and no version is made.
 - **The .mp4 render** (the Screening Room's Render Film with `.mp4` chosen; `renderOnCloudRun`). Paperwing transcodes
   its browser recording on its server; here the job renders the film from its clips, voice and music (`EXPORT_ONLY`:
