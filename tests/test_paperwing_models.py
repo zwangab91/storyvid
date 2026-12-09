@@ -410,3 +410,102 @@ def test_every_fal_image_model_is_asked_as_its_schema_says():
         assert M.image_model_from({"image_model": f"fal:{name}"}) == f"fal:{name}"
     with pytest.raises(M.ManifestError):
         M.image_model_from({"image_model": "flux-3.1"})  # a fal model is named with fal:
+
+
+# --------------------------------------------------------------------------- heroic, native and takes (deviations)
+
+MOTION = "Start: Kuafu kneels above the river. Middle: He drinks it dry. End: He rises, clutching his chest."
+
+
+def test_heroic_adds_one_paragraph_to_paperwings_clip_text_and_its_compact_form():
+    refs = [{"name": "Kuafu", "description": "a giant"}]
+    plain = P.clip_prompt(MOTION, 9, "v", "narr", "trans", "zh", refs, ["Kuafu"])
+    big = P.clip_prompt(MOTION, 9, "v", "narr", "trans", "zh", refs, ["Kuafu"], heroic=True)
+    assert P.HEROIC_RULE not in plain and big.replace("\n" + P.HEROIC_RULE, "") == plain
+    assert P.clip_prompt(MOTION, 9, "v", "narr", "trans", "zh", refs, ["Kuafu"], heroic=False) == plain
+    small = F.compact_clip_prompt(2500, MOTION, 9, "v", "narr " * 300, None, "en", refs, ["Kuafu"])
+    loud = F.compact_clip_prompt(2500, MOTION, 9, "v", "narr " * 300, None, "en", refs, ["Kuafu"], heroic=True)
+    assert "Play it BIG" in loud and "Play it BIG" not in small and len(loud) <= 2500
+
+
+def test_native_writes_the_beat_as_a_timed_shot_for_models_like_seedance(tmp_path):
+    refs = [{"name": "Kuafu", "description": "A towering giant."}]
+    t = F.native_clip_prompt(MOTION, 12, "v", "他喝干了河", "He drank the river dry.", "zh", refs)
+    lines = t.split("\n")
+    assert lines[0].startswith("Use the first frame as the exact opening frame of one continuous 12-second shot")
+    assert ["Timeline:", "0-3 seconds: Kuafu kneels above the river.", "3-9 seconds: He drinks it dry.",
+            "9-12 seconds: He rises, clutching his chest."] == lines[lines.index("Timeline:"):lines.index("Timeline:") + 4]
+    assert "Camera: static, locked-off shot" in t and "Kuafu: A towering giant." in lines
+    assert 'Story moment, told only in pictures: "He drank the river dry."' in lines  # a Chinese film: the English
+    assert "IMAGE ROLES" not in t and "References:" not in t and lines[-1].startswith("No cuts, no zoom")
+    assert "Performance:" not in t and not t.endswith("frozen acting.")
+    big = F.native_clip_prompt(MOTION, 12, "v", "n", None, "en", refs, ["Kuafu"], settle=True, heroic=True)
+    assert "Kuafu moves with the scale and power of their legend" in big and big.endswith("No small, timid or frozen acting.")
+    assert "8-12 seconds: He rises, clutching his chest. Then hold that final pose alive" in big
+    assert "References: Image 2 is Kuafu's model sheet" in big
+    pan = F.native_clip_prompt("The camera pans as Kuafu runs.", 8, "v", "n", None, "en", [])
+    assert "Action: The camera pans as Kuafu runs." in pan and "Camera: follow" in pan and "no zoom" not in pan
+    # sent as it is to the model, and recorded as native
+    led = Ledger(str(tmp_path / "spend.json"), budget_usd=20)
+    fake = FakeFal()
+    f = FalClient(key="fal-test", session=fake, log=quiet, sleep=lambda s: None)
+    kf = "data:image/png;base64," + base64.b64encode(png(1)).decode()
+    F.generate_scene_video(led, f, "seedance-2.5", kf, MOTION, 10, {}, visual_prompt="v", narration_text="n",
+                           character_references=refs, native=True, heroic=True)
+    (_, url, args, _), = fake.submits()
+    assert url.endswith(F.MODELS["seedance-2.5"]["endpoint"])
+    assert args["prompt"] == F.native_clip_prompt(MOTION, 10, "v", "n", None, "en", refs, [], heroic=True)
+    rec = json.load(open(tmp_path / "spend.json", encoding="utf-8"))["calls"][0]
+    assert rec["prompt"] == "native"
+
+
+def test_native_needs_a_clip_model_and_the_workflow_takes_the_new_words(tmp_path, gem, monkeypatch):
+    with pytest.raises(M.ManifestError, match='"native" asks for a clip_model'):
+        M.run(manifest(tmp_path, clips=["native"]), str(tmp_path / "out"), log=quiet)
+    monkeypatch.setenv("PAPERWING_CLIPS", "native")
+    with pytest.raises(M.ManifestError, match='"native" asks for a clip_model'):
+        M.run(manifest(tmp_path), str(tmp_path / "out"), log=quiet)
+    for bad in (0, 5, "2", True):
+        with pytest.raises(M.ManifestError, match='"takes" must be'):
+            M.load(manifest(tmp_path, takes=bad))
+    assert not gem.calls
+    env = {"MANIFEST": "paperwing/runs/a.json", "AREA": "experiments", "EXPERIMENT": "x"}
+    assert C.check_inputs({**env, "PAPERWING_CLIPS": "native heroic"})["PAPERWING_CLIPS"] == "heroic native"
+    assert C.CLIP_WORDS == M.CLIP_WORDS
+
+
+def test_takes_make_each_clip_more_than_once_and_the_judge_picks_one(tmp_path, gem, monkeypatch):
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path), out, log=quiet)
+    assert not any("videoTakes" in s for s in project(out)["scenes"])  # Paperwing's one clip a beat
+    monkeypatch.setenv("PAPERWING_RETAKE", "2")
+    one = M.run(manifest(tmp_path, "pw_one", clips=["heroic"]), out, dry_run=True, log=quiet)["estimated_usd"]
+    mf = manifest(tmp_path, "pw_takes", clips=["heroic"], takes=2)
+    two = M.run(mf, out, dry_run=True, log=quiet)["estimated_usd"]
+    beat = next(s for s in project(out)["scenes"] if s["index"] == 2)
+    secs = compute_target_video_duration_sec(beat, "auto", project(out)["language"])
+    assert two - one == pytest.approx(secs * M.CLIP_USD_PER_SEC + 2 * M.REVIEW_CLIP_USD, abs=0.011)
+    judged = []
+
+    def judge(body):  # the first take plays the beat small, the second big
+        judged.append(body)
+        if len(judged) == 1:
+            return {"opensOnKeyframe": True, "props": "", "motion": 2, "acting": 2, "summary": "stiff",
+                    "issues": [{"t": 0.5, "kind": "motion", "severity": "major", "what": "he barely moves"}]}
+        return {"opensOnKeyframe": True, "props": "", "motion": 4, "acting": 4, "summary": "mighty", "issues": []}
+    gem.judge_clip = judge
+    n = len(gem.calls)
+    M.run(mf, out, log=quiet)
+    clips = [c[2] for c in clip_calls(gem.calls[n:])]
+    assert len(clips) == 2 and all("HEROIC PERFORMANCE (CRITICAL)" in str(b) for b in clips)
+    assert len(judged) == 2, [t.get("judgeError") for t in project(out)["scenes"][1].get("videoTakes") or []]
+    beat = next(s for s in project(out)["scenes"] if s["index"] == 2)
+    assert beat["videoClipUrl"] == f"media/video-{beat['id']}-take2.mp4" and beat["videoStatus"] == "ready"
+    takes = beat["videoTakes"]
+    assert [t["chosen"] for t in takes] == [False, True] and [t["acting"] for t in takes] == [2, 4]
+    assert takes[0]["majors"] > takes[1]["majors"] and all(os.path.isfile(os.path.join(out, t["clip"])) for t in takes)
+    spend = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))
+    assert sum(1 for c in spend["calls"] if c.get("purpose") == "review clip 2") >= 2
+    # a run of one clip a beat leaves no stale takes behind
+    M.run(manifest(tmp_path, "pw_one2"), out, log=quiet)
+    assert "videoTakes" not in next(s for s in project(out)["scenes"] if s["index"] == 2)

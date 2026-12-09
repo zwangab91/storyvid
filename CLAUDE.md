@@ -57,7 +57,10 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<id> -f retake=8 -f dry_run=false   # make beat 8's clip again (drifted off-model), one paid clip
                                                  #   add -f clips="no-sheets settle" to ask without the sheets and
-                                                 #   to settle (a deviation; ARCHITECTURE.md, Deviations)
+                                                 #   to settle, "heroic" for the action played big, "native" (with
+                                                 #   a clip_model) for that model's own kind of prompt; a manifest's
+                                                 #   "takes": 2 makes two of each clip and the judge keeps the better
+                                                 #   (deviations; ARCHITECTURE.md, Deviations)
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_rebuild_story_beats.json \
   -f area=experiments -f experiment=<name>-story-beats -f from=films/pw_<name> -f dry_run=false
                                                  # Rebuild From Scratch of the film's current story text with as

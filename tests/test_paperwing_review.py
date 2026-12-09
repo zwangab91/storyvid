@@ -132,6 +132,30 @@ def test_a_clip_shorter_than_its_beat_is_reported_as_held(tmp_path):
     assert held and held[0]["severity"] == "minor" and b["verdict"] == "ok"
 
 
+def test_a_clip_that_freezes_is_found_and_how_long_decides_how_bad(tmp_path):
+    frozen = shot(24) + [scene_picture(24)] * 60 + shot(12, start=25)  # stands still from 1 s to 3.5 s
+    brief = shot(24) + [scene_picture(24)] * 30 + shot(42, start=25)  # still for 1.25 s
+    folder = film(tmp_path, {1: shot(96), 2: frozen, 3: brief}, narration_sec=4.0)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    checks = {s["index"]: R.free_checks(p, s, folder) for s in p["scenes"]}
+
+    assert checks[1]["still"]["sec"] < R.STILL_MINOR_SEC and checks[1]["still"]["movement"] > R.STILL_LEVEL
+    assert checks[2]["still"]["sec"] == pytest.approx(2.5, abs=0.3)
+    assert checks[2]["still"]["t"] == pytest.approx(1, abs=0.3)
+    assert R.STILL_MINOR_SEC <= checks[3]["still"]["sec"] < R.STILL_MAJOR_SEC
+    sev = {i: [(f["kind"], f["severity"]) for f in R.free_findings(c) if f["kind"] == "motion"]
+           for i, c in checks.items()}
+    assert sev == {1: [], 2: [("motion", "major")], 3: [("motion", "minor")]}
+    (f,) = [x for x in R.free_findings(checks[2]) if x["kind"] == "motion"]
+    assert f["what"].startswith("nothing moves for ") and "a frozen picture" in f["what"]
+    # a still stretch only counts in what the film shows: past it, the clip may stand still
+    late = shot(96) + [scene_picture(96)] * 72  # still from 4 s; the film shows about 3.4 s of it
+    assert R.still_stretch(np.array([0.0] * 10 + [5.0] * 50), 24, 2.0)["sec"] < R.STILL_MINOR_SEC
+    folder2 = film(tmp_path / "b", {1: late}, narration_sec=1.0)
+    p2 = json.load(open(os.path.join(folder2, "project.json"), encoding="utf-8"))
+    assert R.free_checks(p2, p2["scenes"][0], folder2)["still"]["sec"] < R.STILL_MINOR_SEC
+
+
 def test_strips_show_each_major_problem_the_film_shows_frame_by_frame(tmp_path):
     clip = shot(72)
     clip[30] = sheet_picture()  # 1.25 s in: a major problem the film shows
@@ -176,7 +200,7 @@ def test_the_judge_sees_the_clip_its_keyframe_and_sheets_and_its_findings_decide
         if "Kuafu runs" not in last:
             raise AssertionError("no prompts in the request")
         return {"opensOnKeyframe": True, "props": "staff: right hand 0-1.2 s, left hand 1.3-3 s", "motion": 2,
-                "summary": "the staff changes hands",
+                "acting": 2, "summary": "the staff changes hands",
                 "issues": [{"t": 1.25, "kind": "prop", "severity": "major", "what": "the staff jumps to the left hand"},
                            {"t": 3.6, "kind": "anatomy", "severity": "major", "what": "a melting hand"},
                            {"t": 0.5, "kind": "bogus", "severity": "huge", "what": "x"}]}
@@ -200,6 +224,8 @@ def test_the_judge_sees_the_clip_its_keyframe_and_sheets_and_its_findings_decide
 
     b = out["beats"][0]
     assert b["verdict"] == "retake" and b["judge"]["motion"] == 2 and "right hand" in b["judge"]["props"]
+    assert b["judge"]["acting"] == 2 and "barely moves for more than a second" in parts[-1]["text"]
+    assert "acting" in cfg["responseSchema"]["required"]
     late = [f for f in b["findings"] if f["kind"] == "anatomy"]
     assert late and not late[0]["shown"] and vis < 3.6  # past what the film shows
     odd = [f for f in b["findings"] if f["what"] == "x"][0]

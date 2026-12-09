@@ -229,7 +229,7 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
 | correctness | the lowest of: pronunciation (narration judge), faithfulness to the source and the tale (story judge), picture matching the words (film judge); capped by garbled text in the picture (clip judge) |
 | coherence | film judge (continuity of props, setting and positions between beats, no action cut mid-motion, an ending); capped by a picture standing still ≥ 3 s (frame checks) |
 | style | film judge, against the intended look: a hand-painted tissue-paper collage picture book in the manner of Eric Carle, and the project's `styleProfile` |
-| engaging | film judge (hook in the first 15 s, pacing, variety, arc, payoff) |
+| engaging | film judge (hook in the first 15 s, pacing, variety, arc, payoff); capped by beats whose clip judge scored the acting 1 or 2 (the characters barely act) |
 | duration | the rendered film's length against `TARGET_MINUTES` (5-10): 5 inside, falling in proportion outside |
 | aesthetics | film judge (composition, colour, light); capped by broken anatomy in a clip |
 | music | film judge (fits each mood, changes smoothly, sits under the narration) |
@@ -242,7 +242,10 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   looks more like a tagged character's sheet than like the frame before it), a flash (the picture comes back within
   0.5 s; the way back is part of the same finding) or a hard cut; the *opening*, the correlation of the first frame's
   grey picture with the keyframe's (0.92–1.00 measured on clips that open on their keyframe, colour shifts included;
-  0.51 on one that opens on a bust; under 0.8 is a finding); and the *hold*, a clip shorter than the film shows it.
+  0.51 on one that opens on a bust; under 0.8 is a finding); the *still* stretch, the longest run of the part the
+  film shows whose movement (grey change a second, smoothed over 0.5 s) stays under 5 levels: from 1 s a minor
+  "motion" finding, from 2 s a major one (on Kuafu's clips, Omni's stillest half second moved 5.5; Kling's frozen beat
+  2 stood still 2.7 s); and the *hold*, a clip shorter than the film shows it.
   For the whole rendered film (`<slug>.mp4`, `film_checks`): its length; integrated loudness and true peak (EBU R128;
   outside -18 to -11 LUFS or a peak over -1 dBFS is a finding: YouTube plays films at -14); and silences ≥ 1.5 s,
   pictures standing still ≥ 1.5 s and black pictures inside the story (the title and end cards are still by design),
@@ -251,7 +254,10 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   (`videoMetadata.fps` 4) with its keyframe, the tagged characters' sheets (marked as references that must never
   appear) and descriptions, and the beat's prompts, for identity drift, extra or duplicated characters, the sheet in
   the picture, props that change hands without a handover (which of the character's own hands holds each prop, told
-  apart by asymmetric accessories), anatomy, cuts, motion against the motion prompt, garbled text, and the opening;
+  apart by asymmetric accessories), anatomy, cuts, motion against the motion prompt or a lifeless performance (a
+  character barely moving for over a second, or the beat's big action played small: a giant drinking a river dry
+  like a person sipping water), garbled text, and the opening, with an acting score (1 frozen, 5 bold full-body
+  acting);
   the narration, every beat's take, for the readings of the cast's Chinese names, the pronunciation guide's terms and
   every other name, place, classical or rare word and polyphonic character it finds (柘木 zhè mù, say, which no guide
   lists), pinyin with tones as heard and as it should be (third-tone sandhi counts as right), with a pronunciation
@@ -333,7 +339,7 @@ The differences are:
   clip stays in the version it was saved in. Refused before any call for beats that do not exist or have no keyframe,
   for a fresh rebuild (which makes every clip again anyway) and for stages without `videos`; a dry run prices the
   retakes. A run with it unset is Paperwing's.
-- `"clips"` (a manifest key, a list of `no-sheets` and `settle`; `PAPERWING_CLIPS`, the workflow's `clips` input,
+- `"clips"` (a manifest key, a list of `no-sheets`, `settle`, `heroic` and `native`; `PAPERWING_CLIPS`, the workflow's `clips` input,
   overrides it when set, and `--clips` on `python -m paperwing make` overrides both; unset by default): changes to
   the Omni clip request (`Studio.clips`, `pipeline.generate_scene_video`), for clips that drift into the character
   sheets. Paperwing sends each tagged character's reference sheet as Image 2+ (a head-on bust, a full-body pose and
@@ -345,9 +351,34 @@ The differences are:
   descriptions still go, as `ACTIVE CHARACTER MODEL SPECIFICATIONS`; the keyframe itself was drawn from the sheets).
   `settle` swaps the keep-moving paragraph for `pipeline.SETTLE_RULE`: finish the choreography by about two thirds of
   the clip, then hold the last pose with gentle motion; every subject once; no turning to the viewer unless asked.
+  `heroic` adds `pipeline.HEROIC_RULE` after the articulation paragraph: play the choreography big, as a myth (a clear
+  wind-up, full-body commitment and a weighty follow-through; mighty characters move with the power of their legend
+  and the world answers; never small, timid or frozen). Paperwing's Director writes each beat's motion as everyday
+  actions ("He lowers his head and drinks deeply"), and every model played Kuafu's drinking the Wei river as a man
+  sipping water (the owner's verdict on the Dec 9 clip bake-off). With a `clip_model` it goes into that model's text
+  too (the compact form says it shortly). `native` (only with a `clip_model`; refused without one) sends the model
+  `fal.native_clip_prompt` in place of Paperwing's Omni text: the same inputs written the way fal's and Runware's
+  Seedance 2.5 guides (Dec 2026) prompt such models: the first frame as the opening frame of one continuous shot in
+  the paper-collage style, the camera as one plain clause (static and locked-off unless the motion moves it), each
+  tagged character and description, the story line (a Chinese film's English translation), the choreography as a
+  timeline in seconds (Paperwing's Start / Middle / End at about 0-25 %, 25-75 % and 75-100 % of the clip; with
+  `settle` the end by two thirds and a held pose), the heroic line with `heroic`, a continuity line (the same face,
+  build, clothing and props, each on the same side), and the "No cuts, no zoom, ..." constraints last; the clip's spend
+  record says `native`.
   Clip length, keyframes and everything else are Paperwing's. Only clips the run makes change, so give `retake` to
   try them on clips already made. A run with it unset is Paperwing's, and the parity check still compares that
   request.
+- `"takes"` (a manifest key, a whole number from 1 to 4; unset: 1): how many clips a run makes of each beat it
+  animates (`Studio.takes`). With more than one, each take is saved as `media/video-<beat>-take<k>.mp4` and checked as
+  the automatic review checks a clip (`review.free_checks` and the clip judge, `review.judge_clip`, whose call the
+  ledger records as `review clip <n>`), and the best becomes the beat's clip: an ok verdict first, then the fewest
+  major problems in what the film shows, then the judge's acting score, then the measured movement (a take the judge
+  could not watch ranks last). The scene keeps every take in `videoTakes` (clip, verdict, majors, acting, movement,
+  summary, the shown findings, which was chosen), which a later one-clip run of that beat clears. A take that fails is
+  logged and the next is asked (each take is planned, not a retry); a budget or time stop keeps the best of the takes
+  already made. The estimate counts every take and its judging. Professional AI films are cut from several
+  generations per shot (about one in four kept); this lets a run pick between a few. A run with it unset is
+  Paperwing's.
 - `PAPERWING_REMAKE` (the workflow's `remake` input, `--remake` on `python -m paperwing.cloudrun start`; unset by
   default): kinds of asset the run makes again for the whole film, from `voices sheets keyframes clips music`
   (`archive.REMAKE`). `manifest.run` takes them out of the project before Auto Produce runs (`archive.drop_assets`,
@@ -993,7 +1024,7 @@ storyvid/
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |
-| `PAPERWING_CLIPS` | How a Paperwing manifest run asks for its clips: `no-sheets`, `settle` or both, overriding the manifest's `"clips"`; unset and no key: Paperwing's request |
+| `PAPERWING_CLIPS` | How a Paperwing manifest run asks for its clips: any of `no-sheets`, `settle`, `heroic` and `native` (with a `"clip_model"`), overriding the manifest's `"clips"`; unset and no key: Paperwing's request |
 | `PAPERWING_BEATS` | How many beats a Paperwing manifest run's new storyboard is asked for: `story` (as many as the story text needs) or 5–60, overriding the manifest's `"beats"`; unset and no key: Paperwing's 5 to 8 |
 | `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `PAPERWING_CLIPS`, `PAPERWING_REVIEW`, `PAPERWING_BEATS`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
 | `FILM`, `BUDGET_USD`, `MINUTES`, `MODE`, `PAPERWING_PARALLEL`, `EXPORT_ONLY` | The inputs of a run the site starts (Auto Produce, the .mp4 render): the film instead of a manifest |

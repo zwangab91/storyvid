@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import base64
 import os
+import re
 import time
 
 import requests
@@ -187,8 +188,11 @@ def request_for(name: str, frame_url: str, prompt: str, seconds: int, sheet_urls
 def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: str, motion_prompt: str, duration_sec,
                          style_profile: dict, visual_prompt: str | None = None, narration_text: str | None = None,
                          translation_text: str | None = None, language: str = "en",
-                         character_references: list[dict] | None = None, settle: bool = False) -> dict:
-    """pipeline.generate_scene_video's clip, made by `name` (MODELS) through fal; the same answer."""
+                         character_references: list[dict] | None = None, settle: bool = False,
+                         heroic: bool = False, native: bool = False) -> dict:
+    """pipeline.generate_scene_video's clip, made by `name` (MODELS) through fal; the same answer. `heroic` adds
+    pipeline.HEROIC_RULE (play the action big); `native` (a deviation, off by default) sends native_clip_prompt, the
+    same beat written the way video models like Seedance are prompted, instead of Paperwing's Omni text."""
     if name not in MODELS:
         raise FalError(f"not a fal clip model: {name} (models: {', '.join(MODELS)})")
     m = MODELS[name]
@@ -206,12 +210,18 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
                 sheet_files.append(got)
     label = (lambda n: f"@Element{n - 1}") if m.get("sheets") == "elements" else None
     rest = "the @Element sheets" if label else "Image 2+"
-    prompt = P.clip_prompt(motion_prompt, seconds, visual_prompt, narration_text, translation_text, language, active,
-                           sheets, settle, label=label, rest=rest)
-    full_chars = len(prompt)
-    if m.get("max_prompt") and full_chars > m["max_prompt"]:
-        prompt = compact_clip_prompt(m["max_prompt"], motion_prompt, seconds, visual_prompt, narration_text,
-                                     translation_text, language, active, sheets, settle, label=label, rest=rest)
+    if native:
+        prompt = native_clip_prompt(motion_prompt, seconds, visual_prompt, narration_text, translation_text, language,
+                                    active, sheets, settle, heroic, label=label)
+        full_chars = len(prompt)
+    else:
+        prompt = P.clip_prompt(motion_prompt, seconds, visual_prompt, narration_text, translation_text, language,
+                               active, sheets, settle, label=label, rest=rest, heroic=heroic)
+        full_chars = len(prompt)
+        if m.get("max_prompt") and full_chars > m["max_prompt"]:
+            prompt = compact_clip_prompt(m["max_prompt"], motion_prompt, seconds, visual_prompt, narration_text,
+                                         translation_text, language, active, sheets, settle, label=label, rest=rest,
+                                         heroic=heroic)
     usd = usd_for(name, seconds)
     ledger.check(usd, f"a {seconds}s {name} clip")
     try:
@@ -226,7 +236,7 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
                      {"usd": usd, "seconds": seconds, "endpoint": m["endpoint"], "request_id": sub.get("request_id"),
                       "price_source": f"fal list price ${m['usd_per_sec']}/s",
                       **({"prompt": f"compact: {len(prompt)} of Paperwing's {full_chars} characters"}
-                         if len(prompt) < full_chars else {})})
+                         if len(prompt) < full_chars else {"prompt": "native"} if native else {})})
     try:
         res = fal.wait(sub, f"the {seconds}s {name} clip")
         video = (res.get("video") or {}).get("url")
@@ -243,7 +253,7 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
 def compact_clip_prompt(limit: int, motion_prompt: str, dur: int, visual_prompt: str | None = None,
                         narration_text: str | None = None, translation_text: str | None = None, language: str = "en",
                         active: list[dict] | None = None, sheets: list[str] | None = None, settle: bool = False,
-                        label=None, rest: str = "Image 2+") -> str:
+                        label=None, rest: str = "Image 2+", heroic: bool = False) -> str:
     """Paperwing's clip text (pipeline.clip_prompt) in at most `limit` characters, for a model that takes no more: the
     same parts in the same order, the scene's own words (choreography, characters, story beat) whole and the fixed
     rules said shortly. If that is still too long, the character descriptions are cut to share what is left, then the
@@ -265,6 +275,9 @@ def compact_clip_prompt(limit: int, motion_prompt: str, dur: int, visual_prompt:
              f"Keep the paper subjects and scene genuinely moving for all {dur} seconds (jointed limbs, posture, "
              f"gestures, head turns, expressions, drifting paper layers) from Start -> Middle -> End. No mere pan or "
              f"zoom of a still, no freezing, no snapping back, no loop, no cut.")
+    if heroic:
+        alive += (" Play it BIG, as a myth: clear wind-ups, full-body commitment and weighty follow-through; mighty "
+                  "characters move with the power of their legend and the world visibly answers; never small or timid.")
     identity = ("Through every move and turn keep each subject's exact species, anatomy, proportions, face, colors, "
                 "markings, attire and props; never morph, never 3D CGI, never add text, captions or watermarks.")
 
@@ -289,6 +302,76 @@ def compact_clip_prompt(limit: int, motion_prompt: str, dur: int, visual_prompt:
         keep = max(0, len(context) - (len(text) - limit) - 1)
         text = build(descs, context[:keep].rstrip() + "…" if keep else "")
     return text[:limit]
+
+
+PHASES = re.compile(r"\b(Start|Middle|End)\s*:\s*", re.I)
+
+
+def phases(motion_prompt: str) -> list[str] | None:
+    """Paperwing's choreography "Start: ... Middle: ... End: ..." -> its three parts, or None if it is not in that
+    form."""
+    parts = PHASES.split(motion_prompt or "")
+    got = {parts[i].lower(): parts[i + 1].strip() for i in range(1, len(parts) - 1, 2)}
+    return [got[k] for k in ("start", "middle", "end")] if all(got.get(k) for k in ("start", "middle", "end")) else None
+
+
+def native_clip_prompt(motion_prompt: str, dur: int, visual_prompt: str | None = None,
+                       narration_text: str | None = None, translation_text: str | None = None, language: str = "en",
+                       active: list[dict] | None = None, sheets: list[str] | None = None, settle: bool = False,
+                       heroic: bool = False, label=None) -> str:
+    """The beat's clip asked for in the way image-to-video models such as Seedance 2.5 are prompted (fal's and
+    Runware's Seedance 2.5 guides, Dec 2026), not in Paperwing's Omni text: what to make first, the camera as a plain
+    clause (a locked-off shot unless the choreography moves it), the characters, the story moment, the choreography
+    as a timeline in seconds ("0-2 seconds: ...", from Paperwing's Start / Middle / End), what stays the same, and
+    the "No ..." constraints at the end. The same inputs as Paperwing's text: the motion and visual prompts, the
+    narration (its translation for a Chinese film), the tagged characters' descriptions, and the sheets' names when
+    the model takes them (`label`, as fal.MODELS' "sheets")."""
+    narr, trans = (narration_text or "").strip(), (translation_text or "").strip()
+    context = (trans or narr) if language == "zh" else (narr or trans)
+    active = active or []
+    names = [r["name"] for r in active]
+    who = ", ".join(names) if names else "the characters"
+    moves_camera = "camera" in (motion_prompt or "").lower()
+    lines = [f"Use the first frame as the exact opening frame of one continuous {dur}-second shot and animate "
+             f"forward from it: a hand-painted acrylic tissue-paper collage in flat 2D cut-paper animation, every "
+             f"shape staying flat paper with crisp scissor-cut edges."]
+    lines.append("Camera: follow the camera move the timeline names; otherwise hold the first frame's framing."
+                 if moves_camera else
+                 f"Camera: static, locked-off shot holding the first frame's framing. The camera does not move at all; "
+                 f"all motion is {who} and the paper scenery. Keep {who} fully in frame.")
+    if sheets:
+        tag = label or (lambda n: f"Image {n}")
+        lines.append("References: " + "; ".join(f"{tag(n)} is {name}'s model sheet, for identity only (never shown)"
+                                                for n, name in enumerate(sheets, 2)) + ".")
+    if active:
+        lines += [f"{r['name']}: {(r.get('description') or '').strip() or 'as in the first frame'}" for r in active]
+    elif visual_prompt:
+        lines.append(f"Scene: {visual_prompt}")
+    if context:
+        lines.append(f'Story moment, told only in pictures: "{context}"')
+    got = phases(motion_prompt)
+    if got:
+        a = max(1, round(dur * 0.25))
+        b = max(a + 1, round(dur * (2 / 3 if settle else 0.75)))
+        end = got[2] + (f" Then hold that final pose alive (breathing, blinking, hair and paper layers drifting) "
+                        f"until {dur} seconds." if settle else "")
+        lines += ["Timeline:", f"0-{a} seconds: {got[0]}", f"{a}-{b} seconds: {got[1]}", f"{b}-{dur} seconds: {end}"]
+    else:
+        lines.append(f"Action: {motion_prompt}" + (" Finish it by two thirds of the shot, then hold the final pose "
+                                                    "alive." if settle else ""))
+    if heroic:
+        verb = "moves" if len(names) == 1 else "move"
+        lines.append(f"Performance: a myth told as a picture book, played big. Each action has a clear wind-up, a "
+                     f"full-body commitment (torso, shoulders, arms, head, hair and clothing all move) and a weighty "
+                     f"follow-through; {who} {verb} with the scale and power of their legend, and the world visibly "
+                     f"answers each action (water surging, wind whipping, dust and paper scraps flying).")
+    lines.append(f"Continuity: keep {who} exactly as in the first frame throughout: the same face, hair, build, "
+                 f"clothing, colours and accessories, each on the same side of the body, and every held prop in the "
+                 f"same hand unless the timeline passes it.")
+    lines.append(("No cuts, no zoom, no close-ups, " if not moves_camera else "No cuts, ")
+                 + "no duplicated characters, no morphing, no 3D look, no text, subtitles or watermarks, no speech."
+                 + (" No small, timid or frozen acting." if heroic else ""))
+    return "\n".join(lines)
 
 
 def image_usd(name: str, refs: int) -> float:

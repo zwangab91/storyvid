@@ -957,13 +957,26 @@ SETTLE_RULE = (
     "different scene.")
 
 
+# The clip request's "heroic" option (a deviation; not Paperwing's text): the owner found the clips' acting too small
+# for myths (a giant drinking a river dry like a man sipping water), so this asks for the choreography to be played
+# big. It goes after the articulation paragraph, which stays as it is.
+HEROIC_RULE = (
+    "HEROIC PERFORMANCE (CRITICAL): This is a myth told as a picture book, so play the choreography BIG. Give every "
+    "action a clear wind-up, a full-body commitment (torso, shoulders, arms, head, hair and clothing all move) and a "
+    "weighty follow-through; mighty characters move with the scale and power of their legend, and the world visibly "
+    "answers each action (water surging, wind whipping, dust and paper scraps flying). STRICTLY FORBIDDEN: playing the "
+    "beat's main action small, timid or ordinary, and any character standing frozen.")
+
+
 def clip_prompt(motion_prompt: str, dur: int, visual_prompt: str | None = None, narration_text: str | None = None,
                 translation_text: str | None = None, language: str = "en", active: list[dict] | None = None,
-                sheets: list[str] | None = None, settle: bool = False, label=None, rest: str = "Image 2+") -> str:
+                sheets: list[str] | None = None, settle: bool = False, label=None, rest: str = "Image 2+",
+                heroic: bool = False) -> str:
     """The text of Paperwing's Omni clip request for a clip of `dur` seconds. `active`: the tagged characters (at most
     four, as sent), `sheets`: the names of those whose reference sheet is attached, in order (Images 2, 3, ...).
     `label` (n -> how the n-th image is named, from 2) and `rest` (how the attached sheets are named together) are
-    for another video model that names its reference images otherwise (fal.py); unset, Paperwing's "Image n"."""
+    for another video model that names its reference images otherwise (fal.py); unset, Paperwing's "Image n".
+    `heroic` (a deviation, off by default) adds HEROIC_RULE after the articulation paragraph."""
     label = label or (lambda n: f"Image {n}")
     narr = (narration_text or "").strip()
     trans = (translation_text or "").strip()
@@ -1006,6 +1019,7 @@ def clip_prompt(motion_prompt: str, dur: int, visual_prompt: str | None = None, 
         f"and moving environmental paper layers appropriate to this scene so the action visibly progresses from Start -> "
         f"Middle -> End. STRICTLY FORBIDDEN: Do NOT merely pan, zoom, or slide a frozen still image! Do NOT freeze "
         f"subjects in place, do NOT snap back to the opening pose, do NOT loop, and do NOT cut to a different scene.",
+        HEROIC_RULE if heroic else "",
         "STRICT IDENTITY & FORM CONSISTENCY ACROSS MOTION: Throughout every movement, pose change, angle shift, or "
         "direction reversal (including 180° turns), preserve 100% of each subject’s exact species, anatomy, proportions, "
         "apparent age, silhouette, facial features, color palette, surface markings, attire, and props from Image 1 and "
@@ -1018,9 +1032,11 @@ def clip_prompt(motion_prompt: str, dur: int, visual_prompt: str | None = None, 
 def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, duration_sec, style_profile: dict,
                          visual_prompt: str | None = None, narration_text: str | None = None,
                          translation_text: str | None = None, language: str = "en",
-                         character_references: list[dict] | None = None, settle: bool = False) -> dict:
+                         character_references: list[dict] | None = None, settle: bool = False,
+                         heroic: bool = False) -> dict:
     """Paperwing's Omni clip request. `settle` (a deviation, off by default: the manifest's "clips") replaces its
-    "keep every subject moving for the full N seconds" paragraph with SETTLE_RULE: finish the action early and hold."""
+    "keep every subject moving for the full N seconds" paragraph with SETTLE_RULE: finish the action early and hold;
+    `heroic` (likewise) adds HEROIC_RULE: play the action big."""
     kf = resolve_image_to_inline_data(keyframe_image)
     if not kf:
         raise GeminiError("A valid scene keyframe image is required before rendering AI video.")
@@ -1037,7 +1053,7 @@ def generate_scene_video(ai: Client, keyframe_image: str, motion_prompt: str, du
         inputs.append({"type": "image", "mime_type": sheet["mimeType"], "data": sheet["data"]})
         sheets.append(ref["name"])
     prompt = clip_prompt(motion_prompt, dur, visual_prompt, narration_text, translation_text, language, active, sheets,
-                         settle)
+                         settle, heroic=heroic)
     inputs.append({"type": "text", "text": prompt})
     body = {"model": "gemini-omni-1.2-flash", "input": inputs, "background": False, "store": False, "stream": False,
             "response_format": {"type": "video", "aspect_ratio": "16:9", "duration": f"{dur}s", "resolution": "720p"}}

@@ -26,8 +26,11 @@ Cloud Run uses (paperwing/job.py).
       "parallel": 4,                                  # optional: the most paid steps in flight at once (1-8; absent,
                                                       # 0 or 1: one at a time, as Paperwing). PAPERWING_PARALLEL
                                                       # overrides it
-      "clips": ["no-sheets", "settle"],               # optional: changes to the Omni clip request (absent: Paperwing's
-                                                      # request). PAPERWING_CLIPS overrides it
+      "clips": ["no-sheets", "settle"],               # optional: changes to the clip request (absent: Paperwing's
+                                                      # request): no-sheets, settle, heroic, and native (with a
+                                                      # clip_model). PAPERWING_CLIPS overrides it
+      "takes": 2,                                     # optional: clips made of each beat, the judge picks one (1-4;
+                                                      # absent: 1, as Paperwing)
       "image_model": "gemini-nano-banana-3",          # optional: draw the sheets and keyframes with this model
                                                       # (absent: Paperwing's, by the project's imageQuality)
       "clip_model": "kling-3.0",                      # optional: make the clips with this model through fal.ai
@@ -78,7 +81,11 @@ without "videos" refuse it. Unset, nothing changes (a deviation, off unless set:
 --clips`) changes how each beat's Omni clip is asked for, for clips that drift into the character sheets: "no-sheets"
 sends Omni only the keyframe, not the tagged characters' reference sheets (their written descriptions still go), and
 "settle" asks for the choreography to finish by about two thirds of the clip and the final pose to be held, in place
-of Paperwing's "keep moving for the full N seconds". Absent, each clip is Paperwing's request (a deviation, off unless
+of Paperwing's "keep moving for the full N seconds"; "heroic" asks for the action played big, as a myth
+(pipeline.HEROIC_RULE); "native", with a "clip_model", sends that model a prompt written its own way
+(fal.native_clip_prompt: a timed shot, plain camera, constraints last) in place of Paperwing's Omni text. "takes" (2-4)
+makes that many clips of each beat the run animates, judges each as the automatic review would, and keeps the best
+(the others stay in the scene's "videoTakes"). Absent, each clip is Paperwing's request (a deviation, off unless
 set: docs/ARCHITECTURE.md, "Deviations"). Only clips made by the run change: give "retake" for clips already made.
 
 PAPERWING_REMAKE (environment; the Cloud Run workflow's `remake` input) names kinds of asset the run makes again for
@@ -139,8 +146,8 @@ import re
 import tempfile
 import time
 
-from .estimate import CLIP_SEC, CLIP_USD_PER_SEC, CUE_USD, DUB_CHAPTER_USD, IMAGE_USD, STORYBOARD_USD, \
-    VOICE_SESSION_USD, _dub_recorded, estimate, needs_storyboard, new_beats  # noqa: F401 (named here too)
+from .estimate import CLIP_SEC, CLIP_USD_PER_SEC, CUE_USD, DUB_CHAPTER_USD, IMAGE_USD, REVIEW_CLIP_USD, \
+    STORYBOARD_USD, VOICE_SESSION_USD, _dub_recorded, estimate, needs_storyboard, new_beats  # noqa: F401 (named here too)
 from .genai import Client, Ledger, StopRun
 from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
 from .pipeline import PAPERWING, PAPERWING_VERSIONS
@@ -294,7 +301,8 @@ def parallel_from(m: dict, env=None, given=None) -> int:
     return whole(m["parallel"], 0, 'the manifest\'s "parallel"')  # JSON: a number, not a string of one
 
 
-CLIP_WORDS = ("no-sheets", "settle")  # the clip request's opt-in changes (clips_from); none: Paperwing's request
+CLIP_WORDS = ("no-sheets", "settle", "heroic", "native")  # the clip request's opt-in changes (clips_from); none:
+# Paperwing's request. "native" is for a clip_model only: that model's own kind of prompt (fal.native_clip_prompt)
 
 
 def clip_words(raw, where: str) -> tuple[str, ...]:
@@ -314,10 +322,10 @@ def clip_words(raw, where: str) -> tuple[str, ...]:
 
 
 def clips_from(m: dict, env=None, given: str | None = None) -> dict:
-    """-> how each beat's Omni clip is asked for: {"sheets": bool, "settle": bool}. `given` (the command line's --clips,
-    "" for none) overrides PAPERWING_CLIPS (environment, the Cloud Run workflow's `clips` input), which overrides the
-    manifest's "clips" when set; all are words from CLIP_WORDS, e.g. "no-sheets settle". None: {"sheets": True,
-    "settle": False}, Paperwing's request (studio.Studio.clips)."""
+    """-> how each beat's clip is asked for: {"sheets", "settle", "heroic", "native"}, each a bool. `given` (the command
+    line's --clips, "" for none) overrides PAPERWING_CLIPS (environment, the Cloud Run workflow's `clips` input), which
+    overrides the manifest's "clips" when set; all are words from CLIP_WORDS, e.g. "no-sheets settle". None:
+    {"sheets": True, the rest False}, Paperwing's request (studio.Studio.clips)."""
     raw = ((env if env is not None else os.environ).get("PAPERWING_CLIPS") or "").strip()
     if given is not None:
         words = clip_words(given, "--clips")
@@ -325,7 +333,21 @@ def clips_from(m: dict, env=None, given: str | None = None) -> dict:
         words = clip_words(raw, "PAPERWING_CLIPS")
     else:
         words = clip_words(m.get("clips"), 'the manifest\'s "clips"')
-    return {"sheets": "no-sheets" not in words, "settle": "settle" in words}
+    return {"sheets": "no-sheets" not in words, "settle": "settle" in words, "heroic": "heroic" in words,
+            "native": "native" in words}
+
+
+MAX_TAKES = 4
+
+
+def takes_from(m: dict) -> int:
+    """-> how many takes of each clip a run makes: the manifest's "takes" (1-4), or 1, Paperwing's one clip. With more,
+    each take is checked as the automatic review checks a clip and the best becomes the beat's clip (studio.Studio's
+    `takes`, a deviation)."""
+    v = m.get("takes", 1)
+    if isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= MAX_TAKES:
+        raise ManifestError(f'"takes" must be a whole number from 1 to {MAX_TAKES}, not {v!r}')
+    return v
 
 
 def beats_word(raw, where: str):
@@ -372,7 +394,8 @@ def paperwing_from(m: dict) -> str:
 
 def clips_text(clips: dict) -> str:
     """The clip options a run uses, in CLIP_WORDS' words ("" for Paperwing's request)."""
-    return " ".join(w for w, on in (("no-sheets", not clips["sheets"]), ("settle", clips["settle"])) if on)
+    return " ".join(w for w, on in (("no-sheets", not clips["sheets"]), ("settle", clips["settle"]),
+                                    ("heroic", clips.get("heroic")), ("native", clips.get("native"))) if on)
 
 
 def load(path: str) -> dict:
@@ -396,6 +419,9 @@ def load(path: str) -> dict:
     paperwing_from(m)
     image_model_from(m)
     clip_model_from(m)
+    takes_from(m)
+    if clips_from(m, env={})["native"] and not m.get("clip_model"):
+        raise ManifestError('the clip option "native" asks for a clip_model\'s own kind of prompt: give "clip_model"')
     review_from(m, env={})  # the manifest's own "review"
     if "pronunciation" in m and not isinstance(m["pronunciation"], str):
         raise ManifestError('"pronunciation" must be text: Paperwing\'s Pronunciation Guide')
@@ -538,6 +564,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     version = paperwing_from(m)
     image_model = image_model_from(m)
     clip_model = clip_model_from(m)
+    takes = takes_from(m)
+    if clips["native"] and not clip_model:
+        raise ManifestError('the clip option "native" asks for a clip_model\'s own kind of prompt: give "clip_model"')
     checking = review_from(m)
     os.makedirs(out_dir, exist_ok=True)
     pj = os.path.join(out_dir, "project.json")
@@ -575,6 +604,11 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     est = estimate(project, mode, m["_dub"], stages, version, beats=beats,
                    clip_usd_per_sec=F.MODELS[clip_model]["usd_per_sec"] if clip_model else None,
                    image_usd=F.image_usd(fal_pictures, 2) if fal_pictures else None)
+    if takes > 1 and est["video_seconds"]:  # every take is paid for and judged
+        per_sec = F.MODELS[clip_model]["usd_per_sec"] if clip_model else CLIP_USD_PER_SEC
+        clips_made = sum(1 for s in project["scenes"] if not s.get("videoClipUrl")) or est["beats"]
+        est["takes_usd"] = round((takes - 1) * est["video_seconds"] * per_sec + takes * clips_made * REVIEW_CLIP_USD, 2)
+        est["usd"] = round(est["usd"] + est["takes_usd"], 2)
     review_usd = 0.0
     if checking == "on":  # every beat will have a clip to watch when the run ends
         review_usd = R.planned_usd(est["beats"])
@@ -597,6 +631,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
         + (f"; making the film's {' and '.join(remake)} again" if remake else "")
         + (f"; clips: {clips_text(clips)}" if clips_text(clips) else "")
+        + (f"; {takes} takes of each clip, the judge picks one (~${est.get('takes_usd', 0):.2f} of it)"
+           if takes > 1 else "")
         + (f"; pictures drawn with {image_model}" if image_model and not fal_pictures else "")
         + (f"; pictures drawn by {fal_pictures} through fal.ai (~${F.image_usd(fal_pictures, 2):.3f} each)"
            if fal_pictures else "")
@@ -623,6 +659,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     ai = Client(api_key=api_key, ledger=ledger, log=log)  # no retries, as Paperwing: a re-run is the retry
     studio = Studio(project, out_dir, ai, log) if fresh else Studio.open(out_dir, ai, log)
     studio.clips = clips  # unset: Paperwing's clip request
+    studio.takes = takes  # unset: one clip a beat
     studio.beats = beats  # unset: Paperwing's "5 to 8" beats
     studio.paperwing = version  # unset: 32bc637's requests
     studio.image_model = image_model  # unset: Paperwing's image model

@@ -287,11 +287,15 @@ def test_clip_options_are_checked_before_any_call(tmp_path, gem, monkeypatch):
         M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
     assert not gem.calls
     m = {"clips": ["settle"]}
-    assert M.clips_from(m, env={}) == {"sheets": True, "settle": True}
-    assert M.clips_from(m, env={"PAPERWING_CLIPS": "no-sheets"}) == {"sheets": False, "settle": False}
-    assert M.clips_from(m, env={"PAPERWING_CLIPS": "no-sheets"}, given="") == {"sheets": True, "settle": False}
-    assert M.clips_from({}, env={}) == {"sheets": True, "settle": False}  # Paperwing's request
+    off = {"heroic": False, "native": False}
+    assert M.clips_from(m, env={}) == {"sheets": True, "settle": True, **off}
+    assert M.clips_from(m, env={"PAPERWING_CLIPS": "no-sheets"}) == {"sheets": False, "settle": False, **off}
+    assert M.clips_from(m, env={"PAPERWING_CLIPS": "no-sheets"}, given="") == {"sheets": True, "settle": False, **off}
+    assert M.clips_from({}, env={}) == {"sheets": True, "settle": False, **off}  # Paperwing's request
     assert M.clips_text({"sheets": False, "settle": True}) == "no-sheets settle"
+    assert M.clips_from({"clips": "heroic native"}, env={}) == {"sheets": True, "settle": False, "heroic": True,
+                                                                 "native": True}
+    assert M.clips_text({"sheets": True, "settle": False, "heroic": True, "native": True}) == "heroic native"
 
 
 def test_a_nov30_run_sends_the_requests_ai_studios_kuafu_was_made_with(tmp_path, gem):

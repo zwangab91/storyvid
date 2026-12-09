@@ -10,6 +10,9 @@ Free checks (ffmpeg and numpy, no calls), for every beat with a clip:
   - opening: how much the clip's first frame looks like its keyframe, as grey pictures (so a colour shift does not
     count): Omni is asked to open on the keyframe, and sometimes opens on something else (a portrait bust).
   - hold: a clip shorter than the time the film shows it, so the film holds its last frame.
+  - still: the longest stretch of what the film shows in which nothing moves (the grey picture changes by less than
+    STILL_LEVEL a second): a frozen character, a clip that turns into a still picture. A clip that moves only a little
+    (a character who barely acts) is the judge's to find: compression shimmer keeps such a picture changing.
 Each finding carries the clip time, and whether the film shows that moment at all (the export cuts a clip at the end of
 its narration, plus the dissolve into the next beat). And for the rendered film: its length against TARGET_MINUTES,
 loudness, true peak, silences, frozen and black pictures, each placed in its beat.
@@ -48,6 +51,11 @@ THUMB = (64, 36)  # grey frames for the jump check
 COLOUR = (160, 90)  # colour frames for the sheet and keyframe comparisons
 JUMP_ABS, JUMP_REL = 12.0, 8.0  # a jump: mean grey change over 12 levels and 8x the clip's median frame change
 FLASH_MAX_SEC = 0.5  # a jump that comes back to the picture before it within this long is a flash, not a cut
+# a still stretch: the grey picture (THUMB) changes by less than STILL_LEVEL grey levels a second, averaged over
+# STILL_SMOOTH_SEC, for at least STILL_MINOR_SEC (a minor finding) or STILL_MAJOR_SEC (major). Measured on Kuafu's
+# clip bake-off (Dec 2026): clips that act stay above it the whole time (Omni's lowest 0.5 s window: 5.5); Kling's
+# beat 2, frozen with the staff at his mouth, stays under it for 2.7 s
+STILL_LEVEL, STILL_SMOOTH_SEC, STILL_MINOR_SEC, STILL_MAJOR_SEC = 5.0, 0.5, 1.0, 2.0
 OPENING_MIN = 0.8  # correlation of the first frame's grey picture with the keyframe's below which it did not open on it
 # (measured: 0.92-1.00 for clips that open on their keyframe, colour shifts included; 0.51 for one that opens on a bust)
 KINDS = ("identity", "extra-character", "sheet", "prop", "anatomy", "cut", "keyframe", "motion", "text", "other")
@@ -118,10 +126,12 @@ def free_checks(project: dict, scene: dict, folder: str) -> dict:
     colour = _frames(clip, COLOUR, False)
     n = min(len(grey), len(colour))
     visible = visible_seconds(project, scene)
-    out = {"clipSec": round(length, 2), "visibleSec": visible, "jumps": [], "opening": None, "holdSec": 0.0}
+    out = {"clipSec": round(length, 2), "visibleSec": visible, "jumps": [], "opening": None, "holdSec": 0.0,
+           "still": None}
     if n >= 2:
         d = np.abs(np.diff(grey[:n], axis=0)).mean(axis=(1, 2))
         median = float(np.median(d))
+        out["still"] = still_stretch(d, fps, visible)
         sheets = []
         for c in project.get("characters") or []:
             if c.get("id") in (scene.get("characterIds") or []) and c.get("referenceSheetImage"):
@@ -160,6 +170,26 @@ def free_checks(project: dict, scene: dict, folder: str) -> dict:
     return out
 
 
+def still_stretch(d, fps: float, visible: float) -> dict:
+    """The longest still stretch of the shown part of a clip, from its frame-to-frame grey changes `d` (d[i]: frame i
+    to i+1): {"sec", "t" (its start), "movement" (the shown part's mean change, grey levels a second)}."""
+    import numpy as np
+    shown = d[:max(1, min(len(d), int(visible * fps)))] * fps  # grey levels a second
+    w = max(1, int(round(fps * STILL_SMOOTH_SEC)))
+    smooth = np.convolve(shown, np.ones(w) / w, mode="same") if len(shown) >= w else shown
+    best = run = start = at = 0
+    for i, still in enumerate(smooth < STILL_LEVEL):
+        if not still:
+            run = 0
+            continue
+        if run == 0:
+            start = i
+        run += 1
+        if run > best:
+            best, at = run, start
+    return {"sec": round(best / fps, 2), "t": round(at / fps, 2), "movement": round(float(shown.mean()), 1)}
+
+
 def free_findings(free: dict) -> list[dict]:
     """The free checks as findings: {"t", "kind", "severity", "what", "shown", "source": "free"}."""
     out = []
@@ -171,6 +201,11 @@ def free_findings(free: dict) -> list[dict]:
     if op and not op["ok"]:
         out.append({"t": 0.0, "kind": "keyframe", "severity": "major", "shown": True, "source": "free",
                     "what": f"the clip does not open on its keyframe (likeness {op['likeness']})"})
+    st = free.get("still")
+    if st and st["sec"] >= STILL_MINOR_SEC:
+        out.append({"t": st["t"], "kind": "motion", "severity": "major" if st["sec"] >= STILL_MAJOR_SEC else "minor",
+                    "shown": True, "source": "free",
+                    "what": f"nothing moves for {st['sec']:g} s (from {st['t']:g} s): a frozen picture"})
     if free.get("holdSec", 0) > 0.5:
         out.append({"t": free["clipSec"], "kind": "other", "severity": "minor", "shown": True, "source": "free",
                     "what": f"the clip ends {free['holdSec']} s before the film moves on; its last frame is held"})
@@ -299,8 +334,10 @@ CLIP_SCHEMA = {
         "props": {"type": "STRING", "description": "Each held prop, and which hand (the character's own left or "
                                                    "right) holds it from when to when."},
         "motion": {"type": "INTEGER", "description": "1 (broken) to 5 (natural, well-timed motion)."},
+        "acting": {"type": "INTEGER", "description": "1 (frozen, or the beat's action barely played) to 5 (bold, "
+                                                      "expressive, full-body acting that sells the story moment)."},
         "summary": {"type": "STRING"}},
-    "required": ["opensOnKeyframe", "issues", "props", "motion", "summary"]}
+    "required": ["opensOnKeyframe", "issues", "props", "motion", "acting", "summary"]}
 
 VOICE_SCHEMA = {
     "type": "OBJECT",
@@ -393,9 +430,15 @@ Watch the whole clip frame by frame and report every problem, with the time in s
 5. anatomy: broken hands or limbs, melting or morphing bodies.
 6. cut: a hard cut or sudden camera jump inside the shot.
 7. keyframe: the clip does not open on the keyframe's composition.
-8. motion: sliding feet, rubbery or weightless movement, actions that contradict the scene motion.
+8. motion: sliding feet, rubbery or weightless movement, actions that contradict the scene motion. Also a lifeless
+   performance: a character who stands still or barely moves for more than a second of what the film shows, or who
+   plays the beat's main action small and ordinary when the story makes it big (these are myths and fables: a giant
+   who drinks a river dry or strides over a mountain must look mighty, not like a person sipping water or taking a
+   step). Major when a viewer would find the character lifeless or the moment underplayed.
 9. text: letters, characters, signs, signatures or watermarks in the picture (a picture-book film has none), above all
    garbled or invented writing.
+Score "acting" for how alive and expressive the characters are and how strongly the clip plays its story moment
+(5: bold, full-body acting a viewer feels; 3: the action happens but small or stiff; 1: frozen or barely moving).
 Mark a problem major when a viewer would notice it at normal speed; minor otherwise. Do not report the paper-collage
 style itself, small texture shimmer, or camera moves that the scene motion asks for.
 The film shows the first {visible:.1f} s of this clip."""})
@@ -419,9 +462,10 @@ def judge_clip(ai: Client, project: dict, scene: dict, folder: str, visible: flo
     if data.get("opensOnKeyframe") is False and not any(i["kind"] == "keyframe" for i in issues):
         issues.append({"t": 0.0, "kind": "keyframe", "severity": "major", "shown": True, "source": "judge",
                        "what": "the clip does not open on its keyframe"})
-    motion = data.get("motion")
+    motion, acting = data.get("motion"), data.get("acting")
     return {"issues": issues, "props": str(data.get("props") or "")[:600],
             "motion": motion if isinstance(motion, int) and 1 <= motion <= 5 else None,
+            "acting": acting if isinstance(acting, int) and 1 <= acting <= 5 else None,
             "summary": str(data.get("summary") or "")[:600]}
 
 
@@ -692,7 +736,8 @@ def _shown_major(rv: dict, kinds) -> list:
 
 def dimensions(rv: dict) -> dict:
     """Each of DIMENSIONS scored 1-5 (None: not judged in this review), with the reasons. A judge's score is capped
-    by what the checks found: 3 when one beat has a major problem of that kind in what the film shows, 2 when more."""
+    by what the checks found: 3 when one beat has a major problem of that kind in what the film shows, 2 when more;
+    "engaging" likewise by the beats whose characters the clip judge scored 1 or 2 for acting."""
     film = rv.get("film") or {}
     fs = (film.get("judge") or {}).get("scores") or {}
     ss = (rv.get("story") or {}).get("scores") or {}
@@ -722,8 +767,11 @@ def dimensions(rv: dict) -> dict:
     sc, why = judged((fs.get("coherence"), ""))
     freezes = [f["beat"] for f in found if f["kind"] == "coherence" and f["severity"] == "major"]
     out["coherence"] = cap(sc, why, freezes, "the picture stands still")
-    for k in ("style", "engaging", "music"):
+    for k in ("style", "music"):
         out[k] = judged((fs.get(k), ""))
+    flat = [b["index"] for b in rv["beats"] if (b.get("judge") or {}).get("acting") in (1, 2)]
+    sc, why = judged((fs.get("engaging"), ""))
+    out["engaging"] = cap(sc, why, flat, "the characters barely act")
     m = film.get("minutes")
     out["duration"] = ((duration_score(m, tuple(film.get("target") or TARGET_MINUTES)),
                         f"{m:.1f} min; the target is {'-'.join(f'{x:g}' for x in film.get('target') or TARGET_MINUTES)}")
