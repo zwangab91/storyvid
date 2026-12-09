@@ -188,6 +188,9 @@ def sky_pieces(plate, depth, far=0.18, min_area=1500, max_n=8, bg_tol=26):
     for i in order[:max_n]:
         if st[i, cv2.CC_STAT_AREA] < min_area:
             break
+        ring = cv2.dilate((cc == i).astype(np.uint8), np.ones((31, 31), np.uint8)).astype(bool) & (cc != i)
+        if ring.any() and (~farm)[ring].mean() > 0.3:
+            continue  # not floating in the sky (the rim of a ridge, a tree top): moving it would leave a line behind
         piece = cv2.dilate((cc == i).astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32)  # take its soft rim too
         out.append(cv2.GaussianBlur(piece, (3, 3), 0))
     return out

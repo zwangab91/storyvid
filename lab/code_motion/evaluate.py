@@ -5,6 +5,7 @@
     python lab/code_motion/evaluate.py export  <out dir> <film.mp4>       # the film with the code clips in it
     python lab/code_motion/evaluate.py pair    <film dir> <beat> <code.mp4> <out.mp4> [--label "..."]
     python lab/code_motion/evaluate.py reel    <film dir> <out.mp4> --clip 2=b02.mp4 ...   # every pair, one video
+        [--label "Code v1" --also 2=v2/b02.mp4 --also-label "Code v2"]                       # three panels per beat
 
 `stage` copies a pulled film (python -m paperwing.store ... pull) without its media (linked, not copied), puts each
 code clip where the pipeline puts an Omni clip (media/video-<scene id>-code.mp4) and sets the scene's videoClipUrl,
@@ -90,22 +91,23 @@ def _lbl(text, x="12", y="h-th-14", size=24):
             f"boxborderw=8:x={x}:y={y}")
 
 
-def pair(film, beat, code, out, label="Code: keyframe + code motion", seconds=None, size=(960, 540)):
+def pair(film, beat, code, out, label="Code: keyframe + code motion", seconds=None, size=(960, 540), more=()):
+    """Omni's clip and the code clip side by side (more: further (clip, label) panels, e.g. another code version)."""
     p = json.load(open(os.path.join(film, "project.json"), encoding="utf-8"))
     s = next(x for x in p["scenes"] if x["index"] == beat)
     omni = os.path.join(film, s["videoClipUrl"])
     voice = s.get("narrationAudio") and os.path.join(film, s["narrationAudio"])
-    secs = seconds or min(_probe(omni), _probe(code))
-    w, h = size
+    panels = [(omni, "Omni clip (as in the film)"), (code, label), *more]
+    secs = seconds or min(_probe(c) for c, _ in panels)
+    w, h = size if len(panels) == 2 else (640, 360)
     title = f"Beat {beat}: {s.get('title', '')}"
-    inputs = ["-i", omni, "-i", code]
+    inputs = [a for c, _ in panels for a in ("-i", c)]
     amap = []
     if voice and os.path.isfile(voice):
         inputs += ["-i", voice]
-        amap = ["-map", "2:a", "-c:a", "aac", "-b:a", "128k"]
-    fc = (f"[0:v]fps=24,scale={w}:{h},setsar=1,{_lbl('Omni clip (as in the film)')}[a];"
-          f"[1:v]fps=24,scale={w}:{h},setsar=1,{_lbl(label)}[b];"
-          f"[a][b]hstack=2,{_lbl(title, x='(w-tw)/2', y='14', size=26)}[v]")
+        amap = ["-map", f"{len(panels)}:a", "-c:a", "aac", "-b:a", "128k"]
+    fc = "".join(f"[{i}:v]fps=24,scale={w}:{h},setsar=1,{_lbl(lb)}[p{i}];" for i, (_, lb) in enumerate(panels))
+    fc += "".join(f"[p{i}]" for i in range(len(panels))) + f"hstack={len(panels)},{_lbl(title, x='(w-tw)/2', y='14', size=26)}[v]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[v]", *amap,
                     "-t", f"{secs:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                     "-af", "apad", "-shortest", out] if amap else
@@ -114,13 +116,14 @@ def pair(film, beat, code, out, label="Code: keyframe + code motion", seconds=No
     return out
 
 
-def reel(film, out, clips, labels=None, tmp=None):
+def reel(film, out, clips, labels=None, tmp=None, more=None):
     tmp = tmp or os.path.splitext(out)[0] + "_parts"
     os.makedirs(tmp, exist_ok=True)
     parts = []
     for b in sorted(clips):
         part = os.path.join(tmp, f"pair_b{b:02d}.mp4")
-        pair(film, b, clips[b], part, **({"label": labels[b]} if labels and b in labels else {}))
+        pair(film, b, clips[b], part, **({"label": labels[b]} if labels and b in labels else {}),
+             more=(more or {}).get(b, ()))
         parts.append(part)
     lst = os.path.join(tmp, "list.txt")
     with open(lst, "w") as f:
@@ -140,7 +143,11 @@ def main():
     c = sub.add_parser("export"); c.add_argument("out"); c.add_argument("mp4")
     d = sub.add_parser("pair"); d.add_argument("film"); d.add_argument("beat", type=int); d.add_argument("code")
     d.add_argument("mp4"); d.add_argument("--label", default="Code: keyframe + code motion")
+    d.add_argument("--also", action="append", default=[], help="a further panel: clip=label")
     e = sub.add_parser("reel"); e.add_argument("film"); e.add_argument("mp4"); e.add_argument("--clip", action="append")
+    e.add_argument("--label", help="the code panels' label")
+    e.add_argument("--also", action="append", help="a third panel per beat: <beat>=<clip> (e.g. another code version)")
+    e.add_argument("--also-label", default="Code v2")
     x = ap.parse_args()
     if x.cmd == "stage":
         stage(x.film, x.out, _clips(x.clip))
@@ -151,9 +158,11 @@ def main():
     elif x.cmd == "export":
         export(x.out, x.mp4)
     elif x.cmd == "pair":
-        pair(x.film, x.beat, x.code, x.mp4, x.label)
+        pair(x.film, x.beat, x.code, x.mp4, x.label, more=[tuple(a.split("=", 1)) for a in x.also])
     elif x.cmd == "reel":
-        reel(x.film, x.mp4, _clips(x.clip))
+        clips = _clips(x.clip)
+        reel(x.film, x.mp4, clips, labels={b: x.label for b in clips} if x.label else None,
+             more={b: [(c, x.also_label)] for b, c in _clips(x.also).items()})
 
 
 if __name__ == "__main__":

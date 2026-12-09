@@ -68,16 +68,20 @@ def _seg_dist(xx, yy, a, b):
     return np.hypot(xx - (a[0] + t * d[0]), yy - (a[1] + t * d[1]))
 
 
+def _brown(img):
+    """Staff-coloured pixels (dark, brownish), as a float mask."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    h, s, v = hsv[..., 0].astype(int), hsv[..., 1] / 255.0, hsv[..., 2] / 255.0
+    return (((h <= 22) | (h >= 170)) & (s > 0.25) & (v < 0.62) & (v > 0.12)).astype(np.float32)
+
+
 def refine_line(img, alpha, top, bot, band=26):
     """A straight prop (a staff) near a hand-given line: fit a line to the darker, browner pixels of the character
     within `band` px of it, and take its extent from them."""
     H, W = alpha.shape
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     near = _seg_dist(xx, yy, top, bot) < band
-    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    h, s, v = hsv[..., 0].astype(int), hsv[..., 1] / 255.0, hsv[..., 2] / 255.0
-    brown = ((h <= 22) | (h >= 170)) & (s > 0.25) & (v < 0.62) & (v > 0.12)
-    sel = near & brown & (alpha > 0.25)
+    sel = near & (_brown(img) > 0) & (alpha > 0.25)
     ys, xs = np.where(sel)
     if len(xs) < 50:
         return np.asarray(top, float), np.asarray(bot, float)

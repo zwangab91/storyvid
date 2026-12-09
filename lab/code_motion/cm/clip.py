@@ -9,7 +9,8 @@ Recipe keys (times in seconds; "keys" are [[t, value], ...], eased):
   characters      how many figures to cut out (0 for scenery), "boxes" to pick them
   bands           nearness cuts that split the plate into parallax layers, far first (default [0.4, 0.72])
   char_band       draw the characters after this band (default: after all of them)
-  camera          {"zoom": keys, "pan": keys of [dx, dy], "focus": [x, y], "parallax": 1.0, "rot": keys, "shake": [[t0, t1, px]]}
+  camera          {"zoom": keys, "pan": keys of [dx, dy], "focus": [x, y], "parallax": 1.0, "rot": keys, "shake": [[t0, t1, px]],
+                   "contain": true (limit the pan so the painting's edge never shows; big pushes need it)}
   sky             {"drift": px over the clip, "bob": px}: lift the cut pieces off a plain far sky and float them
   sprites         [{"name", region rules, "keys": {move, rot, scale, spin, pulse, bob, alpha}, "band", "pivot",
                     "split": per piece, "mirror": [cx, cy, r] to complete a round piece, "clip": region rules}]
@@ -108,7 +109,24 @@ class Beat:
         order = np.argsort(seg.ravel())
         counts = np.bincount(seg.ravel())
         starts = np.concatenate([[0], np.cumsum(counts)[:-1]])
-        dflat = depth.ravel()[order]
+        # a piece lifted off onto the far band (a cloud, mist) leaves the plate showing what was behind it: take the
+        # nearness of its surroundings there, or the nearer band would keep its outline and cover the moving piece
+        bdepth = depth
+        lift0 = np.zeros((H, W), np.uint8)
+        for (sp, m) in self.sprites:
+            if sp.get("band", 0) == 0:
+                lift0 |= (m > 0.3).astype(np.uint8)
+        for m in sky_masks:
+            lift0 |= (m > 0.3).astype(np.uint8)
+        if lift0.any():
+            bdepth = depth.copy()
+            n_l, cc_l = cv2.connectedComponents(lift0)
+            for j in range(1, n_l):
+                cj = cc_l == j
+                ring = cv2.dilate(cj.astype(np.uint8), np.ones((25, 25), np.uint8)).astype(bool) & (lift0 == 0)
+                if ring.any():
+                    bdepth[cj] = np.median(depth[ring])
+        dflat = bdepth.ravel()[order]
         for i in range(len(counts)):
             if counts[i]:
                 med[i] = np.median(dflat[starts[i]:starts[i] + counts[i]])
@@ -179,6 +197,13 @@ class Beat:
         k = 1 - par + par * (0.35 + 0.65 * near)  # how much of the move a layer at this nearness gets
         zk = 1 + (z - 1) * (1 - par * 0.4 + par * 0.4 * near)
         fxy = cam.get("focus", [W / 2, H / 2])
+        if cam.get("contain"):  # keep the painting's edge out of frame: limit the pan by what the far band's zoom allows
+            far = self.bands[0]["near"] if getattr(self, "bands", None) else 0.2
+            k0 = 1 - par + par * (0.35 + 0.65 * far)
+            z0 = 1 + (z - 1) * (1 - par * 0.4 + par * 0.4 * far)
+            m = max(z0 - 1, 0)
+            pan = [float(np.clip(pan[0] * k0, -m * (W - fxy[0]), m * fxy[0])) / k0,
+                   float(np.clip(pan[1] * k0, -m * (H - fxy[1]), m * fxy[1])) / k0]
         M = cv2.getRotationMatrix2D(tuple(fxy), rot, zk)
         M[:, 2] += (pan[0] * k, pan[1] * k)
         for t0, t1, amp in cam.get("shake", []):
