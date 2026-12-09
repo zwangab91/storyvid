@@ -184,6 +184,15 @@ marked failed after saving everything: export locally with the command above.
   Generate buttons go to the Cloud Run service `paperwing-api` (`service.py`, `ticket.py`, `fixes.py`; live since
   2026-12-09 at https://paperwing-api-720381184131.us-east1.run.app, deployed with the job). The site's part is live
   since 2026-12-09 (main at `cde99da`). A Claude session still starts manifest runs and experiments through `cloud-run.yml`.
+- **Clips: Omni with Paperwing's own prompt** (the owner's decision, 2026-12-09). Films keep the default clip request:
+  no `clip_model`, no `clips` words, one take. It came from two clip comparisons on Kuafu v11's beats 2 3 8 12 13
+  (experiments `kuafu-clips-*`, `kuafu-omni-heroic-takes`). In the first, through fal.ai, MiniMax H3 barely moved,
+  Seedance 2.5 Flash played Kuafu drinking the Wei river as a man sipping water, and Kling 3.0 and Wan 3.0 were
+  unusable. In the second, Seedance 2.5 with its own kind of prompt (`native heroic`) was the cleanest but the
+  stillest, at about 7× Omni's price. Omni with `heroic` and `"takes": 2` was a little livelier, but its clips still
+  had the staff changing hands and openings that miss the keyframe. The fal.ai models and the `heroic`, `native` and
+  `takes` options stay as opt-in tools for experiments. Don't propose another clip-model comparison, or make any of
+  them a film's default, without new evidence and the owner's say.
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 

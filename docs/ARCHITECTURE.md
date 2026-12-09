@@ -428,7 +428,9 @@ The differences are:
   request is free). The key is `FAL_KEY`: the repository secret, which the deploy copies into the Secret Manager
   secret `fal-api-key` (made by `setup_cloud_run.sh`) and gives the job; a paid run with a `clip_model` and no key
   stops before any call. Only clips the run makes change: give `retake` for clips already made. A run with it unset
-  is Paperwing's.
+  is Paperwing's. Films are made without it. On 2026-12-09, after the clip comparisons on Kuafu (CLAUDE.md, Next),
+  the owner kept Omni with Paperwing's own request, so `clip_model`, `native`, `heroic` and `takes` are for
+  experiments.
 - `"beats"` (a manifest key, a whole number from 5 to 60 or `"story"`; `PAPERWING_BEATS`, the workflow's `beats`
   input and the site's Film length, overrides it when set, and `--beats` on `python -m paperwing make` overrides both;
   unset by default): how many beats the Director is asked for when a run makes a storyboard (a fresh rebuild, or a
