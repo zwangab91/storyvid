@@ -12,6 +12,15 @@ rebuild sends only this text to the Director, which writes the beats' narration 
 | `red_riding_hood.txt` | Little Red Riding Hood | Grimm, *Rotkäppchen* (1812/1857), with Perrault's red hood (1697) | Milk instead of Grimm's wine. The wolf's end told gently ("never troubled anyone again"). Left out: Grimm's second wolf. |
 | `tortoise_and_hare.txt` | The Tortoise and the Hare | Aesop | Already a full retelling (`pw_tortoise_r3`). |
 
+Written by Claude from its own knowledge of these texts, then checked on 2026-12-09 against the originals on Chinese
+Wikisource (山海經/海外北經, 大荒北經, 北山經; 列子/湯問篇; 陶淵明 讀《山海經》其十) and D. L. Ashliman's translation of
+Grimm's 1857 text (sites.pitt.edu/~dash/grimm026.html): every detail the retellings take from them is there
+(后土 → 信 → 夸父; 珥兩黃蛇、把兩黃蛇; 禺谷 in 大荒北經, 隅谷 in 列子; 河、渭; 大澤; 鄧林 彌廣數千里; 發鳩之山 多柘木;
+其狀如烏、文首、白喙、赤足; 銜西山之木石，以堙于東海; Grimm's velvet cap, half an hour from the village, three oaks,
+the latch, the four questions, scissors instead of shooting, the stones, her vow). Ours, on purpose: the motives, the
+red hood, milk, "hug" (Hunt's 1884 word; Ashliman has "grab"), Grandmother "alive and well" (Grimm: hardly able to
+breathe), and the wolf's gentle end. 鄧林 as a peach grove is a later commentators' reading, not in these texts.
+
 Free estimates (`python -m paperwing make <custom manifest> --dry-run`, fresh rebuild, before the automatic check):
 Kuafu and Jingwei about 8 beats, $7.45 (the current ~200-character texts: about 7 beats, $6.64); Red about 9 beats,
 $8.26 (current text: $6.64). The Director condenses long texts, so films usually come in under these.
