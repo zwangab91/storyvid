@@ -44,7 +44,13 @@ ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
 MANIFEST = re.compile(r"^paperwing/runs/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\.json$")
 FROM = re.compile(r"^(?:new|(?:new:)?(?:films|experiments)/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}(?:@[0-9]{1,6})?)$")
 INPUTS = ("MANIFEST", "AREA", "EXPERIMENT", "FROM", "NOTE", "PAPERWING_STAGES", "PAPERWING_RETAKE", "PAPERWING_CLIPS",
-          "PAPERWING_REVIEW", "DRY_RUN", "NEW")
+          "PAPERWING_REVIEW", "DRY_RUN", "NEW", "FILM", "BUDGET_USD", "MINUTES", "MODE", "PAPERWING_PARALLEL",
+          "EXPORT_ONLY")
+# A run the studio starts (paperwing/webapp/runs.py) names the film itself instead of a manifest (FILM): it works on the
+# film as the bucket has it, and spends at most BUDGET_USD in this run
+MODES = ("smart-complete", "fresh-rebuild")  # studio.MODES
+MAX_RUN_USD = 100.0  # the most one run the studio starts may be given to spend
+RUN_MINUTES = 150  # a studio run's time limit (the job's task timeout is 3 h)
 REVIEW_MODES = ("off", "on", "free", "only")  # manifest.REVIEW_MODES
 CLIP_WORDS = ("no-sheets", "settle")  # manifest.CLIP_WORDS (this module does not import the pipeline)
 DEFAULTS = {"region": "us-east1", "job": "paperwing-run"}
@@ -69,8 +75,14 @@ def execution_link(execution: str, cfg: dict | None = None) -> str:
 def check_inputs(env: dict) -> dict:
     """A run's inputs, checked as the workflow's "Check inputs" step does. -> the normalized inputs; raises ValueError
     with a sentence for the person who started it."""
+    film = (env.get("FILM") or "").strip()
     manifest = (env.get("MANIFEST") or "").strip()
-    if not MANIFEST.match(manifest) or ".." in manifest:
+    if film:
+        if manifest:
+            raise ValueError("give MANIFEST or FILM, not both")
+        if not ID.match(film) or ".." in film:
+            raise ValueError(f"not a film id: {film}")
+    elif not MANIFEST.match(manifest) or ".." in manifest:
         raise ValueError("MANIFEST must be a Paperwing manifest in paperwing/runs/ (e.g. paperwing/runs/pw_red_r3.json)")
     area = (env.get("AREA") or "films").strip()
     if area not in ("films", "experiments"):
@@ -105,12 +117,40 @@ def check_inputs(env: dict) -> dict:
     note = (env.get("NOTE") or "").strip()
     if len(note) > 2000:
         raise ValueError("NOTE is too long (2000 characters at most)")
+    dry, new, export_only = _yes(env.get("DRY_RUN")), _yes(env.get("NEW")), _yes(env.get("EXPORT_ONLY"))
+    budget, minutes, mode, parallel = (str(env.get(k) or "").strip() for k in ("BUDGET_USD", "MINUTES", "MODE",
+                                                                                "PAPERWING_PARALLEL"))
+    if film:
+        if experiment or frm or new:
+            raise ValueError("a FILM run works on that film as the bucket has it: give no EXPERIMENT, FROM or NEW")
+        if mode and mode not in MODES:
+            raise ValueError(f"MODE must be one of {', '.join(MODES)}")
+        if export_only and (stages or retake or review or mode == "fresh-rebuild"):
+            raise ValueError("EXPORT_ONLY renders the film as it is: give no stages, retakes, review or rebuild")
+        if budget:
+            try:
+                usd = float(budget)
+            except ValueError:
+                usd = -1.0
+            if not 0 < usd <= MAX_RUN_USD:
+                raise ValueError(f"BUDGET_USD must be a number of dollars above 0 and at most {MAX_RUN_USD:.0f}")
+            budget = f"{usd:.2f}"
+        elif not (dry or export_only):
+            raise ValueError("a FILM run needs BUDGET_USD: the most it may spend")
+        if minutes and not (minutes.isdigit() and 1 <= int(minutes) <= 170):
+            raise ValueError("MINUTES must be a whole number of minutes from 1 to 170")
+        if parallel and not (parallel.isdigit() and 1 <= int(parallel) <= 8):
+            raise ValueError("PAPERWING_PARALLEL must be a whole number from 1 to 8")
+    elif budget or minutes or mode or parallel or export_only:
+        raise ValueError("BUDGET_USD, MINUTES, MODE, PAPERWING_PARALLEL and EXPORT_ONLY go with FILM (a manifest has "
+                         "its own)")
     return {"MANIFEST": manifest, "AREA": area, "EXPERIMENT": experiment, "FROM": frm, "NOTE": note,
             "PAPERWING_STAGES": " ".join(stages),
             "PAPERWING_RETAKE": " ".join(str(b) for b in sorted({int(s) for s in retake})),
             "PAPERWING_CLIPS": " ".join(sorted(set(clips))), "PAPERWING_REVIEW": review,
-            "DRY_RUN": "true" if _yes(env.get("DRY_RUN")) else "false",
-            "NEW": "true" if _yes(env.get("NEW")) else "false"}
+            "DRY_RUN": "true" if dry else "false", "NEW": "true" if new else "false",
+            "FILM": film, "BUDGET_USD": budget, "MINUTES": minutes, "MODE": mode, "PAPERWING_PARALLEL": parallel,
+            "EXPORT_ONLY": "true" if export_only else "false"}
 
 
 def workflow_inputs(env: dict) -> dict:
@@ -148,7 +188,10 @@ def _yes(v) -> bool:
 
 
 def target_of(inputs: dict) -> tuple[str, str]:
-    """The film or experiment a run saves to: films/<manifest name>, or experiments/<EXPERIMENT>."""
+    """The film or experiment a run saves to: films/<manifest name>, or experiments/<EXPERIMENT>; a FILM run, the film
+    it names in its AREA."""
+    if inputs.get("FILM"):
+        return inputs.get("AREA") or "films", inputs["FILM"]
     name = os.path.basename(inputs["MANIFEST"])[:-len(".json")]
     if inputs.get("AREA") == "experiments":
         return "experiments", inputs.get("EXPERIMENT") or name
@@ -191,7 +234,8 @@ class CloudRun:
     def start(self, inputs: dict) -> dict:
         """Start one execution with these inputs (check_inputs first). -> the execution as `view` gives it."""
         inputs = check_inputs(inputs)
-        if inputs["AREA"] == "experiments" and not inputs["EXPERIMENT"]:  # named here, so the run can be found
+        if inputs["AREA"] == "experiments" and not inputs["EXPERIMENT"] and not inputs["FILM"]:  # named here, so the
+            # run can be found
             name = target_of(inputs)[1]
             inputs["EXPERIMENT"] = f"{name[:90]}-{secrets.token_hex(3)}"
         env = [{"name": k, "value": inputs[k]} for k in INPUTS]
@@ -264,8 +308,9 @@ class CloudRun:
             for c in ((e.get("template") or {}).get("containers") or [])[:1]:
                 inputs = {v["name"]: v.get("value", "") for v in c.get("env") or [] if v.get("name") in INPUTS}
         manifest = inputs.get("MANIFEST") or None
+        film = inputs.get("FILM") or None
         area = inputs.get("AREA") or "films"
-        target = "/".join(target_of({**inputs, "AREA": area})) if manifest else None
+        target = "/".join(target_of({**inputs, "AREA": area})) if manifest or film else None
         created = _epoch(e.get("createTime")) or now
         started = _epoch(e.get("startTime"))
         finished = _epoch(e.get("completionTime"))
@@ -278,15 +323,20 @@ class CloudRun:
             status = "in_progress" if started or int(e.get("runningCount") or 0) else "queued"
             conclusion = None
         dry = _yes(inputs.get("DRY_RUN"))
-        title = (f"{manifest or execution}{' (dry run)' if dry else ''}"
-                 + (f" (experiment {inputs.get('EXPERIMENT')})" if area == "experiments" else ""))
+        export_only = _yes(inputs.get("EXPORT_ONLY"))
+        what = (f"{film}: " + ("render the film" if export_only else "Auto Produce") + " from the studio") if film \
+            else manifest or execution
+        title = (f"{what}{' (dry run)' if dry else ''}"
+                 + (f" (experiment {inputs.get('EXPERIMENT') or film})" if area == "experiments" else ""))
         failed = next((c.get("message") for c in e.get("conditions") or []
                        if c.get("type") == "Completed" and c.get("state") == "CONDITION_FAILED"), None)
         return {"id": f"cr-{execution}", "execution": execution, "runner": "cloud-run", "manifest": manifest,
                 "dryRun": dry, "area": area,
-                "experiment": (inputs.get("EXPERIMENT") or None) if area == "experiments" else None, "from": inputs.get("FROM") or None, "note": inputs.get("NOTE") or None,
+                "experiment": (inputs.get("EXPERIMENT") or film) if area == "experiments" else None, "from": inputs.get("FROM") or None, "note": inputs.get("NOTE") or None,
                 "stages": inputs.get("PAPERWING_STAGES") or None, "retake": inputs.get("PAPERWING_RETAKE") or None,
                 "clips": inputs.get("PAPERWING_CLIPS") or None, "review": inputs.get("PAPERWING_REVIEW") or None,
+                "film": film, "budget": inputs.get("BUDGET_USD") or None, "mode": inputs.get("MODE") or None,
+                "parallel": inputs.get("PAPERWING_PARALLEL") or None, "exportOnly": export_only,
                 "target": target, "status": status,
                 "conclusion": conclusion, "message": failed, "url": execution_link(execution, self.cfg),
                 "logs": e.get("logUri"), "created": created, "started": started, "updated": finished or started,

@@ -34,11 +34,15 @@ import time
 
 from .cinema import (CROSSFADE_DURATION_SEC, END_CARD_CROSSFADE_SEC, END_CARD_DURATION_SEC, TITLE_CARD_DURATION_SEC,
                      get_effective_scene_duration)
+from .estimate import REVIEW_CLIP_USD as CLIP_USD, REVIEW_FILM_USD as FILM_USD, \
+    REVIEW_FILM_USD_PER_MIN as FILM_USD_PER_MIN, REVIEW_STORY_USD as STORY_USD, REVIEW_VOICE_USD as VOICE_USD, \
+    review_planned_usd
 from .genai import Client, GeminiError, StopRun, response_text
 
 REVIEW_MODEL = "gemini-4-hydrogen"
-CLIP_USD = 0.07  # one clip watched at JUDGE_FPS with its references (estimate; the ledger records the real price)
-VOICE_USD = 0.03  # the narration call
+# CLIP_USD (one clip watched at JUDGE_FPS with its references), VOICE_USD (the narration call), STORY_USD (the story
+# judge), FILM_USD and FILM_USD_PER_MIN (the film judge): estimates, in paperwing/estimate.py; the ledger records the
+# real price
 JUDGE_FPS = 4
 THUMB = (64, 36)  # grey frames for the jump check
 COLOUR = (160, 90)  # colour frames for the sheet and keyframe comparisons
@@ -57,8 +61,6 @@ FILM_KINDS = ("identity", "continuity", "transition", "style", "pacing", "music"
               "other")
 STORY_SCORES = ("plot", "faithfulness", "language")
 STORY_KINDS = ("plot", "faithfulness", "language", "translation", "other")
-STORY_USD = 0.03  # the story judge: text only
-FILM_USD, FILM_USD_PER_MIN = 0.03, 0.04  # the film judge: the whole film at 1 frame a second, with its sound
 FILM_FPS = 1
 INLINE_MAX = 18 * 1024 * 1024  # a request's inline data stays under Gemini's 20 MB
 LOUDNESS = (-18.0, -11.0)  # integrated LUFS outside this range: noticeably quieter or louder than YouTube's -14
@@ -676,7 +678,7 @@ def reusable(project: dict, folder: str) -> dict:
 
 def planned_usd(beats: int) -> float:
     """estimate_usd for a film not made yet: `beats` clips, about 10 s each."""
-    return round(beats * CLIP_USD + VOICE_USD + STORY_USD + FILM_USD + FILM_USD_PER_MIN * (beats * 10 + 6) / 60, 2)
+    return review_planned_usd(beats)
 
 
 def beat_verdict(findings: list[dict]) -> str:

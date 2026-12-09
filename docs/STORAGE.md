@@ -48,6 +48,7 @@ renders/drafts/films/<film-id>.json        the site's unsaved changes to a film 
 renders/checkpoints/<area>/<id>.json      a running run's progress, until its end saves it as one version
 renders/locks/films/<film-id>.json         Lock as Golden Master (every version the site would save is refused)
 renders/current/films.json                 which film each story opens as, after a Sync to a new folder or a Load
+renders/fixes/<area>/<id>.json             what the film's Generate buttons may spend and have spent (its fix budget)
 ```
 
 - A film's id is its manifest name today (`pw_kuafu_r3`). The one path typed by hand is the Story Folder in the
@@ -61,7 +62,10 @@ renders/current/films.json                 which film each story opens as, after
 - The film's record (`project.json`, the spend ledger, the edit log) is small JSON. Every version is written only if
   nobody else saved since it was read (a generation precondition), so parallel runs and fix clicks cannot overwrite
   each other.
-- Drafts, checkpoints, locks and the story pointer are the only records that are replaced: one per film, each holding work that is not a version
+- What a Generate button makes (the Gemini service, docs/CLOUD_RUN.md) is saved as one of the film's files at once
+  (`media/studio-<kind>-<hash>.<ext>`, never overwritten), so a press is never paid for twice; it joins the film's
+  draft when the page saves the change, and its next version from there.
+- Drafts, checkpoints, locks, fix budgets and the story pointer are the only records that are replaced: one per film, each holding work that is not a version
   yet. They live under `renders/` because that is the one prefix the service account may overwrite; replaced copies
   stay recoverable for 30 days (soft delete).
 

@@ -7,9 +7,10 @@ the studio password.
 - **`/paperwing/`** (`/` opens it, a temporary redirect): every story, a versions page per story, the pipeline's
   screens and the Screening Room. Every change is kept in the film's draft in Google Cloud, and the Drive panel's
   Sync (Paperwing's own, over the bucket) makes it the film's next version.
-- Paperwing's Generate and export buttons are off until Milestone 2, which connects them to Google Cloud Run, not to
-  Vercel (no Vercel Pro; docs/CLOUD_RUN.md). Until then films are made by Cloud Run runs that a Claude Code session
-  starts.
+- Paperwing's Generate, Auto Produce and .mp4 render buttons make films on Google Cloud Run, not on Vercel (no Vercel
+  Pro; docs/CLOUD_RUN.md): Auto Produce and the render start the Cloud Run job, with the estimate and the budget shown
+  first, and each Generate button calls the Gemini service `paperwing-api` with a ticket the API signs, within the
+  film's fix budget. Only the studio password can spend; the view password follows runs.
 
 The API is `api/studio.py` (the Vercel function) over `paperwing/webapp/hosted.py`. ARCHITECTURE.md section 4
 describes how it works.
@@ -89,7 +90,9 @@ none), then the bucket for an open run checkpoint, which a run writes from its f
 
 - **No key in Vercel.** The function signs in to Google Cloud with the Vercel OIDC token of each request, which
   `scripts/setup_storage.sh` trusts for this project's production environment only (as the `paperwing-store`
-  service account; `scripts/setup_cloud_run.sh` lets it read Cloud Run's executions).
+  service account; `scripts/setup_cloud_run.sh` lets it start the Cloud Run job with a run's inputs and read Cloud
+  Run's executions and logs). The same account signs the Gemini service's tickets (IAM signBlob, as for media links),
+  so no secret is shared between Vercel and Cloud Run.
 - **Nothing is readable without a sign-in.** The bucket is private, but the signed links work for anyone who has
   them, so the site must not show them to everyone: once a password is set, `middleware.ts` locks every page and the
   API refuses every call without a sign-in (or, for a GET, the read token), `POST /api/ui/load` and `/api/ui/plan`
@@ -113,4 +116,6 @@ PAPERWING_GCS_TOKEN=$(gcloud auth print-access-token) STUDIO_PASSWORD=… python
 serves the built pages and the API on http://127.0.0.1:8765 over the bucket, laid out as on Vercel (`/` opens
 `/paperwing/`). The token must belong to an account that can read the bucket and sign blobs as `paperwing-store`.
 Without `STUDIO_PASSWORD` it is read-only. For work on the screens themselves, `(cd paperwing/ui && npm run dev)`
-serves them with Vite and proxies `/api` to `PAPERWING_API` (default `http://127.0.0.1:8765`).
+serves them with Vite and proxies `/api` to `PAPERWING_API` (default `http://127.0.0.1:8765`). The Generate buttons go
+to the Gemini service at Cloud Run's address; `PAPERWING_SERVICE_URL=http://127.0.0.1:8080` points them at a local one
+(`GEMINI_API_KEY=… PAPERWING_GCS_TOKEN=… python -m paperwing.service --port 8080`, which pays Gemini).

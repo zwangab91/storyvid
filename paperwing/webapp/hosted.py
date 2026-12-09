@@ -18,9 +18,13 @@ Vercel serves the pages (vercel.json, scripts/build_site.sh), behind the sign-in
                                                 films, versions and a version's files with signed links, for
                                                 python -m paperwing.store --studio (a Claude Code session, read token)
   POST /api/login, /api/logout
+  GET  /api/ui/run?key=                         a film's newest run and its progress (runs.py)
+  POST /api/ui/run/estimate, start, cancel      Auto Produce and the Screening Room's .mp4 render as Cloud Run runs
+  POST /api/ui/ticket, fix-budget               tickets for the studio's Gemini service on Cloud Run (the Generate
+                                                buttons: paperwing/service.py) and the film's fix budget
   POST /api/pipeline/*, /api/archive/*, /api/export/*
-                                                Paperwing's generate and export calls: refused until Milestone 2.
-                                                Films are made by Cloud Run runs a Claude Code session starts.
+                                                Paperwing's own generate and export calls: not here (the pages send
+                                                Generate to the Gemini service, and runs to Cloud Run).
 
 Every version the site saves waits while a run of that film is going (`run_before_save`): a Cloud Run execution that
 saves to it, or an open run checkpoint in the bucket. The bucket and the Cloud Run job are named in
@@ -69,6 +73,7 @@ from .bucket import EXP, BucketFolder, console_url, key_of, parse_key
 from .cloud_library import CloudLibrary, lock_guard, refuse_if_locked
 from .model import BadRequest
 from .paperwing_ui import BadSave, PaperwingUI
+from .runs import Runs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -89,8 +94,10 @@ FAIL_DELAY = 0.75  # seconds added to every failed sign-in
 RUN_LIMIT_S = 3 * 3600  # the Cloud Run job's task timeout (cloud-run.yml): no run goes on longer
 UI_WRITES = {"save": "save", "commit": "commit", "discard": "discard", "continue": "continue_from"}
 LIBRARY_WRITES = {"restore": "restore", "lock": "lock", "plan": "plan", "sync": "sync", "load": "load"}
-UI_READ_ONLY = ("Generating and exporting from these screens come in a later update. Until then pictures, clips and "
-                "films are made by a run of the film's manifest on Cloud Run, which a Claude Code session starts.")
+RUN_WRITES = {"estimate": "estimate", "start": "start", "cancel": "cancel"}
+FIX_WRITES = {"ticket": "ticket", "fix-budget": "fix_budget"}
+UI_READ_ONLY = ("Not here: the studio's pages send Generate to the studio's Gemini service on Cloud Run, and Auto Produce "
+                "and the .mp4 render start a run of the film on Cloud Run. Reload the page to get the current pages.")
 
 
 def quote_path(path: str) -> str:
@@ -369,14 +376,16 @@ class HostedApp:
         """The run of this film that is going, asked before the site saves a version of it (the run's own save would
         go on top): a Cloud Run execution (not a dry run) that saves to it, else an open checkpoint on the film's
         latest version written within the job's time limit (a run started some other way; a run that has not saved
-        any progress yet is not seen that way). Raises StoreError if Cloud Run or the bucket did not answer."""
+        any progress yet is not seen that way; nor is one whose execution has ended, e.g. stopped from the studio:
+        its checkpoint stays open for the next run to carry on from). Raises StoreError if Cloud Run or the bucket did
+        not answer."""
         try:
-            active = next((r for r in self.cloud_runs(0.0) if r["status"] != "completed" and not r["dryRun"]
-                           and _run_key(r) == key), None)
+            runs = self.cloud_runs(0.0)
         except G.StoreError as e:
             if e.status not in (403, 404):
                 raise
-            active = None  # Cloud Run is not set up (yet), so no run of the job is going
+            runs = []  # Cloud Run is not set up (yet), so no run of the job is going
+        active = next((r for r in runs if r["status"] != "completed" and not r["dryRun"] and _run_key(r) == key), None)
         if active:
             return active
         ref = parse_key(key)
@@ -388,6 +397,10 @@ class HostedApp:
             return None
         saved = G._epoch(cp.get("saved"))
         if not saved or time.time() - saved > RUN_LIMIT_S:
+            return None
+        by = str(cp.get("by") or "")
+        if by.startswith("Cloud Run execution ") and any(
+                r["execution"] == by.rsplit(" ", 1)[-1] and r["status"] == "completed" for r in runs):
             return None
         return {"id": "checkpoint", "status": "in_progress", "conclusion": None, "url": cp.get("link"),
                 "title": f"a run of {key} (its progress was saved {cp.get('saved')}: {cp.get('what') or ''})"}
@@ -671,6 +684,8 @@ class HostedHandler(BaseHTTPRequestHandler):
             return self._json(200, CloudLibrary(PaperwingUI(app)).archives(role, arg("story") or None))
         if parts == ["ui", "takes"]:
             return self._json(200, CloudLibrary(PaperwingUI(app)).takes(arg("key")))
+        if parts == ["ui", "run"]:
+            return self._json(200, Runs(PaperwingUI(app)).status(arg("key")))
         if parts == ["archive", "list"]:  # Paperwing's own Drive calls: no Drive or disk archives on this site
             return self._json(200, {"archives": []})
         if parts == ["archive", "cast-library"]:
@@ -720,6 +735,12 @@ class HostedHandler(BaseHTTPRequestHandler):
             act = LIBRARY_WRITES[parts[2]]
             return self._guard(lambda: self._json(
                 200, getattr(CloudLibrary(PaperwingUI(app)), act)(self._body(), role)))
+        if parts[1:3] == ["ui", "run"] and len(parts) == 4 and parts[3] in RUN_WRITES:
+            act = RUN_WRITES[parts[3]]
+            return self._guard(lambda: self._json(200, getattr(Runs(PaperwingUI(app)), act)(self._body(), role)))
+        if parts[1] == "ui" and len(parts) == 3 and parts[2] in FIX_WRITES:
+            act = FIX_WRITES[parts[2]]
+            return self._guard(lambda: self._json(200, getattr(Runs(PaperwingUI(app)), act)(self._body(), role)))
         if parts[1] == "projects" and len(parts) == 4 and parts[3] == "promote":
             return self._guard(self._promote, parts[2])
         return self._error(404, "not found")

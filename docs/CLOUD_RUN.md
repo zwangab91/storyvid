@@ -3,8 +3,10 @@
 Paperwing films are made by a **Cloud Run job**, `paperwing-run`, in the "Paperwing Animation Production" project
 (us-east1, beside the bucket). It is the only place paid runs happen: a run starts in about 10 seconds, and the job's
 machine is sized for the export (4 vCPU, 8 GiB: a 65-second film exports in about 2 minutes). GitHub Actions builds
-and deploys the job and starts runs (`.github/workflows/cloud-run.yml`, which a Claude Code session dispatches); the
-films themselves never touch GitHub.
+and deploys the job and starts manifest runs (`.github/workflows/cloud-run.yml`, which a Claude Code session
+dispatches); the site starts runs too, from Paperwing's Auto Produce and the Screening Room's .mp4 render. The site's
+Generate buttons (one scene at a time) go to a **Cloud Run service**, `paperwing-api`, made from the same image
+(below). The films themselves never touch GitHub.
 
 ## What a run does
 
@@ -27,8 +29,11 @@ same inputs again carries on from it.
 `paperwing/runs/`, baked into the image), `AREA` (`films` or `experiments`), `EXPERIMENT`, `FROM` (`films/<id>[@N]`,
 `experiments/<id>[@N]`, `new` or `new:films/<id>[@N]`), `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE` (beats whose
 clips to make again, e.g. `8`), `PAPERWING_CLIPS` (how the clips are asked for: `no-sheets`, `settle` or both;
-docs/ARCHITECTURE.md, Deviations), `DRY_RUN`, `NEW`. The image, the service account and `GEMINI_API_KEY` (from Secret
-Manager) are the job's own; a run cannot change them, and the image's entrypoint is fixed.
+docs/ARCHITECTURE.md, Deviations), `PAPERWING_REVIEW`, `DRY_RUN`, `NEW`. A run the site starts names the film
+instead of a manifest: `FILM`, `BUDGET_USD` (what this run may spend), `MODE` (`smart-complete` or `fresh-rebuild`),
+`PAPERWING_PARALLEL`, `MINUTES` (default 150) or `EXPORT_ONLY=true` (render the film, no paid call); the job writes
+its manifest after loading the film. The image, the service account and `GEMINI_API_KEY` (from Secret Manager) are the
+job's own; a run cannot change them, and the image's entrypoint is fixed.
 
 ## Starting and following runs
 
@@ -71,6 +76,32 @@ its verdicts as the owner's.
 (paperwing/review.py, ARCHITECTURE.md section 4): after the run, or, with `only`, on the film or experiment as it is
 and nothing else. Its summary shows on the versions page as "Automatic check: ...".
 
+## Runs from the site
+
+Signed in with the studio password (the view password only follows runs), Paperwing's own buttons start the job:
+
+- **Auto Produce** (Run Full Pipeline): a dialog shows what the run would make and pay for (the estimate, the
+  automatic review, what the film has spent), and asks for a budget (suggested a third above the estimate, at most
+  $100), whether to run the review and whether to overlap calls three at a time. The film's unsaved changes are saved
+  as a version first, then the job runs the film with `FILM` and `BUDGET_USD` and saves its next version at the end.
+  The page shows each step as the run's checkpoint fills in, what it has spent, its log's last lines and a link to the
+  execution; leaving the page leaves it going, and Stop (asked first) cancels the execution. A film runs one run at a
+  time.
+- **Render Film (.mp4)** in the Screening Room: `EXPORT_ONLY=true`, the film rendered from its clips (no Gemini call),
+  kept with a new version.
+
+## The Gemini service (Generate buttons)
+
+`paperwing-api` (`paperwing/service.py`) answers Paperwing's `/api/pipeline/<step>` calls for one scene at a time (a
+keyframe, a clip, a voice, a sheet, a cue, a storyboard): the same request Paperwing's server sends, one Gemini call
+per press, the result saved as one of the film's files in the bucket. The browser calls it directly with a ticket the
+site signs for one film and one signed-in editor (20 minutes); Cloud Run's own sign-in check is off for it, because
+a browser cannot sign in to Cloud Run. Each film's fixes share a budget ($5 until changed on the site, at most $50;
+`renders/fixes/<area>/<film>.json`): a press is refused if its estimate does not fit, and recorded at its real price.
+No tickets are given while a run of the film is going. The service runs as `paperwing-run` with the Gemini key from
+Secret Manager; 1 vCPU, 2 GiB, up to 2 instances, none while idle; a request may take up to an hour (Omni clips).
+Its logs: Cloud console, Cloud Run, `paperwing-api`, Logs.
+
 ## Deploying
 
 `.github/workflows/cloud-run.yml` builds `cloudrun/Dockerfile` (Python 3.12, ffmpeg, Skia, Paperwing's fonts, the
@@ -82,7 +113,8 @@ retries (re-running the same inputs is the retry, and pays for nothing twice), 3
 memory). It runs on every push to `main` that changes the pipeline, and before a run of the same workflow whenever
 the job's commit and the run's ref differ in the files the image is built from (`python -m paperwing.cloudrun
 needs-deploy`), and on its own with `task=deploy`. The job is labelled with the commit it runs, and `cloudrun start`
-prints it.
+prints it. The same deploy points the service `paperwing-api` at the image (`python -m paperwing.service`), once the
+setup below has made it; until then it says so in a notice and deploys the job alone.
 
 ## One-time setup (the project owner)
 
@@ -94,7 +126,8 @@ Cloud Run, Artifact Registry, Secret Manager and Logging, and creates:
 | Image repository `paperwing` | | keeps the 3 newest images; older ones go after 7 days |
 | Secret `gemini-api-key` | | filled by the deploy workflow, never typed or shown |
 | Job `paperwing-run` (a placeholder until the first deploy) | runs as `paperwing-run` | the bucket as `paperwing-store` has it (read, add, replace `renders/` only), read the Gemini key, read Cloud Run |
-| Service account `paperwing-deploy` | GitHub Actions runs of the repository only (keyless) | push images, update Cloud Run jobs, add versions of the Gemini key |
+| Service `paperwing-api` (a placeholder until the next deploy) | runs as `paperwing-run`; anyone may call it (Cloud Run's sign-in check off), the service refuses calls without the site's ticket | `paperwing-run` may also sign links to the bucket's files as itself |
+| Service account `paperwing-deploy` | GitHub Actions runs of the repository only (keyless) | push images, update the Cloud Run job and service, add versions of the Gemini key |
 | `paperwing-store` (the storage identity of GitHub Actions and the site) | | start `paperwing-run` with a run's inputs (this job only), read Cloud Run and its logs |
 | Budget alert "Paperwing Cloud Run" | billing admins | emails at 50/90/100 % of $5 a month |
 
@@ -102,7 +135,8 @@ Its settings are already in `paperwing/store.json` (`"cloudRun"`); nothing is pa
 
 ## Cost
 
-Cloud Run jobs bill per second of CPU and memory while a task runs. A whole film run (10–25 minutes) uses about
+Cloud Run jobs bill per second of CPU and memory while a task runs; the service bills only while it answers a request
+(a keyframe: seconds; a clip: a few minutes, about a cent). A whole film run (10–25 minutes) uses about
 2,400–6,000 vCPU-seconds and 4,800–12,000 GiB-seconds, about 5–15 cents at list prices; the monthly free tier
 (240,000 vCPU-seconds, 450,000 GiB-seconds) covers roughly 40 such runs. Images cost a few cents a month in Artifact Registry.
 The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` caps them as before.
@@ -115,7 +149,8 @@ The Gemini calls cost what they cost anywhere, and each manifest's `budget_usd` 
   ask for a condition on the run account's two plain bucket roles; the script now passes `--condition=None`). The first
   deploy pushed the image, put the Gemini key into Secret Manager (version 1) and updated the job; a dry run started
   from GitHub (execution `paperwing-run-5chvc`) ran in about 12 s end to end.
-- Who starts a run: today only the workflow, which a Claude Code session dispatches. The site's old run button went
-  with the `/studio/` app on 2026-12-08; the site's storage account can still start the job.
-- Next (Milestone 2; the owner chose Cloud Run over Vercel Pro on 2026-12-07): Paperwing's own Generate, Auto Produce
-  and export buttons on the hosted site start this job, and a Cloud Run *service* takes the one-scene fix buttons.
+- Milestone 2 (the owner chose Cloud Run over Vercel Pro on 2026-12-07), built 2026-12-09: the site's Auto Produce
+  and .mp4 render start this job, and its Generate buttons go to the service `paperwing-api`. The service needs the
+  owner to run `setup_cloud_run.sh` once more (it adds the service and lets `paperwing-run` sign links), then a deploy.
+  Tested offline (`tests/test_runs.py`, `tests/test_service.py`) and in a local copy of the site with the real pages,
+  a fake bucket, a fake Gemini and a fake Cloud Run.

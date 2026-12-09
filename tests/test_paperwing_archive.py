@@ -128,7 +128,7 @@ def test_remade_keyframes_are_drawn_from_the_archives_prompts_and_sheet(tmp_path
 
 
 def test_a_manifest_names_one_source_and_archive_options_only_with_an_archive(tmp_path):
-    with pytest.raises(M.ManifestError, match='exactly one of "pilot", "custom" or "archive"'):
+    with pytest.raises(M.ManifestError, match='exactly one of "pilot", "custom", "archive" or "film"'):
         M.load(manifest(tmp_path, "pw_two", pilot="pilot-kuafu"))
     with pytest.raises(M.ManifestError, match='"remake" must be a list'):
         M.load(manifest(tmp_path, "pw_r", remake=["storyboard"]))

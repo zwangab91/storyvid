@@ -18,6 +18,18 @@ The Cloud Run job `paperwing-run` runs this with its inputs in the environment (
     NEW               true: the film (or the experiment's start) has nothing in the bucket yet, and that is intended
     GEMINI_API_KEY    from Secret Manager (the job's own setting; not an input)
 
+A run the studio starts (paperwing/webapp/runs.py: Auto Produce, or the Screening Room's MP4 export) names the film
+instead of a manifest, since a story made in the studio has none:
+
+    FILM              the film (AREA=films) or experiment (AREA=experiments) to work on, as the bucket has it
+    BUDGET_USD        the most this run may spend (the run's ledger cap is what the film had spent, plus this)
+    MINUTES           its time limit (default 150)
+    MODE              Auto Produce's mode: smart-complete (default: Complete Missing Steps) or fresh-rebuild
+    PAPERWING_PARALLEL  optional: the most paid steps at once (1-8; the manifest's "parallel"); absent, one at a time
+    EXPORT_ONLY       true: render the film as it is (WebM and MP4), no paid call
+
+The job writes a "film" manifest for it (paperwing/manifest.py) beside the run's folder, after loading the film.
+
 It (1) loads the film: an unfinished checkpoint of the same target first (a run that died before
 its save: nothing paid is paid for again), else the target's latest version, else an experiment's start; (2) runs
 `python -m paperwing make` on the manifest while a watcher uploads each paid file as it lands; (3) saves the run as
@@ -54,7 +66,7 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
     media = not dry
     renders = media and inputs.get("PAPERWING_REVIEW") == "only"  # the review judges the rendered film too
     new = inputs["NEW"] == "true"
-    name = os.path.basename(inputs["MANIFEST"])[:-len(".json")]
+    name = film if inputs.get("FILM") else os.path.basename(inputs["MANIFEST"])[:-len(".json")]
     os.makedirs(out, exist_ok=True)
     if st.resume(area, film, out, media=media) is not None:
         log(f"Carrying on from the checkpoint of a run of {ref_text(area, film)} that stopped before it was saved")
@@ -64,6 +76,8 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
         log(f"Continuing {ref_text(area, film)} from version {n}")
         st.pull(area, film, out, n, media=media, renders=renders)
         return area, film, None
+    if inputs.get("FILM"):
+        raise Refused(f"{ref_text(area, film)} has no versions in the bucket: the studio runs a film it has saved")
     if area == "experiments" and inputs["FROM"] != "new":
         frm = inputs["FROM"] or f"films/{name}"
         fresh = frm.startswith("new:")  # from scratch, linked to that version so its Versions page shows it
@@ -92,6 +106,26 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
                       "Check the manifest's name; for a new film, start the run with from=new (NEW=true).")
     log(f"{ref_text(area, film)} is new" + (" (a dry run: its estimate is for a film made from scratch)" if dry else ""))
     return area, film, None
+
+
+def film_manifest(inputs: dict, out: str, path: str) -> str:
+    """Write the manifest of a run the studio started (FILM) to `path`: the film in `out` as it is, this run's budget on
+    top of what the film had spent (its spend.json), the time limit, Auto Produce's mode, export or export only."""
+    import json
+    spent = 0.0
+    try:
+        with open(os.path.join(out, "spend.json"), encoding="utf-8") as f:
+            spent = sum(float(c.get("usd") or 0) for c in json.load(f).get("calls") or [])
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
+    m = {"kind": "paperwing", "film": True, "minutes": int(inputs.get("MINUTES") or C.RUN_MINUTES), "export": True,
+         "mode": inputs.get("MODE") or "smart-complete", "export_only": inputs.get("EXPORT_ONLY") == "true"}
+    if inputs.get("BUDGET_USD"):
+        m["budget_usd"] = round(spent + float(inputs["BUDGET_USD"]), 4)
+        log(f"[job] this run may spend ${float(inputs['BUDGET_USD']):.2f} (the film had spent ${spent:.2f})")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(m, f, indent=1)
+    return path
 
 
 def save(st: Store, out: str, area: str, film: str, base: dict | None, note: str) -> bool:
@@ -128,26 +162,31 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
         log(f"[job] error: {e}")
         return 2
     manifest = inputs["MANIFEST"]
-    if not os.path.isfile(manifest):
-        log(f"[job] error: no such manifest in this image: {manifest} (deploy the commit that has it)")
-        return 2
-    import json
-    with open(manifest, encoding="utf-8") as f:
-        if (json.load(f) or {}).get("kind") != "paperwing":
-            log(f"[job] error: {manifest} is not a Paperwing manifest (\"kind\": \"paperwing\")")
+    film_run = bool(inputs["FILM"])
+    if not film_run:
+        if not os.path.isfile(manifest):
+            log(f"[job] error: no such manifest in this image: {manifest} (deploy the commit that has it)")
             return 2
+        import json
+        with open(manifest, encoding="utf-8") as f:
+            if (json.load(f) or {}).get("kind") != "paperwing":
+                log(f"[job] error: {manifest} is not a Paperwing manifest (\"kind\": \"paperwing\")")
+                return 2
     dry = inputs["DRY_RUN"] == "true"
     if not dry and not env.get("GEMINI_API_KEY"):
         log("[job] error: GEMINI_API_KEY is not set (the job's secret gemini-api-key; scripts/setup_cloud_run.sh)")
         return 2
     st = st or open_store(log=log)
     area, film = C.target_of(inputs)
-    log(f"[job] {manifest} -> {ref_text(area, film)}" + (" (dry run)" if dry else "")
+    log(f"[job] {manifest or 'the film as saved'} -> {ref_text(area, film)}" + (" (dry run)" if dry else "")
+        + (f"; budget ${inputs['BUDGET_USD']}" if inputs["BUDGET_USD"] else "")
+        + (f"; {inputs['MODE']}" if inputs["MODE"] else "") + ("; render only" if inputs["EXPORT_ONLY"] == "true" else "")
         + (f"; stages: {inputs['PAPERWING_STAGES']}" if inputs["PAPERWING_STAGES"] else "")
         + (f"; retake: beat {inputs['PAPERWING_RETAKE']}" if inputs["PAPERWING_RETAKE"] else "")
         + (f"; clips: {inputs['PAPERWING_CLIPS']}" if inputs["PAPERWING_CLIPS"] else "")
         + (f"; review: {inputs['PAPERWING_REVIEW']}" if inputs["PAPERWING_REVIEW"] else "")
-        + (f"; parallel: {env['PAPERWING_PARALLEL']}" if env.get("PAPERWING_PARALLEL") else ""))
+        + (f"; parallel: {inputs['PAPERWING_PARALLEL'] or env.get('PAPERWING_PARALLEL')}"
+           if inputs["PAPERWING_PARALLEL"] or env.get("PAPERWING_PARALLEL") else ""))
     if not dry:  # two runs saving the same film would both pay and then race to save
         try:
             cloud = cloud or C.CloudRun(creds=st.b.creds)
@@ -159,17 +198,22 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
             log(f"[job] error: {ref_text(area, film)} is already being made by {others[0]['execution']} "
                 f"({others[0]['url']}); wait for it, or cancel it")
             return 3
-    out = os.path.join(workdir or tempfile.mkdtemp(prefix="paperwing-"), "film", os.path.basename(manifest)[:-5])
+    work = workdir or tempfile.mkdtemp(prefix="paperwing-")
+    out = os.path.join(work, "film", film if film_run else os.path.basename(manifest)[:-5])
     try:
         area, film, base = load(st, inputs, out)
     except Refused as e:
         log(f"[job] error: {e}")
         return 3
+    if film_run:  # beside the film's folder, so the version does not keep it
+        manifest = film_manifest(inputs, out, os.path.join(work, "film", f".{film}.manifest.json"))
     cmd = make_cmd or [sys.executable, "-m", "paperwing", "make"]
     args = cmd + [manifest, "--out", out]
     child_env = {**env, "PAPERWING_STAGES": inputs["PAPERWING_STAGES"], "PAPERWING_RETAKE": inputs["PAPERWING_RETAKE"],
                  "PAPERWING_CLIPS": inputs["PAPERWING_CLIPS"], "PAPERWING_REVIEW": inputs["PAPERWING_REVIEW"],
                  "PYTHONUNBUFFERED": "1"}
+    if inputs["PAPERWING_PARALLEL"]:
+        child_env["PAPERWING_PARALLEL"] = inputs["PAPERWING_PARALLEL"]
     if dry:
         return subprocess.call(args + ["--dry-run"], env=child_env)
 

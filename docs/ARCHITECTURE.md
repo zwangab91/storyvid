@@ -29,9 +29,10 @@ Mood music loops under the narration. The film is exported the way Paperwing's S
 | Part | What it does | Code |
 |---|---|---|
 | Pipeline | Paperwing's Auto Produce: storyboard, One-Take narration, cast sheets, keyframes, clips, mood cues, export; sends Gemini exactly Paperwing's requests (`paperwing/parity` checks it) | `paperwing/*.py`, manifests in `paperwing/runs/` |
-| Runs | One Cloud Run execution per run, started from GitHub Actions (a Claude Code session dispatches it); loads the film, makes it within the manifest's budget and time limit, saves it | `paperwing/job.py`, `paperwing/cloudrun.py`, `cloudrun/`, `.github/workflows/cloud-run.yml` |
+| Runs | One Cloud Run execution per run, started from the site (Auto Produce, the .mp4 render) or from GitHub Actions (a Claude Code session dispatches a manifest); loads the film, makes it within the run's budget and time limit, saves it | `paperwing/job.py`, `paperwing/cloudrun.py`, `paperwing/webapp/runs.py`, `cloudrun/`, `.github/workflows/cloud-run.yml` |
+| Fixes | The site's Generate buttons (one keyframe, clip, voice, sheet…): a Cloud Run service that sends Gemini Paperwing's request for that one press, within the film's fix budget | `paperwing/service.py`, `paperwing/fixes.py`, `paperwing/ticket.py` |
 | Storage | The bucket: `films/` (official) and `experiments/` (pipeline iterations); every save a version, each paid file uploaded as it lands, checkpoints for runs in progress, the Library's preview copies | `paperwing/gcs.py`, `paperwing/store.py`, `paperwing/previews.py` (docs/STORAGE.md) |
-| Site | https://paperwing-studio.vercel.app/, behind a sign-in: Paperwing's React screens (gallery, stages, Screening Room) over the bucket, a versions page per film, edits kept in a draft and saved as versions | `paperwing/ui/`, `paperwing/webapp/`, `api/studio.py`, `middleware.ts`, `vercel.json` (docs/VERCEL.md) |
+| Site | https://paperwing-studio.vercel.app/, behind a sign-in: Paperwing's React screens (gallery, stages, Screening Room) over the bucket, a versions page per film, edits kept in a draft and saved as versions; its Generate, Auto Produce and render buttons go to Cloud Run | `paperwing/ui/`, `paperwing/webapp/`, `api/studio.py`, `middleware.ts`, `vercel.json` (docs/VERCEL.md) |
 
 **The films** are four pilots, each made by a fresh rebuild (the `*_r3` manifests: the Director re-run on the
 manuscript, then everything else made new): 精卫填海 Jingwei Fills the Sea and 夸父逐日 Kuafu Chases the Sun (Mandarin),
@@ -47,7 +48,7 @@ Little Red Riding Hood and The Tortoise and the Hare (English). Stories must be 
 | Models | Gemini over REST, as Paperwing's `@google/genai` calls them: `gemini-4-hydrogen` (Director with Google Search grounding, cast list, aligning a take to its beats), `gemini-3.8-flash-tts` (narration), `gemini-3.1-flash-lite` (whether a keyframe uses a character's sheet), `gemini-nano-banana-2.1` (sheets, keyframes; `gemini-3.1-flash-lite-image` at draft quality), `gemini-omni-1.2-flash` (clips), `lyria-3-clip-preview` (mood cues) | `pipeline.py`, `genai.py` |
 | Export | Paperwing's Canvas drawing on Skia (`skia-python`: HarfBuzz shaping, the page's web fonts), Web Audio automation mixed offline in NumPy, ffmpeg (libvpx-vp9 + Opus, libx264 + AAC) | `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` |
 | Parity check | Node runs Paperwing's TypeScript server functions with the real SDK beside the port, on the same inputs and canned replies | `paperwing/parity/` |
-| Runs | Google Cloud Run job (4 vCPU, 8 GiB), Artifact Registry, Secret Manager (the Gemini key), Cloud Logging; GitHub Actions builds, deploys and starts | `cloudrun/`, `.github/workflows/cloud-run.yml` |
+| Runs | Google Cloud Run job (4 vCPU, 8 GiB) and service (the Generate buttons; 1 vCPU, 2 GiB, scales to zero) from one image, Artifact Registry, Secret Manager (the Gemini key), Cloud Logging; GitHub Actions builds and deploys; the site and GitHub Actions start runs | `cloudrun/`, `.github/workflows/cloud-run.yml` |
 | Storage | Google Cloud Storage JSON API over `requests`; keyless sign-in (GitHub and Vercel OIDC tokens through Workload Identity Federation, the metadata server on Cloud Run); V4 signed links for media | `gcs.py`, `store.py` |
 | Site | Vercel: a Python function (the API) and Routing Middleware (the sign-in); Paperwing's React 19 screens built with Vite | `api/studio.py`, `paperwing/webapp/`, `middleware.ts`, `paperwing/ui/` |
 
@@ -58,9 +59,12 @@ Little Red Riding Hood and The Tortoise and the Hare (English). Stories must be 
 ```text
                        GitHub Actions (cloud-run.yml)           the site (Vercel, behind a sign-in)
                        check inputs ─► deploy if the job        Paperwing's screens ◄─► API (api/studio.py)
-                       runs other code ─► start                   │ read films, keep a draft, save versions,
-                                   │                              │ promote; signed links for media
-                                   ▼                              ▼
+                       runs other code ─► start                   │ │ read films, keep a draft, save versions,
+                                   │   ┌──── Auto Produce, render ┘ │ promote; signed links; tickets, estimates
+                                   │   │  (FILM, BUDGET_USD)        │
+                                   │   │      Generate (one scene, with a ticket) ─► Cloud Run service
+                                   │   │                            │                paperwing-api ─► Gemini
+                                   ▼   ▼                            ▼                (service.py)  ─► bucket
  paperwing/runs/<film>.json ─► Cloud Run job paperwing-run ─► bucket (Google Cloud Storage, private)
  (budget_usd, minutes)         (paperwing/job.py)               films/<id>/v<N>/       every version
                                load ─► make ─► save             experiments/<id>/v<N>/ pipeline iterations
@@ -421,7 +425,8 @@ The differences are:
   - Threads. Every project change, media write, save and log line holds `Studio.lock`. A `genai.Client` that makes
     its own HTTP session makes one per thread (`requests.Session` is not documented as thread-safe); the bytes sent
     are the same. If two beats' media files would share a name, that phase runs one at a time.
-  - The workflow has no input for it; set it in the manifest.
+  - The workflow has no input for it; set it in the manifest. Auto Produce from the site sends 3 unless its dialog
+    turns it off (`PAPERWING_PARALLEL`).
 
 **What Paperwing's own film shows.** Paperwing's Dec 2 夸父 (the Drive archive `shanhaijing/kuafu`) has six beats from a
 fresh rebuild: the canonical Kuafu the grounding pass finds (topknot, two snake ear ornaments, a snake on each wrist,
@@ -457,8 +462,10 @@ API, the one Paperwing's screens (below) call, over the films in the bucket. It 
     taking sign-ins after 30 failures in 15 minutes.
   - Writes must be JSON with an `Origin` naming the host. A POST body is always read, even when the answer comes
     first (a refusal, a 404), so a kept-alive connection never parses it as the next request.
-  - Paperwing's generate, archive and export calls (`/api/pipeline/*`, `/api/archive/*`, `/api/export/*`) answer 403
-    until Milestone 2.
+  - Paperwing's own generate, archive and export calls (`/api/pipeline/*`, `/api/archive/*`, `/api/export/*`) answer
+    403 here: the pages send Generate to the Gemini service on Cloud Run, and Auto Produce and the .mp4 render start
+    the Cloud Run job (**Making films from the site**, below). Only the studio password can start either; the view
+    password can follow a run, never spend.
 - **For Claude Code sessions.** `GET /api/films?area=`, `/api/projects/<key>/history` and
   `/api/projects/<key>/record[?version=N]` (a version with a signed link per file) answer with the read token
   (`STUDIO_READ_TOKEN`, sent as a bearer token on a GET; it never changes anything). `store.StudioReader`
@@ -472,8 +479,9 @@ API, the one Paperwing's screens (below) call, over the films in the bucket. It 
   parity check, tests and docs out of the function's bundle.
 - **Tests.** `tests/test_site.py` (the sign-in and its rate limit, view-only and read-token access, the listing and
   signed media, refused generate calls, promotion, folder patterns, store errors, pulling a film through the site, a
-  save waiting for a run, the local server's pages, and the function importing with the heavy packages blocked) over
-  the fake bucket (`tests/site_fixtures.py`, `tests/gcs_fake.py`).
+  save waiting for a run, the local server's pages, and the function importing with the heavy packages blocked) and
+  `tests/test_runs.py` (runs, tickets and the fix budget from the site) over the fake bucket
+  (`tests/site_fixtures.py`, `tests/gcs_fake.py`).
 
 **Paperwing's own screens: the site (`paperwing/ui`; hosted at `/paperwing/`, which `/` opens).** Paperwing Studio's
 React app itself (Pilot Stories gallery, Auto Produce, the five stage screens, Style Guide, Screening), as the owner
@@ -559,9 +567,9 @@ them.
   film) is refused, never saved, since it stops working within hours. Media made in the browser (`data:` URLs) are
   refused for now; a change that returns the film to its version closes the draft.
   - What is kept is what the person changed, never a screen's passing state (`forSaving`): a Generate's
-    "generating" or "error" status and message (generation is off on the hosted site until Milestone 2, so every
-    Generate fails; the buttons stay) and a film rendered in the browser (`exportedRenders`) are shown but saved as
-    the version had them, so they make no draft.
+    "generating" or "error" status and message and a film rendered in the browser (`exportedRenders`) are shown but
+    saved as the version had them, so they make no draft. What a Generate made is a change like any other: the
+    service saved it as one of the film's files and answered a signed link to it, which the draft keeps as that file.
   - A change the studio did not keep (an error other than 409) is not dropped: the banner says "Your last change was
     not saved" with **Try again**, the panel's status line says "Not saved: …" in red and counts it as Unsynced edits,
     the next change carries it, Browse → Load and the versions page wait for it (`settle`), and leaving the page warns.
@@ -649,14 +657,84 @@ them.
   - **Sign-in** (`overrides/googleAuth.ts`): signed in with the studio password, the panel and Library show as
     connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
     the password page.
-- Paperwing's paid calls (`POST /api/pipeline/*`), archive and export calls answer 403 here; running them from the
-  site under each film's budget is Milestone 2, on Google Cloud: the buttons start the Cloud Run job, and one-scene
-  fixes go to a Cloud Run service (the owner chose Cloud Run over Vercel Pro on 2026-12-07; docs/CLOUD_RUN.md).
+- Paperwing's paid calls never reach the site's API: Generate goes to the Gemini service, and Auto Produce and the
+  .mp4 render are runs of the Cloud Run job (next).
 - `npm run dev` in `paperwing/ui` serves the screens with Vite, proxying `/api` to `PAPERWING_API` (default
   `http://127.0.0.1:8765`). Tests: `tests/test_cloud_library.py` (Browse, History and Restore, Lock, Sync's plan, a
   version, a copy into a new folder, Load) and `tests/test_paperwing_ui.py` (the library order, the draft and Save Version,
   Discard, Continue from, a stale draft, two windows, refusals, versions, branches and promotions, a pilot's first
   change) over the fake bucket.
+
+**Making films from the site (Milestone 2, on Google Cloud; the owner chose Cloud Run over Vercel Pro on 2026-12-07).**
+Vercel only serves the pages and the API; everything that pays Gemini runs on Cloud Run, and only the studio password
+starts it (the API's `_editor` check; the view password follows runs but cannot start, stop, fix or change a budget,
+and the pages refuse before asking). A film locked as Golden Master starts nothing.
+
+- **Auto Produce** (`overrides/cloudAutoProduce.ts` replaces upstream's `runAutoEndToEndPipeline`, plugin.ts
+  OVERRIDES; `webapp/runs.py`). Paperwing runs Auto Produce in the browser, one call at a time through its server; here
+  it is a run of the film on the Cloud Run job, the same pipeline as `python -m paperwing make`.
+  1. The story is saved as a film first if it is not one yet (`projectStorage.ensureFilm`: a new story's draft makes
+     `films/<id>`).
+  2. `POST /api/ui/run/estimate {key, mode}` prices what the run would make (`paperwing/estimate.py`, the dry run's
+     estimate, kept apart from `manifest.py` so the function needs no NumPy or Skia), from the film's draft if it has
+     one: the estimate, the automatic review (on by default: `review.review_planned_usd`), their total, what the film's
+     versions have spent, and a suggested budget (a third more than the total, at least $1 more, rounded up to 50
+     cents, at most `cloudrun.MAX_RUN_USD`, $100).
+  3. The dialog (`overrides/RunDialog.tsx`) shows them and asks for the budget, the review and whether to overlap
+     calls. Nothing starts before **Start run (up to $X)**.
+  4. `POST /api/ui/run/start {key, kind: "produce", mode, budget, review, parallel}` saves the film's draft as its
+     next version ("before Auto Produce": a run works on the film as saved) and starts the job with `FILM`,
+     `AREA=films`, `BUDGET_USD`, `MODE`, `PAPERWING_REVIEW` (`on` or empty) and `PAPERWING_PARALLEL` (`3` unless turned
+     off). The job (`job.py`) loads the film, writes a manifest for it (`film_manifest`: the film's spend so far plus
+     this budget as `budget_usd`, 150 minutes, the mode, export on) beside the folder, and runs it as any manifest run;
+     the run saves the film's next version at its end. A second run of a film while one is going answers 409 with
+     that run (the page follows it instead).
+  5. The page follows it (`GET /api/ui/run?key=`, every 5 s, backing off to a minute on errors): the film's newest
+     execution, its log's last lines (Cloud Logging, read at most every 10 s per execution), and while it goes the
+     run's checkpoint in the bucket, which `store.watch` writes as paid files land. Auto Produce's own step list is
+     drawn from that checkpoint (`buildIdleStepsForProject`: a step is done when the checkpoint has it), the first
+     step not done says what is being made, what has been spent of the budget and the last log line, and the
+     Auto Produce stage shows the run's card (`overrides/CloudRuns.tsx`: status, clock, spend, budget, review, the
+     Cloud Console link, the last six log lines). At the end the new version is opened in place of the screen's copy.
+     Leaving the page leaves the run going; opening the film again follows it again (`attachCloudRun`, patched into
+     App.tsx). Paperwing's Stop asks first, then `POST /api/ui/run/cancel` stops the execution: what it made is in
+     the bucket (its checkpoint, which the next run carries on from without paying again), and no version is made.
+- **The .mp4 render** (the Screening Room's Render Film with `.mp4` chosen; `renderOnCloudRun`). Paperwing transcodes
+  its browser recording on its server; here the job renders the film from its clips, voice and music (`EXPORT_ONLY`:
+  no paid call, a few cents of Cloud Run time) and saves it with a new version, which the page then opens. Every beat
+  needs its clip (400 otherwise). `.webm` still records in the browser, as Paperwing does, for download.
+- **Generate buttons: the Gemini service** (`paperwing/service.py`, the Cloud Run service `paperwing-api`, the job's
+  image with `python -m paperwing.service`; 1 vCPU, 2 GiB, at most 2 instances of 8 requests, none while nobody
+  presses a button, requests up to an hour for a clip). Paperwing's screens call `/api/pipeline/<step>` for every
+  Generate button (a storyboard, a beat split, a cast list, a character sheet, a keyframe, a clip, a voice, a One-Take
+  session, a mood cue); the pages' `postJson` sends those to the service instead (`overrides/cloudService.ts`
+  `pipelineFetch`, patched into upstream's `apiClient.ts`). Each request is read exactly as Paperwing's `server.ts`
+  reads it (the same defaults, checks and messages) and calls the port's function for it, which sends Gemini what
+  Paperwing sends (the parity check covers those functions). One press is one request: no judge, no retries. What
+  differs from Paperwing: each picture, clip or sound is saved in the bucket as one of the film's files
+  (`<area>/<film>/media/studio-<kind>-<hash>.<ext>`, never overwritten) and answered as a signed link to it, not a
+  data URL; pictures a request names come as signed links to the film's files (read with the service's own account)
+  or as Paperwing's pilot art. When the page saves the change, the draft keeps the file (`paperwing_ui.refs_back`).
+  - **Tickets** (`paperwing/ticket.py`, `POST /api/ui/ticket {key}`). The browser calls the service directly, so
+    Cloud Run's own sign-in check is off for it (`setup_cloud_run.sh`): a CORS preflight carries no credentials. The
+    check is a ticket: a JWT (RS256) for one film and 20 minutes that the storage account signs with its Google-held
+    key (IAM signBlob, as the media links are signed), which the service checks against the account's published
+    public keys, the audience and the expiry. No secret is stored anywhere. Only the studio password gets one; none is
+    given while a run of the film is going (the run's version would go on top of what a fix made). The pages ask for
+    a new one 2 minutes before it runs out, and once more after a 401.
+  - **The fix budget** (`paperwing/fixes.py`, `renders/fixes/<area>/<film>.json`; `POST /api/ui/fix-budget`). What
+    a film's Generate buttons may spend, $5 until the owner changes it (at most $50) in the bar over the pipeline
+    (`FixBudgetBar`: spent, left, **Change**). Each press is entered at its estimate before its first call (refused
+    if that would pass the cap) and settled at its real price when it ends, worked or not; one that never ends stays
+    counted at its estimate, so the cap is never passed. Whole runs have their own budget per run and are recorded in
+    the film's `spend.json`, not here.
+  - The service's origins are the site and the local servers (`PAPERWING_ORIGINS` adds more). Locally:
+    `PAPERWING_GCS_TOKEN`, `GEMINI_API_KEY`, `python -m paperwing.service --port 8080`, and `PAPERWING_SERVICE_URL`
+    for the site to point the pages at it. Tests: `tests/test_service.py` (each step against the fake Gemini, tickets,
+    the budget, refusals, CORS).
+- **Deviations on the site** (the pipeline's requests are Paperwing's; these change orchestration only). Auto Produce
+  from the site overlaps independent calls three at a time (`parallel` above; the dialog can turn it off), and runs
+  the automatic review at its end unless the dialog turns it off. Both show in the estimate before it starts.
 
 **The sign-in gate (`middleware.ts`).** Vercel Routing Middleware in front of every page and file except `/api/`
 (which checks the same itself): a request passes with the studio's session cookie (`pw_studio`, for the view or the
@@ -717,7 +795,9 @@ Production" project, us-east1; written from `scripts/setup_storage.sh`'s output 
   go on top (`run_before_save`): first Cloud Run, for an execution that saves to that film (a refusal because Cloud
   Run is not set up counts as none; any other failure holds the save, 503); then the bucket, where a run's open
   checkpoint written within the job's 3-hour limit holds the save (a run in its first minutes, before any paid file,
-  is not seen that way). Tests: `tests/test_site.py`, `tests/test_paperwing_ui.py`.
+  is not seen that way), unless the execution that wrote it is listed as ended: a run stopped from the studio leaves
+  its checkpoint open for the next run to carry on from, and the film is free again. Tests: `tests/test_site.py`,
+  `tests/test_paperwing_ui.py`, `tests/test_runs.py`.
 
 **Running it.** Paid stages run only on Cloud Run (the sandbox cannot reach Gemini): the Cloud Run
 workflow (`.github/workflows/cloud-run.yml`) starts the Cloud Run job below with a manifest from `paperwing/runs/`; on any machine,
@@ -740,7 +820,8 @@ then `python -m paperwing make` exits 1 and the execution is marked failed.
 
 **Cloud Run (`docs/CLOUD_RUN.md`).** Every paid run is an execution of the Cloud Run job `paperwing-run`, in the
 bucket's project. `paperwing/job.py` is one program: load (checkpoint, else latest version, else an experiment's
-start); run `python -m paperwing make` with `store.watch` beside it; save one version, then the preview copy. A film
+start); run `python -m paperwing make` with `store.watch` beside it; save one version, then the preview copy. A run
+the site starts names the film (`FILM`) instead of a manifest, and the job writes the manifest for it (above). A film
 with no version in the bucket is refused unless the run says `NEW=true` (`from=new` in the workflow), and a run
 is refused while another execution is making the same film.
 `paperwing/cloudrun.py` checks a run's inputs (the workflow's own checks), starts executions with them as
@@ -757,7 +838,10 @@ account, so a Claude Code session can promote an experiment (when the owner says
 Google credentials (with `marked_by=claude`, so the verdict says it is Claude's, not the owner's). `scripts/setup_cloud_run.sh` is the owner's one-time setup: service accounts `paperwing-run` (the
 job: bucket roles, the key) and `paperwing-deploy` (GitHub Actions only), and for `paperwing-store` (the storage
 account GitHub Actions and the site act as) the right to start this job with overrides and to read Cloud Run and its
-logs. The site only reads: it lists executions to hold a save while a run of the film is going (above). Tests:
+logs; and the Gemini service `paperwing-api` (it runs as `paperwing-run`, which may sign links as itself, with Cloud
+Run's sign-in check off: the ticket is the check). The deploy updates the service to the job's image too (it skips it,
+with a notice, until the setup has made it). The site starts runs of the job for Auto Produce and the .mp4 render
+(above), and lists executions to follow them and to hold a save while a run of the film is going. Tests:
 `tests/test_cloudrun.py`.
 
 **Measured (2026-11-30, four films).** 精卫 $4.92 (5 beats), 夸父 $4.60 (5), Little Red Riding Hood $5.29 (5; one clip
@@ -785,15 +869,17 @@ storyvid/
 │   │   └── aistudio/kuafu/  # AI Studio's 夸父 as a Paperwing Studio archive (a manifest's "archive")
 │   ├── review.py       # the automatic review: the owner's evaluation dimensions, scored (opt-in; section 4)
 │   ├── job.py          # one film run on Cloud Run; cloudrun.py starts, lists and follows runs
+│   ├── service.py      # the Generate buttons' Gemini service on Cloud Run; ticket.py, fixes.py (its tickets, budget)
+│   ├── estimate.py     # what a run would pay for (the dry run, the site's Auto Produce dialog, the service)
 │   ├── gcs.py, store.py, previews.py   # the bucket, film versions, the Library's preview copies
 │   ├── parity/         # the parity check against Paperwing's TypeScript server
-│   ├── webapp/         # the site's API (hosted.py, served by api/studio.py) and its local preview
+│   ├── webapp/         # the site's API (hosted.py, served by api/studio.py; runs.py: runs, tickets) and its preview
 │   └── ui/             # Paperwing's own React screens for the site (upstream/ copied unchanged, overrides/)
 ├── api/studio.py       # the site's Vercel function (api/requirements.txt: requests only)
 ├── vercel.json         # Vercel project config (docs/VERCEL.md)
 ├── middleware.ts       # the site's sign-in gate (Vercel Routing Middleware) in front of every page
-├── cloudrun/           # Dockerfile (+ its .dockerignore) of the Cloud Run job's image
-├── .github/workflows/  # cloud-run.yml: start a film run on Cloud Run; build and deploy the job
+├── cloudrun/           # Dockerfile (+ its .dockerignore) of the image the Cloud Run job and service run
+├── .github/workflows/  # cloud-run.yml: start a film run on Cloud Run; build and deploy the job and the service
 ├── scripts/            # build_site.sh (the Vercel build); sync_paperwing_ui.sh (copy upstream screens);
 │                       # setup_storage.sh, setup_cloud_run.sh (the owner's one-time Google Cloud setup)
 ├── docs/               # this document; STORAGE.md (the bucket), CLOUD_RUN.md (runs), VERCEL.md (the site)
@@ -810,12 +896,15 @@ storyvid/
 
 | Variable | Purpose |
 |---|---|
-| `GEMINI_API_KEY` | The Gemini key: the repository secret, which the deploy copies into Secret Manager for the Cloud Run job |
+| `GEMINI_API_KEY` | The Gemini key: the repository secret, which the deploy copies into Secret Manager for the Cloud Run job and service |
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |
 | `PAPERWING_CLIPS` | How a Paperwing manifest run asks for its clips: `no-sheets`, `settle` or both, overriding the manifest's `"clips"`; unset and no key: Paperwing's request |
-| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `PAPERWING_CLIPS`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
+| `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `PAPERWING_CLIPS`, `PAPERWING_REVIEW`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
+| `FILM`, `BUDGET_USD`, `MINUTES`, `MODE`, `PAPERWING_PARALLEL`, `EXPORT_ONLY` | The inputs of a run the site starts (Auto Produce, the .mp4 render): the film instead of a manifest |
+| `PAPERWING_SERVICE_URL` | The site, optional: the Gemini service's address (default: Cloud Run's address for `cloudRun.service` in `paperwing/store.json`) |
+| `PAPERWING_ORIGINS` | The Gemini service, optional: more page origins it answers (comma-separated), besides the site and local servers |
 | `PAPERWING_COMMIT` | The commit a Cloud Run image was built from (set by its build; versions record it) |
 | `STUDIO_PASSWORD` | The site: the sign-in for changes (unset: read-only) |
 | `STUDIO_VIEW_PASSWORD` | The site, optional: a sign-in that only views (with any password set, nothing is readable without a sign-in) |

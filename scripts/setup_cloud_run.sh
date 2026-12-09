@@ -15,9 +15,14 @@
 #     new service account paperwing-run: the bucket roles the storage account has (read, add, replace renders/
 #     only), the Gemini key, and read access to Cloud Run (so a run can see whether another run of its film is
 #     going);
+#   - the service "paperwing-api" (a placeholder until the next deploy puts the pipeline's image in it): the studio's
+#     Generate buttons, one Gemini call per press (paperwing/service.py). It runs as paperwing-run too, which may sign
+#     links to the films' files with its own key (it signs as itself, nothing else). Cloud Run's sign-in check is off
+#     for it, because the site's pages call it from the browser: each call carries a ticket the site signs for one
+#     signed-in editor and one film, and the service refuses calls without one;
 #   - a service account paperwing-deploy for the deploy workflow (.github/workflows/cloud-run.yml), usable only by
 #     GitHub Actions runs of zwangab91/storyvid (keyless, through the Workload Identity pool setup_storage.sh made): it
-#     pushes images, updates Cloud Run jobs and adds versions of the Gemini key, nothing else;
+#     pushes images, updates the Cloud Run job and service and adds versions of the Gemini key, nothing else;
 #   - for the studio and GitHub Actions (the storage account paperwing-store): starting the job with a run's inputs
 #     (on this job only), and reading Cloud Run's state and logs, so the studio can show a run's progress;
 #   - a $5/month budget alert on Cloud Run spending (emails the billing admins).
@@ -29,12 +34,14 @@ REGION=us-east1
 REPO_ID=1471463555                  # zwangab91/storyvid
 POOL=paperwing
 JOB=paperwing-run
+SERVICE=paperwing-api
 AR_REPO=paperwing
 SECRET=gemini-api-key
 RUN_SA_NAME=paperwing-run
 DEPLOY_SA_NAME=paperwing-deploy
 STORE_SA_NAME=paperwing-store
 PLACEHOLDER_IMAGE=us-docker.pkg.dev/cloudrun/container/job:latest
+PLACEHOLDER_SERVICE_IMAGE=us-docker.pkg.dev/cloudrun/container/hello:latest
 
 say() { printf '\n== %s\n' "$*"; }
 
@@ -109,8 +116,11 @@ gcloud secrets add-iam-policy-binding "$SECRET" --member="serviceAccount:$RUN_SA
   --role=roles/secretmanager.secretAccessor >/dev/null
 gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$RUN_SA" --role=roles/run.viewer \
   --condition=None >/dev/null
+gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" --member="serviceAccount:$RUN_SA" \
+  --role=roles/iam.serviceAccountTokenCreator >/dev/null
+echo "and sign links to the films' files as itself (the Gemini service hands them to the studio's pages)"
 
-say "What a deploy can do ($DEPLOY_SA): push images, update Cloud Run jobs, add versions of the Gemini key"
+say "What a deploy can do ($DEPLOY_SA): push images, update the Cloud Run job and service, add versions of the Gemini key"
 gcloud artifacts repositories add-iam-policy-binding "$AR_REPO" --location="$REGION" \
   --member="serviceAccount:$DEPLOY_SA" --role=roles/artifactregistry.writer >/dev/null
 gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:$DEPLOY_SA" --role=roles/run.developer \
@@ -130,6 +140,24 @@ else
   gcloud run jobs create "$JOB" --region="$REGION" --image="$PLACEHOLDER_IMAGE" --service-account="$RUN_SA" \
     --tasks=1 --max-retries=0 --task-timeout=10m
   echo "a placeholder: the first deploy (GitHub Actions, Cloud Run workflow) puts the pipeline in it"
+fi
+
+say "The Gemini service $SERVICE (the studio's Generate buttons)"
+if gcloud run services describe "$SERVICE" --region="$REGION" --format='value(metadata.name)' >/dev/null 2>&1; then
+  echo "already there"
+else
+  gcloud run deploy "$SERVICE" --region="$REGION" --image="$PLACEHOLDER_SERVICE_IMAGE" --service-account="$RUN_SA" \
+    --no-allow-unauthenticated --min-instances=0 --max-instances=1 --quiet
+  echo "a placeholder: the next deploy (GitHub Actions, Cloud Run workflow) puts the pipeline in it"
+fi
+# The studio's pages call it from the browser, which cannot sign in to Cloud Run: the site's ticket is the check.
+if gcloud run services update "$SERVICE" --region="$REGION" --no-invoker-iam-check --quiet >/dev/null 2>"${TMPDIR:-/tmp}/invoker.txt"; then
+  echo "Cloud Run's sign-in check is off for $SERVICE (calls without the site's ticket are refused by the service)"
+else
+  cat "${TMPDIR:-/tmp}/invoker.txt"
+  echo "turning off the check is not allowed here; letting anyone call it instead (the ticket is still the check)"
+  gcloud run services add-iam-policy-binding "$SERVICE" --region="$REGION" --member=allUsers \
+    --role=roles/run.invoker >/dev/null
 fi
 
 say "What the studio and GitHub Actions can do ($STORE_SA): start $JOB with a run's inputs, follow runs"
@@ -155,7 +183,7 @@ else
 fi
 
 say "Done. Nothing to paste back. These are the settings (already in paperwing/store.json):"
-echo "\"cloudRun\": {\"region\": \"$REGION\", \"job\": \"$JOB\", \"registry\": \"$REGION-docker.pkg.dev/$PROJECT_ID/$AR_REPO\", \"secret\": \"$SECRET\", \"runServiceAccount\": \"$RUN_SA\", \"deployServiceAccount\": \"$DEPLOY_SA\"}"
+echo "\"cloudRun\": {\"region\": \"$REGION\", \"job\": \"$JOB\", \"service\": \"$SERVICE\", \"registry\": \"$REGION-docker.pkg.dev/$PROJECT_ID/$AR_REPO\", \"secret\": \"$SECRET\", \"runServiceAccount\": \"$RUN_SA\", \"deployServiceAccount\": \"$DEPLOY_SA\"}"
 echo
-echo "Next: tell Claude it ran. The first deploy (GitHub Actions) builds the image, copies the Gemini key in and"
-echo "updates the job; from then on a run starts in a few seconds."
+echo "Next: tell Claude it ran. The next deploy (GitHub Actions) builds the image, copies the Gemini key in and"
+echo "updates the job and the service; from then on a run starts in a few seconds, and the site's Generate buttons work."

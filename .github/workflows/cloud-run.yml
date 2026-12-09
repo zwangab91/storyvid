@@ -19,7 +19,9 @@
 # The deploy (also on every push to main that changes the pipeline) signs in keylessly as the deploy account
 # (scripts/setup_cloud_run.sh), builds cloudrun/Dockerfile, pushes the image to Artifact Registry, copies the
 # repository secret GEMINI_API_KEY into Secret Manager when it changed, and points the job paperwing-run at the new
-# image, labelled with its commit. Until setup_cloud_run.sh has run it stops after the build, with a notice.
+# image, labelled with its commit, and the studio's Gemini service paperwing-api (paperwing/service.py: the site's
+# Generate buttons) at the same image. Until setup_cloud_run.sh has run it stops after the build, with a notice (and
+# it skips the service, with a notice, until setup_cloud_run.sh has made it).
 #
 # promote and mark change the bucket with python -m paperwing.store, signed in keylessly as the storage account (the
 # same as a run's start): a promotion is refused while the film is locked as Golden Master on the site. Nothing is
@@ -165,6 +167,7 @@ jobs:
               print(f"provider=projects/{c['projectNumber']}/locations/global/workloadIdentityPools/{c['pool']}/providers/{c.get('githubProvider', 'github')}")
               for k in ("region", "job", "registry", "secret", "runServiceAccount", "deployServiceAccount"):
                   print(f"{k}={cr[k]}")
+              print(f"service={cr.get('service', '')}")
           EOF
 
       - name: Build the image
@@ -180,6 +183,7 @@ jobs:
           docker run --rm --entrypoint python "$IMAGE" -c "
           import skia, numpy, requests
           from paperwing import job, cloudrun, cinema, fonts, manifest, pipeline, previews, review, store, __main__
+          from paperwing import service, fixes, ticket, estimate
           for f in fonts.FILES: fonts.font_path(f)
           print('image ok: skia', skia.__version__, 'fonts in', fonts.font_dir())"
           docker run --rm --entrypoint ffmpeg "$IMAGE" -hide_banner -version | head -1
@@ -259,6 +263,36 @@ jobs:
             echo "Job \`$JOB\` ($REGION) now runs \`$IMAGE\` (commit ${GITHUB_SHA:0:7}, ref $GITHUB_REF_NAME)."
             echo
             echo "[The job in the Cloud console](https://console.cloud.google.com/run/jobs/details/$REGION/$JOB/executions?project=$PROJECT)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy the Gemini service
+        if: steps.ready.outputs.ready == 'true' && steps.cfg.outputs.service != ''
+        env:
+          REGION: ${{ steps.cfg.outputs.region }}
+          SERVICE: ${{ steps.cfg.outputs.service }}
+          SECRET: ${{ steps.cfg.outputs.secret }}
+          RUN_SA: ${{ steps.cfg.outputs.runServiceAccount }}
+          PROJECT: ${{ steps.cfg.outputs.project }}
+          FP: ${{ steps.key.outputs.fp }}
+        run: |
+          # setup_cloud_run.sh makes the service (it alone may turn off Cloud Run's invoker check: the browser calls
+          # it directly and the site's ticket is the check); an update keeps that and changes only what it names.
+          if ! gcloud run services describe "$SERVICE" --region="$REGION" --format='value(metadata.name)' >/dev/null 2>err.txt; then
+            cat err.txt
+            echo "::notice title=The Gemini service is not set up yet::The site's Generate buttons need it: the project owner runs scripts/setup_cloud_run.sh again in Google Cloud Shell (docs/CLOUD_RUN.md), then deploys again."
+            exit 0
+          fi
+          # One button press is one request; a clip waits minutes for Omni, so a request may take up to an hour.
+          # At most 2 instances of 8 requests each; none while nobody presses a button.
+          gcloud run services update "$SERVICE" --region="$REGION" --image="$IMAGE" --service-account="$RUN_SA" \
+            --command=python --args=-m,paperwing.service --cpu=1 --memory=2Gi --timeout=3600 --concurrency=8 \
+            --min-instances=0 --max-instances=2 --set-secrets="GEMINI_API_KEY=$SECRET:latest" \
+            --update-labels="gemini-key=$FP,commit=${GITHUB_SHA:0:12}" --quiet
+          url=$(gcloud run services describe "$SERVICE" --region="$REGION" --format='value(status.url)')
+          {
+            echo "Service \`$SERVICE\` now runs it too: $url"
+            echo
+            echo "[The service in the Cloud console](https://console.cloud.google.com/run/detail/$REGION/$SERVICE/logs?project=$PROJECT)"
           } >> "$GITHUB_STEP_SUMMARY"
 
   start:

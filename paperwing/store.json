@@ -10,6 +10,7 @@
   "cloudRun": {
     "region": "us-east1",
     "job": "paperwing-run",
+    "service": "paperwing-api",
     "registry": "us-east1-docker.pkg.dev/gen-lang-client-0687362599/paperwing",
     "secret": "gemini-api-key",
     "runServiceAccount": "paperwing-run@gen-lang-client-0687362599.iam.gserviceaccount.com",

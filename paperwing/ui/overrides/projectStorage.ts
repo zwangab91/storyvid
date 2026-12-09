@@ -155,7 +155,7 @@ function byId(list: unknown): Map<string, Rec> {
  *  this browser (exportedRenders: the render is not stored, so the film does not record it). `base` is the project as
  *  last kept. */
 export function forSaving(p: StoryvidProject, base?: StoryvidProject): StoryvidProject {
-  const b = base as Rec | undefined;
+  const b = base as unknown as Rec | undefined;
   let out = keepStatus(p as unknown as Rec, b, 'referenceSheetStatus', 'referenceSheetError');
   out = keepStatus(out, b, 'musicStatus', 'musicError');
   if (Array.isArray(p.characters)) {
@@ -494,6 +494,23 @@ export async function saveVersion(id: string, label: string, force = false): Pro
       schedule(id); // a change made meanwhile starts the next draft
     }
   }
+}
+
+/** The film this story is kept as, made now if it is not one yet (a pilot as Paperwing ships it, which becomes a film
+ *  at its first change): a Generate or a run needs the film its files go into. Waits for the last change to be kept. */
+export async function ensureFilm(project: StoryProject): Promise<string> {
+  const id = project.id;
+  const st = await settle(id);
+  if (st?.key) return st.key;
+  const own = (project as StoryvidProject).storyvidStorage?.key;
+  if (own) return own;
+  if (!states.has(id)) adoptProject(project as StoryvidProject);
+  if (states.get(id)?.status === 'readonly') throw new Error('This story is read-only here.');
+  pending.set(id, forSaving(project as StoryvidProject, kept.get(id)));
+  await flush(id);
+  const after = states.get(id);
+  if (!after?.key) throw new Error(after?.error || 'This story could not be saved as a film, so nothing was made.');
+  return after.key;
 }
 
 /** After a Sync that did not send the story back (cloudArchive.ts): the draft is now this version. */

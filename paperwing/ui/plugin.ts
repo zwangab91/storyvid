@@ -22,6 +22,8 @@ const OVERRIDES: Record<string, string> = {
   'src/utils/projectStorage.ts': 'projectStorage.ts',
   'src/utils/googleAuth.ts': 'googleAuth.ts',
   'src/utils/googleDriveArchive.ts': 'cloudArchive.ts',
+  // Auto Produce: a run of the film on Cloud Run, followed here (overrides/cloudAutoProduce.ts)
+  'src/utils/autoPipelineRunner.ts': 'cloudAutoProduce.ts',
 };
 
 type Patch = { find: string; replace: string; times?: number };
@@ -92,6 +94,38 @@ const PATCHES: Record<string, Patch[]> = {
   // The versions page between the Library and the pipeline, the banner over the pipeline, and #versions=<key>
   // addresses (overrides/VersionsPage.tsx, overrides/nav.ts).
   'src/App.tsx': [
+    // Auto Produce is a run of the film on Cloud Run (overrides/cloudAutoProduce.ts). Stop stops that run (asked
+    // first); a run going when the film is opened (started in another tab, before a reload, or from a Claude session)
+    // is followed; and a Generate's files go into the film on screen (overrides/cloudService.ts).
+    {
+      find: '  const handleStopAutoPipeline = () => {\n    autoAbortRef.current?.abort();\n  };',
+      replace: '  const handleStopAutoPipeline = () => {\n    void stopCloudRun(autoRunState?.projectId);\n  };',
+    },
+    {
+      find:
+        '  const handleUpdateActiveProject = (updater: (prev: StoryProject) => StoryProject) => {\n' +
+        '    updateProjectById(activeProject.id, updater);\n  };\n',
+      replace:
+        '  const handleUpdateActiveProject = (updater: (prev: StoryProject) => StoryProject) => {\n' +
+        '    updateProjectById(activeProject.id, updater);\n  };\n' +
+        '  useEffect(() => setActiveStory(activeProject), [activeProject]);\n' +
+        '  const activeFilmKey = (activeProject as StoryvidProject | undefined)?.storyvidStorage?.key;\n' +
+        '  useEffect(() => {\n' +
+        "    if (!activeFilmKey || activeView !== 'workspace' || cloudFollowing()) return;\n" +
+        '    const id = activeProject.id;\n' +
+        '    const controller = new AbortController();\n' +
+        '    void attachCloudRun({\n' +
+        '      project: activeProject,\n' +
+        '      signal: controller.signal,\n' +
+        '      updateProject: (updater) => updateProjectById(id, updater),\n' +
+        '      onProgress: (next) => setAutoRunState(next),\n' +
+        '    });\n' +
+        '    return () => {\n' +
+        '      if (!cloudFollowing(id)) controller.abort();\n' +
+        '    };\n' +
+        '    // eslint-disable-next-line react-hooks/exhaustive-deps\n' +
+        '  }, [activeFilmKey, activeView]);\n',
+    },
     {
       find: "import { createInitialPilotProjects } from './data/pilotStories';",
       replace:
@@ -99,6 +133,9 @@ const PATCHES: Record<string, Patch[]> = {
         "import { freshLinks, relink, useFreshStories } from '../../overrides/pilotStories';\n" +
         "import { VersionBanner, VersionsPage, loadVersion, setHashKey, useStoryvidNav } from '../../overrides/VersionsPage';\n" +
         "import { cloudHasUnsyncedEdits, cloudRailState, setBrowseStory } from '../../overrides/cloudArchive';\n" +
+        "import { attachCloudRun, cloudFollowing, stopCloudRun } from '../../overrides/cloudAutoProduce';\n" +
+        "import { setActiveStory } from '../../overrides/cloudService';\n" +
+        "import { FixBudgetBar } from '../../overrides/CloudRuns';\n" +
         'import {\n  adoptProject,\n  blockReadOnlyEdit,\n  discardDraft,\n  getSaveState,\n  hasUnsavedWork,\n  isQuiet,\n' +
         '  isVisit,\n  onStorageChange,\n  restoreHome,\n  useSaveStates,\n  type StoryvidProject,\n' +
         "} from '../../overrides/projectStorage';",
@@ -257,7 +294,8 @@ const PATCHES: Record<string, Patch[]> = {
       find: "            {activeStage === 'auto' && (",
       replace:
         '            <VersionBanner\n              project={activeProject}\n              onReplace={replaceProject}\n' +
-        '              onShowVersions={() => showVersionsPage(activeProject.id)}\n            />\n\n' +
+        '              onShowVersions={() => showVersionsPage(activeProject.id)}\n            />\n' +
+        '            <FixBudgetBar project={activeProject} />\n\n' +
         "            {activeStage === 'auto' && (",
     },
     // Paperwing's Drive panel over Google Cloud (overrides/cloudArchive.ts). "Unsynced edits" is the film's draft (or a
@@ -596,33 +634,63 @@ const PATCHES: Record<string, Patch[]> = {
       replace: '      ) : (\n        <LogIn className="h-4 w-4 shrink-0 text-[#57534E]" />\n      )}\n      {false && (\n        <svg',
     },
   ],
-  // The Screening Room renders the film in the browser; here it can only be downloaded, not staged for a Drive sync.
-  // Under the header, the film the pipeline rendered (overrides/PipelineFilm.tsx).
+  // Every Generate goes to the studio's Gemini service on Cloud Run with a ticket for the film on screen
+  // (overrides/cloudService.ts pipelineFetch); the site's own API calls go as they are.
+  'src/utils/apiClient.ts': [
+    {
+      find: "} from '../types/studio';\n\nasync function getJson<T>",
+      replace: "} from '../types/studio';\nimport { pipelineFetch } from '../../../overrides/cloudService';\n\nasync function getJson<T>",
+    },
+    {
+      find: 'async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {\n  const response = await fetch(url, {',
+      replace: 'async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {\n  const response = await pipelineFetch(url, {',
+    },
+  ],
+  // Auto Produce: the run on Cloud Run, its budget and its log (overrides/CloudRuns.tsx).
+  'src/components/StageAutoProduce.tsx': [
+    {
+      find: "import { useEffect, useState } from 'react';\nimport type { StageId, StoryProject } from '../types/studio';",
+      replace:
+        "import { useEffect, useState } from 'react';\nimport type { StageId, StoryProject } from '../types/studio';\n" +
+        "import { CloudRunNote } from '../../../overrides/CloudRuns';",
+    },
+    {
+      find: '      {/* Run Status Banner (Error / Cancelled / Completed) */}',
+      replace: '      <CloudRunNote project={project} />\n\n      {/* Run Status Banner (Error / Cancelled / Completed) */}',
+    },
+  ],
+  // The Screening Room: under the header, the film the pipeline rendered (overrides/PipelineFilm.tsx) and a render
+  // running on Cloud Run (overrides/CloudRuns.tsx). .mp4 is rendered on Cloud Run, as a pipeline run renders it, and
+  // kept with a new version (Paperwing records the film in the browser and has its own server convert the recording,
+  // /api/export/mp4/*, which this site does not have); .webm is still recorded in the browser, to download.
   'src/components/StageScreeningRoom.tsx': [
     {
       find: "import { AudioLocaleSwitcher } from './AudioLocaleSwitcher';",
-      replace: "import { AudioLocaleSwitcher } from './AudioLocaleSwitcher';\nimport { PipelineFilm } from '../../../overrides/PipelineFilm';",
+      replace:
+        "import { AudioLocaleSwitcher } from './AudioLocaleSwitcher';\nimport { PipelineFilm } from '../../../overrides/PipelineFilm';\n" +
+        "import { CloudRenderNote } from '../../../overrides/CloudRuns';\nimport { renderOnCloudRun } from '../../../overrides/cloudAutoProduce';",
     },
     {
       find: '      {/* Picture-locked Audio Track / Language Dub Switcher */}',
-      replace: '      <PipelineFilm project={project} />\n\n      {/* Picture-locked Audio Track / Language Dub Switcher */}',
+      replace:
+        '      <PipelineFilm project={project} />\n      <CloudRenderNote project={project} />\n\n' +
+        '      {/* Picture-locked Audio Track / Language Dub Switcher */}',
     },
     {
       find: 'and stage `.mp4` or `.webm` masters for Google Drive Sync.',
-      replace: 'and render a `.webm` master in your browser to download, or download the film the pipeline rendered.',
+      replace: 'and render the `.mp4` master on Cloud Run (kept with a new version of the film), or a `.webm` in your browser to download.',
     },
-    // .mp4 records the film and then hands the recording to Paperwing's own server to convert (/api/export/mp4/*,
-    // cinemaEngine.ts), which the hosted site does not have: it would fail after the whole recording. .webm is the
-    // default and .mp4 is off, with why.
-    { find: "useState<'mp4' | 'webm'>('mp4')", replace: "useState<'mp4' | 'webm'>('webm')" },
     {
-      find: '                key={fmt}\n                type="button"\n                disabled={isExporting}\n',
+      find: "  const handleExportFilm = async (format: 'mp4' | 'webm' = exportFormat) => {\n    setIsPlaying(false);\n",
       replace:
-        '                key={fmt}\n                type="button"\n                disabled={isExporting || fmt === \'mp4\'}\n' +
-        "                title={fmt === 'mp4' ? \"Not on this site: .mp4 needs Paperwing's own server to convert the recording. Render .webm here, or download the pipeline's .mp4 film above.\" : undefined}\n",
+        "  const handleExportFilm = async (format: 'mp4' | 'webm' = exportFormat) => {\n    setIsPlaying(false);\n" +
+        "    if (format === 'mp4') {\n      void renderOnCloudRun(project, onUpdateProject);\n      return;\n    }\n",
     },
     { find: 'cursor-pointer disabled:opacity-55 ${', replace: 'cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${' },
-    { find: 'Stage Film for Drive (.{exportFormat})', replace: 'Render Film (.{exportFormat})' },
+    {
+      find: 'Stage Film for Drive (.{exportFormat})',
+      replace: "{exportFormat === 'mp4' ? 'Render Film on Cloud Run (.mp4)' : 'Render Film (.webm)'}",
+    },
     { find: 'Cancel Staging ({exportPercent}%)', replace: 'Cancel Render ({exportPercent}%)' },
     { find: 'setExportLabel(`Staging ${fileName} for Google Drive sync (06_renders/)...`);', replace: 'setExportLabel(`Finishing ${fileName}...`);' },
     {

@@ -94,11 +94,13 @@ class PaperwingUI:
         f.media_urls(media_refs(p))
         return with_media_urls(p, lambda rel: f.media_url(rel))
 
-    def refs_back(self, f: BucketFolder | None, p: dict) -> dict:
+    def refs_back(self, f: BucketFolder | None, p: dict, added: dict | None = None) -> dict:
         """Undo `links`: every link to the film's files or to Paperwing's pilot art goes back to the reference it was
         made from, wherever it is in the project. `links` replaces a reference wherever its text appears, so a copy of
         it outside the media fields (a language's own copy in audioLocales, which holds the active language's voices a
         second time) comes back as a link too; and Paperwing's language switcher copies the live links in the browser.
+        A link to a file a Generate button made (paperwing/service.py saves it under the film's media/ with its name
+        in the project in its metadata) becomes that name, and its entry goes into `added` for the draft's file map.
         A signed link that is left over is refused: it would stop working within hours."""
         bucket = self.app.st.b.name
         by_object = {}
@@ -121,6 +123,10 @@ class PaperwingUI:
             if u.scheme == "https" and u.netloc == GCS_HOST and u.path.startswith(f"/{bucket}/"):
                 obj = urllib.parse.unquote(u.path[len(bucket) + 2:])
                 rel = by_object.get(obj)
+                if rel is None and f is not None and added is not None:
+                    rel = self._made_here(f, obj, added)
+                    if rel:
+                        by_object[obj] = rel
                 if rel is None:
                     raise BadSave(400, f"{obj} is not one of this film's files.")
                 return rel
@@ -145,6 +151,28 @@ class PaperwingUI:
                                    "the story and make the change again.")
             return got
         return walk(map_media(p, back), "", False)
+
+    def _made_here(self, f: BucketFolder, obj: str, added: dict) -> str | None:
+        """The name in the project of a file the studio's Gemini service made for this film (paperwing/service.py
+        Service.keep), from the file's metadata, checked against its object name (which holds its hash); None if obj is
+        not one."""
+        prefix = f"{f.area}/{f.film}/media/"
+        if not obj.startswith(prefix):
+            return None
+        meta = self.app.st.b.meta(obj)
+        md = (meta or {}).get("metadata") or {}
+        rel, sha = md.get("rel"), md.get("sha256")
+        if not (isinstance(rel, str) and isinstance(sha, str) and rel.startswith("media/studio-")):
+            return None
+        try:
+            S.safe_rel(rel)
+        except StoreError:
+            return None
+        if S.content_object(f"{f.area}/{f.film}", rel, sha) != obj:
+            return None
+        added[rel] = {"object": obj, "generation": str(meta.get("generation") or ""),
+                      "bytes": int(meta.get("size") or 0), "sha256": sha}
+        return rel
 
     # ------------------------------------------------------------------ the Library
     def storage(self, f: BucketFolder | None, p: dict, role: str | None, latest: int | None = None,
@@ -420,8 +448,9 @@ class PaperwingUI:
             if not isinstance(base, int) or isinstance(base, bool) or not 1 <= base <= f.version:
                 base = f.version
             on = f.rec if base == f.version else app.st.record(f.area, f.film, base)
+        made: dict = {}  # files the studio's Generate buttons made for this change (paperwing/service.py)
         new = self.refs_back(self.draft_folder(f, on) if d is not None else
-                             BucketFolder(app.st, f.area, f.film, on, app.pilot_url), project)
+                             BucketFolder(app.st, f.area, f.film, on, app.pilot_url), project, made)
         restored = d.get("restoredFrom") if d else None
         # what the change is measured against: the version the draft started from (or holds), never the draft itself
         if restored:
@@ -447,7 +476,7 @@ class PaperwingUI:
                  "restoredFrom": restored,
                  "records": {**(on.get("records") or {}), "project.json": json.dumps(new, ensure_ascii=False,
                                                                                      indent=1)},
-                 "files": dict(on.get("files") or {}), "renders": dict(on.get("renders") or {})}
+                 "files": {**(on.get("files") or {}), **made}, "renders": dict(on.get("renders") or {})}
         gen = self._put_draft(f, draft, gen)
         return {"key": f.key, "base": base, "latest": f.version, "draft": True, "draftGen": gen, "saved": now,
                 "what": draft["what"], "stale": base != f.version, "changed": True}

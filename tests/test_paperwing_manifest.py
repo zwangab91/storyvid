@@ -152,6 +152,43 @@ def test_a_retake_makes_only_those_beats_clips_again_and_renders_the_film(tmp_pa
     assert len(gem.calls) == n + 1
 
 
+def test_a_film_manifest_works_on_the_film_in_its_folder(tmp_path, gem, monkeypatch):
+    """The studio's runs (paperwing/job.py writes a "film" manifest after loading the film from the bucket): Auto
+    Produce on the project as it is, in the project's own language; export_only renders it and pays for nothing."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)  # the film as an earlier run left it
+    p = project(out)
+    n, films = len(gem.calls), len(gem.exported)
+    film = manifest(tmp_path, "site", film=True)
+    assert M.base_locale(M.load(film), p) == p["language"] == "zh"
+    r = M.run(film, out, log=quiet)  # nothing is missing: Complete Missing Steps pays for nothing
+    assert r["spent_usd"] == 0 and len(gem.calls) == n and len(gem.exported) == films + 1
+    monkeypatch.setenv("PAPERWING_RETAKE", "2")
+    r = M.run(film, out, log=quiet)
+    assert len(gem.calls) == n + 1 and clip_calls(gem.calls[n:]) and r["spent_usd"] > 0
+    monkeypatch.delenv("PAPERWING_RETAKE")
+    render = manifest(tmp_path, "render", film=True, export_only=True)
+    assert M.run(render, out, dry_run=True, log=quiet) == {"estimated_usd": 0.0, "spent_usd": 0.0}
+    r = M.run(render, out, log=quiet)
+    assert r["spent_usd"] == 0 and len(gem.calls) == n + 1 and len(gem.exported) == films + 3
+    with pytest.raises(M.ManifestError, match="there is none"):  # the job writes the film into the folder first
+        M.run(film, str(tmp_path / "empty"), log=quiet)
+    with pytest.raises(M.ManifestError, match="no film to render"):
+        M.run(render, str(tmp_path / "empty2"), log=quiet)
+    p = project(out)
+    p["scenes"][1].pop("videoClipUrl")
+    json.dump(p, open(os.path.join(out, "project.json"), "w", encoding="utf-8"))
+    with pytest.raises(M.ManifestError, match="no clip for beat 2"):  # a film with a beat to make is not rendered
+        M.run(render, out, log=quiet)
+    monkeypatch.setenv("PAPERWING_STAGES", "videos")
+    with pytest.raises(M.ManifestError, match="as it is"):
+        M.run(render, out, log=quiet)
+    for bad in ({"film": "yes"}, {"film": True, "pilot": "pilot-kuafu"}, {"film": True, "dub": ["en"]},
+                {"film": True, "export_only": "yes"}):
+        with pytest.raises(M.ManifestError):
+            M.load(manifest(tmp_path, "bad", **bad))
+
+
 def test_a_retake_is_refused_where_it_cannot_mean_what_it_says(tmp_path, gem, monkeypatch):
     mf = manifest(tmp_path, pilot="pilot-kuafu")
     out = str(tmp_path / "out")

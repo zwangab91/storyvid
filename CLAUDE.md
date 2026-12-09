@@ -34,8 +34,9 @@ python -m paperwing studio                        # the site locally: built page
 # the site: https://paperwing-studio.vercel.app/ (Vercel project paperwing-studio, team ZTW; docs/VERCEL.md), all of
 #   it behind the sign-in (middleware.ts). / opens /paperwing/, Paperwing's own screens (paperwing/ui + overrides/):
 #   every story, a versions page per story, every change kept in the film's draft, the Drive panel's Sync makes a
-#   version (Paperwing's Drive panel and Library, over the bucket). Its Generate buttons are off until Milestone 2:
-#   runs are dispatched from a Claude session.
+#   version (Paperwing's Drive panel and Library, over the bucket). Its Auto Produce and .mp4 render start the
+#   Cloud Run job (estimate and budget first), its Generate buttons call the Gemini service paperwing-api on Cloud
+#   Run (one scene, within the film's fix budget); only the studio password spends (Milestone 2, ARCHITECTURE.md).
 python -m paperwing.store --help                 # films in the bucket (docs/STORAGE.md): history, pull, promote, restore
 python -m paperwing.store --studio https://paperwing-studio.vercel.app pull films/pw_<name> <dir>
                                                  # read a film from a Claude session: through the site (read token)
@@ -153,13 +154,11 @@ marked failed after saving everything: export locally with the command above.
   Animation Production") since 2026-12-06. Still to come: a Files view, "Run from this version", reuse of unchanged
   steps, the Drive delivery copy, and the owner's decision on `generated-assets` (STORAGE.md, Status).
 - **Milestone 2: the site's own buttons make films, on Google Cloud** (the owner chose Cloud Run over Vercel Pro on
-  2026-12-07; Vercel only serves the site's pages and API). Not built yet: today the site refuses generate and export
-  calls, and a Claude session starts every run through `cloud-run.yml`. Still to build:
-  1. Paperwing's Generate / Auto Produce and export start the Cloud Run job for that film. The site's storage account
-     can already start it (`run.jobsExecutorWithOverrides`, `scripts/setup_cloud_run.sh`), and `cloudrun.start` exists.
-     The site's old run button (`/studio/`, a73508a) went with that app on 2026-12-08 (7d83d5b).
-  2. Scene-level fix buttons (one sheet, keyframe or clip) on a Cloud Run *service* that reads the Gemini key from
-     Secret Manager, under each film's budget.
+  2026-12-07; Vercel only serves the site's pages and API). Built 2026-12-09 (ARCHITECTURE.md, "Making films from the
+  site"): Auto Produce and the .mp4 render start the Cloud Run job (`webapp/runs.py`, the job's `FILM` runs), the
+  Generate buttons go to the Cloud Run service `paperwing-api` (`service.py`, `ticket.py`, `fixes.py`). The service
+  goes live once the owner re-runs `scripts/setup_cloud_run.sh` and a deploy follows; the site's part goes live with
+  `main`. A Claude session still starts manifest runs and experiments through `cloud-run.yml`.
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 

@@ -109,7 +109,8 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
                          "DRY_RUN": True})
     assert ok == {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "films", "EXPERIMENT": "", "FROM": "",
                   "NOTE": "", "PAPERWING_STAGES": "videos music", "PAPERWING_RETAKE": "", "PAPERWING_CLIPS": "",
-                  "PAPERWING_REVIEW": "", "DRY_RUN": "true", "NEW": "false"}
+                  "PAPERWING_REVIEW": "", "DRY_RUN": "true", "NEW": "false", "FILM": "", "BUDGET_USD": "",
+                  "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false"}
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "Only"})["PAPERWING_REVIEW"] == "only"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_RETAKE": "8, 3 8"})["PAPERWING_RETAKE"] == "3 8"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json",
@@ -131,6 +132,35 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "judge"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "only", "PAPERWING_RETAKE": "3"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "only", "PAPERWING_STAGES": "videos"}):
+        with pytest.raises(ValueError):
+            C.check_inputs(bad)
+
+
+def test_a_run_the_studio_starts_names_its_film_and_its_budget():
+    ok = C.check_inputs({"FILM": "custom-moon", "BUDGET_USD": "7.5", "MODE": "smart-complete",
+                         "PAPERWING_PARALLEL": "3", "PAPERWING_REVIEW": "on", "NOTE": "Auto Produce in the studio"})
+    assert C.target_of(ok) == ("films", "custom-moon")
+    assert (ok["MANIFEST"], ok["BUDGET_USD"], ok["MINUTES"], ok["PAPERWING_PARALLEL"]) == ("", "7.50", "", "3")
+    exp = C.check_inputs({"FILM": "moon-try", "AREA": "experiments", "BUDGET_USD": "2"})
+    assert C.target_of(exp) == ("experiments", "moon-try")
+    render = C.check_inputs({"FILM": "custom-moon", "EXPORT_ONLY": "true"})  # free: no budget needed
+    assert render["EXPORT_ONLY"] == "true" and render["BUDGET_USD"] == ""
+    assert C.check_inputs({"FILM": "custom-moon", "DRY_RUN": "true"})["BUDGET_USD"] == ""
+    for bad in ({"FILM": "custom-moon"},  # a paid run needs its budget
+                {"FILM": "custom-moon", "BUDGET_USD": "0"}, {"FILM": "custom-moon", "BUDGET_USD": "500"},
+                {"FILM": "custom-moon", "BUDGET_USD": "lots"},
+                {"FILM": "custom-moon", "MANIFEST": "paperwing/runs/pw_red_r3.json", "BUDGET_USD": "1"},
+                {"FILM": "../x", "BUDGET_USD": "1"},
+                {"FILM": "custom-moon", "BUDGET_USD": "1", "AREA": "experiments", "EXPERIMENT": "other"},
+                {"FILM": "custom-moon", "BUDGET_USD": "1", "AREA": "experiments", "FROM": "films/x"},
+                {"FILM": "custom-moon", "BUDGET_USD": "1", "NEW": "true"},
+                {"FILM": "custom-moon", "BUDGET_USD": "1", "MODE": "everything"},
+                {"FILM": "custom-moon", "BUDGET_USD": "1", "MINUTES": "600"},
+                {"FILM": "custom-moon", "BUDGET_USD": "1", "PAPERWING_PARALLEL": "9"},
+                {"FILM": "custom-moon", "EXPORT_ONLY": "true", "PAPERWING_STAGES": "videos"},
+                {"FILM": "custom-moon", "EXPORT_ONLY": "true", "PAPERWING_REVIEW": "on"},
+                {"MANIFEST": "paperwing/runs/pw_red_r3.json", "BUDGET_USD": "5"},  # a manifest has its own
+                {"MANIFEST": "paperwing/runs/pw_red_r3.json", "EXPORT_ONLY": "true"}):
         with pytest.raises(ValueError):
             C.check_inputs(bad)
 
@@ -192,7 +222,8 @@ def test_a_run_starts_with_its_inputs_as_the_jobs_environment(cloud, run):
     env = {v["name"]: v["value"] for v in body["overrides"]["containerOverrides"][0]["env"]}
     assert env == {"MANIFEST": "paperwing/runs/pw_red_r3.json", "AREA": "films", "EXPERIMENT": "", "FROM": "",
                    "NOTE": "", "PAPERWING_STAGES": "videos", "PAPERWING_RETAKE": "", "PAPERWING_CLIPS": "",
-                   "PAPERWING_REVIEW": "", "DRY_RUN": "false", "NEW": "false"}
+                   "PAPERWING_REVIEW": "", "DRY_RUN": "false", "NEW": "false", "FILM": "", "BUDGET_USD": "",
+                   "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false"}
     assert "GEMINI_API_KEY" not in env and body["overrides"]["taskCount"] == 1  # the key is the job's own
     assert e["id"] == "cr-paperwing-run-00001" and e["status"] == "queued" and e["target"] == "films/pw_red_r3"
     assert e["url"] == ("https://console.cloud.google.com/run/jobs/executions/details/us-east1/paperwing-run-00001/"
@@ -202,6 +233,14 @@ def test_a_run_starts_with_its_inputs_as_the_jobs_environment(cloud, run):
     assert e["experiment"].startswith("pw_red_r3-") and e["target"] == f"experiments/{e['experiment']}"
     with pytest.raises(ValueError):
         cloud.start({"MANIFEST": "paperwing/runs/x.json", "FROM": "films/x"})
+    # a run the studio starts: the film itself, in either area, with its budget; its title says what it does
+    e = cloud.start({"FILM": "moon-try", "AREA": "experiments", "BUDGET_USD": "3", "MODE": "fresh-rebuild"})
+    env = {v["name"]: v["value"] for v in run.calls[-1][2]["overrides"]["containerOverrides"][0]["env"]}
+    assert (env["FILM"], env["EXPERIMENT"], env["BUDGET_USD"], env["MODE"]) == ("moon-try", "", "3.00", "fresh-rebuild")
+    assert e["target"] == "experiments/moon-try" and e["experiment"] == "moon-try" and e["film"] == "moon-try"
+    assert e["title"] == "moon-try: Auto Produce from the studio (experiment moon-try)" and e["budget"] == "3.00"
+    e = cloud.start({"FILM": "custom-moon", "EXPORT_ONLY": "true"})
+    assert e["title"] == "custom-moon: render the film from the studio" and e["exportOnly"] is True
 
 
 def test_executions_read_as_runs_and_only_unfinished_ones_of_a_film_are_active(cloud, run):
@@ -295,7 +334,8 @@ FAKE_MAKE = textwrap.dedent('''
         if not os.path.exists(path):
             open(path, "wb").write(("clip " + s["id"]).encode() * 50)
     json.dump(p, open(os.path.join(out, "project.json"), "w"))
-    json.dump({"total_usd": 0.5 * len(p["scenes"]), "calls": []}, open(os.path.join(out, "spend.json"), "w"))
+    json.dump({"total_usd": 0.5 * len(p["scenes"]), "calls": [{"model": "m", "usd": 0.5} for _ in p["scenes"]]},
+              open(os.path.join(out, "spend.json"), "w"))
     sys.exit(int(os.environ.get("FAKE_EXIT") or 0))
 ''')
 
@@ -394,6 +434,29 @@ def test_a_failed_run_still_saves_what_it_made_and_reports_the_failure(jobenv, m
     monkeypatch.setenv("FAKE_EXIT", "1")
     rc, _ = go(1, NEW="true", FAKE_EXIT="1")
     assert rc == 1 and st.latest_number("films", "pw_red_r3") == 1
+
+
+def test_a_studio_run_works_on_the_film_as_saved_with_its_own_manifest(jobenv, capsys):
+    st, go = jobenv["st"], jobenv["go"]
+    assert go(1, NEW="true")[0] == 0  # films/pw_red_r3 v1: one clip, $0.50 spent (FAKE_MAKE's spend.json)
+    # the studio names the film, not a manifest; the job writes the manifest beside the film's folder
+    rc, calls = go(2, MANIFEST="", FILM="pw_red_r3", BUDGET_USD="4", MODE="fresh-rebuild", PAPERWING_PARALLEL="2",
+                   NOTE="Auto Produce in the studio")
+    assert rc == 0 and calls[0]["seen"] == ["video-1.mp4"]
+    path = calls[0]["argv"][0]
+    m = json.loads(open(path).read())
+    assert m == {"kind": "paperwing", "film": True, "minutes": 150, "export": True, "mode": "fresh-rebuild",
+                 "export_only": False, "budget_usd": 4.5}  # this run's $4 on top of the $0.50 spent
+    assert os.path.dirname(calls[0]["argv"][2]) == os.path.dirname(path)  # beside the film's folder, not in it
+    rec = st.record("films", "pw_red_r3")
+    assert rec["version"] == 2 and rec["note"] == "Auto Produce in the studio"
+    assert not any("manifest" in k for k in rec["files"])
+    assert "this run may spend $4.00 (the film had spent $0.50)" in capsys.readouterr().out
+    rc, calls = go(3, MANIFEST="", FILM="pw_red_r3", EXPORT_ONLY="true")
+    assert rc == 0 and json.loads(open(calls[0]["argv"][0]).read())["export_only"] is True
+    # a film the bucket does not have is refused: the studio runs only films it has saved
+    rc, calls = go(4, MANIFEST="", FILM="not-saved", BUDGET_USD="1")
+    assert rc == 3 and calls == [] and "has no versions" in capsys.readouterr().out
 
 
 def test_the_job_refuses_what_it_cannot_run(jobenv, capsys):
