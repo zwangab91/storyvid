@@ -55,6 +55,12 @@ def new_beats(speech_sec: float) -> int:
     return 7 if speech_sec <= 7 * CLIP_SEC else max(8, round(speech_sec / (2 * CLIP_SEC)))
 
 
+def storyboard_usd(beats: int | None = None) -> float:
+    """At most what one storyboard costs (the Director's call and its search-grounding research): STORYBOARD_USD for up
+    to 20 beats (a 7-beat storyboard has cost $0.15-0.30), more for a longer one, whose answer is longer."""
+    return round(STORYBOARD_USD * max(1.0, (beats or 0) / 20), 4)
+
+
 def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = (), stages=None,
              paperwing: str = PAPERWING, beats=None) -> dict:
     """What a run of these stages (None: all) would pay for, at list prices: only what Auto Produce will make, i.e.
@@ -99,7 +105,7 @@ def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()
             moods = get_active_project_moods(project) if scenes else []
             cues = len(moods) if fresh else sum(1 for m in moods if not get_mood_cue_track(project, m).get("audio"))
     images = sheets + keyframes
-    usd = (STORYBOARD_USD if storyboard else 0) + (VOICE_SESSION_USD if voices else 0) + images * IMAGE_USD \
+    usd = (storyboard_usd(n if beats else None) if storyboard else 0) + (VOICE_SESSION_USD if voices else 0) + images * IMAGE_USD \
         + video * CLIP_USD_PER_SEC + cues * CUE_USD
     # a dub is one One-Take session per locale (chapters of <= 6 beats / ~55 s, TTS + alignment only), recorded after
     # the clips and only when not every beat of that locale has a take yet

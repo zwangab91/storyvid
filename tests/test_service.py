@@ -350,3 +350,40 @@ def test_the_site_keeps_a_file_a_generate_button_made_and_refuses_a_forged_one(s
         code, out = js("POST", "/api/ui/save", {"key": KEY, "base": sv["version"], "draftGen": sv["draftGen"],
                                                 "project": f})
         assert code == 400 and "is not one of this film's files" in out["error"], out
+
+
+def test_a_storyboard_asks_for_the_beats_the_film_length_says_and_otherwise_sends_paperwings_request(bucket):
+    text = "夸父追赶太阳，" * 160  # ~1120 characters read aloud: ~362 s, so about 45 beats from the story text
+    base = {"title": "Kuafu", "nativeTitle": "夸父逐日", "language": "zh", "sourceText": text}
+    n = P.story_beats(text, "zh")
+    assert n == 45
+
+    def direct(beats=None):
+        gem = FakeGemini()
+        ai = Client(api_key="test", ledger=Ledger(), session=gem, log=lambda *a: None)
+        P.generate_storyboard(ai, "Kuafu", "夸父逐日", "zh", text, False, **({"beats": beats} if beats else {}))
+        return [c[1:] for c in gem.calls]
+
+    for beats, asked in ((None, None), ("paperwing", None), ("story", n), (12, 12)):
+        svc, gem = make_service(bucket)
+        status, out = svc.handle("storyboard", {**base, **({"beats": beats} if beats else {})}, claims())
+        assert status == 200, (beats, out)
+        assert [c[1:] for c in gem.calls] == direct(asked), beats
+        instruction = gem.calls[0][2]["systemInstruction"]["parts"][0]["text"]
+        assert ("Break the provided story into 5 to 8 cohesive visual beats" in instruction) == (asked is None)
+        if asked:
+            assert f"Break the provided story into about {asked} cohesive visual beats" in instruction
+    led = fixes.read(bucket["st"].b, "films", KEY)[0]
+    assert led["open"] == {}
+
+    for bad in ("Story", 4, 61, 12.5, True, "35"):
+        svc, gem = make_service(bucket)
+        status, out = svc.handle("storyboard", {**base, "beats": bad}, claims())
+        assert status == 400 and out["error"].startswith('beats is "story", "paperwing" or a whole number'), bad
+        assert gem.calls == []
+
+
+def test_a_long_storyboard_is_held_against_the_fix_budget_at_more_than_a_short_one():
+    from paperwing.estimate import STORYBOARD_USD, storyboard_usd
+    assert storyboard_usd() == storyboard_usd(7) == storyboard_usd(20) == STORYBOARD_USD
+    assert storyboard_usd(40) == round(2 * STORYBOARD_USD, 4) and storyboard_usd(60) == round(3 * STORYBOARD_USD, 4)

@@ -41,7 +41,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import fixes, ticket
 from . import gcs as G
 from . import pipeline as P
-from .estimate import CLIP_USD_PER_SEC, CUE_USD, DUB_CHAPTER_USD, IMAGE_USD, STORYBOARD_USD
+from .estimate import CLIP_USD_PER_SEC, CUE_USD, DUB_CHAPTER_USD, IMAGE_USD, storyboard_usd
 from .genai import Client, GeminiError, Ledger, StopRun
 from .store import MEDIA_CACHE, content_object
 
@@ -99,6 +99,20 @@ def text_or_none(v):
 
 def is_number(v) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def story_beats_asked(raw, source_text: str, language: str) -> int | None:
+    """The storyboard step's "beats" (the site's Film length, overrides/StoryboardLength.tsx; a deviation,
+    docs/ARCHITECTURE.md): absent, null or "paperwing" asks for Paperwing's 5 to 8 (its own request); "story" for as
+    many as the story text needs (pipeline.story_beats); a whole number from 5 to 60 for that many."""
+    if raw is None or raw == "" or raw == "paperwing":
+        return None
+    if raw == "story":
+        return P.story_beats(source_text, language)
+    if isinstance(raw, int) and not isinstance(raw, bool) and P.BEATS_RANGE[0] <= raw <= P.BEATS_RANGE[1]:
+        return raw
+    raise Refused(400, f'beats is "story", "paperwing" or a whole number from {P.BEATS_RANGE[0]} to '
+                       f'{P.BEATS_RANGE[1]}.')
 
 
 class Service:
@@ -175,9 +189,11 @@ class Service:
                       for c in (x if isinstance(x, dict) else {} for x in locked)] if isinstance(locked, list) else None
             title = js_str(b.get("title"), "Untitled Story")[:200]
             native = js_str(b.get("nativeTitle") or b.get("title"), "Untitled Story")[:200]
-            return STORYBOARD_USD, lambda ai: P.generate_storyboard(
+            beats = story_beats_asked(b.get("beats"), src.strip(), lang(b.get("language")))
+            return storyboard_usd(beats), lambda ai: P.generate_storyboard(
                 ai, title, native, lang(b.get("language")), src.strip(), bool(b.get("useSearchGrounding")),
-                preserve_locked_cast=bool(b.get("preserveLockedCast")), locked_characters=locked)
+                preserve_locked_cast=bool(b.get("preserveLockedCast")), locked_characters=locked,
+                **({"beats": beats} if beats else {}))
         if step == "split-beat":
             s = b.get("scene")
             if not isinstance(s, dict) or not s.get("narrationText") or not isinstance(s.get("narrationText"), str):

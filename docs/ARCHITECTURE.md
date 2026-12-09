@@ -351,7 +351,7 @@ The differences are:
 - `"beats"` (a manifest key, a whole number from 5 to 60 or `"story"`; `PAPERWING_BEATS`, the workflow's `beats`
   input and the site's Film length, overrides it when set, and `--beats` on `python -m paperwing make` overrides both;
   unset by default): how many beats the Director is asked for when a run makes a storyboard (a fresh rebuild, or a
-  story without one). Paperwing's Director instruction asks for "5 to 8 cohesive visual beats (or more beats if the
+  story without one); the site's Generate Storyboard (Stage 01) sends it as the storyboard step's `beats` (below). Paperwing's Director instruction asks for "5 to 8 cohesive visual beats (or more beats if the
   source manuscript is long)" of one 6–11 s shot each; in practice it condenses any manuscript, however long, into
   7–8 beats of about 25 characters or 20 words of narration, a film of about a minute (the Dec 9 rebuilds of Kuafu
   and Jingwei from 2.3–2.6 min retellings came back with 7 beats, using about a third of the text). `"story"` asks
@@ -759,7 +759,13 @@ and the pages refuse before asking). A film locked as Golden Master starts nothi
   Director for as many beats as the story text needs (`"beats": "story"` above; the owner's choice, Dec 9: "the
   number of beats should be determined by the story text"), with Paperwing's 5 to 8 as the other choice; the estimate
   (`/api/ui/run/estimate`'s `lengths`) prices each, and the choice reaches the job as `PAPERWING_BEATS`. All of these
-  show in the estimate before the run starts.
+  show in the estimate before the run starts. Stage 01's Generate Storyboard has the same Film length beside it
+  (`overrides/StoryboardLength.tsx`, patched into `StageStoryBeats.tsx` by `plugin.ts`; "From the story text: about N
+  beats" unless Paperwing's 5 to 8 is picked, N counted as `pipeline.story_beats` counts it): the request carries
+  `beats` (`"story"`, `"paperwing"` or 5–60), which the service turns into the Director's beat count
+  (`service.story_beats_asked`); absent or `"paperwing"`, the service sends Paperwing's own request. A storyboard of
+  more than 20 beats is held against the fix budget at more than one of 7 (`estimate.storyboard_usd`: $0.60 up to 20
+  beats, then in proportion; a 7-beat storyboard has cost $0.15–0.30).
 
 **The sign-in gate (`middleware.ts`).** Vercel Routing Middleware in front of every page and file except `/api/`
 (which checks the same itself): a request passes with the studio's session cookie (`pw_studio`, for the view or the

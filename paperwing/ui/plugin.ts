@@ -645,6 +645,46 @@ const PATCHES: Record<string, Patch[]> = {
       find: 'async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {\n  const response = await fetch(url, {',
       replace: 'async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {\n  const response = await pipelineFetch(url, {',
     },
+    // the storyboard's Film length (overrides/StoryboardLength.tsx)
+    {
+      find: '    lockedCharacters?: ExtractedCastCharacter[];\n  },\n  signal?: AbortSignal\n) {\n  return postJson<StoryboardApiResponse>',
+      replace:
+        "    lockedCharacters?: ExtractedCastCharacter[];\n    beats?: 'story' | 'paperwing' | number;\n  },\n" +
+        '  signal?: AbortSignal\n) {\n  return postJson<StoryboardApiResponse>',
+    },
+  ],
+  // Stage 01: Film length beside Generate Storyboard (overrides/StoryboardLength.tsx), from the story text unless
+  // Paperwing's 5 to 8 is picked; the storyboard step's `beats` (paperwing/service.py).
+  'src/components/StageStoryBeats.tsx': [
+    {
+      find: "import { useRef, useState } from 'react';\n",
+      replace:
+        "import { useRef, useState } from 'react';\n" +
+        "import { StoryboardLength, type BeatsFrom } from '../../../overrides/StoryboardLength';\n",
+    },
+    {
+      find: '  const [isGenerating, setIsGenerating] = useState(false);\n',
+      replace:
+        '  const [isGenerating, setIsGenerating] = useState(false);\n' +
+        "  const [beatsFrom, setBeatsFrom] = useState<BeatsFrom>('story');\n",
+    },
+    {
+      find: '        lockedCharacters: lockedCharsForPrompt,\n      });\n',
+      replace: '        lockedCharacters: lockedCharsForPrompt,\n        beats: beatsFrom,\n      });\n',
+    },
+    {
+      find: '              )}\n            </div>\n            <p className="text-xs text-[#57534E]">\n              {preserveLockedCast',
+      replace:
+        '              )}\n' +
+        '              <StoryboardLength\n' +
+        '                sourceText={project.sourceText}\n' +
+        '                language={project.language}\n' +
+        '                value={beatsFrom}\n' +
+        '                onChange={setBeatsFrom}\n' +
+        '                disabled={isGenerating}\n' +
+        '              />\n' +
+        '            </div>\n            <p className="text-xs text-[#57534E]">\n              {preserveLockedCast',
+    },
   ],
   // Auto Produce: the run on Cloud Run, its budget and its log (overrides/CloudRuns.tsx).
   'src/components/StageAutoProduce.tsx': [
