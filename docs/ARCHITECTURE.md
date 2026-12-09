@@ -140,7 +140,9 @@ the project records it (`autoProduce`), and a resumed run of the same manifest c
 nothing is paid for twice (`manifest.run_mode`). A run of all stages records it when the rebuilt storyboard lands, as
 before. A run of stages that leave out the storyboard (`PAPERWING_STAGES`, below) records it with its first paid call
 (`autoProduce.stages`, `startedAt`), so its re-runs continue too; such a pass does not count for a later run that
-includes the storyboard, which still has the Director rebuild it once. Story Beats' "Keep cast locked" (`castLocked`) sends the existing cast to the Director, which
+includes the storyboard, which still has the Director rebuild it once. A run the site starts (a `"film"` manifest,
+one press of Auto Produce) is not a re-run: its "Rebuild From Scratch" rebuilds even a film an earlier fresh rebuild
+made (every r3 film was), and "Complete Missing Steps" is how to carry on from a run that stopped. Story Beats' "Keep cast locked" (`castLocked`) sends the existing cast to the Director, which
 keeps it verbatim with its sheets; Auto Produce never sends it, as in Paperwing.
 
 **Auto Produce and the stage buttons are different code paths.** Paperwing's Auto Produce (`autoPipelineRunner.ts`)

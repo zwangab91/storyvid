@@ -99,6 +99,28 @@ def test_a_fresh_rebuild_with_every_stage_is_unchanged(tmp_path, gem):
     assert M.run_mode(M.load(mf), p) == "smart-complete"
 
 
+def test_the_studios_rebuild_from_scratch_rebuilds_a_film_an_earlier_rebuild_made(tmp_path, gem):
+    """A run the site starts is one press of Auto Produce, not a re-run of a manifest: on a film that a fresh rebuild
+    made (every r3 film), "Rebuild From Scratch" used to carry on as "Complete Missing Steps" and make nothing."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu", mode="fresh-rebuild"), out, log=quiet)
+    before = project(out)
+    film = manifest(tmp_path, "film", film=True, mode="fresh-rebuild", export=True, budget_usd=120)
+    assert M.run_mode(M.load(film), before) == "fresh-rebuild"
+    n = len(director_calls(gem.calls))
+    M.run(film, out, log=quiet)
+    after = project(out)
+    assert len(director_calls(gem.calls)) == n + 1
+    assert after["autoProduce"]["storyboardAt"] > before["autoProduce"]["storyboardAt"]
+    assert {s["id"] for s in after["scenes"]}.isdisjoint(s["id"] for s in before["scenes"])
+    assert all(s.get("videoClipUrl") for s in after["scenes"])
+    assert M.run_mode(M.load(film), after) == "fresh-rebuild"  # the next press rebuilds again
+    smart = manifest(tmp_path, "film2", film=True, mode="smart-complete", export=True, budget_usd=200)
+    n = len(gem.calls)
+    M.run(smart, out, log=quiet)  # "Complete Missing Steps" on a finished film pays for nothing
+    assert len(gem.calls) == n
+
+
 def test_a_new_custom_story_gets_its_storyboard_before_any_other_stage(tmp_path, gem, monkeypatch):
     """Voicing or drawing the one-beat placeholder made it stop looking like one, so the Director never ran."""
     mf = manifest(tmp_path, custom=True)

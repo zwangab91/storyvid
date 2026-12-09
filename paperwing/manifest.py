@@ -377,8 +377,12 @@ def run_mode(m: dict, project: dict, stages=None) -> str:
     """The manifest's Auto Produce mode for a run of these stages (None: all): a fresh rebuild happens once per output
     folder. The project records it (`autoProduce`) when the rebuilt storyboard lands, or, for a run whose stages leave
     out the storyboard, as soon as that run starts paying; later runs continue as "smart-complete". A fresh pass that
-    left out the storyboard does not count for a run that includes it: that run still has the Director rebuild it."""
+    left out the storyboard does not count for a run that includes it: that run still has the Director rebuild it.
+    A "film" manifest (a run the studio started: one press of Auto Produce, run once, as the job never retries) does
+    what was pressed: "Rebuild From Scratch" rebuilds a film that an earlier fresh rebuild made."""
     mode = m.get("mode", "smart-complete")
+    if m.get("film"):
+        return mode
     done = project.get("autoProduce") or {}
     if mode == "fresh-rebuild" and done.get("mode") == "fresh-rebuild":
         if "storyboardAt" in done or "storyboard" not in (stages or STAGES):
