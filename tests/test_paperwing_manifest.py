@@ -211,6 +211,33 @@ def test_a_film_manifest_works_on_the_film_in_its_folder(tmp_path, gem, monkeypa
             M.load(manifest(tmp_path, "bad", **bad))
 
 
+def test_a_film_manifest_can_give_the_run_a_new_story_text(tmp_path, gem):
+    """An experiment rebuilds a film from a new text without changing the film: "story" sets the project's story
+    text (Paperwing's Source Story Manuscript) at the start of the run, and a fresh rebuild's Director reads it."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    longer = "很久很久以前，有一个巨人。" * 60
+    (tmp_path / "long.txt").write_text(longer + "\n", encoding="utf-8")
+    mf = manifest(tmp_path, "long", film=True, story="long.txt", mode="fresh-rebuild", beats="story")
+    plan = M.run(mf, out, dry_run=True, log=quiet)
+    assert project(out)["sourceText"] != longer  # a dry run changes nothing
+    assert plan["estimated_usd"] > 0
+    lines = []
+    M.run(mf, out, log=lines.append)
+    p = project(out)
+    assert p["sourceText"] == longer and any("story text from long.txt" in x for x in lines)
+    director = [c for c in gem.calls if longer[:40] in json.dumps(c[2], ensure_ascii=False)]
+    assert director, "the Director never read the new text"
+    for bad, why in (({"pilot": "pilot-kuafu", "story": "long.txt"}, "goes with"),
+                     ({"film": True, "story": "missing.txt"}, "cannot read"),
+                     ({"film": True, "story": 3}, "must name")):
+        with pytest.raises(M.ManifestError, match=why):
+            M.load(manifest(tmp_path, "bad", **bad))
+    (tmp_path / "blank.txt").write_text("  \n", encoding="utf-8")
+    with pytest.raises(M.ManifestError, match="is empty"):
+        M.load(manifest(tmp_path, "bad", film=True, story="blank.txt"))
+
+
 def test_a_retake_is_refused_where_it_cannot_mean_what_it_says(tmp_path, gem, monkeypatch):
     mf = manifest(tmp_path, pilot="pilot-kuafu")
     out = str(tmp_path / "out")

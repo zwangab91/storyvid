@@ -219,6 +219,10 @@ into Paperwing; absent, the project keeps its own (Paperwing's pilots and AI Stu
 reads 夸父 as either kuā fù (right) or the literary kuā fǔ, a draw: AI Studio's take happened to say fù and
 `kuafu-aistudio-prompts`' said fǔ, both without a guide, so `pw_kuafu_r3.json` and
 `pw_kuafu_aistudio_prompts_guide.json` carry the hint `夸父 (Kuā Fù — 父 is fourth tone fù as in 父亲 / not fǔ)`.
+Likewise a `"film"` manifest's `"story"` (a text file beside it) sets the project's story text, Paperwing's Source Story
+Manuscript, at the start of every run, as an owner pastes it in: an experiment can rebuild a film from a new text
+(`pw_kuafu_long.json`: `kuafu_long_zh.txt`, about 5 minutes) without changing the film, where `store story` saves a
+text as the film's own next version.
 
 **Automatic review** (`paperwing/review.py`; not part of Paperwing, opt-in, and it changes no Paperwing request). It
 reads a finished project folder and writes `review.json` beside `project.json`; the film itself is not touched. It

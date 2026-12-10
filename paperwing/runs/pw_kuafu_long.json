@@ -1,0 +1,4 @@
+{"kind": "paperwing", "film": true, "story": "kuafu_long_zh.txt", "mode": "fresh-rebuild", "beats": "story",
+ "image_model": "gemini-nano-banana-3",
+ "pronunciation": "夸父 (Kuā Fù — 父 is fourth tone fù as in 父亲 / not fǔ); 禺谷 (Yú Gǔ); 后土 (Hòu Tǔ); 邓林 (Dèng Lín)",
+ "budget_usd": 84.36, "minutes": 130, "export": true, "review": true, "parallel": 4}

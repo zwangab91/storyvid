@@ -8,6 +8,7 @@ rebuild sends only this text to the Director, which writes the beats' narration 
 | File | Film | Sources | Our choices |
 |---|---|---|---|
 | `kuafu_zh.txt` | 夸父逐日 | 《山海经·海外北经》, 《山海经·大荒北经》, 《列子·汤问》 | The motive (to keep light and warmth for everyone) is ours; the classics give none. 邓林 told as a peach grove (the old gloss). Left out: 应龙 killing Kuafu (another version, too dark). |
+| `kuafu_long_zh.txt` | 夸父逐日, about 5 min (43 beats with `"beats": "story"`; `pw_kuafu_long.json` gives it to an experiment) | the same | As `kuafu_zh.txt`, told at more length: his people's cold nights, the chase across forest, grassland and desert (ours), nine days and nights (ours), reaching for the sun at 禺谷, the Yellow River and the Wei, the great marsh to the north, the staff's peach grove and the people who remember him. Left out: the mountain's name 成都载天 (the voice would read it as the city), 应龙. |
 | `jingwei_zh.txt` | 精卫填海 | 《山海经·北山经》; the last lines quote 陶渊明《读山海经》 | Her wish that the sea take no one else is ours. Left out: later folk dialogues with the sea (20th-century retellings). |
 | `red_riding_hood.txt` | Little Red Riding Hood | Grimm, *Rotkäppchen* (1812/1857), with Perrault's red hood (1697) | Milk instead of Grimm's wine. The wolf's end told gently ("never troubled anyone again"). Left out: Grimm's second wolf. |
 | `tortoise_and_hare.txt` | The Tortoise and the Hare | Aesop | Already a full retelling (`pw_tortoise_r3`). |

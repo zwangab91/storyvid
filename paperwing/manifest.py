@@ -40,6 +40,9 @@ Cloud Run uses (paperwing/job.py).
                                                       # Paperwing's "5 to 8"). PAPERWING_BEATS overrides it
       "paperwing": "b6556b2",                         # optional: send the requests of Paperwing as it was on Nov 30
                                                       # (absent: 32bc637, the version this port follows)
+      "story": "kuafu_zh.txt",                        # optional, with "film": the story text (a file beside the
+                                                      # manifest), set at the start of every run as typed into
+                                                      # Paperwing's Source Story Manuscript
       "pronunciation": "夸父 (Kuā Fù: ...)",          # optional: Paperwing's Pronunciation Guide for the film's own
                                                       # language, set on the project at the start of every run
       "review": true                                  # optional: check the film when the run ends (paperwing/review.py;
@@ -114,6 +117,12 @@ tones): ..."), so a hint must not itself contain a comma. Each run sets it on th
 as an owner types it into Paperwing; Auto Produce then records the voiceover again (one One-Take, as Paperwing does
 when any beat's reading has changed) and keeps the pictures and clips, whose lines are unchanged. Absent, the project
 keeps the guide it has (a pilot's, an archive's, or one set by an earlier run).
+
+"story" (with "film") is a text file beside the manifest: each run sets it as the project's story text (Paperwing's
+Source Story Manuscript, "sourceText"), as an owner pastes it into Paperwing, before Auto Produce starts, so an
+experiment can rebuild a film from a new text without changing the film (`store story` saves a text as the film's own
+next version instead). Only a storyboard the run makes reads it (a fresh rebuild, with "beats": "story" as long as the
+text needs); a run that keeps its storyboard keeps its beats.
 
 "review" (or PAPERWING_REVIEW, environment, the Cloud Run workflow's `review` input, which overrides it: "on", "free",
 "only" or "off") reviews the film when the run ends (paperwing/review.py): free checks of every clip (a frame of the
@@ -330,6 +339,18 @@ def load(path: str) -> dict:
     if "pronunciation" in m and not isinstance(m["pronunciation"], str):
         raise ManifestError('"pronunciation" must be text: Paperwing\'s Pronunciation Guide')
     m["_dir"] = os.path.dirname(os.path.abspath(path))
+    if "story" in m:
+        if not m.get("film"):
+            raise ManifestError('"story" goes with "film" (a custom story names its text in "custom": {"source"})')
+        if not isinstance(m["story"], str) or not m["story"]:
+            raise ManifestError('"story" must name a text file beside the manifest')
+        try:
+            with open(os.path.join(m["_dir"], m["story"]), encoding="utf-8") as f:
+                m["_story"] = f.read().strip()
+        except OSError as e:
+            raise ManifestError(f'"story": cannot read {m["story"]} ({e.strerror})') from None
+        if not m["_story"]:
+            raise ManifestError(f'"story": {m["story"]} is empty')
     if m.get("archive"):
         m["_archive"] = os.path.normpath(os.path.join(m["_dir"], m["archive"]))
         if not os.path.isfile(os.path.join(m["_archive"], "project_manifest.json")):
@@ -482,6 +503,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     base = base_locale(m, project)
     if "pronunciation" in m and get_project_audio_locale(project) == base:  # in memory: the estimate counts the re-voice
         project["pronunciationGuide"] = m["pronunciation"]
+    if "_story" in m:  # in memory: a storyboard the estimate plans reads it
+        project["sourceText"] = m["_story"]
     stages = stages_from_env()
     if stages and "storyboard" not in stages and needs_storyboard(project):
         raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
@@ -558,6 +581,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     if "pronunciation" in m and studio.p.get("pronunciationGuide") != m["pronunciation"]:
         log(f"[paperwing] pronunciation guide: {m['pronunciation'] or '(none)'}")
         studio.p["pronunciationGuide"] = m["pronunciation"]  # as typed into Paperwing's field: saved with the project
+        studio.save()
+    if "_story" in m and (studio.p.get("sourceText") or "").strip() != m["_story"]:
+        log(f"[paperwing] story text from {m['story']} ({len(m['_story'])} characters)")
+        studio.p["sourceText"] = m["_story"]  # as pasted into Paperwing's Source Story Manuscript
         studio.save()
     stopped = None
     wide = {"parallel": width} if width > 1 else {}  # unset: studio.run exactly as it always ran
