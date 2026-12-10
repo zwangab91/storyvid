@@ -776,8 +776,11 @@ them.
     film answers 409 until it is unlocked. The store asks the lock itself (`Store.guard`, set by the site to
     `cloud_library.lock_guard`), so Sync, Save Version, Restore, Promote and a take put back are all refused; if the lock
     cannot be read the save is refused too (503, nothing saved) and Browse shows the film as locked. The CLI's
-    promote, copy, restore and story ask it too (`store.respecting_lock`); pipeline runs save with their own store and still
-    save versions; **Load** (`POST /api/ui/load`): the story opens as that film.
+    promote, copy, restore, story and take ask it too (`store.respecting_lock`); pipeline runs save with their own store and still
+    save versions; **Load** (`POST /api/ui/load`): the story opens as that film. Restore by beat, for a Claude session
+    or the workflow (`python -m paperwing.store take <film> 9@1 13@2`, `task=take`): `takes.put_back` puts back the
+    clip each named beat had in the named version, through the same `use_take`, as one new version ("clips put back:
+    beat 9 from v1, ..."); it renders nothing, so the film's next run renders the film with those clips.
   - **Sign-in** (`overrides/googleAuth.ts`): signed in with the studio password, the panel and Library show as
     connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
     the password page.

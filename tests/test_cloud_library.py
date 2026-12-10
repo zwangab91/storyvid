@@ -92,6 +92,33 @@ def test_history_lists_earlier_takes_and_restore_puts_one_back_as_a_new_version(
     assert [t["version"] for t in body["takes"]] == ["v002"]
 
 
+def test_take_puts_back_the_clip_a_beat_had_in_an_earlier_version(bucket, capsys):
+    """store take (the workflow's take task): the Library's Restore by beat and version, for a session that keeps the
+    best clip each beat has had over rounds of retakes."""
+    from paperwing import store as S
+    st = bucket["st"]
+    st.push(bucket["folder"], "films", KEY, by="test")  # version 2: a new take of scene 2's clip
+    first = st.record("films", KEY, 1)
+    clip1 = json.loads(first["records"]["project.json"])["scenes"][1]["videoClipUrl"]
+    sha1 = first["files"][clip1]["sha256"]
+    assert S.main(["take", f"films/{KEY}", "2@1", "--by", "Claude"], store=st) == 0
+    rec = st.record("films", KEY)
+    assert rec["version"] == 3
+    clip = json.loads(rec["records"]["project.json"])["scenes"][1]["videoClipUrl"]
+    assert rec["files"][clip]["sha256"] == sha1  # beat 2 plays version 1's clip again; nothing was uploaded
+    h = st.history("films", KEY)[-1]
+    assert h["by"] == "Claude" and h["what"] == "clips put back: beat 2 from v1", h
+    edits = json.loads(rec["records"]["studio.json"])["edits"]
+    assert edits[-1]["field"] == "take:clip" and edits[-1]["new"]["fromVersion"] == 1
+    # the same pick again changes nothing; beat 1 already plays version 1's clip
+    assert S.main(["take", f"films/{KEY}", "2@1", "1@1"], store=st) == 0
+    assert st.latest_number("films", KEY) == 3 and "nothing saved" in capsys.readouterr().out
+    # a pick that names nothing is refused, and nothing is saved
+    for bad in (["9@1"], ["2@7"], ["2"], ["2@1", "2@2"]):
+        assert S.main(["take", f"films/{KEY}", *bad], store=st) == 2, bad
+    assert st.latest_number("films", KEY) == 3
+
+
 def test_a_golden_master_refuses_sync_restore_and_promote_until_unlocked(studio, bucket):
     s = studio()
     js = s["json"]

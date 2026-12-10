@@ -94,9 +94,10 @@ class BucketFolder:
         out.sort(key=lambda f: (not f["main"], f["format"] != "mp4", f["file"]))
         return out
 
-    def save(self, project: dict, edits: list[dict]):
+    def save(self, project: dict, edits: list[dict], by: str = "studio", what: str | None = None):
         """Save the project as the film's next version, logging the edits in studio.json (store.Conflict if someone
-        saved since this version was read)."""
+        saved since this version was read). `by` and `what` are the version's history line (the site's: "studio",
+        and the fields edited)."""
         project["updatedAt"] = int(time.time() * 1000)
         try:
             side = json.loads(self.read_text("studio.json") or "{}")
@@ -112,8 +113,8 @@ class BucketFolder:
         rec["records"]["project.json"] = json.dumps(project, ensure_ascii=False, indent=1)
         rec["records"]["studio.json"] = json.dumps(side, ensure_ascii=False, indent=1)
         fields = sorted({S.field_name(e.get("field")) for e in edits if e.get("field")})
-        what = "studio edit" + (": " + ", ".join(fields[:6]) + (" …" if len(fields) > 6 else "") if fields else "")
-        n = self.st.save(self.area, self.film, rec, self.version, by="studio", what=what, exact=True,
+        what = what or "studio edit" + (": " + ", ".join(fields[:6]) + (" …" if len(fields) > 6 else "") if fields else "")
+        n = self.st.save(self.area, self.film, rec, self.version, by=by, what=what, exact=True,
                          commit=S.run_context()["commit"])
         self.saved = {"version": n, "date": time.time()}
 

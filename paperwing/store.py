@@ -51,6 +51,8 @@ CLI (python -m paperwing.store):
     promote experiments/<id>[@N] films/<id>        make an experiment the next version of a film
     copy films/<id>[@N] experiments/<new>          start a new film or experiment from a version (refused if taken)
     restore films/<id>@N                           make an old version current again (as a new version)
+    take experiments/<id> 9@1 13@2                 put back clips beats had in earlier versions (beat 9's of v1,
+                                                   beat 13's of v2) as the next version, as the Library's Restore
     mark experiments/<id> --verdict pass --note .. record an experiment's verdict and note
     previews films/<id> [...]                      make the Library cards' small preview copies (paperwing/previews.py)
 
@@ -1414,6 +1416,11 @@ def main(argv=None, store: Store | None = None) -> int:
     s.add_argument("ref")
     s.add_argument("file")
     s.add_argument("--by")
+    s = sub.add_parser("take", help="put the clips beats had in earlier versions back, e.g. 9@1 13@2 (beat 9's clip "
+                                     "as version 1 had it): the film's next version, rendered by its next run")
+    s.add_argument("ref")
+    s.add_argument("picks", nargs="+", metavar="beat@version")
+    s.add_argument("--by")
     s = sub.add_parser("mark")
     s.add_argument("ref")
     s.add_argument("--verdict")
@@ -1510,6 +1517,16 @@ def main(argv=None, store: Store | None = None) -> int:
             with open(a.file, encoding="utf-8") as f:
                 text = f.read()
             print(ref_text(area, film, respecting_lock(st).set_story(area, film, text, by, a.file)))
+        elif a.cmd == "take":
+            from .webapp import takes as T  # the Drive Library's Restore, by beat (paperwing/webapp/takes.py)
+            from .webapp.model import BadRequest
+            area, film, _ = parse_ref(a.ref)
+            try:
+                n = T.put_back(respecting_lock(st), area, film, T.parse_picks(a.picks), by)
+            except BadRequest as e:
+                raise StoreError(400, str(e))
+            print(ref_text(area, film, n) if n else f"[store] {ref_text(area, film, None)}: every beat already has "
+                  "that clip; nothing saved")
         elif a.cmd == "mark":
             area, film, _ = parse_ref(a.ref)
             print(ref_text(area, film, st.mark(area, film, by, a.verdict, a.note)))

@@ -87,6 +87,9 @@ gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # de
 gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..." -f marked_by=claude
                                                  # record a verdict: always marked_by=claude for Claude's own
 gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=pw_<name>   # only when the owner says so
+gh workflow run cloud-run.yml -f task=take -f area=experiments -f experiment=<id> -f retake="9@1 13@2" -f marked_by=claude
+                                                 # put back beat 9's clip from v1 and beat 13's from v2 (after rounds
+                                                 #   of retakes, the best each beat has had); free; the next run renders
 gh workflow run cloud-run.yml -f task=story -f film=pw_<name> -f story=paperwing/runs/<text>.txt
                                                  # the film's next version with that story text (paperwing/runs/
                                                  #   stories.md), for Rebuild From Scratch; free, refused while the

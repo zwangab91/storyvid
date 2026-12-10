@@ -54,6 +54,8 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu
 gh workflow run cloud-run.yml -f task=mark -f experiment=red-warm-light -f verdict=pass -f note="..."
 gh workflow run cloud-run.yml -f task=mark -f experiment=red-warm-light -f verdict=fail -f marked_by=claude  # Claude's
 gh workflow run cloud-run.yml -f task=promote -f experiment=red-warm-light -f film=pw_red_r3
+gh workflow run cloud-run.yml -f task=take -f area=experiments -f experiment=red-warm-light -f retake="3@1 8@2" \
+  -f marked_by=claude                                # put back beat 3's clip of v1 and beat 8's of v2
 # with Google credentials (Cloud Shell: PAPERWING_GCS_TOKEN=$(gcloud auth print-access-token))
 python -m paperwing.cloudrun start paperwing/runs/pw_red_r3.json [--area experiments --experiment ID --from REF \
   --note TEXT --stages "videos" --retake "8" --clips "no-sheets settle" --review on --dry-run --new]
@@ -69,7 +71,10 @@ the commit it ran. While a run of a film is going, the site holds any save to th
 The same workflow records an experiment's verdict and note (`task=mark`) and promotes an experiment into its film
 (`task=promote`, only when the owner says so; refused while the film is locked as Golden Master on the site), with
 `python -m paperwing.store` signed in as the storage account, so a Claude Code session needs no Google credentials or
-site password for either. A verdict records who gave it: the dispatching account, or with `marked_by=claude`
+site password for either. It also puts back clips that beats had in earlier versions (`task=take`, `retake` as
+beat@version: `python -m paperwing.store take`, the Library's Restore by beat), as a new version whose film the next
+run renders, so a session that retakes beats over several rounds keeps the best clip each one has had; it is refused
+while an official film is locked. A verdict records who gave it: the dispatching account, or with `marked_by=claude`
 "Claude, dispatched by <account>"; a Claude session always passes `marked_by=claude`, so the versions page never shows
 its verdicts as the owner's.
 

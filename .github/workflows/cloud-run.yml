@@ -9,6 +9,8 @@
 #   gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=<film id>   # the experiment becomes the
 #                                                                      # film's next version (only when the owner says)
 #   gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..."   # record a verdict
+#   gh workflow run cloud-run.yml -f task=take -f area=experiments -f experiment=<id> -f retake="9@1 13@2"
+#                                       # put back beat 9's clip from v1 and beat 13's from v2 (the next run renders)
 #
 # A run first checks its inputs and whether the job runs this ref's pipeline (python -m paperwing.cloudrun
 # needs-deploy: the files the image is built from), deploys this ref if not, then starts the job with the run's inputs
@@ -23,7 +25,7 @@
 # Generate buttons) at the same image. Until setup_cloud_run.sh has run it stops after the build, with a notice (and
 # it skips the service, with a notice, until setup_cloud_run.sh has made it).
 #
-# promote and mark change the bucket with python -m paperwing.store, signed in keylessly as the storage account (the
+# promote, mark, story and take change the bucket with python -m paperwing.store, signed in keylessly as the storage account (the
 # same as a run's start): a promotion is refused while the film is locked as Golden Master on the site. Nothing is
 # ever deleted.
 name: Cloud Run
@@ -32,6 +34,8 @@ run-name: >-
   inputs.task == 'promote' && format('Promote experiment {0} into {1}', inputs.experiment, inputs.film) ||
   inputs.task == 'mark' && format('Verdict on experiment {0}: {1}', inputs.experiment, inputs.verdict || 'note') ||
   inputs.task == 'story' && format('Story text of {0} from {1}', inputs.film, inputs.story) ||
+  inputs.task == 'take' && format('Put back clips in {0}: {1}', inputs.area == 'experiments' && inputs.experiment ||
+  inputs.film, inputs.retake) ||
   format('Run {0}{1}{2}{3}{4}{5}{6}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '',
   inputs.retake && format(' retaking beat {0}', inputs.retake) || '',
@@ -52,9 +56,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`"
+        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`; take: put back the clips beats had in earlier versions (`retake`: beat@version, e.g. '9@1 13@2')"
         type: choice
-        options: [run, deploy, promote, mark, story]
+        options: [run, deploy, promote, mark, story, take]
         default: run
       manifest:
         description: "A Paperwing manifest in paperwing/runs/"
@@ -92,7 +96,7 @@ on:
         description: "Only these Auto Produce stages, e.g. 'storyboard voices sheets keyframes music' or 'videos' (empty: all, as Paperwing)"
         default: ""
       retake:
-        description: "Beats whose clips to make again, e.g. '8' or '3 8': one paid clip each, then the film is rendered again (empty: none)"
+        description: "Beats whose clips to make again, e.g. '8' or '3 8': one paid clip each, then the film is rendered again (empty: none). take: beat@version, e.g. '9@1 13@2'"
         default: ""
       remake:
         description: "What to make again for the whole film: voices, sheets, keyframes, clips, music, e.g. 'sheets keyframes' (with stages 'sheets keyframes': redraw the pictures, keep the clips; empty: nothing)"
@@ -368,7 +372,7 @@ jobs:
 
   store:
     if: ${{ github.event_name == 'workflow_dispatch' && (inputs.task == 'promote' || inputs.task == 'mark' ||
-            inputs.task == 'story') }}
+            inputs.task == 'story' || inputs.task == 'take') }}
     concurrency:
       group: store-${{ inputs.film || inputs.experiment }}
       cancel-in-progress: false
@@ -386,7 +390,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Promote the experiment, record its verdict, or set a film's story text
+      - name: Promote the experiment, record its verdict, set a film's story text or put clips back
         shell: bash  # -o pipefail
         run: |
           if [ "$TASK" = story ]; then
@@ -394,6 +398,14 @@ jobs:
             [ -f "$STORY" ] || { echo "::error::no such file in this ref: $STORY"; exit 1; }
             python -m paperwing.store story "films/$FILM" "$STORY" --by "$BY" | tee out.txt
             { echo "### story"; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$TASK" = take ]; then
+            [ -n "$RETAKE" ] || { echo "::error::say which clips (-f retake=\"9@1 13@2\": beat 9's clip from v1, ...)"; exit 1; }
+            if [ "$AREA" = experiments ]; then target="experiments/$EXPERIMENT"; else target="films/$FILM"; fi
+            [ "$target" != experiments/ ] && [ "$target" != films/ ] || { echo "::error::say which film or experiment"; exit 1; }
+            python -m paperwing.store take "$target" $RETAKE --by "$BY" | tee out.txt
+            { echo "### take"; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           [ -n "$EXPERIMENT" ] || { echo "::error::say which experiment (-f experiment=<id>)"; exit 1; }

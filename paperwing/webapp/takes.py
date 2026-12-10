@@ -130,3 +130,62 @@ def use_take(folder, project: dict, takes: dict, scene_id: str, kind: str, take_
     scene[FIELD[kind]] = rel
     return {"t": time.time(), "target": "scene", "id": scene_id, "field": f"take:{kind}", "old": old,
             "new": {**t["fields"], FIELD[kind]: rel, "take": take_id, "fromVersion": t["version"]}}
+
+
+# ------------------------------------------------------------------------------------- put back by beat
+
+
+def parse_picks(words) -> list[tuple[int, int]]:
+    """["9@1", "13@2"] -> [(9, 1), (13, 2)]: beat 9's clip as version 1 had it, beat 13's as version 2 had it."""
+    out = []
+    for w in (x for word in words for x in str(word).replace(",", " ").split()):
+        beat, _, ver = w.partition("@")
+        if not (beat.isascii() and beat.isdigit() and ver.isascii() and ver.isdigit() and int(beat) and int(ver)):
+            raise BadRequest(f"not a beat and a version: {w!r} (e.g. 9@1: beat 9's clip as version 1 had it)")
+        out.append((int(beat), int(ver)))
+    beats = [b for b, _ in out]
+    dup = sorted({b for b in beats if beats.count(b) > 1})
+    if dup:
+        raise BadRequest(f"beat {', '.join(map(str, dup))} is given twice")
+    return out
+
+
+def put_back(st: S.Store, area: str, film: str, picks: list[tuple[int, int]], by: str) -> int | None:
+    """Put each (beat, version) pick's clip back in the film, as the Drive Library's Restore does one take: the film's
+    next version, or None if every beat already has that clip. For a Claude session or the workflow's take task, which
+    choose the best clip each beat has had after rounds of retakes. The film is not rendered again here: the next run
+    (or the studio's export) renders it with these clips."""
+    from .bucket import BucketFolder  # the site's own version of a film (bucket.py imports this module's peers)
+    for _ in range(2):
+        rec = st.record(area, film)
+        if not rec:
+            raise BadRequest(f"{area}/{film} has no versions")
+        folder = BucketFolder(st, area, film, rec)
+        project = folder.load()
+        idx = Takes(st).index(area, film)
+        by_index = {s.get("index"): s for s in project.get("scenes") or []}
+        edits, said = [], []
+        for beat, version in picks:
+            scene = by_index.get(beat)
+            if not scene:
+                raise BadRequest(f"{area}/{film} has no beat {beat}")
+            old = st.record(area, film, version)
+            if not old:
+                raise BadRequest(f"{area}/{film} has no version {version}")
+            then = next((s for s in json.loads((old.get("records") or {}).get("project.json") or "{}").get("scenes")
+                         or [] if s.get("id") == scene.get("id")), None)
+            take = take_id_of((old.get("files") or {}).get((then or {}).get(FIELD["clip"])))
+            if not take:
+                raise BadRequest(f"beat {beat} had no clip in version {version}")
+            edit = use_take(folder, project, idx, scene["id"], "clip", take)
+            if edit:
+                edits.append(edit)
+                said.append(f"{beat} from v{version}")
+        if not edits:
+            return None
+        try:
+            folder.save(project, edits, by=by, what="clips put back: beat " + ", ".join(said))
+        except S.Conflict:
+            continue
+        return folder.saved["version"]
+    raise S.Conflict("the film changed twice while putting the clips back (a run may be saving); try again")
