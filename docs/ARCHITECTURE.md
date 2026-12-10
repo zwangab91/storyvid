@@ -231,7 +231,10 @@ caption. Its `"motion"` (`{"10": "Kuafu plants his staff…"}`) sets beats' moti
 for each clip, the same way (`set_motion`). Paperwing makes a clip again only for a new line, so such a beat keeps its
 clip until it is retaken (`retake`), and its retake sends the new motion in Paperwing's own request: for a direction
 the clip model keeps failing (`pw_kuafu_long_fix.json`: walking beats drawn as a treadmill, a prompt asking for fans
-nobody holds).
+nobody holds). Its `"visual"` (`{"40": "Five children…"}`) sets beats' visual prompts, the description each keyframe is
+drawn from, as an owner edits one and presses that keyframe's Generate (`set_visual`): a beat whose visual prompt
+changed loses its keyframe and the clip that opens on it, and Auto Produce draws and animates it again, once (for a
+group Paperwing's keyframes draw as copies of one character sheet: Kuafu's elders and children).
 
 **Automatic review** (`paperwing/review.py`; not part of Paperwing, opt-in, and it changes no Paperwing request). It
 reads a finished project folder and writes `review.json` beside `project.json`; the film itself is not touched. It

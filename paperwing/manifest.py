@@ -51,6 +51,8 @@ Cloud Run uses (paperwing/job.py).
       "motion": {"10": "Kuafu plants his staff…"},     # optional, with "film": beats' motion prompts (what the clip
                                                       # shows), set at the start of every run as typed into
                                                       # Paperwing's storyboard stage; retake those beats to use them
+      "visual": {"40": "Five children…"},             # optional, with "film": beats' visual prompts (the keyframe);
+                                                      # a changed one is drawn and animated again
       "review": true                                  # optional: check the film when the run ends (paperwing/review.py;
                                                       # "free": only the checks that cost nothing). PAPERWING_REVIEW
                                                       # overrides it
@@ -142,6 +144,11 @@ clip, set the same way at the start of each run. Paperwing makes a clip again on
 whose motion changed keeps its clip until it is retaken (PAPERWING_RETAKE) or its line changes: run it with those
 beats in the retake. For a direction the clip model keeps failing (an action it cannot draw, a prop it is not shown).
 
+"visual" (with "film") gives beats a new visual prompt, {"<beat>": text}, the storyboard's description of the beat's
+keyframe, as an owner edits it and presses that keyframe's Generate: a beat whose visual prompt changed loses its
+keyframe and its clip, and Auto Produce draws and animates it again (once: on the next run the prompt is the film's).
+For a picture that has to change (a group drawn as copies of one character sheet).
+
 "review" (or PAPERWING_REVIEW, environment, the Cloud Run workflow's `review` input, which overrides it: "on", "free",
 "only" or "off") reviews the film when the run ends (paperwing/review.py): free checks of every clip (a frame of the
 character sheet or a hard cut inside a shot, a clip that does not open on its keyframe, a clip shorter than the film
@@ -228,19 +235,21 @@ def lines_from(m: dict) -> dict[int, tuple[str, str]]:
     return out
 
 
-def motion_from(m: dict) -> dict[int, str]:
-    """The manifest's "motion": {"10": "Kuafu plants…"} -> {10: "Kuafu plants…"}; refuses anything else."""
+def prompts_from(m: dict, key: str) -> dict[int, str]:
+    """The manifest's "motion" or "visual": {"10": "Kuafu plants…"} -> {10: "Kuafu plants…"}; refuses anything
+    else."""
+    what = {"motion": "a motion prompt", "visual": "a visual prompt"}[key]
     if not m.get("film"):
-        raise ManifestError('"motion" goes with "film": it edits the beats of a film that has been made')
-    raw = m["motion"]
+        raise ManifestError(f'"{key}" goes with "film": it edits the beats of a film that has been made')
+    raw = m[key]
     if not isinstance(raw, dict) or not raw:
-        raise ManifestError('"motion" must map beat numbers to a motion prompt, e.g. {"10": "Kuafu plants…"}')
+        raise ManifestError(f'"{key}" must map beat numbers to {what}, e.g. {{"10": "Kuafu plants…"}}')
     out = {}
     for k, v in raw.items():
         if not (isinstance(k, str) and k.isascii() and k.isdigit() and int(k) >= 1):
-            raise ManifestError(f'"motion": {k!r} is not a beat number')
+            raise ManifestError(f'"{key}": {k!r} is not a beat number')
         if not (isinstance(v, str) and v.strip()):
-            raise ManifestError(f'"motion": beat {k} needs a motion prompt, a text')
+            raise ManifestError(f'"{key}": beat {k} needs {what}, a text')
         out[int(k)] = v.strip()
     return out
 
@@ -276,6 +285,20 @@ def set_motion(project: dict, motion: dict, mode: str) -> list[dict]:
     changed = [scenes[b] for b in sorted(motion) if scenes[b].get("motionPrompt") != motion[b]]
     for s in changed:
         s["motionPrompt"] = motion[s["index"]]
+    return changed
+
+
+def set_visual(project: dict, visual: dict, mode: str) -> list[dict]:
+    """Give the beats in `visual` their visual prompt, in place, as an owner edits it in Paperwing's storyboard stage
+    and presses the keyframe's Generate: a beat whose prompt changed loses its keyframe, and the clip that opens on it,
+    so Auto Produce draws and animates it again -> those scenes; raises ManifestError as set_lines does."""
+    scenes = _beats(project, visual, "visual", mode)
+    changed = [scenes[b] for b in sorted(visual) if scenes[b].get("visualPrompt") != visual[b]]
+    for s in changed:
+        if project.get("coverImage") and project.get("coverImage") == s.get("keyframeImage"):
+            project.pop("coverImage")  # as with PAPERWING_REMAKE keyframes: the next keyframe drawn is the cover
+        s["visualPrompt"] = visual[s["index"]]
+        _patch(s, {"keyframeImage": None, "keyframeStatus": "idle", "keyframeError": None, **RETAKE_DROPS})
     return changed
 
 
@@ -440,8 +463,9 @@ def load(path: str) -> dict:
             raise ManifestError(f'"story": {m["story"]} is empty')
     if "lines" in m:
         m["_lines"] = lines_from(m)
-    if "motion" in m:
-        m["_motion"] = motion_from(m)
+    for key in ("motion", "visual"):
+        if key in m:
+            m["_" + key] = prompts_from(m, key)
     if m.get("archive"):
         m["_archive"] = os.path.normpath(os.path.join(m["_dir"], m["archive"]))
         if not os.path.isfile(os.path.join(m["_archive"], "project_manifest.json")):
@@ -605,6 +629,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         set_lines(project, m["_lines"], mode)
     if "_motion" in m:
         set_motion(project, m["_motion"], mode)
+    if "_visual" in m:
+        if stages and not {"keyframes", "videos"} <= set(stages):
+            raise ManifestError(f'"visual" needs the stages keyframes and videos (this run\'s stages: {" ".join(stages)})')
+        set_visual(project, m["_visual"], mode)
     retake = tuple(sorted(set(retake))) if retake else retake_from_env()
     if retake:
         if fresh:
@@ -681,13 +709,17 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         log(f"[paperwing] story text from {m['story']} ({len(m['_story'])} characters)")
         studio.p["sourceText"] = m["_story"]  # as pasted into Paperwing's Source Story Manuscript
         studio.save()
-    if "_lines" in m or "_motion" in m:
+    if "_lines" in m or "_motion" in m or "_visual" in m:
         with studio.lock:  # as typed into Paperwing's storyboard stage
-            was = json.dumps(studio.p["scenes"], sort_keys=True)
+            was = json.dumps(studio.p, sort_keys=True)
             changed = set_lines(studio.p, m["_lines"], mode) if "_lines" in m else []
             moved = set_motion(studio.p, m["_motion"], mode) if "_motion" in m else []
-            if json.dumps(studio.p["scenes"], sort_keys=True) != was:
+            drawn = set_visual(studio.p, m["_visual"], mode) if "_visual" in m else []
+            if json.dumps(studio.p, sort_keys=True) != was:
                 studio.save()
+        if drawn:
+            log(f"[paperwing] new picture for beat {', '.join(str(s['index']) for s in drawn)}: their keyframes and "
+                "clips are made again")
         if changed:
             log(f"[paperwing] new lines for beat {', '.join(str(s['index']) for s in changed)}: their voices and "
                 "clips are made again")

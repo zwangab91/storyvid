@@ -308,6 +308,34 @@ def test_a_film_manifest_can_give_beats_new_motion_used_by_their_retakes(tmp_pat
         M.run(manifest(tmp_path, "far", film=True, motion={"99": words}), out, log=quiet)
 
 
+def test_a_film_manifest_can_give_a_beat_a_new_picture(tmp_path, gem):
+    """"visual" sets a beat's visual prompt as an owner edits it and presses the keyframe's Generate: that beat's
+    keyframe is drawn again from it and animated again, once; nothing else is made again."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    before, n = project(out), len(gem.calls)
+    words = "Five village children who each look different, running across the meadow."
+    mf = manifest(tmp_path, "visual", film=True, visual={"3": words})
+    said = []
+    M.run(mf, out, dry_run=True, log=said.append)
+    assert any(" 1 images" in x for x in said) and len(gem.calls) == n and project(out) == before
+    said = []
+    M.run(mf, out, log=said.append)
+    after = project(out)
+    new = gem.calls[n:]
+    drawn = [c for c in new if words in json.dumps(c[2])]
+    assert len(clip_calls(new)) == 1 and len([c for c in drawn if not c[1].endswith("/interactions")]) == 1
+    assert any("new picture for beat 3" in x for x in said)
+    for a, b in zip(before["scenes"], after["scenes"]):
+        assert (a.get("videoInteractionId") == b.get("videoInteractionId")) == (a["index"] != 3)
+    assert next(s for s in after["scenes"] if s["index"] == 3)["visualPrompt"] == words
+    n = len(gem.calls)
+    M.run(mf, out, log=quiet)  # the picture is the film's now
+    assert len(gem.calls) == n
+    with pytest.raises(M.ManifestError, match="goes with"):
+        M.load(manifest(tmp_path, "bad", pilot="pilot-kuafu", visual={"3": words}))
+
+
 def test_a_retake_is_refused_where_it_cannot_mean_what_it_says(tmp_path, gem, monkeypatch):
     mf = manifest(tmp_path, pilot="pilot-kuafu")
     out = str(tmp_path / "out")
