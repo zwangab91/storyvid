@@ -431,8 +431,9 @@ def decode_audio(path: str, sr: int = SAMPLE_RATE) -> np.ndarray | None:
 
 
 class Film:
-    def __init__(self, project: dict, root: str, log=print):
+    def __init__(self, project: dict, root: str, log=print, peak_limit: float | None = None):
         self.p, self.root, self.log = project, root, log
+        self.peak_limit = peak_limit  # a deviation, off by default: limit_peaks() on the mix before it is encoded
         scenes = project["scenes"]
         if not scenes:
             raise ValueError("No scenes available to export.")
@@ -651,6 +652,8 @@ class Film:
             length = min(length, n_total - s0)
             if length > 0 and o0 >= 0:
                 mix[s0:s0 + length] += buf[o0:o0 + length]
+        if self.peak_limit is not None:
+            mix = limit_peaks(mix, self.peak_limit)
         return np.clip(mix, -1.0, 1.0).astype(np.float32)
 
     # ------------------------------------------------------------------ encode
@@ -691,6 +694,33 @@ class Film:
         self.log(f"[export] wrote {out_webm}" + (f" and {out_mp4}" if out_mp4 else ""))
 
 
+def limit_peaks(mix: np.ndarray, ceiling_db: float, block: int = 64, hold: int = 12, smooth: int = 10) -> np.ndarray:
+    """A look-ahead peak limiter (a deviation, opt-in: a manifest's "peak_limit", `export --peak-limit`): no sample of
+    the mix goes above ceiling_db dBFS. Paperwing's Web Audio graph has none, so its loudest moments (a music swell
+    under a line read loudly) reach about -0.5 dBFS and, after AAC or Opus, a true peak near -0.7, above the -1 a
+    delivery wants. The gain is worked out per block of samples: each block's gain is the lowest any block within
+    `hold` blocks needs, then averaged over `smooth` blocks either side (hold > smooth, so the average never lets a
+    peak through), then drawn sample by sample between block centres. At 48 kHz, 64-sample blocks with hold 12 and
+    smooth 10 start to duck about 30 ms before a peak and are back about 30 ms after it: only the peaks are touched."""
+    c = 10 ** (ceiling_db / 20)
+    n = len(mix)
+    if n == 0:
+        return mix
+    nb = -(-n // block)
+    pad = np.zeros((nb * block, mix.shape[1]), dtype=np.float64)
+    pad[:n] = mix
+    need = np.minimum(1.0, c / np.maximum(np.abs(pad).reshape(nb, block, -1).max(axis=(1, 2)), 1e-12))
+    if need.min() >= 1.0:
+        return mix
+    held = need.copy()
+    for k in range(1, hold + 1):
+        held[k:] = np.minimum(held[k:], need[:-k])
+        held[:-k] = np.minimum(held[:-k], need[k:])
+    gain = np.convolve(np.pad(held, smooth, mode="edge"), np.ones(2 * smooth + 1) / (2 * smooth + 1), mode="valid")
+    per_sample = np.interp(np.arange(n), np.arange(nb) * block + block / 2, gain)
+    return mix * np.minimum(per_sample, 1.0)[:, None]
+
+
 def _write_wav_f32(path: str, data: np.ndarray, sr: int):
     import struct
     ch = data.shape[1]
@@ -701,9 +731,12 @@ def _write_wav_f32(path: str, data: np.ndarray, sr: int):
         f.write(hdr + raw)
 
 
-def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: str | None = None, log=print) -> str:
+def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: str | None = None, log=print,
+                      peak_limit: float | None = None) -> str:
     with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
         project = json.load(f)
     out_webm = out_webm or os.path.join(project_dir, f"{project['slug']}.webm")
-    Film(project, project_dir, log).export(out_webm, out_mp4)
+    if peak_limit is not None:
+        log(f"[export] peaks limited to {peak_limit:g} dBFS (a deviation: Paperwing's mix has no limiter)")
+    Film(project, project_dir, log, peak_limit=peak_limit).export(out_webm, out_mp4)
     return out_webm

@@ -352,6 +352,11 @@ the requests and an upstream change ports line by line.
   `veryfast` CRF 19, High@4.0, CFR 30 fps, AAC 192k at 48 kHz). The port encodes the same rendered frames straight
   to H.264 (`slow`, CRF 17, AAC 192k), alongside the WebM; it is a little larger and sharper. The WebM matches
   Paperwing's.
+- `"peak_limit"` (a manifest's, or `export --peak-limit DB`; off by default): a look-ahead peak limiter on the mixed
+  soundtrack before it is encoded (`cinema.limit_peaks`). Paperwing's Web Audio graph has none, so a music swell under
+  a line read loudly reaches about -0.5 dBFS, and after AAC or Opus a true peak near -0.7, over the -1 the review asks
+  for. With `"peak_limit": -2` no sample passes -2 dBFS: on Kuafu's 5-minute film it took at most 1.45 dB off about
+  9 s of short peaks in all, left the loudness at -15.8 LUFS, and brought the true peak to -1.4 (MP4) and -1.2 (WebM).
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages: the pictures first (`storyboard voices sheets keyframes music`), say, and the clips (`videos`) once they

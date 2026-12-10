@@ -489,6 +489,19 @@ def test_a_failed_export_fails_the_make_command_after_saving(tmp_path, gem, monk
     assert json.load(open(os.path.join(out, "spend.json")))["total_usd"] > 0
 
 
+def test_a_manifest_can_limit_the_soundtracks_peaks(tmp_path, gem, monkeypatch):
+    asked = []
+    monkeypatch.setattr(cinema, "export_story_film", lambda d, webm, mp4, log, **kw: asked.append(kw))
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    assert asked == [{}]  # absent: Paperwing's mix, no limiter
+    M.run(manifest(tmp_path, "pw_b", pilot="pilot-kuafu", peak_limit=-2), out, log=quiet)
+    assert asked[-1] == {"peak_limit": -2.0}
+    for bad in ("-2", 0, -10, True):
+        with pytest.raises(M.ManifestError, match="peak_limit"):
+            M.load(manifest(tmp_path, "pw_bad", pilot="pilot-kuafu", peak_limit=bad))
+
+
 # --------------------------------------------------------------------------- caps
 
 def test_a_paid_run_needs_a_budget_and_a_time_limit(tmp_path, gem):

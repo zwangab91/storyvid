@@ -171,6 +171,23 @@ def test_film_timeline_and_audio(made):
     assert np.abs(mix[:2400]).max() < 0.05
 
 
+def test_the_opt_in_peak_limit_only_touches_the_peaks(made):
+    from paperwing.cinema import Film, limit_peaks
+    rng = np.random.default_rng(1)
+    quiet = rng.uniform(-0.3, 0.3, (48000, 2))
+    assert limit_peaks(quiet, -2.0) is quiet  # nothing above the ceiling: the mix is left as it is
+    loud = quiet.copy()
+    loud[20000:20010] = 0.99  # one short loud peak
+    out = limit_peaks(loud, -2.0)
+    assert np.abs(out).max() <= 10 ** (-2 / 20) + 1e-12
+    assert np.array_equal(out[:15000], loud[:15000]) and np.array_equal(out[25000:], loud[25000:])  # only near it
+    st, _, out_dir = made
+    plain = Film(st.p, out_dir, log=lambda *a: None).audio()
+    ceiling = 20 * np.log10(np.abs(plain).max()) - 3  # 3 dB under the fake film's loudest sample
+    limited = Film(st.p, out_dir, log=lambda *a: None, peak_limit=ceiling).audio()
+    assert np.abs(limited).max() <= 10 ** (ceiling / 20) + 1e-6
+
+
 def test_pilot_run_keeps_paperwings_storyboard(tmp_path):
     from paperwing_fake import FakeGemini
     fake = FakeGemini()

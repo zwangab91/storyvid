@@ -19,6 +19,8 @@ Cloud Run uses (paperwing/job.py).
       "minutes": 150,                                 # ... or after this long, so the run can save and be resumed
                                                       # (required; PAPERWING_MINUTES overrides it)
       "export": true,                                 # render the film (WebM as Paperwing exports it, plus MP4)
+      "peak_limit": -2,                               # optional: limit the soundtrack's peaks to this many dBFS
+                                                      # when rendering (absent: no limiter, as Paperwing)
       "dub": ["en"],                                  # optional: after the main stages, record each listed audio
                                                       # locale's One-Take narration over the same picture and export
                                                       # it as master_<locale>.webm/.mp4; an entry may also be
@@ -439,6 +441,9 @@ def load(path: str) -> dict:
         raise ManifestError('"dub" is not for a "film" manifest')
     if not isinstance(m.get("export_only", False), bool):
         raise ManifestError('"export_only" must be true or false')
+    peak = m.get("peak_limit")
+    if peak is not None and (isinstance(peak, bool) or not isinstance(peak, (int, float)) or not -6 <= peak <= -0.5):
+        raise ManifestError('"peak_limit" must be a number of dBFS from -6 to -0.5 (e.g. -2)')
     if m.get("mode", "smart-complete") not in MODES:
         raise ManifestError(f'"mode" must be one of {list(MODES)}')
     parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
@@ -745,7 +750,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     slug = p["slug"]
     failed = []  # (film, error) for every export that failed
     if m.get("export", True) and done:  # free, so also after a budget or time stop once every beat has its clip
-        _export(studio, None, f"{slug}.webm", f"{slug}.mp4", log, failed)
+        _export(studio, None, f"{slug}.webm", f"{slug}.mp4", log, failed, m.get("peak_limit"))
     dubbed = []
     for d in m["_dub"] if not stopped and (not stages or "videos" in stages) else []:
         try:  # AudioLocaleSwitcher: the dub's One-Take only (TTS + alignment); the picture stays as it is
@@ -756,7 +761,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             break
         dubbed.append(d["locale"])
         if m.get("export", True) and done:
-            _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log, failed)
+            _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log, failed,
+                    m.get("peak_limit"))
     if dubbed:
         log(f"[paperwing] dub {', '.join(dubbed)}: spent ${ledger.total - before:.2f} this run in all")
     if checking in ("on", "free") and done and not stopped:
@@ -791,7 +797,7 @@ def _export_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, log, retake)
         return {"estimated_usd": 0.0, "spent_usd": 0.0}
     studio = Studio.open(out_dir, Client(api_key="", ledger=Ledger(None, 0.0)), log)
     failed = []
-    _export(studio, None, f"{p['slug']}.webm", f"{p['slug']}.mp4", log, failed)
+    _export(studio, None, f"{p['slug']}.webm", f"{p['slug']}.mp4", log, failed, m.get("peak_limit"))
     if failed:
         report_failed_exports(failed, out_dir, log)
     return {"estimated_usd": 0.0, "spent_usd": 0.0, "stopped": None, "dubbed": [],
@@ -822,7 +828,7 @@ def _review_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, api_key: str
         log("[paperwing] no rendered film to review: rendering it from the clips")
         try:
             cinema.export_story_film(out_dir, os.path.join(out_dir, f"{project['slug']}.webm"),
-                                     os.path.join(out_dir, f"{project['slug']}.mp4"), log)
+                                     os.path.join(out_dir, f"{project['slug']}.mp4"), log, **_limit(m.get("peak_limit")))
         except Exception as e:  # the review goes on without the film's checks and judge
             log(f"[paperwing] export failed: {e}")
     budget, minutes = caps(m)
@@ -833,7 +839,13 @@ def _review_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, api_key: str
             "dubbed": [], "export_failed": []}
 
 
-def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed: list | None = None):
+def _limit(peak_limit) -> dict:
+    """export_story_film's peak_limit, passed only when a manifest asks for one (the deviation "peak_limit")."""
+    return {} if peak_limit is None else {"peak_limit": float(peak_limit)}
+
+
+def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed: list | None = None,
+            peak_limit: float | None = None):
     """Export Story Film for one audio locale (StageScreeningRoom names a locale's film master_<locale>), leaving the
     project in the locale it was in. A failure is logged and added to `failed`, not raised, so the run carries on and
     saves everything; manifest.run reports it at the end (report_failed_exports) and the run command then fails."""
@@ -845,7 +857,8 @@ def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed
             if not is_locale_recorded(studio.p):
                 log(f"[paperwing] {locale}: not every beat is recorded; no master_{locale} film")
                 return
-        cinema.export_story_film(studio.out, os.path.join(studio.out, webm), os.path.join(studio.out, mp4), log)
+        cinema.export_story_film(studio.out, os.path.join(studio.out, webm), os.path.join(studio.out, mp4), log,
+                                 **_limit(peak_limit))
     except Exception as e:
         log(f"[paperwing] export failed: {e}")
         if failed is not None:

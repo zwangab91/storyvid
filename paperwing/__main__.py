@@ -146,13 +146,14 @@ def cmd_status(a):
 def cmd_export(a):
     from .cinema import export_story_film
     if not a.locale:
-        export_story_film(a.out, a.webm, a.mp4, _log)
+        export_story_film(a.out, a.webm, a.mp4, _log, **({} if a.peak_limit is None else {"peak_limit": a.peak_limit}))
         return
     studio = Studio.open(a.out, Client(api_key="", ledger=Ledger()), _log)
     base = get_project_audio_locale(studio.p)
     studio.switch_audio_locale(a.locale)
     try:
-        export_story_film(a.out, a.webm or os.path.join(a.out, f"master_{a.locale}.webm"), a.mp4, _log)
+        export_story_film(a.out, a.webm or os.path.join(a.out, f"master_{a.locale}.webm"), a.mp4, _log,
+                          **({} if a.peak_limit is None else {"peak_limit": a.peak_limit}))
     finally:
         if base != a.locale:
             studio.switch_audio_locale(base)
@@ -237,6 +238,8 @@ def main(argv=None):
     e.add_argument("--webm")
     e.add_argument("--mp4")
     e.add_argument("--locale", choices=LOCALES, help="export this audio locale's film, then switch back")
+    e.add_argument("--peak-limit", type=float, metavar="DB",
+                   help="limit the soundtrack's peaks to DB dBFS, e.g. -2 (a deviation: Paperwing has no limiter)")
     d = sub.add_parser("dub", help="record a second narration (audio locale) over the same picture")
     d.add_argument("out")
     d.add_argument("--locale", choices=LOCALES, required=True)
