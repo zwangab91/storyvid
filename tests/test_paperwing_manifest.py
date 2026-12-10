@@ -238,6 +238,46 @@ def test_a_film_manifest_can_give_the_run_a_new_story_text(tmp_path, gem):
         M.load(manifest(tmp_path, "bad", film=True, story="blank.txt"))
 
 
+def test_a_film_manifest_can_give_beats_new_lines(tmp_path, gem):
+    """"lines" sets beats' narration and caption translation at the start of the run, as typed into Paperwing's
+    storyboard stage: Paperwing's own rules then record the voiceover again and make only those beats' clips again."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    before = project(out)
+    n = len(gem.calls)
+    line = ["夸父拄着木杖，一步一步向前走。", "Leaning on his staff, Kuafu walked on, step by step."]
+    mf = manifest(tmp_path, "lines", film=True, lines={"2": line})
+    plan = M.run(mf, out, dry_run=True, log=quiet)
+    assert project(out) == before and len(gem.calls) == n and plan["estimated_usd"] > 0  # the estimate counts it
+    said = []
+    M.run(mf, out, log=said.append)
+    after = project(out)
+    b2 = next(s for s in after["scenes"] if s["index"] == 2)
+    assert [b2["narrationText"], b2["translationText"]] == line and b2["videoRenderedNarrationText"] == line[0]
+    assert b2["recordedNarrationText"] == line[0] and any("new lines for beat 2" in x for x in said)
+    made = clip_calls(gem.calls[n:])
+    assert len(made) == 1  # beat 2's clip, for its new line; every other beat keeps its line and clip
+    for a, b in zip(before["scenes"], after["scenes"]):
+        assert (a.get("videoInteractionId") == b.get("videoInteractionId")) == (a["index"] != 2)
+        if a["index"] != 2:
+            assert a["narrationText"] == b["narrationText"]
+    n = len(gem.calls)
+    M.run(mf, out, log=quiet)  # the lines are the film's now: nothing is made again
+    assert len(gem.calls) == n
+    for bad, why in (({"pilot": "pilot-kuafu", "lines": {"2": line}}, "goes with"),
+                     ({"film": True, "lines": {"two": line}}, "not a beat number"),
+                     ({"film": True, "lines": {"2": ["only one"]}}, "two texts"),
+                     ({"film": True, "lines": {"2": ["", "x"]}}, "two texts"),
+                     ({"film": True, "lines": []}, "must map")):
+        with pytest.raises(M.ManifestError, match=why):
+            M.load(manifest(tmp_path, "bad", **bad))
+    with pytest.raises(M.ManifestError, match="no beat 99"):
+        M.run(manifest(tmp_path, "far", film=True, lines={"99": line}), out, log=quiet)
+    with pytest.raises(M.ManifestError, match="fresh rebuild"):
+        M.run(manifest(tmp_path, "fresh", film=True, mode="fresh-rebuild", lines={"2": line}), out, log=quiet)
+    assert len(gem.calls) == n
+
+
 def test_a_retake_is_refused_where_it_cannot_mean_what_it_says(tmp_path, gem, monkeypatch):
     mf = manifest(tmp_path, pilot="pilot-kuafu")
     out = str(tmp_path / "out")

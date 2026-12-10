@@ -45,6 +45,9 @@ Cloud Run uses (paperwing/job.py).
                                                       # Paperwing's Source Story Manuscript
       "pronunciation": "夸父 (Kuā Fù: ...)",          # optional: Paperwing's Pronunciation Guide for the film's own
                                                       # language, set on the project at the start of every run
+      "lines": {"42": ["每当夕阳…", "Whenever…"]},       # optional, with "film": beats' narration and its caption
+                                                      # translation, set at the start of every run as typed into
+                                                      # Paperwing's storyboard stage
       "review": true                                  # optional: check the film when the run ends (paperwing/review.py;
                                                       # "free": only the checks that cost nothing). PAPERWING_REVIEW
                                                       # overrides it
@@ -124,6 +127,13 @@ experiment can rebuild a film from a new text without changing the film (`store 
 next version instead). Only a storyboard the run makes reads it (a fresh rebuild, with "beats": "story" as long as the
 text needs); a run that keeps its storyboard keeps its beats.
 
+"lines" (with "film") gives beats a new narration line and its caption translation, {"<beat>": [narration,
+translation]}: each run sets them on those beats before Auto Produce starts, as an owner types them into Paperwing's
+storyboard stage (a beat's narration and translation fields), so Paperwing's own rules then record the voiceover again
+(one One-Take: a beat's line changed) and make those beats' clips again (a clip is made for its line: the scene's
+videoRenderedNarrationText); everything else is kept. For a line the Director condensed too far, or a film that should
+run a little longer (a film is as long as its narration). A fresh rebuild, which writes new lines, refuses it.
+
 "review" (or PAPERWING_REVIEW, environment, the Cloud Run workflow's `review` input, which overrides it: "on", "free",
 "only" or "off") reviews the film when the run ends (paperwing/review.py): free checks of every clip (a frame of the
 character sheet or a hard cut inside a shot, a clip that does not open on its keyframe, a clip shorter than the film
@@ -190,6 +200,42 @@ def stages_from_env(env=None) -> tuple[str, ...] | None:
     if bad:
         raise ManifestError(f"PAPERWING_STAGES: unknown stage {', '.join(bad)} (stages: {', '.join(STAGES)})")
     return tuple(s for s in STAGES if s in raw)
+
+
+def lines_from(m: dict) -> dict[int, tuple[str, str]]:
+    """The manifest's "lines": {"42": [narration, translation]} -> {42: (narration, translation)}; refuses anything
+    else."""
+    if not m.get("film"):
+        raise ManifestError('"lines" goes with "film": it edits the beats of a film that has been made')
+    raw = m["lines"]
+    if not isinstance(raw, dict) or not raw:
+        raise ManifestError('"lines" must map beat numbers to [narration, translation], e.g. {"42": ["...", "..."]}')
+    out = {}
+    for k, v in raw.items():
+        if not (isinstance(k, str) and k.isascii() and k.isdigit() and int(k) >= 1):
+            raise ManifestError(f'"lines": {k!r} is not a beat number')
+        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) and x.strip() for x in v)):
+            raise ManifestError(f'"lines": beat {k} needs [narration, translation], two texts')
+        out[int(k)] = (v[0].strip(), v[1].strip())
+    return out
+
+
+def set_lines(project: dict, lines: dict, mode: str) -> list[dict]:
+    """Give the beats in `lines` their narration and translation, in place (as typed into Paperwing's storyboard
+    stage) -> the scenes that changed; raises ManifestError for a beat the film does not have or a fresh rebuild."""
+    if mode == "fresh-rebuild":
+        raise ManifestError('"lines" edits the film\'s beats: a fresh rebuild writes new ones')
+    scenes = {s.get("index"): s for s in project.get("scenes") or []}
+    unknown = sorted(b for b in lines if b not in scenes)
+    if unknown:
+        raise ManifestError(f'"lines": {project.get("title")} has no beat {", ".join(map(str, unknown))}')
+    changed = []
+    for b, (narration, translation) in sorted(lines.items()):
+        s = scenes[b]
+        if s.get("narrationText") != narration or s.get("translationText") != translation:
+            s["narrationText"], s["translationText"] = narration, translation
+            changed.append(s)
+    return changed
 
 
 def retake_from_env(env=None) -> tuple[int, ...] | None:
@@ -351,6 +397,8 @@ def load(path: str) -> dict:
             raise ManifestError(f'"story": cannot read {m["story"]} ({e.strerror})') from None
         if not m["_story"]:
             raise ManifestError(f'"story": {m["story"]} is empty')
+    if "lines" in m:
+        m["_lines"] = lines_from(m)
     if m.get("archive"):
         m["_archive"] = os.path.normpath(os.path.join(m["_dir"], m["archive"]))
         if not os.path.isfile(os.path.join(m["_archive"], "project_manifest.json")):
@@ -510,6 +558,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
                             f"to work on: run the storyboard stage first (the studio's Make pictures)")
     mode = run_mode(m, project, stages)
+    if "_lines" in m:  # in memory here: the estimate counts the clips the new lines make again
+        set_lines(project, m["_lines"], mode)
     retake = tuple(sorted(set(retake))) if retake else retake_from_env()
     if retake:
         if fresh:
@@ -586,6 +636,14 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         log(f"[paperwing] story text from {m['story']} ({len(m['_story'])} characters)")
         studio.p["sourceText"] = m["_story"]  # as pasted into Paperwing's Source Story Manuscript
         studio.save()
+    if "_lines" in m:
+        with studio.lock:
+            changed = set_lines(studio.p, m["_lines"], mode)  # as typed into Paperwing's storyboard stage
+            if changed:
+                studio.save()
+        if changed:
+            log(f"[paperwing] new lines for beat {', '.join(str(s['index']) for s in changed)}: their voices and "
+                "clips are made again")
     stopped = None
     wide = {"parallel": width} if width > 1 else {}  # unset: studio.run exactly as it always ran
     try:

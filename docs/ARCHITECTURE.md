@@ -222,7 +222,11 @@ reads 夸父 as either kuā fù (right) or the literary kuā fǔ, a draw: AI Stu
 Likewise a `"film"` manifest's `"story"` (a text file beside it) sets the project's story text, Paperwing's Source Story
 Manuscript, at the start of every run, as an owner pastes it in: an experiment can rebuild a film from a new text
 (`pw_kuafu_long.json`: `kuafu_long_zh.txt`, about 5 minutes) without changing the film, where `store story` saves a
-text as the film's own next version.
+text as the film's own next version. Its `"lines"` (`{"12": ["narration", "English caption"], ...}`) set beats'
+narration and caption translation at the start of every run, as an owner types them into Paperwing's storyboard stage
+(`set_lines`; refused with a fresh rebuild, which writes new lines): Paperwing's own freshness rules then record the
+One-Take again and make only those beats' clips again (for example, to give back text the Director condensed when a
+film's narration, recorded again, comes out shorter than it must last).
 
 **Automatic review** (`paperwing/review.py`; not part of Paperwing, opt-in, and it changes no Paperwing request). It
 reads a finished project folder and writes `review.json` beside `project.json`; the film itself is not touched. It
