@@ -1,4 +1,4 @@
 {"kind": "paperwing", "film": true, "story": "kuafu_long_zh.txt",
  "image_model": "gemini-nano-banana-3",
  "pronunciation": "夸父 = 夸富; 邓林 = 瞪林; 禺谷 (Yú Gǔ); 后土 (Hòu Tǔ)",
- "budget_usd": 94.58, "minutes": 90, "export": true, "review": true, "parallel": 4}
+ "budget_usd": 108.95, "minutes": 90, "export": true, "review": true, "parallel": 4}
