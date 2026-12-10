@@ -490,9 +490,9 @@ def test_takes_make_each_clip_more_than_once_and_the_judge_picks_one(tmp_path, g
     def judge(body):  # the first take plays the beat small, the second big
         judged.append(body)
         if len(judged) == 1:
-            return {"opensOnKeyframe": True, "props": "", "motion": 2, "acting": 2, "summary": "stiff",
-                    "issues": [{"t": 0.5, "kind": "motion", "severity": "major", "what": "he barely moves"}]}
-        return {"opensOnKeyframe": True, "props": "", "motion": 4, "acting": 4, "summary": "mighty", "issues": []}
+            return {"opensOnKeyframe": True, "props": "", "motion": 2, "direction": 2, "summary": "stiff",
+                    "issues": [{"t": 0.5, "kind": "direction", "severity": "major", "what": "he barely moves"}]}
+        return {"opensOnKeyframe": True, "props": "", "motion": 4, "direction": 4, "summary": "mighty", "issues": []}
     gem.judge_clip = judge
     n = len(gem.calls)
     M.run(mf, out, log=quiet)
@@ -502,7 +502,7 @@ def test_takes_make_each_clip_more_than_once_and_the_judge_picks_one(tmp_path, g
     beat = next(s for s in project(out)["scenes"] if s["index"] == 2)
     assert beat["videoClipUrl"] == f"media/video-{beat['id']}-take2.mp4" and beat["videoStatus"] == "ready"
     takes = beat["videoTakes"]
-    assert [t["chosen"] for t in takes] == [False, True] and [t["acting"] for t in takes] == [2, 4]
+    assert [t["chosen"] for t in takes] == [False, True] and [t["direction"] for t in takes] == [2, 4]
     assert takes[0]["majors"] > takes[1]["majors"] and all(os.path.isfile(os.path.join(out, t["clip"])) for t in takes)
     spend = json.load(open(os.path.join(out, "spend.json"), encoding="utf-8"))
     assert sum(1 for c in spend["calls"] if c.get("purpose") == "review clip 2") >= 2
@@ -513,7 +513,8 @@ def test_takes_make_each_clip_more_than_once_and_the_judge_picks_one(tmp_path, g
 
 def test_a_take_that_shows_the_sheet_loses_to_a_stiffer_clean_one(tmp_path):
     """Kuafu's first takes (Dec 9): beat 3's two takes tied on four majors and acting 2; movement picked the one that
-    opened on the character sheet. A problem a viewer cannot unsee rules a take out first."""
+    opened on the character sheet. A problem a viewer cannot unsee rules a take out first; then the direction followed
+    best, not the most movement (a beat may ask for stillness)."""
     from paperwing.choices import Choices, TAKE_SEVERE
 
     class St:  # the studio as Choices._use_take sees it
@@ -523,11 +524,16 @@ def test_a_take_that_shows_the_sheet_loses_to_a_stiffer_clean_one(tmp_path):
             got.update(patch)
     got = {}
     sheet = {"clip": "a.mp4", "durationSec": 9, "interactionId": None, "verdict": "retake", "majors": 4, "severe": 1,
-             "acting": 2, "movement": 60.5}
+             "direction": 3}
     stiff = {"clip": "b.mp4", "durationSec": 9, "interactionId": None, "verdict": "retake", "majors": 4, "severe": 0,
-             "acting": 2, "movement": 51.4}
+             "direction": 2}
     Choices(takes=2)._use_take(St(), {"id": "s3", "narrationText": "n"}, [sheet, stiff])
     assert got["videoClipUrl"] == "b.mp4" and [t["chosen"] for t in got["videoTakes"]] == [False, True]
+    # otherwise tied: the take that follows the beat's direction better wins, however little it moves
+    calm = {**stiff, "clip": "c.mp4", "direction": 5, "movement": 6.0}
+    busy = {**stiff, "clip": "d.mp4", "direction": 3, "movement": 90.0}
+    Choices(takes=2)._use_take(St(), {"id": "s2", "narrationText": "n"}, [busy, calm])
+    assert got["videoClipUrl"] == "c.mp4"
     assert "sheet" in TAKE_SEVERE and "motion" not in TAKE_SEVERE
 
 

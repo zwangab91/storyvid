@@ -12,14 +12,18 @@ Free checks (ffmpeg and numpy, no calls), for every beat with a clip:
   - hold: a clip shorter than the time the film shows it, so the film holds its last frame.
   - still: the longest stretch of what the film shows in which nothing moves (the grey picture changes by less than
     STILL_LEVEL a second): a frozen character, a clip that turns into a still picture. A clip that moves only a little
-    (a character who barely acts) is the judge's to find: compression shimmer keeps such a picture changing.
+    (a character who barely acts) is the judge's to find: compression shimmer keeps such a picture changing. A still
+    stretch is only a minor finding, a place to look: some beats are meant to be still (standing steady, a held look,
+    settling at the end), and whether this one should move there is a question of following the beat's direction,
+    which the clip judge answers.
 Each finding carries the clip time, and whether the film shows that moment at all (the export cuts a clip at the end of
 its narration, plus the dissolve into the next beat). And for the rendered film: its length against TARGET_MINUTES,
 loudness, true peak, silences, frozen and black pictures, each placed in its beat.
 
 The judges (unless free_only), one Gemini call each (REVIEW_MODEL): per clip, the clip as video with its keyframe, the
-tagged characters' sheets and descriptions, and the beat's prompts (identity drift, extra characters, the sheet in the
-picture, props changing hands, anatomy, cuts, motion, garbled text, the opening); the narration, every beat's take
+tagged characters' sheets and descriptions, and the beat's prompts and narration (identity drift, extra characters, the
+sheet in the picture, props changing hands, anatomy, cuts, motion, the direction not followed, garbled text, the
+opening), with a score for how faithfully the clip performs the beat's direction (still where it asks for stillness); the narration, every beat's take
 (how names, rare words and polyphonic characters were read, and the delivery); the story, as text (plot, faithfulness,
 language); and the whole film at 1 frame a second with its sound (identity across beats, coherence, style,
 engagement, aesthetics, music, narration, picture matching the words). A beat needs a retake when a major finding
@@ -52,13 +56,18 @@ COLOUR = (160, 90)  # colour frames for the sheet and keyframe comparisons
 JUMP_ABS, JUMP_REL = 12.0, 8.0  # a jump: mean grey change over 12 levels and 8x the clip's median frame change
 FLASH_MAX_SEC = 0.5  # a jump that comes back to the picture before it within this long is a flash, not a cut
 # a still stretch: the grey picture (THUMB) changes by less than STILL_LEVEL grey levels a second, averaged over
-# STILL_SMOOTH_SEC, for at least STILL_MINOR_SEC (a minor finding) or STILL_MAJOR_SEC (major). Measured on Kuafu's
-# clip bake-off (Dec 2026): clips that act stay above it the whole time (Omni's lowest 0.5 s window: 5.5); Kling's
-# beat 2, frozen with the staff at his mouth, stays under it for 2.7 s
-STILL_LEVEL, STILL_SMOOTH_SEC, STILL_MINOR_SEC, STILL_MAJOR_SEC = 5.0, 0.5, 1.0, 2.0
+# STILL_SMOOTH_SEC, for at least STILL_MINOR_SEC (a minor finding). Measured on Kuafu's clip bake-off (Dec 2026): clips
+# that act stay above it the whole time (Omni's lowest 0.5 s window: 5.5); Kling's beat 2, frozen with the staff at his
+# mouth, stays under it for 2.7 s. Of 92 clips of our films and the bake-offs, only two of Kling's have one.
+STILL_LEVEL, STILL_SMOOTH_SEC, STILL_MINOR_SEC = 5.0, 0.5, 1.0
+# the clip judge's questions: a saved judgment asked with other questions is not reused (`reusable`). 2 (Dec 10 2026):
+# the clip scored for following its beat's direction (`direction`, which replaced the acting score), with the beat's
+# narration, so still is right where the direction asks for stillness and a big moment must be played big
+CLIP_JUDGE = 2
 OPENING_MIN = 0.8  # correlation of the first frame's grey picture with the keyframe's below which it did not open on it
 # (measured: 0.92-1.00 for clips that open on their keyframe, colour shifts included; 0.51 for one that opens on a bust)
-KINDS = ("identity", "extra-character", "sheet", "prop", "anatomy", "cut", "keyframe", "motion", "text", "other")
+KINDS = ("identity", "extra-character", "sheet", "prop", "anatomy", "cut", "keyframe", "motion", "direction", "text",
+         "other")
 # The owner's evaluation dimensions (Dec 2026), in their order, then one of ours; each is scored 1-5 (review.json
 # "dimensions") from the evidence named in ARCHITECTURE.md, "Automatic review".
 DIMENSIONS = ("identity", "correctness", "coherence", "style", "engaging", "duration", "aesthetics", "music",
@@ -203,9 +212,9 @@ def free_findings(free: dict) -> list[dict]:
                     "what": f"the clip does not open on its keyframe (likeness {op['likeness']})"})
     st = free.get("still")
     if st and st["sec"] >= STILL_MINOR_SEC:
-        out.append({"t": st["t"], "kind": "motion", "severity": "major" if st["sec"] >= STILL_MAJOR_SEC else "minor",
-                    "shown": True, "source": "free",
-                    "what": f"nothing moves for {st['sec']:g} s (from {st['t']:g} s): a frozen picture"})
+        out.append({"t": st["t"], "kind": "motion", "severity": "minor", "shown": True, "source": "free",
+                    "what": f"nothing moves for {st['sec']:g} s (from {st['t']:g} s): right if the beat's direction "
+                            "asks for stillness here, frozen if it asks for action"})
     if free.get("holdSec", 0) > 0.5:
         out.append({"t": free["clipSec"], "kind": "other", "severity": "minor", "shown": True, "source": "free",
                     "what": f"the clip ends {free['holdSec']} s before the film moves on; its last frame is held"})
@@ -334,10 +343,12 @@ CLIP_SCHEMA = {
         "props": {"type": "STRING", "description": "Each held prop, and which hand (the character's own left or "
                                                    "right) holds it from when to when."},
         "motion": {"type": "INTEGER", "description": "1 (broken) to 5 (natural, well-timed motion)."},
-        "acting": {"type": "INTEGER", "description": "1 (frozen, or the beat's action barely played) to 5 (bold, "
-                                                      "expressive, full-body acting that sells the story moment)."},
+        "direction": {"type": "INTEGER", "description": "1 (the scene motion not performed: frozen, or something "
+                                                         "else happens) to 5 (every action of the scene motion played "
+                                                         "in order, at the scale the narration's moment asks, still "
+                                                         "where it asks for stillness)."},
         "summary": {"type": "STRING"}},
-    "required": ["opensOnKeyframe", "issues", "props", "motion", "acting", "summary"]}
+    "required": ["opensOnKeyframe", "issues", "props", "motion", "direction", "summary"]}
 
 VOICE_SCHEMA = {
     "type": "OBJECT",
@@ -417,6 +428,7 @@ def clip_request(project: dict, scene: dict, folder: str, visible: float) -> lis
 
 Scene picture: {scene.get('visualPrompt') or ''}
 Scene motion: {scene.get('motionPrompt') or ''}
+Narration over this beat: {scene.get('narrationText') or ''}
 
 Watch the whole clip frame by frame and report every problem, with the time in seconds from the start:
 1. identity: a character's face, hair, build, costume, colours or accessories drift from the sheet and description
@@ -430,15 +442,18 @@ Watch the whole clip frame by frame and report every problem, with the time in s
 5. anatomy: broken hands or limbs, melting or morphing bodies.
 6. cut: a hard cut or sudden camera jump inside the shot.
 7. keyframe: the clip does not open on the keyframe's composition.
-8. motion: sliding feet, rubbery or weightless movement, actions that contradict the scene motion. Also a lifeless
-   performance: a character who stands still or barely moves for more than a second of what the film shows, or who
-   plays the beat's main action small and ordinary when the story makes it big (these are myths and fables: a giant
-   who drinks a river dry or strides over a mountain must look mighty, not like a person sipping water or taking a
-   step). Major when a viewer would find the character lifeless or the moment underplayed.
-9. text: letters, characters, signs, signatures or watermarks in the picture (a picture-book film has none), above all
-   garbled or invented writing.
-Score "acting" for how alive and expressive the characters are and how strongly the clip plays its story moment
-(5: bold, full-body acting a viewer feels; 3: the action happens but small or stiff; 1: frozen or barely moving).
+8. motion: sliding feet, rubbery or weightless movement, bodies moving in ways bodies cannot.
+9. direction: the clip does not do what the scene motion asks, in the order it asks (its Start, Middle and End): an
+   action missing, wrong or done by the wrong character; a character still where the scene motion asks for action,
+   or moving where it asks for stillness (standing steady, resting, a pause, a held look, settling at the end: there,
+   still is right); the beat's main action played small and ordinary when the narration makes the moment big (these
+   are myths and fables: a giant who drinks a river dry or strides over a mountain must look mighty, not like a person
+   sipping water or taking a step). Major when a viewer would see that the beat does not show what the story says.
+10. text: letters, characters, signs, signatures or watermarks in the picture (a picture-book film has none), above
+   all garbled or invented writing.
+Score "direction" for how faithfully the clip performs the scene motion (5: every action played, in order, at the scale
+the narration's moment asks, and still where it asks for stillness; 3: the actions happen but small, stiff, in part or
+out of order; 1: the scene motion not performed: frozen, or something else happens).
 Mark a problem major when a viewer would notice it at normal speed; minor otherwise. Do not report the paper-collage
 style itself, small texture shimmer, or camera moves that the scene motion asks for.
 The film shows the first {visible:.1f} s of this clip."""})
@@ -462,11 +477,11 @@ def judge_clip(ai: Client, project: dict, scene: dict, folder: str, visible: flo
     if data.get("opensOnKeyframe") is False and not any(i["kind"] == "keyframe" for i in issues):
         issues.append({"t": 0.0, "kind": "keyframe", "severity": "major", "shown": True, "source": "judge",
                        "what": "the clip does not open on its keyframe"})
-    motion, acting = data.get("motion"), data.get("acting")
+    motion, direction = data.get("motion"), data.get("direction")
     return {"issues": issues, "props": str(data.get("props") or "")[:600],
             "motion": motion if isinstance(motion, int) and 1 <= motion <= 5 else None,
-            "acting": acting if isinstance(acting, int) and 1 <= acting <= 5 else None,
-            "summary": str(data.get("summary") or "")[:600]}
+            "direction": direction if isinstance(direction, int) and 1 <= direction <= 5 else None,
+            "summary": str(data.get("summary") or "")[:600], "v": CLIP_JUDGE}
 
 
 def terms_of(project: dict) -> list[str]:
@@ -692,8 +707,9 @@ def story_key(project: dict) -> str:
 
 def reusable(project: dict, folder: str) -> dict:
     """What the folder's last review judged and still holds, so a review again pays only for what changed: a beat's
-    clip judgment while the clip is the same (by content), the narration's while every take and line is, the story's
-    while its text is, the film's while the rendered film is. Only judgments by this REVIEW_MODEL are kept."""
+    clip judgment while the clip is the same (by content) and was asked this CLIP_JUDGE's questions, the narration's
+    while every take and line is, the story's while its text is, the film's while the rendered film is. Only judgments
+    by this REVIEW_MODEL are kept."""
     keep = {"beats": {}, "narration": None, "story": None, "film": None}
     try:
         with open(os.path.join(folder, "review.json"), encoding="utf-8") as f:
@@ -705,7 +721,7 @@ def reusable(project: dict, folder: str) -> dict:
     scenes = {s.get("index"): s for s in project.get("scenes") or []}
     for b in prev.get("beats") or []:
         s = scenes.get(b.get("index"))
-        if not (s and b.get("judge")):
+        if not (s and b.get("judge")) or b["judge"].get("v") != CLIP_JUDGE:  # asked other questions: ask again
             continue
         # by content; a review from before clipSha (the first two, Dec 8 2026) by the clip's file name, as current() did
         if (b["clipSha"] == clip_sha(folder, s)) if b.get("clipSha") else (b.get("clip") == s.get("videoClipUrl")):
@@ -737,7 +753,8 @@ def _shown_major(rv: dict, kinds) -> list:
 def dimensions(rv: dict) -> dict:
     """Each of DIMENSIONS scored 1-5 (None: not judged in this review), with the reasons. A judge's score is capped
     by what the checks found: 3 when one beat has a major problem of that kind in what the film shows, 2 when more;
-    "engaging" likewise by the beats whose characters the clip judge scored 1 or 2 for acting."""
+    "correctness" also by the beats whose clip does not follow its direction (a major "direction" problem, or the
+    clip judge's direction score 1 or 2)."""
     film = rv.get("film") or {}
     fs = (film.get("judge") or {}).get("scores") or {}
     ss = (rv.get("story") or {}).get("scores") or {}
@@ -763,15 +780,16 @@ def dimensions(rv: dict) -> dict:
                                                      for r in wrong[:4]) or "every reading right"} \
         if voice.get("score") else None
     sc, why = judged((pron, "pronunciation"), (ss.get("faithfulness"), "faithfulness"), (fs.get("match"), "picture"))
-    out["correctness"] = cap(sc, why, _shown_major(rv, ("text",)), "garbled text in the picture")
+    sc, why = cap(sc, why, _shown_major(rv, ("text",)), "garbled text in the picture")
+    astray = sorted(set(_shown_major(rv, ("direction",))) | {
+        b["index"] for b in rv["beats"] if (b.get("judge") or {}).get("direction") in (1, 2)})
+    out["correctness"] = cap(sc, why, astray, "clips that do not follow their direction")
     sc, why = judged((fs.get("coherence"), ""))
     freezes = [f["beat"] for f in found if f["kind"] == "coherence" and f["severity"] == "major"]
     out["coherence"] = cap(sc, why, freezes, "the picture stands still")
     for k in ("style", "music"):
         out[k] = judged((fs.get(k), ""))
-    flat = [b["index"] for b in rv["beats"] if (b.get("judge") or {}).get("acting") in (1, 2)]
-    sc, why = judged((fs.get("engaging"), ""))
-    out["engaging"] = cap(sc, why, flat, "the characters barely act")
+    out["engaging"] = judged((fs.get("engaging"), ""))
     m = film.get("minutes")
     out["duration"] = ((duration_score(m, tuple(film.get("target") or TARGET_MINUTES)),
                         f"{m:.1f} min; the target is {'-'.join(f'{x:g}' for x in film.get('target') or TARGET_MINUTES)}")
@@ -865,17 +883,15 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
             out["beats"].append({**b, "verdict": "unchecked", "why": "no clip", "findings": []})
             continue
         free = free_checks(project, s, folder)
-        findings = free_findings(free)
         b["free"], b["clipSha"] = free, clip_sha(folder, s)
         old = keep["beats"].get(s.get("index"))
         if not free_only and old:  # the same clip: its judgment stands; what the film shows of it may have changed
             b["judge"] = {**old["judge"], "issues": [{**x, "shown": x["t"] == 0 or x["t"] < free["visibleSec"]}
                                                      for x in old["judge"].get("issues") or []]}
-            findings += b["judge"]["issues"]
             reused.append(f"b{s.get('index')}")
         elif not free_only and not stopped:
             stopped = _guard(b, "judge", lambda: judge_clip(ai, project, s, folder, free["visibleSec"]), log)
-            findings += (b["judge"] or {}).get("issues") or []
+        findings = free_findings(free) + ((b.get("judge") or {}).get("issues") or [])
         b["findings"] = sorted(findings, key=lambda x: (x["t"], x["source"]))
         b["verdict"] = beat_verdict(findings)
         out["beats"].append(b)

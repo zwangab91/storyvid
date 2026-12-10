@@ -267,7 +267,8 @@ class Choices:
 
     def _judge_take(self, studio, scene: dict, clip: str) -> dict:
         """One take checked as the automatic review checks a beat's clip (review.free_checks and the clip judge, whose
-        call the ledger records): its verdict, the major problems in what the film shows, acting and movement."""
+        call the ledger records): its verdict, the major problems in what the film shows, and how faithfully it
+        performs the beat's direction (the judge's direction score)."""
         from . import review as R  # review imports nothing of the studio; here only when a run makes takes
         with studio.lock:
             project = copy.deepcopy(studio.p)
@@ -285,19 +286,18 @@ class Choices:
         findings = R.free_findings(free) + judged["issues"]
         shown = [f for f in findings if f["severity"] == "major" and f["shown"]]
         return {"verdict": R.beat_verdict(findings), "majors": len(shown),
-                "severe": sum(1 for f in shown if f["kind"] in TAKE_SEVERE),
-                "acting": judged.get("acting"), "movement": (free.get("still") or {}).get("movement"),
+                "severe": sum(1 for f in shown if f["kind"] in TAKE_SEVERE), "direction": judged.get("direction"),
                 "summary": judged.get("summary"),
                 "findings": [f"{f['t']:g}s {f['severity']} {f['kind']}: {f['what']}" for f in findings if f["shown"]]}
 
     def _use_take(self, studio, scene: dict, takes: list[dict]):
         """The beat's clip from its takes: the one clip, or the best take (the fewest major problems a viewer cannot
-        unsee, TAKE_SEVERE; then an ok verdict, the fewest major problems the film shows, acting, movement; an
-        unjudged take ranks last), the rest kept in the scene's "videoTakes"."""
+        unsee, TAKE_SEVERE; then an ok verdict, the fewest major problems the film shows, and the direction followed
+        best: still where the beat asks for stillness, not the most movement; an unjudged take ranks last), the rest
+        kept in the scene's "videoTakes"."""
         def rank(t):
             judged = "verdict" in t
-            return (judged, -t.get("severe", 0), t.get("verdict") == "ok", -t.get("majors", 0), t.get("acting") or 0,
-                    t.get("movement") or 0)
+            return (judged, -t.get("severe", 0), t.get("verdict") == "ok", -t.get("majors", 0), t.get("direction") or 0)
         best = max(takes, key=rank)
         patch = {"videoClipUrl": best["clip"], "videoDurationSec": best["durationSec"],
                  "videoRenderedNarrationText": scene["narrationText"], "videoInteractionId": best["interactionId"],
@@ -308,8 +308,8 @@ class Choices:
                                    for t in takes]
             n = takes.index(best) + 1
             studio.log(f"    take {n} of {len(takes)} chosen" + (
-                f": {best['verdict']}, {best['majors']} major, acting {best.get('acting')}, movement "
-                f"{best.get('movement')}" if "verdict" in best else " (not judged)") + "".join(
-                f"; take {i}: {t['verdict']}, {t['majors']} major, acting {t.get('acting')}" if "verdict" in t else
+                f": {best['verdict']}, {best['majors']} major, direction {best.get('direction')}"
+                if "verdict" in best else " (not judged)") + "".join(
+                f"; take {i}: {t['verdict']}, {t['majors']} major, direction {t.get('direction')}" if "verdict" in t else
                 f"; take {i}: not judged" for i, t in enumerate(takes, 1) if t is not best))
         studio.update_scene(scene["id"], patch)

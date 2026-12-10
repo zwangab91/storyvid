@@ -132,7 +132,7 @@ def test_a_clip_shorter_than_its_beat_is_reported_as_held(tmp_path):
     assert held and held[0]["severity"] == "minor" and b["verdict"] == "ok"
 
 
-def test_a_clip_that_freezes_is_found_and_how_long_decides_how_bad(tmp_path):
+def test_a_clip_that_freezes_is_found_as_a_place_to_look(tmp_path):
     frozen = shot(24) + [scene_picture(24)] * 60 + shot(12, start=25)  # stands still from 1 s to 3.5 s
     brief = shot(24) + [scene_picture(24)] * 30 + shot(42, start=25)  # still for 1.25 s
     folder = film(tmp_path, {1: shot(96), 2: frozen, 3: brief}, narration_sec=4.0)
@@ -142,18 +142,53 @@ def test_a_clip_that_freezes_is_found_and_how_long_decides_how_bad(tmp_path):
     assert checks[1]["still"]["sec"] < R.STILL_MINOR_SEC and checks[1]["still"]["movement"] > R.STILL_LEVEL
     assert checks[2]["still"]["sec"] == pytest.approx(2.5, abs=0.3)
     assert checks[2]["still"]["t"] == pytest.approx(1, abs=0.3)
-    assert R.STILL_MINOR_SEC <= checks[3]["still"]["sec"] < R.STILL_MAJOR_SEC
-    sev = {i: [(f["kind"], f["severity"]) for f in R.free_findings(c) if f["kind"] == "motion"]
-           for i, c in checks.items()}
-    assert sev == {1: [], 2: [("motion", "major")], 3: [("motion", "minor")]}
+    assert R.STILL_MINOR_SEC <= checks[3]["still"]["sec"] < 1.6
+    # some beats are meant to be still (standing steady, a held look, settling at the end): a still stretch is only a
+    # place to look, and whether the beat should move there is the clip judge's question (its direction)
+    sev = {i: [f["severity"] for f in R.free_findings(c) if f["kind"] == "motion"] for i, c in checks.items()}
+    assert sev == {1: [], 2: ["minor"], 3: ["minor"]}
     (f,) = [x for x in R.free_findings(checks[2]) if x["kind"] == "motion"]
-    assert f["what"].startswith("nothing moves for ") and "a frozen picture" in f["what"]
+    assert f["what"].startswith("nothing moves for ") and "right if the beat's direction asks for stillness" in f["what"]
     # a still stretch only counts in what the film shows: past it, the clip may stand still
     late = shot(96) + [scene_picture(96)] * 72  # still from 4 s; the film shows about 3.4 s of it
     assert R.still_stretch(np.array([0.0] * 10 + [5.0] * 50), 24, 2.0)["sec"] < R.STILL_MINOR_SEC
     folder2 = film(tmp_path / "b", {1: late}, narration_sec=1.0)
     p2 = json.load(open(os.path.join(folder2, "project.json"), encoding="utf-8"))
     assert R.free_checks(p2, p2["scenes"][0], folder2)["still"]["sec"] < R.STILL_MINOR_SEC
+
+
+def test_a_clip_is_judged_by_whether_it_follows_its_direction_still_or_not(tmp_path, fake):
+    frozen = shot(24) + [scene_picture(24)] * 60 + shot(12, start=25)  # stands still from 1 s to 3.5 s
+    folder = film(tmp_path, {1: frozen, 2: frozen}, narration_sec=4.0)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    p["scenes"][0]["motionPrompt"] = "Start: he stands tall and still. End: he stands steady, towering calmly."
+    with open(os.path.join(folder, "project.json"), "w", encoding="utf-8") as f:
+        json.dump(p, f, ensure_ascii=False)
+
+    def judge(body):  # standing still follows beat 1's direction, not beat 2's ("He runs left to right")
+        calm = "stands tall and still" in body["contents"][0]["parts"][-1]["text"]
+        return {"opensOnKeyframe": True, "props": "", "motion": 4, "direction": 5 if calm else 1, "summary": "",
+                "issues": [] if calm else [{"t": 1.0, "kind": "direction", "severity": "major",
+                                            "what": "he stands frozen where he should run"}]}
+    fake.judge_clip = judge
+    out = R.review(folder, client(fake), log=quiet)
+    calm, runs = out["beats"]
+    assert calm["verdict"] == "ok" and [f["severity"] for f in calm["findings"] if f["kind"] == "motion"] == ["minor"]
+    assert runs["verdict"] == "retake" and any(f["kind"] == "direction" for f in runs["findings"])
+    assert "clips that do not follow their direction in beat 2" in out["dimensions"]["correctness"]["why"]
+    assert out["dimensions"]["correctness"]["score"] <= 3
+
+    # a judgment saved before the judge was asked about the direction (no "v") is asked again, once
+    saved = json.load(open(os.path.join(folder, "review.json"), encoding="utf-8"))
+    for b in saved["beats"]:
+        b["judge"].pop("v")
+    with open(os.path.join(folder, "review.json"), "w", encoding="utf-8") as f:
+        json.dump(saved, f, ensure_ascii=False)
+    assert R.reusable(p, folder)["beats"] == {}
+    fake.calls.clear()
+    R.review(folder, client(fake), log=quiet)
+    assert len([c for c in fake.calls if c[2]["generationConfig"].get("responseSchema") == R.CLIP_SCHEMA]) == 2
+    assert set(R.reusable(p, folder)["beats"]) == {1, 2}
 
 
 def test_strips_show_each_major_problem_the_film_shows_frame_by_frame(tmp_path):
@@ -200,7 +235,7 @@ def test_the_judge_sees_the_clip_its_keyframe_and_sheets_and_its_findings_decide
         if "Kuafu runs" not in last:
             raise AssertionError("no prompts in the request")
         return {"opensOnKeyframe": True, "props": "staff: right hand 0-1.2 s, left hand 1.3-3 s", "motion": 2,
-                "acting": 2, "summary": "the staff changes hands",
+                "direction": 2, "summary": "the staff changes hands",
                 "issues": [{"t": 1.25, "kind": "prop", "severity": "major", "what": "the staff jumps to the left hand"},
                            {"t": 3.6, "kind": "anatomy", "severity": "major", "what": "a melting hand"},
                            {"t": 0.5, "kind": "bogus", "severity": "huge", "what": "x"}]}
@@ -224,8 +259,11 @@ def test_the_judge_sees_the_clip_its_keyframe_and_sheets_and_its_findings_decide
 
     b = out["beats"][0]
     assert b["verdict"] == "retake" and b["judge"]["motion"] == 2 and "right hand" in b["judge"]["props"]
-    assert b["judge"]["acting"] == 2 and "barely moves for more than a second" in parts[-1]["text"]
-    assert "acting" in cfg["responseSchema"]["required"]
+    # the clip is judged for following its direction, with the narration that says how big the moment is
+    assert b["judge"]["direction"] == 2 and "direction" in cfg["responseSchema"]["required"]
+    assert "Narration over this beat: The giant runs." in parts[-1]["text"]
+    assert "still is right" in parts[-1]["text"] and "Score \"direction\"" in parts[-1]["text"]
+    assert "acting" not in cfg["responseSchema"]["properties"] and b["judge"]["v"] == R.CLIP_JUDGE
     late = [f for f in b["findings"] if f["kind"] == "anatomy"]
     assert late and not late[0]["shown"] and vis < 3.6  # past what the film shows
     odd = [f for f in b["findings"] if f["what"] == "x"][0]

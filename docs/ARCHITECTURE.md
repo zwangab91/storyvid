@@ -227,10 +227,10 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
 | Dimension | Evidence |
 |---|---|
 | identity | film judge (every character the same in every beat, against the sheets); capped at 3 (one beat) or 2 (more) by clips whose judge or frame checks find drift, an extra copy or the sheet in the picture |
-| correctness | the lowest of: pronunciation (narration judge), faithfulness to the source and the tale (story judge), picture matching the words (film judge); capped by garbled text in the picture (clip judge) |
+| correctness | the lowest of: pronunciation (narration judge), faithfulness to the source and the tale (story judge), picture matching the words (film judge); capped by garbled text in the picture, and by clips that do not follow their beat's direction (clip judge: a major `direction` problem, or a direction score of 1 or 2) |
 | coherence | film judge (continuity of props, setting and positions between beats, no action cut mid-motion, an ending); capped by a picture standing still ≥ 3 s (frame checks) |
 | style | film judge, against the intended look: a hand-painted tissue-paper collage picture book in the manner of Eric Carle, and the project's `styleProfile` |
-| engaging | film judge (hook in the first 15 s, pacing, variety, arc, payoff); capped by beats whose clip judge scored the acting 1 or 2 (the characters barely act) |
+| engaging | film judge (hook in the first 15 s, pacing, variety, arc, payoff) |
 | duration | the rendered film's length against `TARGET_MINUTES` (5-10): 5 inside, falling in proportion outside |
 | aesthetics | film judge (composition, colour, light); capped by broken anatomy in a clip |
 | music | film judge (fits each mood, changes smoothly, sits under the narration) |
@@ -245,20 +245,24 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   grey picture with the keyframe's (0.92–1.00 measured on clips that open on their keyframe, colour shifts included;
   0.51 on one that opens on a bust; under 0.8 is a finding); the *still* stretch, the longest run of the part the
   film shows whose movement (grey change a second, smoothed over 0.5 s) stays under 5 levels: from 1 s a minor
-  "motion" finding, from 2 s a major one (on Kuafu's clips, Omni's stillest half second moved 5.5; Kling's frozen beat
-  2 stood still 2.7 s); and the *hold*, a clip shorter than the film shows it.
+  "motion" finding, a place to look and never a retake by itself, since some beats are meant to be still (standing
+  steady, a held look, settling at the end) and whether this one should move there is the clip judge's question
+  (on Kuafu's clips, Omni's stillest half second moved 5.5; Kling's frozen beat 2 stood still 2.7 s; of 92 clips of
+  our films and the bake-offs, only two of Kling's have such a stretch); and the *hold*, a clip shorter than the film shows it.
   For the whole rendered film (`<slug>.mp4`, `film_checks`): its length; integrated loudness and true peak (EBU R128;
   outside -18 to -11 LUFS or a peak over -1 dBFS is a finding: YouTube plays films at -14); and silences ≥ 1.5 s,
   pictures standing still ≥ 1.5 s and black pictures inside the story (the title and end cards are still by design),
   each placed in its beat (`timeline`, `beat_at`: the title card, then each beat's export length).
 - The judges (`REVIEW_MODEL`, the storyboard's model), each one call: per clip, the clip as video
   (`videoMetadata.fps` 4) with its keyframe, the tagged characters' sheets (marked as references that must never
-  appear) and descriptions, and the beat's prompts, for identity drift, extra or duplicated characters, the sheet in
+  appear) and descriptions, and the beat's prompts and narration, for identity drift, extra or duplicated characters, the sheet in
   the picture, props that change hands without a handover (which of the character's own hands holds each prop, told
-  apart by asymmetric accessories), anatomy, cuts, motion against the motion prompt or a lifeless performance (a
-  character barely moving for over a second, or the beat's big action played small: a giant drinking a river dry
-  like a person sipping water), garbled text, and the opening, with an acting score (1 frozen, 5 bold full-body
-  acting);
+  apart by asymmetric accessories), anatomy, cuts, motion that bodies cannot make, the direction not followed, garbled
+  text, and the opening, with a direction score (`direction`, 1-5: how faithfully the clip performs the beat's scene
+  motion, Start, Middle and End in order, at the scale the beat's narration gives the moment, and still where it asks
+  for stillness; a giant drinking a river dry played like a person sipping water does not follow it). It replaced an
+  acting score (Dec 10 2026), which marked down beats meant to be still; `CLIP_JUDGE` numbers the questions, and a
+  saved judgment asked other ones is asked again;
   the narration, every beat's take, for the readings of the cast's Chinese names, the pronunciation guide's terms and
   every other name, place, classical or rare word and polyphonic character it finds (柘木 zhè mù, say, which no guide
   lists), pinyin with tones as heard and as it should be (third-tone sandhi counts as right), with a pronunciation
@@ -383,9 +387,10 @@ the requests and an upstream change ports line by line.
   ledger records as `review clip <n>`), and the best becomes the beat's clip: first the fewest major problems a viewer
   cannot unsee (`choices.TAKE_SEVERE`: the sheet in the picture, an extra copy of a character, a character off-model,
   broken anatomy; on Kuafu's first takes a tie on the number of majors let movement pick beat 3's take that opened on
-  the sheet), then an ok verdict, the fewest major problems in what the film shows, the judge's acting score and the
-  measured movement (a take the judge could not watch ranks last). The scene keeps every take in `videoTakes` (clip, verdict, majors, acting, movement,
-  summary, the shown findings, which was chosen), which a later one-clip run of that beat clears. A take that fails is
+  the sheet), then an ok verdict, the fewest major problems in what the film shows and the judge's direction score
+  (the take that follows the beat's direction best, not the one that moves most: a beat may ask for stillness; a take
+  the judge could not watch ranks last). The scene keeps every take in `videoTakes` (clip, verdict, majors,
+  direction, summary, the shown findings, which was chosen), which a later one-clip run of that beat clears. A take that fails is
   logged and the next is asked (each take is planned, not a retry); a budget or time stop keeps the best of the takes
   already made. The estimate counts every take and its judging. Professional AI films are cut from several
   generations per shot (about one in four kept); this lets a run pick between a few. A run with it unset is
