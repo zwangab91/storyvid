@@ -174,7 +174,16 @@ marked failed after saving everything: export locally with the command above.
   again and keeps the clips. Check a Chinese film's names by ear (or by pitch) before calling it done.
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
-  run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it.
+  run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it
+  (Kuafu's beat 12 took two; the refusals are not billed).
+- Omni keeps a traveling character where the keyframe puts him and walks him in place ("treadmill"), whether he
+  faces the viewer or is drawn in profile with room to cross the frame. What works (experiments/kuafu-long, rounds
+  4-6): a motion prompt that asks for the shot Omni makes anyway, "the camera tracks sideways along with Kuafu ... the
+  land glides past behind him", or a figure moving toward or away from the camera (seen from behind, he runs into
+  the dawn and shrinks). A keyframe drawn mid-action (mid-leap) is often not taken as frame 0: draw the pose before it.
+  Vary the compositions of a run of travel beats, or the review calls the middle repetitive. A film's motion, visual
+  and lines changes go in its manifest ("motion", "visual", "lines"); `task=take` then puts back each beat's best
+  clip after rounds of retakes.
 
 ## Next (agreed with the owner, Dec 2026)
 
