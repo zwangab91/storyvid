@@ -1,4 +1,78 @@
-{"kind": "paperwing", "film": true, "story": "kuafu_long_zh.txt",
+{
+ "kind": "paperwing",
+ "film": true,
+ "story": "kuafu_long_zh.txt",
  "image_model": "gemini-nano-banana-3",
  "pronunciation": "夸父 = 夸富; 邓林 = 瞪林; 禺谷 (Yú Gǔ); 后土 (Hòu Tǔ)",
- "budget_usd": 108.95, "minutes": 90, "export": true, "review": true, "parallel": 4}
+ "lines": {
+  "10": [
+   "第二天清早，太阳刚从东边升起，夸父就拿起木杖，大步朝着太阳追去。",
+   "Early the next morning, as the sun rose in the east, Kuafu took up his wooden staff and strode off after it."
+  ],
+  "12": [
+   "一步越过一条河，大风在他耳边呼呼地吹，耳朵上的黄蛇也飘了起来。",
+   "With the next stride he cleared a river; the wind roared past his ears, and the yellow snakes hanging from them streamed out in the gust."
+  ],
+  "16": [
+   "太阳在前面飞跑，夸父在后面迈开大步紧紧地追，一刻也不肯停下。",
+   "The sun raced ahead across the sky, and Kuafu chased close behind with mighty strides, never once stopping to rest."
+  ],
+  "17": [
+   "太阳落下了，他就借着满天的星光，在黑夜里继续向前赶路。",
+   "When the sun went down, he pressed on through the dark night, guided by the light of the stars."
+  ],
+  "21": [
+   "终于，夸父追到了太阳落下的地方——神秘而炽热的禺谷。",
+   "At last, Kuafu reached the place where the sun goes down: Yugu, the mysterious, blazing valley."
+  ],
+  "23": [
+   "夸父张开巨大的双臂，想要把这轮发光的太阳紧紧抱住，再也不让它落下。",
+   "Kuafu spread his huge arms wide, hoping to hold the blazing sun tight and never let it set again."
+  ],
+  "26": [
+   "他太渴了，再也忍不住，转身朝着奔腾的黄河大步跑去。",
+   "He was so thirsty he could bear it no longer, so he turned and ran with great strides toward the rushing Yellow River."
+  ],
+  "33": [
+   "他轻轻地倒在大地上，眼睛却还望着西边那片红红的晚霞。",
+   "He sank gently onto the earth, his eyes still turned toward the red glow of the western sky."
+  ],
+  "35": [
+   "第二天早上，太阳照常升起。木杖落下的地方，冒出了一片嫩绿的小芽。",
+   "The next morning, the sun rose as it always had, and where the staff had fallen, a patch of tender green sprouts appeared."
+  ],
+  "39": [
+   "从此，走远路的人来到这里，就在树荫下歇一歇脚，摘一个甜桃解解渴。",
+   "From then on, travelers on long journeys could rest in the cool shade and pick a sweet peach to quench their thirst."
+  ],
+  "40": [
+   "孩子们在繁茂的桃树下玩耍，笑声在林间轻轻回荡。",
+   "Children played beneath the leafy peach trees, their laughter echoing softly through the grove."
+  ]
+ },
+ "motion": {
+  "3": "Golden sunbeams shimmer softly over the patchwork fields while the seated elders nod peacefully and lift their faces toward the warm light, their hands resting still on their walking sticks.",
+  "10": "The camera holds still as Kuafu plants his wooden staff ahead of him and takes one huge, heavy stride down the sunlit mountain slope toward the rising sun, his front foot landing firmly on the rock, his tunic hem and ear-snakes billowing behind him, the staff staying in the same hand.",
+  "12": "Kuafu vaults across the rushing turquoise river in one great leap without touching the water and lands with both feet on the far bank, his staff staying in the same hand, while white-and-blue wind paper ribbons stream his golden ear-snakes backward.",
+  "13": "The camera holds still as Kuafu shoulders his way through the tall tree crowns, taking two heavy steps forward with his staff staying in the same hand, and the startled red, blue and yellow paper birds burst out of the branches and fly up out of the top of the frame.",
+  "14": "The camera holds still as Kuafu walks forward across the rippling grass, each bare foot planted firmly on the ground before the next step, his staff staying in the same hand, while the slender paper deer bound and leap alongside his giant calves.",
+  "15": "The camera holds still as Kuafu pulls his back foot out of the sand and plants it ahead, walking slowly forward across the dunes; each footprint he leaves behind is a deep, dry oval hollow in the sand that glimmers with blue mirage light like a small lake.",
+  "16": "The camera holds still on the wide landscape: on the left the blazing paper sun rolls slowly farther left along the low hills, while from the right Kuafu runs after it with long, heavy strides, his feet striking the ground and kicking up wisps of dust, his staff staying in the same hand.",
+  "17": "Stars twinkle softly overhead as Kuafu turns his head toward the western horizon, then walks steadily forward along the dark ridge, planting his wooden staff on the ground with each step, the staff staying in the same hand.",
+  "19": "Kuafu's broad chest rises and falls deeply as he catches his breath with both hands on top of his planted staff; then he straightens his back, lifts his head with renewed grit and lifts the staff to take his first heavy step forward.",
+  "20": "The camera holds still as Kuafu strides steadily toward the radiant golden sun at the edge of the frame, the staff staying in the same hand the whole time, and the sun slowly grows larger as he draws nearer.",
+  "23": "Kuafu, his wooden staff staying tied across his back, steps toward the fireball and flings both bare arms wide open in an immense sweeping arc, fingers stretching toward the roaring golden orb.",
+  "26": "Kuafu whips his body around toward the distant Yellow River and runs down the hillside toward it, his staff staying in the same hand and dust billowing at his heels; the river stays far away in the distance.",
+  "28": "Kuafu plunges his face toward the blue-green river and drinks deeply until the blue paper water drains away into dry pebbles, then lifts his head, wiping his mouth, still grimacing with thirst; his wooden staff lies still on the ground beside him the whole time.",
+  "31": "Kuafu drags one heavy bare foot slowly forward, leans heavily onto his wooden staff and takes another slow, weary step forward, never stepping back, while dry dust swirls past his ankles in the chilly evening breeze.",
+  "32": "Kuafu's knees buckle and he sinks slowly all the way down onto both knees on the warm earth, still clutching his staff upright, bows his head, then looks up at the glowing sky.",
+  "33": "Starting from his low kneeling pose, Kuafu slowly lowers himself onto his side on the golden-brown earth and rests his head on the ground, his gaze turned softly toward the warm western clouds as his eyelids droop halfway.",
+  "34": "The camera holds the close-up on Kuafu's giant hand, the golden wrist-snake still coiled around his wrist: his fingers uncurl one by one, and the long wooden staff tips softly down and settles onto the soil with a tiny puff of warm dust.",
+  "39": "Two travelers in straw hats walk slowly into the cool shade beneath the peach tree and sit down against the trunk; one reaches up, plucks a rosy peach from a low branch and takes a bite."
+ },
+ "budget_usd": 120,
+ "minutes": 90,
+ "export": true,
+ "review": true,
+ "parallel": 4
+}

@@ -226,7 +226,12 @@ text as the film's own next version. Its `"lines"` (`{"12": ["narration", "Engli
 narration and caption translation at the start of every run, as an owner types them into Paperwing's storyboard stage
 (`set_lines`; refused with a fresh rebuild, which writes new lines): Paperwing's own freshness rules then record the
 One-Take again and make only those beats' clips again (for example, to give back text the Director condensed when a
-film's narration, recorded again, comes out shorter than it must last).
+film's narration, recorded again, comes out shorter than it must last); a new translation alone changes only the
+caption. Its `"motion"` (`{"10": "Kuafu plants his staff…"}`) sets beats' motion prompts, the storyboard's direction
+for each clip, the same way (`set_motion`). Paperwing makes a clip again only for a new line, so such a beat keeps its
+clip until it is retaken (`retake`), and its retake sends the new motion in Paperwing's own request: for a direction
+the clip model keeps failing (`pw_kuafu_long_fix.json`: walking beats drawn as a treadmill, a prompt asking for fans
+nobody holds).
 
 **Automatic review** (`paperwing/review.py`; not part of Paperwing, opt-in, and it changes no Paperwing request). It
 reads a finished project folder and writes `review.json` beside `project.json`; the film itself is not touched. It

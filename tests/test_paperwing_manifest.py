@@ -278,6 +278,36 @@ def test_a_film_manifest_can_give_beats_new_lines(tmp_path, gem):
     assert len(gem.calls) == n
 
 
+def test_a_film_manifest_can_give_beats_new_motion_used_by_their_retakes(tmp_path, gem):
+    """"motion" sets beats' motion prompts as typed into Paperwing's storyboard stage. Paperwing makes a clip again only
+    for a new line, so the beat keeps its clip until it is retaken; the retake's request carries the new motion. A new
+    translation alone changes only the caption."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    before, n = project(out), len(gem.calls)
+    b2 = next(s for s in before["scenes"] if s["index"] == 2)
+    words = "Kuafu takes one slow step forward, keeping his staff in the same hand."
+    mf = manifest(tmp_path, "motion", film=True, motion={"2": words},
+                  lines={"3": [next(s for s in before["scenes"] if s["index"] == 3)["narrationText"], "A new caption."]})
+    said = []
+    M.run(mf, out, log=said.append)
+    after = project(out)
+    assert len(gem.calls) == n and any("new motion for beat 2 (beat 2 keep their clips" in x for x in said)
+    assert next(s for s in after["scenes"] if s["index"] == 2)["motionPrompt"] == words
+    assert next(s for s in after["scenes"] if s["index"] == 3)["translationText"] == "A new caption."
+    assert not any("new lines" in x for x in said)  # a caption is not a line: no voice, no clip
+    M.run(mf, out, retake=(2,), log=quiet)
+    made = clip_calls(gem.calls[n:])
+    assert len(made) == 1 and words in json.dumps(made[0][2]) and b2["motionPrompt"] not in json.dumps(made[0][2])
+    for bad, why in (({"pilot": "pilot-kuafu", "motion": {"2": words}}, "goes with"),
+                     ({"film": True, "motion": {"2": ""}}, "a text"),
+                     ({"film": True, "motion": ["x"]}, "must map")):
+        with pytest.raises(M.ManifestError, match=why):
+            M.load(manifest(tmp_path, "bad", **bad))
+    with pytest.raises(M.ManifestError, match="no beat 99"):
+        M.run(manifest(tmp_path, "far", film=True, motion={"99": words}), out, log=quiet)
+
+
 def test_a_retake_is_refused_where_it_cannot_mean_what_it_says(tmp_path, gem, monkeypatch):
     mf = manifest(tmp_path, pilot="pilot-kuafu")
     out = str(tmp_path / "out")
