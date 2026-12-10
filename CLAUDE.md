@@ -96,7 +96,9 @@ gh workflow run cloud-run.yml -f task=story -f film=pw_<name> -f story=paperwing
                                                  #   film has unsaved changes on the site
 ```
 
-Follow a run at the Cloud console link the workflow's start step prints, or with
+Right after a push, a dispatch can still start on the previous commit even when the branch already shows the new one:
+check the new run's `head_sha` and, if it is the old commit, cancel the run before its start step (nothing is spent)
+and dispatch again. Follow a run at the Cloud console link the workflow's start step prints, or with
 `python -m paperwing.cloudrun status|logs <execution>` where Google credentials exist; its version then shows on the
 site. Runs save to the private bucket named in `paperwing/store.json` (each paid file as it lands, a version at the
 end, then the Library card's preview): read them with `python -m paperwing.store --studio ...` above
