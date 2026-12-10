@@ -181,7 +181,10 @@ marked failed after saving everything: export locally with the command above.
   4-6): a motion prompt that asks for the shot Omni makes anyway, "the camera tracks sideways along with Kuafu ... the
   land glides past behind him", or a figure moving toward or away from the camera (seen from behind, he runs into
   the dawn and shrinks). A keyframe drawn mid-action (mid-leap) is often not taken as frame 0: draw the pose before it.
-  Vary the compositions of a run of travel beats, or the review calls the middle repetitive. A film's motion, visual
+  Vary the compositions of a run of travel beats, or the review calls the middle repetitive. Props (Kuafu's staff)
+  are the usual continuity break: a motion prompt naming the hand ("in his right hand") makes Omni swap hands when
+  the keyframe drew it in the other one; "the staff stays in the same hand" holds better, and a prop laid down stays
+  put only if the prompt says it stays in plain view. A film's motion, visual
   and lines changes go in its manifest ("motion", "visual", "lines"); `task=take` then puts back each beat's best
   clip after rounds of retakes.
 
