@@ -72,6 +72,10 @@ Kuafu's 18 paragraphs became 42 beats in this shape. Use it as a starting templa
 | The transformation | 15–16 | 35–38 | ~10 % |
 | The coda, bookending the opening | 17–18 | 39–42 | ~10 % |
 
+Not every tale is a quest. Keep the parts and let their order follow the tale: in *The Ugly Duckling* the cost (the
+hard winter) comes before the climax, he sets out twice, and the climax and the transformation share a paragraph.
+What matters is that each part is there and has pictures of its own, and that the ending answers the opening.
+
 A paragraph of 60–110 Chinese characters (40–75 English words) became 2–4 beats. The Director split mostly at
 sentences and at clauses that change the picture: paragraph 1's three sentences became beats 1–2, paragraph 2 became
 beats 3–7 (fields, children, dusk, night and beasts, the fire).
@@ -86,13 +90,20 @@ beats 3–7 (fields, children, dusk, night and beasts, the fire).
 - **Imagined places can't be thought bubbles**: the marsh he remembers became a mirage on the horizon.
 - **Nothing simply vanishes.** A body that is gone in the next shot reads as an error; Kuafu became a far ridge in
   the shape of a giant lying on his side, then the grove.
-- **Keep one hero prop, named the same way every time** ("木杖"), and decide where it is in each paragraph: in his
-  hand, planted, falling. Props were the hardest continuity problem in Kuafu (references/directing.md).
+- **If the hero carries something, keep it one prop, named the same way every time** ("木杖"), and decide where it is
+  in each paragraph: in his hand, planted, falling. Props were the hardest continuity problem in Kuafu
+  (references/directing.md). No prop is simpler still.
+- **A hero whose look changes** (a duckling growing into a swan, a frog into a prince): name the look at each stage in
+  the text ("big now, but still grey and ragged"), so the Director writes it into the visual prompts. Paperwing draws
+  one sheet per character, so check in Phase 3 how the cast came out, and give the beats of a later stage `visual`
+  overrides that describe it if the sheet shows only one. Not yet tried on a film: note what happens in
+  references/directing.md.
 - **Vary places and times of day** across the journey: dawn, noon, dusk, night; mountain, forest, grassland, desert.
 - **Don't contradict a later beat.** "一刻也不肯停下" (never stopping to rest) clashed with him resting two beats later;
   the story judge flagged it.
 - **Keep the lineage or a defining fact in one line**; the story judge marked the film down where 后土 was dropped.
-- **No writing in the picture** (signs, letters, scrolls): the models garble it.
+- **No writing in the picture** (signs, letters, scrolls): the models garble it. Sound words in the narration were
+  fine in Kuafu (扑棱棱, 咚咚); keep them out of visual prompts, where they could be drawn as letters.
 - **Bookend**: let the last paragraph echo the first people or place, and restate the motive once at the end.
 
 ## 6. Length
@@ -110,6 +121,8 @@ It prints each paragraph's estimated reading time and beats, and the total, with
   `"lines"`) to reach 5:17. The automatic review's duration target is 5–10 minutes.
 - **The ceiling is 60 beats** (about 470 s estimated, a film of about 7 minutes). A longer film needs fewer, longer
   beats or a code change: ask the owner.
+- storylen.py says when a text is short or long for the target. Longer than 380 s is fine when the owner wants a
+  longer film (the predicted length is printed); otherwise cut a scene rather than trim every sentence.
 - If the built film comes out short, lengthen a few lines with `"lines"` (each re-records the narration and remakes
   that beat's clip); don't rebuild.
 
@@ -136,7 +149,7 @@ It prints each paragraph's estimated reading time and beats, and the total, with
 - [ ] Sources read whole; kept facts listed; additions listed as ours
 - [ ] The shape: want, decision, journey through distinct places, climax, cost, an ending you can show, bookend
 - [ ] Every sentence is a picture with one action; no figures of speech, thought bubbles or vanishing
-- [ ] One hero prop, named consistently, its place clear in every paragraph
+- [ ] A hero prop (if any) named consistently, its place clear in every paragraph; a changing look named at each stage
 - [ ] storylen.py: 360–380 s (or the owner's length), at most 60 beats
-- [ ] Names listed; "A = B" entries for the ones that matter
+- [ ] Names listed; "A = B" entries for the ones that matter (none: leave "pronunciation" out)
 - [ ] Saved under paperwing/runs/; stories.md row written

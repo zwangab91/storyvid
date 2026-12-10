@@ -62,6 +62,30 @@ def dispatch(rp, branch, inputs):
     return find_run(rp, branch, since)
 
 
+def committed(inputs):
+    """The run reads the manifest, and the text it names, from the pushed commit: refuse if either is not in HEAD or
+    differs from the working tree (a new file never `git add`ed is the usual slip)."""
+    m = inputs.get("manifest")
+    if not m:
+        return []
+    paths = [m]
+    try:
+        man = json.loads(sh("git", "show", f"HEAD:{m}"))
+    except (subprocess.CalledProcessError, ValueError):
+        return [f"{m} is not committed (git add, commit and push it)"]
+    base = m.rsplit("/", 1)[0]
+    for t in (man.get("story"), (man.get("custom") or {}).get("source")):
+        if t:
+            paths.append(f"{base}/{t}")
+    bad = []
+    for p in paths:
+        if subprocess.run(["git", "cat-file", "-e", f"HEAD:{p}"], capture_output=True).returncode:
+            bad.append(f"{p} is not committed")
+        elif subprocess.run(["git", "diff", "--quiet", "HEAD", "--", p]).returncode:
+            bad.append(f"{p} has changes that are not committed")
+    return bad
+
+
 def main(argv):
     show = "--print" in argv
     inputs = dict(a.split("=", 1) for a in argv if a != "--print")
@@ -70,6 +94,11 @@ def main(argv):
     branch = sh("git", "rev-parse", "--abbrev-ref", "HEAD")
     head = sh("git", "rev-parse", "HEAD")
     rp = repo()
+    bad = committed(inputs)
+    if bad and not show:
+        sys.exit("not dispatched: " + "; ".join(bad))
+    for b in bad:
+        print(f"warning: {b}", file=sys.stderr)
     if show:
         print(json.dumps({"repo": rp, "ref": branch, "head": head[:7], "inputs": inputs}, ensure_ascii=False, indent=1))
         return

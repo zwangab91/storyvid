@@ -50,9 +50,12 @@ def manuscript(path: str):
         need = (lo - total) * (3.1 if lang == "zh" else 2.15)
         print(f"short for a 5-min film: add ~{need:.0f} {unit} (aim at {lo}-{hi} s)")
     elif total > 470:
-        print("long: past ~470 s the storyboard would want more than 60 beats; cut, or accept fewer, longer beats")
+        print("too long: past ~470 s the storyboard would want more than 60 beats; cut, or accept fewer, longer beats")
+    elif total > hi:
+        print(f"longer than the 5-minute target (aim {lo}-{hi} s): fine if the owner wants ~{film:.1f} min, else cut "
+              f"~{(total - hi) * (3.1 if lang == 'zh' else 2.15):.0f} {unit}")
     else:
-        print(f"in range for a film of 5 minutes or a little more (aim {lo}-{hi} s)")
+        print(f"in range for a film of 5:00-5:30 (aim {lo}-{hi} s)")
 
 
 def film(dirs):

@@ -21,8 +21,8 @@ Eric Carle's name out of anything public.
 | 0 Brief | story, language, length, budget, ids | free | a plan the owner agreed to |
 | 1 Manuscript | sources → our retelling, ~360–380 s read aloud | free | `paperwing/runs/<name>_long_<lang>.txt`, a stories.md row |
 | 2 Manifests | build + fix manifests, dry runs | free | the estimate the owner approves |
-| 3 Pictures | storyboard, sheets, keyframes, voice, music; audit; overrides | ~$4–8 | a storyboard that follows the directing rules |
-| 4 Clips | every clip, render, review | ~$25–35 | the first watchable film |
+| 3 Pictures | storyboard, sheets, keyframes, voice, music; audit; overrides | ~$2–5 | a storyboard that follows the directing rules |
+| 4 Clips | every clip, render, review | ~$25–45 | the first watchable film |
 | 5 Rounds | triage → fix → retake → compare, repeated | ~$3–15 a round | clips that hold up |
 | 6 Cut | joins between beats, repetition, sound, length | ~$1–3 | a film that flows |
 | 7 Finish | best takes, final render, verdict, report | ~$0.20 | a version with a verdict |
@@ -45,10 +45,11 @@ Settle these before writing anything:
    (about 7 minutes).
 4. **Budget ceiling** for the whole film. If the owner set one ("at most $200"), work inside it. If not, propose one
    in Phase 2, from the dry-run estimate plus about $40 for rounds, and wait for a yes before anything paid.
-5. **Ids**: a short `<name>` (e.g. `red`); the film `pw_<name>`; the iteration experiment `<name>-long`.
-6. **Existing film?** `python -m paperwing.store --studio $STUDIO history films/pw_<name>`. If the film exists, use
-   Path A below; if not, Path B. A `draft` line means unsaved changes on the site, which no run sees: tell the owner
-   before iterating.
+5. **Ids**: a short lowercase `<name>` with underscores (e.g. `ugly_duckling`); the film `pw_<name>`; the iteration
+   experiment `<name>-long` with hyphens (`ugly-duckling-long`, as `kuafu-long`).
+6. **Existing film?** `python -m paperwing.store --studio $STUDIO exists films/pw_<name>` prints its latest version
+   (exit 1: none). If the film exists, use Path A below; if not, Path B. For an existing film, `history` shows whether
+   it has a `draft`: unsaved changes on the site, which no run sees; tell the owner before iterating.
 
 ## Phase 1: The manuscript
 
@@ -67,7 +68,7 @@ Follow `references/manuscript.md`. In short:
 5. Measure: `python3 -I $S/storylen.py paperwing/runs/<name>_long_<lang>.txt`. Aim at 360–380 s (about 1,150 Chinese
    characters or 800 English words).
 6. Names: list them, with "A = B" pronunciation entries for the ones that matter (`夸父 = 夸富`; a plain hint like
-   `禺谷 (Yú Gǔ)` may be ignored by the voice).
+   `禺谷 (Yú Gǔ)` may be ignored by the voice). No names to guide (many English tales): leave `"pronunciation"` out.
 7. Save the text, add its row to `paperwing/runs/stories.md` (sources, what is ours, what was left out, what was
    checked against which original), and commit.
 
@@ -89,7 +90,10 @@ Path A, a film that already exists (`films/pw_<name>`); the run is an experiment
  "export": true, "review": true, "parallel": 4}
 ```
 
-Path B, a new story: the manifest's file name becomes the film id, so `pw_<name>.json` makes `films/pw_<name>`:
+Path B, a new story: the manifest's file name becomes the film id, so `pw_<name>.json` makes `films/pw_<name>`.
+`nativeTitle` is the title in the other caption language: an English film gets its Chinese title (丑小鸭), as
+`pw_tortoise_r3.json` does. `budget_usd`: the full build's estimate plus about 10 %; it also caps the pictures-only
+run, which spends far less, and lets the proven fallback (one full build) run without editing it:
 
 ```json
 {"kind": "paperwing",
@@ -104,9 +108,13 @@ and every run applies all of it again, so it holds the film's whole direction:
 ```json
 {"kind": "paperwing", "film": true, "story": "<name>_long_<lang>.txt", "image_model": "gemini-nano-banana-3",
  "pronunciation": "<entries>", "budget_usd": <lineage total + this round's cap>, "minutes": 90,
- "export": true, "review": true, "parallel": 4, "peak_limit": -2,
- "lines": {}, "motion": {}, "visual": {}}
+ "export": true, "review": true, "parallel": 4, "peak_limit": -2}
 ```
+
+Add `"lines"`, `"motion"` and `"visual"` (maps from beat number to text; `lines` to `[narration, translation]`) when
+each gets its first entry: an empty map is refused. Set `budget_usd` the first time you use it, from the version's
+`spend.json` (`jq .total_usd`). It can only be dry-run on a pulled version (Phase 4); before that, its folder has
+no film.
 
 `budget_usd` is absolute: the lineage's `spend.json` total plus what this run may spend. Raise it each round by that
 round's cap, so a round that goes wrong stops at its own cap. `peak_limit: -2` keeps the true peak under -1 dBFS
@@ -115,16 +123,18 @@ round's cap, so a round that goes wrong stops at its own cap. `peak_limit: -2` k
 **Dry runs** are free and make no calls:
 
 ```bash
-# Path A: the film's records, then the build's plan; PAPERWING_STAGES gives the pictures-only plan
+PICS="storyboard voices sheets keyframes music"
+# Path A: the film's records, then the pictures-only plan (as Phase 3 dispatches it: no review) and the full build's
 python -m paperwing.store --studio $STUDIO pull films/pw_<name> /tmp/pw_<name> --no-media
-PAPERWING_STAGES="storyboard voices sheets keyframes music" python -m paperwing make paperwing/runs/pw_<name>_long.json --out /tmp/pw_<name> --dry-run
+PAPERWING_STAGES="$PICS" PAPERWING_REVIEW=off python -m paperwing make paperwing/runs/pw_<name>_long.json --out /tmp/pw_<name> --dry-run
 python -m paperwing make paperwing/runs/pw_<name>_long.json --out /tmp/pw_<name> --dry-run
-# Path B: an empty folder
+# Path B: the same two, on an empty folder
+PAPERWING_STAGES="$PICS" PAPERWING_REVIEW=off python -m paperwing make paperwing/runs/pw_<name>.json --out /tmp/pw_<name>_new --dry-run
 python -m paperwing make paperwing/runs/pw_<name>.json --out /tmp/pw_<name>_new --dry-run
 ```
 
-Measured: Kuafu at 43 beats, $7.17 for the pictures and $40.05 for everything (the build actually cost $30.22). Red
-Riding Hood at 24 beats, $4.10 and $22.45. Tell the owner the estimate, your proposed ceiling for the whole film, and
+Measured (pictures only / everything with the review): Kuafu, 43 beats, $3.65 / $40.05 (the build actually cost
+$30.22); The Ugly Duckling, 47 beats, $3.90 / $43.53; Red Riding Hood, 24 beats, $2.17 / $22.45. Tell the owner the estimate, your proposed ceiling for the whole film, and
 the plan, then wait for the go-ahead. Commit and push the manuscript and manifests.
 
 ## Phase 3: Pictures first
@@ -161,15 +171,17 @@ Kuafu's lessons but has not been run end to end yet; the proven fallback is one 
 
 ## Phase 4: The clips
 
-1. Commit and push the fix manifest. Dry-run it on the pulled folder (`--out /tmp/<name>/1`), then dispatch:
+1. Set the fix manifest's `budget_usd` (the pictures version's `spend.json` total plus the clips' estimate and a
+   margin), commit and push it, dry-run it on the pulled pictures (`--out /tmp/<name>/1`: it should plan every clip
+   and only the keyframes you changed), then dispatch:
    ```bash
    python3 $S/dispatch.py task=run manifest=paperwing/runs/pw_<name>_long_fix.json area=experiments \
      experiment=<name>-long from=experiments/<name>-long note="Clips: every beat, with the storyboard fixes for <beats>" dry_run=false
    ```
    Path B: the same command with `from=films/pw_<name>` (the experiment starts from the film's pictures-only v1; the
    fix manifest can't run in the films area, where a manifest's file name is the film's id).
-2. The run draws the changed keyframes, makes every clip (one Omni call per beat, about $0.63 each), renders the film
-   and reviews it (about $0.07 a clip). Kuafu's 42-beat build took about 50 minutes at `"parallel": 4`; a round of
+2. The run draws the changed keyframes, makes every clip (one Omni call per beat, about $0.07 a second: $0.60–0.80),
+   renders the film and reviews it (about $0.07 a clip). Kuafu's 42-beat build took about 50 minutes at `"parallel": 4`; a round of
    20–30 clips about 35–40.
 3. If Omni refuses a clip ("exceeds maximum duration 10 seconds"), the run saves the rest; dispatch the same manifest
    once more and it asks only for the missing clip. Never retry in a loop.
