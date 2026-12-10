@@ -319,6 +319,7 @@ def test_a_film_manifest_can_give_a_beat_a_new_picture(tmp_path, gem):
     said = []
     M.run(mf, out, dry_run=True, log=said.append)
     assert any(" 1 images" in x for x in said) and len(gem.calls) == n and project(out) == before
+    M.run(mf, out, dry_run=True, retake=(3,), log=quiet)  # a retake of the same beat is planned before the edit
     said = []
     M.run(mf, out, log=said.append)
     after = project(out)

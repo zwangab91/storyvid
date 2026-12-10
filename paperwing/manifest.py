@@ -625,7 +625,14 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         raise ManifestError(f"{project['title']} has no storyboard yet, so the stages {' '.join(stages)} have nothing "
                             f"to work on: run the storyboard stage first (the studio's Make pictures)")
     mode = run_mode(m, project, stages)
-    if "_lines" in m:  # in memory here: the estimate counts the clips the new lines make again
+    retake = tuple(sorted(set(retake))) if retake else retake_from_env()
+    if retake:
+        if fresh:
+            raise ManifestError(f"PAPERWING_RETAKE: {out_dir} has no film yet, so there is no clip to make again")
+        for s in retake_scenes(project, retake, mode, stages):  # in memory here: the estimate counts the retakes
+            _patch(s, RETAKE_DROPS)
+    # in memory here, after the retakes as in the run: the estimate counts what the storyboard edits make again
+    if "_lines" in m:
         set_lines(project, m["_lines"], mode)
     if "_motion" in m:
         set_motion(project, m["_motion"], mode)
@@ -633,12 +640,6 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         if stages and not {"keyframes", "videos"} <= set(stages):
             raise ManifestError(f'"visual" needs the stages keyframes and videos (this run\'s stages: {" ".join(stages)})')
         set_visual(project, m["_visual"], mode)
-    retake = tuple(sorted(set(retake))) if retake else retake_from_env()
-    if retake:
-        if fresh:
-            raise ManifestError(f"PAPERWING_RETAKE: {out_dir} has no film yet, so there is no clip to make again")
-        for s in retake_scenes(project, retake, mode, stages):  # in memory here: the estimate counts the retakes
-            _patch(s, RETAKE_DROPS)
     remake = remake_from_env()
     if remake:
         if fresh:
