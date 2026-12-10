@@ -13,6 +13,11 @@ the owner works on them on the hosted site. (Removed on 2026-12-08, and in the g
 puppet pipeline, `storyvid/` and `hybrid/`; storage on the `generated-assets` branch and runs on GitHub's runners; the
 classic studio page and the `/studio/` app.)
 
+**Long films** (about 5 minutes, studio grade): follow the project skill `.claude/skills/paperwing-long-film/`
+(`/paperwing-long-film`), the process that made `experiments/kuafu-long` v26: the manuscript from the sources, pictures
+before clips, review-driven rounds of direction, cut fixes, the verdict. Its `references/directing.md` is the
+catalogue of what Omni does badly and the wording that fixes it; add to it when a fix works on a new story.
+
 ## Commands
 
 ```bash
@@ -227,4 +232,5 @@ marked failed after saving everything: export locally with the command above.
 4. English narration for the Chinese films (a second audio track timed to the same beats).
 5. Pilot data fixes as opt-in overrides: redraw 精卫 beat 5 from the generated sheet; put Kuafu in 夸父 beat 4. (A
    fresh rebuild replaces both beats, so this only matters for "smart-complete" pilot runs.)
-6. New films from public-domain stories that English-speaking audiences know (custom-story manifests in `runs/`).
+6. New films from public-domain stories that English-speaking audiences know (custom-story manifests in `runs/`),
+   made long with the `paperwing-long-film` skill.

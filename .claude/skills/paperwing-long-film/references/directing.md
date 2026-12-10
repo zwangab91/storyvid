@@ -1,0 +1,164 @@
+# Directing Omni: from a finding to a fix
+
+What took Kuafu's clips from 10/42 passing to a film the judge scored 4/5 on every dimension. Every wording below
+is quoted from `paperwing/runs/pw_kuafu_long_fix.json` (Kuafu beats in brackets) and worked in the film.
+
+Contents: 1 How a fix gets into the film · 2 Diagnose before you fix · 3 The catalogue · 4 Writing a visual override
+· 5 Writing a motion override · 6 What did not help
+
+## 1. How a fix gets into the film
+
+All fixes live in the film's fix manifest (`pw_<name>_long_fix.json`, with `"film": true`); each run applies them all
+again, so the manifest is the film's whole direction. Keep it in git.
+
+| Manifest key | What it changes | Cost | Needs |
+|---|---|---|---|
+| `"motion": {"12": "..."}` | the beat's direction for Omni | one clip (~$0.55–0.75) | the beat in the run's `retake` |
+| `"visual": {"12": "..."}` | redraws the keyframe, then animates it | one image (~$0.10) + one clip | nothing: a changed visual remakes both once |
+| `"lines": {"12": [zh, en]}` | the narration line and caption | the narration re-recorded + that beat's clip | nothing |
+| `"pronunciation"` | how the voice reads names | the narration re-recorded | nothing |
+| `retake` input, no prompt change | a new take of the same request | one clip | – |
+| `task=take`, `retake="12@6 33@24"` | puts back the clip a beat had in that version | free (the next run renders, ~$0.18 with review) | – |
+| `"peak_limit": -2` | limits the soundtrack's peaks when rendering | free | – |
+
+A visual and a motion override for the same beat are normal: the new picture and its direction go together.
+Visual overrides apply once (the next run's prompt is the film's own); motion overrides stay in force but only reach a
+clip that is retaken.
+
+## 2. Diagnose before you fix
+
+1. Read the finding (`triage.py`), then **look at the contact strip** (`contact.py`): the judges miss faults and
+   invent some, and a fault you can see in the strip tells you which fix fits.
+2. **Chance or cause?** Omni's faults are partly random. A fault seen once (the character sheet pasted in, a hard cut,
+   an extra copy of a character, odd anatomy) is worth **one** new take of the same request. The same fault in two
+   takes is the prompt or the picture: rewrite. Kuafu's numbers: two rounds of blind retakes (54 clips, $34.78) turned
+   10 failing clips into passes; in round 1 alone 13 takes improved, 10 got worse and 7 didn't change.
+3. **Is it the clip or the cut?** The film judge's continuity and transition notes are about the joins between beats
+   (section 3, "The cut between two beats jumps"). Map their time to a beat with the timeline triage prints.
+4. **Fix what a viewer sees first**: the hero off-model or doubled, props jumping, a broken cut, the action not
+   done. A minor note about mist curling oddly can wait, possibly forever.
+
+## 3. The catalogue
+
+Each entry: the symptom → why it happens → what to write → the Kuafu beat where it worked.
+
+**Travelling: he walks in place ("treadmill").** Omni keeps a character where the keyframe puts him and scrolls
+nothing, whether he faces us or is drawn in profile with room to cross. Don't ask him to cross the frame; ask for the
+shot Omni makes anyway, a tracking shot, or movement along the camera axis:
+- "The camera tracks sideways along with Kuafu as he strides toward the sun on the right: the grassland and far hills
+  glide past behind him from right to left, and the deer bound along beside his ankles at the same pace; the staff
+  stays in the same hand." [14]
+- "Kuafu leans forward and breaks into a fast run straight toward the rising sun, away from us along the ridge,
+  growing smaller as the morning rays fan wider across the sky; the camera stays still and the staff stays in his
+  right hand." [18]
+
+**A run of travel beats is repetitive.** Five side-on tracking shots in a row read as one long shot. Vary the
+framing with visual overrides: high and behind ("seen from high above and behind: small in the middle distance,
+giant Kuafu ... walks away from us toward the blazing sun on the horizon, and a long winding trail of huge, deep, dry
+footprints ... leads back from his heels" [15]), from behind into the light [18, 20], toward the camera.
+
+**A leap or jump: the clip doesn't open on the keyframe.** A keyframe drawn mid-action (mid-leap) is often not taken
+as frame 0. Draw the pose *before* the action, then direct the action:
+- visual: "crouched low on the near riverbank on the left third of the frame, knees bent and ready to leap toward the
+  far bank on the right" [12]
+- motion: "Kuafu springs up from his crouch and leaps across the rushing turquoise river in one great bound toward the
+  right, lands on the far bank and runs straight on toward the right without stopping or turning; the camera follows
+  him across, the blazing sun stays ahead of him ..." [12]
+
+**A prop changes hands, floats, doubles or vanishes.** The commonest continuity break (Kuafu's staff). Three rules:
+- Say "**the staff stays in the same hand**" or "it never changes hands". **Naming a hand** ("in his right hand") in a
+  motion prompt **makes Omni swap hands** when the keyframe drew it in the other one. [10, 12, 14, 23]
+- Keep the prop in the same hand and state across **consecutive keyframes** (visual overrides may name the hand: a
+  picture is drawn, not animated). Kuafu's staff was held, planted, laid down and strapped to his back across beats
+  21–24; redrawing them all with it in his right hand fixed the run. [21, 23, 24]
+- A prop laid down: "stays in plain view", "does not fall"; a prop that doubles: "there is only one staff". [31, 33, 39]
+- When the action needs both hands, give the prop somewhere to be: "one hand braced on the bank and the other still
+  gripping his long wooden staff, planted upright in the ground beside him" [27, visual].
+
+**Extra things appear: a second sun, trees growing, flowers.** Negate them in the motion prompt: "there is only ever
+one sun" [20]; "no trees grow and no flowers bloom, and the far mountain ridge stays still" [35].
+
+**A group drawn as copies of one sheet** (identity, extra-character). Paperwing draws a group character from one
+sheet, so four elders come out as one elder four times. Name each member's distinct features in the visual: "four
+small-scale Tribe Elders who each look clearly different (a stooped grandmother with a silvery bun, a bald grandfather
+with a long white beard, a round-faced grandmother with two grey braids, and a thin grandfather with a wispy
+moustache and a cloth cap)" [3]; the same for the children [4, 7, 40, 41] and the travellers [39].
+
+**A figure of speech drawn literally.** 嗓子干得冒烟 became smoke from his mouth; show the feeling as heat shimmer.
+Big sweat drops: "his skin glistens". [25, 24]
+
+**An imagined or remembered place.** A thought bubble looks wrong; show it as a mirage on the horizon. [29]
+
+**The action is not done** (he sips; the river stays full). Spell out the visible stages: "lowers his mouth to the
+swirling water and gulps in rapid rhythmic swallows as the golden paper river layers shrink inward, sink downward, and
+peel away to reveal bare cracked brown mud" [27]. And make each beat's picture different when two beats do the same
+thing: the Wei River was seen from across the water so it no longer repeated the Yellow River. [28]
+
+**A walk loops or the clip never settles.** End in a held pose: "Kuafu halts at the canyon's edge ... and lifts his
+other hand flat above his brow to shade his eyes" [21]. Clips that end mid-stride cut badly into the next beat.
+
+**The clip opens on something else** (free check "does not open on its keyframe", likeness < 0.8). Begin the motion
+from the keyframe's pose: "Starting from his low kneeling pose, Kuafu slowly sinks down to lie on his side ..." [33].
+If it repeats, the keyframe's pose is too far from the action: redraw it.
+
+**The cut between two beats jumps** (the film judge's continuity/transition note). End beat N in beat N+1's opening
+pose and light, and keep the camera still: "... his head toward the right of the frame, propped on his elbow, his eyes
+still open and gazing softly toward the warm western clouds; his outstretched hand keeps loosely holding his wooden
+staff just above the soil the whole time, and the staff does not fall. The warm dusk light stays the same and the
+camera does not move." [33, ending in 34's opening]
+
+**A character simply vanishes** between beats (a death, a departure). Show a transformation instead: "far away on the
+horizon a long, low ochre mountain ridge has the gentle shape of a giant lying on his side, as if Kuafu himself had
+become the hills." [35, visual]
+
+**The narration names something the picture lacks** (the footprints "like small lakes"): put it in the keyframe
+("a long winding trail of huge, deep, dry footprints, each as wide and deep as a small empty lake" [15]). The film
+judge scores "match".
+
+**The hero turns to the camera when he should face away.** "keeps his back to us" [29].
+
+**The sheet pasted into the clip, a second head, a hard cut inside the shot.** Usually chance: one new take. If it
+comes back, the motion asks for too much (several characters moving, a long action for 11+ s): ask for one action.
+
+**Omni refuses a clip: "Interpolation duration 12 seconds exceeds maximum duration 10 seconds".** Intermittent and
+unbilled; the run saves the rest. One re-run of the same manifest asks only for the missing clip and has filled it.
+
+## 4. Writing a visual override
+
+Write it as one sentence in the storyboard's own style, in this order (Kuafu's [23] as the example):
+
+1. The style opening the storyboard's prompts share, **without any artist's name** (Paperwing's prompts name one;
+   CLAUDE.md keeps it out of anything public, and the style held without it): "Full-bleed 16:9 painted tissue-paper
+   collage"
+2. Place and sky/light: "in Yugu under a blazing warm-dusk sky"
+3. The viewpoint: "seen from the side" / "from high above and behind" / "seen from behind"
+4. The hero with the sheet's own descriptors, so the picture matches the sheet: "giant Kuafu in profile in his ochre
+   tunic, golden ear-snakes and wrist-snakes gleaming"
+5. Where in the frame, facing where: "on the left third of the frame facing right toward a huge fiery sun that fills
+   the right side of the frame"
+6. The pose **before** the beat's action, and where the props are: "his arms still lowered at his sides and his wooden
+   staff gripped in his right hand"
+
+Under ~90 words. Check it against its neighbours' keyframes: the same prop in the same hand, the light continuing.
+
+## 5. Writing a motion override
+
+One action, then the camera, then what must stay, then the ending:
+
+- one action, in present tense, starting from the keyframe's pose
+- the camera: "the camera tracks sideways along with ...", "the camera stays still", "the camera does not move"
+- what must not change: the prop ("stays in the same hand"), the light ("the warm dusk light stays the same"),
+  the count ("there is only ever one sun")
+- how it ends: a held pose, or the next beat's opening pose
+
+Under ~70 words. Don't name a hand; don't ask a traveller to cross the frame; don't ask for two actions.
+
+## 6. What did not help (don't repeat without new evidence)
+
+- **Blind retake rounds** past the first: by round 2 the clips that still failed kept failing the same way.
+- **Two takes per beat** (`"takes": 2`) and the `heroic` clip words: a little livelier, but the staff still changed
+  hands and openings still missed the keyframe (experiment `kuafu-omni-heroic-takes`).
+- **Other clip models** through fal.ai (MiniMax H3, Seedance 2.5, Kling 3.0, Wan 3.0): stiller or unusable for this
+  style (CLAUDE.md, "Clips: Omni with Paperwing's own prompt"). Films use Omni's default request, one take.
+- **Naming a hand** in a motion prompt (above).
+- **Profile shots for travel** without a tracking camera (round 4): still on the treadmill.

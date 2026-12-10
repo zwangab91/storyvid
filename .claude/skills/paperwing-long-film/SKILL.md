@@ -1,0 +1,289 @@
+---
+name: paperwing-long-film
+description: Make a studio-grade, ~5-minute Paperwing picture-book film from a public-domain story, end to end. Covers writing the manuscript from the original sources, the build (storyboard, cast sheets, keyframes, Omni clips, narration, music), review-driven rounds of retakes and re-direction, cut fixes, and the final verdict. It is the process that took Kuafu (夸父逐日) from a 2.6-minute short to a 5:17 film that the judge scored 4/5 on every dimension. Use it whenever the owner asks for a new long film, a longer or better version of an existing film, "do what we did for Kuafu" for another story, producing several films in a batch, or raising any Paperwing film to studio grade, even if they don't say "skill" or "5 minutes".
+---
+
+# A public-domain story → a studio-grade 5-minute Paperwing film
+
+This is the workflow that turned `films/pw_kuafu_r3` (2.6 min, 7/19 clips passing) into `experiments/kuafu-long`
+v26 (5:17, film judge 4/5 on all eight dimensions, no major issue) for $143.76. It is written so the next film needs
+fewer rounds and less money. The full Kuafu history is in `references/kuafu-case-study.md`.
+
+Read `CLAUDE.md` first: its rules bind every step here. They cover paid calls only through a budgeted manifest on
+Cloud Run, dry runs and the owner's go-ahead, experiments vs films, verdicts as `marked_by=claude`, promotion only on
+the owner's word, never deleting from the bucket, public-domain stories only, Omni's default clip request, and keeping
+Eric Carle's name out of anything public.
+
+## The phases
+
+| Phase | What | Typical cost | Output |
+|---|---|---|---|
+| 0 Brief | story, language, length, budget, ids | free | a plan the owner agreed to |
+| 1 Manuscript | sources → our retelling, ~360–380 s read aloud | free | `paperwing/runs/<name>_long_<lang>.txt`, a stories.md row |
+| 2 Manifests | build + fix manifests, dry runs | free | the estimate the owner approves |
+| 3 Pictures | storyboard, sheets, keyframes, voice, music; audit; overrides | ~$4–8 | a storyboard that follows the directing rules |
+| 4 Clips | every clip, render, review | ~$25–35 | the first watchable film |
+| 5 Rounds | triage → fix → retake → compare, repeated | ~$3–15 a round | clips that hold up |
+| 6 Cut | joins between beats, repetition, sound, length | ~$1–3 | a film that flows |
+| 7 Finish | best takes, final render, verdict, report | ~$0.20 | a version with a verdict |
+
+All commands run from the repo root. The scripts are in `.claude/skills/paperwing-long-film/scripts/` (`$S` below).
+Run the ones that read pulled files with `python3 -I`.
+
+```bash
+S=.claude/skills/paperwing-long-film/scripts
+STUDIO=https://paperwing-studio.vercel.app
+```
+
+## Phase 0: The brief
+
+Settle these before writing anything:
+
+1. **The story**, and that it is free to use (CLAUDE.md). For a batch, list them all now.
+2. **Language**: Chinese myths in `zh`, European tales in `en` (captions carry the translation either way).
+3. **Length**: 5:00–5:30 by default. The review's target is 5–10 min, and the storyboard tops out at 60 beats
+   (about 7 minutes).
+4. **Budget ceiling** for the whole film. If the owner set one ("at most $200"), work inside it. If not, propose one
+   in Phase 2, from the dry-run estimate plus about $40 for rounds, and wait for a yes before anything paid.
+5. **Ids**: a short `<name>` (e.g. `red`); the film `pw_<name>`; the iteration experiment `<name>-long`.
+6. **Existing film?** `python -m paperwing.store --studio $STUDIO history films/pw_<name>`. If the film exists, use
+   Path A below; if not, Path B. A `draft` line means unsaved changes on the site, which no run sees: tell the owner
+   before iterating.
+
+## Phase 1: The manuscript
+
+Follow `references/manuscript.md`. In short:
+
+1. Find the oldest public-domain sources and read them whole: Chinese Wikisource for the classics, pre-1931
+   translations for the tales. List the facts the film keeps.
+2. Decide what is ours: a motive the audience shares, the stakes shown before the hero acts, a journey through
+   distinct places, a climax with a cost, an ending you can *show*, and a bookend. Leave out what is too dark or what
+   the voice will misread.
+3. Shape it: the world and the want, the decision, setting out, the journey, the climax, the cost, the
+   transformation, the coda. Kuafu's 18 paragraphs became 42 beats.
+4. Write for the camera: one picture and one action per sentence; no figures of speech (they get drawn literally);
+   no thought bubbles; nothing that just vanishes; one hero prop named the same way every time; varied places and
+   times of day; no writing in the picture.
+5. Measure: `python3 -I $S/storylen.py paperwing/runs/<name>_long_<lang>.txt`. Aim at 360–380 s (about 1,150 Chinese
+   characters or 800 English words).
+6. Names: list them, with "A = B" pronunciation entries for the ones that matter (`夸父 = 夸富`; a plain hint like
+   `禺谷 (Yú Gǔ)` may be ignored by the voice).
+7. Save the text, add its row to `paperwing/runs/stories.md` (sources, what is ours, what was left out, what was
+   checked against which original), and commit.
+
+Show the owner the manuscript (and its English gist, for a Chinese one) before spending; it is cheap to change now
+and expensive later.
+
+## Phase 2: Manifests and the estimate
+
+Two manifests in `paperwing/runs/`.
+
+**The build manifest** makes the storyboard and everything after it.
+
+Path A, a film that already exists (`films/pw_<name>`); the run is an experiment, so the film stays untouched:
+
+```json
+{"kind": "paperwing", "film": true, "story": "<name>_long_<lang>.txt", "mode": "fresh-rebuild", "beats": "story",
+ "image_model": "gemini-nano-banana-3", "pronunciation": "<entries>",
+ "budget_usd": <the film's spend.json total + this run's cap>, "minutes": 130,
+ "export": true, "review": true, "parallel": 4}
+```
+
+Path B, a new story: the manifest's file name becomes the film id, so `pw_<name>.json` makes `films/pw_<name>`:
+
+```json
+{"kind": "paperwing",
+ "custom": {"title": "<English title>", "nativeTitle": "<native title>", "language": "<zh|en>", "source": "<name>_long_<lang>.txt"},
+ "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "<entries>",
+ "budget_usd": <this run's cap>, "minutes": 150, "export": true, "review": true, "parallel": 4}
+```
+
+**The fix manifest** `pw_<name>_long_fix.json` continues the film without a new storyboard. Every round edits it,
+and every run applies all of it again, so it holds the film's whole direction:
+
+```json
+{"kind": "paperwing", "film": true, "story": "<name>_long_<lang>.txt", "image_model": "gemini-nano-banana-3",
+ "pronunciation": "<entries>", "budget_usd": <lineage total + this round's cap>, "minutes": 90,
+ "export": true, "review": true, "parallel": 4, "peak_limit": -2,
+ "lines": {}, "motion": {}, "visual": {}}
+```
+
+`budget_usd` is absolute: the lineage's `spend.json` total plus what this run may spend. Raise it each round by that
+round's cap, so a round that goes wrong stops at its own cap. `peak_limit: -2` keeps the true peak under -1 dBFS
+(Kuafu's build peaked at -0.4).
+
+**Dry runs** are free and make no calls:
+
+```bash
+# Path A: the film's records, then the build's plan; PAPERWING_STAGES gives the pictures-only plan
+python -m paperwing.store --studio $STUDIO pull films/pw_<name> /tmp/pw_<name> --no-media
+PAPERWING_STAGES="storyboard voices sheets keyframes music" python -m paperwing make paperwing/runs/pw_<name>_long.json --out /tmp/pw_<name> --dry-run
+python -m paperwing make paperwing/runs/pw_<name>_long.json --out /tmp/pw_<name> --dry-run
+# Path B: an empty folder
+python -m paperwing make paperwing/runs/pw_<name>.json --out /tmp/pw_<name>_new --dry-run
+```
+
+Measured: Kuafu at 43 beats, $7.17 for the pictures and $40.05 for everything (the build actually cost $30.22). Red
+Riding Hood at 24 beats, $4.10 and $22.45. Tell the owner the estimate, your proposed ceiling for the whole film, and
+the plan, then wait for the go-ahead. Commit and push the manuscript and manifests.
+
+## Phase 3: Pictures first
+
+Kuafu paid for 42 clips of a storyboard that broke the directing rules in about 20 beats, and spent two rounds
+undoing that. Draw everything except the clips first, fix the storyboard, then animate. This path follows from
+Kuafu's lessons but has not been run end to end yet; the proven fallback is one full build (Phase 4 with no
+`stages`), followed by the audit and overrides as Round 1.
+
+1. **Dispatch the pictures** (`dispatch.py` waits for the push, then checks the run is on your commit):
+   ```bash
+   # Path A
+   python3 $S/dispatch.py task=run manifest=paperwing/runs/pw_<name>_long.json area=experiments \
+     experiment=<name>-long from=films/pw_<name> stages="storyboard voices sheets keyframes music" review=off \
+     note="<Name> at ~5 min: storyboard, sheets, keyframes, narration and music of <file> (no clips yet)" dry_run=false
+   # Path B (the film's first version)
+   python3 $S/dispatch.py task=run manifest=paperwing/runs/pw_<name>.json from=new \
+     stages="storyboard voices sheets keyframes music" review=off note="..." dry_run=false
+   ```
+   Then wait in the background (Monitor) with `bash $S/wait_version.sh experiments/<name>-long 0` (Path B:
+   `films/pw_<name> 0`).
+2. **Pull it with media**: `python -m paperwing.store --studio $STUDIO pull <ref> /tmp/<name>/1`.
+3. **Read the storyboard**: `python3 -I $S/audit_storyboard.py /tmp/<name>/1 --full`. Check that it tells the whole
+   manuscript in order, that the lines are complete sentences, that each beat has one action, and that the beat count
+   is near the estimate. On Kuafu's v1 storyboard the audit flags 23 beats, and 19 of those failed their first clip.
+4. **Look at the pictures**: `python3 -I $S/film_grid.py /tmp/<name>/1 /tmp/<name>/grid1.png` (keyframes, since there
+   are no clips yet) and the cast sheets (`characters[].referenceSheetImage`); Read the PNGs. Look for groups drawn as
+   copies, a prop that changes hands or vanishes between neighbouring keyframes, mid-action poses, five similar
+   framings in a row, details the narration names but the picture lacks, and an off-model hero.
+5. **Write overrides** in the fix manifest, using `references/directing.md`: `visual` for pictures that must change,
+   `motion` for flagged directions (travel as a tracking shot or toward/away from the camera; the prop "stays in the
+   same hand"; end in a held pose; negate extras), `lines` for lines the Director cut too short or got wrong. Fix what
+   the catalogue says breaks; leave the rest to Paperwing.
+
+## Phase 4: The clips
+
+1. Commit and push the fix manifest. Dry-run it on the pulled folder (`--out /tmp/<name>/1`), then dispatch:
+   ```bash
+   python3 $S/dispatch.py task=run manifest=paperwing/runs/pw_<name>_long_fix.json area=experiments \
+     experiment=<name>-long from=experiments/<name>-long note="Clips: every beat, with the storyboard fixes for <beats>" dry_run=false
+   ```
+   Path B: the same command with `from=films/pw_<name>` (the experiment starts from the film's pictures-only v1; the
+   fix manifest can't run in the films area, where a manifest's file name is the film's id).
+2. The run draws the changed keyframes, makes every clip (one Omni call per beat, about $0.63 each), renders the film
+   and reviews it (about $0.07 a clip). Kuafu's 42-beat build took about 50 minutes at `"parallel": 4`; a round of
+   20–30 clips about 35–40.
+3. If Omni refuses a clip ("exceeds maximum duration 10 seconds"), the run saves the rest; dispatch the same manifest
+   once more and it asks only for the missing clip. Never retry in a loop.
+
+## Phase 5: Rounds
+
+Each round: look, decide, change the fix manifest, retake, compare. Kuafu needed 15 rounds; with Phase 3 done, plan
+on 4–6.
+
+1. **Pull** the new version twice: records into a numbered folder for comparisons, media for looking.
+   ```bash
+   python -m paperwing.store --studio $STUDIO pull experiments/<name>-long@<N> /tmp/<name>/rec/<N> --no-media
+   python -m paperwing.store --studio $STUDIO pull experiments/<name>-long /tmp/<name>/cur
+   ```
+   (Pulling into the same folder again skips the files that haven't changed.)
+2. **Triage**: `python3 -I $S/triage.py /tmp/<name>/rec/<N> --before /tmp/<name>/rec/<N-1>`. It prints the film judge's
+   eight scores with reasons, the film-level issues by beat, the story and voice problems, every failing clip's major
+   findings with a first move, and which new takes got better or worse.
+3. **Look** at every beat you might touch: `python3 -I $S/contact.py /tmp/<name>/cur /tmp/<name>/c<N>.png 12 14 27`
+   (the keyframe, then frames at 2/35/65/97 %). The judges miss faults and invent some; the strip decides.
+   `python -m paperwing review /tmp/<name>/cur --strips /tmp/<name>/strips<N>` shows close-ups of each major finding.
+4. **Put back** takes that got worse: `python3 $S/dispatch.py task=take area=experiments experiment=<name>-long
+   retake="14@3 22@3" marked_by=claude` (free). The next run renders with them.
+5. **Decide each beat's fix** (`references/directing.md`):
+   - a fault seen for the first time that is usually chance (the sheet pasted in, a cut inside the shot, an extra
+     copy, odd anatomy): one new take, no prompt change. **One blind round at most**, right after the clips.
+   - the same fault twice, or anything about direction, props, travel or groups: a `motion` and/or `visual` override.
+   - narration too short, wrong or contradicting another beat: `lines`.
+   - names misread: `pronunciation` with "A = B".
+   - a minor note a viewer won't see: leave it.
+   About 10–15 beats a round keeps the before and after readable and the cost per round near $5–10.
+6. **Edit the fix manifest** and raise `budget_usd` by the round's cap. Commit with a message saying what each
+   override is for, then push.
+7. **Dry-run** the round on the pulled folder with `--retake "<beats>"`, then **dispatch** with the same `retake` and a
+   note that says what changed and why (it shows on the versions page):
+   ```bash
+   python3 $S/dispatch.py task=run manifest=paperwing/runs/pw_<name>_long_fix.json area=experiments \
+     experiment=<name>-long from=experiments/<name>-long retake="10 12 14" \
+     note="Round 3: tracking shots for the travel beats 12 14; staff stays in the same hand in 10" dry_run=false
+   ```
+   Beats with a changed `visual` or `lines` are remade without being listed; list the beats whose `motion` changed and
+   the blind retakes.
+8. **Wait** in the background: `bash $S/wait_version.sh experiments/<name>-long <N>`.
+9. **Compare** (`triage.py --before`) and look at the strips of the retaken beats. Keep what improved; put back what
+   got worse (step 4); write down what each fix did. That log becomes the owner's report, and it is how the
+   catalogue grows.
+
+**When to stop**: the film judge gives 4 or more on all eight dimensions with no major issue, the free checks are clean,
+the film is at least 5:00, and watching the contact grid and the joins shows nothing a viewer would stop on. Also
+stop at the budget, or after three rounds without a gain: then report and ask the owner. Don't chase the review's
+"correctness" line to 4; it stays at 2 while more than one clip has any major direction finding (Kuafu ended there).
+The film judge varies by about ±1 between near-identical cuts, so judge a fix by the clip it targets.
+
+## Phase 6: The cut
+
+The film judge's `continuity` and `transition` issues are about joins, and they decide coherence:
+
+- **A jump between two beats**: end beat N in beat N+1's opening pose and light, with "the camera does not move"
+  (Kuafu 33→34).
+- **A body or prop that vanishes between beats**: show a transformation, or keep the prop "in plain view".
+- **Repetition**: `python3 -I $S/film_grid.py /tmp/<name>/cur grid.png`; vary framings in runs of similar shots.
+- **Sound**: triage shows loudness and true peak; aim for about -16 LUFS and a true peak under -1 dBFS (`peak_limit`).
+- **Length**: `python3 -I $S/storylen.py --film /tmp/<name>/cur`. If it is under 5:00, lengthen a few lines with
+  `lines`, using the manuscript's own words. Kuafu needed nine.
+
+## Phase 7: Finish
+
+1. **Best takes**: pull the records of every version (`--no-media`, folders named by version number) and run
+   `python3 -I $S/besttakes.py /tmp/<name>/rec/* --since <beats>:<version> --why`. Use `--since` for beats whose
+   keyframe, line or direction you changed: an older take belongs to the old picture. Put back only picks you have
+   looked at (`task=take`). Kuafu's final film used takes from 15 versions.
+2. **Final render and review**: dispatch the fix manifest with no `retake` (about $0.18 with the review). Pull it,
+   triage it, look at the grid, and check the names by ear or by the narration judge's readings.
+3. **Verdict**, recorded as yours:
+   `python3 $S/dispatch.py task=mark experiment=<name>-long verdict=pass marked_by=claude note="v<N>: <length>, film judge <scores>, <loudness/peak>, minor notes left: ...; spend $<total> ($<new> since <start>)"`
+4. **Report to the owner**: the length, the scores, what is left, and the actual cost from `spend.json` (the total
+   and the part this film's work added: `jq '.total_usd' spend.json`, minus the starting version's). Offer the page of
+   rounds if they want to see the progression; the Kuafu one is in `references/kuafu-case-study.md`.
+5. **Promote only when the owner says so**: `python3 $S/dispatch.py task=promote experiment=<name>-long film=pw_<name>`.
+   Experiment renders expire from the bucket after 30 days; the records stay.
+
+## Producing many films
+
+- **Write all the manuscripts first** (Phase 1 for each, free) and get the owner's yes on the stories table, then a
+  ceiling for each film. A ceiling per film keeps one difficult story from eating the batch.
+- **One experiment per film** (`<name>-long`), each with its own fix manifest.
+- **Interleave**: while one film's round runs on Cloud Run (20–45 min), triage and write the next film's round.
+  Cloud Run runs the executions side by side.
+- **One session owns git and dispatches.** Pushes and dispatches go one at a time (`dispatch.py` checks each run's
+  commit). Subagents can triage a film and propose overrides, but they hand them back instead of pushing.
+- **Keep a ledger**: per film, its rounds, what changed, the clips passing, the film judge scores, and spend from
+  `spend.json`. Report the batch total from the ledger, not from estimates.
+- **Feed the catalogue**: when a new fix works (or a rule fails) on another story, add it to
+  `references/directing.md` with the beat and the wording, so the next film starts from it.
+
+## Quick reference
+
+```bash
+python -m paperwing.store --studio $STUDIO history experiments/<name>-long         # versions, spend, notes
+python -m paperwing.store --studio $STUDIO pull experiments/<name>-long@N <dir> [--no-media]
+python -m paperwing make <manifest> --out <pulled dir> --dry-run [--retake "3 8"]  # plan + estimate, free
+python3 $S/dispatch.py task=run manifest=... area=experiments experiment=... from=... [retake=...] [stages=...] note=... dry_run=false
+python3 $S/dispatch.py task=take area=experiments experiment=... retake="9@1 13@2" marked_by=claude
+python3 $S/dispatch.py task=mark experiment=... verdict=pass|unsure|fail marked_by=claude note="..."
+bash $S/wait_version.sh <area>/<id> <current version>                              # in the background
+python3 -I $S/storylen.py <text> | --film <dir>     # manuscript length / film length
+python3 -I $S/audit_storyboard.py <dir> [--full]    # risky directions before clips
+python3 -I $S/triage.py <dir> [--before <dir>]      # a round's plan
+python3 -I $S/contact.py <dir> <png> <beats|all>    # keyframe + 4 frames per beat
+python3 -I $S/film_grid.py <dir> <png>              # one frame per beat
+python3 -I $S/besttakes.py <rec>/<N>... [--since b,b:V] [--why]   # best take per beat across versions
+python -m paperwing review <dir> --free | --strips <out>          # free checks / close-ups of findings
+```
+
+The equivalent without the helper: `gh api -X POST repos/<owner>/<repo>/actions/workflows/cloud-run.yml/dispatches
+--input <json>` with `{"ref": "<branch>", "inputs": {...}}`. Right after a push, a dispatch can start on the previous
+commit: check the run's `head_sha` and cancel before its start step if it is wrong (CLAUDE.md).
