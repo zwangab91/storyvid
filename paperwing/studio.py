@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import pipeline as P
 from .genai import Client, GeminiError, StopRun
-from .locales import get_project_audio_locale, is_locale_recorded, sanitize_archive_segment, \
+from .locales import get_project_audio_locale, is_locale_recorded, sanitize_archive_segment, set_locale_script, \
     snapshot_current_audio_locale, switch_project_audio_locale
 from .measure import compute_target_video_duration_sec, measure_audio_duration, measure_video_duration, shot_padding
 from .moods import get_active_project_moods, get_mood_cue_track, is_scene_pronunciation_outdated, \
@@ -1324,16 +1324,22 @@ class Studio:
         self.save()
         self.log(f"[dub] {loc} locked ({len(segs)}/{len(p['scenes'])} beats); visuals untouched")
 
-    def dub(self, locale: str, voice: str | None = None, force: bool = False, restore: bool = True) -> bool:
+    def dub(self, locale: str, voice: str | None = None, force: bool = False, restore: bool = True,
+            lines: dict | None = None, pronunciation: str | None = None) -> bool:
         """Port-only convenience: switch to `locale`, record its One-Take dub unless every beat already has a take of
         its line (or `force`), and (with `restore`) switch back, so the project stays in the locale its picture was
-        made in and Auto Produce finds nothing to redo. -> True if a dub was recorded."""
+        made in and Auto Produce finds nothing to redo. `lines` ({beat number: line}) and `pronunciation` (the
+        locale's guide) give the dub its own script in place of the other language's captions (set_locale_script):
+        a line or guide that differs from the recorded take's records the dub again. -> True if a dub was recorded."""
         base = get_project_audio_locale(self.p)
         self.switch_audio_locale(locale)
         try:
             if voice and voice != self.p.get("voiceName"):
                 self.set_voice(voice)
-            if not force and is_locale_recorded(self.p):
+            if lines or pronunciation is not None:
+                self.p = set_locale_script(self.p, lines, pronunciation)
+                self.save()
+            if not force and is_locale_recorded(self.p, guide=pronunciation is not None):
                 self.log(f"[dub] {locale}: every beat already recorded")
                 return False
             self.record_one_take_dub()

@@ -176,6 +176,101 @@ def test_manifest_dub_validation_and_estimate(tmp_path):
     assert 0.05 < dubbed - plain < 0.5
 
 
+def test_a_film_manifest_dubs_a_finished_film_with_its_own_lines_and_guide(tmp_path, monkeypatch):
+    """A "film" manifest's "dub" records the other language over the finished picture; its "lines" are recorded in
+    place of the captions and its "pronunciation" is that language's guide. The picture and the film's own language
+    are untouched; a re-run records nothing; a changed guide or line records the dub again."""
+    fake = FakeGemini()
+    monkeypatch.setattr(M, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    exported = []
+
+    def export(project_dir, webm, mp4, log):
+        with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
+            p = json.load(f)
+        exported.append((os.path.basename(webm), p["language"], [s["narrationText"] for s in p["scenes"]]))
+    monkeypatch.setattr(cinema, "export_story_film", export)
+    (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
+    first = tmp_path / "pw_test.json"
+    first.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "minutes": 60,
+                                 "custom": {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑",
+                                            "language": "en", "source": "story.txt"}}))
+    out = tmp_path / "out"
+    M.run(str(first), str(out), log=lambda *a: None)
+    made = json.load(open(out / "project.json", encoding="utf-8"))
+    n_beats = len(made["scenes"])
+
+    def film(name, **dub):
+        mf = tmp_path / f"{name}.json"
+        mf.write_text(json.dumps({"kind": "paperwing", "film": True, "budget_usd": 5, "minutes": 30,
+                                  "dub": [{"locale": "zh", "voice": "Puck", **dub}]}, ensure_ascii=False))
+        return str(mf)
+    dub = film("dub", lines={"1": "从前，有只兔子笑话乌龟。"}, pronunciation="乌龟 (wū guī)")
+    plan = M.run(dub, str(out), dry_run=True, log=lambda *a: None)
+    assert 0.05 < plan["estimated_usd"] < 0.5  # one One-Take chapter, nothing else
+    assert json.load(open(out / "project.json", encoding="utf-8")) == made  # a dry run changes nothing
+    n = len(fake.calls)
+    logs = []
+    r = M.run(dub, str(out), log=logs.append)
+    assert r["dubbed"] == ["zh"] and not r["stopped"]
+    assert any("zh with its own lines dub" in line for line in logs)
+    tts = [c for c in fake.calls[n:] if "tts" in c[0]]
+    sent = json.dumps(tts, ensure_ascii=False)
+    assert "从前，有只兔子笑话乌龟。" in sent and "乌龟 (wū guī)" in sent
+    p = json.load(open(out / "project.json", encoding="utf-8"))
+    for k in ("language", "voiceName", "pronunciationGuide"):
+        assert (p.get(k) or "") == (made.get(k) or "")  # the switch back gives a film without a guide ""
+    keep = ("narrationText", "translationText", "narrationAudio", "videoClipUrl", "keyframeImage", "durationSec")
+    assert [{k: s.get(k) for k in keep} for s in p["scenes"]] == [{k: s.get(k) for k in keep} for s in made["scenes"]]
+    zh = p["audioLocales"]["zh"]
+    assert (zh["voiceName"], zh["pronunciationGuide"]) == ("Puck", "乌龟 (wū guī)")
+    lines = [zh["scenes"][s["id"]]["narrationText"] for s in p["scenes"]]
+    assert lines[0] == "从前，有只兔子笑话乌龟。"
+    assert lines[1:] == [s["translationText"].strip() for s in made["scenes"][1:]]  # beats it gives no line: captions
+    assert zh["scenes"][p["scenes"][0]["id"]]["translationText"] == made["scenes"][0]["narrationText"]
+    assert exported[-1] == ("master_zh.webm", "zh", lines) and L.count_locale_recorded_beats(p, "zh") == n_beats
+    n = len(fake.calls)
+    assert M.run(dub, str(out), dry_run=True, log=lambda *a: None)["estimated_usd"] == 0
+    M.run(dub, str(out), log=lambda *a: None)
+    assert len(fake.calls) == n  # recorded: nothing to pay for
+    for changed in (film("guide", lines={"1": "从前，有只兔子笑话乌龟。"}, pronunciation="乌龟 = 乌圭"),
+                    film("line", lines={"1": "很久以前，兔子笑话乌龟。"}, pronunciation="乌龟 = 乌圭")):
+        assert M.run(changed, str(out), dry_run=True, log=lambda *a: None)["estimated_usd"] > 0
+        n = len(fake.calls)
+        M.run(changed, str(out), log=lambda *a: None)
+        assert any("tts" in c[0] for c in fake.calls[n:])
+    p = json.load(open(out / "project.json", encoding="utf-8"))
+    assert p["audioLocales"]["zh"]["scenes"][p["scenes"][0]["id"]]["narrationText"] == "很久以前，兔子笑话乌龟。"
+    assert p["language"] == "en" and p["scenes"][0]["narrationText"] == made["scenes"][0]["narrationText"]
+    # refused: the film's own language, a beat it does not have, an unknown key, a guide that is not a text
+    for bad, why in (({"locale": "en"}, "made in"), ({"locale": "zh", "lines": {"99": "x"}}, "no beat 99"),
+                     ({"locale": "zh", "line": {"1": "x"}}, "unknown line"),
+                     ({"locale": "zh", "pronunciation": ["x"]}, "must be a text"),
+                     ({"locale": "zh", "lines": {"one": "x"}}, "not a beat number"),
+                     ({"locale": "zh", "lines": {"1": " "}}, "needs a line")):
+        mf = tmp_path / "bad.json"
+        mf.write_text(json.dumps({"kind": "paperwing", "film": True, "budget_usd": 5, "minutes": 30, "dub": [bad]}))
+        with pytest.raises(M.ManifestError, match=why):
+            M.run(str(mf), str(out), dry_run=True, log=lambda *a: None)
+    with pytest.raises(M.ManifestError, match="go with"):  # lines need a film's beats
+        first.write_text(json.dumps({**json.loads(first.read_text()), "dub": [{"locale": "zh", "lines": {"1": "x"}}]}))
+        M.load(str(first))
+
+
+def test_the_run_names_the_beats_whose_dub_outlasts_its_clip():
+    p = voiced_pilot()
+    for s in p["scenes"]:
+        s["videoDurationSec"] = 6.0
+    dub = L.switch_project_audio_locale(p, "en")
+    for i, s in enumerate(dub["scenes"]):
+        s.update({**VOICED, "narrationAudio": f"media/voice-{s['id']}-en.wav", "oneTakeStartSec": i * 5.0,
+                  "oneTakeEndSec": i * 5.0 + (9.0 if i == 1 else 4.0), "recordedNarrationText": s["narrationText"]})
+    dub["masterNarrationTracks"] = {"onetake-1-ch1": "media/master-onetake-1-ch1-en.wav"}
+    back = L.switch_project_audio_locale(L.snapshot_current_audio_locale(dub), "zh")
+    held = M.dub_holds(back, "en")
+    assert [b for b, _ in held] == [dub["scenes"][1]["index"]] and held[0][1] > 3
+    assert back["language"] == "zh"
+
+
 def test_cli_dub_and_locale_export(tmp_path, monkeypatch):
     from paperwing import __main__ as cli
     st, fake = voiced_custom(tmp_path)

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-from .locales import is_locale_recorded, switch_project_audio_locale
+from .locales import is_locale_recorded, set_locale_script, switch_project_audio_locale
 from .measure import compute_target_video_duration_sec, estimate_speech_seconds
 from .moods import MUSIC_MOOD_ORDER, get_active_project_moods, get_mood_cue_track
 from .pipeline import PAPERWING, story_beats
@@ -117,19 +117,24 @@ def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()
     # the clips and only when not every beat of that locale has a take yet
     dub_usd = 0.0
     if "videos" in stages:
-        locales = [d.get("locale") if isinstance(d, dict) else d for d in dub]
-        todo = [loc for loc in locales if storyboard or not _dub_recorded(project, loc)]
+        entries = [d if isinstance(d, dict) else {"locale": d} for d in dub]
+        todo = [d for d in entries if storyboard or not _dub_recorded(project, d["locale"], d.get("lines"),
+                                                                      d.get("pronunciation"))]
         chapters = max(math.ceil(len(secs) / 6), math.ceil(sum(secs) / 55), 1)
         dub_usd = len(todo) * chapters * DUB_CHAPTER_USD
     return {"beats": len(secs), "storyboard": storyboard, "video_seconds": round(video), "images": images, "cues": cues,
             "dub_usd": round(dub_usd, 2), "usd": round(usd + dub_usd, 2)}
 
 
-def _dub_recorded(project: dict, locale: str) -> bool:
-    """Every beat of this locale already has a take of its line (Studio.dub then records nothing)."""
+def _dub_recorded(project: dict, locale: str, lines: dict | None = None, guide: str | None = None) -> bool:
+    """Every beat of this locale already has a take of its line (Studio.dub then records nothing), with the dub's own
+    lines and guide if it gives them (set_locale_script)."""
     if not project.get("scenes"):
         return False
     try:
-        return is_locale_recorded(switch_project_audio_locale(project, locale))
+        p = switch_project_audio_locale(project, locale)
+        if lines or guide is not None:
+            p = set_locale_script(p, lines, guide)
+        return is_locale_recorded(p, guide=guide is not None)
     except (KeyError, TypeError):
         return False

@@ -1,6 +1,6 @@
 ---
 name: paperwing-manuscript
-description: Write the Source Story Manuscript for a Paperwing film to the standard of Kuafu's (literary, true to its sources, natural transitions, an ending that lifts the story into art), in the voice that suits the story's own kind and spirit, and make sure what matters in it survives into the film. Covers the spirit and the ending first, the register for each kind of story (Chinese myth, fable, folk legend, Aesop, Grimm, Andersen, Kipling), drafting for the ear and the camera, an independent reading against a rubric, the caption translation, the owner's read before spending, and, once the storyboard exists, checking what the Director's retelling kept and lost and fixing those lines before the clips. Use it whenever a film needs a new or better story text (a new film, a longer version, Rebuild From Scratch, "do what we did for Kuafu"), when the owner says a story, narration or ending feels flat or wrong, and right after any storyboard is built, even if nobody says "manuscript".
+description: Write the Source Story Manuscript for a Paperwing film to the standard of Kuafu's (literary, true to its sources, natural transitions, an ending that lifts the story into art), in the voice that suits the story's own kind and spirit, and make sure what matters in it survives into the film. Covers the spirit and the ending first, the register for each kind of story (Chinese myth, fable, folk legend, Aesop, Grimm, Andersen, Kipling), drafting for the ear and the camera, an independent reading against a rubric, the caption translation, the owner's read before spending, and, once the storyboard exists, checking what the Director's retelling kept and lost and fixing those lines before the clips. Also covers a finished film's narration in its other language (an English dub of a Chinese film, or the reverse), written for the ear to each beat's clip. Use it whenever a film needs a new or better story text (a new film, a longer version, Rebuild From Scratch, "do what we did for Kuafu"), or a dub, when the owner says a story, narration or ending feels flat or wrong, and right after any storyboard is built, even if nobody says "manuscript".
 ---
 
 # The manuscript: write it well, then keep what matters
@@ -30,6 +30,7 @@ The scripts:
 
 - `scripts/fidelity.py`: the storyboard set against the manuscript, beat by beat, to show where to look.
 - The long-film skill's `storylen.py`: the length.
+- `scripts/dubfit.py`: a dub's lines against the finished film's clips (section 12).
 
 All commands run from the repo root:
 
@@ -195,6 +196,37 @@ A line written later, to lengthen the film or fix a beat, must pass the same fiv
 manuscript's voice: Kuafu's 一刻也不肯停下 came from a lengthened line in a later round. Run fidelity.py and read the
 lines again after any round that changes them.
 
+## 12. A dub: the finished film in its other language
+
+A dub records the other language's narration over the finished picture (a `"film"` manifest's `"dub"`;
+ARCHITECTURE.md, "Audio locales"). Left to itself, it reads the captions aloud. Those were written to be read, so they
+run long and some of them run past their clips. Write the dub's own lines instead, as narration, one per beat. This
+is how Kuafu's English (`paperwing/runs/kuafu_long_zh.en_narration.txt`, `pw_kuafu_dub_en.json`) was made.
+
+- **Fit each line to its clip.** In a dub each scene lasts its slice of the new take, so a line that runs longer than
+  its clip makes the film hold the clip's last frame. Pull the film and print each beat's cap, with its line and
+  caption:
+
+  ```bash
+  python -m paperwing.store --studio $STUDIO pull films/pw_<name>@N /tmp/<name>/film --no-media
+  python3 -I $M/dubfit.py /tmp/<name>/film --caps --locale en
+  ```
+
+- **Write for the ear, in the same order as section 4.** Start from the spirit sentence and the ending. Keep each
+  beat's picture and its turn, but not the caption's every clause. Leave out the Director's padding similes.
+- **Fix the film's own faults where the dub can.** A dub is a cheap moment to fix lines that the story judge or the
+  section 10 check flagged in the original. Kuafu's English left out "never stopping", two beats before he rests.
+- **Watch for names that sound like words.** An English voice reads 邓林 "Deng" as "dung", so Kuafu's English leaves
+  the forest unnamed (its caption keeps 邓林). Give the rest of the names in the dub's `"pronunciation"`, such as
+  `Kuafu = KWAH-foo`.
+- **Check the whole set.** Put the lines in the manifest's dub entry (`"lines": {"1": "..."}`) and run
+  `dubfit.py /tmp/<name>/film <manifest>`. Every line should fit: the script exits 1 when one doesn't. Its pace
+  figures are averages, and a line can run about a second over them, so leave the 0.8 s margin. Then run the
+  independent reading (section 6) on the lines, each with its caption and its cap, and give the owner both texts
+  side by side (section 8).
+- **After the run.** The run's log names any beat whose dub outlasts its clip. Check those beats and the names by ear
+  (the `paperwing-voice-fix` skill). The long-film skill's `gaps.py` measures the cuts.
+
 ## Gotchas
 
 - **A fresh rebuild researches the story again** (search grounding) and can bring back what we changed on purpose.
@@ -223,3 +255,4 @@ lines again after any round that changes them.
 - [ ] After the storyboard: fidelity.py and a read-through; spirit and ending, facts, plants, no contradictions,
       no harmful ornament; failing beats fixed with `lines` and your translations
 - [ ] Later rounds: new lines pass the same checks; names checked by ear
+- [ ] A dub: lines written for the ear to each beat's cap (`dubfit.py`), read independently, read by the owner

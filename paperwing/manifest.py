@@ -32,7 +32,11 @@ Cloud Run uses (paperwing/job.py).
       "dub": ["en"],                                  # optional: after the main stages, record each listed audio
                                                       # locale's One-Take narration over the same picture and export
                                                       # it as master_<locale>.webm/.mp4; an entry may also be
-                                                      # {"locale": "en", "voice": "Puck"}
+                                                      # {"locale": "en", "voice": "Puck"}, and on a "film" manifest
+                                                      # give the dub its own script: "lines" {"1": "Long ago, ..."}
+                                                      # (in place of the captions it would read) and
+                                                      # "pronunciation" (that language's guide); a changed line or
+                                                      # guide records the dub again
       "parallel": 4,                                  # optional: the most paid steps in flight at once (1-8; absent,
                                                       # 0 or 1: one at a time, as Paperwing). PAPERWING_PARALLEL
                                                       # overrides it
@@ -192,7 +196,7 @@ import time
 from .estimate import CLIP_SEC, CLIP_USD_PER_SEC, CUE_USD, DUB_CHAPTER_USD, IMAGE_USD, REVIEW_CLIP_USD, \
     STORYBOARD_USD, VOICE_SESSION_USD, VOICE_TAKE_USD, _dub_recorded, estimate, needs_storyboard, new_beats  # noqa: F401 (named here too)
 from .genai import Client, Ledger, StopRun
-from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
+from .locales import LOCALES, get_project_audio_locale, is_locale_recorded, switch_project_audio_locale
 from .pipeline import PAPERWING, PAPERWING_VERSIONS
 from . import pipeline as P
 from .moods import normalize_pronunciation_guide
@@ -461,8 +465,6 @@ def load(path: str) -> dict:
         raise ManifestError('give exactly one of "pilot", "custom", "archive" or "film"')
     if "film" in m and m["film"] is not True:
         raise ManifestError('"film" must be true: the run works on the film already in its output folder')
-    if m.get("film") and m.get("dub"):
-        raise ManifestError('"dub" is not for a "film" manifest')
     if not isinstance(m.get("export_only", False), bool):
         raise ManifestError('"export_only" must be true or false')
     peak = m.get("peak_limit")
@@ -561,12 +563,17 @@ def base_locale(m: dict, project: dict | None = None) -> str:
     return pilot_project(m["pilot"])["language"] if m.get("pilot") else m["custom"].get("language", "en")
 
 
-def dubs(m: dict) -> list[dict]:
-    """The manifest's "dub" entries as [{"locale", "voice"}]."""
+DUB_KEYS = ("locale", "voice", "lines", "pronunciation")
+
+
+def dubs(m: dict, project: dict | None = None) -> list[dict]:
+    """The manifest's "dub" entries as [{"locale", "voice"[, "lines": {beat: line}][, "pronunciation"]}]. A "film"
+    manifest's language and beats are the film's: they are checked once its project is read (`project`)."""
     raw = m.get("dub") or []
     if not isinstance(raw, list):
         raise ManifestError('"dub" must be a list of locales, e.g. ["en"]')
-    out, base = [], base_locale(m)
+    out = []
+    base = base_locale(m, project) if project is not None or not m.get("film") else None
     for d in raw:
         d = {"locale": d} if isinstance(d, str) else dict(d) if isinstance(d, dict) else {}
         loc = d.get("locale")
@@ -576,7 +583,39 @@ def dubs(m: dict) -> list[dict]:
             raise ManifestError(f'"dub": {loc} is the language the film is made in')
         if any(o["locale"] == loc for o in out):
             raise ManifestError(f'"dub": {loc} is listed twice')
-        out.append({"locale": loc, "voice": d.get("voice")})
+        unknown = sorted(set(d) - set(DUB_KEYS))
+        if unknown:
+            raise ManifestError(f'"dub" {loc}: unknown {", ".join(unknown)} (an entry may give {", ".join(DUB_KEYS)})')
+        entry = {"locale": loc, "voice": d.get("voice")}
+        if "lines" in d:
+            entry["lines"] = dub_lines(m, loc, d["lines"], project)
+        if "pronunciation" in d:
+            if not isinstance(d["pronunciation"], str):
+                raise ManifestError(f'"dub" {loc}: "pronunciation" must be a text (that language\'s guide)')
+            entry["pronunciation"] = d["pronunciation"].strip()
+        out.append(entry)
+    return out
+
+
+def dub_lines(m: dict, loc: str, raw, project: dict | None = None) -> dict[int, str]:
+    """A dub entry's "lines": {"1": "Long ago, ..."} -> {1: "Long ago, ..."}, the lines that language records in place
+    of the captions; only for a "film" manifest, whose beats exist, and only beats the film has."""
+    if not m.get("film"):
+        raise ManifestError(f'"dub" {loc}: "lines" go with "film": they are the lines of a film\'s beats')
+    if not isinstance(raw, dict) or not raw:
+        raise ManifestError(f'"dub" {loc}: "lines" must map beat numbers to lines, e.g. {{"1": "Long ago, ..."}}')
+    out = {}
+    for k, v in raw.items():
+        if not (isinstance(k, str) and k.isascii() and k.isdigit() and int(k) >= 1):
+            raise ManifestError(f'"dub" {loc}: {k!r} is not a beat number')
+        if not (isinstance(v, str) and v.strip()):
+            raise ManifestError(f'"dub" {loc}: beat {k} needs a line')
+        out[int(k)] = v.strip()
+    if project is not None:
+        have = {s.get("index") for s in project.get("scenes") or []}
+        missing = sorted(set(out) - have)
+        if missing:
+            raise ManifestError(f'"dub" {loc}: {project.get("title")} has no beat {", ".join(map(str, missing))}')
     return out
 
 
@@ -666,6 +705,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     else:
         project = new_project(m, out_dir) if fresh else json.load(open(pj, encoding="utf-8"))
     base = base_locale(m, project)
+    if m.get("film") and m["_dub"]:
+        m["_dub"] = dubs(m, project)  # the film's own language and beats
     if "pronunciation" in m and get_project_audio_locale(project) == base:  # in memory: the estimate counts the re-voice
         project["pronunciationGuide"] = m["pronunciation"]
     if "_story" in m:  # in memory: a storyboard the estimate plans reads it
@@ -731,7 +772,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     log(f"[paperwing] {project['title']} ({project['nativeTitle']}), {source}, {mode}: "
         + (f"a new storyboard of about {est['beats']} beats" if est["storyboard"] else f"{est['beats']} beats")
         + f"; to make: about {est['video_seconds']} s of {choices.video_word()} video, {est['images']} images, {est['cues']} mood cues"
-        + (f", {'/'.join(d['locale'] for d in m['_dub'])} dub (~${est['dub_usd']:.2f})" if m["_dub"] else "")
+        + (f", {'/'.join(d['locale'] + (' with its own lines' if d.get('lines') else '') for d in m['_dub'])} dub "
+           f"(~${est['dub_usd']:.2f})" if m["_dub"] else "")
         + f"; estimated ${est['usd']:.2f}" + (f", budget ${budget:.2f}" if budget else "")
         + (f"; stages: {' '.join(stages)} only" if stages else "")
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
@@ -828,12 +870,16 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     dubbed = []
     for d in m["_dub"] if not stopped and (not stages or "videos" in stages) else []:
         try:  # AudioLocaleSwitcher: the dub's One-Take only (TTS + alignment); the picture stays as it is
-            studio.dub(d["locale"], voice=d["voice"])
+            studio.dub(d["locale"], voice=d["voice"], lines=d.get("lines"), pronunciation=d.get("pronunciation"))
         except StopRun as e:
             stopped = str(e)
             log(f"[paperwing] stopped during the {d['locale']} dub: {e}. Run the manifest again to continue.")
             break
         dubbed.append(d["locale"])
+        held = dub_holds(studio.p, d["locale"])
+        if held:
+            log(f"[paperwing] {d['locale']} dub: the narration outlasts the clip of beat "
+                + ", ".join(f"{b} ({sec:g} s)" for b, sec in held) + "; the film holds its last frame there")
         if m.get("export", True) and done:
             _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log, failed,
                     m.get("peak_limit"))
@@ -850,6 +896,20 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         report_failed_exports(failed, out_dir, log)
     return {"estimated_usd": est["usd"], "spent_usd": round(ledger.total - before, 4), "stopped": stopped,
             "dubbed": dubbed, "export_failed": [f"{name}: {err}" for name, err in failed]}
+
+
+def dub_holds(project: dict, locale: str) -> list[tuple[int, float]]:
+    """[(beat, seconds)] for each beat whose clip the dub's narration outlasts by more than half a second: the film
+    shows its last frame that long (the review's "hold", review.visible_seconds, in that language's timing)."""
+    p = switch_project_audio_locale(project, locale)  # a copy: the project stays as it is
+    out = []
+    for s in p["scenes"]:
+        clip = s.get("videoDurationSec")
+        if s.get("videoClipUrl") and clip:
+            hold = round(R.visible_seconds(p, s) - float(clip), 2)
+            if hold > 0.5:
+                out.append((s.get("index"), hold))
+    return out
 
 
 def _export_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, log, retake) -> dict:

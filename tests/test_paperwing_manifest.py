@@ -205,8 +205,7 @@ def test_a_film_manifest_works_on_the_film_in_its_folder(tmp_path, gem, monkeypa
     monkeypatch.setenv("PAPERWING_STAGES", "videos")
     with pytest.raises(M.ManifestError, match="as it is"):
         M.run(render, out, log=quiet)
-    for bad in ({"film": "yes"}, {"film": True, "pilot": "pilot-kuafu"}, {"film": True, "dub": ["en"]},
-                {"film": True, "export_only": "yes"}):
+    for bad in ({"film": "yes"}, {"film": True, "pilot": "pilot-kuafu"}, {"film": True, "export_only": "yes"}):
         with pytest.raises(M.ManifestError):
             M.load(manifest(tmp_path, "bad", **bad))
 

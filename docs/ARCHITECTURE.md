@@ -205,6 +205,15 @@ language: its narration, its kicker, and its line first in bilingual captions. P
 - Manifest: `"dub": ["en"]` (or `[{"locale": "en", "voice": "Puck"}]`) records each listed language after the main
   stages and the main film, and exports `master_<locale>.webm/.mp4`. Its dry-run estimate adds about $0.11 per
   One-Take chapter (≤ 6 beats / ~55 s) per language. A re-run does not record a dub again.
+  On a `"film"` manifest (a finished film from the bucket; its language and beats are the film's, checked once the run
+  reads it) an entry may give the dub its own script: `"lines": {"1": "Long ago, ..."}` are recorded in place of the
+  captions it would otherwise read (Paperwing's own way: switch the language, type the lines in its storyboard, record
+  the One-Take dub), and `"pronunciation"` is that language's guide (`locales.set_locale_script`). The captions under
+  the dub stay the film's own lines, and the picture is untouched. A line or guide that differs from the recorded
+  take's records the whole dub again (`is_locale_recorded(..., guide=True)`). Because each scene lasts its slice of
+  the take, a dubbed line written for its beat keeps the scene near its clip; the run names any beat whose dub outlasts
+  its clip by more than half a second (`manifest.dub_holds`, the review's hold measure), where the film holds the
+  clip's last frame. `paperwing/runs/pw_kuafu_dub_en.json` is Kuafu's English narration, written for the ear.
 - Port conveniences, not Paperwing behaviour: the CLI and manifest leave the project in the language its picture was
   made in (they switch back after a dub or export, and a manifest run that stopped mid-dub switches back before the
   main stages), so Auto Produce never sees the dub's lines as changed narration and re-renders clips.

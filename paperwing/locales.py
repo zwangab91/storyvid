@@ -139,9 +139,28 @@ def switch_project_audio_locale(project: dict, target: str, default_voice_for_ne
     return snapshot_current_audio_locale(nxt)
 
 
-def is_locale_recorded(project: dict) -> bool:
+def is_locale_recorded(project: dict, guide: bool = False) -> bool:
     """Port-only: every beat of the active locale with a line has a take of that line (what a manifest's "dub" checks
-    before paying for one)."""
+    before paying for one); with `guide`, a take recorded under the locale's current pronunciation guide too (a dub
+    that gives its own guide, set_locale_script)."""
+    from .moods import normalize_pronunciation_guide
     active = [s for s in project["scenes"] if (s.get("narrationText") or "").strip()]
-    return bool(active) and all(s.get("narrationAudio") and s.get("recordedNarrationText") == s["narrationText"]
-                                for s in active)
+    return bool(active) and all(
+        s.get("narrationAudio") and s.get("recordedNarrationText") == s["narrationText"]
+        and (not guide or s.get("recordedPronunciationGuide") == normalize_pronunciation_guide(
+            project.get("pronunciationGuide"), s.get("pronunciationNotes")))
+        for s in active)
+
+
+def set_locale_script(project: dict, lines: dict | None = None, guide: str | None = None) -> dict:
+    """Port-only (a manifest's "dub" entry with its own script): the active locale's lines ({beat number: line}) in
+    place of those the switch brought up (the first time, the other language's captions), and its pronunciation guide
+    (None: as it is). A beat keeps its old take until the dub is recorded again: is_locale_recorded then says the
+    locale is not recorded. The captions (translationText) and the picture are untouched."""
+    lines = lines or {}
+    scenes = [{**s, "narrationText": lines[s.get("index")]} if s.get("index") in lines else s
+              for s in project["scenes"]]
+    nxt = {**project, "scenes": scenes}
+    if guide is not None:
+        nxt["pronunciationGuide"] = guide
+    return snapshot_current_audio_locale(nxt)
