@@ -385,14 +385,21 @@ the requests and an upstream change ports line by line.
   `"voice_takes": {"32": 6}` makes six takes, each Paperwing's Generate Voice request with the film's guide, kept in
   the scene's `"voiceTakes"` (`media/voice-<id>-take<k>`); `"use_voice_take": {"32": 3}` puts take 3 in (free). A
   beat that plays a slice of a One-Take chapter keeps its place in the chapter: the take's speech, trimmed as
-  Paperwing's slicer trims (0.08 s before the first loud sample, 0.14 s after the last), replaces the line's speech in
-  a new copy of the chapter's master track, matched to the line's loudness (gain 0.5-2, 10 ms fades); the narrator's
-  pauses on both sides stay as recorded, the beat's slice ends that much later or earlier, and the later beats of the
-  chapter move by the same amount (the dissolves follow; a beat whose clip is shorter than its new slice holds its
-  last frame). A beat without a slice takes the take as its narration, as Paperwing's button leaves it. The run
-  checks first that no other beat's line is out of date (Auto Produce would then record everything again), and a
-  listed beat whose line the manifest's new guide changed gets its first new take until one is chosen. On Kuafu's
-  film, putting a beat's own slice back changed nothing but the 10 ms fades (largest sample difference 94/32768).
+  Paperwing's slicer trims (0.08 s before it starts, 0.14 s after it ends; speech is 30 ms or more of 10 ms frames
+  over the slicer's threshold, so a breath before a line, which crosses it with a few samples, stays), replaces the
+  line's speech in a new copy of the chapter's master track, matched to the line's loudness (gain 0.5-2, 10 ms fades);
+  the narrator's breath and pauses on both sides stay as recorded, the beat's slice ends that much later or earlier,
+  and the later beats of the chapter move by the same amount (the dissolves follow; a beat whose clip is shorter than
+  its new slice holds its last frame). The copy is always made from the chapter as recorded, with every chosen take of
+  its beats, so choosing again or in another order gives the same film: the project keeps the recording's master and
+  spans (`"voiceTakeChapters"`) from the first take put in, and a chapter without that record is found in Paperwing's
+  own files, which a take never overwrites (`master-<chapter>` and each beat's slice `voice-<beat>`, checked against
+  each other). A take that would make its beat longer than the 13.8 s Paperwing allows one shot is refused (Paperwing
+  would count the line stale and Auto Produce record everything again). A beat without a slice takes the take as its
+  narration, as Paperwing's button leaves it. The run checks first that no other beat's line is out of date, and a
+  listed beat whose line the manifest's new guide changed gets its first new take that fits until one is chosen. On
+  Kuafu's film, putting a beat's own slice back changed nothing but the 10 ms fades (largest sample difference
+  94/32768).
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages: the pictures first (`storyboard voices sheets keyframes music`), say, and the clips (`videos`) once they

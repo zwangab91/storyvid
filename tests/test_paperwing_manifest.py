@@ -790,9 +790,65 @@ def test_voice_takes_record_one_line_again_and_put_the_chosen_take_into_its_chap
                                                                           b.get("oneTakeEndSec"))
     for a, b in zip(p2["scenes"][:k - 1], sc[:k - 1]):
         assert (a.get("oneTakeStartSec"), a.get("oneTakeEndSec")) == (b.get("oneTakeStartSec"), b.get("oneTakeEndSec"))
-    # take 2 again: the same film (the chapter as it now is, with that take in it again)
+    # take 2 again: the same film (the chapter is always made from its recording)
     M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 2}), out, log=quiet)
-    assert abs(project(out)["scenes"][k - 1]["oneTakeEndSec"] - s2["oneTakeEndSec"]) < 0.002
+    p3 = project(out)
+    assert p3["masterNarrationTracks"] == p2["masterNarrationTracks"]
+    assert p3["scenes"][k - 1]["oneTakeEndSec"] == s2["oneTakeEndSec"]
+    assert p3["voiceTakeChapters"][tid]["master"] == p0["masterNarrationTracks"][tid]
+
+    def samples(p):
+        with wave.open(os.path.join(out, p["masterNarrationTracks"][tid])) as w:
+            return w.readframes(w.getnframes())
+    want = samples(p2)
+    # take 3 (made slower here: every fourth sample twice), then take 2 again: the same master as take 2 alone,
+    # sample for sample
+    t3 = os.path.join(out, p3["scenes"][k - 1]["voiceTakes"][2]["audio"])
+    with wave.open(t3) as w:
+        params, pcm3 = w.getparams(), w.readframes(w.getnframes())
+
+    def stretch(every):
+        with wave.open(t3, "wb") as w:
+            w.setparams(params)
+            w.writeframes(b"".join(pcm3[i:i + 2] * (2 if i // 2 % every == 0 else 1)
+                                     for i in range(0, len(pcm3), 2)))
+    stretch(4)
+    M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 3}), out, log=quiet)
+    s3 = project(out)["scenes"][k - 1]
+    assert s3["oneTakeEndSec"] > s2["oneTakeEndSec"] + 0.3 and s3["voiceTake"] == 3
+    assert samples(project(out)) != want
+    M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 2}), out, log=quiet)
+    assert samples(project(out)) == want
+    # a chapter a take went into before its recording was kept (as commit 86f9f0b left Kuafu's chapter 8): found
+    # again from Paperwing's own master and slices, with the same result
+    with open(os.path.join(out, "project.json"), encoding="utf-8") as f:
+        raw = json.load(f)
+    raw.pop("voiceTakeChapters")
+    with open(os.path.join(out, "project.json"), "w", encoding="utf-8") as f:
+        json.dump(raw, f, ensure_ascii=False)
+    M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 2}), out, log=quiet)
+    assert samples(project(out)) == want and project(out)["scenes"][k - 1]["oneTakeEndSec"] == s2["oneTakeEndSec"]
+    # a take that would make the beat longer than Paperwing's one shot (13.8 s) is refused, and nothing changes
+    stretch(1)  # twice as long
+    with pytest.raises(M.ManifestError, match="over the 13.8s"):
+        M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 3}), out, log=quiet)
+    assert samples(project(out)) == want and project(out)["scenes"][k - 1]["voiceTake"] == 2
+
+
+def test_voice_take_bounds_leave_a_breath_before_the_line():
+    """Speech is sustained loudness: a breath before a line (a few samples over the threshold, quiet on the whole)
+    is not taken for its start, so the narrator's breath and pause before it stay in the chapter."""
+    import numpy as np
+    from paperwing import voicetakes as V
+    sr = 24000
+    rng = np.random.default_rng(1)
+    x = np.zeros(sr * 2)
+    x[int(0.10 * sr):int(0.35 * sr)] = rng.normal(0, 0.003, int(0.25 * sr))  # a breath
+    x[int(0.15 * sr)] = 0.02  # one of its peaks over the threshold
+    t = np.arange(int(1.0 * sr)) / sr
+    x[int(0.5 * sr):int(1.5 * sr)] = 0.2 * np.sin(2 * np.pi * 150 * t)  # the line
+    lo, hi = V._bounds(x, sr, 0.0097, 0, len(x))
+    assert abs(lo / sr - (0.5 - V.LEAD)) < 0.011 and abs(hi / sr - (1.5 + V.TAIL)) < 0.011
 
 
 def test_voice_takes_for_a_line_the_new_guide_changes(tmp_path, gem):

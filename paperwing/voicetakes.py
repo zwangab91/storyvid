@@ -12,9 +12,12 @@ read their pitch) and choose; the take you choose is put into the film:
     "use_voice_take": {"32": 3}     # put take 3 into the film (free)
 
 A beat that plays a slice of a One-Take chapter keeps its place in the chapter: the take's speech (from 0.08 s
-before its first loud sample to 0.14 s after its last, the margins Paperwing's slicer leaves) replaces the line's
-speech in the chapter's master track, at the line's loudness, and the narrator's pauses on either side stay as
-recorded; the beats after it in the chapter move by the difference in length. A beat without a slice (a pickup
+before it starts to 0.14 s after it ends, the margins Paperwing's slicer leaves; speech is sustained loudness,
+so a breath before the line is not taken for it) replaces the line's
+speech in a new copy of the chapter's master track, at the line's loudness, and the narrator's pauses on either
+side stay as recorded; the beats after it in the chapter move by the difference in length. The copy is always made
+from the chapter as recorded (kept as "voiceTakeChapters"), with every chosen take of its beats, so choosing again
+or in another order gives the same film. A beat without a slice (a pickup
 already) just takes the new take as its narration, as Paperwing's button does. The clips stay.
 
 A beat listed in "voice_takes" with no "use_voice_take" whose recorded line is out of date (the manifest's new
@@ -30,10 +33,12 @@ import numpy as np
 from . import pipeline as P
 from .cinema import get_scene_one_take_span
 from .measure import measure_audio_duration
+from .studio import MAX_SINGLE_SHOT_VOICE_SEC, media_stem
 
 MAX_TAKES = 8  # a run may make this many takes of one beat
 LEAD, TAIL = 0.08, 0.14  # seconds kept before the first and after the last loud sample (pipeline's One-Take trim)
 FADE = 0.01
+FRAME, RUN = 0.01, 3  # speech: 10 ms frames whose RMS reaches the threshold, RUN of them in a row
 
 
 class VoiceTakeError(ValueError):
@@ -122,11 +127,20 @@ def _mono(pcm: dict) -> np.ndarray:
 
 
 def _bounds(x: np.ndarray, sr: int, amp: float, a: int, b: int) -> tuple[int, int] | None:
-    """[first loud - LEAD, last loud + TAIL] inside samples [a, b)."""
-    loud = np.nonzero(np.abs(x[a:b]) >= amp)[0]
-    if not len(loud):
+    """[speech start - LEAD, speech end + TAIL] inside samples [a, b). Speech is where the 10 ms loudness (RMS)
+    stays at or above amp for 30 ms or more: a breath or a click before a line crosses amp with a few samples
+    (Kuafu's beats 32 and 39 start with one) and is not speech, so the narrator's breath and pause stay."""
+    step = max(1, int(sr * FRAME))
+    n = (b - a) // step
+    if n < RUN:
         return None
-    return max(a, a + int(loud[0]) - int(LEAD * sr)), min(b, a + int(loud[-1]) + 1 + int(TAIL * sr))
+    r = np.sqrt((x[a:a + n * step].reshape(n, step) ** 2).mean(axis=1)) >= amp
+    run = np.convolve(r.astype(int), np.ones(RUN, dtype=int), "valid") == RUN  # frames i..i+RUN-1 all loud
+    starts = np.nonzero(run)[0]
+    if not len(starts):
+        return None
+    first, last = int(starts[0]) * step, (int(starts[-1]) + RUN) * step
+    return max(a, a + first - int(LEAD * sr)), min(b, a + last + int(TAIL * sr))
 
 
 def _amp(pcm: dict) -> tuple[float, float]:
@@ -149,6 +163,133 @@ def _wav_url(x: np.ndarray, sr: int) -> str:
     return "data:audio/wav;base64," + base64.b64encode(P.encode_pcm16_to_wav(pcm, sr)).decode()
 
 
+def _own(studio, base: str) -> str:
+    """The path Paperwing's One-Take session wrote a narration file under (Studio.media's naming)."""
+    return f"media/{media_stem(studio.audio_name(base))}.wav"
+
+
+def _recorded(studio, tid: str, scenes: list[dict]) -> dict:
+    """The chapter as its One-Take session recorded it: {"master": path, "spans": {scene id: [start, end]}}. Kept in
+    the project ("voiceTakeChapters") from the first take put into the chapter; a chapter with no take in it yet is
+    as recorded now. A chapter a take went into before that record was kept is found in Paperwing's own files, which
+    a take never overwrites (its master, and each beat's slice of it): the slices follow one another, so each span
+    is the one before it moved by what the takes changed, and each is checked against the master."""
+    p = studio.p
+    rec = (p.get("voiceTakeChapters") or {}).get(tid)
+    if rec:
+        return rec
+    if not any(s.get("voiceTake") for s in scenes):
+        return {"master": p["masterNarrationTracks"][tid],
+                "spans": {s["id"]: [s["oneTakeStartSec"], s["oneTakeEndSec"]] for s in scenes}}
+    master = _own(studio, f"master-{tid}")
+    if not os.path.exists(os.path.join(studio.out, master)):
+        raise VoiceTakeError(f"chapter {tid}: its master track as recorded ({master}) is missing")
+    mp = _read(os.path.join(studio.out, master))
+    x, sr = _mono(mp), mp["sampleRate"]
+    spans, shift = {}, 0.0
+    for s in scenes:
+        a, b = s["oneTakeStartSec"] - shift, s["oneTakeEndSec"] - shift
+        if s.get("voiceTake"):
+            own = _own(studio, f"voice-{s['id']}")
+            if not os.path.exists(os.path.join(studio.out, own)):
+                raise VoiceTakeError(f"beat {s['index']}: its slice as recorded ({own}) is missing")
+            sp = _read(os.path.join(studio.out, own))
+            b = a + P.js_round(len(_mono(sp)) / sp["sampleRate"] * 1000) / 1000
+            shift += (s["oneTakeEndSec"] - s["oneTakeStartSec"]) - (b - a)
+        a, b = P.js_round(a * 1000) / 1000, P.js_round(b * 1000) / 1000
+        own = os.path.join(studio.out, _own(studio, f"voice-{s['id']}"))
+        if os.path.exists(own):  # Paperwing's slice is this stretch of the master (with its edge fades)
+            y = _mono(_read(own))
+            i = int(round(a * sr))
+            z = x[i:i + len(y)]
+            e = int(0.05 * sr)
+            if len(z) != len(y) or len(y) <= 2 * e or np.corrcoef(z[e:-e], y[e:-e])[0, 1] < 0.999:
+                raise VoiceTakeError(f"beat {s['index']}: chapter {tid} as recorded does not match its slice")
+        spans[s["id"]] = [a, b]
+    return {"master": master, "spans": spans}
+
+
+def _take_segment(studio, take: dict, sr: int, level: float) -> tuple[np.ndarray, float]:
+    """The take's speech at sample rate sr, at the given loudness, with short fades; and the gain it took."""
+    tp = _read(os.path.join(studio.out, take["audio"]))
+    tx = _mono(tp)
+    if tp["sampleRate"] != sr:  # the TTS model answers at 24 kHz; should one ever differ, resample it
+        n = int(round(len(tx) * sr / tp["sampleRate"]))
+        tx = np.interp(np.linspace(0, len(tx) - 1, n), np.arange(len(tx)), tx)
+    t_amp, _ = _amp({**tp, "samples": np.round(tx * 32768).astype(np.int16), "numChannels": 1, "sampleRate": sr,
+                     "durationSec": len(tx) / sr})
+    new = _bounds(tx, sr, t_amp, 0, len(tx))
+    if not new:
+        raise VoiceTakeError(f"take {take['take']} has no speech")
+    seg = tx[new[0]:new[1]].copy()
+    lv = _level(seg, sr, t_amp)
+    gain = min(2.0, max(0.5, level / lv)) if level > 0 and lv > 0 else 1.0
+    seg *= gain
+    f = min(len(seg) // 2, int(FADE * sr))
+    if f:
+        ramp = np.linspace(0.0, 1.0, f)
+        seg[:f] *= ramp
+        seg[-f:] *= ramp[::-1]
+    return seg, gain
+
+
+def _rebuild(studio, tid: str, log, beat: str | None = None) -> None:
+    """The chapter's master track made again from its recording, with every chosen take of its beats in place of
+    their lines (so the order takes are chosen in, or choosing again, never matters), and every span moved to suit."""
+    p = studio.p
+    scenes = sorted((s for s in p["scenes"] if s.get("oneTakeTrackId") == tid
+                     and isinstance(s.get("oneTakeStartSec"), (int, float))), key=lambda s: s["oneTakeStartSec"])
+    rec = _recorded(studio, tid, scenes)
+    mp = _read(os.path.join(studio.out, rec["master"]))
+    sr = mp["sampleRate"]
+    x = _mono(mp)
+    amp, _ = _amp(mp)
+    out, cursor, shift, spans, notes = [], 0, 0, {}, []
+    for s in scenes:
+        a0, b0 = rec["spans"][s["id"]]
+        a, b = int(round(a0 * sr)), min(len(x), int(round(b0 * sr)))
+        k = s.get("voiceTake")
+        if not k:
+            spans[s["id"]] = (a0 + shift / sr, b0 + shift / sr)
+            continue
+        old = _bounds(x, sr, amp, a, b)
+        if not old:
+            raise VoiceTakeError(f"beat {s['index']}: no speech found in its slice of the chapter")
+        lo, hi = old
+        seg, gain = _take_segment(studio, s["voiceTakes"][k - 1], sr, _level(x[lo:hi], sr, amp))
+        out += [x[cursor:lo], seg]
+        cursor = hi
+        delta = len(seg) - (hi - lo)
+        spans[s["id"]] = (a0 + shift / sr, b0 + (shift + delta) / sr)
+        shift += delta
+        notes.append((s, k, delta / sr, gain))
+    for s, k, _, _ in notes:
+        a, b = spans[s["id"]]
+        if b - a > MAX_SINGLE_SHOT_VOICE_SEC:
+            raise VoiceTakeError(f"beat {s['index']}: with take {k} its narration lasts {b - a:.1f}s, over the "
+                                 f"{MAX_SINGLE_SHOT_VOICE_SEC}s Paperwing allows one shot (Auto Produce would record "
+                                 "the whole narration again): choose a shorter take")
+    out.append(x[cursor:])
+    y = np.concatenate(out)
+    picks = "-".join(f"{s['index']}t{k}" for s, k, _, _ in notes)
+    rel = studio.media(_wav_url(y, sr), studio.audio_name(f"master-{tid}-{picks}")) if notes else rec["master"]
+    p.setdefault("voiceTakeChapters", {})[tid] = rec
+    p["masterNarrationTracks"] = {**p["masterNarrationTracks"], tid: rel}
+    for s in scenes:
+        a, b = (P.js_round(v * 1000) / 1000 for v in spans[s["id"]])
+        s["oneTakeStartSec"], s["oneTakeEndSec"] = a, b
+        if s.get("voiceTake"):
+            piece = y[int(round(a * sr)):int(round(b * sr))]
+            s["narrationAudio"] = studio.media(_wav_url(piece, sr),
+                                               studio.audio_name(f"voice-{s['id']}-in{s['voiceTake']}"))
+            s["narrationDurationSec"] = P.js_round((b - a) * 100) / 100
+    for s, k, d, gain in notes:
+        if beat and s["id"] != beat:
+            continue
+        log(f"[voice] beat {s['index']}: take {k} in its One-Take chapter ({tid}), "
+            f"{'+' if d >= 0 else ''}{d:.2f}s against the line as recorded, level x{gain:.2f}")
+
+
 def put(studio, scene: dict, k: int, log) -> None:
     """Put take k of the beat into the film (see the module's notes)."""
     p = studio.p
@@ -158,63 +299,29 @@ def put(studio, scene: dict, k: int, log) -> None:
         if not 1 <= k <= len(takes):
             raise VoiceTakeError(f"beat {s['index']} has no take {k}")
         take = takes[k - 1]
-        tp = _read(os.path.join(studio.out, take["audio"]))
         masters = p.get("masterNarrationTracks") or {}
         span = get_scene_one_take_span(s, masters)
         common = {"recordedNarrationText": s["narrationText"], "recordedPronunciationGuide": take.get("guide") or "",
-                  "narrationStatus": "ready", "narrationError": None, "voiceTake": k}
+                  "narrationStatus": "ready", "narrationError": None}
         if not span:  # a pickup: the take is the beat's narration, as Paperwing's button leaves it
-            s.update({**common, "narrationAudio": take["audio"], "narrationDurationSec": take["durationSec"],
+            if take["durationSec"] > MAX_SINGLE_SHOT_VOICE_SEC:
+                raise VoiceTakeError(f"beat {s['index']}: take {k} lasts {take['durationSec']:.1f}s, over the "
+                                     f"{MAX_SINGLE_SHOT_VOICE_SEC}s Paperwing allows one shot: choose a shorter take")
+            s.update({**common, "voiceTake": k, "narrationAudio": take["audio"],
+                      "narrationDurationSec": take["durationSec"],
                       "oneTakeTrackId": None, "oneTakeStartSec": None, "oneTakeEndSec": None})
             studio.save()
             log(f"[voice] beat {s['index']}: take {k} ({take['durationSec']:.2f}s), as a pickup")
             return
-        tid = span["trackId"]
-        mp = _read(os.path.join(studio.out, masters[tid]))
-        sr = mp["sampleRate"]
-        mx, tx = _mono(mp), _mono(tp)
-        if tp["sampleRate"] != sr:  # the TTS model answers at 24 kHz; should one ever differ, resample it
-            n = int(round(len(tx) * sr / tp["sampleRate"]))
-            tx = np.interp(np.linspace(0, len(tx) - 1, n), np.arange(len(tx)), tx)
-        m_amp, _ = _amp(mp)
-        t_amp, _ = _amp({**tp, "samples": np.round(tx * 32768).astype(np.int16), "numChannels": 1,
-                         "sampleRate": sr})
-        a, b = int(round(span["startSec"] * sr)), min(len(mx), int(round(span["endSec"] * sr)))
-        old = _bounds(mx, sr, m_amp, a, b)
-        new = _bounds(tx, sr, t_amp, 0, len(tx))
-        if not old or not new:
-            raise VoiceTakeError(f"beat {s['index']}: no speech found in "
-                                 + ("its slice of the chapter" if not old else f"take {k}"))
-        lo, hi = old
-        seg = tx[new[0]:new[1]].copy()
-        lv_old, lv_new = _level(mx[lo:hi], sr, m_amp), _level(seg, sr, t_amp)
-        gain = min(2.0, max(0.5, lv_old / lv_new)) if lv_old > 0 and lv_new > 0 else 1.0
-        seg *= gain
-        f = min(len(seg) // 2, int(FADE * sr))
-        if f:
-            ramp = np.linspace(0.0, 1.0, f)
-            seg[:f] *= ramp
-            seg[-f:] *= ramp[::-1]
-        out = np.concatenate([mx[:lo], seg, mx[hi:]])
-        delta = (len(seg) - (hi - lo)) / sr
-        mrel = studio.media(_wav_url(out, sr), studio.audio_name(f"master-{tid}-{s['id']}-take{k}"))
-        masters = {**masters, tid: mrel}
-        p["masterNarrationTracks"] = masters
-        end = span["endSec"] + delta
-        for o in p["scenes"]:
-            if o is s or o.get("oneTakeTrackId") != tid or not isinstance(o.get("oneTakeStartSec"), (int, float)):
-                continue
-            if o["oneTakeStartSec"] >= span["endSec"] - 0.001:
-                o["oneTakeStartSec"] = P.js_round((o["oneTakeStartSec"] + delta) * 1000) / 1000
-                o["oneTakeEndSec"] = P.js_round((o["oneTakeEndSec"] + delta) * 1000) / 1000
-        end = P.js_round(end * 1000) / 1000
-        piece = out[a:int(round(end * sr))]
-        srel = studio.media(_wav_url(piece, sr), studio.audio_name(f"voice-{s['id']}-in{k}"))
-        s.update({**common, "narrationAudio": srel, "oneTakeEndSec": end,
-                  "narrationDurationSec": P.js_round((end - span["startSec"]) * 100) / 100})
+        before = s.get("voiceTake")
+        s["voiceTake"] = k
+        try:
+            _rebuild(studio, span["trackId"], log, s["id"])
+        except Exception:
+            s["voiceTake"] = before
+            raise
+        s.update(common)
         studio.save()
-    log(f"[voice] beat {s['index']}: take {k} put into its One-Take chapter ({tid}), "
-        f"{'+' if delta >= 0 else ''}{delta:.2f}s, level x{gain:.2f}")
 
 
 def apply(studio, takes: dict[int, int], picks: dict[int, int], is_fresh, log) -> None:
@@ -226,9 +333,16 @@ def apply(studio, takes: dict[int, int], picks: dict[int, int], is_fresh, log) -
         if beat in picks:
             put(studio, s, picks[beat], log)
         elif made and not is_fresh(studio.p, s):
-            log(f"[voice] beat {beat}: its line was out of date, so take {made[0]} goes in for now "
-                f"(choose one with \"use_voice_take\")")
-            put(studio, s, made[0], log)
+            for i, k in enumerate(made):  # the first new take that fits the beat
+                try:
+                    put(studio, s, k, log)
+                except VoiceTakeError:
+                    if i == len(made) - 1:
+                        raise
+                    continue
+                log(f"[voice] beat {beat}: its line was out of date, so take {k} goes in for now "
+                    f"(choose one with \"use_voice_take\")")
+                break
         elif made:
             log(f"[voice] beat {beat}: the film keeps its line; choose a take with \"use_voice_take\"")
 
