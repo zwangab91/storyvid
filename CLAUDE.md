@@ -23,6 +23,13 @@ catalogue of what Omni does badly and the wording that fixes it; add to it when 
 (pw_kuafu_r3 v13): takes of only those lines, chosen by pitch or by the owner's ear, spliced into their One-Take
 chapters, checked in the rendered film, a before/after clip for the owner.
 
+**Story texts** (a new film, a longer version, any manuscript a storyboard is built from): follow the project skill
+`.claude/skills/paperwing-manuscript/` (`/paperwing-manuscript`). First the spirit, the ending and the register for
+the story's kind (not every story poetic). Then an independent reading against its rubric, the caption translation,
+and the owner's read before any spending. After the storyboard, `scripts/fidelity.py` and a read-through check that
+the Director's retelling kept the spirit, the facts and the payoffs, with no contradictions, before the clips. Word
+for word is not the goal: the picture shows what the manuscript describes.
+
 ## Commands
 
 ```bash

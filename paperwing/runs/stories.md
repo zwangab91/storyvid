@@ -4,6 +4,8 @@ Fuller retellings for a film's story text ("Edit Story & Pronunciation" on the s
 `-f task=story -f film=pw_<name> -f story=paperwing/runs/<file>` (cloud-run.yml) saves one as the film's next
 version; pasting it on the site does the same. Each is retold in our own words from public-domain sources (CLAUDE.md, "Stories must be free to use"). A
 rebuild sends only this text to the Director, which writes the beats' narration from it.
+New texts are written with the `paperwing-manuscript` skill (`.claude/skills/paperwing-manuscript/`), and their
+rows add the independent reading's scores.
 
 | File | Film | Sources | Our choices |
 |---|---|---|---|

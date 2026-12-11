@@ -53,27 +53,27 @@ Settle these before writing anything:
 
 ## Phase 1: The manuscript
 
-Follow `references/manuscript.md`. In short:
+Follow the `paperwing-manuscript` skill (`/paperwing-manuscript`). The manuscript decides the film's quality more
+than any later round. In short:
 
-1. Find the oldest public-domain sources and read them whole: Chinese Wikisource for the classics, pre-1931
-   translations for the tales. List the facts the film keeps.
-2. Decide what is ours: a motive the audience shares, the stakes shown before the hero acts, a journey through
-   distinct places, a climax with a cost, an ending you can *show*, and a bookend. Leave out what is too dark or what
-   the voice will misread.
-3. Shape it: the world and the want, the decision, setting out, the journey, the climax, the cost, the
-   transformation, the coda. Kuafu's 18 paragraphs became 42 beats.
-4. Write for the camera: one picture and one action per sentence; no figures of speech (they get drawn literally);
-   no thought bubbles; nothing that just vanishes; one hero prop named the same way every time; varied places and
-   times of day; no writing in the picture.
-5. Measure: `python3 -I $S/storylen.py paperwing/runs/<name>_long_<lang>.txt`. Aim at 360–380 s (about 1,150 Chinese
-   characters or 800 English words).
-6. Names: list them, with "A = B" pronunciation entries for the ones that matter (`夸父 = 夸富`; a plain hint like
-   `禺谷 (Yú Gǔ)` may be ignored by the voice). No names to guide (many English tales): leave `"pronunciation"` out.
-7. Save the text, add its row to `paperwing/runs/stories.md` (sources, what is ours, what was left out, what was
-   checked against which original), and commit.
-
-Show the owner the manuscript (and its English gist, for a Chinese one) before spending; it is cheap to change now
-and expensive later.
+1. Read the oldest public-domain sources whole and list the facts the film keeps.
+2. Before drafting, write down three things: the spirit sentence, the ending (its last picture and line, and what
+   it turns), and the register for this kind of story. A myth, a fable and a Grimm tale each have their own voice.
+3. Decide what is ours, and give it a shape: the world and the want, the decision, the journey through distinct
+   places, the climax, the cost, the transformation and the coda, with plants for the ending. Kuafu's 18 paragraphs
+   became 42 beats.
+4. Draft the ending first. Write for the ear (pairs, refrains, breath-sized sentences), in plain words, and for the
+   camera: one picture and one action per sentence, no figures of speech, no thought bubbles, nothing that
+   vanishes, and one hero prop with a free hand to hold it.
+5. Measure with `python3 -I $S/storylen.py paperwing/runs/<name>_long_<lang>.txt`. Aim at 360–380 s (about 1,150
+   Chinese characters or 800 English words).
+6. Get an independent reading: a fresh subagent with the skill's rubric. Revise until every dimension is 4 or more.
+   On Kuafu it found, for free, the picture problems that later cost paid retakes.
+7. Write the caption translation with the same care.
+8. List the names, with "A = B" pronunciation entries for the ones that matter (`夸父 = 夸富`). A plain hint like
+   `禺谷 (Yú Gǔ)` may be ignored by the voice. If no name needs a guide (many English tales), leave
+   `"pronunciation"` out.
+9. Show the owner both texts and wait for their yes. Save them, add the stories.md row, and commit.
 
 ## Phase 2: Manifests and the estimate
 
@@ -166,9 +166,19 @@ Kuafu's lessons but has not been run end to end yet; the proven fallback is one 
    are no clips yet) and the cast sheets (`characters[].referenceSheetImage`); Read the PNGs. Look for groups drawn as
    copies, a prop that changes hands or vanishes between neighbouring keyframes, mid-action poses, five similar
    framings in a row, details the narration names but the picture lacks, and an off-model hero.
-5. **Write overrides** in the fix manifest, using `references/directing.md`: `visual` for pictures that must change,
+5. **Check what the storyboard kept of the manuscript.** The Director retells it in its own beat-sized lines, which
+   is fine; word for word is not the goal. But Kuafu's storyboard dropped 后土 and added a contradiction, and both
+   were found only after the clips were paid for. Run:
+   ```bash
+   python3 -I .claude/skills/paperwing-manuscript/scripts/fidelity.py /tmp/<name>/1 paperwing/runs/<name>_long_<lang>.txt \
+     --protect "<the spirit line>" --protect "<the last line>" --lines /tmp/<name>/fixes.json
+   ```
+   Read the lines in order and check the spirit and ending, the facts, the plants and payoffs, contradictions, and
+   ornament (the manuscript skill, step 10). Fix only beats that fail, with `lines` and your own translations. Do it
+   now: there are no clips yet, so it costs only a new narration.
+6. **Write overrides** in the fix manifest, using `references/directing.md`: `visual` for pictures that must change,
    `motion` for flagged directions (travel as a tracking shot or toward/away from the camera; the prop "stays in the
-   same hand"; end in a held pose; negate extras), `lines` for lines the Director cut too short or got wrong. Fix what
+   same hand"; end in a held pose; negate extras), `lines` for the beats step 5 found and lines the Director cut too short or got wrong. Fix what
    the catalogue says breaks; leave the rest to Paperwing.
 
 ## Phase 4: The clips
@@ -211,7 +221,8 @@ on 4–6.
    - a fault seen for the first time that is usually chance (the sheet pasted in, a cut inside the shot, an extra
      copy, odd anatomy): one new take, no prompt change. **One blind round at most**, right after the clips.
    - the same fault twice, or anything about direction, props, travel or groups: a `motion` and/or `visual` override.
-   - narration too short, wrong or contradicting another beat: `lines`.
+   - narration too short, wrong or contradicting another beat: `lines`, written in the manuscript's voice. Read the
+     lines again after any round that changes them (the manuscript skill, step 11).
    - names misread: before the film is finished, `pronunciation` with "A = B" (the whole narration is recorded
      again). On a finished film, or when the guide is right and one beat still misreads (the voice is a draw per
      recording), follow the `paperwing-voice-fix` skill (`/paperwing-voice-fix`): takes of only those lines
@@ -300,6 +311,8 @@ python3 $S/dispatch.py task=mark experiment=... verdict=pass|unsure|fail marked_
 bash $S/wait_version.sh <area>/<id> <current version>                              # in the background
 python3 -I $S/storylen.py <text> | --film <dir>     # manuscript length / film length
 python3 -I $S/audit_storyboard.py <dir> [--full]    # risky directions before clips
+python3 -I .claude/skills/paperwing-manuscript/scripts/fidelity.py <dir> <text> --protect "..." [--lines out.json]
+                                                    # where the storyboard departs from the manuscript
 python3 -I $S/triage.py <dir> [--before <dir>]      # a round's plan
 python3 -I $S/contact.py <dir> <png> <beats|all>    # keyframe + 4 frames per beat
 python3 -I $S/film_grid.py <dir> <png>              # one frame per beat

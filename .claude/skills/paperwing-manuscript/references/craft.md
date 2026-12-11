@@ -1,9 +1,11 @@
-# Writing the manuscript
+# Writing the manuscript: what makes it filmable
 
 The manuscript is the only thing the Director reads when it builds the storyboard (a fresh rebuild sends only this
 text). Each sentence of it becomes about one beat: one keyframe, one 6–11 s clip, one line of narration. So it is
-written as much for the camera as for the ear. This is how Kuafu's `paperwing/runs/kuafu_long_zh.txt` was made, step
-by step, and how to make the next one.
+written as much for the camera as for the ear. This file shows how Kuafu's `paperwing/runs/kuafu_long_zh.txt` was
+made, step by step, and how to make the next one: the sources, what is ours, the shape, the camera, the length and
+the names. `voice.md` is the other half, what makes it art. The Director rewrites what it reads (`voice.md`
+section 11), so SKILL.md step 10 checks the storyboard against the manuscript.
 
 Contents: 1 Choose the story · 2 Gather the sources · 3 Decide what is ours · 4 Shape it · 5 Write for the camera ·
 6 Length · 7 Names and pronunciation · 8 Save and record it · 9 Checklist
@@ -95,7 +97,7 @@ beats 3–7 (fields, children, dusk, night and beasts, the fire).
   (references/directing.md). No prop is simpler still.
 - **A hero whose look changes** (a duckling growing into a swan, a frog into a prince): name the look at each stage in
   the text ("big now, but still grey and ragged"), so the Director writes it into the visual prompts. Paperwing draws
-  one sheet per character, so check in Phase 3 how the cast came out, and give the beats of a later stage `visual`
+  one sheet per character, so check in the long-film skill's Phase 3 how the cast came out, and give the beats of a later stage `visual`
   overrides that describe it if the sheet shows only one. Not yet tried on a film: note what happens in
   references/directing.md.
 - **Vary places and times of day** across the journey: dawn, noon, dusk, night; mountain, forest, grassland, desert.
@@ -144,6 +146,8 @@ It prints each paragraph's estimated reading time and beats, and the total, with
   film with confidence.
 
 ## 9. Checklist
+
+The camera half only; SKILL.md's checklist covers the whole manuscript.
 
 - [ ] Public domain; no studio or modern elements
 - [ ] Sources read whole; kept facts listed; additions listed as ours
