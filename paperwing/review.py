@@ -40,7 +40,7 @@ import subprocess
 import time
 
 from .cinema import (CROSSFADE_DURATION_SEC, END_CARD_CROSSFADE_SEC, END_CARD_DURATION_SEC, TITLE_CARD_DURATION_SEC,
-                     get_effective_scene_duration)
+                     resolve_seam_pause, scene_timings)
 from .estimate import REVIEW_CLIP_USD as CLIP_USD, REVIEW_FILM_USD as FILM_USD, \
     REVIEW_FILM_USD_PER_MIN as FILM_USD_PER_MIN, REVIEW_STORY_USD as STORY_USD, REVIEW_VOICE_USD as VOICE_USD, \
     review_planned_usd
@@ -121,9 +121,11 @@ def visible_seconds(project: dict, scene: dict) -> float:
     """How much of a beat's clip the film shows: the beat's length in the export, plus the dissolve into the next beat
     (the end card's, for the last), during which the clip keeps playing."""
     scenes = project["scenes"]
-    last = scene is scenes[-1] or scene.get("id") == scenes[-1].get("id")
-    dur = get_effective_scene_duration(scene, last, project.get("masterNarrationTracks"))
-    return round(dur + (END_CARD_CROSSFADE_SEC if last else CROSSFADE_DURATION_SEC), 2)
+    k = next((i for i, s in enumerate(scenes) if s is scene or (s.get("id") and s.get("id") == scene.get("id"))),
+             len(scenes) - 1)
+    t = scene_timings(project, seam_pause=resolve_seam_pause(project))[k]  # with the film's seam pauses, if any
+    last = k == len(scenes) - 1
+    return round(t["durationSec"] - t["clipDelaySec"] + (END_CARD_CROSSFADE_SEC if last else CROSSFADE_DURATION_SEC), 2)
 
 
 def free_checks(project: dict, scene: dict, folder: str) -> dict:
@@ -226,9 +228,10 @@ def free_findings(free: dict) -> list[dict]:
 def timeline(project: dict) -> list[dict]:
     """Where each beat is in the rendered film (the title card first): [{"index", "start", "end"}] in seconds."""
     scenes = project["scenes"]
+    timings = scene_timings(project, seam_pause=resolve_seam_pause(project))  # as the render places them
     t, out = TITLE_CARD_DURATION_SEC, []
     for i, s in enumerate(scenes):
-        d = get_effective_scene_duration(s, i == len(scenes) - 1, project.get("masterNarrationTracks"))
+        d = timings[i]["durationSec"]
         out.append({"index": s.get("index", i + 1), "start": round(t, 2), "end": round(t + d, 2)})
         t += d
     return out

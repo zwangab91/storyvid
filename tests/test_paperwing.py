@@ -303,3 +303,92 @@ def test_paperwing_stages_limits_a_manifest_run_to_some_stages_in_paperwings_ord
     assert M.stages_from_env({"PAPERWING_STAGES": "videos"}) == ("videos",)
     with pytest.raises(M.ManifestError):
         M.stages_from_env({"PAPERWING_STAGES": "videos export"})
+
+
+# --------------------------------------------------------------------------- seam pauses (a deviation, opt-in)
+
+def _seam_project():
+    """Four beats in two One-Take chapters: beats 1-2 play track A, beats 3-4 track B (a seam between 2 and 3)."""
+    def beat(i, track, a, b, clip):
+        return {"id": f"s{i}", "index": i, "oneTakeTrackId": track, "oneTakeStartSec": a, "oneTakeEndSec": b,
+                "motionMode": "ai-video", "videoClipUrl": f"media/clip-{i}.mp4", "videoDurationSec": clip,
+                "pauseAfterSec": None}
+    scenes = [beat(1, "A", 0.0, 6.0, 8), beat(2, "A", 6.0, 11.5, 7), beat(3, "B", 0.0, 6.2, 7), beat(4, "B", 6.2, 12.0, 8)]
+    scenes[0]["pauseAfterSec"] = 1.3
+    scenes[2]["pauseAfterSec"] = 0.9
+    return {"scenes": scenes, "masterNarrationTracks": {"A": "media/a.wav", "B": "media/b.wav"}}
+
+
+def test_seam_pause_timings():
+    from paperwing.cinema import scene_timings, resolve_seam_pause, get_effective_scene_duration, is_one_take_seam
+    p = _seam_project()
+    m = p["masterNarrationTracks"]
+    plain = scene_timings(p)
+    # off (absent, False, "off", 0): exactly Paperwing's getEffectiveSceneDuration, nothing added
+    assert [t["durationSec"] for t in plain] == [get_effective_scene_duration(s, i == 3, m) for i, s in enumerate(p["scenes"])]
+    assert all(t["padBeforeSec"] == 0 and t["clipDelaySec"] == 0 for t in plain)
+    for off in (None, False, "off", 0):
+        assert resolve_seam_pause({**p, "seamPause": off}) is None
+    # true / "natural": the median of the recorded pauses (1.3, 0.9 -> 1.1), held to 0.6-1.5; a number as given
+    assert resolve_seam_pause({**p, "seamPause": True}) == resolve_seam_pause(p, "natural") == 1.1
+    assert resolve_seam_pause({"scenes": [{"pauseAfterSec": 3.0}], "seamPause": True}) == 1.5
+    assert resolve_seam_pause({"scenes": [{}], "seamPause": True}) == 1.0
+    assert resolve_seam_pause(p, 0.8) == 0.8
+    with pytest.raises(ValueError):
+        resolve_seam_pause({**p, "seamPause": "long"})
+    # only the chapter seam (2 -> 3) is one; 1 -> 2 and 3 -> 4 continue the take
+    s = p["scenes"]
+    assert [is_one_take_seam(s[i], s[i + 1], m) for i in range(3)] == [False, True, False]
+    t = scene_timings(p, seam_pause=1.2)
+    assert [x["durationSec"] for x in t][0::3] == [plain[0]["durationSec"], plain[3]["durationSec"]]
+    # beat 2's clip (7 s) covers its 5.5 s scene + 0.9 s dissolve + 0.6 s: the first half goes there in full
+    assert t[1]["durationSec"] == pytest.approx(plain[1]["durationSec"] + 0.6)
+    # the rest is silence at the start of beat 3; its 7 s clip has 7 - (6.2 + 0.9) = -0.1 s to spare, so it starts
+    # 0.6 s late (holding its first frame under the dissolve), never later than its voice
+    assert t[2]["padBeforeSec"] == pytest.approx(0.6) and t[2]["clipDelaySec"] == pytest.approx(0.6)
+    assert t[2]["durationSec"] == pytest.approx(plain[2]["durationSec"] + 0.6)
+    assert sum(x["durationSec"] for x in t) == pytest.approx(sum(x["durationSec"] for x in plain) + 1.2)
+    # a short clip before the seam: what it cannot cover moves after the seam
+    p2 = _seam_project()
+    p2["scenes"][1]["videoDurationSec"] = 6  # 6 - (5.5 + 0.9) < 0: no room at all
+    t2 = scene_timings(p2, seam_pause=1.2)
+    assert t2[1]["durationSec"] == plain[1]["durationSec"] and t2[2]["padBeforeSec"] == pytest.approx(1.2)
+    assert t2[2]["clipDelaySec"] == pytest.approx(1.2)
+
+
+def test_seam_pause_in_the_render_and_the_review_timeline(made):
+    """The fake film is two One-Take chapters: the voice after the seam starts the pause later, nothing before it moves,
+    and the review's timeline is the render's."""
+    import copy
+    from paperwing.cinema import Film
+    from paperwing import review as R
+    st, _, out = made
+    p = copy.deepcopy(st.p)
+    tracks = [s.get("oneTakeTrackId") for s in p["scenes"]]
+    seams = [i for i in range(1, len(tracks)) if tracks[i] and tracks[i - 1] and tracks[i] != tracks[i - 1]]
+    assert len(seams) == 1
+    k = seams[0]  # the first beat of the second chapter
+    quiet_music = lambda f: [a.update(musicKey=None, musicUrl=None) for a in f.assets]  # noqa: E731
+    plain = Film(p, out, log=lambda *a: None)
+    paused = Film({**p, "seamPause": 1.0}, out, log=lambda *a: None)
+    assert paused.seam_pause == 1.0 and plain.seam_pause is None
+    pads = [a["padBeforeSec"] for a in paused.assets]
+    assert pads[k] > 0 and sum(1 for x in pads if x) == 1
+    assert paused.total == pytest.approx(plain.total + 1.0, abs=0.02)
+    # the review maps the film's time to beats as the render places them
+    assert [b["start"] for b in R.timeline({**p, "seamPause": 1.0})] == [round(x, 2) for x in paused.starts]
+    assert [b["start"] for b in R.timeline(p)] == [round(x, 2) for x in plain.starts]
+    # the voice of beat k+1 starts pad seconds after its scene does (music removed: the voice alone)
+    quiet_music(plain), quiet_music(paused)
+    a, b = plain.audio().mean(axis=1), paused.audio().mean(axis=1)
+
+    def first_voice(mix, t):
+        i = int(t * 48000)
+        loud = np.nonzero(np.abs(mix[i:i + 48000 * 4]) > 0.02)[0]
+        return loud[0] / 48000
+    assert first_voice(b, paused.starts[k]) == pytest.approx(first_voice(a, plain.starts[k]) + pads[k], abs=0.01)
+    # before the seam nothing moves
+    n = int(plain.starts[k - 1] * 48000)
+    assert np.allclose(a[:n], b[:n])
+    # the held clip: the frame drawn at the scene's start and one just before its delay ends are the same picture
+    assert paused.frame(paused.starts[k] + 0.95).shape == (720, 1280, 4)

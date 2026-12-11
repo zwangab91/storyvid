@@ -502,6 +502,28 @@ def test_a_manifest_can_limit_the_soundtracks_peaks(tmp_path, gem, monkeypatch):
             M.load(manifest(tmp_path, "pw_bad", pilot="pilot-kuafu", peak_limit=bad))
 
 
+def test_a_manifest_can_set_the_films_seam_pause(tmp_path, gem, monkeypatch):
+    """"seam_pause" is saved with the film ("seamPause"), so every later render (the site's too) keeps it; the export
+    reads it from the project. Absent, the film keeps what it has; false takes it off."""
+    asked = []
+    monkeypatch.setattr(cinema, "export_story_film", lambda d, webm, mp4, log, **kw: asked.append(kw))
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    assert "seamPause" not in project(out) and asked == [{}]  # absent: Paperwing's timing
+    M.run(manifest(tmp_path, "on", film=True, seam_pause=True), out, log=quiet)
+    assert project(out)["seamPause"] is True and asked[-1] == {}  # not an export argument: the film carries it
+    M.run(manifest(tmp_path, "kept", film=True), out, log=quiet)
+    assert project(out)["seamPause"] is True
+    M.run(manifest(tmp_path, "render", film=True, export_only=True, seam_pause=1.2), out, log=quiet)
+    assert project(out)["seamPause"] == 1.2
+    M.run(manifest(tmp_path, "off", film=True, seam_pause=False), out, log=quiet)
+    assert "seamPause" not in project(out)
+    for bad in ("long", 0, 5, -1, [1]):
+        with pytest.raises(M.ManifestError, match="seam_pause"):
+            M.load(manifest(tmp_path, "pw_bad", pilot="pilot-kuafu", seam_pause=bad))
+    assert M.seam_pause_from({"seam_pause": "natural"}) is True
+
+
 # --------------------------------------------------------------------------- caps
 
 def test_a_paid_run_needs_a_budget_and_a_time_limit(tmp_path, gem):

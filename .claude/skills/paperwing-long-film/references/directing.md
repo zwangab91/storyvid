@@ -20,6 +20,7 @@ again, so the manifest is the film's whole direction. Keep it in git.
 | `retake` input, no prompt change | a new take of the same request | one clip | – |
 | `task=take`, `retake="12@6 33@24"` | puts back the clip a beat had in that version | free (the next run renders, ~$0.18 with review) | – |
 | `"peak_limit": -2` | limits the soundtrack's peaks when rendering | free | – |
+| `"seam_pause": true` | about a second of the narrator's own pause where One-Take chapters meet (else ~0.1 s) | free | – |
 
 A visual and a motion override for the same beat are normal: the new picture and its direction go together.
 Visual overrides apply once (the next run's prompt is the film's own); motion overrides stay in force but only reach a

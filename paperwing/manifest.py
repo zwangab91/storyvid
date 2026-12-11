@@ -21,6 +21,10 @@ Cloud Run uses (paperwing/job.py).
       "export": true,                                 # render the film (WebM as Paperwing exports it, plus MP4)
       "peak_limit": -2,                               # optional: limit the soundtrack's peaks to this many dBFS
                                                       # when rendering (absent: no limiter, as Paperwing)
+      "seam_pause": true,                             # optional: a pause where one One-Take chapter of narration
+                                                      # meets the next (true: the narrator's own median pause between
+                                                      # beats; or seconds, 0.3-2); saved with the film as its
+                                                      # "seamPause"; false takes it off (absent: as the film has it)
       "dub": ["en"],                                  # optional: after the main stages, record each listed audio
                                                       # locale's One-Take narration over the same picture and export
                                                       # it as master_<locale>.webm/.mp4; an entry may also be
@@ -185,6 +189,7 @@ from . import archive as A
 from .choices import CLIP_WORDS, MAX_TAKES, Choices, ManifestError, clip_model_from, clip_words, \
     clips_from, clips_text, image_model_from, takes_from  # noqa: F401 (the manifest's model settings: choices.py)
 from . import review as R
+from .cinema import SEAM_PAUSE_RANGE, resolve_seam_pause
 
 
 REVIEW_MODES = ("off", "on", "free", "only")
@@ -444,6 +449,8 @@ def load(path: str) -> dict:
     peak = m.get("peak_limit")
     if peak is not None and (isinstance(peak, bool) or not isinstance(peak, (int, float)) or not -6 <= peak <= -0.5):
         raise ManifestError('"peak_limit" must be a number of dBFS from -6 to -0.5 (e.g. -2)')
+    if "seam_pause" in m:
+        seam_pause_from(m)
     if m.get("mode", "smart-complete") not in MODES:
         raise ManifestError(f'"mode" must be one of {list(MODES)}')
     parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
@@ -715,6 +722,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         log(f"[paperwing] story text from {m['story']} ({len(m['_story'])} characters)")
         studio.p["sourceText"] = m["_story"]  # as pasted into Paperwing's Source Story Manuscript
         studio.save()
+    if "seam_pause" in m:
+        with studio.lock:
+            if apply_seam_pause(studio.p, m, log):
+                studio.save()
     if "_lines" in m or "_motion" in m or "_visual" in m:
         with studio.lock:  # as typed into Paperwing's storyboard stage
             was = json.dumps(studio.p, sort_keys=True)
@@ -796,6 +807,8 @@ def _export_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, log, retake)
     if dry_run:
         return {"estimated_usd": 0.0, "spent_usd": 0.0}
     studio = Studio.open(out_dir, Client(api_key="", ledger=Ledger(None, 0.0)), log)
+    if apply_seam_pause(studio.p, m, log):
+        studio.save()
     failed = []
     _export(studio, None, f"{p['slug']}.webm", f"{p['slug']}.mp4", log, failed, m.get("peak_limit"))
     if failed:
@@ -837,6 +850,39 @@ def _review_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, api_key: str
     r = R.review(out_dir, Client(api_key=api_key, ledger=ledger, log=log), log)
     return {"estimated_usd": usd, "spent_usd": round(ledger.total - before, 4), "stopped": r.get("stopped"),
             "dubbed": [], "export_failed": []}
+
+
+def seam_pause_from(m: dict):
+    """The manifest's "seam_pause" as the film keeps it ("seamPause"): True (the narrator's own median pause between
+    beats, cinema.resolve_seam_pause), a number of seconds, or None for false (Paperwing's timing)."""
+    v = m["seam_pause"]
+    if v is False:
+        return None
+    if v is True or v == "natural":
+        return True
+    lo, hi = SEAM_PAUSE_RANGE
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi:
+        raise ManifestError(f'"seam_pause" must be true, false or a number of seconds from {lo:g} to {hi:g} (e.g. 1.2)')
+    return float(v)
+
+
+def apply_seam_pause(project: dict, m: dict, log) -> bool:
+    """Set the film's "seamPause" from the manifest's "seam_pause" (a deviation: Paperwing's export joins One-Take
+    chapters with about 0.1 s between the voices) -> whether it changed. Absent from the manifest: the film keeps
+    what it has."""
+    if "seam_pause" not in m:
+        return False
+    want = seam_pause_from(m)
+    if project.get("seamPause") == want or (want is None and "seamPause" not in project):
+        return False
+    if want is None:
+        project.pop("seamPause", None)
+        log("[paperwing] seam pause off: the One-Take chapters meet as Paperwing joins them")
+    else:
+        project["seamPause"] = want
+        log(f"[paperwing] seam pause: {resolve_seam_pause(project):g} s where one chapter of narration meets the next"
+            + (" (the narrator's median pause between beats)" if want is True else ""))
+    return True
 
 
 def _limit(peak_limit) -> dict:

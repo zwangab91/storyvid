@@ -143,17 +143,30 @@ def cmd_status(a):
     _status(p, Ledger(os.path.join(a.out, "spend.json")))
 
 
+def _seam_arg(v: str):
+    """export --seam-pause: natural, off, or seconds."""
+    if v in ("natural", "off"):
+        return v
+    try:
+        x = float(v)
+    except ValueError:
+        raise argparse.ArgumentTypeError("natural, off, or a number of seconds") from None
+    if not 0 < x <= 5:
+        raise argparse.ArgumentTypeError("a number of seconds above 0, at most 5")
+    return x
+
+
 def cmd_export(a):
     from .cinema import export_story_film
+    extra = {k: v for k, v in (("peak_limit", a.peak_limit), ("seam_pause", a.seam_pause)) if v is not None}
     if not a.locale:
-        export_story_film(a.out, a.webm, a.mp4, _log, **({} if a.peak_limit is None else {"peak_limit": a.peak_limit}))
+        export_story_film(a.out, a.webm, a.mp4, _log, **extra)
         return
     studio = Studio.open(a.out, Client(api_key="", ledger=Ledger()), _log)
     base = get_project_audio_locale(studio.p)
     studio.switch_audio_locale(a.locale)
     try:
-        export_story_film(a.out, a.webm or os.path.join(a.out, f"master_{a.locale}.webm"), a.mp4, _log,
-                          **({} if a.peak_limit is None else {"peak_limit": a.peak_limit}))
+        export_story_film(a.out, a.webm or os.path.join(a.out, f"master_{a.locale}.webm"), a.mp4, _log, **extra)
     finally:
         if base != a.locale:
             studio.switch_audio_locale(base)
@@ -240,6 +253,10 @@ def main(argv=None):
     e.add_argument("--locale", choices=LOCALES, help="export this audio locale's film, then switch back")
     e.add_argument("--peak-limit", type=float, metavar="DB",
                    help="limit the soundtrack's peaks to DB dBFS, e.g. -2 (a deviation: Paperwing has no limiter)")
+    e.add_argument("--seam-pause", type=_seam_arg, metavar="SEC",
+                   help="for this export, a pause where one One-Take chapter meets the next: natural (the narrator's "
+                        "median pause between beats), seconds, or off (default: the film's own \"seamPause\"; a "
+                        "deviation: Paperwing joins chapters with about 0.1 s between the voices)")
     d = sub.add_parser("dub", help="record a second narration (audio locale) over the same picture")
     d.add_argument("out")
     d.add_argument("--locale", choices=LOCALES, required=True)

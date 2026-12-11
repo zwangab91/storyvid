@@ -1,0 +1,10 @@
+{
+ "kind": "paperwing",
+ "film": true,
+ "budget_usd": 178.2,
+ "minutes": 40,
+ "export": true,
+ "review": false,
+ "peak_limit": -2,
+ "seam_pause": true
+}

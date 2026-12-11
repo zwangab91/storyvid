@@ -79,6 +79,80 @@ def get_effective_scene_duration(scene: dict, is_final: bool = False, masters=No
     return max(4, scene.get("durationSec") or 6)
 
 
+# ---- seam pauses (a deviation, opt-in: a project's "seamPause", set by a manifest's "seam_pause" or for one export by
+# `export --seam-pause`). Paperwing records the narration in One-Take chapters of up to six beats and gives each scene
+# exactly its slice of the take: inside a chapter the cut falls in the middle of the narrator's own pause between two
+# beats, but where one chapter ends and the next begins the slices are trimmed to 0.14 s after the last word and
+# 0.08 s before the first, so the next beat's voice starts about 0.1 s after the last one stops (every sixth beat or
+# so, eight times in Kuafu's 42 beats). With a seam pause each such seam gets the film's own pause between beats.
+
+SEAM_PAUSE_RANGE = (0.3, 2.0)  # seconds a manifest may ask for
+NATURAL_PAUSE_RANGE = (0.6, 1.5)  # "natural": the median of the narrator's recorded pauses, held to this range
+NATURAL_PAUSE_DEFAULT = 1.0  # "natural" when no pause was recorded (no chapter of two beats or more)
+
+
+def resolve_seam_pause(project: dict, override=None) -> float | None:
+    """The pause in seconds to add at each One-Take chapter seam, or None (Paperwing's timing). `override` (export
+    --seam-pause) wins over the project's "seamPause": True or "natural" -> the median of the beats' recorded
+    pauseAfterSec (the narrator's own pause between two beats of a chapter, which Paperwing measures and stores but
+    does not use), a number -> that many seconds, False / 0 / "off" -> none."""
+    v = project.get("seamPause") if override is None else override
+    if v is None or v is False or v == "off" or v == 0:
+        return None
+    if v is True or v == "natural":
+        ps = sorted(float(s["pauseAfterSec"]) for s in project.get("scenes") or [] if _num(s.get("pauseAfterSec")))
+        if not ps:
+            return NATURAL_PAUSE_DEFAULT
+        mid = (ps[(len(ps) - 1) // 2] + ps[len(ps) // 2]) / 2
+        return round(max(NATURAL_PAUSE_RANGE[0], min(NATURAL_PAUSE_RANGE[1], mid)), 2)
+    if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v > 0:
+        return float(v)
+    raise ValueError(f"seam pause must be true, \"natural\", a number of seconds or off (got {v!r})")
+
+
+def is_one_take_seam(prev: dict, nxt: dict, masters) -> bool:
+    """Two beats that both play a One-Take span but not one continuing the other: a chapter ends between them."""
+    return bool(get_scene_one_take_span(prev, masters) and get_scene_one_take_span(nxt, masters)
+                and not is_contiguous_one_take_pair(prev, nxt, masters))
+
+
+def scene_timings(project: dict, masters=None, seam_pause=None) -> list[dict]:
+    """Each scene's place in the export: {"durationSec", "padBeforeSec", "clipDelaySec"}. Without a seam pause it is
+    Paperwing's getEffectiveSceneDuration and nothing else. With one (resolve_seam_pause), at each chapter seam the
+    pause is shared out so no clip runs out: up to half of it lengthens the scene before the seam, as far as that
+    beat's clip reaches (the clip also keeps playing under the next dissolve); the rest is silence at the start of the
+    scene after, its voice starting that much later. If that beat's clip is too short for the extra time as well, it
+    starts that much later too (at most the pause), holding its first frame (the keyframe) under the dissolve.
+    Clip lengths are the project's videoDurationSec, so the review's timeline (review.timeline) is the same as the
+    render's."""
+    scenes = project["scenes"]
+    masters = project.get("masterNarrationTracks") if masters is None else masters
+    n = len(scenes)
+    base = [get_effective_scene_duration(s, i == n - 1, masters) for i, s in enumerate(scenes)]
+    pad_before, pad_after, delay = [0.0] * n, [0.0] * n, [0.0] * n
+    if seam_pause:
+        def clip_len(k):
+            s = scenes[k]
+            v = s.get("videoDurationSec")
+            if s.get("motionMode") == "ai-video" and s.get("videoClipUrl") and _num(v):
+                return float(v)
+            return math.inf  # a still: never runs out
+
+        def room(k):  # how much longer scene k can run before its clip runs out
+            cross = END_CARD_CROSSFADE_SEC if k == n - 1 else CROSSFADE_DURATION_SEC
+            return clip_len(k) + delay[k] - (base[k] + pad_before[k] + pad_after[k] + cross)
+
+        for i in range(n - 1):
+            if not is_one_take_seam(scenes[i], scenes[i + 1], masters):
+                continue
+            a = min(seam_pause / 2, max(0.0, room(i)))
+            pad_after[i] = a
+            pad_before[i + 1] = seam_pause - a
+            delay[i + 1] = min(pad_before[i + 1], max(0.0, -room(i + 1)))
+    return [{"durationSec": js_round((base[k] + pad_before[k] + pad_after[k]) * 100) / 100,
+             "padBeforeSec": round(pad_before[k], 3), "clipDelaySec": round(delay[k], 3)} for k in range(n)]
+
+
 def get_scene_caption_lines(scene: dict, caption_mode: str, language: str) -> list[str]:
     if caption_mode == "off":
         return []
@@ -431,7 +505,7 @@ def decode_audio(path: str, sr: int = SAMPLE_RATE) -> np.ndarray | None:
 
 
 class Film:
-    def __init__(self, project: dict, root: str, log=print, peak_limit: float | None = None):
+    def __init__(self, project: dict, root: str, log=print, peak_limit: float | None = None, seam_pause=None):
         self.p, self.root, self.log = project, root, log
         self.peak_limit = peak_limit  # a deviation, off by default: limit_peaks() on the mix before it is encoded
         scenes = project["scenes"]
@@ -439,6 +513,9 @@ class Film:
             raise ValueError("No scenes available to export.")
         masters = {k: self._path(v) for k, v in (project.get("masterNarrationTracks") or {}).items()}
         self.masters = masters
+        # a deviation, off unless the project's "seamPause" (or `seam_pause`, export --seam-pause) asks for it
+        self.seam_pause = resolve_seam_pause(project, seam_pause)
+        timings = scene_timings(project, masters, self.seam_pause)
         self.assets = []
         for idx, s in enumerate(scenes):
             visual = None
@@ -455,8 +532,7 @@ class Film:
             self.assets.append({"scene": s, "visual": visual, "masterSpan": span,
                                 "narrationPath": None if span or not s.get("narrationAudio") else self._path(s["narrationAudio"]),
                                 "mood": mood, "musicKey": track["key"] if track else None,
-                                "musicUrl": self._path(track["url"]) if track else None,
-                                "durationSec": get_effective_scene_duration(s, idx == len(scenes) - 1, masters)})
+                                "musicUrl": self._path(track["url"]) if track else None, **timings[idx]})
         self.starts = []
         t = TITLE_CARD_DURATION_SEC
         for a in self.assets:
@@ -504,9 +580,9 @@ class Film:
             cf = min(CROSSFADE_DURATION_SEC, dur * 0.35)
             cfp = min(1.0, local / cf) if prev and cf > 0 else 1.0
             out_media = None
-            if prev and cfp < 1:
-                out_media = self._seek(prev, prev["durationSec"] + local)  # outgoing clip keeps playing
-            media = self._seek(a, local)
+            if prev and cfp < 1:  # outgoing clip keeps playing
+                out_media = self._seek(prev, prev["durationSec"] - prev["clipDelaySec"] + local)
+            media = self._seek(a, max(0.0, local - a["clipDelaySec"]))  # a seam pause may hold the first frame
             for k in range(0, i - 1):  # release decoders no longer needed
                 v = self.assets[k]["visual"]
                 if v is not None and v.is_video:
@@ -518,7 +594,8 @@ class Film:
         last = self.assets[-1]
         local = t - self.end_start
         cfp = min(1.0, local / END_CARD_CROSSFADE_SEC)
-        media = self._seek(last, last["durationSec"] + min(local, END_CARD_CROSSFADE_SEC))  # paused after the dissolve
+        media = self._seek(last, last["durationSec"] - last["clipDelaySec"]
+                           + min(local, END_CARD_CROSSFADE_SEC))  # paused after the dissolve
         draw_end_card_frame(ctx, p["title"], p["nativeTitle"], p["language"], p["captionMode"],
                             min(1.0, local / END_CARD_DURATION_SEC), last["scene"], media, cfp)
         return ctx.rgba()
@@ -604,7 +681,7 @@ class Film:
                             self.assets[run_end]["scene"], self.assets[run_end + 1]["scene"], self.masters):
                         run_end += 1
                     run_dur = max(0.1, self.assets[run_end]["masterSpan"]["endSec"] - sp["startSec"])
-                    v = [decoded_masters[sp["trackId"]], now, sp["startSec"], run_dur, math.inf]
+                    v = [decoded_masters[sp["trackId"]], now + a["padBeforeSec"], sp["startSec"], run_dur, math.inf]
                     voices.append(v)
                     active = {"trackId": sp["trackId"], "runEnd": run_end, "voice": v}
             else:
@@ -612,7 +689,7 @@ class Film:
                     active["voice"][4] = now
                     active = None
                 if pick is not None:
-                    standalone = [pick, now + NARRATION_PREROLL_SEC, 0.0, None, math.inf]
+                    standalone = [pick, now + a["padBeforeSec"] + NARRATION_PREROLL_SEC, 0.0, None, math.inf]
                     voices.append(standalone)
             end = now + dur
             if standalone:
@@ -732,11 +809,17 @@ def _write_wav_f32(path: str, data: np.ndarray, sr: int):
 
 
 def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: str | None = None, log=print,
-                      peak_limit: float | None = None) -> str:
+                      peak_limit: float | None = None, seam_pause=None) -> str:
+    """Export Story Film. `seam_pause` (export --seam-pause) overrides the project's "seamPause" for this export."""
     with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
         project = json.load(f)
     out_webm = out_webm or os.path.join(project_dir, f"{project['slug']}.webm")
     if peak_limit is not None:
         log(f"[export] peaks limited to {peak_limit:g} dBFS (a deviation: Paperwing's mix has no limiter)")
-    Film(project, project_dir, log, peak_limit=peak_limit).export(out_webm, out_mp4)
+    film = Film(project, project_dir, log, peak_limit=peak_limit, seam_pause=seam_pause)
+    if film.seam_pause:
+        seams = sum(1 for a in film.assets if a["padBeforeSec"] > 0)
+        log(f"[export] {film.seam_pause:g} s at each of {seams} One-Take chapter seams (a deviation: Paperwing joins "
+            f"the chapters with about 0.1 s between the two voices)")
+    film.export(out_webm, out_mp4)
     return out_webm

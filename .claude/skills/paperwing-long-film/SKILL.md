@@ -87,7 +87,7 @@ Path A, a film that already exists (`films/pw_<name>`); the run is an experiment
 {"kind": "paperwing", "film": true, "story": "<name>_long_<lang>.txt", "mode": "fresh-rebuild", "beats": "story",
  "image_model": "gemini-nano-banana-3", "pronunciation": "<entries>",
  "budget_usd": <the film's spend.json total + this run's cap>, "minutes": 130,
- "export": true, "review": true, "parallel": 4}
+ "export": true, "review": true, "parallel": 4, "seam_pause": true}
 ```
 
 Path B, a new story: the manifest's file name becomes the film id, so `pw_<name>.json` makes `films/pw_<name>`.
@@ -99,7 +99,7 @@ run, which spends far less, and lets the proven fallback (one full build) run wi
 {"kind": "paperwing",
  "custom": {"title": "<English title>", "nativeTitle": "<native title>", "language": "<zh|en>", "source": "<name>_long_<lang>.txt"},
  "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "<entries>",
- "budget_usd": <this run's cap>, "minutes": 150, "export": true, "review": true, "parallel": 4}
+ "budget_usd": <this run's cap>, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}
 ```
 
 **The fix manifest** `pw_<name>_long_fix.json` continues the film without a new storyboard. Every round edits it,
@@ -108,7 +108,7 @@ and every run applies all of it again, so it holds the film's whole direction:
 ```json
 {"kind": "paperwing", "film": true, "story": "<name>_long_<lang>.txt", "image_model": "gemini-nano-banana-3",
  "pronunciation": "<entries>", "budget_usd": <lineage total + this round's cap>, "minutes": 90,
- "export": true, "review": true, "parallel": 4, "peak_limit": -2}
+ "export": true, "review": true, "parallel": 4, "peak_limit": -2, "seam_pause": true}
 ```
 
 Add `"lines"`, `"motion"` and `"visual"` (maps from beat number to text; `lines` to `[narration, translation]`) when
@@ -118,7 +118,9 @@ no film.
 
 `budget_usd` is absolute: the lineage's `spend.json` total plus what this run may spend. Raise it each round by that
 round's cap, so a round that goes wrong stops at its own cap. `peak_limit: -2` keeps the true peak under -1 dBFS
-(Kuafu's build peaked at -0.4).
+(Kuafu's build peaked at -0.4). `seam_pause: true` gives every scene change the narrator's own pause: without it,
+where one One-Take chapter (about five beats) meets the next, the next line starts about 0.1 s after the last one
+ends (Kuafu had eight such seams until it was added; it is free and saved with the film).
 
 **Dry runs** are free and make no calls:
 
@@ -244,6 +246,9 @@ The film judge's `continuity` and `transition` issues are about joins, and they 
 - **A body or prop that vanishes between beats**: show a transformation, or keep the prop "in plain view".
 - **Repetition**: `python3 -I $S/film_grid.py /tmp/<name>/cur grid.png`; vary framings in runs of similar shots.
 - **Sound**: triage shows loudness and true peak; aim for about -16 LUFS and a true peak under -1 dBFS (`peak_limit`).
+- **Breathing room between lines**: every scene change should leave about a second between two lines of narration.
+  `"seam_pause": true` does this where One-Take chapters meet (free; check it is in the film's manifests). To measure
+  every gap: `python3 -I $S/gaps.py /tmp/<name>/cur` (a gap under 0.5 s is a line running into the next).
 - **Length**: `python3 -I $S/storylen.py --film /tmp/<name>/cur`. If it is under 5:00, lengthen a few lines with
   `lines`, using the manuscript's own words. Kuafu needed nine.
 
@@ -292,6 +297,7 @@ python3 -I $S/audit_storyboard.py <dir> [--full]    # risky directions before cl
 python3 -I $S/triage.py <dir> [--before <dir>]      # a round's plan
 python3 -I $S/contact.py <dir> <png> <beats|all>    # keyframe + 4 frames per beat
 python3 -I $S/film_grid.py <dir> <png>              # one frame per beat
+python3 -I $S/gaps.py <dir> [--seam-pause natural]  # the pause between two lines at every cut
 python3 -I $S/besttakes.py <rec>/<N>... [--since b,b:V] [--why]   # best take per beat across versions
 python -m paperwing review <dir> --free | --strips <out>          # free checks / close-ups of findings
 ```

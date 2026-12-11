@@ -357,6 +357,24 @@ the requests and an upstream change ports line by line.
   a line read loudly reaches about -0.5 dBFS, and after AAC or Opus a true peak near -0.7, over the -1 the review asks
   for. With `"peak_limit": -2` no sample passes -2 dBFS: on Kuafu's 5-minute film it took at most 1.45 dB off about
   9 s of short peaks in all, left the loudness at -15.8 LUFS, and brought the true peak to -1.4 (MP4) and -1.2 (WebM).
+- `"seam_pause"` (a manifest's, saved with the film as its `"seamPause"`; or `export --seam-pause natural|SEC|off`
+  for one render; off by default): a pause where one One-Take chapter of narration meets the next. Paperwing records
+  the narration in chapters of up to six beats (~55 s) and gives each scene exactly its slice of the take
+  (`getEffectiveSceneDuration`): inside a chapter the cut falls in the middle of the narrator's own pause, so the two
+  voices are 0.8-2.2 s apart (Kuafu's 5-minute film: median 1.13 s), but a chapter's slices are trimmed to 0.14 s after
+  its last word and 0.08 s before its first, so across a seam the next beat's voice starts about 0.1 s after the last
+  one stops (Kuafu: 0.03-0.11 s, at all eight seams, one every five beats, the new voice starting with the dissolve).
+  Paperwing measures the narrator's pauses (`pauseAfterSec`) and has a function to use them
+  (`computeNaturalScenePauseSec`, `moods.compute_natural_scene_pause_sec`), but nothing calls it. With a seam pause,
+  `cinema.scene_timings` adds the pause at each seam (`true`: the median of the film's own `pauseAfterSec`, held to
+  0.6-1.5 s; Kuafu 1.18 s): up to half of it lengthens the scene before, as far as that beat's clip reaches (it also
+  plays under the next dissolve), the rest is silence at the start of the scene after, its voice starting that much
+  later; if that beat's clip is short too, it starts that much later as well (never later than its voice), holding its
+  first frame, the keyframe, under the dissolve. Only seams change; no clip, voice or keyframe is made again, so it is
+  free. Kuafu's eight seams went to 1.21-1.29 s, the film 9.4 s longer. `review.timeline` and `visible_seconds` use
+  the same timings, so the review's beat times match the render. The site's Screening Room plays the project in the
+  browser with Paperwing's own engine, so its live preview keeps Paperwing's timing; the rendered films (the Library's
+  player, the downloads) have the pauses.
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages: the pictures first (`storyboard voices sheets keyframes music`), say, and the clips (`videos`) once they
