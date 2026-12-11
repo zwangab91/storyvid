@@ -274,8 +274,8 @@ after saving everything: export locally with the command above.
 2. Vertical 9:16 Shorts export of each film (60–90 s around its best moment), from the same project.
 3. Caption files (`.srt`, English and Chinese) for YouTube tracks, and an export option without burned-in captions.
 4. English narration for the Chinese films (a second audio track timed to the same beats): a `"film"` manifest's
-   `"dub"` with its own `"lines"`, written for the ear to each beat's clip (Kuafu's: `pw_kuafu_dub_en.json`, awaiting
-   the owner's read before recording).
+   `"dub"` with its own `"lines"`, written for the ear to each beat's clip (Kuafu's: `pw_kuafu_dub_en.json`, recorded
+   as experiments/kuafu-en-dub v1 for $0.19, a 4:41 English film; promotion is the owner's call).
 5. Pilot data fixes as opt-in overrides: redraw 精卫 beat 5 from the generated sheet; put Kuafu in 夸父 beat 4. (A
    fresh rebuild replaces both beats, so this only matters for "smart-complete" pilot runs.)
 6. New films from public-domain stories that English-speaking audiences know (custom-story manifests in `runs/`),
