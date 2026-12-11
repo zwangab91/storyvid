@@ -150,8 +150,9 @@ marked failed after saving everything: export locally with the command above.
   commit.
 - **Commits** are authored `Claude <noreply@anthropic.com>` and end with a `Co-Authored-By: Claude ...` trailer: the
   owner wants Claude listed as a contributor.
-- **Branches.** `main` is what the owner looks at; `generated-assets` holds older paid outputs (nothing writes to it any
-  more) and is never merged into `main`. Ask before merging or force-pushing anything to `main`.
+- **Branches.** `main` is what the owner looks at. Ask before merging or force-pushing anything to `main`. (The
+  `generated-assets` branch of paid outputs from before the bucket is unused; the owner decided on 2026-12-11 to
+  delete it.)
 - **Experiments vs films.** Runs that try a change to prompts, settings or code are
   experiments (`-f area=experiments`, with a note saying what changed); they start from the film's latest version and
   reuse its files. Parallel explorations (subagents in a `/goal` session) each get their own experiment id; to build on
@@ -234,7 +235,7 @@ marked failed after saving everything: export locally with the command above.
 
 - **Storage** (`docs/STORAGE.md`): in the private bucket `gen-lang-client-0687362599-paperwing` (project "Paperwing
   Animation Production") since 2026-12-06. Still to come: a Files view, "Run from this version", reuse of unchanged
-  steps, the Drive delivery copy, and the owner's decision on `generated-assets` (STORAGE.md, Status).
+  steps, the Drive delivery copy (STORAGE.md, Status). `generated-assets`: the owner decided on 2026-12-11 to delete it.
 - **Milestone 2: the site's own buttons make films, on Google Cloud** (the owner chose Cloud Run over Vercel Pro on
   2026-12-07; Vercel only serves the site's pages and API). Built 2026-12-09 (ARCHITECTURE.md, "Making films from the
   site"): Auto Produce and the .mp4 render start the Cloud Run job (`webapp/runs.py`, the job's `FILM` runs), the

@@ -149,9 +149,9 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 ## Migration (done 2026-12-06)
 
 The bucket went in before milestone 2 (scene-level fix buttons), so fixes write to it from the start. The four r3
-films (about 490 MB) were copied from `generated-assets` and checked file by file; nothing reads or writes the branch
-since. Freezing it read-only, deleting it, or making the repository private to hide what is already public are owner
-decisions: the last two cannot be fully undone.
+films (about 490 MB) were copied from `generated-assets` and checked file by file; nothing read or wrote the branch
+after that. On 2026-12-11 the owner decided to delete it, with what only it holds (the first two rounds of the four
+Paperwing films, the old puppet pipeline's outputs). It has been public, so clones made before the deletion keep it.
 
 ## Status (December 2026)
 
@@ -192,8 +192,8 @@ decisions: the last two cannot be fully undone.
 
 **Still to come:** Paperwing's paid buttons on the site, saving their outputs to the bucket under each film's budget;
 a Files view; "Run from this version"; the opt-in "reuse
-unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sign-in); what becomes of
-`generated-assets` (owner decision). Optional: keep MP4 only (halves film storage; YouTube needs only the MP4).
+unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sign-in). Optional: keep MP4 only (halves
+film storage; YouTube needs only the MP4).
 
 **Setting it up in a new project:** the owner runs `scripts/setup_storage.sh` once in Cloud Shell (a Claude Code
 session cannot sign in to Google Cloud) and passes on the `PAPERWING_STORE {...}` line it prints (bucket and project
