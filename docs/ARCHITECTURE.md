@@ -982,8 +982,7 @@ With neither password set (a local preview) it lets everything through. Plain Ty
 kept forever, `experiments/` for pipeline iterations, every save a version), saved automatically as each file is paid
 for. `paperwing/store.json` names the bucket (`gen-lang-client-0687362599-paperwing` in the "Paperwing Animation
 Production" project, us-east1; written from `scripts/setup_storage.sh`'s output on 2026-12-06). The
-`generated-assets` branch, where runs were saved before then, is no longer used; the owner decided on 2026-12-11 to
-delete it.
+`generated-assets` branch, where runs were saved before then, was deleted on 2026-12-11 (the owner's decision).
 
 - `paperwing/gcs.py`: the bucket through Cloud Storage's JSON API with `requests` only (so the Vercel function can use
   it), keyless credentials (a GitHub Actions or Vercel OIDC token, exchanged through Google's STS for a one-hour token
@@ -1129,8 +1128,7 @@ storyvid/
 ```
 
 `generated/` (git-ignored) is where `python -m paperwing make` puts a film when no `--out` is given. The
-`generated-assets` branch holds outputs made before the bucket (2026-12-06); nothing uses it, and the owner decided on
-2026-12-11 to delete it.
+`generated-assets` branch that held outputs made before the bucket (2026-12-06) was deleted on 2026-12-11.
 
 ---
 

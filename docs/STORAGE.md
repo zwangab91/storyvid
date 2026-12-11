@@ -150,8 +150,8 @@ generate in Standard, and much less once cold. They are a lab record and labelle
 
 The bucket went in before milestone 2 (scene-level fix buttons), so fixes write to it from the start. The four r3
 films (about 490 MB) were copied from `generated-assets` and checked file by file; nothing read or wrote the branch
-after that. On 2026-12-11 the owner decided to delete it, with what only it holds (the first two rounds of the four
-Paperwing films, the old puppet pipeline's outputs). It has been public, so clones made before the deletion keep it.
+after that. The owner deleted it on 2026-12-11, with what only it held (the first two rounds of the four Paperwing
+films, the old puppet pipeline's outputs). It had been public, so clones made before then still have it.
 
 ## Status (December 2026)
 
