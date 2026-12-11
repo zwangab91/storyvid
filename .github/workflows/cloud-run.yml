@@ -110,7 +110,7 @@ on:
         description: "What to make again for the whole film: voices, sheets, keyframes, clips, music, e.g. 'sheets keyframes' (with stages 'sheets keyframes': redraw the pictures, keep the clips; empty: nothing)"
         default: ""
       clips:
-        description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), 'heroic' (the action played big), 'native' (with a manifest's clip_model: that model's own kind of prompt), any of them together (empty: the manifest's, else Paperwing's)"
+        description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), 'heroic' (the action played big), 'native' (with a manifest's clip_model: that model's own kind of prompt), any of them together (empty: the manifest's, else Paperwing's). Experiments only: none was adopted, films use Paperwing's request"
         default: ""
       beats:
         description: "How many beats a new storyboard is asked for: story = as many as the story text needs (a beat per ~8 s of it read aloud), or 5-60 (empty: the manifest's, else Paperwing's 5 to 8)"

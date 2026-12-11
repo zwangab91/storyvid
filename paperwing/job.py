@@ -13,7 +13,8 @@ The Cloud Run job `paperwing-run` runs this with its inputs in the environment (
     PAPERWING_REMAKE  what to make again for the whole film, e.g. "sheets keyframes" (empty: nothing;
                       paperwing/manifest.py)
     PAPERWING_CLIPS   how the clips are asked for: "no-sheets", "settle", "heroic", "native" (with a "clip_model"), any
-                      together (empty: the manifest's "clips", else Paperwing's request; paperwing/manifest.py)
+                      together (empty: the manifest's "clips", else Paperwing's request; paperwing/manifest.py). For
+                      experiments only: none was adopted, and films use Paperwing's request (CLAUDE.md, Next)
     PAPERWING_REVIEW  "on": review the film when the run ends; "free": only the free checks; "only": review the film
                       as it is, nothing else; "again" / "pairs": ask the clip judge again / judge each clip beside
                       the "compare_with" version's, on the film as it is (empty: the manifest's "review";

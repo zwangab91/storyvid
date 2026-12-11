@@ -30,13 +30,13 @@ same inputs again carries on from it.
 `experiments/<id>[@N]`, `new`, `new:films/<id>[@N]` or `new:experiments/<id>`), `NOTE`, `PAPERWING_STAGES`,
 `PAPERWING_RETAKE` (beats whose clips to make again, e.g. `8`), `PAPERWING_REMAKE` (what to make again for the whole
 film, e.g. `sheets keyframes`), `PAPERWING_CLIPS` (how the clips are asked for: `no-sheets`, `settle`, `heroic`,
-`native`; docs/ARCHITECTURE.md, Deviations), `PAPERWING_REVIEW`, `PAPERWING_BEATS` (how many beats a new storyboard is
-asked for: `story`, as many as the story text needs, or 5–60; Deviations), `DRY_RUN`, `NEW`. A run the site starts names
-the film instead of a manifest: `FILM`, `BUDGET_USD` (what this run may spend), `MODE` (`smart-complete` or
-`fresh-rebuild`), `PAPERWING_PARALLEL`, `PAPERWING_BEATS` (the dialog's Film length), `MINUTES` (default 150) or
-`EXPORT_ONLY=true` (render the film, no paid call); the job writes its manifest after loading the film. The image, the
-service account and `GEMINI_API_KEY` (from Secret Manager) are the job's own; a run cannot change them, and the image's
-entrypoint is fixed.
+`native`; for experiments only, none adopted; docs/ARCHITECTURE.md, Deviations), `PAPERWING_REVIEW`, `PAPERWING_BEATS`
+(how many beats a new storyboard is asked for: `story`, as many as the story text needs, or 5–60; Deviations),
+`DRY_RUN`, `NEW`. A run the site starts names the film instead of a manifest: `FILM`, `BUDGET_USD` (what this run may
+spend), `MODE` (`smart-complete` or `fresh-rebuild`), `PAPERWING_PARALLEL`, `PAPERWING_BEATS` (the dialog's Film
+length), `MINUTES` (default 150) or `EXPORT_ONLY=true` (render the film, no paid call); the job writes its manifest
+after loading the film. The image, the service account and `GEMINI_API_KEY` (from Secret Manager) are the job's own; a
+run cannot change them, and the image's entrypoint is fixed.
 
 ## Starting and following runs
 
