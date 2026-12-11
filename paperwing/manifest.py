@@ -25,6 +25,10 @@ Cloud Run uses (paperwing/job.py).
                                                       # meets the next (true: the narrator's own median pause between
                                                       # beats; or seconds, 0.3-2); saved with the film as its
                                                       # "seamPause"; false takes it off (absent: as the film has it)
+      "voice_takes": {"32": 5},                       # optional, a "film" run: record beat 32's line again 5 times
+                                                      # (Paperwing's Generate Voice request each), keeping every take
+      "use_voice_take": {"32": 3},                    # optional: put take 3 of beat 32 into the film, inside its
+                                                      # One-Take chapter (voicetakes.py; free)
       "dub": ["en"],                                  # optional: after the main stages, record each listed audio
                                                       # locale's One-Take narration over the same picture and export
                                                       # it as master_<locale>.webm/.mp4; an entry may also be
@@ -179,17 +183,20 @@ import tempfile
 import time
 
 from .estimate import CLIP_SEC, CLIP_USD_PER_SEC, CUE_USD, DUB_CHAPTER_USD, IMAGE_USD, REVIEW_CLIP_USD, \
-    STORYBOARD_USD, VOICE_SESSION_USD, _dub_recorded, estimate, needs_storyboard, new_beats  # noqa: F401 (named here too)
+    STORYBOARD_USD, VOICE_SESSION_USD, VOICE_TAKE_USD, _dub_recorded, estimate, needs_storyboard, new_beats  # noqa: F401 (named here too)
 from .genai import Client, Ledger, StopRun
 from .locales import LOCALES, get_project_audio_locale, is_locale_recorded
 from .pipeline import PAPERWING, PAPERWING_VERSIONS
 from . import pipeline as P
-from .studio import MODES, STAGES, Studio, custom_project, now_ms, pilot_project, run as run_studio
+from .moods import normalize_pronunciation_guide
+from .studio import MODES, STAGES, Studio, custom_project, is_scene_voice_fresh, now_ms, pilot_project, \
+    run as run_studio
 from . import archive as A
 from .choices import CLIP_WORDS, MAX_TAKES, Choices, ManifestError, clip_model_from, clip_words, \
     clips_from, clips_text, image_model_from, takes_from  # noqa: F401 (the manifest's model settings: choices.py)
 from . import review as R
 from .cinema import SEAM_PAUSE_RANGE, resolve_seam_pause
+from . import voicetakes as V
 
 
 REVIEW_MODES = ("off", "on", "free", "only")
@@ -451,6 +458,12 @@ def load(path: str) -> dict:
         raise ManifestError('"peak_limit" must be a number of dBFS from -6 to -0.5 (e.g. -2)')
     if "seam_pause" in m:
         seam_pause_from(m)
+    try:
+        m["_voice_takes"], m["_use_voice_take"] = V.parse(m)
+    except V.VoiceTakeError as e:
+        raise ManifestError(str(e)) from None
+    if (m["_voice_takes"] or m["_use_voice_take"]) and not m.get("film"):
+        raise ManifestError('"voice_takes" and "use_voice_take" are for a "film" manifest: the film must have its lines')
     if m.get("mode", "smart-complete") not in MODES:
         raise ManifestError(f'"mode" must be one of {list(MODES)}')
     parallel_from(m, env={})  # the manifest's own "parallel", checked even when the environment overrides it
@@ -658,8 +671,25 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             raise ManifestError(f"PAPERWING_REMAKE: {out_dir} has no film yet, so there is nothing to make again")
         check_remake(remake, mode, stages)
         A.drop_assets(project, remake)  # in memory here: the estimate counts what is made again
+    vtakes, vpicks = m.get("_voice_takes") or {}, m.get("_use_voice_take") or {}
+    if vtakes or vpicks:
+        both = sorted((set(vtakes) | set(vpicks)) & {int(b) for b in (m.get("_lines") or {})})
+        if both:
+            raise ManifestError(f"beat {', '.join(map(str, both))}: give a new line (\"lines\") or voice takes, not "
+                                "both in one run (the line first, then its takes)")
+        try:
+            V.check(project, vtakes, vpicks, is_scene_voice_fresh)
+        except V.VoiceTakeError as e:
+            raise ManifestError(str(e)) from None
+        for b in set(vtakes) | set(vpicks):  # in memory: those beats' lines will be up to date, as the run leaves them
+            sc = project["scenes"][b - 1]
+            sc["recordedNarrationText"] = sc["narrationText"]
+            sc["recordedPronunciationGuide"] = normalize_pronunciation_guide(project.get("pronunciationGuide"),
+                                                                             sc.get("pronunciationNotes"))
     est = estimate(project, mode, m["_dub"], stages, version, beats=beats, **choices.prices())
     choices.add_takes(est, project)
+    if vtakes:
+        est["usd"] = round(est["usd"] + V.usd(vtakes, VOICE_TAKE_USD), 2)
     review_usd = 0.0
     if checking == "on":  # every beat will have a clip to watch when the run ends
         review_usd = R.planned_usd(est["beats"])
@@ -681,6 +711,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; stages: {' '.join(stages)} only" if stages else "")
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
         + (f"; making the film's {' and '.join(remake)} again" if remake else "")
+        + (f"; {', '.join(f'{n} voice takes of beat {b}' for b, n in sorted(vtakes.items()))} "
+           f"(~${V.usd(vtakes, VOICE_TAKE_USD):.2f})" if vtakes else "")
+        + (f"; putting in {', '.join(f'take {k} of beat {b}' for b, k in sorted(vpicks.items()))}" if vpicks else "")
         + choices.describe(est)
         + ((f"; the Director asked for {beats_text(beats)}" if est["storyboard"] else
             f"; beats: {beats_text(beats)} is for a new storyboard, and this run keeps the film's") if beats else "")
@@ -722,6 +755,11 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         log(f"[paperwing] story text from {m['story']} ({len(m['_story'])} characters)")
         studio.p["sourceText"] = m["_story"]  # as pasted into Paperwing's Source Story Manuscript
         studio.save()
+    if vtakes or vpicks:  # before Auto Produce, which would otherwise record every line again for a stale one
+        try:
+            V.apply(studio, vtakes, vpicks, is_scene_voice_fresh, log)
+        except V.VoiceTakeError as e:
+            raise ManifestError(str(e)) from None
     if "seam_pause" in m:
         with studio.lock:
             if apply_seam_pause(studio.p, m, log):

@@ -1,0 +1,12 @@
+{
+ "kind": "paperwing",
+ "film": true,
+ "budget_usd": 179.0,
+ "minutes": 40,
+ "export": false,
+ "review": false,
+ "peak_limit": -2,
+ "seam_pause": true,
+ "pronunciation": "夸父 = 夸富; 邓林 = 瞪林; 禺谷 (Yú Gǔ); 后土 (Hòu Tǔ); 树荫 = 树阴",
+ "voice_takes": {"32": 8, "36": 8, "39": 8}
+}

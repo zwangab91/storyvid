@@ -20,6 +20,7 @@ IMAGE_USD = 0.045
 CUE_USD = 0.04
 STORYBOARD_USD = 0.6
 VOICE_SESSION_USD = 0.12
+VOICE_TAKE_USD = 0.02  # one line recorded alone (Paperwing's Generate Voice): a TTS request, ~$0.003-0.01, with room
 
 
 # The automatic review (paperwing/review.py), estimated the same way (its ledger records the real price)

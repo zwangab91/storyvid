@@ -184,6 +184,13 @@ marked failed after saving everything: export locally with the command above.
 - Gemini's TTS reads 夸父 as kuā fù or the literary kuā fǔ, a draw (AI Studio's archive has no pronunciation guide
   either). A manifest's `"pronunciation"` sets Paperwing's Pronunciation Guide; a re-run then records the narration
   again and keeps the clips. Check a Chinese film's names by ear (or by pitch) before calling it done.
+  The guide does not settle it: the voice is a draw per recording (Kuafu v12 read 夸父 as kuā fú in one beat of nine,
+  邓林 as dēng lín, 树荫 as shù yìn), and the Gemini narration judge passes wrong tones. On a finished film, don't
+  change the guide alone (the whole narration is recorded again, every beat's length with it): give the misread
+  beats `"voice_takes": {"32": 6}` (six takes of that line, ~$0.02 each), pick by pitch
+  (`.claude/skills/paperwing-long-film/scripts/pitch.py <dir> 32 --takes`: tone 1 level, 2 rising, 3 dipping, 4
+  falling) and run again with `"use_voice_take": {"32": 4}` instead (free): the take goes into its One-Take chapter
+  in place of the line (ARCHITECTURE.md, Deviations).
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it

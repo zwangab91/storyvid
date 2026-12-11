@@ -730,3 +730,110 @@ def test_beats_are_checked_and_priced_and_only_change_a_new_storyboard(tmp_path,
     M.run(manifest(tmp_path, pilot="pilot-kuafu", beats="story"), out, log=lines.append)
     assert not director_calls(gem.calls)
     assert any("is for a new storyboard, and this run keeps the film's" in x for x in lines)
+
+
+# --------------------------------------------------------------------------- voice takes (voicetakes.py)
+
+def _tts_calls(gem):
+    return [c for c in gem.calls if "tts" in c[0]]
+
+
+def test_voice_takes_record_one_line_again_and_put_the_chosen_take_into_its_chapter(tmp_path, gem):
+    """"voice_takes" records a beat's line alone (Paperwing's Generate Voice request) and keeps every take; the film
+    keeps its line until "use_voice_take" puts one in (free), into the beat's place in its One-Take chapter: the
+    beats after it in the chapter move by the difference, the other chapters and every clip stay as they were."""
+    import wave
+    from paperwing.studio import is_scene_voice_fresh
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    p0 = project(out)
+    sc = p0["scenes"]
+    k = next(i for i in range(1, len(sc) - 1) if sc[i].get("oneTakeTrackId")
+             and sc[i + 1].get("oneTakeTrackId") == sc[i]["oneTakeTrackId"]) + 1  # a beat inside a chapter
+    tid = sc[k - 1]["oneTakeTrackId"]
+    n = len(_tts_calls(gem))
+    est = M.run(manifest(tmp_path, "pw_takes", film=True, voice_takes={str(k): 3}), out, dry_run=True, log=quiet)
+    assert est["estimated_usd"] == round(3 * M.VOICE_TAKE_USD, 2)  # nothing else is missing
+    M.run(manifest(tmp_path, "pw_takes", film=True, voice_takes={str(k): 3}), out, log=quiet)
+    tts = _tts_calls(gem)[n:]
+    assert len(tts) == 3 and all(c[2]["contents"][0]["parts"][0]["text"].strip() for c in tts)
+    p1 = project(out)
+    s1 = p1["scenes"][k - 1]
+    assert [t["take"] for t in s1["voiceTakes"]] == [1, 2, 3]
+    assert all(os.path.isfile(os.path.join(out, t["audio"])) for t in s1["voiceTakes"])
+    # the line was up to date, so the film keeps it until a take is chosen
+    assert {x: s1[x] for x in ("narrationAudio", "oneTakeEndSec")} == {x: sc[k - 1][x] for x in ("narrationAudio",
+                                                                                                 "oneTakeEndSec")}
+    assert p1["masterNarrationTracks"] == p0["masterNarrationTracks"]
+    calls = len(gem.calls)
+    M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 2}), out, log=quiet)
+    assert len(gem.calls) == calls  # free
+    p2 = project(out)
+    s2 = p2["scenes"][k - 1]
+    assert s2["voiceTake"] == 2 and p2["masterNarrationTracks"][tid] != p0["masterNarrationTracks"][tid]
+    assert all(is_scene_voice_fresh(p2, s) for s in p2["scenes"] if s["narrationText"].strip())
+    assert all(a.get("videoClipUrl") == b.get("videoClipUrl") for a, b in zip(p2["scenes"], sc))
+
+    def frames(rel):
+        with wave.open(os.path.join(out, rel)) as w:
+            return w.getframerate(), w.getnframes()
+    sr, before = frames(p0["masterNarrationTracks"][tid])
+    _, after = frames(p2["masterNarrationTracks"][tid])
+    delta = (after - before) / sr
+    assert s2["oneTakeStartSec"] == sc[k - 1]["oneTakeStartSec"]
+    assert abs(s2["oneTakeEndSec"] - (sc[k - 1]["oneTakeEndSec"] + delta)) < 0.002
+    for a, b in zip(p2["scenes"][k:], sc[k:]):
+        if b.get("oneTakeTrackId") == tid:
+            assert abs(a["oneTakeStartSec"] - (b["oneTakeStartSec"] + delta)) < 0.002
+        else:
+            assert (a.get("oneTakeStartSec"), a.get("oneTakeEndSec")) == (b.get("oneTakeStartSec"),
+                                                                          b.get("oneTakeEndSec"))
+    for a, b in zip(p2["scenes"][:k - 1], sc[:k - 1]):
+        assert (a.get("oneTakeStartSec"), a.get("oneTakeEndSec")) == (b.get("oneTakeStartSec"), b.get("oneTakeEndSec"))
+    # take 2 again: the same film (the chapter as it now is, with that take in it again)
+    M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 2}), out, log=quiet)
+    assert abs(project(out)["scenes"][k - 1]["oneTakeEndSec"] - s2["oneTakeEndSec"]) < 0.002
+
+
+def test_voice_takes_for_a_line_the_new_guide_changes(tmp_path, gem):
+    """A guide entry that changes one beat's line makes that beat stale: with voice takes for it, its first new take
+    goes in (Auto Produce then has nothing to record); without, the run refuses rather than let Auto Produce record
+    the whole narration again."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    sc = project(out)["scenes"]
+    others = "".join(s["narrationText"] for s in sc[1:])
+    text = sc[0]["narrationText"]
+    term = next(text[i:i + 2] for i in range(len(text) - 1)
+                if all("一" <= c <= "鿿" for c in text[i:i + 2]) and text[i:i + 2] not in others)
+    guide = ((project(out).get("pronunciationGuide") or "") + f"; {term} = {term[::-1]}").strip("; ")
+    with pytest.raises(M.ManifestError, match="out of date"):
+        M.run(manifest(tmp_path, "pw_g", film=True, pronunciation=guide, voice_takes={"2": 1}), out, log=quiet)
+    n = len(_tts_calls(gem))
+    M.run(manifest(tmp_path, "pw_g", film=True, pronunciation=guide, voice_takes={"1": 2}), out, log=quiet)
+    tts = _tts_calls(gem)[n:]  # the two takes and no One-Take chapter
+    assert len(tts) == 2 and all(term[::-1] in c[2]["contents"][0]["parts"][0]["text"] for c in tts)
+    p = project(out)
+    assert p["scenes"][0]["voiceTake"] == 1 and p["pronunciationGuide"] == guide
+
+
+def test_voice_takes_are_checked(tmp_path, gem):
+    out = str(tmp_path / "out")
+    for bad in ({"32": 0}, {"x": 2}, {"3": 9}, [3], {"3": True}):
+        with pytest.raises(M.ManifestError, match="voice_takes"):
+            M.load(manifest(tmp_path, "pw_bad", film=True, voice_takes=bad))
+    with pytest.raises(M.ManifestError, match="use_voice_take"):
+        M.load(manifest(tmp_path, "pw_bad", film=True, use_voice_take={"3": -1}))
+    with pytest.raises(M.ManifestError, match="film"):
+        M.load(manifest(tmp_path, "pw_bad", pilot="pilot-kuafu", voice_takes={"3": 2}))
+    with pytest.raises(M.ManifestError, match="there is none"):
+        M.run(manifest(tmp_path, "pw_new", film=True, voice_takes={"1": 1}), out, log=quiet)
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    n = len(project(out)["scenes"])
+    with pytest.raises(M.ManifestError, match=f"beats 1 to {n}"):
+        M.run(manifest(tmp_path, "pw_b", film=True, voice_takes={str(n + 1): 1}), out, log=quiet)
+    with pytest.raises(M.ManifestError, match="no take 2"):
+        M.run(manifest(tmp_path, "pw_b", film=True, use_voice_take={"1": 2}), out, log=quiet)
+    line = project(out)["scenes"][0]["narrationText"] + "。"
+    with pytest.raises(M.ManifestError, match="not both"):
+        M.run(manifest(tmp_path, "pw_b", film=True, lines={"1": [line, "x"]}, voice_takes={"1": 1}), out, log=quiet)

@@ -375,6 +375,24 @@ the requests and an upstream change ports line by line.
   the same timings, so the review's beat times match the render. The site's Screening Room plays the project in the
   browser with Paperwing's own engine, so its live preview keeps Paperwing's timing; the rendered films (the Library's
   player, the downloads) have the pauses.
+- `"voice_takes"` and `"use_voice_take"` (a `"film"` manifest's; off by default; `voicetakes.py`): record one beat's
+  line again, several times, and put the chosen take into the film. Paperwing's fix for one misread line is the
+  beat's Generate Voice (a pickup: `generate_scene_narration`, one TTS request); a change to the Pronunciation Guide
+  instead makes Auto Produce record the whole One-Take narration again, every beat, which in a long film re-rolls
+  every name and every beat's length (and the clips were cut to them). The voice is a draw: Kuafu v12 read 夸父
+  right in eight beats and as kuā fú in beat 32 with the same guide, and the Gemini narration judge passed all of
+  its misread tones, so the takes are chosen by ear or by pitch (the long-film skill's `scripts/pitch.py`).
+  `"voice_takes": {"32": 6}` makes six takes, each Paperwing's Generate Voice request with the film's guide, kept in
+  the scene's `"voiceTakes"` (`media/voice-<id>-take<k>`); `"use_voice_take": {"32": 3}` puts take 3 in (free). A
+  beat that plays a slice of a One-Take chapter keeps its place in the chapter: the take's speech, trimmed as
+  Paperwing's slicer trims (0.08 s before the first loud sample, 0.14 s after the last), replaces the line's speech in
+  a new copy of the chapter's master track, matched to the line's loudness (gain 0.5-2, 10 ms fades); the narrator's
+  pauses on both sides stay as recorded, the beat's slice ends that much later or earlier, and the later beats of the
+  chapter move by the same amount (the dissolves follow; a beat whose clip is shorter than its new slice holds its
+  last frame). A beat without a slice takes the take as its narration, as Paperwing's button leaves it. The run
+  checks first that no other beat's line is out of date (Auto Produce would then record everything again), and a
+  listed beat whose line the manifest's new guide changed gets its first new take until one is chosen. On Kuafu's
+  film, putting a beat's own slice back changed nothing but the 10 ms fades (largest sample difference 94/32768).
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages: the pictures first (`storyboard voices sheets keyframes music`), say, and the clips (`videos`) once they

@@ -212,7 +212,11 @@ on 4–6.
      copy, odd anatomy): one new take, no prompt change. **One blind round at most**, right after the clips.
    - the same fault twice, or anything about direction, props, travel or groups: a `motion` and/or `visual` override.
    - narration too short, wrong or contradicting another beat: `lines`.
-   - names misread: `pronunciation` with "A = B".
+   - names misread: before the film is finished, `pronunciation` with "A = B" (the whole narration is recorded
+     again). On a finished film, or when the guide is right and one beat still misreads (the voice is a draw per
+     recording), `"voice_takes": {"32": 6}` for those beats, then pick each take by pitch with
+     `python3 $S/pitch.py /tmp/<name>/cur 32 --takes` and run again with `"use_voice_take": {"32": 4}` (free). The
+     Gemini judge does not hear tones; a native listener or the pitch plot does.
    - a minor note a viewer won't see: leave it.
    About 10–15 beats a round keeps the before and after readable and the cost per round near $5–10.
 6. **Edit the fix manifest** and raise `budget_usd` by the round's cap. Commit with a message saying what each
