@@ -214,8 +214,8 @@ on 4–6.
    - narration too short, wrong or contradicting another beat: `lines`.
    - names misread: before the film is finished, `pronunciation` with "A = B" (the whole narration is recorded
      again). On a finished film, or when the guide is right and one beat still misreads (the voice is a draw per
-     recording), `"voice_takes": {"32": 6}` for those beats, then pick each take by pitch with
-     `python3 $S/pitch.py /tmp/<name>/cur 32 --takes` and run again with `"use_voice_take": {"32": 4}` (free). The
+     recording), follow the `paperwing-voice-fix` skill (`/paperwing-voice-fix`): takes of only those lines
+     (`"voice_takes"`, ~$0.02 each), chosen by pitch, spliced into their chapters (`"use_voice_take"`, free). The
      Gemini judge does not hear tones; a native listener or the pitch plot does.
    - a minor note a viewer won't see: leave it.
    About 10–15 beats a round keeps the before and after readable and the cost per round near $5–10.
@@ -263,7 +263,9 @@ The film judge's `continuity` and `transition` issues are about joins, and they 
    keyframe, line or direction you changed: an older take belongs to the old picture. Put back only picks you have
    looked at (`task=take`). Kuafu's final film used takes from 15 versions.
 2. **Final render and review**: dispatch the fix manifest with no `retake` (about $0.18 with the review). Pull it,
-   triage it, look at the grid, and check the names by ear or by the narration judge's readings.
+   triage it, look at the grid, and check the names: the narration judge's readings, then by pitch
+   (`.claude/skills/paperwing-voice-fix/scripts/pitch.py`) or the owner's ear, since the judge passes wrong tones.
+   Fix a misread with the `paperwing-voice-fix` skill.
 3. **Verdict**, recorded as yours:
    `python3 $S/dispatch.py task=mark experiment=<name>-long verdict=pass marked_by=claude note="v<N>: <length>, film judge <scores>, <loudness/peak>, minor notes left: ...; spend $<total> ($<new> since <start>)"`
 4. **Report to the owner**: the length, the scores, what is left, and the actual cost from `spend.json` (the total
@@ -302,6 +304,7 @@ python3 -I $S/triage.py <dir> [--before <dir>]      # a round's plan
 python3 -I $S/contact.py <dir> <png> <beats|all>    # keyframe + 4 frames per beat
 python3 -I $S/film_grid.py <dir> <png>              # one frame per beat
 python3 -I $S/gaps.py <dir> [--seam-pause natural]  # the pause between two lines at every cut
+# a misread name or tone in the narration: the paperwing-voice-fix skill (/paperwing-voice-fix)
 python3 -I $S/besttakes.py <rec>/<N>... [--since b,b:V] [--why]   # best take per beat across versions
 python -m paperwing review <dir> --free | --strips <out>          # free checks / close-ups of findings
 ```

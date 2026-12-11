@@ -8,7 +8,7 @@ beat's slice of its One-Take chapter), then, with --takes, every take in the bea
 one loudness bump, one character. Tone 1 is high and level, tone 2 rises, tone 3 dips low (often just low and
 creaky), tone 4 falls from high. --near shades where the given characters roughly are (by their place in the line).
 The panel titles give each take's speech length and its difference from the film's line: the slice grows by that
-much when the take goes in, so prefer a take that fits the beat's clip (`python -m paperwing status` lists clips).
+much when the take goes in, so prefer a take that fits the beat's clip (pick.py prints the clip's and the slice's lengths).
 Needs `pip install praat-parselmouth matplotlib`.
 """
 from __future__ import annotations

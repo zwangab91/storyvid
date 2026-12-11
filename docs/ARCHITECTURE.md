@@ -381,7 +381,7 @@ the requests and an upstream change ports line by line.
   instead makes Auto Produce record the whole One-Take narration again, every beat, which in a long film re-rolls
   every name and every beat's length (and the clips were cut to them). The voice is a draw: Kuafu v12 read 夸父
   right in eight beats and as kuā fú in beat 32 with the same guide, and the Gemini narration judge passed all of
-  its misread tones, so the takes are chosen by ear or by pitch (the long-film skill's `scripts/pitch.py`).
+  its misread tones, so the takes are chosen by ear or by pitch (the `paperwing-voice-fix` skill and its scripts).
   `"voice_takes": {"32": 6}` makes six takes, each Paperwing's Generate Voice request with the film's guide, kept in
   the scene's `"voiceTakes"` (`media/voice-<id>-take<k>`); `"use_voice_take": {"32": 3}` puts take 3 in (free). A
   beat that plays a slice of a One-Take chapter keeps its place in the chapter: the take's speech, trimmed as

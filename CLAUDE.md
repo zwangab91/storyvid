@@ -18,6 +18,11 @@ classic studio page and the `/studio/` app.)
 before clips, review-driven rounds of direction, cut fixes, the verdict. Its `references/directing.md` is the
 catalogue of what Omni does badly and the wording that fixes it; add to it when a fix works on a new story.
 
+**Misread words in a film's narration** (a name, a Mandarin tone, an English word): follow the project skill
+`.claude/skills/paperwing-voice-fix/` (`/paperwing-voice-fix`), the process that fixed Kuafu's 夸父, 邓林 and 树荫
+(pw_kuafu_r3 v13): takes of only those lines, chosen by pitch or by the owner's ear, spliced into their One-Take
+chapters, checked in the rendered film, a before/after clip for the owner.
+
 ## Commands
 
 ```bash
@@ -187,10 +192,10 @@ marked failed after saving everything: export locally with the command above.
   The guide does not settle it: the voice is a draw per recording (Kuafu v12 read 夸父 as kuā fú in one beat of nine,
   邓林 as dēng lín, 树荫 as shù yìn), and the Gemini narration judge passes wrong tones. On a finished film, don't
   change the guide alone (the whole narration is recorded again, every beat's length with it): give the misread
-  beats `"voice_takes": {"32": 6}` (six takes of that line, ~$0.02 each), pick by pitch
-  (`.claude/skills/paperwing-long-film/scripts/pitch.py <dir> 32 --takes`: tone 1 level, 2 rising, 3 dipping, 4
-  falling) and run again with `"use_voice_take": {"32": 4}` instead (free): the take goes into its One-Take chapter
-  in place of the line (ARCHITECTURE.md, Deviations).
+  beats `"voice_takes": {"32": 6}` (six takes of that line, ~$0.02 each), pick by pitch (the
+  `paperwing-voice-fix` skill's `scripts/pick.py`: tone 1 level, 2 rising, 3 dipping, 4 falling) and run again with
+  `"use_voice_take": {"32": 4}` instead (free): the take goes into its One-Take chapter in place of the line
+  (ARCHITECTURE.md, Deviations).
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it
