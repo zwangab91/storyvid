@@ -192,7 +192,8 @@ marked failed after saving everything: export locally with the command above.
   place, which hand holds a prop) the owner tolerates, and misses what the owner remakes for: props appearing or
   jumping, identical cloned people, a figure of speech drawn literally, a shot out of style. Treat its findings as a
   list to look at, not a gate. To choose between two takes of a beat, the pair judge (`review=pairs`, both orders)
-  matched the owner on 22 of 30.
+  matched the owner on 22 of 30. The judges are `paperwing/review.py`; a change to a judge's questions is measured
+  on that calibration's labels (held-out beats, or a second film the owner labels) before a run relies on it.
 - Omni sometimes ignores the keyframe as frame 0 and drifts off-model late in long multi-character clips. Inspect
   every clip (keyframe vs frames at 0/35/65/97 %; `python -m paperwing review <dir> --free` flags sheet frames, cuts
   and wrong openings first) before calling a film done; retake one that drifted (`retake`).

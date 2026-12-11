@@ -28,6 +28,12 @@ opening), with a score for how faithfully the clip performs the beat's direction
 language); and the whole film at 1 frame a second with its sound (identity across beats, coherence, style,
 engagement, aesthetics, music, narration, picture matching the words). A beat needs a retake when a major finding
 falls in the part of the clip the film shows.
+
+How far to trust the judges: measured against the owner's own calls on 76 Kuafu clips in December 2026
+(docs/calibration/kuafu-judges-2026-12/: the owner's answers, the judges' answers, the findings report and how to
+rebuild them). Of the clips the clip judge would remake, about one in five are ones the owner would; the pair judge
+(`compare`, both orders) matched the owner on 22 of 30. A change to a judge's questions is measured there, on labels it
+was not written from, before a run relies on it (that README, "Recommendations").
 """
 from __future__ import annotations
 
@@ -63,7 +69,8 @@ FLASH_MAX_SEC = 0.5  # a jump that comes back to the picture before it within th
 STILL_LEVEL, STILL_SMOOTH_SEC, STILL_MINOR_SEC = 5.0, 0.5, 1.0
 # the clip judge's questions: a saved judgment asked with other questions is not reused (`reusable`). 2 (Dec 10 2026):
 # the clip scored for following its beat's direction (`direction`, which replaced the acting score), with the beat's
-# narration, so still is right where the direction asks for stillness and a big moment must be played big
+# narration, so still is right where the direction asks for stillness and a big moment must be played big. Measured
+# against the owner in docs/calibration/kuafu-judges-2026-12/ (Dec 11 2026); a 3 is measured there before it is used
 CLIP_JUDGE = 2
 OPENING_MIN = 0.8  # correlation of the first frame's grey picture with the keyframe's below which it did not open on it
 # (measured: 0.92-1.00 for clips that open on their keyframe, colour shifts included; 0.51 for one that opens on a bust)
