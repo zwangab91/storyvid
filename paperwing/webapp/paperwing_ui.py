@@ -34,7 +34,7 @@ from .. import store as S
 from ..gcs import PreconditionFailed, StoreError, _epoch
 from ..studio import pilot_projects
 from .bucket import BucketFolder, key_of
-from .model import PILOT_PREFIX, media_refs, newest_runs, summary, with_media_urls
+from .model import PILOT_PREFIX, locale_bundles, media_refs, newest_runs, summary, with_media_urls
 
 ADDED = ("storyvidFolder", "storyvidStorage")  # what this site adds to a project; never saved
 GCS_HOST = "storage.googleapis.com"
@@ -71,6 +71,13 @@ def map_media(p: dict, fn) -> dict:
             one(s, k)
     for cue in (p.get("musicCues") or {}).values():
         one(cue, "audio")
+    for b in locale_bundles(p):
+        tracks = b.get("masterNarrationTracks")
+        if isinstance(tracks, dict):
+            for k in list(tracks):
+                one(tracks, k)
+        for s in (b.get("scenes") or {}).values():
+            one(s, "narrationAudio")
     return p
 
 

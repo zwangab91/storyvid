@@ -21,8 +21,15 @@ def pilot_asset(rel: str) -> str | None:
     return p if os.path.isfile(p) else None
 
 
+def locale_bundles(p: dict) -> list[dict]:
+    """Each language's own copy of its narration (audioLocales): the voices and masters of a language the film is not
+    set to right now (a dub) are only there, and Paperwing's language switcher plays them from there."""
+    return [b for b in (p.get("audioLocales") or {}).values() if isinstance(b, dict)]
+
+
 def media_refs(p: dict) -> list[str]:
-    """Every media reference in a project (sheets, cover, voices, masters, keyframes, clips, cues)."""
+    """Every media reference in a project (sheets, cover, voices, masters, keyframes, clips, cues), the voices and
+    masters of every language included."""
     refs = [p.get("referenceSheetImage"), p.get("coverImage"), p.get("musicAudio")]
     refs += list((p.get("masterNarrationTracks") or {}).values())
     for c in p.get("characters") or []:
@@ -31,6 +38,9 @@ def media_refs(p: dict) -> list[str]:
         refs += [s.get("narrationAudio"), s.get("keyframeImage"), s.get("videoClipUrl")]
     for cue in (p.get("musicCues") or {}).values():
         refs.append((cue or {}).get("audio"))
+    for b in locale_bundles(p):
+        refs += list((b.get("masterNarrationTracks") or {}).values())
+        refs += [(s or {}).get("narrationAudio") for s in (b.get("scenes") or {}).values()]
     out = []
     for r in refs:
         if isinstance(r, str) and r and not r.startswith("data:") and r not in out:

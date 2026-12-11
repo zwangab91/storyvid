@@ -269,6 +269,40 @@ def test_versions_show_branches_experiments_from_experiments_and_promotions(stud
     assert top[0]["basedOn"] == "2" and top[1]["restoredFrom"] == "1"
 
 
+def test_a_dub_language_the_film_is_not_set_to_plays_from_signed_links_and_saves_back_to_references(studio, bucket):
+    """Kuafu v14: the film is set to Chinese and its English dub lives only in audioLocales.en. Switching to English
+    in the Screening Room plays those voices and masters, so they need links like the active language's."""
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    st = bucket["st"]
+    rec = st.record("films", KEY)
+    p = json.loads(rec["records"]["project.json"])
+    voice = p["scenes"][0]["narrationAudio"]
+    files = dict(rec["files"])
+    for rel in ("media/voice-1-en.wav", "media/master-ch1-en.wav"):  # the dub's own files (each name its own object)
+        files[rel] = {**files[voice], "object": files[voice]["object"].replace(".wav", "-" + rel[6:-4] + ".wav")}
+    first = p["scenes"][0]["id"]
+    p["activeAudioLocale"] = p.get("language") or "zh"
+    p["audioLocales"] = {"en": {"language": "en", "masterNarrationTracks": {"onetake-ch1": "media/master-ch1-en.wav"},
+                                "scenes": {first: {"narrationText": "Long ago.", "narrationAudio": "media/voice-1-en.wav"}}}}
+    new = {"records": {**rec["records"], "project.json": json.dumps(p)}, "files": files, "renders": rec["renders"]}
+    st.save("films", KEY, new, rec["version"], by="t", what="dubbed")
+    film = next(x for x in stories(js) if x["storyvidStorage"]["key"] == KEY)
+    en = film["audioLocales"]["en"]
+    assert en["scenes"][first]["narrationAudio"].startswith("https://storage.googleapis.com/")
+    assert en["masterNarrationTracks"]["onetake-ch1"].startswith("https://storage.googleapis.com/")
+    film["sourceText"] = "Changed."
+    code, r = js("POST", "/api/ui/save", {"key": KEY, "base": 2, "draftGen": film["storyvidStorage"]["draftGen"],
+                                          "project": film})
+    assert code == 200, r
+    code, c = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": r["draftGen"]})
+    assert code == 200, c
+    saved = json.loads(st.record("films", KEY)["records"]["project.json"])["audioLocales"]["en"]
+    assert saved["scenes"][first]["narrationAudio"] == "media/voice-1-en.wav"
+    assert saved["masterNarrationTracks"] == {"onetake-ch1": "media/master-ch1-en.wav"}
+
+
 def test_links_anywhere_in_the_project_go_back_to_references_and_a_stray_signed_link_is_refused(studio, bucket):
     s = studio()
     js = s["json"]

@@ -754,11 +754,14 @@ them.
     say what the bucket does; the Screening Room's "Stage Film for Drive" is "Render Film" (in the browser, for
     download only; `.webm` by default and `.mp4` off, with why: Paperwing's `.mp4` hands the recording to its own
     server to convert, `/api/export/mp4/*`, which this site does not have), and under its header `overrides/PipelineFilm.tsx` offers the film the pipeline rendered (kept
-    with the version; MP4 first, with its size); `index.css` gains `@source` lines for `overrides/` and `plugin.ts`
+    with the version; MP4 first, with its size; for a dubbed film, the one in the language the switcher is on, a
+    dub's being `master_<locale>`, with the other language's films linked by name); `index.css` gains `@source` lines for `overrides/` and `plugin.ts`
     so Tailwind generates the classes they bring.
 - **The stories** (`webapp/paperwing_ui.py`, `GET /api/ui/projects`): Paperwing's four pilots in its order, each as
   its film's latest version when there is one (matched by project id) or as Paperwing ships it, then the other films,
-  newest first; a film with unsaved changes comes as its draft. Media references become signed links (pilot art:
+  newest first; a film with unsaved changes comes as its draft. Media references become signed links, the voices
+  and One-Take masters of every language in `audioLocales` included (a dub's are only there until the switcher plays
+  them) (pilot art:
   `raw.githubusercontent.com` at the deployed commit). Each carries `storyvidStorage`: the film key, the version (for
   a draft, the one it started from: `base`), latest, `draft`, `draftGen` (the draft object's generation, which the
   next write must name), `stale`, `canSave` (signed in for editing, the draft or the latest version, a film not an
