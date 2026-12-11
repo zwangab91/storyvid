@@ -116,6 +116,11 @@ gh workflow run cloud-run.yml -f task=story -f film=pw_<name> -f story=paperwing
                                                  # the film's next version with that story text (paperwing/runs/
                                                  #   stories.md), for Rebuild From Scratch; free, refused while the
                                                  #   film has unsaved changes on the site
+gh workflow run cloud-run.yml --ref <branch> -f task=archive -f folder=docs/calibration/<name> -f marked_by=claude
+                                                 # run <folder>/archive.sh on a fresh runner (it rebuilds and checks
+                                                 #   the files) and keep its output as archive/calibration/<name>/ in
+                                                 #   the bucket: for files the public repo may not hold (a calibration's
+                                                 #   clips); written once, never replaced; free
 ```
 
 Right after a push, a dispatch can still start on the previous commit even when the branch already shows the new one:

@@ -10,6 +10,8 @@ Layout
                                            beside it, as <stem>.<hash8><ext>, if the name is taken
     renders/drafts/films/<id>.json         the studio's working draft of a film: its unsaved changes (paperwing_ui.py)
     renders/checkpoints/<area>/<id>.json   a running run's progress, until its end saves the run as one version
+    archive/<name>/<path>                  files kept as a record that the public repository may not hold (a
+                                           calibration's clips), each written once with its sha256; not on the site
 
 A version is a deliberate checkpoint: a run's end, Save Version in the studio, a restore, a promotion. What happens in
 between is kept in one working copy per film (a draft, a checkpoint), replaced as it changes. Working copies live under
@@ -55,6 +57,9 @@ CLI (python -m paperwing.store):
                                                    beat 13's of v2) as the next version, as the Library's Restore
     mark experiments/<id> --verdict pass --note .. record an experiment's verdict and note
     previews films/<id> [...]                      make the Library cards' small preview copies (paperwing/previews.py)
+    archive <dir> <name>                           keep a folder's files as archive/<name>/ (each written once; one
+                                                   already there with other bytes is refused)
+    unarchive <name> <dir>                         write an archive into a folder, checking every file's sha256
 
     --studio <url> (or PAPERWING_STUDIO) reads through the hosted studio instead of the bucket, for a machine with no
     Google Cloud identity (a Claude Code session): films, history, exists, pull and verify only. The studio needs
@@ -87,6 +92,10 @@ WORKERS = 6
 META_TEXT = 300  # characters of "what" and "note" kept in the version's object metadata
 DRAFTS = "renders/drafts"  # working copies: the bucket's service account may replace objects under renders/ only
 CHECKPOINTS = "renders/checkpoints"
+# files kept as a record that the (public) repository may not hold, e.g. a calibration's clips: written once, never
+# replaced, never shown on the site (Store.archive)
+ARCHIVE = "archive"
+ARCHIVE_RE = re.compile(r"[a-z0-9][a-z0-9_.-]*(/[a-z0-9][a-z0-9_.-]*)*")
 # a content-named file never changes, so a browser may keep it for as long as one signed link to it lives (gcs.py:
 # LINK_EXPIRES); without it Cloud Storage serves private objects as "private, max-age=0" and every view asks again
 MEDIA_CACHE = f"private, max-age={LINK_EXPIRES}, immutable"
@@ -1134,6 +1143,77 @@ class Store:
                          f"story text{f' from {source}' if source else ''}", exact=True,
                          commit=run_context()["commit"])
 
+    # ---- archives: files the repository may not hold, kept as they are (archive/<name>/...)
+    @staticmethod
+    def archive_prefix(name: str) -> str:
+        if not ARCHIVE_RE.fullmatch(name or "") or ".." in name.split("/"):
+            raise StoreError(400, f"not an archive name: {name!r} (lowercase letters, digits, - _ . and /)")
+        return f"{ARCHIVE}/{name}/"
+
+    def archive(self, src: str, name: str, by: str) -> dict:
+        """Keep every file under `src` as archive/<name>/<path>, each written once and never replaced. A file already
+        there with the same sha256 is left as it is; one with other bytes is refused (StoreError, after the others
+        are saved): an archive is a record, so a changed file belongs in a new archive.
+        -> {"saved", "kept", "files"}."""
+        prefix = self.archive_prefix(name)
+        local = {}
+        for root, dirs, files in os.walk(src):
+            dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+            for f in sorted(files):
+                if f.startswith("."):
+                    continue
+                p = os.path.join(root, f)
+                local[os.path.relpath(p, src).replace(os.sep, "/")] = p
+        if not local:
+            raise StoreError(400, f"{src} holds no files")
+
+        def one(item):
+            rel, p = item
+            sha = sha256_file(p)
+            try:
+                self.b.upload(prefix + rel, path=p, metadata={"sha256": sha, "by": by})
+                return rel, "saved", None
+            except PreconditionFailed:
+                theirs = (self.b.meta(prefix + rel) or {}).get("metadata", {}).get("sha256")
+                return rel, ("kept" if theirs == sha else "differs"), theirs
+
+        out = {"saved": [], "kept": [], "files": len(local)}
+        differs = []
+        with cf.ThreadPoolExecutor(WORKERS) as pool:
+            for rel, what, theirs in pool.map(one, sorted(local.items())):
+                if what == "differs":
+                    differs.append(f"{rel} (the archive's sha256 is {theirs})")
+                else:
+                    out[what].append(rel)
+        # Read back what the bucket now holds, so a lost reply cannot pass for a saved file.
+        held = {it["name"][len(prefix):]: it for it in self.b.list(prefix)[0]}
+        missing = [rel for rel, p in local.items() if rel not in held or
+                   int(held[rel].get("size") or -1) != os.path.getsize(p)]
+        if differs or missing:
+            raise StoreError(409, "; ".join(
+                ([f"{len(differs)} file(s) differ from the archive, which is never overwritten: " + ", ".join(differs)]
+                 if differs else []) + ([f"not in the bucket after saving: {', '.join(missing)}"] if missing else [])))
+        return out
+
+    def unarchive(self, name: str, dst: str) -> int:
+        """Write archive/<name>/ into a folder, checking each file against the sha256 it was saved with. -> files."""
+        prefix = self.archive_prefix(name)
+        items = self.b.list(prefix)[0]
+        if not items:
+            raise NotFound(f"there is no archive {name}")
+
+        def one(it):
+            rel = it["name"][len(prefix):]
+            p = os.path.join(dst, *rel.split("/"))
+            self.b.download(it["name"], p)
+            want = (it.get("metadata") or {}).get("sha256")
+            if want and sha256_file(p) != want:
+                raise StoreError(500, f"{rel}: downloaded, but its sha256 is not the one it was saved with")
+            return rel
+
+        with cf.ThreadPoolExecutor(WORKERS) as pool:
+            return len(list(pool.map(one, items)))
+
     def mark(self, area: str, film: str, by: str, verdict: str | None = None, note: str | None = None) -> int:
         """Record an experiment's verdict or note as a new version (the files are the same)."""
         latest = self.record(area, film)
@@ -1432,6 +1512,13 @@ def main(argv=None, store: Store | None = None) -> int:
     s.add_argument("--verdict")
     s.add_argument("--note")
     s.add_argument("--by")
+    s = sub.add_parser("archive", help="keep a folder's files as archive/<name>/ (written once, never replaced)")
+    s.add_argument("dir")
+    s.add_argument("name")
+    s.add_argument("--by")
+    s = sub.add_parser("unarchive", help="write archive/<name>/ into a folder, checking every file's sha256")
+    s.add_argument("name")
+    s.add_argument("dir")
     ap.add_argument("--studio", default=os.environ.get("PAPERWING_STUDIO") or None,
                     help="read through this hosted studio instead of the bucket (films, history, exists, pull, verify)")
     a = ap.parse_args(argv)
@@ -1536,6 +1623,12 @@ def main(argv=None, store: Store | None = None) -> int:
         elif a.cmd == "mark":
             area, film, _ = parse_ref(a.ref)
             print(ref_text(area, film, st.mark(area, film, by, a.verdict, a.note)))
+        elif a.cmd == "archive":
+            r = st.archive(a.dir, a.name, by)
+            print(f"{ARCHIVE}/{a.name}/: {r['files']} files, {len(r['saved'])} saved, {len(r['kept'])} already there "
+                  "with the same bytes")
+        elif a.cmd == "unarchive":
+            print(f"{ARCHIVE}/{a.name}/: {st.unarchive(a.name, a.dir)} files written to {a.dir}, every sha256 checked")
     except StoreError as e:
         print(f"[store] {e.message}", file=sys.stderr)
         return 2

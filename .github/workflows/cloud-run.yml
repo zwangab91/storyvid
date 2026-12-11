@@ -11,6 +11,8 @@
 #   gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..."   # record a verdict
 #   gh workflow run cloud-run.yml -f task=take -f area=experiments -f experiment=<id> -f retake="9@1 13@2"
 #                                       # put back beat 9's clip from v1 and beat 13's from v2 (the next run renders)
+#   gh workflow run cloud-run.yml --ref <branch> -f task=archive -f folder=docs/calibration/<name>
+#                                       # run <folder>/archive.sh and keep what it builds as archive/calibration/<name>/
 #
 # A run first checks its inputs and whether the job runs this ref's pipeline (python -m paperwing.cloudrun
 # needs-deploy: the files the image is built from), deploys this ref if not, then starts the job with the run's inputs
@@ -26,8 +28,10 @@
 # it skips the service, with a notice, until setup_cloud_run.sh has made it).
 #
 # promote, mark, story and take change the bucket with python -m paperwing.store, signed in keylessly as the storage account (the
-# same as a run's start): a promotion is refused while the film is locked as Golden Master on the site. Nothing is
-# ever deleted.
+# same as a run's start): a promotion is refused while the film is locked as Golden Master on the site. archive builds
+# files the public repository may not hold (a calibration's clips) with the folder's own archive.sh, on a fresh Ubuntu
+# 24.04 runner, and keeps them under archive/ (python -m paperwing.store archive: each file written once; one already
+# there with other bytes is refused). Nothing is ever deleted.
 name: Cloud Run
 run-name: >-
   ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'Deploy the pipeline to Cloud Run' ||
@@ -36,6 +40,7 @@ run-name: >-
   inputs.task == 'story' && format('Story text of {0} from {1}', inputs.film, inputs.story) ||
   inputs.task == 'take' && format('Put back clips in {0}: {1}', inputs.area == 'experiments' && inputs.experiment ||
   inputs.film, inputs.retake) ||
+  inputs.task == 'archive' && format('Archive {0}', inputs.folder) ||
   format('Run {0}{1}{2}{3}{4}{5}{6}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '',
   inputs.retake && format(' retaking beat {0}', inputs.retake) || '',
@@ -56,9 +61,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`; take: put back the clips beats had in earlier versions (`retake`: beat@version, e.g. '9@1 13@2')"
+        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`; take: put back the clips beats had in earlier versions (`retake`: beat@version, e.g. '9@1 13@2'); archive: run `folder`/archive.sh and keep what it builds in the bucket's archive/"
         type: choice
-        options: [run, deploy, promote, mark, story, take]
+        options: [run, deploy, promote, mark, story, take, archive]
         default: run
       manifest:
         description: "A Paperwing manifest in paperwing/runs/"
@@ -86,6 +91,9 @@ on:
         default: ""
       story:
         description: "story: a text file in this ref, e.g. paperwing/runs/kuafu_zh.txt (the film's Source Story Manuscript)"
+        default: ""
+      folder:
+        description: "archive: a folder under docs/ with an archive.sh, e.g. docs/calibration/kuafu-judges-2026-12 (kept as archive/calibration/kuafu-judges-2026-12/)"
         default: ""
       verdict:
         description: "mark: the experiment's verdict"
@@ -420,3 +428,33 @@ jobs:
             python -m paperwing.store mark "experiments/$EXPERIMENT" "${args[@]}" --by "$BY" | tee out.txt
           fi
           { echo "### $TASK"; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  archive:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'archive' }}
+    concurrency:
+      group: archive-${{ inputs.folder }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04  # archive.sh may need this release's ffmpeg to rebuild files byte for byte
+    timeout-minutes: 60
+    env:
+      FOLDER: ${{ inputs.folder }}
+      BY: ${{ inputs.marked_by == 'claude' && format('Claude, dispatched by {0} via GitHub Actions', github.actor) || format('{0} via GitHub Actions', github.actor) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: ffmpeg
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          dpkg-query -W ffmpeg libx264-164 libavcodec60 libswscale7 | tee -a versions.txt
+      - name: Build the archive and keep it in the bucket
+        shell: bash  # -o pipefail
+        run: |
+          [[ "$FOLDER" =~ ^docs/[a-z0-9][a-z0-9_./-]*$ && "$FOLDER" != *..* ]] || { echo "::error::say which folder under docs/ (-f folder=docs/calibration/<name>)"; exit 1; }
+          [ -f "$FOLDER/archive.sh" ] || { echo "::error::no $FOLDER/archive.sh in this ref"; exit 1; }
+          name="${FOLDER#docs/}"
+          bash "$FOLDER/archive.sh" "$RUNNER_TEMP/archive" "$RUNNER_TEMP/work" 2>&1 | tee out.txt
+          python -m paperwing.store archive "$RUNNER_TEMP/archive" "$name" --by "$BY" | tee -a out.txt
+          { echo "### archive/$name/"; echo '```'; cat versions.txt; tail -20 out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

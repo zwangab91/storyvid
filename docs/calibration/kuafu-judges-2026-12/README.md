@@ -84,31 +84,54 @@ tests".
 - The 76 clip files were 640 px wide, H.264 at CRF 27, with no sound. Their names hide which take they are.
   `page/clips.json` gives each file's source (version, beat, the source clip's sha256 in the bucket) and its own
   sha256. The 76 files are not in this repository (it is public, and they are unreleased film); they are in the two
-  private pages above, and `page/build.py` rebuilds them byte for byte from the bucket (next section).
+  private pages above and in the bucket's archive, and `page/build.py` rebuilds them byte for byte from the bucket
+  (next section).
 - `answers.json` holds the owner's 76 answers as saved. `items.json` holds the unblinded items: which side showed
   which take, the line and caption, the clip hashes and the clip judge's stored verdicts.
 
-**The questionnaire, exactly.** Everything the owner saw can be put back as it was, three ways, each checked on
-2026-12-11:
-- The live page (https://claude.ai/artifact/KYTGedPF1mWgmbKnYKdWyh, version `1796977138-77d9`) serves `index.html`,
-  `items.json` and 76 clips whose sha256 are those of `page/index.html`, `page/items.json` and `page/clips.json`. Its
-  database still held the 76 answers of `answers.json`, unchanged since the last one at 09:37:49 UTC. That page still
-  accepts answers, so it is not the record.
-- The frozen record (https://claude.ai/artifact/EQsoBBqrWwAcC7a61tYMuD) holds the same 76 clip files (same sha256),
-  the page unchanged as `asked.html` with its `items.json`, and `index.html`, which shows each item as it was asked
-  (same clips, same sides, same order) with the owner's call and note, then which take was which and what each judge
-  said, and a log of all 76. `record/` builds it: `python3 record/build.py <clips dir> <out dir>` checks every clip
-  against `page/clips.json` and writes the page's files.
-- From the bucket, byte for byte: pull the two versions (`python -m paperwing.store --studio
+**The questionnaire, exactly.** Everything about this calibration is kept, and every copy was checked byte for byte
+on 2026-12-11. `pages.json` lists the three private pages, each with its settings and the sha256 of every file it
+serves.
+
+| What | Kept as | Rebuilt or checked by |
+|---|---|---|
+| The questionnaire's page and its items (KYTGedPF1mWgmbKnYKdWyh, version `1796977138-77d9`, published 08:18 UTC, before the first answer) | `page/index.html`, `page/items.json` | `page/build.py` (items.json); `pages.json` (the served files' sha256) |
+| Its 76 clips | the two private pages; the bucket's `archive/calibration/kuafu-judges-2026-12/record/clips/` | `page/build.py` from the films in the bucket; `page/clips.json` (each clip's source and sha256) |
+| Its settings: the database the answers were saved in (rules: whoever can use the page, only the owner, may read and write), runtime contract 0.2.110 | `pages.json` | - |
+| The owner's 76 answers and notes | `answers.json` (as the page saved them); `page/answers-db.jsonl` (the database's own records: each answer's server time and write count) | the live database matched both, unchanged since 09:37:49 UTC |
+| The key: which take each clip shows, its seconds, the clip judge's stored verdicts | `items.json` | `page/key.py` from kuafu-long v1's and v27's reviews in the bucket |
+| The frozen record page (EQsoBBqrWwAcC7a61tYMuD) | `record/index.html`; the whole page in the bucket's `archive/.../record/` | `record/build.py` |
+| The findings report page (NnwS7RAkAc8vTKuDKrrN39) | `report/index.html`; the bucket's `archive/.../report/` | `report/build.py` |
+| The two judge tests' records | `pairs.json`, `rejudge.json`: the bucket's files of experiments kuafu-judge-pairs and kuafu-judge-again v1, byte for byte | their sha256 |
+| The judges' prompts and code | `paperwing/review.py` at commit `dab49a1` | - |
+| The numbers and tables | `results.md` | `analyze.py` |
+| The source films | the bucket: `experiments/kuafu-long@1`, `@27` and `films/pw_kuafu_r3@13` (never deleted) | source sha256 in `page/clips.json` |
+
+- **The three builds.** `page/build.py` makes the questionnaire: from the two film versions it picks the pairs (the
+  beats whose clip changed), draws the sides and order, names and encodes the 76 clips and writes the page's
+  `items.json`. `record/build.py` makes the frozen record from those clips and this folder's records: the questionnaire
+  unchanged as `asked.html`, the key with the answers and both judges as `record.json`, and the record page.
+  `report/build.py` makes the report page from `template.html` and the four data files.
+- **From the bucket, byte for byte:** pull the two versions (`python -m paperwing.store --studio
   https://paperwing-studio.vercel.app pull experiments/kuafu-long@1 <v1>` and `... pull films/pw_kuafu_r3@13
   <final>`), then `python3 page/build.py --v1 <v1> --final <final> --out <dir>`. It is the build that made the page,
-  as one script: the pairs are the beats whose clip changed; each clip is cut at its `pageSeconds` and encoded with
-  `ffmpeg -t <s> -an -vf scale=640:-2 -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart
-  -threads 6`; `random.Random(20261211)` draws the sides and both shuffles; the names are
-  `sha256("kuafu-calib-clips/a<beat>.mp4")[:10]` (v1) or `.../f<beat>.mp4` (final). On Ubuntu's ffmpeg
-  6.1.1-3ubuntu5 it gave 76 of 76 clips and `items.json` byte-identical (1 min 16 s on 4 cores). The thread count
-  matters: x264 with 4 threads gives other bytes; 6 is what it picked by itself on the 4-core machine that made the
-  page. Another ffmpeg build may give other bytes for the same pictures; the script says so per clip.
+  as one script: each clip is cut at its `pageSeconds` and encoded with `ffmpeg -t <s> -an -vf scale=640:-2 -c:v
+  libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart -threads 6`; `random.Random(20261211)` draws the
+  sides and both shuffles; the names are `sha256("kuafu-calib-clips/a<beat>.mp4")[:10]` (v1) or
+  `.../f<beat>.mp4` (final). On Ubuntu 24.04's ffmpeg 6.1.1-3ubuntu5 it gave 76 of 76 clips and `items.json`
+  byte-identical. The thread count matters: x264 with 4 threads gives other bytes; 6 is what it picked by itself on
+  the 4-core machine that made the page. Another ffmpeg build may give other bytes for the same pictures; the script
+  says so per clip, and the archive keeps the clips themselves.
+- **All of it in one step:** `bash archive.sh <out dir>` pulls the films, runs the three builds and `page/key.py`, and
+  checks every file against `pages.json`. The workflow's `task=archive -f folder=docs/calibration/kuafu-judges-2026-12`
+  runs it on a fresh GitHub runner and keeps the result in the bucket (`archive/calibration/kuafu-judges-2026-12/`,
+  each file written once and never replaced). `python -m paperwing.store unarchive
+  calibration/kuafu-judges-2026-12 <dir>` reads it back where the bucket can be read (GitHub Actions, Cloud Shell),
+  checking every sha256; opening `<dir>/record/index.html` there shows the record and `asked.html` the questionnaire.
+- **Not kept:** the pages' typefaces (Archivo, Noto Sans SC, Schibsted Grotesk), which the pages load from Google
+  Fonts, and claude.ai's page runtime, which only the questionnaire used, to save answers. Opened elsewhere, the
+  pages show everything; without the fonts the browser uses its own, and the questionnaire keeps new answers in that
+  browser only.
 
 **The judges** (all `gemini-4-hydrogen`, `paperwing/review.py`, run at commit `dab49a1` on the Cloud Run job):
 
@@ -252,8 +275,12 @@ and motion that reads as natural. Neither judge rewards a change of angle.
 | `items.json` | the 76 items unblinded: part, beat, line, caption, which take on which side, clip sha256, the seconds each showed, the clip judge's stored verdicts |
 | `pairs.json` | the pair judge's record (both calls per beat, keep answers, reasons, summary) |
 | `rejudge.json` | the clip judge asked again (every judgment, the issues, stability) |
-| `page/index.html`, `page/items.json` | the calibration page as published, byte for byte (the clips are not in the repo: see "The questionnaire, exactly") |
+| `page/index.html`, `page/items.json` | the questionnaire page as published, byte for byte (the clips are not in the repo: see "The questionnaire, exactly") |
 | `page/clips.json` | each page clip: source version and beat, source and file sha256, seconds |
 | `page/build.py` | rebuilds the page's 76 clips and `items.json` byte for byte from the two versions in the bucket, and checks them |
+| `page/key.py` | rebuilds `items.json` (the key) byte for byte from kuafu-long v1's and v27's reviews in the bucket, and checks `page/clips.json` against them |
+| `page/answers-db.jsonl` | the questionnaire's database as it holds the answers: one record per item, with its server time and write count |
+| `pages.json` | the three private pages: address, version, publish time, settings, and every served file's sha256 and source here |
+| `archive.sh` | builds the bucket's `archive/calibration/kuafu-judges-2026-12/` (the record page with its clips, the report) from the bucket's films and checks it against `pages.json` |
 | `record/` | the frozen record page with the owner's answers (`index.html`) and what assembles it (`build.py`) |
 | `report/` | the published report page (`index.html`) and what builds it from this folder (`python3 report/build.py . report/index.html`) |

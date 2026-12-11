@@ -49,6 +49,8 @@ renders/checkpoints/<area>/<id>.json      a running run's progress, until its en
 renders/locks/films/<film-id>.json         Lock as Golden Master (every version the site would save is refused)
 renders/current/films.json                 which film each story opens as, after a Sync to a new folder or a Load
 renders/fixes/<area>/<id>.json             what the film's Generate buttons may spend and have spent (its fix budget)
+archive/<name>/<path>     files kept as a record that the public repository may not hold (a calibration's clips and
+                          pages), each written once with its sha256 and never replaced; not shown on the site
 ```
 
 - A film's id is its manifest name today (`pw_kuafu_r3`). The one path typed by hand is the Story Folder in the
@@ -117,6 +119,7 @@ renders/fixes/<area>/<id>.json             what the film's Generate buttons may 
 | Paid outputs | storyboard text, voices, character sheets, keyframes, clips, music | every take, forever |
 | The film's record | `project.json`, spend ledger, edit log | every version, forever |
 | Free to rebuild | rendered films (MP4/WebM), thumbnails, sampled frames, audio mixes | latest only; experiment renders deleted after 30 days |
+| Records the repository may not hold | `archive/calibration/kuafu-judges-2026-12/`: the calibration pages and their 76 clips | forever, never replaced (`store archive`, the workflow's `task=archive`) |
 | Scratch | ffmpeg temp files, downloads, caches | never saved |
 
 Experiments are kept forever too (the owner's choice): storage costs about 0.3 % a year of what the files cost to

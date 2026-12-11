@@ -613,3 +613,38 @@ def test_ids_and_paths_are_checked():
             S.safe_rel(bad)
     assert S.content_object("films/f", "media/a.b.mp4", "1a2b3c4d99") == "films/f/media/a.b.1a2b3c4d.mp4"
     assert S.skipped("project.json.tmp") and S.skipped("media/x.mp4.part-1a2b") and not S.skipped("media/x.mp4")
+
+
+def test_an_archive_is_written_once_kept_as_it_is_and_read_back_checked(st, fake, tmp_path):
+    src = tmp_path / "rec"
+    write(src / "index.html", b"<html>record</html>")
+    write(src / "clips" / "a.mp4", b"clip a")
+    write(src / ".DS_Store", b"junk")
+    r = st.archive(str(src), "calibration/kuafu-2026-12", "Claude")
+    assert r["files"] == 2 and sorted(r["saved"]) == ["clips/a.mp4", "index.html"] and r["kept"] == []
+    obj = fake.objects["archive/calibration/kuafu-2026-12/clips/a.mp4"]
+    assert obj["data"] == b"clip a" and obj["metadata"]["sha256"] == S.sha256_file(str(src / "clips" / "a.mp4"))
+    assert "archive/calibration/kuafu-2026-12/.DS_Store" not in fake.objects
+    # Again with one file more: the rest stay as they are.
+    write(src / "clips" / "b.mp4", b"clip b")
+    gen = obj["generation"]
+    r = st.archive(str(src), "calibration/kuafu-2026-12", "Claude")
+    assert r["saved"] == ["clips/b.mp4"] and len(r["kept"]) == 2
+    assert fake.objects["archive/calibration/kuafu-2026-12/clips/a.mp4"]["generation"] == gen
+    # A changed file is refused, never written over; the archive keeps the first bytes.
+    write(src / "index.html", b"<html>changed</html>")
+    with pytest.raises(S.StoreError, match="differ from the archive"):
+        st.archive(str(src), "calibration/kuafu-2026-12", "Claude")
+    assert fake.objects["archive/calibration/kuafu-2026-12/index.html"]["data"] == b"<html>record</html>"
+    # Read back, every sha256 checked.
+    out = tmp_path / "out"
+    assert st.unarchive("calibration/kuafu-2026-12", str(out)) == 3
+    assert (out / "clips" / "b.mp4").read_bytes() == b"clip b"
+    fake.objects["archive/calibration/kuafu-2026-12/clips/b.mp4"]["data"] = b"rot"
+    with pytest.raises(S.StoreError, match="sha256"):
+        st.unarchive("calibration/kuafu-2026-12", str(tmp_path / "out2"))
+    for bad in ("../films/x", "Films", "a//b", ""):
+        with pytest.raises(S.StoreError, match="not an archive name"):
+            st.archive(str(src), bad, "Claude")
+    with pytest.raises(S.NotFound):
+        st.unarchive("nothing-here", str(tmp_path / "out3"))

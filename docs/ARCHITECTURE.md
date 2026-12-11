@@ -1017,7 +1017,14 @@ Production" project, us-east1; written from `scripts/setup_storage.sh`'s output 
   not saved in the end changes nothing); `restore` re-saves an old version as the
   newest, keeping the latest ledger; `set_story` (`store story`, the workflow's `task=story`) re-saves the latest
   version with a new story text (`project.json` `sourceText`, what a Rebuild From Scratch sends to the Director) and
-  nothing else changed, refused while the film has an open draft, which would be saved over it. Tests: `tests/test_store.py` with `tests/gcs_fake.py`.
+  nothing else changed, refused while the film has an open draft, which would be saved over it. `archive`
+  (`store archive <dir> <name>`, the workflow's `task=archive`) keeps files the public repository may not hold (a
+  calibration's clips) as `archive/<name>/<path>`, each written once with its sha256 in its metadata; a file already
+  there with the same bytes is left alone and one with other bytes is refused, so an archive is a record that never
+  changes; `unarchive` reads one back, checking every sha256. The workflow's `task=archive -f folder=docs/<...>` runs
+  that folder's `archive.sh` on a fresh Ubuntu 24.04 runner (which must rebuild the files and check them) and keeps
+  its output as `archive/<folder without docs/>/`; the site shows nothing under `archive/`. Tests:
+  `tests/test_store.py` with `tests/gcs_fake.py`.
 - A run (`paperwing/job.py` on Cloud Run, below) carries on from the checkpoint of a run of the same target that died
   before saving (`store resume`), else loads the film's latest version (or an experiment's start), runs `Store.watch`
   beside the pipeline so each paid file is uploaded once it stops changing, and ends with `store push` (renders

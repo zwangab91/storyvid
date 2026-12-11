@@ -1,0 +1,858 @@
+{
+ "about": "The three private pages of this calibration as they are served, checked on 2026-12-11 against the files here (list_files' sha256). Each page's version id starts with the time it was published, in Unix seconds. 'from' says which file of this folder is the served file byte for byte, or which script rebuilds it.",
+ "pages": [
+  {
+   "role": "the questionnaire the owner answered",
+   "title": "Kuafu takes: your calls",
+   "url": "https://claude.ai/artifact/KYTGedPF1mWgmbKnYKdWyh",
+   "slug": "9628bdf9-cdb9-48ab-8501-cbac320c354c",
+   "version": "1796977138-77d9",
+   "published": "2026-12-11T08:18:58Z",
+   "icon": "PlayCircle",
+   "contract": "0.2.110",
+   "sharedWith": "the owner only",
+   "capabilities": {
+    "db": {
+     "rules": [
+      {
+       "path": "",
+       "read": "interact",
+       "write": "interact"
+      }
+     ]
+    }
+   },
+   "database": {
+    "collection": "answers",
+    "documents": 76,
+    "copy": "page/answers-db.jsonl",
+    "note": "every answer was saved on this version: the first at 08:48:02 UTC, the last at 09:37:49. s28 is at version 2 (saved twice, at the end); the database keeps only the latest write, so its first value is not known. The page still accepts answers: page/answers-db.jsonl is the record, read at 2026-12-11 17:13 UTC and unchanged since 09:37:49."
+   },
+   "files": {
+    "clips/0348298875.mp4": {
+     "sha256": "80fda083af5bbaaa778a98f07580c020c911630bb5f9e9dbf037115b2fc036bd",
+     "bytes": 325693,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/037d5bcc80.mp4": {
+     "sha256": "3031aa5cf3682dfd06bc34156e2f40e369412ee72335310dfe1148d6cafccb26",
+     "bytes": 576034,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/03c10cce53.mp4": {
+     "sha256": "93c453216cf0fcce195be27242a838287c869d76d54dab0654d3c316ee3f867c",
+     "bytes": 454895,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/04e4e97e7a.mp4": {
+     "sha256": "297f5555df5100ca1a4b10b3a65c5a0bb2634cfaba668bc105b0c7bae481a04d",
+     "bytes": 383578,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/053b26841e.mp4": {
+     "sha256": "a0bfbbf5314531573573d5a96d067b4e47683007d801b899a7d22d7106457340",
+     "bytes": 427003,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/05c80b82fc.mp4": {
+     "sha256": "4c57ea00b7816295518d7041c4098d6588666104ebed02ca39844635733cbe76",
+     "bytes": 552849,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/05cab9c199.mp4": {
+     "sha256": "beb8ab8c89b888869ea53917b01dc7b79fd2a05df072c47f0c45fb9772a81eae",
+     "bytes": 402060,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/05f46f8775.mp4": {
+     "sha256": "288cbc63fef28549febcc5f1ce27bd42c0c8cce6d5f754d872849561982ffe70",
+     "bytes": 473628,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/0600f4df84.mp4": {
+     "sha256": "1fc084b48c5c8ac8375228a7a1ad7688b484d17a11e473edb4642db0684856dc",
+     "bytes": 379231,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/082d4682e3.mp4": {
+     "sha256": "8eb0ccd43c630334b09e8ac596b80bb83a3ceff1ce173fd7ca98472688ac6b65",
+     "bytes": 333211,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/09ec1b2d26.mp4": {
+     "sha256": "61898c83a683faa045b5652feded92e857fbc58e392fb85e9a40a074b3b79bed",
+     "bytes": 511347,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/0c053d84a4.mp4": {
+     "sha256": "b1b97d4772fdfaa08c847d49fe6d7419666889cbbfb541fcec32b90f454af728",
+     "bytes": 406192,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/0dca53bcb4.mp4": {
+     "sha256": "8ffb2506af06c7d82283f24efc50fd586b0e798c5d4c956ecaec7c8b3cf06a97",
+     "bytes": 272844,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/0dfe70527d.mp4": {
+     "sha256": "961a1d231f0fc5b7fb1283f65e823cd3788f0ed3ba996ab6051dc4e96e4100ae",
+     "bytes": 290737,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/19839fb7c7.mp4": {
+     "sha256": "9c6b875a3fc94026a61dd99bdb02a1d8f6a2121717ba7afae6a686c3aa6cb082",
+     "bytes": 500074,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/222cfcddef.mp4": {
+     "sha256": "daabb8d386a9d696bbab7dce760a9459663c470cf7c493f267ab6aca6ed699f0",
+     "bytes": 638141,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/2f84c273ee.mp4": {
+     "sha256": "63f3e5d1975854524de3965725cce475ed16a91674590a7cd09ac4eeeef39413",
+     "bytes": 168818,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/3214357f26.mp4": {
+     "sha256": "4a66374cdaf5bc9b088af4932ac70af9695146862b34e701260e608aa26f95c4",
+     "bytes": 411303,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/32f4a6b0a7.mp4": {
+     "sha256": "8895d010fe08401b455c9f81f372e98f12b753bcae528f7e217d6c58650d0a69",
+     "bytes": 616981,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/399ebf9ed3.mp4": {
+     "sha256": "86f6e71737b6091a9f2cd59b0265924ac30e4884c3763138b0dbeb6a5436cc6e",
+     "bytes": 240931,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/3fc2fefb51.mp4": {
+     "sha256": "a509fb932f127eea912433b6f22eca63424a45239bc0763a314a4b197426d3fa",
+     "bytes": 663319,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/456107badd.mp4": {
+     "sha256": "3cef98304a097a62799b53c40b7df0a9a95e72d478760acae38c58457329051e",
+     "bytes": 268451,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/4633ca624f.mp4": {
+     "sha256": "be6a59c08b3b05c42f34f6f6fb6045eb3d81cab7d8aa624e12e4b5d3eb61fc2a",
+     "bytes": 886038,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/48bb97c08a.mp4": {
+     "sha256": "b16ee168162083846ba62ea265444daa5173933afe43fef0f475e650976a3ee7",
+     "bytes": 201614,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/4ecf82a74a.mp4": {
+     "sha256": "914ae2f78bdf6a9d86277b2b961dabae48b42459d6815c5f9d0a6d61e0dd831c",
+     "bytes": 219318,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/5d031bc748.mp4": {
+     "sha256": "9a69901df1ec552aba135353115e4b5e039a142b6f1c3fb846af2d4ed9905992",
+     "bytes": 844572,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/61b59f13f2.mp4": {
+     "sha256": "9b54b75aba5b5536d2238f9bd290e1204bba34e8c87331e5c488b8ba247e03d7",
+     "bytes": 193172,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/63590d1a16.mp4": {
+     "sha256": "39bb9bf17b29050ebeb7d799cec0557fada21bfdfaf00f6d4a0ebfed9b9bc6dc",
+     "bytes": 405490,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/697076d406.mp4": {
+     "sha256": "499b0f2d115cfda68c17fcf5fa9e09795e7a7e3fc2e3f0652db87d51e1db0eba",
+     "bytes": 495679,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/6c6a484c66.mp4": {
+     "sha256": "6824bfd9cd98f3dc590a7ea8132cf522d67c586a1cc5571131cae04f281bd411",
+     "bytes": 454669,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/6e9270d36c.mp4": {
+     "sha256": "c3964eb6f8167053e897d44a5d9fd3d4ec25112dc2350a2cf874028f75ca6c89",
+     "bytes": 594019,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/717225430e.mp4": {
+     "sha256": "3e36f49c12d39f4da77eda683d5886958dd36e986e8ef05f488167e1ffb580be",
+     "bytes": 556192,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/747730745b.mp4": {
+     "sha256": "68927aab203e86903f15c972a9e3243fe882e84426a291dd3011fec6baaaaa11",
+     "bytes": 359995,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7c42cfb585.mp4": {
+     "sha256": "33066cc669a14e7ab525fbf544b48bf0a0903d178239ce62d85db0c1c8eb1037",
+     "bytes": 336830,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7c75f48ef7.mp4": {
+     "sha256": "bab8e4bc83b19fd09595dd92d91d8c2250a825be33a4b5c5047967dda2cd27c5",
+     "bytes": 384110,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7ce01f27b1.mp4": {
+     "sha256": "a33c08bd6539e86ba0ab4c453d5250e421ffae68b070d415d30c40bc7cfce245",
+     "bytes": 316854,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7e83d70cb2.mp4": {
+     "sha256": "4beb774256bb81b3515447367030a517fd1f54e78a8d6605c0d69e479c7f7c57",
+     "bytes": 354393,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7fea9381ef.mp4": {
+     "sha256": "cc039160745637f6137b3c059c67ea23ed67899cb5afb483791ac44a500aa87d",
+     "bytes": 485671,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/8afc588e63.mp4": {
+     "sha256": "47e38a16a1b4d1d038d59c7b67b0e3c5648ac02abc77290bb663efcdbc64925c",
+     "bytes": 408884,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/8b42027bc4.mp4": {
+     "sha256": "a7acfac4ec37dc9401bd30515d423fe63cd219846b3b6795ee4f8f3be0ffd876",
+     "bytes": 499785,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/8d290af23b.mp4": {
+     "sha256": "59ca06e5ec84cc0ae391ccd12bd6776abdae3b097f01534102b332dd63268001",
+     "bytes": 341870,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/9045faba4f.mp4": {
+     "sha256": "f41fc9b354dea25454247617371833b70bd9474259030a325b260ccdf42a7b25",
+     "bytes": 387697,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/98d660b946.mp4": {
+     "sha256": "db9df0cd0eebfe2d9854884589e07a6a4e0f191e7942b124ba64e869f7a7bb89",
+     "bytes": 358910,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/9e051c01aa.mp4": {
+     "sha256": "df1799e77bce17de6c1f4c085b379d0696e3afa3dbcb24bdfcbf46b8d0716fcb",
+     "bytes": 361276,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/a0c24179e3.mp4": {
+     "sha256": "0f0d4610eddb9f50e8ae49e9f4730f89bda16268987c16a2f455af7c72aa5d83",
+     "bytes": 289074,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/a334ffefca.mp4": {
+     "sha256": "8dd10c6c76f72bbed6e513b58be629b34d4a8fbe5cc4dbcddeab982678c481fe",
+     "bytes": 322878,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/a58b6d77d8.mp4": {
+     "sha256": "4bfee590b369007674d2b3afb5688a595491ff5d14668c4f1d9769b6de9fa393",
+     "bytes": 372180,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/a6e13b67b0.mp4": {
+     "sha256": "ad47bc3de20ca42749c71bffe2ba45fa9a37d0cca77c29252f28485ce5508da4",
+     "bytes": 644548,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/aa18c7a91d.mp4": {
+     "sha256": "a07844b5b44a25f637735306fcfc707e2285b7c0e328de1ca52c2fb1b674aa35",
+     "bytes": 360212,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/abf0237c12.mp4": {
+     "sha256": "5ac3a0957b4db16f4782bc2d40e11cb2ecaf55a95a6a42167bc04ea03160b43d",
+     "bytes": 772668,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/b11e96dc00.mp4": {
+     "sha256": "cb32ea1a940c807a512c6a36baf1c938265ac33aacf846910413c456f3b4228a",
+     "bytes": 346538,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/b1305bc65f.mp4": {
+     "sha256": "8a692d03e527516f91664122e965a13e3394f81b13c2156720627c1750fe4660",
+     "bytes": 586236,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/b1a93b4476.mp4": {
+     "sha256": "eeca98b6a12492d2a4d9f418ce6420c1c6d341498aa17ed8117e22f61bace2dd",
+     "bytes": 331423,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/b786b1bd4f.mp4": {
+     "sha256": "b15c7dc5974141818e4fbc84f415caf3eaf4a648226530514d57fc2a6a612544",
+     "bytes": 355591,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/bc3300faa9.mp4": {
+     "sha256": "2833cdb6a610292c38b817e6326f8dda05f8f249b2c844516adcf921a46dd754",
+     "bytes": 604130,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/bdc7633e28.mp4": {
+     "sha256": "1fc665544e536cec31c2421acaff17df579ad006a64adc5c3f1c93da0b84aa2f",
+     "bytes": 650716,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/c0b67144d0.mp4": {
+     "sha256": "6dc95b71111699a641e6b17aa06120215067dd52e6ab297905f851d81201e081",
+     "bytes": 391468,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/c106eaa2fe.mp4": {
+     "sha256": "fbae48d5767c5f76976953107dd0fb55fa51cfbdd9b7fad9eefa2ffb787dc196",
+     "bytes": 474476,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/c5ec202976.mp4": {
+     "sha256": "b995e9508f126ed2ee46a3c3770bc7fb5d904eae344fd88fdbb115407b969970",
+     "bytes": 383026,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/c6f6891dc2.mp4": {
+     "sha256": "c968555b2fe719c5e5e271e07acefc29e0ef92ed258164648b16a0edb1482baa",
+     "bytes": 395078,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/cb05bbe92b.mp4": {
+     "sha256": "845021d5ed15f2895c1771c8bc3916466c9a9179edf108482dec17cad784a7b7",
+     "bytes": 379447,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/ce3e4b8e11.mp4": {
+     "sha256": "04c516b11e99d23c2a9271b8d20a91e6011c23361b9a55986c06ab9311d0e327",
+     "bytes": 409341,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/d2cf84f807.mp4": {
+     "sha256": "2b7abcc417bba6c62722d277c6edba8950642ff5cb0dfe67d690a6c79e63e15f",
+     "bytes": 270763,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/d5ddece6da.mp4": {
+     "sha256": "9acf134a6fde43701f34ecc1e48309c5cbb0c55c8ec00074943622063fea29ba",
+     "bytes": 356697,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/d959f3d59b.mp4": {
+     "sha256": "17a59deecfea52406848a265d102e9247fbffc31e1fc8eb89c65dde8b32bca12",
+     "bytes": 421978,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/e24a7ee39c.mp4": {
+     "sha256": "3a398eb8b849b51ac85d8ea67886710838abee5638e3b903959af2eb219b3d15",
+     "bytes": 468812,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/e3700967b7.mp4": {
+     "sha256": "ddbff338456bbd345b9903bcb3e401dab5a5f31ff9b1bc4a0bfcc9e570a94482",
+     "bytes": 371152,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/e6bfea7296.mp4": {
+     "sha256": "86296f1f7a0a716610881d9e260c15b23d805a0371266044268629767272bd01",
+     "bytes": 453848,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/ec11d4b6aa.mp4": {
+     "sha256": "6609f5cd66425e4c012a8f6696302a5003f2cea7f18460a04a048606dbaed458",
+     "bytes": 434853,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/eeb65d4e4c.mp4": {
+     "sha256": "19d494db7181489c19c5894fca00d512707301132086d1fc39bf5797ab8d8ad8",
+     "bytes": 689940,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/eeea491781.mp4": {
+     "sha256": "8c0169858851981a95c260fc7bc71e74d228f2b4ea7219f617fb62d89aa9c643",
+     "bytes": 174261,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/f06be7c99b.mp4": {
+     "sha256": "c5036c20cfb0ce5e77cc987dad110f44f498e051c310b41eed9a6df79e7f03e9",
+     "bytes": 400195,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/f6bce4c598.mp4": {
+     "sha256": "5f090c4d37f3c2908ab3f7140e183bf960eca0abeadc919e4c850e43662759fb",
+     "bytes": 485654,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/fb1d3b5c16.mp4": {
+     "sha256": "9de4a231da9fe4b262f151cbd40cb43cee4ee501fa5a33fed26f2bff4c7ad9f1",
+     "bytes": 231134,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/fd1ab596ae.mp4": {
+     "sha256": "07e846a3beebf6462c9917d55699e518c27489cf6d7901ef37c2f4f55c0fb99d",
+     "bytes": 314437,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/feb84dc7c4.mp4": {
+     "sha256": "2621779feda2e9156c3c3433cc16ae251201f1e19201930861ade3a8dab855d8",
+     "bytes": 263532,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "index.html": {
+     "sha256": "79e3fbc7faca99dbce93a2b572579257194c1e43e994476b5bd5094fa7efef96",
+     "bytes": 12072,
+     "from": "page/index.html"
+    },
+    "items.json": {
+     "sha256": "dbd8a95f8e0fe1c088c751a53f33cdc3d7d5390b8b654f65d4678e0d73d51cd5",
+     "bytes": 22141,
+     "from": "page/items.json"
+    }
+   }
+  },
+  {
+   "role": "the frozen record: the questionnaire with the owner's answers and the key",
+   "title": "Kuafu takes: your calls, filed",
+   "url": "https://claude.ai/artifact/EQsoBBqrWwAcC7a61tYMuD",
+   "slug": "6c9c36a9-21ea-451d-827f-9ed1df1e296c",
+   "version": "1796983492-05fb",
+   "published": "2026-12-11T10:04:52Z",
+   "icon": "PlayCircle",
+   "contract": "0.0.0",
+   "sharedWith": "the owner only",
+   "capabilities": {},
+   "files": {
+    "asked.html": {
+     "sha256": "79e3fbc7faca99dbce93a2b572579257194c1e43e994476b5bd5094fa7efef96",
+     "bytes": 12072,
+     "from": "page/index.html"
+    },
+    "clips/0348298875.mp4": {
+     "sha256": "80fda083af5bbaaa778a98f07580c020c911630bb5f9e9dbf037115b2fc036bd",
+     "bytes": 325693,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/037d5bcc80.mp4": {
+     "sha256": "3031aa5cf3682dfd06bc34156e2f40e369412ee72335310dfe1148d6cafccb26",
+     "bytes": 576034,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/03c10cce53.mp4": {
+     "sha256": "93c453216cf0fcce195be27242a838287c869d76d54dab0654d3c316ee3f867c",
+     "bytes": 454895,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/04e4e97e7a.mp4": {
+     "sha256": "297f5555df5100ca1a4b10b3a65c5a0bb2634cfaba668bc105b0c7bae481a04d",
+     "bytes": 383578,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/053b26841e.mp4": {
+     "sha256": "a0bfbbf5314531573573d5a96d067b4e47683007d801b899a7d22d7106457340",
+     "bytes": 427003,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/05c80b82fc.mp4": {
+     "sha256": "4c57ea00b7816295518d7041c4098d6588666104ebed02ca39844635733cbe76",
+     "bytes": 552849,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/05cab9c199.mp4": {
+     "sha256": "beb8ab8c89b888869ea53917b01dc7b79fd2a05df072c47f0c45fb9772a81eae",
+     "bytes": 402060,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/05f46f8775.mp4": {
+     "sha256": "288cbc63fef28549febcc5f1ce27bd42c0c8cce6d5f754d872849561982ffe70",
+     "bytes": 473628,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/0600f4df84.mp4": {
+     "sha256": "1fc084b48c5c8ac8375228a7a1ad7688b484d17a11e473edb4642db0684856dc",
+     "bytes": 379231,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/082d4682e3.mp4": {
+     "sha256": "8eb0ccd43c630334b09e8ac596b80bb83a3ceff1ce173fd7ca98472688ac6b65",
+     "bytes": 333211,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/09ec1b2d26.mp4": {
+     "sha256": "61898c83a683faa045b5652feded92e857fbc58e392fb85e9a40a074b3b79bed",
+     "bytes": 511347,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/0c053d84a4.mp4": {
+     "sha256": "b1b97d4772fdfaa08c847d49fe6d7419666889cbbfb541fcec32b90f454af728",
+     "bytes": 406192,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/0dca53bcb4.mp4": {
+     "sha256": "8ffb2506af06c7d82283f24efc50fd586b0e798c5d4c956ecaec7c8b3cf06a97",
+     "bytes": 272844,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/0dfe70527d.mp4": {
+     "sha256": "961a1d231f0fc5b7fb1283f65e823cd3788f0ed3ba996ab6051dc4e96e4100ae",
+     "bytes": 290737,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/19839fb7c7.mp4": {
+     "sha256": "9c6b875a3fc94026a61dd99bdb02a1d8f6a2121717ba7afae6a686c3aa6cb082",
+     "bytes": 500074,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/222cfcddef.mp4": {
+     "sha256": "daabb8d386a9d696bbab7dce760a9459663c470cf7c493f267ab6aca6ed699f0",
+     "bytes": 638141,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/2f84c273ee.mp4": {
+     "sha256": "63f3e5d1975854524de3965725cce475ed16a91674590a7cd09ac4eeeef39413",
+     "bytes": 168818,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/3214357f26.mp4": {
+     "sha256": "4a66374cdaf5bc9b088af4932ac70af9695146862b34e701260e608aa26f95c4",
+     "bytes": 411303,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/32f4a6b0a7.mp4": {
+     "sha256": "8895d010fe08401b455c9f81f372e98f12b753bcae528f7e217d6c58650d0a69",
+     "bytes": 616981,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/399ebf9ed3.mp4": {
+     "sha256": "86f6e71737b6091a9f2cd59b0265924ac30e4884c3763138b0dbeb6a5436cc6e",
+     "bytes": 240931,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/3fc2fefb51.mp4": {
+     "sha256": "a509fb932f127eea912433b6f22eca63424a45239bc0763a314a4b197426d3fa",
+     "bytes": 663319,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/456107badd.mp4": {
+     "sha256": "3cef98304a097a62799b53c40b7df0a9a95e72d478760acae38c58457329051e",
+     "bytes": 268451,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/4633ca624f.mp4": {
+     "sha256": "be6a59c08b3b05c42f34f6f6fb6045eb3d81cab7d8aa624e12e4b5d3eb61fc2a",
+     "bytes": 886038,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/48bb97c08a.mp4": {
+     "sha256": "b16ee168162083846ba62ea265444daa5173933afe43fef0f475e650976a3ee7",
+     "bytes": 201614,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/4ecf82a74a.mp4": {
+     "sha256": "914ae2f78bdf6a9d86277b2b961dabae48b42459d6815c5f9d0a6d61e0dd831c",
+     "bytes": 219318,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/5d031bc748.mp4": {
+     "sha256": "9a69901df1ec552aba135353115e4b5e039a142b6f1c3fb846af2d4ed9905992",
+     "bytes": 844572,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/61b59f13f2.mp4": {
+     "sha256": "9b54b75aba5b5536d2238f9bd290e1204bba34e8c87331e5c488b8ba247e03d7",
+     "bytes": 193172,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/63590d1a16.mp4": {
+     "sha256": "39bb9bf17b29050ebeb7d799cec0557fada21bfdfaf00f6d4a0ebfed9b9bc6dc",
+     "bytes": 405490,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/697076d406.mp4": {
+     "sha256": "499b0f2d115cfda68c17fcf5fa9e09795e7a7e3fc2e3f0652db87d51e1db0eba",
+     "bytes": 495679,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/6c6a484c66.mp4": {
+     "sha256": "6824bfd9cd98f3dc590a7ea8132cf522d67c586a1cc5571131cae04f281bd411",
+     "bytes": 454669,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/6e9270d36c.mp4": {
+     "sha256": "c3964eb6f8167053e897d44a5d9fd3d4ec25112dc2350a2cf874028f75ca6c89",
+     "bytes": 594019,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/717225430e.mp4": {
+     "sha256": "3e36f49c12d39f4da77eda683d5886958dd36e986e8ef05f488167e1ffb580be",
+     "bytes": 556192,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/747730745b.mp4": {
+     "sha256": "68927aab203e86903f15c972a9e3243fe882e84426a291dd3011fec6baaaaa11",
+     "bytes": 359995,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7c42cfb585.mp4": {
+     "sha256": "33066cc669a14e7ab525fbf544b48bf0a0903d178239ce62d85db0c1c8eb1037",
+     "bytes": 336830,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7c75f48ef7.mp4": {
+     "sha256": "bab8e4bc83b19fd09595dd92d91d8c2250a825be33a4b5c5047967dda2cd27c5",
+     "bytes": 384110,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7ce01f27b1.mp4": {
+     "sha256": "a33c08bd6539e86ba0ab4c453d5250e421ffae68b070d415d30c40bc7cfce245",
+     "bytes": 316854,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7e83d70cb2.mp4": {
+     "sha256": "4beb774256bb81b3515447367030a517fd1f54e78a8d6605c0d69e479c7f7c57",
+     "bytes": 354393,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/7fea9381ef.mp4": {
+     "sha256": "cc039160745637f6137b3c059c67ea23ed67899cb5afb483791ac44a500aa87d",
+     "bytes": 485671,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/8afc588e63.mp4": {
+     "sha256": "47e38a16a1b4d1d038d59c7b67b0e3c5648ac02abc77290bb663efcdbc64925c",
+     "bytes": 408884,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/8b42027bc4.mp4": {
+     "sha256": "a7acfac4ec37dc9401bd30515d423fe63cd219846b3b6795ee4f8f3be0ffd876",
+     "bytes": 499785,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/8d290af23b.mp4": {
+     "sha256": "59ca06e5ec84cc0ae391ccd12bd6776abdae3b097f01534102b332dd63268001",
+     "bytes": 341870,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/9045faba4f.mp4": {
+     "sha256": "f41fc9b354dea25454247617371833b70bd9474259030a325b260ccdf42a7b25",
+     "bytes": 387697,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/98d660b946.mp4": {
+     "sha256": "db9df0cd0eebfe2d9854884589e07a6a4e0f191e7942b124ba64e869f7a7bb89",
+     "bytes": 358910,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/9e051c01aa.mp4": {
+     "sha256": "df1799e77bce17de6c1f4c085b379d0696e3afa3dbcb24bdfcbf46b8d0716fcb",
+     "bytes": 361276,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/a0c24179e3.mp4": {
+     "sha256": "0f0d4610eddb9f50e8ae49e9f4730f89bda16268987c16a2f455af7c72aa5d83",
+     "bytes": 289074,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/a334ffefca.mp4": {
+     "sha256": "8dd10c6c76f72bbed6e513b58be629b34d4a8fbe5cc4dbcddeab982678c481fe",
+     "bytes": 322878,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/a58b6d77d8.mp4": {
+     "sha256": "4bfee590b369007674d2b3afb5688a595491ff5d14668c4f1d9769b6de9fa393",
+     "bytes": 372180,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/a6e13b67b0.mp4": {
+     "sha256": "ad47bc3de20ca42749c71bffe2ba45fa9a37d0cca77c29252f28485ce5508da4",
+     "bytes": 644548,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/aa18c7a91d.mp4": {
+     "sha256": "a07844b5b44a25f637735306fcfc707e2285b7c0e328de1ca52c2fb1b674aa35",
+     "bytes": 360212,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/abf0237c12.mp4": {
+     "sha256": "5ac3a0957b4db16f4782bc2d40e11cb2ecaf55a95a6a42167bc04ea03160b43d",
+     "bytes": 772668,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/b11e96dc00.mp4": {
+     "sha256": "cb32ea1a940c807a512c6a36baf1c938265ac33aacf846910413c456f3b4228a",
+     "bytes": 346538,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/b1305bc65f.mp4": {
+     "sha256": "8a692d03e527516f91664122e965a13e3394f81b13c2156720627c1750fe4660",
+     "bytes": 586236,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/b1a93b4476.mp4": {
+     "sha256": "eeca98b6a12492d2a4d9f418ce6420c1c6d341498aa17ed8117e22f61bace2dd",
+     "bytes": 331423,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/b786b1bd4f.mp4": {
+     "sha256": "b15c7dc5974141818e4fbc84f415caf3eaf4a648226530514d57fc2a6a612544",
+     "bytes": 355591,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/bc3300faa9.mp4": {
+     "sha256": "2833cdb6a610292c38b817e6326f8dda05f8f249b2c844516adcf921a46dd754",
+     "bytes": 604130,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/bdc7633e28.mp4": {
+     "sha256": "1fc665544e536cec31c2421acaff17df579ad006a64adc5c3f1c93da0b84aa2f",
+     "bytes": 650716,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/c0b67144d0.mp4": {
+     "sha256": "6dc95b71111699a641e6b17aa06120215067dd52e6ab297905f851d81201e081",
+     "bytes": 391468,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/c106eaa2fe.mp4": {
+     "sha256": "fbae48d5767c5f76976953107dd0fb55fa51cfbdd9b7fad9eefa2ffb787dc196",
+     "bytes": 474476,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/c5ec202976.mp4": {
+     "sha256": "b995e9508f126ed2ee46a3c3770bc7fb5d904eae344fd88fdbb115407b969970",
+     "bytes": 383026,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/c6f6891dc2.mp4": {
+     "sha256": "c968555b2fe719c5e5e271e07acefc29e0ef92ed258164648b16a0edb1482baa",
+     "bytes": 395078,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/cb05bbe92b.mp4": {
+     "sha256": "845021d5ed15f2895c1771c8bc3916466c9a9179edf108482dec17cad784a7b7",
+     "bytes": 379447,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/ce3e4b8e11.mp4": {
+     "sha256": "04c516b11e99d23c2a9271b8d20a91e6011c23361b9a55986c06ab9311d0e327",
+     "bytes": 409341,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/d2cf84f807.mp4": {
+     "sha256": "2b7abcc417bba6c62722d277c6edba8950642ff5cb0dfe67d690a6c79e63e15f",
+     "bytes": 270763,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/d5ddece6da.mp4": {
+     "sha256": "9acf134a6fde43701f34ecc1e48309c5cbb0c55c8ec00074943622063fea29ba",
+     "bytes": 356697,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/d959f3d59b.mp4": {
+     "sha256": "17a59deecfea52406848a265d102e9247fbffc31e1fc8eb89c65dde8b32bca12",
+     "bytes": 421978,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/e24a7ee39c.mp4": {
+     "sha256": "3a398eb8b849b51ac85d8ea67886710838abee5638e3b903959af2eb219b3d15",
+     "bytes": 468812,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/e3700967b7.mp4": {
+     "sha256": "ddbff338456bbd345b9903bcb3e401dab5a5f31ff9b1bc4a0bfcc9e570a94482",
+     "bytes": 371152,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/e6bfea7296.mp4": {
+     "sha256": "86296f1f7a0a716610881d9e260c15b23d805a0371266044268629767272bd01",
+     "bytes": 453848,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/ec11d4b6aa.mp4": {
+     "sha256": "6609f5cd66425e4c012a8f6696302a5003f2cea7f18460a04a048606dbaed458",
+     "bytes": 434853,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/eeb65d4e4c.mp4": {
+     "sha256": "19d494db7181489c19c5894fca00d512707301132086d1fc39bf5797ab8d8ad8",
+     "bytes": 689940,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/eeea491781.mp4": {
+     "sha256": "8c0169858851981a95c260fc7bc71e74d228f2b4ea7219f617fb62d89aa9c643",
+     "bytes": 174261,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/f06be7c99b.mp4": {
+     "sha256": "c5036c20cfb0ce5e77cc987dad110f44f498e051c310b41eed9a6df79e7f03e9",
+     "bytes": 400195,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/f6bce4c598.mp4": {
+     "sha256": "5f090c4d37f3c2908ab3f7140e183bf960eca0abeadc919e4c850e43662759fb",
+     "bytes": 485654,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/fb1d3b5c16.mp4": {
+     "sha256": "9de4a231da9fe4b262f151cbd40cb43cee4ee501fa5a33fed26f2bff4c7ad9f1",
+     "bytes": 231134,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/fd1ab596ae.mp4": {
+     "sha256": "07e846a3beebf6462c9917d55699e518c27489cf6d7901ef37c2f4f55c0fb99d",
+     "bytes": 314437,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "clips/feb84dc7c4.mp4": {
+     "sha256": "2621779feda2e9156c3c3433cc16ae251201f1e19201930861ade3a8dab855d8",
+     "bytes": 263532,
+     "from": "page/build.py (page/clips.json)"
+    },
+    "index.html": {
+     "sha256": "12a2d23ac034fe93d22df036cdc55b62b17e774698fc170401b38ca42b2e222d",
+     "bytes": 18023,
+     "from": "record/index.html"
+    },
+    "items.json": {
+     "sha256": "dbd8a95f8e0fe1c088c751a53f33cdc3d7d5390b8b654f65d4678e0d73d51cd5",
+     "bytes": 22141,
+     "from": "page/items.json"
+    },
+    "record.json": {
+     "sha256": "7bfe8b55e53b9a52a476fc8c9c2b4204cdce8f9a13e4e58fe600af27d7cc1042",
+     "bytes": 89745,
+     "from": "record/build.py"
+    }
+   }
+  },
+  {
+   "role": "the findings report",
+   "title": "Kuafu judge calibration",
+   "url": "https://claude.ai/artifact/NnwS7RAkAc8vTKuDKrrN39",
+   "slug": "b079ed50-02f7-4e20-80fc-4d30d11a1a68",
+   "version": "1796982585-af9b",
+   "published": "2026-12-11T09:49:45Z",
+   "icon": "Chart",
+   "contract": "0.0.0",
+   "sharedWith": "the owner only",
+   "capabilities": {},
+   "files": {
+    "index.html": {
+     "sha256": "e71c4880b5cfc9d1297b36b8ccb95f649922b32c5fe82200883cc9a046caab56",
+     "bytes": 44029,
+     "from": "report/index.html (report/build.py)"
+    }
+   }
+  }
+ ]
+}
