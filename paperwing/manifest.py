@@ -166,6 +166,11 @@ shows it) and, unless "free", a Gemini judge that watches each clip against its 
 Chinese film's names, about $0.07 a clip. It writes review.json (a version keeps it; the site shows its summary); it
 changes nothing in the film and sends no request of Paperwing's. "only" reviews the film as it is, without Auto
 Produce, export or dubs. Absent, nothing is reviewed (not part of Paperwing; docs/ARCHITECTURE.md, "Automatic review").
+Two more modes measure the clip judge itself, on the film as it is (environment only, like "only"): "again" asks it
+again about every clip, "rejudge_rounds" times (1-4, default 2), and writes rejudge.json (how often its verdict changed
+with nothing changed); "pairs" sets each beat's clip beside the same beat's clip in the saved version "compare_with"
+names (e.g. "experiments/kuafu-long@1"), asks a second judge which plays the beat better, in both orders, and writes
+pairs.json. Each version keeps its file.
 
 "paperwing": "b6556b2" sends the requests of Paperwing as it was on Nov 30 (b6556b2), the code AI Studio's own Kuafu
 was made with, in place of 32bc637's: its storyboard (the Director's older instructions and schema, the model's own
@@ -199,12 +204,17 @@ from .cinema import SEAM_PAUSE_RANGE, resolve_seam_pause
 from . import voicetakes as V
 
 
-REVIEW_MODES = ("off", "on", "free", "only")
+REVIEW_MODES = ("off", "on", "free", "only", "again", "pairs")
+JUDGE_TESTS = ("again", "pairs")  # measurements of the clip judge (review.rejudge, review.compare): the film unchanged
+REJUDGE_ROUNDS = (1, 4)
 
 
 def review_from(m: dict, env=None) -> str:
-    """-> "off", "on" (free checks and the judge after the run), "free" (free checks only) or "only" (review the film
-    as it is, nothing else): PAPERWING_REVIEW when set, else the manifest's "review" (true, "free", false or absent)."""
+    """-> "off", "on" (free checks and the judge after the run), "free" (free checks only), "only" (review the film
+    as it is, nothing else), "again" (ask the clip judge again about every clip, the manifest's "rejudge_rounds"
+    times: review.rejudge) or "pairs" (judge each beat's clip side by side with the same beat's clip in the version
+    the manifest's "compare_with" names: review.compare): PAPERWING_REVIEW when set, else the manifest's "review"
+    (true, "free", false or absent)."""
     raw = ((env if env is not None else os.environ).get("PAPERWING_REVIEW") or "").strip().lower()
     if raw:
         if raw not in REVIEW_MODES:
@@ -471,6 +481,17 @@ def load(path: str) -> dict:
     beats_from(m, env={})  # and its "beats"
     paperwing_from(m)
     review_from(m, env={})  # the manifest's own "review"
+    rounds = m.get("rejudge_rounds", 2)
+    if isinstance(rounds, bool) or not isinstance(rounds, int) or not REJUDGE_ROUNDS[0] <= rounds <= REJUDGE_ROUNDS[1]:
+        raise ManifestError(f'"rejudge_rounds" must be a whole number from {REJUDGE_ROUNDS[0]} to {REJUDGE_ROUNDS[1]}')
+    if "compare_with" in m:
+        from .store import StoreError, parse_ref
+        try:
+            if not isinstance(m["compare_with"], str):
+                raise StoreError(400, "not text")
+            parse_ref(m["compare_with"])
+        except StoreError:
+            raise ManifestError('"compare_with" must name a saved version, e.g. "experiments/kuafu-long@1"') from None
     if "pronunciation" in m and not isinstance(m["pronunciation"], str):
         raise ManifestError('"pronunciation" must be text: Paperwing\'s Pronunciation Guide')
     m["_dir"] = os.path.dirname(os.path.abspath(path))
@@ -633,6 +654,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     fresh = not os.path.isfile(pj)
     if checking == "only":
         return _review_only(m, out_dir, fresh, dry_run, api_key, log, retake or remake_from_env())
+    if checking in JUDGE_TESTS:
+        return _judge_test(checking, m, out_dir, fresh, dry_run, api_key, log, retake or remake_from_env())
     if m.get("export_only"):
         return _export_only(m, out_dir, fresh, dry_run, log, retake or remake_from_env())
     if fresh and dry_run and m.get("archive"):  # a dry run writes nothing: open the archive in a scratch folder
@@ -888,6 +911,82 @@ def _review_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, api_key: str
     r = R.review(out_dir, Client(api_key=api_key, ledger=ledger, log=log), log)
     return {"estimated_usd": usd, "spent_usd": round(ledger.total - before, 4), "stopped": r.get("stopped"),
             "dubbed": [], "export_failed": []}
+
+
+def _judge_test(mode: str, m: dict, out_dir: str, fresh: bool, dry_run: bool, api_key: str | None, log, retake,
+                pull=None) -> dict:
+    """PAPERWING_REVIEW=again or pairs: measure the clip judge on the film in out_dir as it is, within the manifest's
+    budget and minutes; nothing else runs and the film is unchanged. "again": review.rejudge, writing rejudge.json.
+    "pairs": review.compare against the version the manifest's "compare_with" names, writing pairs.json; `pull`
+    (ref, folder, project, out_dir, log) writes that version's project.json and the clips that differ into folder
+    (default: from the bucket, `pull_compared`)."""
+    if fresh:
+        raise ManifestError(f"PAPERWING_REVIEW={mode}: {out_dir} has no film to judge")
+    if retake or retake_from_env() or stages_from_env():
+        raise ManifestError(f"PAPERWING_REVIEW={mode} judges the film as it is: give no stages or retakes with it")
+    if mode == "pairs" and not m.get("compare_with"):
+        raise ManifestError('PAPERWING_REVIEW=pairs needs the manifest\'s "compare_with": the version whose clips to '
+                            'set beside this film\'s (e.g. "experiments/kuafu-long@1")')
+    with open(os.path.join(out_dir, "project.json"), encoding="utf-8") as f:
+        project = json.load(f)
+    title = project.get("title") or "the film"
+    rounds = m.get("rejudge_rounds", 2)
+    with tempfile.TemporaryDirectory(prefix="paperwing-compare-") as other:
+        if mode == "again":
+            usd = R.rejudge_usd(project, rounds)
+            log(f"[paperwing] {title}: the clip judge again, {rounds}x on each clip; estimated ${usd:.2f}")
+        else:
+            other_project = (pull or pull_compared)(m["compare_with"], other, project, out_dir, log)
+            if any(R._has_clip(out_dir, s) for s in project["scenes"]):
+                n, bound = len(R.pairs_of(project, out_dir, other_project, other)), ""
+            else:  # a dry run pulls no clips, so which ones differ is not known here: every beat both have a clip for
+                theirs = {s.get("index") for s in other_project["scenes"] if s.get("videoClipUrl")}
+                n = sum(1 for s in project["scenes"] if s.get("videoClipUrl") and s.get("index") in theirs)
+                bound = "at most "
+            usd = R.compare_usd(n)
+            log(f"[paperwing] {title}: {bound}{n} beats whose clip differs from {m['compare_with']}'s, each judged "
+                f"side by side in both orders; estimated {bound}${usd:.2f}")
+        if dry_run:
+            return {"estimated_usd": usd, "spent_usd": 0.0}
+        budget, minutes = caps(m)
+        ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60)
+        before = ledger.total
+        ai = Client(api_key=api_key, ledger=ledger, log=log)
+        r = R.rejudge(out_dir, ai, log, rounds) if mode == "again" else \
+            R.compare(out_dir, other, ai, log, other_name=m["compare_with"])
+    return {"estimated_usd": usd, "spent_usd": round(ledger.total - before, 4), "stopped": r.get("stopped"),
+            "dubbed": [], "export_failed": []}
+
+
+def pull_compared(ref: str, folder: str, project: dict, out_dir: str, log) -> dict:
+    """Write the saved version `ref` names into `folder` for review.compare: its project.json, and the clips of the
+    beats whose clip differs from this film's (the others are not needed). -> its project."""
+    from .store import open_store, parse_ref, sha256_file
+    st = open_store(log=log)
+    area, film, version = parse_ref(ref)
+    rec = st.record(area, film, version)
+    if rec is None:
+        raise ManifestError(f'"compare_with": {ref} does not exist')
+    other = json.loads((rec.get("records") or {}).get("project.json") or "{}")
+    if not other.get("scenes"):
+        raise ManifestError(f'"compare_with": {ref} has no storyboard')
+    with open(os.path.join(folder, "project.json"), "w", encoding="utf-8") as f:
+        json.dump(other, f, ensure_ascii=False)
+    mine = {s.get("index"): s for s in project.get("scenes") or []}
+    files, got = rec.get("files") or {}, 0
+    for s in other["scenes"]:
+        rel, here = s.get("videoClipUrl"), mine.get(s.get("index"))
+        e = files.get(rel) if rel else None
+        if not e or not R._has_clip(out_dir, here) or R.clip_sha(out_dir, here) == e["sha256"]:
+            continue
+        path = os.path.join(folder, rel)
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        st.b.download(e["object"], path)
+        if sha256_file(path) != e["sha256"]:
+            raise ManifestError(f"{e['object']} does not match its version record")
+        got += 1
+    log(f"[paperwing] {ref}: {got} clips that differ from this film's")
+    return other
 
 
 def seam_pause_from(m: dict):

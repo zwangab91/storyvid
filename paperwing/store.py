@@ -78,7 +78,9 @@ import uuid
 from .gcs import LINK_EXPIRES, Bucket, NotFound, PreconditionFailed, StoreError, open_bucket
 
 AREAS = ("films", "experiments")
-RECORDS = ("project.json", "spend.json", "studio.json", "review.json")  # review.json: paperwing/review.py
+# review.json, rejudge.json and pairs.json: paperwing/review.py (the last two only in an experiment that measured the
+# clip judge: PAPERWING_REVIEW=again or pairs)
+RECORDS = ("project.json", "spend.json", "studio.json", "review.json", "rejudge.json", "pairs.json")
 FORMAT = 1
 ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
 WORKERS = 6
@@ -476,6 +478,10 @@ def describe(old: dict | None, new: dict) -> str:
         parts.append("edit log")
     if "review.json" in ch["records"]:
         parts.append("automatic check")
+    if "rejudge.json" in ch["records"]:
+        parts.append("clip judge asked again")
+    if "pairs.json" in ch["records"]:
+        parts.append("clips judged side by side")
     failed = failures(p, before)
     if failed:
         parts.append("; ".join(failed[:3]) + (f"; {len(failed) - 3} more failed" if len(failed) > 3 else ""))

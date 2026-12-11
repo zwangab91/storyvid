@@ -187,9 +187,17 @@ def cmd_dub(a):
 
 
 def cmd_review(a):
-    from .review import review, strips
+    from .review import compare, rejudge, review, strips
     if a.strips:
         strips(a.out, a.strips, span=a.span, width=a.width, log=_log)
+        return 0
+    if a.again or a.compare:
+        ai = Client(ledger=Ledger(os.path.join(a.out, "spend.json"), a.budget,
+                                  time.time() + a.minutes * 60 if a.minutes else None), log=_log)
+        if a.again:
+            rejudge(a.out, ai, _log, rounds=a.again)
+        if a.compare:
+            compare(a.out, a.compare, ai, _log, other_name=a.compare)
         return 0
     beats = {int(b) for b in re.split(r"[\s,]+", a.beats or "") if b} or None
     ai = None
@@ -277,6 +285,11 @@ def main(argv=None):
     v.add_argument("--minutes", type=float, default=30)
     v.add_argument("--strips", metavar="DIR", help="review nothing: from OUT/review.json, write a close-up of each "
                                                    "major problem the film shows to DIR (free)")
+    v.add_argument("--again", type=int, metavar="N", help="review nothing: ask the clip judge N more times about "
+                                                          "every clip, to see how steady it is (OUT/rejudge.json)")
+    v.add_argument("--compare", metavar="OTHER", help="review nothing: judge each beat's clip side by side with the "
+                                                      "same beat's clip in the project folder OTHER, in both orders "
+                                                      "(OUT/pairs.json)")
     v.add_argument("--span", type=float, default=1.0, help="with --strips: the seconds around each problem (default 1)")
     v.add_argument("--width", type=int, default=240, help="with --strips: each frame's width in pixels (default 240, "
                                                            "8 to a row; 640 shows details, 3 to a row)")

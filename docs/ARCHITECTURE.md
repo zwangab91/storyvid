@@ -292,7 +292,8 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   ok; 1.0 min (target 5-10): b3 1.8s the staff jumps to the other hand; narration: 夸父 read kuā fǔ (should be kuā fù)
   in b1, b2"), and `scores` the dimensions compactly ("identity=4,correctness=2,...").
 - Where it runs: a manifest's `"review"` (`true`: free checks and the judges after the run; `"free"`: the free checks
-  only) or `PAPERWING_REVIEW` (the workflow's `review` input: `on`, `free`, `only`, `off`) when a run's film is done
+  only) or `PAPERWING_REVIEW` (the workflow's `review` input: `on`, `free`, `only`, `off`, and the two measurements
+  of the judge below, `again` and `pairs`) when a run's film is done
   and nothing stopped it; `only` reviews the film as it is (the experiment's or film's latest version, its rendered film
   pulled too, and rendered again from the clips, free, when the bucket's copy has expired) and runs nothing else,
   within the manifest's budget and minutes. Estimate (`estimate_usd`, `planned_usd`): ~$0.07 a clip, ~$0.03
@@ -310,6 +311,25 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   the staff jumping hands at 2.0 s and drifting across his chest at 5.0 s. One was real but minor: a yellow ribbon
   appearing behind his head in b1. One was no defect: in b2 he keeps running with the staff upright, against the
   directions. So 3 beats needed a retake, not the 5 the judge's verdicts asked for.
+- Measuring the clip judge itself (opt-in experiments; the film and `review.json` are unchanged, and each writes its
+  own text record of the version, `store.RECORDS`). `PAPERWING_REVIEW=again` (`rejudge`) asks the clip judge again,
+  the manifest's `"rejudge_rounds"` times (1-4, default 2), about every clip, never reusing a judgment, and writes
+  `rejudge.json`: each beat's judgments (verdict, direction and motion scores, the kinds of its major findings), with
+  the stored judgment of the same clip as round 0, and `stability`: the beats whose verdict or direction score changed
+  between fresh judgments of the same clip, and between the stored one and the first fresh one (~$0.07 a clip a
+  round). `PAPERWING_REVIEW=pairs` (`compare`) sets each beat's clip beside the same beat's clip in the saved version
+  the manifest's `"compare_with"` names (`pull_compared` fetches only its project and the clips that differ), and asks
+  a second judge (`judge_pair`, `PAIR_SCHEMA`) which plays the beat better, twice, the clips in both orders: a
+  viewer's question, so it gets the tagged characters' sheets and descriptions, the beat's line with the lines before
+  and after (and a Chinese film's English caption), and the two clips each cut to what its own film shows, silent,
+  but not the beat's prompts or keyframe (which differ between versions, and the clip judge grades against them).
+  It writes `pairs.json`: per beat both answers (from "A, clearly" to "B, clearly"), whether a careful editor would keep
+  each clip, the reason, `preference` (-2 to +2 toward this film's clip), `agree` (both orders chose the same side), and
+  a `summary` with the position bias (the mean answer toward the clip shown second). ~$0.14 a call, two calls a beat
+  (a dry run pulls no clips, so its estimate counts every beat both versions have a clip for).
+  Both run like `only` (the film as it is, nothing else, within the manifest's budget and minutes;
+  `paperwing/runs/pw_kuafu_judge.json`), and locally as `python -m paperwing review <dir> --again 2` or
+  `--compare <other project dir>`.
 - A review again pays only for what changed (`reusable`): it keeps, from the folder's last review by the same
   `REVIEW_MODEL`, a beat's clip judgment while the clip has the same content (`clipSha`; a retake keeps the clip's file
   name), the narration's while every take, line and checked word does (`narrationKey`), the story's while its text

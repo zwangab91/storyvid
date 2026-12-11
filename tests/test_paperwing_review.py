@@ -559,3 +559,144 @@ def test_a_version_carries_its_review_and_who_gave_its_verdict(tmp_path):
     st.push(folder, "experiments", "kuafu-try", by="t")
     h = st.history("experiments", "kuafu-try")[-1]
     assert (h["verdict"], h["verdictBy"]) == ("pass", "owner via GitHub Actions")
+
+    # the clip judge's measurements are kept as text records too, and named in the version's summary
+    for name in ("rejudge.json", "pairs.json"):
+        with open(os.path.join(folder, name), "w") as f:
+            json.dump({"format": 1}, f)
+    n = st.push(folder, "experiments", "kuafu-try", by="t")
+    rec = st.record("experiments", "kuafu-try", n)
+    assert {"rejudge.json", "pairs.json"} <= set(rec["records"]) and not {"rejudge.json", "pairs.json"} & set(
+        rec.get("renders") or {})
+    assert "clip judge asked again" in rec["what"] and "clips judged side by side" in rec["what"]
+
+
+# ------------------------------------------------------------------ judging the judge (review modes again and pairs)
+def judge_calls(fake) -> list:
+    return [c for c in fake.calls if c[0] == R.REVIEW_MODEL]
+
+
+def test_the_clip_judge_asked_again_shows_how_often_its_verdict_changes(tmp_path, fake):
+    folder = film(tmp_path, {1: shot(72), 2: shot(72)}, narration_sec=2.0)
+    R.review(folder, client(fake), log=quiet)
+    stored = open(os.path.join(folder, "review.json"), encoding="utf-8").read()
+    asked = []
+
+    def judge(body):
+        asked.append(body)
+        n = len(asked)  # beat 1 round 1, beat 1 round 2, beat 2 round 1, beat 2 round 2
+        issues = [{"t": 0.5, "kind": "identity", "severity": "major", "what": "his hair turns white"}] if n == 4 else []
+        return {"opensOnKeyframe": True, "issues": issues, "props": "", "motion": 4, "direction": 3 if n == 2 else 4,
+                "summary": "fine"}
+    fake.judge_clip = judge
+    fake.calls.clear()
+    r = R.rejudge(folder, client(fake), log=quiet, rounds=2)
+    assert len(judge_calls(fake)) == 4  # nothing reused: every clip judged twice
+    assert [[j["round"] for j in b["judgments"]] for b in r["beats"]] == [[0, 1, 2], [0, 1, 2]]
+    assert r["beats"][1]["judgments"][2]["verdict"] == "retake" and r["beats"][1]["judgments"][2]["majors"] == ["identity"]
+    assert r["stability"] == {"beats": 2, "freshFlips": [2], "storedFlips": [], "directionChanged": [1],
+                              "retakes": {"0": 0, "1": 0, "2": 1}}
+    assert r["usd"] > 0 and json.load(open(os.path.join(folder, "rejudge.json")))["rounds"] == 2
+    assert open(os.path.join(folder, "review.json"), encoding="utf-8").read() == stored  # the review is unchanged
+    assert R.rejudge_usd(json.load(open(os.path.join(folder, "project.json"))), 2) == pytest.approx(4 * R.CLIP_USD)
+
+
+def two_films(tmp_path):
+    """This film and another version of it: the same clip for beat 1, another clip (and line) for beat 2."""
+    this = film(tmp_path / "this", {1: shot(72), 2: shot(72)}, narration_sec=2.0)
+    other = film(tmp_path / "other", {1: shot(72), 2: shot(60, start=40)}, narration_sec=2.0)
+    with open(os.path.join(this, "media", "clip-1.mp4"), "rb") as f:
+        same = f.read()
+    with open(os.path.join(other, "media", "clip-1.mp4"), "wb") as f:
+        f.write(same)
+    p = json.load(open(os.path.join(other, "project.json"), encoding="utf-8"))
+    p["scenes"][1]["narrationText"] = "The giant runs on."
+    json.dump(p, open(os.path.join(other, "project.json"), "w", encoding="utf-8"))
+    return this, other
+
+
+def test_two_clips_of_a_beat_are_judged_side_by_side_in_both_orders(tmp_path, fake):
+    this, other = two_films(tmp_path)
+    p, o = (json.load(open(os.path.join(d, "project.json"), encoding="utf-8")) for d in (this, other))
+    assert [s["index"] for s, _ in R.pairs_of(p, this, o, other)] == [2]  # beat 1's clip is the same in both
+    seen = []
+
+    def judge(body):
+        parts = body["contents"][0]["parts"]
+        seen.append(parts)
+        return {"clipA": "a", "clipB": "b", "decisive": "steadier", "keepA": len(seen) == 2, "keepB": True,
+                "verdict": "B, clearly" if len(seen) == 1 else "A, a little"}
+    fake.judge_pair = judge
+    r = R.compare(this, other, client(fake), log=quiet, other_name="experiments/kuafu-long@1")
+    assert len(judge_calls(fake)) == 2 and len(r["beats"]) == 1
+    b = r["beats"][0]
+    # the other's clip first (this one is B: +2 toward this), then this one first (A, a little: +1 toward this)
+    assert [c["first"] for c in b["calls"]] == ["other", "this"] and [c["toward"] for c in b["calls"]] == [2, 1]
+    assert b["preference"] == 1.5 and b["agree"] and b["lineChanged"]
+    assert [c["keepThis"] for c in b["calls"]] == [True, True] and [c["keepOther"] for c in b["calls"]] == [False, True]
+    assert r["summary"] == {"pairs": 1, "thisBetter": 1, "otherBetter": 0, "same": 0, "bothOrders": 1, "agree": 1,
+                            "positionBias": 0.5}
+    assert json.load(open(os.path.join(this, "pairs.json")))["other"] == "experiments/kuafu-long@1"
+    # a viewer's judge: the sheets and two silent clips, as long as each film shows them; no keyframe, no prompts
+    for parts in seen:
+        videos = [x for x in parts if x.get("inlineData", {}).get("mimeType") == "video/mp4"]
+        images = [x for x in parts if x.get("inlineData", {}).get("mimeType", "").startswith("image/")]
+        assert len(videos) == 2 and len(images) == 1
+        text = "\n".join(x.get("text", "") for x in parts)
+        assert "He runs left to right" not in text and "Kuafu runs across the plain" not in text
+        assert "This beat's line: The giant runs." in text
+    with open(os.path.join(tmp_path, "a.mp4"), "wb") as f:
+        f.write(__import__("base64").b64decode(seen[0][[i for i, x in enumerate(seen[0]) if x.get("text") == "Clip B:"][0]
+                                                         + 1]["inlineData"]["data"]))
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type:format=duration", "-of",
+                            "json", os.path.join(tmp_path, "a.mp4")], capture_output=True, text=True, check=True)
+    info = json.loads(probe.stdout)
+    assert [s["codec_type"] for s in info["streams"]] == ["video"]
+    shown = min(72 / FPS, R.visible_seconds(p, p["scenes"][1]))  # what the film shows of it, at most the whole clip
+    assert float(info["format"]["duration"]) == pytest.approx(shown, abs=0.15)
+
+
+def test_judge_tests_run_from_a_film_manifest_and_change_nothing_else(tmp_path, gem, monkeypatch):
+    this, other = two_films(tmp_path)
+    path = tmp_path / "pw_judge.json"
+    path.write_text(json.dumps({"kind": "paperwing", "film": True, "budget_usd": 5, "minutes": 10,
+                                "rejudge_rounds": 3, "compare_with": "experiments/kuafu-long@1"}), encoding="utf-8")
+    project = json.load(open(os.path.join(this, "project.json"), encoding="utf-8"))
+    monkeypatch.setenv("PAPERWING_REVIEW", "again")
+    assert M.run(str(path), this, dry_run=True, log=quiet)["estimated_usd"] == R.rejudge_usd(project, 3)
+    r = M.run(str(path), this, log=quiet)
+    assert len(gem.calls) == 6 and r["spent_usd"] > 0  # two clips, three times each, and nothing else
+    assert json.load(open(os.path.join(this, "rejudge.json")))["rounds"] == 3
+
+    pulled = []
+
+    def pull(ref, folder, proj, out_dir, log):
+        import shutil
+        pulled.append(ref)
+        shutil.copytree(other, folder, dirs_exist_ok=True)
+        return json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    monkeypatch.setattr(M, "pull_compared", pull)
+    monkeypatch.setenv("PAPERWING_REVIEW", "pairs")
+    gem.calls.clear()
+    assert M.run(str(path), this, dry_run=True, log=quiet)["estimated_usd"] == R.compare_usd(1) and not gem.calls
+    M.run(str(path), this, log=quiet)
+    assert pulled == ["experiments/kuafu-long@1"] * 2 and len(gem.calls) == 2
+    # a dry run has no clips to compare: it counts every beat both have a clip for
+    bare = tmp_path / "records-only"
+    bare.mkdir()
+    (bare / "project.json").write_text(json.dumps(project), encoding="utf-8")
+    assert M.run(str(path), str(bare), dry_run=True, log=quiet)["estimated_usd"] == R.compare_usd(2)
+    assert json.load(open(os.path.join(this, "pairs.json")))["summary"]["pairs"] == 1
+    assert json.load(open(os.path.join(this, "project.json"), encoding="utf-8")) == project
+
+    bad = tmp_path / "pw_bad.json"
+    for extra, match in (({"rejudge_rounds": 9}, "rejudge_rounds"), ({"compare_with": "no such/ref"}, "compare_with")):
+        bad.write_text(json.dumps({"kind": "paperwing", "film": True, "budget_usd": 5, "minutes": 10, **extra}))
+        with pytest.raises(M.ManifestError, match=match):
+            M.run(str(bad), this, dry_run=True, log=quiet)
+    bad.write_text(json.dumps({"kind": "paperwing", "film": True, "budget_usd": 5, "minutes": 10}))
+    with pytest.raises(M.ManifestError, match="compare_with"):
+        M.run(str(bad), this, dry_run=True, log=quiet)
+    monkeypatch.setenv("PAPERWING_RETAKE", "2")
+    with pytest.raises(M.ManifestError, match="as it is"):
+        M.run(str(path), this, dry_run=True, log=quiet)

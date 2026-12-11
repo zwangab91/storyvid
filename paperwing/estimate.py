@@ -28,6 +28,7 @@ REVIEW_CLIP_USD = 0.07  # one clip watched at JUDGE_FPS with its references
 REVIEW_VOICE_USD = 0.03  # the narration call
 REVIEW_STORY_USD = 0.03  # the story judge: text only
 REVIEW_FILM_USD, REVIEW_FILM_USD_PER_MIN = 0.03, 0.04  # the film judge: the whole film at 1 frame a second, with sound
+REVIEW_PAIR_USD = 2 * REVIEW_CLIP_USD  # review.compare: two clips of one beat side by side, with the sheets
 
 
 def review_planned_usd(beats: int) -> float:

@@ -37,13 +37,14 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import time
 
 from .cinema import (CROSSFADE_DURATION_SEC, END_CARD_CROSSFADE_SEC, END_CARD_DURATION_SEC, TITLE_CARD_DURATION_SEC,
                      resolve_seam_pause, scene_timings)
 from .estimate import REVIEW_CLIP_USD as CLIP_USD, REVIEW_FILM_USD as FILM_USD, \
-    REVIEW_FILM_USD_PER_MIN as FILM_USD_PER_MIN, REVIEW_STORY_USD as STORY_USD, REVIEW_VOICE_USD as VOICE_USD, \
-    review_planned_usd
+    REVIEW_FILM_USD_PER_MIN as FILM_USD_PER_MIN, REVIEW_PAIR_USD as PAIR_USD, REVIEW_STORY_USD as STORY_USD, \
+    REVIEW_VOICE_USD as VOICE_USD, review_planned_usd
 from .genai import Client, GeminiError, StopRun, response_text
 
 REVIEW_MODEL = "gemini-4-hydrogen"
@@ -943,6 +944,291 @@ def review(folder: str, ai: Client | None = None, log=print, free_only: bool = F
     os.replace(tmp, os.path.join(folder, "review.json"))
     log(f"[review] {out['summary']}" + (f" (${out['usd']:.2f})" if out["usd"] else ""))
     return out
+
+
+# --------------------------------------------------------------------------- judging the judge (opt-in experiments)
+# Two measurements of how far the clip judge can be trusted (ARCHITECTURE.md, "Automatic review"): the same judge
+# asked again about the same clips (`rejudge`: how often its verdict changes when nothing has), and a second judge that
+# watches two clips of one beat side by side and says which plays the beat better, without the beat's prompts or
+# keyframe (`compare`: a viewer's choice, to set against the clip judge's verdicts and the owner's own choices).
+# Neither changes the film or review.json; each writes its own file beside project.json.
+
+def _load_project(folder: str) -> dict:
+    with open(os.path.join(folder, "project.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _write(folder: str, name: str, data: dict):
+    tmp = os.path.join(folder, name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, os.path.join(folder, name))
+
+
+def _has_clip(folder: str, scene: dict | None) -> bool:
+    return bool(scene and scene.get("videoClipUrl") and os.path.isfile(os.path.join(folder, scene["videoClipUrl"])))
+
+
+def _round_of(free: dict, judgment: dict) -> dict:
+    """One judgment of a clip, as the review would weigh it: its verdict (with the free checks), its scores, the kinds
+    of its major findings in what the film shows."""
+    findings = free_findings(free) + (judgment.get("issues") or [])
+    return {"verdict": beat_verdict(findings), "direction": judgment.get("direction"), "motion": judgment.get("motion"),
+            "majors": sorted({x["kind"] for x in findings if x["severity"] == "major" and x["shown"]}),
+            "issues": judgment.get("issues") or [], "summary": judgment.get("summary") or ""}
+
+
+def rejudge_usd(project: dict, rounds: int) -> float:
+    return round(rounds * CLIP_USD * sum(1 for s in project.get("scenes") or [] if s.get("videoClipUrl")), 2)
+
+
+def stability(beats: list[dict]) -> dict:
+    """How steady the clip judge was: the beats whose verdict (retake or ok) or direction score differed between its
+    fresh judgments of the same clip, and between the stored judgment (round 0) and the first fresh one."""
+    fresh_flips, stored_flips, direction, judged = [], [], [], 0
+    retakes: dict[int, int] = {}
+    for b in beats:
+        ok = [j for j in b["judgments"] if "verdict" in j]
+        for j in ok:
+            retakes[j["round"]] = retakes.get(j["round"], 0) + (j["verdict"] == "retake")
+        fresh = [j for j in ok if j["round"] > 0]
+        if len(fresh) >= 2:
+            judged += 1
+            if len({j["verdict"] for j in fresh}) > 1:
+                fresh_flips.append(b["index"])
+            if len({j["direction"] for j in fresh}) > 1:
+                direction.append(b["index"])
+        stored = next((j for j in ok if j["round"] == 0), None)
+        if stored and fresh and stored["verdict"] != fresh[0]["verdict"]:
+            stored_flips.append(b["index"])
+    return {"beats": judged, "freshFlips": fresh_flips, "storedFlips": stored_flips, "directionChanged": direction,
+            "retakes": {str(k): v for k, v in sorted(retakes.items())}}
+
+
+def rejudge(folder: str, ai: Client, log=print, rounds: int = 2) -> dict:
+    """Ask the clip judge again, `rounds` times, about every clip in `folder`, never reusing a judgment, and write
+    folder/rejudge.json: each beat's judgments (verdict, direction and motion scores, the kinds of its major findings),
+    with the folder's stored judgment of the same clip (review.json, what `review` would reuse) as round 0, and how
+    steady the verdicts were (`stability`). A budget or time stop ends it; what was judged is kept. -> the result."""
+    project = _load_project(folder)
+    keep = reusable(project, folder)
+    out = {"format": 1, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": REVIEW_MODEL,
+           "judge": CLIP_JUDGE, "rounds": rounds, "beats": []}
+    start, stopped = ai.ledger.total, None
+    for s in project["scenes"]:
+        if not _has_clip(folder, s):
+            continue
+        free = free_checks(project, s, folder)
+        b = {"index": s.get("index"), "clipSha": clip_sha(folder, s), "visibleSec": free["visibleSec"],
+             "judgments": []}
+        old = keep["beats"].get(s.get("index"))
+        if old:
+            j = {**old["judge"], "issues": [{**x, "shown": x["t"] == 0 or x["t"] < free["visibleSec"]}
+                                            for x in old["judge"].get("issues") or []]}
+            b["judgments"].append({"round": 0, **_round_of(free, j)})
+        for r in range(1, rounds + 1):
+            if stopped:
+                break
+            slot: dict = {}
+            stopped = _guard(slot, "judge", lambda: judge_clip(ai, project, s, folder, free["visibleSec"]), log)
+            j = slot["judge"]
+            b["judgments"].append({"round": r, "error": j["error"]} if "error" in j else {"round": r, **_round_of(free, j)})
+        out["beats"].append(b)
+        log(f"[rejudge] beat {b['index']}: " + ", ".join(
+            f"r{j['round']} " + (f"{j['verdict']} d{j['direction']} {'+'.join(j['majors']) or '-'}" if "verdict" in j
+                                 else "error") for j in b["judgments"]))
+    out["stability"] = stability(out["beats"])
+    out["usd"] = round(ai.ledger.total - start, 4)
+    if stopped:
+        out["stopped"] = stopped
+    st = out["stability"]
+    log(f"[rejudge] {st['beats']} clips judged {rounds}x: verdict changed on {len(st['freshFlips'])} "
+        f"({' '.join(map(str, st['freshFlips'])) or 'none'}), direction score on {len(st['directionChanged'])}; "
+        f"stored vs fresh: {len(st['storedFlips'])} changed; retakes by round {st['retakes']} (${out['usd']:.2f})")
+    _write(folder, "rejudge.json", out)
+    return out
+
+
+PREFER = {"A, clearly": -2, "A, a little": -1, "the same": 0, "B, a little": 1, "B, clearly": 2}
+# the field names sort with the reasons before the choice, so the choice comes last whichever order the model keeps
+PAIR_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "clipA": {"type": "STRING", "description": "Clip A as a viewer sees it: what it shows of the moment, and its "
+                                                  "problems, briefly."},
+        "clipB": {"type": "STRING", "description": "The same for clip B."},
+        "decisive": {"type": "STRING", "description": "The difference that decides which is better, in one or two "
+                                                      "sentences."},
+        "keepA": {"type": "BOOLEAN", "description": "A careful film editor would keep clip A in the finished film as "
+                                                    "it is."},
+        "keepB": {"type": "BOOLEAN", "description": "The same for clip B."},
+        "verdict": {"type": "STRING", "enum": list(PREFER), "description": "Which clip plays this beat better."}},
+    "required": ["clipA", "clipB", "decisive", "keepA", "keepB", "verdict"]}
+
+
+def trimmed(src: str, seconds: float, dest: str, crf: int = 20) -> str:
+    """What the film shows of a clip, silent: its first `seconds`, without its sound, at most 1280 wide."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-t", f"{max(seconds, 0.5):.2f}", "-an",
+                    "-vf", "scale='min(1280,iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf),
+                    "-pix_fmt", "yuv420p", dest], check=True, capture_output=True)
+    return dest
+
+
+def pair_bytes(project: dict, scene: dict, folder: str, *clips: str) -> int:
+    """The media a pair request sends inline (base64 adds a third): the two clips and the tagged characters' sheets."""
+    sheets = [os.path.join(folder, c["referenceSheetImage"]) for c in project.get("characters") or []
+              if c.get("id") in (scene.get("characterIds") or []) and c.get("referenceSheetImage")]
+    return sum(os.path.getsize(p) for p in [*clips, *sheets] if os.path.isfile(p))
+
+
+def pair_request(project: dict, scene: dict, folder: str, clip_a: str, clip_b: str) -> list[dict]:
+    """The pair judge's parts: the beat's characters (sheets and descriptions), its narration with the lines around
+    it, the two clips as the film shows them (silent), the question. Not the beat's prompts or keyframe: it judges as a
+    viewer, not against what the clip was asked for."""
+    scenes = project["scenes"]
+    k = next((i for i, x in enumerate(scenes) if x is scene), 0)
+    cast = [c for c in project.get("characters") or [] if c.get("id") in (scene.get("characterIds") or [])]
+    parts: list[dict] = [{"text": "Two AI-generated animation clips were made for the same beat of a narrated "
+                                  "picture-book film in a painted paper-collage cutout style. The story is a myth or "
+                                  "fable. The film will show one of them while the narrator reads the beat's line."}]
+    for c in cast:
+        if c.get("referenceSheetImage") and os.path.isfile(os.path.join(folder, c["referenceSheetImage"])):
+            parts += [{"text": f"Character sheet of {c.get('name') or c['id']} (a reference only: it must never appear "
+                               "in a clip):"},
+                      _inline(os.path.join(folder, c["referenceSheetImage"]), _mime(c["referenceSheetImage"]))]
+    lines = "\n".join(f"- {c.get('name') or c['id']}: {c.get('description') or ''}" for c in cast) or "(no characters)"
+
+    def said(x):
+        t = x.get("narrationText") or ""
+        if project.get("language") == "zh" and x.get("translationText"):
+            t += f" (in English: {x['translationText']})"
+        return t
+    before = said(scenes[k - 1]) if k > 0 else "(the film's first beat)"
+    after = said(scenes[k + 1]) if k + 1 < len(scenes) else "(the film's last beat)"
+    parts += [{"text": "Clip A:"}, {**_inline(clip_a, "video/mp4"), "videoMetadata": {"fps": JUDGE_FPS}},
+              {"text": "Clip B:"}, {**_inline(clip_b, "video/mp4"), "videoMetadata": {"fps": JUDGE_FPS}},
+              {"text": f"""Characters, as written:
+{lines}
+
+The line before: {before}
+This beat's line: {said(scene)}
+The line after: {after}
+
+Watch both clips whole, as a viewer at normal speed would see them (they are silent here; each is exactly what the
+film shows). Which plays this beat better? Weigh what a viewer would notice: whether it shows what the line says
+happens, played at the scale the moment asks (a giant's deed must look mighty, not ordinary); whether the characters
+stay on model (face, costume, colours, a prop staying in the same hand) with no second copy, extra head or limb,
+character-sheet pose, broken anatomy, writing or sudden cut; and whether the motion is natural and alive. A glaring
+error outweighs a livelier performance. Answer "the same" only when neither is clearly better. Say for each clip
+whether a careful film editor would keep it in the finished film as it is."""}]
+    return parts
+
+
+def judge_pair(ai: Client, project: dict, scene: dict, folder: str, clip_a: str, clip_b: str) -> dict:
+    res = ai.generate_content(REVIEW_MODEL, [{"role": "user", "parts": pair_request(project, scene, folder, clip_a,
+                                                                                    clip_b)}], {
+        "responseMimeType": "application/json", "responseSchema": PAIR_SCHEMA, "temperature": 0.2},
+        purpose=f"compare clips {scene.get('index')}")
+    data = json.loads(response_text(res) or "{}")
+    if data.get("verdict") not in PREFER:
+        raise ReviewError(f"the pair judge answered {str(data.get('verdict'))[:60]!r}")
+    return {"verdict": data["verdict"], "keepA": bool(data.get("keepA")), "keepB": bool(data.get("keepB")),
+            "decisive": str(data.get("decisive") or "")[:600], "clipA": str(data.get("clipA") or "")[:600],
+            "clipB": str(data.get("clipB") or "")[:600]}
+
+
+def pairs_of(project: dict, folder: str, other: dict, other_folder: str) -> list[tuple[dict, dict]]:
+    """The beats (by number) whose clip differs between the two films, as (this film's scene, the other's)."""
+    theirs = {s.get("index"): s for s in other.get("scenes") or []}
+    out = []
+    for s in project.get("scenes") or []:
+        o = theirs.get(s.get("index"))
+        if _has_clip(folder, s) and _has_clip(other_folder, o) and clip_sha(folder, s) != clip_sha(other_folder, o):
+            out.append((s, o))
+    return out
+
+
+def compare_usd(pairs: int) -> float:
+    return round(2 * pairs * PAIR_USD, 2)
+
+
+def compare(folder: str, other_folder: str, ai: Client, log=print, other_name: str = "") -> dict:
+    """For each beat whose clip differs between the film in `folder` and the one in `other_folder` (another version,
+    matched by beat number), ask the pair judge which plays the beat better, twice, with the clips in both orders
+    (A then B, then B then A), each trimmed to what its own film shows, and write folder/pairs.json. A beat's
+    `preference` is the mean of the two answers toward this film's clip (-2: the other's clearly, +2: this one's
+    clearly); `agree` says whether the two orders chose the same side. A budget or time stop ends it. -> the result."""
+    project, other = _load_project(folder), _load_project(other_folder)
+    todo = pairs_of(project, folder, other, other_folder)
+    out = {"format": 1, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": REVIEW_MODEL,
+           "other": other_name, "beats": []}
+    start, stopped = ai.ledger.total, None
+    with tempfile.TemporaryDirectory(prefix="paperwing-pairs-") as tmp:
+        for s, o in todo:
+            if stopped:
+                break
+            n = s.get("index")
+            mine_sec, theirs_sec = visible_seconds(project, s), visible_seconds(other, o)
+            b = {"index": n, "clip": clip_sha(folder, s), "otherClip": clip_sha(other_folder, o),
+                 "visibleSec": mine_sec, "otherVisibleSec": theirs_sec,
+                 "lineChanged": (s.get("narrationText") or "") != (o.get("narrationText") or ""), "calls": []}
+            try:
+                for crf in (20, 26, 32):  # Kuafu's largest pair at 20: 11.2 MB of clips (Dec 2026)
+                    mine = trimmed(os.path.join(folder, s["videoClipUrl"]), mine_sec,
+                                   os.path.join(tmp, f"{n}-this.mp4"), crf)
+                    theirs = trimmed(os.path.join(other_folder, o["videoClipUrl"]), theirs_sec,
+                                     os.path.join(tmp, f"{n}-other.mp4"), crf)
+                    if pair_bytes(project, s, folder, mine, theirs) * 4 / 3 < INLINE_MAX:
+                        break
+                b["crf"] = crf
+            except (OSError, subprocess.CalledProcessError) as e:
+                b["error"] = str(e)[:300]
+                out["beats"].append(b)
+                continue
+            for first in ("other", "this"):
+                a, bb = (theirs, mine) if first == "other" else (mine, theirs)
+                slot: dict = {}
+                stopped = _guard(slot, "pair", lambda: judge_pair(ai, project, s, folder, a, bb), log)
+                j = slot["pair"]
+                if "error" in j:
+                    b["calls"].append({"first": first, "error": j["error"]})
+                    if stopped:
+                        break
+                    continue
+                raw = PREFER[j["verdict"]]  # toward B
+                toward = raw if first == "other" else -raw  # toward this film's clip
+                keep_this, keep_other = (j["keepB"], j["keepA"]) if first == "other" else (j["keepA"], j["keepB"])
+                b["calls"].append({"first": first, **j, "raw": raw, "toward": toward, "keepThis": keep_this,
+                                   "keepOther": keep_other})
+            done = [c for c in b["calls"] if "toward" in c]
+            if done:
+                b["preference"] = round(sum(c["toward"] for c in done) / len(done), 2)
+            if len(done) == 2:
+                sign = [(c["toward"] > 0) - (c["toward"] < 0) for c in done]
+                b["agree"] = sign[0] == sign[1]
+            out["beats"].append(b)
+            log(f"[pairs] beat {n}: " + (" | ".join(
+                f"{c['first']} first: {c.get('verdict', 'error')}" for c in b["calls"]))
+                + (f" -> {b['preference']:+.1f} toward this film's clip" if "preference" in b else ""))
+    out["summary"] = pair_summary(out["beats"])
+    out["usd"] = round(ai.ledger.total - start, 4)
+    if stopped:
+        out["stopped"] = stopped
+    sm = out["summary"]
+    log(f"[pairs] {sm['pairs']} beats: this film's clip better on {sm['thisBetter']}, the other's on "
+        f"{sm['otherBetter']}, the same on {sm['same']}; the two orders agreed on {sm['agree']} of {sm['bothOrders']}; "
+        f"position bias {sm['positionBias']:+.2f} (toward the clip shown second) (${out['usd']:.2f})")
+    _write(folder, "pairs.json", out)
+    return out
+
+
+def pair_summary(beats: list[dict]) -> dict:
+    prefs = [b["preference"] for b in beats if "preference" in b]
+    raws = [c["raw"] for b in beats for c in b.get("calls") or [] if "raw" in c]
+    both = [b for b in beats if "agree" in b]
+    return {"pairs": len(prefs), "thisBetter": sum(p > 0 for p in prefs), "otherBetter": sum(p < 0 for p in prefs),
+            "same": sum(p == 0 for p in prefs), "bothOrders": len(both), "agree": sum(b["agree"] for b in both),
+            "positionBias": round(sum(raws) / len(raws), 3) if raws else 0.0}
 
 
 STRIP_SPAN, STRIP_WIDTH, STRIP_ROW = 1.0, 240, 1920  # every frame of the second around a finding, 8 to a row

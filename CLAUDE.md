@@ -90,6 +90,11 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
   -f experiment=<id> -f review=only -f dry_run=false   # the automatic review of what <id> holds: the owner's
                                                  #   evaluation dimensions scored 1-5 (~$0.55 for a 1-min film)
                                                  #   review=on: after a run; review=free: frame checks only, $0
+gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu_judge.json -f area=experiments \
+  -f experiment=<id> -f from=films/pw_kuafu_r3@13 -f review=again -f dry_run=false   # measure the clip judge: ask
+                                                 #   it again about every clip (rejudge.json); review=pairs: each
+                                                 #   clip beside the same beat's in the manifest's "compare_with"
+                                                 #   version, judged side by side in both orders (pairs.json)
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu_nb3.json -f area=experiments \
   -f experiment=<id> -f from=films/pw_kuafu_r3@11 -f stages="sheets keyframes" -f remake="sheets keyframes" \
   -f dry_run=false                               # redraw a film's sheets and keyframes (remake: voices sheets

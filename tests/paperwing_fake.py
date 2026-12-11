@@ -185,6 +185,8 @@ class FakeGemini:
             return Resp(_gen([{"text": __import__("json").dumps({"segments": segs})}]))
         if "useCharacterReference" in props:
             return Resp(_gen([{"text": '{"useCharacterReference": true}'}]))
+        if "keepA" in props:  # its pair judge (review.compare)
+            return Resp(_gen([{"text": __import__("json").dumps(self.judge_pair(body))}]))
         if "opensOnKeyframe" in props:  # the automatic review's clip judge (paperwing/review.py)
             return Resp(_gen([{"text": __import__("json").dumps(self.judge_clip(body))}]))
         if "readings" in props:  # its narration check
@@ -198,6 +200,9 @@ class FakeGemini:
     # -------------------------------------------------------------- the automatic review's judge (tests replace these)
     def judge_clip(self, body) -> dict:
         return {"opensOnKeyframe": True, "issues": [], "props": "", "motion": 4, "summary": "fine"}
+
+    def judge_pair(self, body) -> dict:
+        return {"clipA": "", "clipB": "", "decisive": "", "keepA": True, "keepB": True, "verdict": "the same"}
 
     def judge_voice(self, body) -> dict:
         return {"readings": [], "score": 5, "delivery": "warm"}

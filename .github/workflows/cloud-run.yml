@@ -108,9 +108,9 @@ on:
         description: "How many beats a new storyboard is asked for: story = as many as the story text needs (a beat per ~8 s of it read aloud), or 5-60 (empty: the manifest's, else Paperwing's 5 to 8)"
         default: ""
       review:
-        description: "Automatic review (paperwing/review.py): on = check the film when the run ends (~$0.07 a clip); free = only the free checks; only = review the film as it is, nothing else; empty = the manifest's"
+        description: "Automatic review (paperwing/review.py): on = check the film when the run ends (~$0.07 a clip); free = only the free checks; only = review the film as it is, nothing else; again = ask the clip judge again about every clip (its manifest's rejudge_rounds times); pairs = judge each clip side by side with the same beat's clip in its manifest's compare_with version; empty = the manifest's"
         type: choice
-        options: ["", "on", "free", "only", "off"]
+        options: ["", "on", "free", "only", "again", "pairs", "off"]
         default: ""
       marked_by:
         description: "mark: who gives this verdict (claude when a Claude session records it)"

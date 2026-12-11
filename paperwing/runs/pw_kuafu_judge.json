@@ -1,0 +1,10 @@
+{
+ "kind": "paperwing",
+ "film": true,
+ "budget_usd": 191.0,
+ "minutes": 150,
+ "review": false,
+ "peak_limit": -2,
+ "rejudge_rounds": 2,
+ "compare_with": "experiments/kuafu-long@1"
+}

@@ -14,7 +14,7 @@ roles/run.viewer and roles/logging.viewer to follow runs. Standard library plus 
 
     python -m paperwing.cloudrun start paperwing/runs/pw_tortoise_r3.json [--area experiments --experiment ID
                                        --from films/ID@N|new|new:films/ID --note TEXT --stages "videos" --retake "8"
-                                       --remake "sheets keyframes" --review on|free|only --beats N|story --dry-run
+                                       --remake "sheets keyframes" --review on|free|only|again|pairs --beats N|story --dry-run
                                        --new] [--check]
     python -m paperwing.cloudrun dispatch [--check]   the run the workflow's inputs (environment) describe
     python -m paperwing.cloudrun needs-deploy     does the job run this checkout's pipeline? (deploy before a run)
@@ -53,7 +53,8 @@ INPUTS = ("MANIFEST", "AREA", "EXPERIMENT", "FROM", "NOTE", "PAPERWING_STAGES", 
 MODES = ("smart-complete", "fresh-rebuild")  # studio.MODES
 MAX_RUN_USD = 100.0  # the most one run the studio starts may be given to spend
 RUN_MINUTES = 150  # a studio run's time limit (the job's task timeout is 3 h)
-REVIEW_MODES = ("off", "on", "free", "only")  # manifest.REVIEW_MODES
+REVIEW_MODES = ("off", "on", "free", "only", "again", "pairs")  # manifest.REVIEW_MODES
+AS_IT_IS = ("only", "again", "pairs")  # review modes that judge the film as it is and make nothing
 CLIP_WORDS = ("no-sheets", "settle", "heroic", "native")  # manifest.CLIP_WORDS (this module imports no pipeline)
 REMAKE = ("voices", "sheets", "keyframes", "clips", "music")  # archive.REMAKE: what a run may make again
 BEATS_RANGE = (5, 60)  # pipeline.BEATS_RANGE: the beats a run may ask the Director for (or "story")
@@ -121,15 +122,15 @@ def check_inputs(env: dict) -> dict:
     review = str(env.get("PAPERWING_REVIEW") or "").strip().lower()
     if review and review not in REVIEW_MODES:
         raise ValueError(f"not a review mode: {review} (modes: {' '.join(REVIEW_MODES)})")
-    if review == "only" and (stages or retake or remake):
-        raise ValueError("review only reviews the film as it is: give no stages, retakes or remakes with it")
+    if review in AS_IT_IS and (stages or retake or remake):
+        raise ValueError(f"review {review} judges the film as it is: give no stages, retakes or remakes with it")
     beats = str(env.get("PAPERWING_BEATS") or "").strip().lower()
     if beats and beats != "story" and not (beats.isdigit() and BEATS_RANGE[0] <= int(beats) <= BEATS_RANGE[1]):
         raise ValueError(f"PAPERWING_BEATS must be a whole number of beats from {BEATS_RANGE[0]} to {BEATS_RANGE[1]}, "
                          f"or story (the whole manuscript)")
     beats = str(int(beats)) if beats.isdigit() else beats
-    if beats and review == "only":
-        raise ValueError("review only reviews the film as it is: give no beats with it")
+    if beats and review in AS_IT_IS:
+        raise ValueError(f"review {review} judges the film as it is: give no beats with it")
     note = (env.get("NOTE") or "").strip()
     if len(note) > 2000:
         raise ValueError("NOTE is too long (2000 characters at most)")
@@ -396,7 +397,9 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
     s.add_argument("--clips", default="", help="how the run's clips are asked for: no-sheets, settle, or both "
                                                "(default: Paperwing's request)")
     s.add_argument("--review", default="", help="on (review the film when the run ends), free (only the free checks), "
-                                                "only (review the film as it is, nothing else); default: the manifest's")
+                                                "only (review the film as it is, nothing else), again (ask the clip "
+                                                "judge again about every clip), pairs (judge each clip beside the "
+                                                "manifest's compare_with version's); default: the manifest's")
     s.add_argument("--beats", default="", help="ask the Director for about N beats (5-60), or story (the whole "
                                                "manuscript), when the run makes a storyboard; default: the manifest's")
     s.add_argument("--dry-run", action="store_true")

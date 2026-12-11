@@ -113,6 +113,7 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
                   "MINUTES": "", "MODE": "", "PAPERWING_PARALLEL": "", "EXPORT_ONLY": "false",
                   "PAPERWING_BEATS": "", "PAPERWING_REMAKE": ""}
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "Only"})["PAPERWING_REVIEW"] == "only"
+    assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "pairs"})["PAPERWING_REVIEW"] == "pairs"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_RETAKE": "8, 3 8"})["PAPERWING_RETAKE"] == "3 8"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json",
                            "PAPERWING_CLIPS": "settle, no-sheets settle"})["PAPERWING_CLIPS"] == "no-sheets settle"
@@ -134,6 +135,8 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_CLIPS": "no sheets"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "judge"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "only", "PAPERWING_RETAKE": "3"},
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "again", "PAPERWING_RETAKE": "3"},
+                {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "pairs", "PAPERWING_BEATS": "story"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "only", "PAPERWING_STAGES": "videos"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "4"},
                 {"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "61"},
