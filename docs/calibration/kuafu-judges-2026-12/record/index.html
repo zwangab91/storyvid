@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuafu takes: your calls, filed</title>
+<meta name="claude:search" content="The filled-in blind screening sheet for the Kuafu picture-book film, frozen: every pair of takes and every clip exactly as it was shown, with the call and note given for each, then which take was which and what the automatic judges said. Like an editor's completed take log or a filed dailies sheet, on a dark screening-room page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same working sheet, now filed: calm, exact, nothing to press.
+   IDEA: an editor's dailies log after the session: the takes on the dark screen, the call stamped on its slip, the key clipped behind.
+   PICTURE: the clips themselves, as large as the pane allows, exactly as they were shown.
+   COLOUR and TYPE: the sheet's own: screening-room black, paper slip, Kuafu's ochre; a cool blue only for the first take; Archivo + Noto Sans SC.
+   LAYOUT: tallies, the item as asked, its call, the revealed key, a strip of all 76, then the full log. */
+:root{color-scheme:dark;--bg:#151310;--screen:#0b0a09;--ink:#efe8dc;--dim:#a79d8f;--slip:#f3ede2;--slipink:#1d1a16;--acc:#d39233;--v1:#7fb0d6;--red:#d2654c;--line:#2e2a24}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(4vw,14px);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:20px;line-height:1.1;margin:0;font-weight:700}
+.count{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:0 auto;padding:18px max(4vw,14px) 48px}
+.intro{color:var(--dim);font-size:15px;max-width:76ch;margin:0 0 12px}
+.intro b{color:var(--ink);font-weight:600}
+.tally{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;font-size:15px}
+.tally b{font-variant-numeric:tabular-nums}
+.part{font-size:13px;color:var(--acc);font-weight:600;margin:0 0 4px}
+.line{margin:0 0 2px;font:500 19px/1.4 "Noto Sans SC",sans-serif}
+.cap{margin:0 0 14px;color:var(--dim);font-size:15px}
+.takes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+figure{margin:0;background:var(--screen);border-radius:6px;overflow:hidden;border:2px solid transparent}
+figure.picked{border-color:var(--acc)}
+figure video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+figcaption{padding:6px 10px;font-size:14px;color:var(--dim);display:flex;justify-content:space-between;gap:10px}
+figcaption .take{color:var(--ink)}
+.calls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.calls span{flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:6px;font-weight:600;background:#221f1a;color:#6f675b;border:1px solid var(--line)}
+.calls span.on{background:var(--acc);border-color:var(--acc);color:#1a1206}
+.note{margin:6px 0 6px;font-size:16px}
+.note q{color:var(--ink)}.note.none{color:var(--dim)}
+.when{font-size:13px;color:var(--dim);margin:0 0 14px}
+.slip{background:var(--slip);color:var(--slipink);border-radius:6px;padding:14px 16px;margin:8px 0 16px}
+.slip h2{font-size:15px;margin:0 0 6px}
+.slip p{margin:4px 0}
+.slip ul{margin:4px 0 0;padding-left:20px}
+.slip li{margin:3px 0}
+.slip .q{color:#5b5245}
+.tag{display:inline-block;padding:0 7px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap}
+.t-final{background:#f0d3a3;color:#3a2408}.t-v1{background:#cfe2f1;color:#10304a}.t-same{background:#ddd6ca;color:#3a352d}
+.t-ok{background:#dfe6d4;color:#2c3a1c}.t-retake{background:#f3c9bd;color:#5a1b0c}.t-unsure{background:#ddd6ca;color:#3a352d}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.nav button{font:600 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:#221f1a;color:var(--ink);cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,tr:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.strip button{width:34px;height:34px;border-radius:5px;border:1px solid var(--line);font:600 12px Archivo;cursor:pointer;background:#2a2620;color:var(--ink)}
+.strip button.final{background:var(--acc);color:#1a1206;border-color:var(--acc)}
+.strip button.v1{background:var(--v1);color:#0c2233;border-color:var(--v1)}
+.strip button.keep{background:#4a443a}
+.strip button.retake{background:var(--red);color:#1d0a05;border-color:var(--red)}
+.strip button.cur{outline:2px solid var(--ink);outline-offset:2px}
+.strip .gap{flex-basis:100%;height:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--dim);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+h2.log{font-size:20px;margin:36px 0 4px}
+.logintro{color:var(--dim);font-size:15px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--dim);border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:#1d1a16}
+td.zh{font-family:"Noto Sans SC",sans-serif}
+td .en{display:block;color:var(--dim);font-family:Archivo,sans-serif}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.takes{grid-template-columns:minmax(0,1fr)}h1{font-size:17px}.line{font-size:17px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}.stack tbody tr{border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><h1>Kuafu takes: your calls, filed</h1><span class="count" id="count">loading…</span></header>
+<main>
+<p class="intro">The blind screening sheet you filled in on 11 December 2026, frozen with your 76 answers and notes. Each item is shown <b>exactly as it was asked</b>: the same clips, the same left and right, the same order. Your call is marked and your note quoted. Below each one is what the sheet hid: which take was which, and what the two automatic judges said. <a href="asked.html">The sheet exactly as it was</a> (answers typed there stay in your browser) · <a href="https://claude.ai/artifact/NnwS7RAkAc8vTKuDKrrN39">The report</a></p>
+<div class="tally" id="tally"></div>
+<p class="part" id="part"></p>
+<p class="line" id="line"></p>
+<p class="cap" id="cap"></p>
+<div class="takes" id="takes"></div>
+<div class="calls" id="calls"></div>
+<p class="note" id="note"></p>
+<p class="when" id="when"></p>
+<div class="slip" id="key"></div>
+<div class="nav"><button id="prev">← Previous</button><button id="replay">Replay</button><button id="next">Next →</button></div>
+<div class="strip" id="strip" aria-label="All items"></div>
+<div class="legend"><span><i style="background:var(--acc)"></i>Final take better</span><span><i style="background:var(--v1)"></i>First take better</span><span><i style="background:#2a2620;border:1px solid var(--line)"></i>About the same</span><span><i style="background:#4a443a"></i>Keep it</span><span><i style="background:var(--red)"></i>Remake it</span></div>
+<h2 class="log">The whole log</h2>
+<p class="logintro">All 76 answers in the order they were asked. Final = the current film (Kuafu v13, the same clips as kuafu-long v26); first take = kuafu-long v1. Pick a row to see it above.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Beat</th><th>The line</th><th>Your call</th><th>Your note</th><th>Pair judge</th><th>Clip judge</th></tr></thead><tbody id="log"></tbody></table></div>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const LABELS = {pair: [['left', 'Left plays it better'], ['same', 'About the same'], ['right', 'Right plays it better']],
+                single: [['keep', 'Keep it'], ['unsure', 'Unsure'], ['retake', 'Remake it']]};
+const TAKE = {final: 'final take', v1: 'first take', same: 'about the same'};
+const TAKE_LONG = {final: 'final take (Kuafu v13)', v1: 'first take (kuafu-long v1)'};
+let rec = [], i = 0, nPairs = 0;
+
+const tag = (cls, text) => `<span class="tag t-${cls}">${esc(text)}</span>`;
+const ownerTake = r => r.answer.choice === 'same' ? 'same' : r[r.answer.choice].take;
+const pos = k => rec[k].part === 'pair' ? `1.${k + 1}` : `2.${k + 1 - nPairs}`;
+const utc = at => at ? at.slice(0, 10) + ' ' + at.slice(11, 16) + ' UTC' : '';
+
+function video(src, label, extra) {
+  const f = document.createElement('figure'), v = document.createElement('video'), c = document.createElement('figcaption');
+  v.src = src; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+  const a = document.createElement('span'); a.textContent = label;
+  const t = document.createElement('span'); t.className = 'take'; t.textContent = extra;
+  c.append(a, t); f.append(v, c); return f;
+}
+function pairKey(r) {
+  const p = r.pairJudge, cj = r.clipJudge, o = ownerTake(r);
+  const calls = p.calls.map(c => `<li>Asked with the ${c.finalFirst ? 'final' : 'first'} take shown first: ${tag(c.prefers, c.prefers === 'same' ? 'no preference' : (c.strength === 2 ? 'clearly ' : 'slightly ') + TAKE[c.prefers])} <span class="q">“${esc(c.decisive)}”</span></li>`).join('');
+  return `<h2>Revealed</h2>
+    <p>Left: <b>${esc(TAKE_LONG[r.left.take])}</b> · Right: <b>${esc(TAKE_LONG[r.right.take])}</b></p>
+    <p>You chose: ${tag(o, o === 'same' ? 'about the same' : 'the ' + TAKE[o])}</p>
+    <p>Pair judge: ${tag(p.prefers, p.prefers === 'same' ? 'no preference' : 'the ' + TAKE[p.prefers])} ${p.agree ? 'both orders agree' : 'the two orders disagree'} (score ${p.preference > 0 ? '+' : ''}${p.preference} toward the final take)</p>
+    <ul>${calls}</ul>
+    <p>Clip judge, each take on its own (stored verdicts): final ${tag(cj.final.verdict, cj.final.verdict)} direction ${esc(cj.final.direction)} · first take ${tag(cj.v1.verdict, cj.v1.verdict)} direction ${esc(cj.v1.direction)}</p>`;
+}
+function singleKey(r) {
+  const cj = r.clipJudge;
+  const majors = cj.majors && cj.majors.length ? `<ul>${cj.majors.map(m => `<li class="q">${esc(m)}</li>`).join('')}</ul>` : '';
+  const fresh = r.fresh.map(f => `<li>Asked again, round ${esc(f.round)}: ${tag(f.verdict, f.verdict)} <span class="q">${esc(f.summary || '')}</span></li>`).join('');
+  const pk = r.pairJudgeKeeps ? `<p>Pair judge, beside the first take: ${r.pairJudgeKeeps.every(Boolean) ? 'would keep this take in both calls' : r.pairJudgeKeeps.some(Boolean) ? 'would keep it in one call of two' : 'would not keep it in either call'}</p>` : '<p>Pair judge: not asked (this beat has had only this take)</p>';
+  return `<h2>Revealed</h2>
+    <p>This is the final film's clip (Kuafu v13), beat ${esc(r.beat)}. You said: ${tag(r.answer.choice === 'retake' ? 'retake' : r.answer.choice === 'keep' ? 'ok' : 'unsure', LABELS.single.find(x => x[0] === r.answer.choice)[1].toLowerCase())}</p>
+    <p>Clip judge, stored verdict (the one the film's review used): ${tag(cj.verdict, cj.verdict)} direction ${esc(cj.direction)}</p>${majors}
+    <ul>${fresh}</ul>${pk}`;
+}
+function render() {
+  const r = rec[i]; if (!r) return;
+  $('part').textContent = r.part === 'pair' ? `Part 1 · which take · ${i + 1} of ${nPairs} · beat ${r.beat}` : `Part 2 · remake it? · ${i + 1 - nPairs} of ${rec.length - nPairs} · beat ${r.beat}`;
+  $('line').textContent = r.line || ''; $('cap').textContent = r.caption || '';
+  const t = $('takes'); t.replaceChildren();
+  if (r.part === 'pair') {
+    t.style.setProperty('--n', 2);
+    const L = video(r.left.clip, 'Left', r.left.seconds.toFixed(1) + ' s'), R = video(r.right.clip, 'Right', r.right.seconds.toFixed(1) + ' s');
+    if (r.answer.choice === 'left') L.classList.add('picked'); if (r.answer.choice === 'right') R.classList.add('picked');
+    t.append(L, R);
+  } else { t.style.setProperty('--n', 1); t.append(video(r.clip, 'Current film', r.seconds.toFixed(1) + ' s')); }
+  const c = $('calls'); c.replaceChildren();
+  for (const [val, label] of LABELS[r.part]) { const s = document.createElement('span'); s.textContent = label; if (r.answer.choice === val) s.className = 'on'; c.append(s); }
+  const n = $('note'); n.replaceChildren();
+  if (r.answer.note) { n.className = 'note'; n.append('Your note: '); const q = document.createElement('q'); q.textContent = r.answer.note; n.append(q); }
+  else { n.className = 'note none'; n.textContent = 'No note.'; }
+  $('when').textContent = 'Answered ' + utc(r.answer.at);
+  $('key').innerHTML = r.part === 'pair' ? pairKey(r) : singleKey(r);
+  $('prev').disabled = i === 0; $('next').disabled = i === rec.length - 1;
+  for (const b of $('strip').querySelectorAll('button')) b.classList.toggle('cur', +b.dataset.k === i);
+}
+function go(k) { if (k < 0 || k >= rec.length) return; i = k; if (location.hash !== '#' + rec[k].id) location.hash = rec[k].id; else render(); }
+function build() {
+  nPairs = rec.filter(r => r.part === 'pair').length;
+  const pairs = rec.filter(r => r.part === 'pair'), singles = rec.filter(r => r.part === 'single');
+  const ct = (arr, f) => arr.reduce((m, r) => (m[f(r)] = (m[f(r)] || 0) + 1, m), {});
+  const po = ct(pairs, ownerTake), so = ct(singles, r => r.answer.choice);
+  $('count').textContent = `${rec.filter(r => r.answer && r.answer.choice).length} of ${rec.length} answered · frozen`;
+  $('tally').innerHTML = `<span>Part 1, ${pairs.length} pairs: final take better <b>${po.final || 0}</b> · first take better <b>${po.v1 || 0}</b> · about the same <b>${po.same || 0}</b></span><span>Part 2, ${singles.length} clips: keep <b>${so.keep || 0}</b> · remake <b>${so.retake || 0}</b> · unsure <b>${so.unsure || 0}</b></span><span>Notes written: <b>${rec.filter(r => r.answer.note).length}</b></span>`;
+  const s = $('strip');
+  rec.forEach((r, k) => {
+    if (k > 0 && r.part !== rec[k - 1].part) { const g = document.createElement('span'); g.className = 'gap'; s.append(g); }
+    const b = document.createElement('button'); b.dataset.k = k;
+    b.textContent = String(r.part === 'pair' ? k + 1 : k + 1 - nPairs);
+    b.className = r.part === 'pair' ? ownerTake(r) : r.answer.choice;
+    b.setAttribute('aria-label', `${r.part === 'pair' ? 'Pair' : 'Clip'} ${b.textContent}, beat ${r.beat}`);
+    b.addEventListener('click', () => go(k)); s.append(b);
+  });
+  $('log').innerHTML = rec.map((r, k) => {
+    const call = r.part === 'pair' ? (() => { const o = ownerTake(r); return `${esc(LABELS.pair.find(x => x[0] === r.answer.choice)[1])} ${tag(o, o === 'same' ? 'same' : TAKE[o])}`; })()
+      : tag(r.answer.choice === 'keep' ? 'ok' : r.answer.choice, LABELS.single.find(x => x[0] === r.answer.choice)[1]);
+    const pj = r.part === 'pair' ? `${tag(r.pairJudge.prefers, r.pairJudge.prefers === 'same' ? 'none' : TAKE[r.pairJudge.prefers])}${r.pairJudge.agree ? '' : ' orders disagree'}`
+      : r.pairJudgeKeeps ? (r.pairJudgeKeeps.every(Boolean) ? 'keep (2 of 2)' : r.pairJudgeKeeps.some(Boolean) ? 'keep (1 of 2)' : 'not keep') : '';
+    const cj = r.part === 'pair' ? `final ${tag(r.clipJudge.final.verdict, r.clipJudge.final.verdict)} first ${tag(r.clipJudge.v1.verdict, r.clipJudge.v1.verdict)}`
+      : `${tag(r.clipJudge.verdict, r.clipJudge.verdict)} again: ${r.fresh.map(f => tag(f.verdict, f.verdict)).join(' ')}`;
+    return `<tr tabindex="0" data-k="${k}"><td class="num">${pos(k)}</td><td class="num">${esc(r.beat)}</td><td class="zh">${esc(r.line)}<span class="en">${esc(r.caption)}</span></td><td>${call}</td><td>${esc(r.answer.note)}</td><td>${pj}</td><td>${cj}</td></tr>`;
+  }).join('');
+  $('log').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) { go(+tr.dataset.k); window.scrollTo({top: 0, behavior: 'smooth'}); } });
+  $('log').addEventListener('keydown', e => { if (e.key === 'Enter') { const tr = e.target.closest('tr'); if (tr) { go(+tr.dataset.k); window.scrollTo({top: 0}); } } });
+}
+function fromHash() { const k = rec.findIndex(r => '#' + r.id === location.hash); i = k >= 0 ? k : 0; render(); }
+$('prev').addEventListener('click', () => go(i - 1));
+$('next').addEventListener('click', () => go(i + 1));
+$('replay').addEventListener('click', () => { for (const v of document.querySelectorAll('video')) { v.currentTime = 0; v.play().catch(() => {}); } });
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('tbody')) return;
+  if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'ArrowRight') go(i + 1);
+});
+window.addEventListener('hashchange', fromHash);
+fetch('record.json').then(r => r.json()).then(d => { rec = d; build(); fromHash(); })
+  .catch(() => { $('count').textContent = 'could not load the record'; });
+}
+</script>
+</body>
+</html>

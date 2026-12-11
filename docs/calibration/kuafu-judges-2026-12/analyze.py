@@ -200,7 +200,8 @@ for b in rj:
     if len(f) >= 2:
         for k in set(f[0]["majors"]) ^ set(f[1]["majors"]):
             kinds[k] += 1
-p(f"- Kinds of major finding reported in one fresh round only: {dict(kinds)}.")
+kinds = dict(sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0])))  # the same order on every run
+p(f"- Kinds of major finding reported in one fresh round only: {kinds}.")
 p(f"- Pair judge: both orders chose the same side on {pct(sum(1 for b in pj if pj[b]['agree']), len(pj))}; where "
   f"they did, it matched the owner on {sum(1 for b in both_agree if sign(pj[b]['preference']) == owner_pair(b))} of "
   f"{len(both_agree)} decisive calls.\n")

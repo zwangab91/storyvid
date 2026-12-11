@@ -45,7 +45,7 @@ A judge 'remakes' a clip when it reports a major problem in what the film shows.
 
 - Clip judge, the same clip asked twice afresh: the verdict changed on 4/42 (10 %) ([8, 16, 34, 37]); the direction score on 12 (by one point each); retakes per round {'1': 24, '2': 24}.
 - Clip judge, the stored judgment against the first fresh one: the verdict changed on 9/42 (21 %) ([8, 9, 16, 18, 20, 23, 30, 39, 40]). Across all three judgments, 11/42 (26 %) clips got both verdicts ([8, 9, 16, 18, 20, 23, 30, 34, 37, 39, 40]). The stored judgments (and the page) used the kuafu-long v27 cut; the fresh ones the film's current cut, where the seam pause shows up to 0.8 s more of 16 clips ([5, 6, 10, 15, 16, 20, 21, 25, 26, 30, 31, 32, 35, 39, 40, 41]), which can move a problem into what the film shows.
-- Kinds of major finding reported in one fresh round only: {'prop': 2, 'identity': 2, 'direction': 4, 'other': 1}.
+- Kinds of major finding reported in one fresh round only: {'direction': 4, 'identity': 2, 'prop': 2, 'other': 1}.
 - Pair judge: both orders chose the same side on 26/34 (76 %); where they did, it matched the owner on 19 of 23 decisive calls.
 
 ## 5. Every beat

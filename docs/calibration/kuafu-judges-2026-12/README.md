@@ -5,6 +5,9 @@ automatic clip judge three times and to a new side-by-side judge twice. This fol
 run, what the owner saw and answered, what each judge said, the analysis and its conclusions. `analyze.py` recomputes
 every number below from the files here (`python3 analyze.py > results.md`); `results.md` has every table and a row for
 every beat. The same report as a page: https://claude.ai/artifact/NnwS7RAkAc8vTKuDKrrN39 (private to the owner).
+The questionnaire itself, its 76 clips and the owner's answers, frozen:
+https://claude.ai/artifact/EQsoBBqrWwAcC7a61tYMuD (private to the owner; "The questionnaire, exactly" below says how it
+can be rebuilt byte for byte).
 
 ## In short
 
@@ -80,9 +83,32 @@ tests".
 - Each item showed the beat's Chinese line and English caption, and had an optional note box.
 - The 76 clip files were 640 px wide, H.264 at CRF 27, with no sound. Their names hide which take they are.
   `page/clips.json` gives each file's source (version, beat, the source clip's sha256 in the bucket) and its own
-  sha256. The clips themselves stay in the private bucket.
+  sha256. The 76 files are not in this repository (it is public, and they are unreleased film); they are in the two
+  private pages above, and `page/build.py` rebuilds them byte for byte from the bucket (next section).
 - `answers.json` holds the owner's 76 answers as saved. `items.json` holds the unblinded items: which side showed
   which take, the line and caption, the clip hashes and the clip judge's stored verdicts.
+
+**The questionnaire, exactly.** Everything the owner saw can be put back as it was, three ways, each checked on
+2026-12-11:
+- The live page (https://claude.ai/artifact/KYTGedPF1mWgmbKnYKdWyh, version `1796977138-77d9`) serves `index.html`,
+  `items.json` and 76 clips whose sha256 are those of `page/index.html`, `page/items.json` and `page/clips.json`. Its
+  database still held the 76 answers of `answers.json`, unchanged since the last one at 09:37:49 UTC. That page still
+  accepts answers, so it is not the record.
+- The frozen record (https://claude.ai/artifact/EQsoBBqrWwAcC7a61tYMuD) holds the same 76 clip files (same sha256),
+  the page unchanged as `asked.html` with its `items.json`, and `index.html`, which shows each item as it was asked
+  (same clips, same sides, same order) with the owner's call and note, then which take was which and what each judge
+  said, and a log of all 76. `record/` builds it: `python3 record/build.py <clips dir> <out dir>` checks every clip
+  against `page/clips.json` and writes the page's files.
+- From the bucket, byte for byte: pull the two versions (`python -m paperwing.store --studio
+  https://paperwing-studio.vercel.app pull experiments/kuafu-long@1 <v1>` and `... pull films/pw_kuafu_r3@13
+  <final>`), then `python3 page/build.py --v1 <v1> --final <final> --out <dir>`. It is the build that made the page,
+  as one script: the pairs are the beats whose clip changed; each clip is cut at its `pageSeconds` and encoded with
+  `ffmpeg -t <s> -an -vf scale=640:-2 -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart
+  -threads 6`; `random.Random(20261211)` draws the sides and both shuffles; the names are
+  `sha256("kuafu-calib-clips/a<beat>.mp4")[:10]` (v1) or `.../f<beat>.mp4` (final). On Ubuntu's ffmpeg
+  6.1.1-3ubuntu5 it gave 76 of 76 clips and `items.json` byte-identical (1 min 16 s on 4 cores). The thread count
+  matters: x264 with 4 threads gives other bytes; 6 is what it picked by itself on the 4-core machine that made the
+  page. Another ffmpeg build may give other bytes for the same pictures; the script says so per clip.
 
 **The judges** (all `gemini-4-hydrogen`, `paperwing/review.py`, run at commit `dab49a1` on the Cloud Run job):
 
@@ -226,6 +252,8 @@ and motion that reads as natural. Neither judge rewards a change of angle.
 | `items.json` | the 76 items unblinded: part, beat, line, caption, which take on which side, clip sha256, the seconds each showed, the clip judge's stored verdicts |
 | `pairs.json` | the pair judge's record (both calls per beat, keep answers, reasons, summary) |
 | `rejudge.json` | the clip judge asked again (every judgment, the issues, stability) |
-| `page/index.html`, `page/items.json` | the calibration page as published (the clips are not in the repo) |
+| `page/index.html`, `page/items.json` | the calibration page as published, byte for byte (the clips are not in the repo: see "The questionnaire, exactly") |
 | `page/clips.json` | each page clip: source version and beat, source and file sha256, seconds |
+| `page/build.py` | rebuilds the page's 76 clips and `items.json` byte for byte from the two versions in the bucket, and checks them |
+| `record/` | the frozen record page with the owner's answers (`index.html`) and what assembles it (`build.py`) |
 | `report/` | the published report page (`index.html`) and what builds it from this folder (`python3 report/build.py . report/index.html`) |
