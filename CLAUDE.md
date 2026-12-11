@@ -181,6 +181,12 @@ marked failed after saving everything: export locally with the command above.
 - A pilot manifest without `"mode": "fresh-rebuild"` keeps the pilot's own five-beat storyboard (old prompts, Kuafu in
   only three beats). Paperwing's current films come from a fresh rebuild (the Director re-run on the manuscript with
   search grounding); use the `*_r3` manifests, which do that, to match them.
+- The clip judge's "retake" verdict does not match the owner's eye (`docs/calibration/kuafu-judges-2026-12/`): of the
+  clips it would remake, about one in five are ones the owner would. It flags prompt compliance (stillness, walking in
+  place, which hand holds a prop) the owner tolerates, and misses what the owner remakes for: props appearing or
+  jumping, identical cloned people, a figure of speech drawn literally, a shot out of style. Treat its findings as a
+  list to look at, not a gate. To choose between two takes of a beat, the pair judge (`review=pairs`, both orders)
+  matched the owner on 22 of 30.
 - Omni sometimes ignores the keyframe as frame 0 and drifts off-model late in long multi-character clips. Inspect
   every clip (keyframe vs frames at 0/35/65/97 %; `python -m paperwing review <dir> --free` flags sheet frames, cuts
   and wrong openings first) before calling a film done; retake one that drifted (`retake`).

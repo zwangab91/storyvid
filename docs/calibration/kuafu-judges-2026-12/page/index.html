@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuafu takes: your calls</title>
+<meta name="claude:search" content="A blind screening sheet for the Kuafu picture-book film: watch two takes of the same beat side by side and pick the better one, then watch each clip of the current film and say whether you would remake it. Answers are saved as you go. Like an editor's take log or a dailies review sheet, on a dark screening-room page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet working sheet for one person, calls made quickly and honestly.
+   IDEA: an editor's dailies log in a screening room: the takes on a dark screen, a paper slip for the call.
+   PICTURE: the clips themselves, as large as the pane allows.
+   COLOUR and TYPE: warm screening-room black, paper slip, ochre from Kuafu's tunic as the one accent; Archivo + Noto Sans SC.
+   LAYOUT: progress bar, the beat's line, the takes, three calls, a strip of every item to jump around. */
+:root{color-scheme:dark;--bg:#151310;--screen:#0b0a09;--ink:#efe8dc;--dim:#a79d8f;--slip:#f3ede2;--slipink:#1d1a16;--acc:#d39233;--line:#2e2a24}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(4vw,14px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;line-height:1.1;margin:0;font-weight:700}
+.bar{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+.count{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.intro{color:var(--dim);font-size:15px;max-width:70ch;margin:0 0 14px}
+.intro b{color:var(--ink);font-weight:600}
+.part{font-size:13px;color:var(--acc);font-weight:600;margin:0 0 4px}
+.line{margin:0 0 2px;font:500 19px/1.4 "Noto Sans SC",sans-serif}
+.cap{margin:0 0 14px;color:var(--dim);font-size:15px}
+.takes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+figure{margin:0;background:var(--screen);border-radius:6px;overflow:hidden}
+figure video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+figcaption{padding:6px 10px;font-size:14px;color:var(--dim);display:flex;justify-content:space-between}
+.calls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.calls button,.nav button,.tool{font:600 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:#221f1a;color:var(--ink);cursor:pointer}
+.calls button{flex:1 1 160px;background:var(--slip);color:var(--slipink);border-color:var(--slip)}
+.calls button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a1206}
+.calls kbd{font:12px Archivo;opacity:.6;margin-left:6px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{display:flex;gap:10px;align-items:center;margin:6px 0 14px}
+.note input{flex:1;font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:#1d1a16;color:var(--ink)}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.strip button{width:34px;height:34px;border-radius:5px;border:1px solid var(--line);background:transparent;color:var(--dim);font:600 12px Archivo;cursor:pointer}
+.strip button.done{background:#3a2e1c;color:var(--ink);border-color:#5a4524}
+.strip button.cur{outline:2px solid var(--acc)}
+.strip .gap{flex-basis:100%;height:0}
+.status{font-size:13px;color:var(--dim);margin-top:12px}
+.endnote{background:var(--slip);color:var(--slipink);border-radius:6px;padding:14px 16px;margin-top:16px;display:none}
+@media(max-width:700px){.takes{grid-template-columns:minmax(0,1fr)}h1{font-size:17px}.line{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Kuafu takes: your calls</h1><div class="bar" aria-hidden="true"><i id="bar"></i></div><span class="count" id="count">loading…</span></header>
+<main>
+<p class="intro" id="intro"><b>Part 1, 34 beats:</b> two takes of the same beat, in random order, cut where the film cuts and without sound. Pick the one that plays the beat better as a viewer would see it: acting, the character staying himself, props, the moment's size. <b>Part 2, 42 clips:</b> say whether you would remake each clip of the current film if remaking cost nothing. Go with your first impression; it saves as you go, and you can stop any time.</p>
+<p class="part" id="part"></p>
+<p class="line" id="line"></p>
+<p class="cap" id="cap"></p>
+<div class="takes" id="takes"></div>
+<div class="calls" id="calls"></div>
+<div class="note"><input id="note" placeholder="Optional: why, in a few words" aria-label="Optional note"></div>
+<div class="nav"><button id="prev">← Previous</button><button class="tool" id="replay">Replay</button><button id="next">Next →</button></div>
+<div class="strip" id="strip" aria-label="All items"></div>
+<div class="endnote" id="end">All done. Thank you. Tell Claude in the chat and it will compare your calls with the automatic judges.</div>
+<p class="status" id="status">Saving: checking…</p>
+<p><button class="tool" id="copy">Copy my answers</button></p>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const KEY = 'kuafu-calib-v1';
+let items = [], i = 0, answers = {}, db = null;
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); answers = s.answers || {}; i = s.i || 0; } catch (e) {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({answers, i})); } catch (e) {} };
+const CALLS = {pair: [['left', 'Left plays it better', '1'], ['same', 'About the same', '2'], ['right', 'Right plays it better', '3']],
+               single: [['keep', 'Keep it', '1'], ['unsure', 'Unsure', '2'], ['retake', 'Remake it', '3']]};
+
+function video(src, label) {
+  const f = document.createElement('figure'), v = document.createElement('video'), c = document.createElement('figcaption');
+  v.src = src; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+  const a = document.createElement('span'); a.textContent = label; const t = document.createElement('span');
+  v.addEventListener('loadedmetadata', () => { t.textContent = v.duration.toFixed(1) + ' s'; });
+  c.append(a, t); f.append(v, c); return f;
+}
+function render() {
+  const it = items[i]; if (!it) return;
+  const nPairs = items.filter(x => x.part === 'pair').length;
+  const pos = it.part === 'pair' ? i + 1 : i + 1 - nPairs;
+  $('part').textContent = it.part === 'pair' ? `Part 1 · which take · ${pos} of ${nPairs}` : `Part 2 · remake it? · ${pos} of ${items.length - nPairs}`;
+  $('line').textContent = it.line || ''; $('cap').textContent = it.caption || '';
+  const t = $('takes'); t.replaceChildren();
+  if (it.part === 'pair') { t.style.setProperty('--n', 2); t.append(video(it.left, 'Left'), video(it.right, 'Right')); }
+  else { t.style.setProperty('--n', 1); t.append(video(it.clip, 'Current film')); }
+  const a = answers[it.id] || {};
+  const c = $('calls'); c.replaceChildren();
+  for (const [val, label, k] of CALLS[it.part]) {
+    const b = document.createElement('button'); b.textContent = label;
+    const kb = document.createElement('kbd'); kb.textContent = k; b.append(kb);
+    b.setAttribute('aria-pressed', a.choice === val ? 'true' : 'false');
+    b.addEventListener('click', () => choose(val)); c.append(b);
+  }
+  $('note').value = a.note || '';
+  $('prev').disabled = i === 0; $('next').disabled = i === items.length - 1;
+  progress(); keep();
+}
+function progress() {
+  const n = items.filter(x => answers[x.id] && answers[x.id].choice).length;
+  $('count').textContent = `${n} of ${items.length} answered`;
+  $('bar').style.width = (100 * n / Math.max(1, items.length)) + '%';
+  $('end').style.display = n === items.length ? 'block' : 'none';
+  const s = $('strip'); s.replaceChildren();
+  items.forEach((x, k) => {
+    if (k > 0 && x.part !== items[k - 1].part) { const g = document.createElement('span'); g.className = 'gap'; s.append(g); }
+    const nP = items.filter(y => y.part === 'pair').length;
+    const b = document.createElement('button'); b.textContent = String(x.part === 'pair' ? k + 1 : k + 1 - nP);
+    b.className = (answers[x.id] && answers[x.id].choice ? 'done' : '') + (k === i ? ' cur' : '');
+    b.setAttribute('aria-label', (x.part === 'pair' ? 'Pair ' : 'Clip ') + b.textContent);
+    b.addEventListener('click', () => { i = k; render(); }); s.append(b);
+  });
+}
+async function save(id) {
+  keep();
+  if (!db) return;
+  try { await db.doc('answers/' + id).set({...answers[id]}); $('status').textContent = 'Saving: saved for Claude to read.'; }
+  catch (e) { $('status').textContent = 'Saving: kept in this browser only (' + (e && e.code || 'error') + '). Use Copy my answers.'; }
+}
+function choose(val) {
+  const it = items[i];
+  answers[it.id] = {choice: val, note: $('note').value.trim(), at: new Date().toISOString()};
+  save(it.id);
+  if (i < items.length - 1) { i++; render(); } else render();
+}
+$('note').addEventListener('change', () => {
+  const it = items[i]; const a = answers[it.id];
+  if (a) { a.note = $('note').value.trim(); save(it.id); }
+});
+$('prev').addEventListener('click', () => { if (i > 0) { i--; render(); } });
+$('next').addEventListener('click', () => { if (i < items.length - 1) { i++; render(); } });
+$('replay').addEventListener('click', () => { for (const v of document.querySelectorAll('video')) { v.currentTime = 0; v.play().catch(() => {}); } });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(answers)); $('copy').textContent = 'Copied'; }
+  catch (e) { $('copy').textContent = 'Copy failed'; }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const it = items[i]; if (!it) return;
+  const k = CALLS[it.part].find(c => c[2] === e.key);
+  if (k) choose(k[0]);
+  else if (e.key === 'ArrowLeft') $('prev').click();
+  else if (e.key === 'ArrowRight') $('next').click();
+});
+fetch('items.json').then(r => r.json()).then(d => { items = d; if (i >= items.length) i = 0; render(); })
+  .catch(() => { $('count').textContent = 'could not load the clips list'; });
+(async () => {
+  let timer = setTimeout(() => { $('status').textContent = 'Saving: kept in this browser for now; the shared store has not answered yet.'; }, 10000);
+  for (let k = 0; k < 50 && !(window.claude && window.claude.use); k++) await new Promise(r => setTimeout(r, 100));
+  try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); $('status').textContent = 'Saving: kept in this browser only. When done, use Copy my answers and paste them in the chat.'; return; }
+  db.collection('answers').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('status').textContent = 'Saving: on, Claude can read your answers.'; }
+    let changed = false;
+    for (const d of snap.docs) {
+      const v = d.data(); const mine = answers[d.id];
+      if (v && v.choice && (!mine || (v.at || '') > (mine.at || ''))) { answers[d.id] = {...v}; changed = true; }
+    }
+    if (changed && items.length) render();
+  }, e => { clearTimeout(timer); $('status').textContent = 'Saving: kept in this browser only (' + e.code + '). Use Copy my answers.'; });
+})();
+}
+</script>
+</body>
+</html>

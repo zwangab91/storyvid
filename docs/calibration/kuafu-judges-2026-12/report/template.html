@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuafu judge calibration</title>
+<meta name="claude:search" content="A report on calibrating a film studio's automatic clip judges against the owner's own blind calls on 76 clips of a painted-paper picture-book film. A strip of the film's 42 beats lines up each rater's calls, followed by agreement tables, judge noise, the failure kinds the judges miss, conclusions and recommendations. Like an editor's dailies report or a model evaluation write-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a findings report for the studio's owner, decision first
+   IDEA an editor's dailies sheet: every beat of the film in a row, each rater's mark stamped under it like a seal
+   PICTURE the 42-beat strip: the owner's calls and each judge's, cell by cell, so agreement shows as aligned colour
+   COLOUR white paper, ink, seal red for the final take and for "remake", slate for the first take
+   TYPE Schibsted Grotesk throughout, 800 for the title and figures
+   LAYOUT title and finding across the top, four figures in a row, the strip full width; then ruled sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#151413,#ece8e2);--mute:light-dark(#66615b,#a49d94);--rule:light-dark(#dcd8d2,#35322e);--panel:light-dark(#f4f2ef,#1d1b19);--red:light-dark(#c8281e,#ec5a45);--slate:light-dark(#3d5a80,#8eaed8);--faint:light-dark(#ebe8e3,#2a2724)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk","Helvetica Neue",Arial,"PingFang SC","Noto Sans SC",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h3{font-size:17px;margin:22px 0 6px}
+p,li{max-width:72ch}
+.lede{font-size:18px;max-width:80ch;margin:0}
+.meta{color:var(--mute);font-size:14px;margin:10px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin:26px 0 22px}
+.fig1{border-top:3px solid var(--ink);padding-top:8px}
+.fig1 b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.fig1 span{font-size:14px;color:var(--mute);display:block}
+.fig1.red{border-color:var(--red)}
+.fig1.red b{color:var(--red)}
+.scroll{overflow-x:auto}
+.strip{min-width:720px;display:grid;grid-template-columns:13.5em repeat(42,minmax(0,1fr));gap:3px 2px;font-size:13px;align-items:center}
+.strip .lab{padding-right:10px;line-height:1.2}
+.strip .num{font-size:11px;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+.c{height:22px;border-radius:2px;background:var(--faint);position:relative}
+.c.f{background:var(--red)}
+.c.v{background:var(--slate)}
+.c.s{background:linear-gradient(90deg,var(--red) 50%,var(--slate) 50%);opacity:.55}
+.c.w{opacity:.5}
+.c.dis{outline:1.5px dashed var(--ink);outline-offset:-1.5px}
+.c.r{background:var(--red)}
+.c.k{background:var(--faint)}
+.tri{display:flex;flex-direction:column;gap:1px;height:22px}
+.tri i{flex:1;background:var(--faint);border-radius:1px}
+.tri i.on{background:var(--red)}
+.gap{grid-column:1/-1;height:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:2px;display:inline-block;background:var(--faint)}
+nav.links{display:flex;gap:6px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg);font-size:14px}
+nav.links a{color:var(--ink);text-decoration:none;white-space:nowrap}
+nav.links a:hover,nav.links a:focus-visible{color:var(--red);text-decoration:underline}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:2}}
+section{border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--red);background:var(--panel);font-size:15px}
+blockquote p{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;font-size:14px;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hi td{font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+code{font-size:14px;background:var(--panel);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.beats td{font-size:14px}
+.beats .zh{display:block;color:var(--mute)}
+ol li,ul li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none;max-width:45%}.stack td.n{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>The side-by-side judge agrees with you; the clip judge's "remake" doesn't, yet</h1>
+<p class="lede">You judged 76 Kuafu clips blind. On which of two takes plays a beat better, the new side-by-side judge matched your call on 22 of 30 pairs. The clip judge would remake about four clips you keep for every one you'd remake. It grades how closely a clip follows its motion prompt; you remake for what a viewer sees as wrong.</p>
+<p class="meta">2026-12-11 · Kuafu chases the sun (pw_kuafu_r3 v13) against its first build (kuafu-long v1) · two paid judge tests, $__USD__ · record in the repo at <code>docs/calibration/kuafu-judges-2026-12/</code></p>
+<div class="figs">
+<div class="fig1 red"><b>26 of 34</b><span>changed beats where you prefer the final take (first take 4, even 4): the iteration worked</span></div>
+<div class="fig1"><b>22 of 30</b><span>side-by-side judge agrees with your pick (6 against); 19 of 23 where its two orders agree</span></div>
+<div class="fig1"><b>14 of 30</b><span>clip judge's verdicts agree (4 against, 12 undecided: same verdict for both takes)</span></div>
+<div class="fig1"><b>≈1 in 5</b><span>of the clips the clip judge would remake are ones you would (3 of 17 stored, 5 of 24 asked again)</span></div>
+</div>
+<div class="scroll"><div class="strip" id="strip" role="img" aria-label="Each of the film's 42 beats with your calls and each judge's calls"></div></div>
+<div class="legend">
+<span><i class="sw" style="background:var(--red)"></i>final take better, or remake</span>
+<span><i class="sw" style="background:var(--slate)"></i>first take better</span>
+<span><i class="sw" style="background:linear-gradient(90deg,var(--red) 50%,var(--slate) 50%);opacity:.55"></i>about the same / undecided</span>
+<span><i class="sw"></i>no pair (clip unchanged), or keep</span>
+<span><i class="sw" style="outline:1.5px dashed var(--ink);outline-offset:-1.5px;background:var(--red);opacity:.5"></i>pair judge's two orders disagreed (paler: a weaker preference)</span>
+</div>
+</div></header>
+
+<nav class="links scroll" aria-label="Sections">
+<a href="#why">Why</a><a href="#method">What was done</a><a href="#pick">Better take</a><a href="#remake">Remake or keep</a><a href="#noise">Noise</a><a href="#miss">What they miss</a><a href="#conclude">Conclusions</a><a href="#next">Recommendations</a><a href="#beats">Every beat</a><a href="#files">The record</a>
+</nav>
+
+<section class="band" id="why"><div class="wrap cols">
+<div>
+<h2>Why we ran it: scores were flat, and rewrites seemed to fail</h2>
+<p>You asked whether storyboard quality belongs in skills or in judges a <code>/goal</code> loop can climb. I proposed four things; you agreed to calibrate the judges, preferred scores over a to-do list (improving the judge's prompt if it is noisy), and asked for data where things were unclear.</p>
+<blockquote><p>Disagree with 3 - I still prefer a score based approach, for better tracking the progress, and also for higher theoretical optimum in terms of film quality. If a judge is noisy etc., we should improve its prompt to improve the quality of the judge?</p><p>[...] If something has ambiguity, feel free to do some ablation studies / experiments to decide based on actual data.</p></blockquote>
+</div>
+<div>
+<p>Free tests on the 27 kuafu-long versions raised the question:</p>
+<ul>
+<li>The film judge scored the untouched first build 31 of 40 and the final 32; every version in between scored 29 to 32.</li>
+<li>Rewriting a failing beat's prompts passed the clip judge no more often than remaking it unchanged (17 % against 22 %), and 11 beats it had passed came back failing after a rewrite.</li>
+<li>Either the rewrites made those clips worse, or the judge punishes them. Only your eyes could settle which.</li>
+</ul>
+<p>Three questions: does the clip judge agree with you on the better take and on what to remake; how much does its verdict change if asked again; and does a judge that watches two takes side by side do better? You approved the two paid tests (about $10 quoted) with "yes, build both and run the two tests".</p>
+</div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+<h2>What was done: your blind calls, and three judges on the same clips</h2>
+<div class="cols">
+<div>
+<h3>Your page (08:48 to 09:37 UTC, all 76 answered)</h3>
+<ul>
+<li><b>34 pairs</b>: every beat whose clip changed between the first build and the final film, the two takes side by side in random order (seed 20261211), each cut where its film cuts, silent. "Pick the one that plays the beat better as a viewer would see it: acting, the character staying himself, props, the moment's size."</li>
+<li><b>42 single clips</b> of the final film: "say whether you would remake each clip if remaking cost nothing". You'd remake 7 (beats 16 19 26 27 34 35 39).</li>
+<li>Each item showed the Chinese line and English caption, with a note box; you wrote 37 notes.</li>
+</ul>
+<h3>Limits</h3>
+<ul>
+<li>One film, one rater; not fully blind (you had seen the finished film).</li>
+<li>The pairs are lopsided: the final take wins 26 of 34, so the clip judge's errors sit on the beats where it disagrees.</li>
+<li>Pair 20: you chose the first take, but your note praises the final one's angle change. Kept as given; as a misclick, the pair judge would be 21 of 30 and the clip judge 15 of 18.</li>
+</ul>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Judge</th><th>Sees</th><th>Answers</th></tr></thead>
+<tbody>
+<tr><td data-l="Judge"><b>Clip judge</b>, stored (from the kuafu-long reviews)</td><td data-l="Sees">keyframe, sheets, descriptions, visual and motion prompts, line, the clip at 4 fps</td><td data-l="Answers">problems by kind and severity; direction and motion scores; remake = a major problem the film shows</td></tr>
+<tr><td data-l="Judge"><b>Clip judge, asked again</b>: twice more on all 42 final clips ($3.02)</td><td data-l="Sees">the same, never reusing a stored answer</td><td data-l="Answers">the same</td></tr>
+<tr><td data-l="Judge"><b>Pair judge</b> (new): 34 pairs, both orders ($2.70)</td><td data-l="Sees">sheets, descriptions, the lines around the beat, two silent takes; no prompts, no keyframe</td><td data-l="Answers">which plays the beat better (A clearly … B clearly), would an editor keep each, why</td></tr>
+</tbody></table>
+<p class="note">All <code>gemini-4-hydrogen</code>, <code>paperwing/review.py</code> at commit <code>dab49a1</code>, run on the Cloud Run job as experiments kuafu-judge-again and kuafu-judge-pairs from films/pw_kuafu_r3@13; neither changed the film.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="pick"><div class="wrap cols">
+<div>
+<h2>Which take is better: ask side by side</h2>
+<div class="scroll"><table>
+<thead><tr><th>On your 30 decisive pairs</th><th class="n">Agrees</th><th class="n">Against</th><th class="n">No pick</th></tr></thead>
+<tbody>
+<tr class="hi"><td>Pair judge, both orders averaged</td><td class="n">22</td><td class="n">6</td><td class="n">2</td></tr>
+<tr><td>Pair judge, only where its orders agree</td><td class="n">19</td><td class="n">4</td><td class="n">7</td></tr>
+<tr><td>Pair judge, one call a beat</td><td class="n">21</td><td class="n">9</td><td class="n">0</td></tr>
+<tr><td>Clip judge, stored verdicts</td><td class="n">14</td><td class="n">4</td><td class="n">12</td></tr>
+<tr><td>Clip judge, direction score</td><td class="n">11</td><td class="n">4</td><td class="n">15</td></tr>
+<tr class="hi"><td>Both judges decide and agree</td><td class="n">12</td><td class="n">0</td><td class="n">18</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<p>The pair judge went against you on 10, 12, 23, 25, 29 and 36:</p>
+<ul>
+<li>On 25 it praised the smoke rising from Kuafu's throat, the figure of speech you rejected as drawn literally.</li>
+<li>On 29 it preferred v1's thought bubble for "remembered", a point your note grants before choosing the final take as art.</li>
+<li>On 23 and 36 its two orders disagreed.</li>
+</ul>
+<p>The clip judge went against you on 4, 7, 18 and 20. On 4 and 7 it passed v1's identical cloned children and elders. Its two-verdict approach decides only 18 of the 30 pairs, because it often passes or fails both takes.</p>
+</div>
+</div></section>
+
+<section class="band" id="remake"><div class="wrap">
+<h2>Remake or keep: the clip judge is miscalibrated, not just noisy</h2>
+<div class="scroll"><table>
+<thead><tr><th>The final film's 42 clips (you'd remake 7)</th><th class="n">Remakes</th><th class="n">Yours among them</th><th class="n">Yours missed</th><th class="n">Agreement</th><th class="n">Precision</th><th class="n">Recall</th></tr></thead>
+<tbody>
+<tr><td>Clip judge, stored</td><td class="n">17</td><td class="n">3</td><td class="n">4</td><td class="n">57 %</td><td class="n">18 %</td><td class="n">43 %</td></tr>
+<tr><td>Clip judge, asked again (each round)</td><td class="n">24</td><td class="n">5</td><td class="n">2</td><td class="n">50 %</td><td class="n">21 %</td><td class="n">71 %</td></tr>
+<tr><td>Clip judge, majority of three</td><td class="n">22</td><td class="n">4</td><td class="n">3</td><td class="n">50 %</td><td class="n">18 %</td><td class="n">57 %</td></tr>
+<tr><td>Pair judge, "would not keep" in both calls (34 beats)</td><td class="n">19</td><td class="n">6</td><td class="n">1</td><td class="n">59 %</td><td class="n">32 %</td><td class="n">86 %</td></tr>
+<tr class="hi"><td>Remake nothing</td><td class="n">0</td><td class="n">0</td><td class="n">7</td><td class="n">83 %</td><td class="n">–</td><td class="n">0 %</td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:14px">
+<div><p><b>What it remakes that you keep</b> (4 7 10 11 12 14 15 21 23 24 25 31 33 41): prompt compliance. The children not doing every action asked, a walk or run in place, the staff in the other hand or switching hands, an opening pose not quite the keyframe's. Its direction score averages 3.14 both on the clips you keep and on those you'd remake.</p></div>
+<div><p><b>What you remake that it passed</b> (16 19 34 39): glitches and literal readings. Blue footprint "ponds" in the desert, the staff's head appearing from nowhere, the staff jumping in his hand, a staff moving awkwardly between travellers. Taking a majority of asks doesn't help: precision stays near 20 % however the verdicts are combined.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="noise"><div class="wrap cols">
+<div>
+<h2>How steady the judges are: noise is the smaller problem</h2>
+<ul>
+<li><b>Same clip, asked twice afresh:</b> the clip judge's verdict changed on 4 of 42 (8, 16, 34, 37); its direction score moved one point on 12.</li>
+<li><b>Stored against fresh:</b> changed on 9 of 42; across all three asks, 11 of 42 clips got both verdicts. Part of that is the cut: the fresh asks saw the current film, where the seam pause shows up to 0.8 s more of 16 clips. Fresh asks remade 24 clips, the stored judgments 17.</li>
+<li><b>Pair judge:</b> its two orders chose the same side on 26 of 34, with a slight lean to the clip shown first (−0.16 on a −2 to +2 scale), which is why each pair is asked both ways.</li>
+</ul>
+</div>
+<div>
+<p>Two fresh rounds that agree 90 % of the time still make the same wrong calls: the judge is asking a different question from yours. That supports your view: fix the judge's prompt. Asking more often won't fix it.</p>
+<p class="note">The earlier finding that rewrites "regressed" 11 passed beats was mostly the judge's error. On 9 of them (4 7 9 21 23 24 29 40 41) you prefer the final take and keep it. You call 27 even and prefer v1's style on 35.</p>
+</div>
+</div></section>
+
+<section class="band" id="miss"><div class="wrap">
+<h2>What your notes say a judge must catch</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>What you rejected</th><th>Beats</th><th>Clip judge</th><th>Pair judge</th></tr></thead>
+<tbody>
+<tr><td data-l="Rejected">Identical cloned people</td><td data-l="Beats">3, 4, 7, 40, 41 (v1)</td><td data-l="Clip judge">named it on none; passed 4 and 7</td><td data-l="Pair judge">named it on all five</td></tr>
+<tr><td data-l="Rejected">The character sheet or its colour swatches in the picture</td><td data-l="Beats">13, 21 (v1)</td><td data-l="Clip judge">caught (with the free check)</td><td data-l="Pair judge">caught</td></tr>
+<tr><td data-l="Rejected">A figure of speech drawn literally</td><td data-l="Beats">15 lake in a footprint, 25 smoke from the throat (v1); 16 blue ponds (final)</td><td data-l="Clip judge">15; 16 in one of three asks</td><td data-l="Pair judge">called 15 a puddle; praised the smoke on 25</td></tr>
+<tr><td data-l="Rejected">A prop appearing, jumping, duplicating or moving by itself</td><td data-l="Beats">19, 22, 23, 24, 27, 28, 33, 34, 36</td><td data-l="Clip judge">flags props often, mostly hand switches you tolerate; passed 19, and 34 in two of three asks</td><td data-l="Pair judge">named the teleports and duplicates on 22, 23, 24, 28, 33</td></tr>
+<tr><td data-l="Rejected">A sudden turn or flip, a morph</td><td data-l="Beats">14, 16, 17 (v1)</td><td data-l="Clip judge">14, 16</td><td data-l="Pair judge">16, 17</td></tr>
+<tr><td data-l="Rejected">A character turning into something else; an unscripted figure</td><td data-l="Beats">34 (Kuafu becomes a tree), 42 (a silhouette), v1</td><td data-l="Clip judge">caught both</td><td data-l="Pair judge">caught both</td></tr>
+<tr><td data-l="Rejected">A shot out of the film's style</td><td data-l="Beats">35 (final)</td><td data-l="Clip judge">remade it for another reason</td><td data-l="Pair judge">preferred v1, for another reason</td></tr>
+<tr><td data-l="Rejected">Not reaching the river to drink</td><td data-l="Beats">27</td><td data-l="Clip judge">caught</td><td data-l="Pair judge">named it</td></tr>
+</tbody></table></div>
+<p>What you praised, and neither judge rewards: a change of camera angle (18, 20), a picture that tells the line (20's nine days and nights), and motion that reads as natural.</p>
+</div></section>
+
+<section class="band" id="conclude"><div class="wrap cols">
+<div>
+<h2>Conclusions</h2>
+<ol>
+<li><b>The kuafu-long iteration made the clips better</b> by your eye (26 to 4), though the film judge's score moved one point.</li>
+<li><b>Side by side is the better question.</b> Asked which of two takes plays the beat better, without the prompts, the judge matches you far better than two pass/fail verdicts do, for about $0.08 a beat. Trust it where its two orders agree; combined with the clip judge it went 12 of 12.</li>
+<li><b>The clip judge's pass/fail needs a different question</b>, not more asks: its precision stays near 20 % however its verdicts are combined.</li>
+<li><b>Neither the film score nor the direction score can track this progress.</b></li>
+</ol>
+</div>
+<div id="next">
+<h2>Recommendations (not adopted; your call)</h2>
+<ol>
+<li><b>Pick between takes with the pair judge</b>, both orders, trusting only answers where they agree: <code>"takes": 2</code> and put-backs with <code>task=take</code>.</li>
+<li><b>Rewrite the clip judge's prompt toward what a viewer sees</b>, as an opt-in <code>CLIP_JUDGE</code> 3:
+<ul>
+<li>Make these minor: a missing secondary action, stillness, a walk in place, which hand holds a prop, a near-keyframe opening.</li>
+<li>Make these major, asking about each one explicitly: identical copies of people; anything that appears, vanishes, jumps, duplicates or moves by itself; a figure of speech shown literally; a shot that leaves the film's style; anything that turns into something else.</li>
+<li>Score prompt compliance apart from the verdict, so a loop can't raise it by rewriting the prompt.</li>
+</ul></li>
+<li><b>Measure it on labels it wasn't written from</b>: a second film you label the same way, or half these beats held out. A round of Kuafu's 42 clips costs about $1.50.</li>
+<li><b>Add the figure-of-speech question to the pair judge</b> too.</li>
+<li><b>A score-maximising loop can use the pair judge's preference</b> between successive takes of a beat. It is relative, so it doesn't top out at "4/5 everywhere".</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" id="beats"><div class="wrap">
+<h2>Every beat: your calls and notes beside each judge's</h2>
+<details><summary>Show all 42 beats</summary>
+<div class="scroll"><table class="beats stack">
+<thead><tr><th>Beat</th><th>Your pick</th><th class="n">Pair judge</th><th>Clip judge picks</th><th>Clip judge remakes</th><th>You'd</th><th>Your notes</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="note">Pair judge: the mean of its two answers toward the final take, from −2 to +2; * where the two orders disagreed. Clip judge picks: which take passes when only one does. Clip judge remakes: the stored judgment, then the two fresh ones (R = remake).</p>
+</details>
+</div></section>
+
+<section class="band" id="files"><div class="wrap">
+<h2>The record</h2>
+<p>Everything is in the repository at <code>docs/calibration/kuafu-judges-2026-12/</code>. <code>README.md</code> holds this report. <code>answers.json</code> holds your 76 answers as saved. <code>items.json</code> unblinds every item: which side showed which take, the clip hashes, the seconds shown and the stored verdicts. <code>pairs.json</code> and <code>rejudge.json</code> are the two judges' records. <code>analyze.py</code> recomputes every number here into <code>results.md</code>, and <code>page/</code> keeps the calibration page itself. The clips stay in the private bucket, listed by hash in <code>page/clips.json</code>.</p>
+</div></section>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const pickCls = v => v === null || v === undefined ? '' : v > 0 ? 'f' : v < 0 ? 'v' : 's';
+const cell = (cls, title) => `<div class="c ${cls}" title="${esc(title)}"></div>`;
+const rows = [
+  ['Your pick of the two takes', d => cell(pickCls(d.op), d.op === null ? `beat ${d.b}: clip unchanged` : `beat ${d.b}: ${d.op > 0 ? 'final take' : d.op < 0 ? 'first take' : 'about the same'}`)],
+  ['Pair judge’s pick', d => d.pref === null ? cell('', `beat ${d.b}: no pair`) :
+    cell(pickCls(d.pref) + (Math.abs(d.pref) < 1.5 && d.pref !== 0 ? ' w' : '') + (d.agree ? '' : ' dis'), `beat ${d.b}: ${d.pref > 0 ? '+' : ''}${d.pref.toFixed(1)}${d.agree ? '' : ', orders disagreed'}`)],
+  ['Clip judge’s pick', d => d.cv === null ? cell('', `beat ${d.b}: no pair`) : cell(pickCls(d.cv), `beat ${d.b}: ${d.cv > 0 ? 'passes only the final' : d.cv < 0 ? 'passes only the first' : 'same verdict for both'}`)],
+  null,
+  ['You’d remake', d => cell(d.os === 'retake' ? 'r' : 'k', `beat ${d.b}: ${d.os}`)],
+  ['Clip judge would remake (stored, fresh, fresh)', d => `<div class="tri" title="beat ${d.b}">${[d.cs, ...d.fr].map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div>`],
+  ['Pair judge wouldn’t keep (both calls)', d => d.keep === null ? cell('', `beat ${d.b}: no pair`) : cell(d.keep.some(Boolean) ? 'k' : 'r', `beat ${d.b}: keep ${d.keep.map(k => k ? 'yes' : 'no').join(', ')}`)],
+];
+let h = '<div class="lab num" style="text-align:left">beat</div>' + D.map(d => `<div class="num">${d.b % 5 === 0 || d.b === 1 ? d.b : ''}</div>`).join('');
+for (const r of rows) {
+  if (!r) { h += '<div class="gap"></div>'; continue; }
+  h += `<div class="lab">${esc(r[0])}</div>` + D.map(r[1]).join('');
+}
+document.getElementById('strip').innerHTML = h;
+const pk = v => v === null ? '–' : v > 0 ? 'final' : v < 0 ? 'first' : 'same';
+document.getElementById('rows').innerHTML = D.map(d => `<tr>
+<td data-l="Beat"><b>${d.b}</b><span class="zh">${esc(d.line)}</span></td>
+<td data-l="Your pick">${pk(d.op)}</td>
+<td data-l="Pair judge" class="n">${d.pref === null ? '–' : (d.pref > 0 ? '+' : '') + d.pref.toFixed(1) + (d.agree ? '' : '*')}</td>
+<td data-l="Clip judge picks">${d.cv === null ? '–' : d.cv > 0 ? 'final' : d.cv < 0 ? 'first' : 'neither'}</td>
+<td data-l="Clip judge remakes">${[d.cs, ...d.fr].map(x => x ? 'R' : 'ok').join(' ')}</td>
+<td data-l="You'd">${esc(d.os)}</td>
+<td data-l="Your notes">${d.notes.map(esc).join('<br>') || ''}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2993 @@
+{
+ "format": 1,
+ "at": "2026-12-11T09:11:04Z",
+ "model": "gemini-4-hydrogen",
+ "judge": 2,
+ "rounds": 2,
+ "beats": [
+  {
+   "index": 1,
+   "clipSha": "cb7f58c7ccf3b1951e5c389521bb509b18aaef365e77d93568888743f77bc7b8",
+   "visibleSec": 8.71,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 2.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "The sunlit grass tufts at the base remain static instead of swaying gently.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The cloud crossing the mountain peak morphs unnaturally with faint ghosting.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens cleanly on the keyframe with clouds and mist drifting across the mountain, though the cloud motion morphs slightly and the foreground grass remains still."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Keep the sunlit grass tufts at the base swaying gently throughout the shot instead of leaving them still.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Smooth out the mist ribbons on the left slope so they drift naturally rather than curling into sharp artificial loops.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens cleanly on the keyframe with clouds drifting across the peak and mist curling over the slopes, though the mist loops slightly unnaturally and the foreground grass stays still."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "clipSha": "89c19208e9716645a66cbfc86e7bbcfab5f62ef84e71e4550e34742452af5a64",
+   "visibleSec": 9.5,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 4.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Tight camera zoom-in crops Kuafu's lower body, feet, and left-wrist snake out of frame.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens cleanly on the keyframe with consistent character design and natural breathing, blinking, and head turns, though the close zoom crops the full-body giant scale and left-arm snake."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.25,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Clean up the brief white smudge near Kuafu's right earlobe snake as his head turns.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Smooth out the slight morphing of the golden snake hanging from Kuafu's right ear.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and follows the scene motion well with Kuafu inhaling, turning his head, blinking, and holding his staff consistently in his right hand, with only minor smudging around the right ear snake."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "clipSha": "c981c073bbf8da41e7e315ec0f590c977107ef000eecba2503e5ad93425a39f7",
+   "visibleSec": 8.99,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 2.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Have the middle two elders tilt their faces toward the sunlight instead of conversing and gesturing at each other.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with smooth animation and consistent character and prop continuity, though the middle elders converse rather than lifting their faces toward the sun."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 2.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "The elders converse and gesture toward each other instead of lifting their faces toward the warm sunlight.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with steady props and smooth animation, though the elders chat rather than lifting their faces toward the sun."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "clipSha": "468ee5e43349b095aec744597943529899d8297142f912a54775a7ec5aeab250",
+   "visibleSec": 7.2,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Make the children advance toward the camera and grow larger rather than running in place.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 0.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Loosen the youngest boy's stiffly held arms and add grounded forward running weight.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.5,
+       "kind": "other",
+       "severity": "minor",
+       "what": "Prevent the bird and butterfly near the sun from merging or spawning extra silhouettes.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens accurately on the keyframe with consistent character designs and prop continuity, but the children jog stiffly in place instead of advancing toward the camera."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "The children run in place instead of advancing toward the camera and growing larger.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 0.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "The running looks weightless and repetitive, with stiff outstretched arms on the youngest boy.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with consistent designs and prop, but the children run stiffly in place rather than moving toward the camera."
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "clipSha": "89f22b97a14cc760ff630d0c617ecb6224b28bc34fe182cc1f21dc0bddf70ac7",
+   "visibleSec": 6.68,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [],
+     "summary": "The clip opens on the keyframe and smoothly depicts the sun setting behind the hills as the sky and valley darken into dusk."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 4,
+     "majors": [],
+     "issues": [],
+     "summary": "The clip opens on the keyframe and smoothly lowers the sun behind the hills while deepening the sky to dusky violet and darkening valley shadows."
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "clipSha": "b972a9a286387de3a86692918a469cf2eabcaa7254e1290557a05240c3502232",
+   "visibleSec": 7.5,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Wind strips stay mostly in the upper sky instead of whipping through the trees.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Breath puffs from the howling wolves morph awkwardly into extra ribbons and vanish.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens cleanly on the keyframe with smooth howling motion and swaying trees, though the wind ribbons stay high and the breath puffs morph slightly awkwardly."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 6.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The paper-smoke breath clouds and extra wind tendrils dissolve slightly abruptly as the wolves close their jaws.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens cleanly on the keyframe and follows the scene motion well, with swaying trees, whipping wind ribbons, and both wolves tilting their heads up to howl in sync with the narration."
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "clipSha": "b40367c3cfc1ff35c2b805cbe01fa11220a5f0089b658b75a43fd8f31111eb2b",
+   "visibleSec": 7.06,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "keyframe",
+       "severity": "minor",
+       "what": "The campfire opens with tall flames already blazing instead of starting from the small embers in the keyframe.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Only the left grandmother rubs her hands, while the other elders and all four children remain largely still instead of leaning in and rubbing their hands.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "anatomy",
+       "severity": "minor",
+       "what": "The left grandmother's fingers blur slightly while she rubs her hands together.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip maintains the keyframe layout and character designs with steady fire animation, but misses the group direction as most characters remain nearly static."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Have the grandfather and all four children lean toward the fire, pull their shoulders tight, and rub their hands instead of staying nearly motionless while only the left grandmother rubs her hands.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Keep subtle breathing and huddling motion going on all seated characters so they do not freeze during the second half of the clip.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with consistent character designs and natural fire animation, but only the left grandmother briefly rubs her hands while the grandfather and children remain largely static."
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "clipSha": "d7fadc29c4d6c5c73a7da42a265a55aa976268d1c18edb7b68002a8705443a18",
+   "visibleSec": 8.11,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 4,
+     "motion": 3,
+     "majors": [
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The forked tip of Kuafu's wooden staff vanishes when he plants it in front of him and reappears when he moves it back at 5.5s.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.2,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's left forearm shifts its coils and his left ear snake briefly disappears as he lowers his arm.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.6,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu stops leaning on his staff and returns to an upright stance before the clip ends.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens accurately on the keyframe and follows the scene motion well as Kuafu leans on his staff watching the sunset in the breeze, marred mainly by the staff losing its forked tip while planted in front of him."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.2,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu brings the staff forward in a quick, weightless motion while its base slides across the rock.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.3,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's left forearm briefly morphs and shifts coils as he lowers his arm.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.9,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The staff glides back across the rock to Kuafu's right side while his legs remain rigid.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu's topknot and ear snakes stay nearly still instead of gently swaying in the dusk breeze.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and tracks the sinking sun into dusk, with minor staff-sliding and wrist-snake morphing issues and faint breeze motion."
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "clipSha": "a6fca878d3b83eccfd692ea941283aa8cbdc7c48031426444cc10a49ffe783c4",
+   "visibleSec": 7.59,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "identity"
+     ],
+     "issues": [
+      {
+       "t": 3.5,
+       "kind": "identity",
+       "severity": "major",
+       "what": "The golden snake on Kuafu's left ear disappears and stays missing through the end of the clip.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The left forearm snake briefly loses its head and morphs into plain glowing rings before reforming.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu keeps his head level instead of lifting his chin high, and lowers his fist early around 5.0s.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with Kuafu holding his staff and raising his left fist, though his head stays static, he drops his arm early, and his left ear-snake vanishes mid-clip."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 2.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The left wrist-snake morphs into plain glowing rings without a head and the left ear-snake disappears.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu clenches his left fist without lifting his chin high.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.8,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu lowers his left arm back to his side instead of holding the determined fist pose.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and keeps the staff steady in Kuafu's right hand, though the wrist-snake briefly loses detail while glowing and Kuafu drops his raised fist early without lifting his chin."
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "clipSha": "cf1cc924a4305b8f256416bb34f67df2c20c5c9c4f8e329da6ebc6f5de6f3f68",
+   "visibleSec": 9.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion",
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 2.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu walks in place with sliding feet on the rock ledge instead of planting them firmly.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Instead of lifting his staff and striding powerfully toward the sun, he walks stiffly in place while the background barely moves.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snakes on his ears and forearms lose their head details and simplify into plain yellow loops.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 8.2,
+       "kind": "prop",
+       "severity": "major",
+       "what": "His right hand reaches across to grip the staff alongside his left hand while the lower shaft clips behind his left knee.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe, but Kuafu performs an awkward treadmill walk with sliding feet, fails to stride powerfully toward the sun, and grabs the staff with both hands near the end."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu starts walking without lifting his wooden staff and moves in a small repetitive loop rather than a mighty giant stride.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu walks with stiff, sliding feet like on a treadmill as the rocky ledge scrolls beneath him.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "motion",
+       "severity": "major",
+       "what": "The foreground cliff breaks apart, leaving Kuafu stepping over open air above the valley.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 8.0,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "Kuafu brings his right hand across to grip the staff alongside his left hand.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and follows Kuafu walking right toward the sun, but suffers from sliding feet, steps over gaps in the cliff, and lacks a lifted staff or giant-scale stride."
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "clipSha": "a3c5ffe9c374183ce5440a0746000f4a6a431c2a5567f61893320306f17b1122",
+   "visibleSec": 7.14,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 4,
+     "motion": 4,
+     "majors": [
+      "keyframe"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "keyframe",
+       "severity": "major",
+       "what": "Replace the opening pose so it matches the keyframe with the staff raised in Kuafu's left hand and his right arm back in a fist.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip fails to open on the keyframe composition, swapping the staff to Kuafu's right hand, but afterward executes the giant mountain-striding step, heavy heel impact, flying pebbles, dust puffs, and final stance with strong weight and fidelity."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 4,
+     "motion": 3,
+     "majors": [
+      "keyframe"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "keyframe",
+       "severity": "major",
+       "what": "Replace the opening frames so Kuafu starts in the keyframe's exact pose with the staff held in his left hand instead of his right.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.2,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Smooth out the stiff high kick of Kuafu's front leg before his heel lands on the ridge.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip fails to open on the keyframe composition, swapping the staff to Kuafu's right hand, though the subsequent mountain-striding stomp, bouncing pebbles, and dust puffs follow the scene direction well."
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "clipSha": "b5915f6eb8485601b5a4d3c3747a5e68fbdec588b7944d8d4b813af95dfe01f9",
+   "visibleSec": 10.41,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 1.2,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The wooden staff switches from Kuafu's left hand to his right hand mid-leap and snaps back to his left hand at landing.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "The staff loses its forked top while held horizontally during the jump before regaining its shape.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The two slender ear-snakes merge into a single oversized ribbon trailing behind Kuafu during the run.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's running cycle is stiff with slight foot sliding on the path.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Kuafu leaps the river and runs toward the sun as directed, though the staff switches hands mid-leap and the run cycle is slightly stiff."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "identity",
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 1.0,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The wooden staff switches from Kuafu's left hand to his right hand during the leap and stays in his right hand.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "identity",
+       "severity": "major",
+       "what": "One golden ear-snake stretches into an oversized trailing ribbon while the other disappears.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's mid-air leap across the river looks floaty and weightless.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.0,
+       "kind": "anatomy",
+       "severity": "minor",
+       "what": "Kuafu's left arm remains hidden behind his torso without swinging during the run.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 7.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "The sun drifts behind Kuafu's head instead of staying ahead at the right edge.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and follows the leap-and-run action, but the staff switches hands, the ear-snake over-stretches, and the run feels stiff."
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "clipSha": "4bb90c48629ad319ba01fdb404b690d8b673084ed2df6706de71182e51f6480e",
+   "visibleSec": 8.02,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 2.25,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "Keep Kuafu's right hand visibly gripping the staff as he pushes through the branches instead of letting it slip behind foliage.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Preserve the distinct snake-head silhouettes on Kuafu's golden ear-snakes rather than simplifying them into plain curved rings.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.25,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Smooth out the awkward outward swing of Kuafu's left leg during his second step forward.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and executes the directed action well as Kuafu pushes through the trees, startles the birds upward, and steps forward, with only minor staff-grip, ear-snake detail, and stride glitches."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 2.2,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "The staff briefly tilts behind the foliage and its forked tip morphs as Kuafu shifts his right arm.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Kuafu's ear-snakes lose their snake heads and become plain yellow hoop shapes for the rest of the clip.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.8,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's stepping legs look weightless and stiff rather than heavy, grounded giant strides.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and follows the scene direction well, showing Kuafu pushing through the forest while birds burst upward out of frame, with only minor prop morphing, ear-snake detail loss, and light-footed walking motion."
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "clipSha": "620a9614f5577af24e66fe0d7fb10871b99e77903bed9909fa0a80dba3c93988",
+   "visibleSec": 8.08,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "keyframe",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Scroll the grassland and hills from right to left behind Kuafu instead of keeping the background static while he and the deer cycle in place.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 0.5,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Eliminate Kuafu's treadmill stride and sliding feet, and add natural swing to his right arm and staff.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Have the deer bound forward across the terrain rather than running in place at fixed screen positions.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.2,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Stabilize the golden wrist-snakes and ear-snakes so they do not morph or stretch across Kuafu's forearm and chest.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "anatomy",
+       "severity": "minor",
+       "what": "Prevent slight limb morphing on Kuafu's and the deer's crossing legs during the stride cycle.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with the staff in Kuafu's left hand, but fails to execute the sideways tracking motion: the landscape remains static while Kuafu and the deer run in place with sliding feet, a stiff upper body, and minor snake morphing."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "keyframe",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "The background grassland, hills, and sun remain stationary instead of gliding right to left to track Kuafu's stride.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 0.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu and the deer cycle their legs stiffly in place with sliding feet while his torso and staff-holding arm stay nearly frozen.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's right forearm shifts and morphs into extra loops near his upper arm as he moves.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The deer behind Kuafu's forward shin clips awkwardly through his lower leg.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe, but the background stays static and Kuafu and the deer walk stiffly in place rather than striding across the prairie."
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "clipSha": "4964ca7aedba27cf20ca6284d1773ce407317eb8730a8eefeb542e5916ba5f09",
+   "visibleSec": 9.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 1.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu's feet slide on the sand as he takes stiff steps almost in place rather than striding forward.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu fails to stride away into the distance, sink into the sand, or create new giant footprints behind him.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe, but Kuafu treads almost in place with sliding steps instead of striding toward the sun and leaving new giant footprints."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 0.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu walks in place instead of striding away toward the sun, shrinking in the distance, and adding new footprints to the trail.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu's feet slide on a stationary spot like a treadmill rather than sinking heavily into the sand.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with consistent identity and prop placement, but Kuafu walks in place throughout instead of striding toward the sun and leaving new footprints."
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "clipSha": "55ef348bd5789e01f0cfc30f5609c4076bbdcc1df32f9d1200a35beb70a183e0",
+   "visibleSec": 10.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 4,
+     "motion": 3,
+     "majors": [
+      "other"
+     ],
+     "issues": [
+      {
+       "t": 0.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden ear-snakes lose their head details and flatten into plain yellow loops.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's feet slide slightly against the moving ground in a repetitive run cycle.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.0,
+       "kind": "other",
+       "severity": "major",
+       "what": "The looping background scrolls footprint puddles in from the right ahead of Kuafu.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and follows the chase direction with consistent staff placement, marred by a stiff looped run and repeating footprint puddles."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Restore the distinct snake-head shapes on Kuafu's earlobes so they do not simplify into plain yellow loops.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Sync Kuafu's footfalls with the scrolling dune speed to eliminate subtle foot sliding.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.5,
+       "kind": "other",
+       "severity": "minor",
+       "what": "Remove the puddle footprints scrolling in from the right ahead of Kuafu before he steps there.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and follows the tracking chase direction with Kuafu holding his staff in his right hand throughout, showing minor foot sliding, simplified ear-snakes, and recycled footprints scrolling ahead of him."
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "clipSha": "e55ce4c05a1671e9519bcbf6b2e2cb03c0e2543c679ed00d9db4fed2e022e706",
+   "visibleSec": 8.1,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's planted foot and staff tip slide slightly against the moving ridge instead of staying anchored.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The walking gait looks slightly stiff and treadmill-like with minor foot-slipping on the ground.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and follows the scene direction well, with the ridge gliding right-to-left, stars twinkling, and the moon still, though Kuafu's stride and staff planting show minor sliding."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's planted foot slides slightly against the scrolling ridge while his free right arm stays stiff instead of swinging naturally.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The walk cycle shows slight foot-sliding and minimal upper-body weight shift when planting the staff.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and executes the sideways tracking shot as Kuafu walks right under the still crescent moon and twinkling stars, with minor foot sliding and stiff arm motion."
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "clipSha": "623a518209938696e54bc53c70a2b1e27e14a724e7800ca1dbc4ca5da0d8b77d",
+   "visibleSec": 7.23,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 2.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu's running gait looks stiff and weightless with repetitive dust puffs that do not match his slow forward progress.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Instead of breaking into a fast run, Kuafu moves at a slow jog and nearly stops near the end of the clip.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "His right arm and wooden staff remain rigidly vertical rather than swinging with his stride.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with consistent character and prop continuity, but Kuafu's fast run plays as a stiff, slow jog that stalls near the end."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 1.8,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu's stride is floaty and weightless with sliding feet rather than grounded running steps.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Instead of breaking into a fast run as directed, Kuafu moves in a slow, stiff jog.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.8,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The staff produces abrupt dust puffs while his legs cycle awkwardly against the ground.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.8,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu slows down and stops on the ridge instead of continuing a fast run.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens cleanly on the keyframe with the staff consistently in his right hand, but Kuafu performs a slow, floaty jog with sliding feet and stalls at the end instead of breaking into a fast run."
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "clipSha": "1ec4e28b729a135c8355d18dcc841593ce52c6ddfc1a88d43d3b69171e4b5a42",
+   "visibleSec": 7.67,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 3.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's bare feet slide slightly against the scrolling ground rather than planting cleanly mid-stride.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.3,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "His right hand awkwardly reaches out to grip and release the staff repeatedly while running.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "His jogging pace feels light and lacks the heavy, mighty stride of a divine giant.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and executes the breathing and running sequence in order, with minor foot sliding and an awkward right-arm grip cycle during the run."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 3.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's feet slide slightly against the scrolling rocky ground during the running cycle.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snakes coiled on his forearms lose head details and read as plain yellow bands while running.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.8,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "The wooden staff bobs stiffly across his body without consistent weight as both hands grip it.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens cleanly on the keyframe and follows the directed beats in order from catching his breath to running toward the sun, with minor foot sliding and stiff prop handling during the run."
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "clipSha": "780f19c0c75fe771d8d6ca2f16c30d173ca16ed2b5302b663566743afd9c0059",
+   "visibleSec": 9.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 1.0,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu's feet slide on the rocky ridge as he walks almost in place instead of striding forward cleanly.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snakes coiled on Kuafu's forearms morph into ribbon-like bands and lose clear head details.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "The sun drifts behind Kuafu without growing larger and brighter, and his slow trudge lacks the mighty stride asked for by the narration.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The tip of the wooden staff glides across the ground rather than planting firmly with each step.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and keeps the staff in Kuafu's right hand, but his feet slide during a stiff walk and the sun fails to grow larger and brighter ahead of him."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 0.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snakes on Kuafu's forearms lose their distinct heads and morph into plain yellow bands while moving.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu's feet slide unnaturally over the rocky ridge rather than planting with weight during his steps.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu walks with small, stiff steps nearly in place and the sun fails to grow larger and brighter ahead of him.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with the staff kept in Kuafu's right hand and moon phases drifting, but his stride is stiff with sliding feet and the sun does not grow closer or brighter."
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "clipSha": "56e55dbd216a06d63bbd4363ae222b6761fc216db900f85fa805e629be191e6c",
+   "visibleSec": 9.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 1.2,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The wooden staff detaches from Kuafu's left hand and slides through the air across his chest into his right hand.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.2,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu switches the staff between hands instead of gripping it in the same hand while raising the other to shade his eyes.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden ear-snake loses its head detail and the left forearm snake stretches awkwardly as he raises his arm.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 7.0,
+       "kind": "anatomy",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's right forearm slides down and morphs around his hand gripping the staff.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe, but the wooden staff teleports across Kuafu's chest from his left hand to his right hand before he shades his eyes, accompanied by minor morphing of his golden snakes."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 1.0,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The wooden staff detaches from Kuafu's left hand and glides across his torso into his right hand without a handover.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu switches the staff to his right hand instead of keeping it in the same hand while raising his other hand.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's raised left forearm morphs into a separate ring near his wrist.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 7.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's right arm creeps down onto his hand over the staff.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe, but the staff magically glides from Kuafu's left hand to his right before he shades his eyes, and his wrist-snakes morph slightly."
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "clipSha": "09f3397e8a113aeaaddd8871056d13b9334ed04e445f997d42d7ade4c54df2a3",
+   "visibleSec": 8.76,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Stabilize the golden ear-snakes so their heads do not morph and blur into his neck and collar.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Keep Kuafu standing firmly instead of leaning his torso forward while his feet stay planted.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and performs the spinning sun rings and drifting sparks well, with minor ear-snake morphing and slight forward leg stretch before the push-in."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's right foot and the base of his staff slide across the ground instead of lifting and planting cleanly.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The ear-snake under Kuafu's chin loses its distinct head shape and the right ear-snake blurs into a plain yellow loop.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu keeps striding forward into a closer shot rather than standing firmly before the sun.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and delivers the spinning sun flame rings and drifting sparks, with minor sliding in Kuafu's stride, slight ear-snake morphing, and unrequested forward walking."
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "clipSha": "e7b268542fac481c4172fdee0aa7931f91fa0534bc78fbefc9e47d7907d729d4",
+   "visibleSec": 9.5,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "Kuafu holds the wooden staff in his left hand rather than his right hand as specified in the character sheet and text, matching the keyframe.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.2,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "His back foot slides slightly during the step and the staff base glides across the ground as his arm extends.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "The step and left-arm spread remain restrained rather than mythic in scale, and the push-in crops his feet.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The far-side golden ear-snake simplifies into an indistinct yellow shape as his pose opens.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and executes the step and arm-spread in order while keeping the staff upright, with minor sliding, restrained scale, and the staff held in his left hand."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "Kuafu holds the wooden staff in his left hand rather than his right hand as shown in the character sheet.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.2,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's step forward is small and stiff with slight foot sliding on the ground.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's right ear loses detail and blends awkwardly into his neck.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu holds a static open-armed stance for the rest of the clip instead of showing a mighty sun-hugging gesture.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and follows the basic sequence of stepping forward and spreading both arms while keeping the staff upright, though the movement is understated and turns static halfway through."
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "clipSha": "8c29edc94270a95273ee355291fe01e99a88dcfc1b88ab7dd068e283eb527fcd",
+   "visibleSec": 9.25,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu holds the staff in his left hand and shields his eyes with his right forearm instead of holding the staff in his right hand and shielding with his left.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The snake on Kuafu's right forearm appears as two closed yellow rings without a visible head or tail.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The snake in Kuafu's left ear shrinks into a small stub against his neck while his arm is raised before returning around 8.5s.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 8.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu lowers his shielding arm back to the opening pose instead of holding the reaction against the heat.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with smooth sweat and facial motion, but hand roles are swapped from the prompt, the wrist-snake lacks a head, and the pose loops back at the end."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Keep the wooden staff in Kuafu's right hand and have him shield his eyes with his left forearm, rather than reversing both hands.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Replace the two plain gold rings on Kuafu's raised right forearm with a coiled golden snake showing its head and tail.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Preserve the head and form of Kuafu's left ear-snake instead of letting it merge behind his neck.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 8.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Have Kuafu hold his defensive recoil as the sun rays press closer instead of lowering his arm against a static background.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe, but reverses the hands for the staff and eye-shielding, turns the right wrist-snake into plain rings, and resets the pose instead of sustaining the recoil under intensifying sun rays."
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "clipSha": "bd20d2b2e630921e570c36f711c565fd88dae1558ba372ba12d85264d4c1514d",
+   "visibleSec": 7.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 0.8,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The wooden staff releases from Kuafu's left hand and glides behind his head into his right hand without a handover.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu clutches his throat with his left hand instead of his free right hand, and heat shimmer is absent.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and performs the throat-clutching agony beat, marred by the wooden staff teleporting from Kuafu's left hand to his right."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 0.7,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The wooden staff leaves Kuafu's left hand, floats behind his head, and teleports into his right hand.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Additional yellow snake coils appear on Kuafu's left wrist as he reaches for his throat.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Shimmering heat waves are missing from the air around Kuafu.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and performs the throat-clutching beat, but the staff teleports from Kuafu's left hand to his right."
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "clipSha": "9d80a13b45c90fee4772d32b173bf184f179c759e58238fff804af5b2b943f32",
+   "visibleSec": 9.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 3,
+     "majors": [
+      "direction",
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 2.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's running cycle is slightly stiff with minor foot sliding over the scrolling terrain.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.6,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The wooden staff briefly duplicates at the top and switches from Kuafu's left hand to his right hand.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 7.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu stops running at the river's edge and reaches forward instead of continuing his stride.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and follows Kuafu running down the hillside, but the wooden staff morphs and switches hands around 6.6 s and Kuafu stops at the river edge instead of continuing to run."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction",
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Kuafu's feet slide slightly against the scrolling terrain during his running stride.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.5,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The wooden staff briefly duplicates and switches from Kuafu's left hand to his right hand without a clean handover.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 7.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu slows down and reaches toward the river waves instead of keeping his stride and holding the staff in the same hand.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and tracks Kuafu running down the hillside, but the staff duplicates and switches hands around 6.5 s and he slows to reach toward the water at the end."
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "clipSha": "1ca2e3017ad542d3fc53a405027f61dd367f20a93ab91efcb672ad0fbe37fa12",
+   "visibleSec": 7.76,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 3.2,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu keeps his head raised instead of lowering his mouth to the water, sucking river strips upward through the air.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.8,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Kuafu's ear-snakes lose their head details and shorten into plain yellow loops.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on keyframe with consistent staff handling and river-drying effect, but Kuafu fails to lower his mouth to the water and his ear-snakes simplify late in the shot."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 2.9,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu stays propped up and sucks floating golden ribbons upward into his mouth instead of lowering his head to the water to gulp.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "His ear-snakes lose their heads and morph into plain yellow loops during and after the drinking motion.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.8,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "His jaw and chest heave stiffly while the river abruptly shifts into cracked mud.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with Kuafu holding his staff in his left hand, and successfully reveals cracked mud as the river dries, but he sucks upward-floating ribbons instead of lowering his mouth to gulp and his ear-snakes lose detail."
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "clipSha": "9be64e4eac2dfa3f80062d1140cd11aa14104ea677b58cc6d3f6078d98a9fe92",
+   "visibleSec": 6.9,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 4.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Shallow water remains visible in the left midground instead of the entire riverbed drying completely.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's right forearm loses its head and morphs into two plain rings when he raises his arm.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and depicts Kuafu draining the river and reacting in thirst, with minor issues in remaining midground water and his right-arm snake morphing."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 4.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on Kuafu's right forearm briefly loses its coils and head as he raises his arm to wipe his brow.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and accurately depicts Kuafu drinking the river dry before lifting his head in thirst, with only minor accessory morphing on his right arm snake."
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "clipSha": "61fe23fd10f94935e7ec11b636e4b166d3c0f94101a19ed9556b5a89a7ef6136",
+   "visibleSec": 8.34,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 4,
+     "majors": [],
+     "issues": [],
+     "summary": "Opens on the keyframe with steady camera, consistent character details, circling birds over the shimmering marsh, and Kuafu subtly lifting his head and leaning slightly forward on his staff."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 3.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Animate Kuafu visibly lifting his head and leaning forward on his staff instead of keeping his posture nearly frozen.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with consistent character design, steady camera, and circling birds over the marsh, though Kuafu's head lift and forward lean are barely perceptible."
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "clipSha": "245bb059231afd5654e5b564467f18b080bd205883f909afe3d88bfe107be61a",
+   "visibleSec": 7.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 4,
+     "motion": 3,
+     "majors": [
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 2.2,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snakes on Kuafu's forearms simplify into plain yellow bands without heads or tails.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu's feet slide on the ground in a treadmill-like run while kicked-up dirt chunks float slowly in mid-air behind him.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.3,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The bottom tip of the wooden staff drags and slides across the ground without bearing weight.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.4,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "Kuafu's right hand slides up near the fork of the staff as his left arm crosses in front, slightly clipping the shaft.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and performs the push-off and run in order, hindered by foot sliding, floating debris, and minor snake-accessory drift."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 4,
+     "motion": 3,
+     "majors": [
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 2.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden ear-snakes and forearm-snakes lose detail and flatten into yellow ribbons and plain wrist bands during the run.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.5,
+       "kind": "motion",
+       "severity": "major",
+       "what": "The wooden staff tip drags continuously across the scrolling ground rather than planting and lifting with each stride, making the run feel treadmill-bound.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.2,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "The forked top of the wooden staff shrinks and partially merges into a blunt tip near the end of the clip.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and follows the scene motion as Kuafu pushes off with his staff and runs leftward, though the run suffers from sliding staff physics and minor accessory/prop morphing."
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "clipSha": "3cb1af34ec726bd67991691b96451e79d8c626eb28dcd2771bfefd803687ada5",
+   "visibleSec": 9.24,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Drift the camera alongside Kuafu and move the cracked ground beneath him instead of locking the shot in place.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Show Kuafu walking forward with real weight transfer rather than sliding his left foot in place while his right foot stays planted.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Keep Kuafu trudging forward with his head hanging low instead of pausing, releasing his left hand, and straightening up.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 6.0,
+       "kind": "anatomy",
+       "severity": "minor",
+       "what": "Keep the snake on Kuafu's left forearm coiled steadily rather than shifting along his arm.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and preserves Kuafu's design, but fails the direction because the camera and ground remain static while Kuafu steps in place, pauses to straighten up, and loops back."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction",
+      "motion"
+     ],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "major",
+       "what": "Kuafu's feet slide across the static ground without forward progress.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu stops trudging, straightens up, and lifts his head instead of keeping his head low and walking forward.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.8,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snakes on his ears and left forearm lose definition and morph slightly when he lowers his arm.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 8.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu steps backward into his starting stance while the cracked earth stays frozen instead of gliding past.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and preserves Kuafu's appearance and staff, but the camera and ground remain static while Kuafu slides his feet, pauses upright, and steps backward instead of trudging forward."
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "clipSha": "0d4852421c4aed58bc3356366042bd74be723d256aaa9ccce361cd1ccf68ce2b",
+   "visibleSec": 8.9,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 1.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu begins already kneeling and only leans slightly forward rather than his legs visibly giving way to sink lower.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "A puff of dust rises around Kuafu's planted right foot despite no foot movement.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with consistent character identity and props, smoothly bowing Kuafu's head and lifting his gaze toward the sky, though the initial sinking action is minimal."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 0.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Kuafu starts already kneeling from the keyframe so his legs giving way reads only as a slight downward lean.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.5,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden snake on his right ear shifts shape slightly as he bows and lifts his head.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and smoothly animates Kuafu bowing slightly over his staff before lifting his tired face to the sky, with only minor morphing on his ear-snake and a subtle kneel motion."
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "clipSha": "4aedd4c9ef397f2ef2fcbaeee593302f272eaddcce7758acb100fa69cd85c50f",
+   "visibleSec": 9.15,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu stays frozen in his starting pose instead of sinking down to lie on his side propped on his elbow.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and keeps character identity and props consistent, but Kuafu fails to lie down as directed and remains nearly static while clouds drift."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 2,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 0.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Have Kuafu slowly sink down to lie on his side propped on his elbow instead of staying frozen in the kneeling pose.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with consistent character identity and props, but Kuafu remains nearly frozen and fails to lie down on his side as directed."
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "clipSha": "bf38a753850cbd5648a8d2439a93d60cf1c816abfdd984d8c1fa43256353e212",
+   "visibleSec": 9.37,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "The golden ear and wrist snakes appear as plain gold hoops without visible heads.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.2,
+       "kind": "prop",
+       "severity": "minor",
+       "what": "A small dark speck detaches from the wooden staff and falls onto the dirt.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "His right hand loosens only slightly and the staff barely shifts, staying under his fingers instead of rolling away.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and keeps Kuafu and the camera still as requested, though his golden snakes simplify into hoops and the staff barely shifts rather than rolling clear of his fingers."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Kuafu's golden ear-snakes and wrist-snakes lack snake heads and look like plain gold rings.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Kuafu's fingers loosen only slightly and the staff drops right beneath them instead of rolling away onto the soil.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and keeps Kuafu still as requested, though the snake accessories simplify into plain rings and the staff barely shifts from his fingers rather than rolling away."
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "clipSha": "23f54f320d670bd9b851e8e3109ca00a5bd01838bda3743caaacfd555216bd5f",
+   "visibleSec": 10.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 4,
+     "majors": [
+      "direction",
+      "keyframe"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "keyframe",
+       "severity": "major",
+       "what": "Clip opens on an upright rooted tree and altered landscape instead of the keyframe's fallen staff.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "An upright tree appears instead of the fallen staff resting on the earth.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip misses the keyframe by showing a rooted tree instead of a fallen staff, though the sprouts grow smoothly and the background stays still."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 2,
+     "motion": 3,
+     "majors": [
+      "direction",
+      "keyframe"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "keyframe",
+       "severity": "major",
+       "what": "The clip opens on a completely different composition with a standing tree instead of the keyframe's fallen staff.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "A rooted tree stands in the foreground instead of the fallen staff resting on the soil.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip mismatches the keyframe and shows a standing tree rather than a fallen staff, though green sprouts emerge and unfurl cleanly."
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "clipSha": "44ba6c60b60997552b904abec9937e472616b93cfe188bc16f333513edb1a96a",
+   "visibleSec": 9.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 4.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Remove the floating leaf in the center sky that morphs into a flying bird.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Smooth the rapid pop-in growth of the two foreground tree trunks so they emerge more naturally from existing saplings.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and fulfills the scene motion as saplings grow into lush trees and expand across the rolling hills into a dense forest, with only minor morphing artifacts from detached leaves."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 4.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Remove the floating leaf near center sky that morphs into a bird.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "other",
+       "severity": "minor",
+       "what": "Clean up the faint stray line appearing in the center sky above the hills.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe and grows saplings into a lush forest across the hills as directed, with minor floating-leaf morphing and sky artifacts."
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "clipSha": "a929ee1d3dfb07aabae77b02908236396a953c94aff6a9cda059682a29e274bd",
+   "visibleSec": 9.03,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 3,
+     "majors": [],
+     "issues": [
+      {
+       "t": 2.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Most buds on the branches stay closed instead of popping open into full blossoms across every branch.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Several drifting petals appear abruptly in mid-air or morph slightly rather than cleanly detaching from blooms.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with a smooth pan and swirling petals, though most buds remain closed rather than bursting into full bloom."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "The pink buds on the branches stay mostly closed throughout the clip instead of popping open into full blossoms.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Several drifting petals pop into view or vanish mid-air rather than detaching naturally from blooming flowers.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens cleanly on the keyframe with a smooth pan and drifting petals, though the buds fail to bloom open as directed."
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "clipSha": "4b882e5a43c868078a602fbb74e55bd5f63b02062bc0b221d715a4fee4cee223",
+   "visibleSec": 7.7,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Peaches sway gently with the branches during the slow zoom without visibly swelling.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens cleanly on the keyframe and smoothly animates the swaying branches and bobbing leaves with a gentle push-in, though the peaches do not noticeably swell."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 2.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Peaches sway and zoom with the branch rather than visibly swelling.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on keyframe with smooth swaying branches and bobbing leaves, though peaches lack distinct swelling."
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "clipSha": "5715a7163edc3c30f96a7edf99e1503c05720627d82c195aff8b88c94a1a668c",
+   "visibleSec": 10.36,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 4.5,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The middle traveler's bamboo stick transfers to the leftmost traveler's left hand while the leftmost traveler's own stick drops in front of him.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.5,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "The leftmost traveler keeps holding a stick upright instead of laying it on the grass.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 8.0,
+       "kind": "anatomy",
+       "severity": "minor",
+       "what": "The middle traveler's right arm stretches slightly too long when reaching for the peach.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and follows the main story beats in order, with smooth peach plucking by the middle traveler. However, a prop transfer occurs as the walkers sit, leaving one stick held upright rather than laid on the grass."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction",
+      "prop"
+     ],
+     "issues": [
+      {
+       "t": 1.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The walking travelers' feet slide slightly along the path as they approach the tree.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 4.2,
+       "kind": "prop",
+       "severity": "major",
+       "what": "The middle traveler's bamboo stick transfers into the left traveler's left hand while the left traveler's original stick drops onto the grass.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "The left traveler remains holding a bamboo stick upright instead of laying both sticks on the grass.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe and completes the walking, sitting, and peach-plucking beats in order, but a stick handoff error leaves the left traveler holding a stick upright instead of laying it down."
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "clipSha": "20f9e6ed2d5baaf56f02096a19f5b9a773842417fb3d4e82ec58d456ad917b31",
+   "visibleSec": 8.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 1.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Keep the outer children's feet planted or stepping cleanly instead of jogging in place with sliding steps.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.5,
+       "kind": "anatomy",
+       "severity": "minor",
+       "what": "Clean up the arm overlap where the braided girl crosses in front of the taller boy.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 3.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Have all five children actively chase one another across the clearing rather than having three stay mostly in place.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 7.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "Remove the pink patch on the braided girl's hair caused by a falling petal merging into her head.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with consistent character designs and prop continuity, but only the two center children swap places while the others bounce in place, falling short of a full tag chase."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 0.5,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Only the two middle children move back and forth while the others mostly bounce in place instead of chasing across the clearing.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.75,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The braided girl and tall boy overlap awkwardly as she turns, with weightless jogging throughout.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 5.5,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "The children reset into their initial keyframe hand-holding poses before bouncing in place.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 7.0,
+       "kind": "identity",
+       "severity": "minor",
+       "what": "A pink smudge appears on top of the braided girl's hair.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with consistent characters and prop, but most children jog in place instead of playing tag across the clearing."
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "clipSha": "9520ac50d783a8ca1a56fba7e68f209353dceb41ebbc8006e7ede859cd2e4273",
+   "visibleSec": 8.0,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 3,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "Grandfather keeps his hands on his knees instead of stroking his beard.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "motion",
+       "severity": "minor",
+       "what": "Grandmother raises her left hand stiffly in front of grandfather's face.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 1.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Children mostly sit still and blink rather than leaning forward curiously.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "The clip opens on the keyframe with consistent characters and gentle leaf motion, but grandfather fails to stroke his beard and the children barely lean forward."
+    },
+    {
+     "round": 2,
+     "verdict": "retake",
+     "direction": 3,
+     "motion": 4,
+     "majors": [
+      "direction"
+     ],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "major",
+       "what": "The grandfather keeps both hands on his knees and never strokes his beard as directed.",
+       "shown": true,
+       "source": "judge"
+      },
+      {
+       "t": 2.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "The children stay upright laughing and clapping instead of leaning forward with wide curious eyes.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with gentle motion, though the grandfather omits stroking his beard and the children react by laughing instead of leaning forward curiously."
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "clipSha": "31a2004eb2e306ac1be4c1379b2cade62237512c90468dbfa7429f1aa1a39e34",
+   "visibleSec": 8.86,
+   "judgments": [
+    {
+     "round": 1,
+     "verdict": "ok",
+     "direction": 4,
+     "motion": 4,
+     "majors": [],
+     "issues": [],
+     "summary": "Clip opens on the keyframe and smoothly depicts the setting sun, shimmering light, and drifting petals, with subtle cloud movement."
+    },
+    {
+     "round": 2,
+     "verdict": "ok",
+     "direction": 3,
+     "motion": 4,
+     "majors": [],
+     "issues": [
+      {
+       "t": 0.0,
+       "kind": "direction",
+       "severity": "minor",
+       "what": "Keep the clouds drifting peacefully across the sky rather than remaining mostly static.",
+       "shown": true,
+       "source": "judge"
+      }
+     ],
+     "summary": "Opens on the keyframe with the sun setting smoothly behind the peaks and petals drifting across the canopy, though the clouds barely move."
+    }
+   ]
+  }
+ ],
+ "stability": {
+  "beats": 42,
+  "freshFlips": [
+   8,
+   16,
+   34,
+   37
+  ],
+  "storedFlips": [],
+  "directionChanged": [
+   2,
+   4,
+   5,
+   8,
+   10,
+   21,
+   22,
+   24,
+   26,
+   28,
+   29,
+   42
+  ],
+  "retakes": {
+   "1": 24,
+   "2": 24
+  }
+ },
+ "usd": 3.0158
+}

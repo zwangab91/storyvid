@@ -1,0 +1,1950 @@
+[
+ {
+  "id": "p26",
+  "part": "pair",
+  "beat": 26,
+  "line": "他太渴了，再也忍不住，转身朝着奔腾的黄河大步跑去。",
+  "caption": "He was so thirsty he could bear it no longer, so he turned and ran with great strides toward the rushing Yellow River.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/bdc7633e28.mp4",
+   "right": "clips/03c10cce53.mp4"
+  },
+  "clipSha": {
+   "final": "9d80a13b45c90fee4772d32b173bf184f179c759e58238fff804af5b2b943f32",
+   "v1": "0908312cf9aaa1635f066ee4db278a40057b7c931eaf09f6851e9581f85a6488"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 2
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 9.0,
+   "v1": 6.16
+  },
+  "pageSeconds": {
+   "final": 8.48,
+   "v1": 6.16
+  }
+ },
+ {
+  "id": "p42",
+  "part": "pair",
+  "beat": 42,
+  "line": "每当夕阳染红天边，人们总会想起那位追过太阳的勇敢巨人。",
+  "caption": "Whenever the setting sun paints the sky crimson, people remember the brave giant who chased the sun.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/05f46f8775.mp4",
+   "right": "clips/e24a7ee39c.mp4"
+  },
+  "clipSha": {
+   "final": "31a2004eb2e306ac1be4c1379b2cade62237512c90468dbfa7429f1aa1a39e34",
+   "v1": "9fe419d41e1c8c05cefd9c5c5672c319b82a2a183aba384d8567e49ff28b6185"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 2
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 4
+   }
+  },
+  "filmSeconds": {
+   "final": 8.86,
+   "v1": 9.01
+  },
+  "pageSeconds": {
+   "final": 8.86,
+   "v1": 9.01
+  }
+ },
+ {
+  "id": "p25",
+  "part": "pair",
+  "beat": 25,
+  "line": "夸父的嗓子干得几乎冒烟，干裂的嘴唇渴得受不了。",
+  "caption": "Kuafu's throat felt parched enough to smoke, and his cracked lips burned with unbearable thirst.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/0dfe70527d.mp4",
+   "right": "clips/8d290af23b.mp4"
+  },
+  "clipSha": {
+   "final": "bd20d2b2e630921e570c36f711c565fd88dae1558ba372ba12d85264d4c1514d",
+   "v1": "e4fa97b3dd3c748cd62bebed571d120ed61d2be04a25859c71fae07a3f1fce5f"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 7.0,
+   "v1": 6.72
+  },
+  "pageSeconds": {
+   "final": 6.88,
+   "v1": 6.72
+  }
+ },
+ {
+  "id": "p4",
+  "part": "pair",
+  "beat": 4,
+  "line": "温暖的草地上，孩子们快活地奔跑，笑声飘过田野。",
+  "caption": "Across the warm green meadow, children ran joyfully, their laughter floating over the fields.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/bc3300faa9.mp4",
+   "right": "clips/717225430e.mp4"
+  },
+  "clipSha": {
+   "final": "468ee5e43349b095aec744597943529899d8297142f912a54775a7ec5aeab250",
+   "v1": "43eef7065159fd2c8de33bea28d9b4a17df509f6a982d046811fdd77a3721dbf"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "ok",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 2
+   }
+  },
+  "filmSeconds": {
+   "final": 7.2,
+   "v1": 7.54
+  },
+  "pageSeconds": {
+   "final": 7.2,
+   "v1": 7.54
+  }
+ },
+ {
+  "id": "p19",
+  "part": "pair",
+  "beat": 19,
+  "line": "累了，他把木杖往地上一拄，喘一口气，又继续往前跑。",
+  "caption": "When tired, he planted his wooden staff on the ground, caught his breath, and ran on again.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/c5ec202976.mp4",
+   "right": "clips/98d660b946.mp4"
+  },
+  "clipSha": {
+   "final": "1ec4e28b729a135c8355d18dcc841593ce52c6ddfc1a88d43d3b69171e4b5a42",
+   "v1": "6734aac8c4d73a96342984d4bd3eadf9c37e6147bbc527fa65c1722bde5a6c20"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 4
+   }
+  },
+  "filmSeconds": {
+   "final": 7.67,
+   "v1": 7.79
+  },
+  "pageSeconds": {
+   "final": 7.67,
+   "v1": 7.79
+  }
+ },
+ {
+  "id": "p24",
+  "part": "pair",
+  "beat": 24,
+  "line": "可太阳实在太热了，火辣辣的光烤着他，汗水像小河般流下。",
+  "caption": "Yet the sun was far too hot; scorching heat roasted his skin, and sweat streamed down like rivers.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/aa18c7a91d.mp4",
+   "right": "clips/a58b6d77d8.mp4"
+  },
+  "clipSha": {
+   "final": "8c29edc94270a95273ee355291fe01e99a88dcfc1b88ab7dd068e283eb527fcd",
+   "v1": "4eb0668be38868ea108274d1a8a4f1ad258f4e91642841f7ed384d02a9a377b2"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 9.25,
+   "v1": 8.17
+  },
+  "pageSeconds": {
+   "final": 9.25,
+   "v1": 8.17
+  }
+ },
+ {
+  "id": "p12",
+  "part": "pair",
+  "beat": 12,
+  "line": "一步越过一条河，大风在他耳边呼呼地吹，耳朵上的黄蛇也飘了起来。",
+  "caption": "With the next stride he cleared a river; the wind roared past his ears, and the yellow snakes hanging from them streamed out in the gust.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/4633ca624f.mp4",
+   "right": "clips/f6bce4c598.mp4"
+  },
+  "clipSha": {
+   "final": "b5915f6eb8485601b5a4d3c3747a5e68fbdec588b7944d8d4b813af95dfe01f9",
+   "v1": "6f8c442a06439ace13a856fad70852fecb0fd0b28e4745b925eacc3b12a7e40e"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 10.41,
+   "v1": 7.66
+  },
+  "pageSeconds": {
+   "final": 10.41,
+   "v1": 7.66
+  }
+ },
+ {
+  "id": "p13",
+  "part": "pair",
+  "beat": 13,
+  "line": "他穿过茂密的森林，林间的小鸟惊得扑棱棱飞满天空。",
+  "caption": "He charged through a dense forest, startling flocks of birds fluttering into the sky.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/abf0237c12.mp4",
+   "right": "clips/6e9270d36c.mp4"
+  },
+  "clipSha": {
+   "final": "4bb90c48629ad319ba01fdb404b690d8b673084ed2df6706de71182e51f6480e",
+   "v1": "d450a7a379332323249e710b54c83ade54a9a8acde5464a7e7f1835013452abf"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 4
+   }
+  },
+  "filmSeconds": {
+   "final": 8.02,
+   "v1": 8.61
+  },
+  "pageSeconds": {
+   "final": 8.02,
+   "v1": 8.61
+  }
+ },
+ {
+  "id": "p10",
+  "part": "pair",
+  "beat": 10,
+  "line": "第二天清早，太阳刚从东边升起，夸父就拿起木杖，大步朝着太阳追去。",
+  "caption": "Early the next morning, as the sun rose in the east, Kuafu took up his wooden staff and strode off after it.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/09ec1b2d26.mp4",
+   "right": "clips/747730745b.mp4"
+  },
+  "clipSha": {
+   "final": "cf1cc924a4305b8f256416bb34f67df2c20c5c9c4f8e329da6ebc6f5de6f3f68",
+   "v1": "efa2aa70129a88b84c4e5e46e82a8f8793db2a04ef15e365a6d9a5500255eff7"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 2
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 9.0,
+   "v1": 8.02
+  },
+  "pageSeconds": {
+   "final": 8.7,
+   "v1": 8.02
+  }
+ },
+ {
+  "id": "p40",
+  "part": "pair",
+  "beat": 40,
+  "line": "孩子们在繁茂的桃树下玩耍，笑声在林间轻轻回荡。",
+  "caption": "Children played beneath the leafy peach trees, their laughter echoing softly through the grove.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/037d5bcc80.mp4",
+   "right": "clips/3fc2fefb51.mp4"
+  },
+  "clipSha": {
+   "final": "20f9e6ed2d5baaf56f02096a19f5b9a773842417fb3d4e82ec58d456ad917b31",
+   "v1": "8395342b5cb31e7ae6207681e15cd5055cd4bfae7b10840b2550c64aaed0f268"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 8.0,
+   "v1": 7.65
+  },
+  "pageSeconds": {
+   "final": 7.46,
+   "v1": 7.65
+  }
+ },
+ {
+  "id": "p38",
+  "part": "pair",
+  "beat": 38,
+  "line": "夏天来了，绿叶掩映的枝头挂满了一个个香甜的桃子。",
+  "caption": "In summer, lush green branches hung heavy with fragrant, rosy-sweet peaches.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/cb05bbe92b.mp4",
+   "right": "clips/0c053d84a4.mp4"
+  },
+  "clipSha": {
+   "final": "4b882e5a43c868078a602fbb74e55bd5f63b02062bc0b221d715a4fee4cee223",
+   "v1": "fd4d4af2f7a2bf2f5e5484cf4a4e212f596d87c537b1c67c6a350c5bc15c361b"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 7.7,
+   "v1": 7.63
+  },
+  "pageSeconds": {
+   "final": 7.7,
+   "v1": 7.63
+  }
+ },
+ {
+  "id": "p36",
+  "part": "pair",
+  "beat": 36,
+  "line": "小芽长成大树，连成绵延几千里的茂密树林，叫做邓林。",
+  "caption": "The sprouts grew into tall trees stretching for thousands of miles—a lush forest called Denglin.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/32f4a6b0a7.mp4",
+   "right": "clips/eeb65d4e4c.mp4"
+  },
+  "clipSha": {
+   "final": "44ba6c60b60997552b904abec9937e472616b93cfe188bc16f333513edb1a96a",
+   "v1": "0bd9af132464892839ba8dc3863f40efac49fc6f37e1d9b0f2680a6a75315fc9"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 4
+   }
+  },
+  "filmSeconds": {
+   "final": 9.0,
+   "v1": 10.29
+  },
+  "pageSeconds": {
+   "final": 9.03,
+   "v1": 10.29
+  }
+ },
+ {
+  "id": "p21",
+  "part": "pair",
+  "beat": 21,
+  "line": "终于，夸父追到了太阳落下的地方——神秘而炽热的禺谷。",
+  "caption": "At last, Kuafu reached the place where the sun goes down: Yugu, the mysterious, blazing valley.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/f06be7c99b.mp4",
+   "right": "clips/b786b1bd4f.mp4"
+  },
+  "clipSha": {
+   "final": "56e55dbd216a06d63bbd4363ae222b6761fc216db900f85fa805e629be191e6c",
+   "v1": "9b0c4987741cbcb3be41d7ee523848aef9ae0e77563bea7a5513a3dc90d94786"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 9.0,
+   "v1": 8.04
+  },
+  "pageSeconds": {
+   "final": 8.44,
+   "v1": 8.04
+  }
+ },
+ {
+  "id": "p3",
+  "part": "pair",
+  "beat": 3,
+  "line": "山脚下住着他的族人，白天阳光照着田野，老人们在门前晒太阳。",
+  "caption": "At the foot of the mountain lived his tribe; by day the sun warmed the fields while elders basked outside their homes.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/6c6a484c66.mp4",
+   "right": "clips/c106eaa2fe.mp4"
+  },
+  "clipSha": {
+   "final": "c981c073bbf8da41e7e315ec0f590c977107ef000eecba2503e5ad93425a39f7",
+   "v1": "3b4639b19bb4490a15d0970adc8acfd51fb074df1fdcfaeab6cd7b15106c7167"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 8.99,
+   "v1": 9.59
+  },
+  "pageSeconds": {
+   "final": 8.99,
+   "v1": 9.59
+  }
+ },
+ {
+  "id": "p9",
+  "part": "pair",
+  "beat": 9,
+  "line": "他下定决心：要追上太阳，把光明和温暖永远留给大家！",
+  "caption": "He made up his mind: he would catch the sun and keep light and warmth for everyone forever!",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/0dca53bcb4.mp4",
+   "right": "clips/fb1d3b5c16.mp4"
+  },
+  "clipSha": {
+   "final": "a6fca878d3b83eccfd692ea941283aa8cbdc7c48031426444cc10a49ffe783c4",
+   "v1": "7c6aa627eef76c415d40f6b6257f6a9a65ee3d878d185f5d8754db9398666167"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 2
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 7.59,
+   "v1": 8.01
+  },
+  "pageSeconds": {
+   "final": 7.59,
+   "v1": 8.01
+  }
+ },
+ {
+  "id": "p18",
+  "part": "pair",
+  "beat": 18,
+  "line": "太阳一升起，他便迎着晨光再度加快了追赶的脚步。",
+  "caption": "As soon as the sun rose again, he leaned into the morning light and quickened his pace.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/05cab9c199.mp4",
+   "right": "clips/4ecf82a74a.mp4"
+  },
+  "clipSha": {
+   "final": "623a518209938696e54bc53c70a2b1e27e14a724e7800ca1dbc4ca5da0d8b77d",
+   "v1": "207dc5bc969203b9de07e70ca483978b8123030c15cd21029037019b06958b23"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 7.23,
+   "v1": 7.04
+  },
+  "pageSeconds": {
+   "final": 7.23,
+   "v1": 7.04
+  }
+ },
+ {
+  "id": "p39",
+  "part": "pair",
+  "beat": 39,
+  "line": "从此，走远路的人来到这里，就在树荫下歇一歇脚，摘一个甜桃解解渴。",
+  "caption": "From then on, travelers on long journeys could rest in the cool shade and pick a sweet peach to quench their thirst.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/0600f4df84.mp4",
+   "right": "clips/19839fb7c7.mp4"
+  },
+  "clipSha": {
+   "final": "5715a7163edc3c30f96a7edf99e1503c05720627d82c195aff8b88c94a1a668c",
+   "v1": "9a07889a7dc13285cd0bc65fc6de4fccdfe1c7ba6dba20d4882147a31a88ee17"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 10.36,
+   "v1": 7.06
+  },
+  "pageSeconds": {
+   "final": 9.56,
+   "v1": 7.06
+  }
+ },
+ {
+  "id": "p37",
+  "part": "pair",
+  "beat": 37,
+  "line": "春天到了，这片桃林开满粉红的桃花，像云霞落满山野。",
+  "caption": "In spring, the peach forest bloomed with clouds of pink blossoms carpeting the hills.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/5d031bc748.mp4",
+   "right": "clips/a6e13b67b0.mp4"
+  },
+  "clipSha": {
+   "final": "a929ee1d3dfb07aabae77b02908236396a953c94aff6a9cda059682a29e274bd",
+   "v1": "ef42c829ab7907745c6546f454da1c44cc8a60f8f175e3eb8961c9df0ba596ed"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 9.03,
+   "v1": 9.05
+  },
+  "pageSeconds": {
+   "final": 9.03,
+   "v1": 9.05
+  }
+ },
+ {
+  "id": "p15",
+  "part": "pair",
+  "beat": 15,
+  "line": "他踏过滚烫的沙漠，每个脚印都深得像一个小小的湖。",
+  "caption": "He trudged across the scorching desert, each giant footprint sinking as deep as a small lake.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/04e4e97e7a.mp4",
+   "right": "clips/d2cf84f807.mp4"
+  },
+  "clipSha": {
+   "final": "4964ca7aedba27cf20ca6284d1773ce407317eb8730a8eefeb542e5916ba5f09",
+   "v1": "11e6cbb69d472d7def695b298fc57fd3261fcffb31e67e3fbec3cd27b474cfb1"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 2
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 2
+   }
+  },
+  "filmSeconds": {
+   "final": 9.0,
+   "v1": 8.31
+  },
+  "pageSeconds": {
+   "final": 8.69,
+   "v1": 8.31
+  }
+ },
+ {
+  "id": "p17",
+  "part": "pair",
+  "beat": 17,
+  "line": "太阳落下了，他就借着满天的星光，在黑夜里继续向前赶路。",
+  "caption": "When the sun went down, he pressed on through the dark night, guided by the light of the stars.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/7ce01f27b1.mp4",
+   "right": "clips/399ebf9ed3.mp4"
+  },
+  "clipSha": {
+   "final": "e55ce4c05a1671e9519bcbf6b2e2cb03c0e2543c679ed00d9db4fed2e022e706",
+   "v1": "e8d68e8c425f0e2453101256701bb9677bad20d7e75d3bd932e6b3793ebbeb4f"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 4
+   }
+  },
+  "filmSeconds": {
+   "final": 8.1,
+   "v1": 6.66
+  },
+  "pageSeconds": {
+   "final": 8.1,
+   "v1": 6.66
+  }
+ },
+ {
+  "id": "p32",
+  "part": "pair",
+  "beat": 32,
+  "line": "夸父终于走不动了，慢慢地跪倒在夕阳下的土地上。",
+  "caption": "At last Kuafu could walk no farther, and sank slowly onto his knees beneath the setting sun.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/7c42cfb585.mp4",
+   "right": "clips/a0c24179e3.mp4"
+  },
+  "clipSha": {
+   "final": "0d4852421c4aed58bc3356366042bd74be723d256aaa9ccce361cd1ccf68ce2b",
+   "v1": "c0cd3977a43cf0c6917cba5bafc4187c438b4ec2211df9aad673c262d646f622"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 8.9,
+   "v1": 7.74
+  },
+  "pageSeconds": {
+   "final": 8.78,
+   "v1": 7.74
+  }
+ },
+ {
+  "id": "p29",
+  "part": "pair",
+  "beat": 29,
+  "line": "他想起北方有片无边的大泽，群鸟栖息，水多得喝不完。",
+  "caption": "He remembered a boundless northern Great Marsh where flocks of birds gathered amid endless water.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/c6f6891dc2.mp4",
+   "right": "clips/2f84c273ee.mp4"
+  },
+  "clipSha": {
+   "final": "61fe23fd10f94935e7ec11b636e4b166d3c0f94101a19ed9556b5a89a7ef6136",
+   "v1": "6a16896cb0d0d7a0e0e01c3f472ca2a508396ecd72e31226eead42c85012cca0"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "ok",
+    "direction": 4
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 8.34,
+   "v1": 8.3
+  },
+  "pageSeconds": {
+   "final": 8.34,
+   "v1": 8.3
+  }
+ },
+ {
+  "id": "p14",
+  "part": "pair",
+  "beat": 14,
+  "line": "他走过辽阔的草原，成群的鹿儿跟着他一起向前奔跑。",
+  "caption": "He crossed the boundless grassland, where herds of swift deer galloped alongside him.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/697076d406.mp4",
+   "right": "clips/8b42027bc4.mp4"
+  },
+  "clipSha": {
+   "final": "620a9614f5577af24e66fe0d7fb10871b99e77903bed9909fa0a80dba3c93988",
+   "v1": "f255d323b377d80c4258a935f4f5642246c49cb507d9977b81b627f70f1860f0"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 8.08,
+   "v1": 9.0
+  },
+  "pageSeconds": {
+   "final": 8.08,
+   "v1": 9.0
+  }
+ },
+ {
+  "id": "p22",
+  "part": "pair",
+  "beat": 22,
+  "line": "巨大的太阳就在眼前，像熊熊火球，金红光芒包住了他。",
+  "caption": "The colossal sun hovered right before him like a roaring fireball, wrapping him in crimson-gold light.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/b1305bc65f.mp4",
+   "right": "clips/e6bfea7296.mp4"
+  },
+  "clipSha": {
+   "final": "09f3397e8a113aeaaddd8871056d13b9334ed04e445f997d42d7ade4c54df2a3",
+   "v1": "1d45a81d6d1fa8baab151ac6fe98956f8dfd91f4af9f7585af14c6dc7b25a21d"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 4
+   }
+  },
+  "filmSeconds": {
+   "final": 8.76,
+   "v1": 7.55
+  },
+  "pageSeconds": {
+   "final": 8.76,
+   "v1": 7.55
+  }
+ },
+ {
+  "id": "p33",
+  "part": "pair",
+  "beat": 33,
+  "line": "他轻轻地倒在大地上，眼睛却还望着西边那片红红的晚霞。",
+  "caption": "He sank gently onto the earth, his eyes still turned toward the red glow of the western sky.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/48bb97c08a.mp4",
+   "right": "clips/fd1ab596ae.mp4"
+  },
+  "clipSha": {
+   "final": "4aedd4c9ef397f2ef2fcbaeee593302f272eaddcce7758acb100fa69cd85c50f",
+   "v1": "2116cacf5cbe274d50a12355e9ae0add460f1abca3a4395dd69ef0eeb3337dcc"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 2
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 2
+   }
+  },
+  "filmSeconds": {
+   "final": 9.15,
+   "v1": 8.3
+  },
+  "pageSeconds": {
+   "final": 9.15,
+   "v1": 8.3
+  }
+ },
+ {
+  "id": "p41",
+  "part": "pair",
+  "beat": 41,
+  "line": "老人们坐在桃树下，轻声给孩子们讲着夸父逐日的故事。",
+  "caption": "Under the peach canopy, elders gently told the children the story of Kuafu chasing the sun.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/d959f3d59b.mp4",
+   "right": "clips/9045faba4f.mp4"
+  },
+  "clipSha": {
+   "final": "9520ac50d783a8ca1a56fba7e68f209353dceb41ebbc8006e7ede859cd2e4273",
+   "v1": "dd708207298d9b0ead4764e91e5ce69181a94c1273b3027a99aab55dd970ca07"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 4
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 2
+   }
+  },
+  "filmSeconds": {
+   "final": 8.0,
+   "v1": 8.1
+  },
+  "pageSeconds": {
+   "final": 7.8,
+   "v1": 8.1
+  }
+ },
+ {
+  "id": "p16",
+  "part": "pair",
+  "beat": 16,
+  "line": "太阳在前面飞跑，夸父在后面迈开大步紧紧地追，一刻也不肯停下。",
+  "caption": "The sun raced ahead across the sky, and Kuafu chased close behind with mighty strides, never once stopping to rest.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/7fea9381ef.mp4",
+   "right": "clips/222cfcddef.mp4"
+  },
+  "clipSha": {
+   "final": "55ef348bd5789e01f0cfc30f5609c4076bbdcc1df32f9d1200a35beb70a183e0",
+   "v1": "a39736c5a3868f39d131b9ed5e142b683ad788179d849e47e60b304b206ae95e"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 2
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 10.0,
+   "v1": 7.91
+  },
+  "pageSeconds": {
+   "final": 9.7,
+   "v1": 7.91
+  }
+ },
+ {
+  "id": "p23",
+  "part": "pair",
+  "beat": 23,
+  "line": "夸父张开巨大的双臂，想要把这轮发光的太阳紧紧抱住，再也不让它落下。",
+  "caption": "Kuafu spread his huge arms wide, hoping to hold the blazing sun tight and never let it set again.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/3214357f26.mp4",
+   "right": "clips/a334ffefca.mp4"
+  },
+  "clipSha": {
+   "final": "e7b268542fac481c4172fdee0aa7931f91fa0534bc78fbefc9e47d7907d729d4",
+   "v1": "28e2d1a0d322200d7533d4b54cbf22531b8248347932343610322f0cc28ad8b6"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 9.5,
+   "v1": 6.66
+  },
+  "pageSeconds": {
+   "final": 9.5,
+   "v1": 6.66
+  }
+ },
+ {
+  "id": "p7",
+  "part": "pair",
+  "beat": 7,
+  "line": "大家只好紧紧围在火堆旁，等着漫长的黑夜过去。",
+  "caption": "Everyone huddled closely around the campfire, waiting for the long dark night to pass.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/c0b67144d0.mp4",
+   "right": "clips/d5ddece6da.mp4"
+  },
+  "clipSha": {
+   "final": "b40367c3cfc1ff35c2b805cbe01fa11220a5f0089b658b75a43fd8f31111eb2b",
+   "v1": "ff7cc2fc62e8a790547eb80c9be12277e51cb4d719be6c501e53995e454ba10b"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "ok",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 7.06,
+   "v1": 7.43
+  },
+  "pageSeconds": {
+   "final": 7.06,
+   "v1": 7.43
+  }
+ },
+ {
+  "id": "p27",
+  "part": "pair",
+  "beat": 27,
+  "line": "他趴在黄河边大口大口地喝，一口气就把黄河喝干了。",
+  "caption": "He dropped beside the Yellow River and gulped furiously until he drank the entire river dry.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/ec11d4b6aa.mp4",
+   "right": "clips/63590d1a16.mp4"
+  },
+  "clipSha": {
+   "final": "1ca2e3017ad542d3fc53a405027f61dd367f20a93ab91efcb672ad0fbe37fa12",
+   "v1": "44cc332c0a4ef2e38b712348a35e7211d286a5c9e76254fc2d045d41f415624e"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 4
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 7.76,
+   "v1": 6.77
+  },
+  "pageSeconds": {
+   "final": 7.76,
+   "v1": 6.77
+  }
+ },
+ {
+  "id": "p35",
+  "part": "pair",
+  "beat": 35,
+  "line": "第二天早上，太阳照常升起。木杖落下的地方，冒出了一片嫩绿的小芽。",
+  "caption": "The next morning, the sun rose as it always had, and where the staff had fallen, a patch of tender green sprouts appeared.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/0348298875.mp4",
+   "right": "clips/456107badd.mp4"
+  },
+  "clipSha": {
+   "final": "23f54f320d670bd9b851e8e3109ca00a5bd01838bda3743caaacfd555216bd5f",
+   "v1": "2cdaac2838bbbb72ddb4b796e354f5ff28f67c76d8e48a0037bcdcd7fb9305d4"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "ok",
+    "direction": 4
+   },
+   "final": {
+    "verdict": "retake",
+    "direction": 2
+   }
+  },
+  "filmSeconds": {
+   "final": 10.0,
+   "v1": 8.03
+  },
+  "pageSeconds": {
+   "final": 9.94,
+   "v1": 8.03
+  }
+ },
+ {
+  "id": "p28",
+  "part": "pair",
+  "beat": 28,
+  "line": "他又奔向渭河，把渭河也喝干了，可还是渴得厉害。",
+  "caption": "He rushed to the Wei River and drank it dry too, yet fierce thirst still burned inside him.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/e3700967b7.mp4",
+   "right": "clips/b1a93b4476.mp4"
+  },
+  "clipSha": {
+   "final": "9be64e4eac2dfa3f80062d1140cd11aa14104ea677b58cc6d3f6078d98a9fe92",
+   "v1": "b8078eca39613f1264ee7d637875abe84ab981070fcb50dfcc2b6e0fd451c30c"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 4
+   }
+  },
+  "filmSeconds": {
+   "final": 6.9,
+   "v1": 7.38
+  },
+  "pageSeconds": {
+   "final": 6.9,
+   "v1": 7.38
+  }
+ },
+ {
+  "id": "p34",
+  "part": "pair",
+  "beat": 34,
+  "line": "他手里的木杖轻轻滑落，安静地躺在了泥土上。",
+  "caption": "The wooden staff slipped softly from his fingers and came to rest quietly upon the soil.",
+  "left": "final",
+  "right": "v1",
+  "pageClips": {
+   "left": "clips/eeea491781.mp4",
+   "right": "clips/053b26841e.mp4"
+  },
+  "clipSha": {
+   "final": "bf38a753850cbd5648a8d2439a93d60cf1c816abfdd984d8c1fa43256353e212",
+   "v1": "df454ea9b38f0fd7a2552338dd8d0f3fb5185e49c7ccb00150e94e7ffeef7202"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 2
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 4
+   }
+  },
+  "filmSeconds": {
+   "final": 9.37,
+   "v1": 8.06
+  },
+  "pageSeconds": {
+   "final": 9.37,
+   "v1": 8.06
+  }
+ },
+ {
+  "id": "p20",
+  "part": "pair",
+  "beat": 20,
+  "line": "就这样追了九天九夜，他离太阳越来越近，越来越近。",
+  "caption": "For nine days and nine nights he chased on, drawing closer and closer to the sun.",
+  "left": "v1",
+  "right": "final",
+  "pageClips": {
+   "left": "clips/05c80b82fc.mp4",
+   "right": "clips/7c75f48ef7.mp4"
+  },
+  "clipSha": {
+   "final": "780f19c0c75fe771d8d6ca2f16c30d173ca16ed2b5302b663566743afd9c0059",
+   "v1": "c6a4d16243db9ed6d27aec1b146883434fad21a0235063460503e7ab4856c8e4"
+  },
+  "storedClipJudge": {
+   "v1": {
+    "verdict": "retake",
+    "direction": 3
+   },
+   "final": {
+    "verdict": "ok",
+    "direction": 3
+   }
+  },
+  "filmSeconds": {
+   "final": 9.0,
+   "v1": 8.19
+  },
+  "pageSeconds": {
+   "final": 8.55,
+   "v1": 8.19
+  }
+ },
+ {
+  "id": "s19",
+  "part": "single",
+  "beat": 19,
+  "line": "累了，他把木杖往地上一拄，喘一口气，又继续往前跑。",
+  "caption": "When tired, he planted his wooden staff on the ground, caught his breath, and ran on again.",
+  "shows": "final",
+  "pageClip": "clips/c5ec202976.mp4",
+  "clipSha": "1ec4e28b729a135c8355d18dcc841593ce52c6ddfc1a88d43d3b69171e4b5a42",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 7.67,
+  "pageSeconds": 7.67
+ },
+ {
+  "id": "s36",
+  "part": "single",
+  "beat": 36,
+  "line": "小芽长成大树，连成绵延几千里的茂密树林，叫做邓林。",
+  "caption": "The sprouts grew into tall trees stretching for thousands of miles—a lush forest called Denglin.",
+  "shows": "final",
+  "pageClip": "clips/32f4a6b0a7.mp4",
+  "clipSha": "44ba6c60b60997552b904abec9937e472616b93cfe188bc16f333513edb1a96a",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 9.0,
+  "pageSeconds": 9.03
+ },
+ {
+  "id": "s42",
+  "part": "single",
+  "beat": 42,
+  "line": "每当夕阳染红天边，人们总会想起那位追过太阳的勇敢巨人。",
+  "caption": "Whenever the setting sun paints the sky crimson, people remember the brave giant who chased the sun.",
+  "shows": "final",
+  "pageClip": "clips/05f46f8775.mp4",
+  "clipSha": "31a2004eb2e306ac1be4c1379b2cade62237512c90468dbfa7429f1aa1a39e34",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 8.86,
+  "pageSeconds": 8.86
+ },
+ {
+  "id": "s10",
+  "part": "single",
+  "beat": 10,
+  "line": "第二天清早，太阳刚从东边升起，夸父就拿起木杖，大步朝着太阳追去。",
+  "caption": "Early the next morning, as the sun rose in the east, Kuafu took up his wooden staff and strode off after it.",
+  "shows": "final",
+  "pageClip": "clips/747730745b.mp4",
+  "clipSha": "cf1cc924a4305b8f256416bb34f67df2c20c5c9c4f8e329da6ebc6f5de6f3f68",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "His feet slide across the rocks in a stiff walk rather than mighty strides."
+   ]
+  },
+  "filmSeconds": 9.0,
+  "pageSeconds": 8.7
+ },
+ {
+  "id": "s16",
+  "part": "single",
+  "beat": 16,
+  "line": "太阳在前面飞跑，夸父在后面迈开大步紧紧地追，一刻也不肯停下。",
+  "caption": "The sun raced ahead across the sky, and Kuafu chased close behind with mighty strides, never once stopping to rest.",
+  "shows": "final",
+  "pageClip": "clips/222cfcddef.mp4",
+  "clipSha": "55ef348bd5789e01f0cfc30f5609c4076bbdcc1df32f9d1200a35beb70a183e0",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 10.0,
+  "pageSeconds": 9.7
+ },
+ {
+  "id": "s39",
+  "part": "single",
+  "beat": 39,
+  "line": "从此，走远路的人来到这里，就在树荫下歇一歇脚，摘一个甜桃解解渴。",
+  "caption": "From then on, travelers on long journeys could rest in the cool shade and pick a sweet peach to quench their thirst.",
+  "shows": "final",
+  "pageClip": "clips/19839fb7c7.mp4",
+  "clipSha": "5715a7163edc3c30f96a7edf99e1503c05720627d82c195aff8b88c94a1a668c",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 10.36,
+  "pageSeconds": 9.56
+ },
+ {
+  "id": "s3",
+  "part": "single",
+  "beat": 3,
+  "line": "山脚下住着他的族人，白天阳光照着田野，老人们在门前晒太阳。",
+  "caption": "At the foot of the mountain lived his tribe; by day the sun warmed the fields while elders basked outside their homes.",
+  "shows": "final",
+  "pageClip": "clips/c106eaa2fe.mp4",
+  "clipSha": "c981c073bbf8da41e7e315ec0f590c977107ef000eecba2503e5ad93425a39f7",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 8.99,
+  "pageSeconds": 8.99
+ },
+ {
+  "id": "s26",
+  "part": "single",
+  "beat": 26,
+  "line": "他太渴了，再也忍不住，转身朝着奔腾的黄河大步跑去。",
+  "caption": "He was so thirsty he could bear it no longer, so he turned and ran with great strides toward the rushing Yellow River.",
+  "shows": "final",
+  "pageClip": "clips/bdc7633e28.mp4",
+  "clipSha": "9d80a13b45c90fee4772d32b173bf184f179c759e58238fff804af5b2b943f32",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "The wooden staff morphs and switches from Kuafu's left hand to his right hand.",
+    "Kuafu slows down and plants his feet at the river's edge instead of keeping up a continuous run."
+   ]
+  },
+  "filmSeconds": 9.0,
+  "pageSeconds": 8.48
+ },
+ {
+  "id": "s33",
+  "part": "single",
+  "beat": 33,
+  "line": "他轻轻地倒在大地上，眼睛却还望着西边那片红红的晚霞。",
+  "caption": "He sank gently onto the earth, his eyes still turned toward the red glow of the western sky.",
+  "shows": "final",
+  "pageClip": "clips/48bb97c08a.mp4",
+  "clipSha": "4aedd4c9ef397f2ef2fcbaeee593302f272eaddcce7758acb100fa69cd85c50f",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 2,
+   "majors": [
+    "Kuafu remains frozen in his starting pose instead of sinking down onto his side propped on his elbow."
+   ]
+  },
+  "filmSeconds": 9.15,
+  "pageSeconds": 9.15
+ },
+ {
+  "id": "s40",
+  "part": "single",
+  "beat": 40,
+  "line": "孩子们在繁茂的桃树下玩耍，笑声在林间轻轻回荡。",
+  "caption": "Children played beneath the leafy peach trees, their laughter echoing softly through the grove.",
+  "shows": "final",
+  "pageClip": "clips/037d5bcc80.mp4",
+  "clipSha": "20f9e6ed2d5baaf56f02096a19f5b9a773842417fb3d4e82ec58d456ad917b31",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 8.0,
+  "pageSeconds": 7.46
+ },
+ {
+  "id": "s9",
+  "part": "single",
+  "beat": 9,
+  "line": "他下定决心：要追上太阳，把光明和温暖永远留给大家！",
+  "caption": "He made up his mind: he would catch the sun and keep light and warmth for everyone forever!",
+  "shows": "final",
+  "pageClip": "clips/fb1d3b5c16.mp4",
+  "clipSha": "a6fca878d3b83eccfd692ea941283aa8cbdc7c48031426444cc10a49ffe783c4",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 7.59,
+  "pageSeconds": 7.59
+ },
+ {
+  "id": "s4",
+  "part": "single",
+  "beat": 4,
+  "line": "温暖的草地上，孩子们快活地奔跑，笑声飘过田野。",
+  "caption": "Across the warm green meadow, children ran joyfully, their laughter floating over the fields.",
+  "shows": "final",
+  "pageClip": "clips/717225430e.mp4",
+  "clipSha": "468ee5e43349b095aec744597943529899d8297142f912a54775a7ec5aeab250",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 2,
+   "majors": [
+    "The children run in place instead of advancing toward the camera and growing larger."
+   ]
+  },
+  "filmSeconds": 7.2,
+  "pageSeconds": 7.2
+ },
+ {
+  "id": "s23",
+  "part": "single",
+  "beat": 23,
+  "line": "夸父张开巨大的双臂，想要把这轮发光的太阳紧紧抱住，再也不让它落下。",
+  "caption": "Kuafu spread his huge arms wide, hoping to hold the blazing sun tight and never let it set again.",
+  "shows": "final",
+  "pageClip": "clips/3214357f26.mp4",
+  "clipSha": "e7b268542fac481c4172fdee0aa7931f91fa0534bc78fbefc9e47d7907d729d4",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "Kuafu only spreads his right arm wide while his left arm stays pinned to the stationary staff instead of opening both arms to hug the sun."
+   ]
+  },
+  "filmSeconds": 9.5,
+  "pageSeconds": 9.5
+ },
+ {
+  "id": "s38",
+  "part": "single",
+  "beat": 38,
+  "line": "夏天来了，绿叶掩映的枝头挂满了一个个香甜的桃子。",
+  "caption": "In summer, lush green branches hung heavy with fragrant, rosy-sweet peaches.",
+  "shows": "final",
+  "pageClip": "clips/0c053d84a4.mp4",
+  "clipSha": "4b882e5a43c868078a602fbb74e55bd5f63b02062bc0b221d715a4fee4cee223",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 7.7,
+  "pageSeconds": 7.7
+ },
+ {
+  "id": "s12",
+  "part": "single",
+  "beat": 12,
+  "line": "一步越过一条河，大风在他耳边呼呼地吹，耳朵上的黄蛇也飘了起来。",
+  "caption": "With the next stride he cleared a river; the wind roared past his ears, and the yellow snakes hanging from them streamed out in the gust.",
+  "shows": "final",
+  "pageClip": "clips/4633ca624f.mp4",
+  "clipSha": "b5915f6eb8485601b5a4d3c3747a5e68fbdec588b7944d8d4b813af95dfe01f9",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "Kuafu switches the wooden staff from his left hand to his right hand during takeoff without a clean handover.",
+    "Kuafu grips the staff with both hands while running instead of keeping it in his original left hand."
+   ]
+  },
+  "filmSeconds": 10.41,
+  "pageSeconds": 10.41
+ },
+ {
+  "id": "s25",
+  "part": "single",
+  "beat": 25,
+  "line": "夸父的嗓子干得几乎冒烟，干裂的嘴唇渴得受不了。",
+  "caption": "Kuafu's throat felt parched enough to smoke, and his cracked lips burned with unbearable thirst.",
+  "shows": "final",
+  "pageClip": "clips/8d290af23b.mp4",
+  "clipSha": "bd20d2b2e630921e570c36f711c565fd88dae1558ba372ba12d85264d4c1514d",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "The wooden staff teleports from Kuafu's left hand behind his neck into his right hand without a handover."
+   ]
+  },
+  "filmSeconds": 7.0,
+  "pageSeconds": 6.88
+ },
+ {
+  "id": "s7",
+  "part": "single",
+  "beat": 7,
+  "line": "大家只好紧紧围在火堆旁，等着漫长的黑夜过去。",
+  "caption": "Everyone huddled closely around the campfire, waiting for the long dark night to pass.",
+  "shows": "final",
+  "pageClip": "clips/d5ddece6da.mp4",
+  "clipSha": "b40367c3cfc1ff35c2b805cbe01fa11220a5f0089b658b75a43fd8f31111eb2b",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "The four children and right grandmother remain mostly still rather than leaning in, hunching shoulders, and rubbing hands."
+   ]
+  },
+  "filmSeconds": 7.06,
+  "pageSeconds": 7.06
+ },
+ {
+  "id": "s35",
+  "part": "single",
+  "beat": 35,
+  "line": "第二天早上，太阳照常升起。木杖落下的地方，冒出了一片嫩绿的小芽。",
+  "caption": "The next morning, the sun rose as it always had, and where the staff had fallen, a patch of tender green sprouts appeared.",
+  "shows": "final",
+  "pageClip": "clips/456107badd.mp4",
+  "clipSha": "23f54f320d670bd9b851e8e3109ca00a5bd01838bda3743caaacfd555216bd5f",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 2,
+   "majors": [
+    "Replace the opening shot so it matches the keyframe's fallen horizontal staff, soil, and mountain composition.",
+    "Remove the upright rooted tree so only the fallen staff rests on the earth as sprouts emerge."
+   ]
+  },
+  "filmSeconds": 10.0,
+  "pageSeconds": 9.94
+ },
+ {
+  "id": "s13",
+  "part": "single",
+  "beat": 13,
+  "line": "他穿过茂密的森林，林间的小鸟惊得扑棱棱飞满天空。",
+  "caption": "He charged through a dense forest, startling flocks of birds fluttering into the sky.",
+  "shows": "final",
+  "pageClip": "clips/6e9270d36c.mp4",
+  "clipSha": "4bb90c48629ad319ba01fdb404b690d8b673084ed2df6706de71182e51f6480e",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 8.02,
+  "pageSeconds": 8.02
+ },
+ {
+  "id": "s14",
+  "part": "single",
+  "beat": 14,
+  "line": "他走过辽阔的草原，成群的鹿儿跟着他一起向前奔跑。",
+  "caption": "He crossed the boundless grassland, where herds of swift deer galloped alongside him.",
+  "shows": "final",
+  "pageClip": "clips/697076d406.mp4",
+  "clipSha": "620a9614f5577af24e66fe0d7fb10871b99e77903bed9909fa0a80dba3c93988",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "the clip does not open on its keyframe (likeness 0.8)",
+    "Animate the far hills gliding from right to left behind Kuafu instead of keeping the midground and background locked in place.",
+    "Correct Kuafu's stiff treadmill stride, sliding feet, and frozen upper body so his walk and arm swing carry natural weight."
+   ]
+  },
+  "filmSeconds": 8.08,
+  "pageSeconds": 8.08
+ },
+ {
+  "id": "s29",
+  "part": "single",
+  "beat": 29,
+  "line": "他想起北方有片无边的大泽，群鸟栖息，水多得喝不完。",
+  "caption": "He remembered a boundless northern Great Marsh where flocks of birds gathered amid endless water.",
+  "shows": "final",
+  "pageClip": "clips/2f84c273ee.mp4",
+  "clipSha": "61fe23fd10f94935e7ec11b636e4b166d3c0f94101a19ed9556b5a89a7ef6136",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 8.34,
+  "pageSeconds": 8.34
+ },
+ {
+  "id": "s31",
+  "part": "single",
+  "beat": 31,
+  "line": "可大泽太远了，脚步越来越沉，晚风吹过干裂的大地。",
+  "caption": "Yet the Great Marsh was too far; his steps grew slower and heavier as evening wind swept the cracked earth.",
+  "shows": "final",
+  "pageClip": "clips/7e83d70cb2.mp4",
+  "clipSha": "3cb1af34ec726bd67991691b96451e79d8c626eb28dcd2771bfefd803687ada5",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 2,
+   "majors": [
+    "The camera and cracked ground remain static instead of gliding along as Kuafu trudges forward.",
+    "Kuafu straightens up and pauses rather than keeping his head low and continuing forward.",
+    "Kuafu slides his left foot backward to reset his stance instead of taking forward steps."
+   ]
+  },
+  "filmSeconds": 9.24,
+  "pageSeconds": 8.5
+ },
+ {
+  "id": "s1",
+  "part": "single",
+  "beat": 1,
+  "line": "远古时候，北方大荒里有一座高山，山顶挨着天上的云。",
+  "caption": "Long ago, in the great northern wilderness stood a towering mountain whose peak touched the clouds.",
+  "shows": "final",
+  "pageClip": "clips/8afc588e63.mp4",
+  "clipSha": "cb7f58c7ccf3b1951e5c389521bb509b18aaef365e77d93568888743f77bc7b8",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 8.71,
+  "pageSeconds": 8.71
+ },
+ {
+  "id": "s32",
+  "part": "single",
+  "beat": 32,
+  "line": "夸父终于走不动了，慢慢地跪倒在夕阳下的土地上。",
+  "caption": "At last Kuafu could walk no farther, and sank slowly onto his knees beneath the setting sun.",
+  "shows": "final",
+  "pageClip": "clips/7c42cfb585.mp4",
+  "clipSha": "0d4852421c4aed58bc3356366042bd74be723d256aaa9ccce361cd1ccf68ce2b",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 8.9,
+  "pageSeconds": 8.78
+ },
+ {
+  "id": "s21",
+  "part": "single",
+  "beat": 21,
+  "line": "终于，夸父追到了太阳落下的地方——神秘而炽热的禺谷。",
+  "caption": "At last, Kuafu reached the place where the sun goes down: Yugu, the mysterious, blazing valley.",
+  "shows": "final",
+  "pageClip": "clips/b786b1bd4f.mp4",
+  "clipSha": "56e55dbd216a06d63bbd4363ae222b6761fc216db900f85fa805e629be191e6c",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "The wooden staff slides across Kuafu's body from his left hand to his right hand without a handover and slightly changes shape.",
+    "Kuafu switches the staff to his other hand instead of keeping it in the same hand, and the shimmering orange light ripples on the canyon walls are barely visible."
+   ]
+  },
+  "filmSeconds": 9.0,
+  "pageSeconds": 8.44
+ },
+ {
+  "id": "s2",
+  "part": "single",
+  "beat": 2,
+  "line": "山上住着巨人夸父，耳挂黄蛇，手握黄蛇，身旁带着长木杖。",
+  "caption": "On the mountain lived the giant Kuafu, with yellow snakes pierced in his ears, yellow snakes around his hands, and a long wooden staff beside him.",
+  "shows": "final",
+  "pageClip": "clips/b11e96dc00.mp4",
+  "clipSha": "89c19208e9716645a66cbfc86e7bbcfab5f62ef84e71e4550e34742452af5a64",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 9.5,
+  "pageSeconds": 9.5
+ },
+ {
+  "id": "s27",
+  "part": "single",
+  "beat": 27,
+  "line": "他趴在黄河边大口大口地喝，一口气就把黄河喝干了。",
+  "caption": "He dropped beside the Yellow River and gulped furiously until he drank the entire river dry.",
+  "shows": "final",
+  "pageClip": "clips/ec11d4b6aa.mp4",
+  "clipSha": "1ca2e3017ad542d3fc53a405027f61dd367f20a93ab91efcb672ad0fbe37fa12",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "Kuafu keeps his head elevated and vacuums ribbons of water from mid-air instead of lowering his mouth to the river to gulp."
+   ]
+  },
+  "filmSeconds": 7.76,
+  "pageSeconds": 7.76
+ },
+ {
+  "id": "s22",
+  "part": "single",
+  "beat": 22,
+  "line": "巨大的太阳就在眼前，像熊熊火球，金红光芒包住了他。",
+  "caption": "The colossal sun hovered right before him like a roaring fireball, wrapping him in crimson-gold light.",
+  "shows": "final",
+  "pageClip": "clips/b1305bc65f.mp4",
+  "clipSha": "09f3397e8a113aeaaddd8871056d13b9334ed04e445f997d42d7ade4c54df2a3",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 8.76,
+  "pageSeconds": 8.76
+ },
+ {
+  "id": "s24",
+  "part": "single",
+  "beat": 24,
+  "line": "可太阳实在太热了，火辣辣的光烤着他，汗水像小河般流下。",
+  "caption": "Yet the sun was far too hot; scorching heat roasted his skin, and sweat streamed down like rivers.",
+  "shows": "final",
+  "pageClip": "clips/a58b6d77d8.mp4",
+  "clipSha": "8c29edc94270a95273ee355291fe01e99a88dcfc1b88ab7dd068e283eb527fcd",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 3,
+   "majors": [
+    "Kuafu holds the wooden staff in his left hand instead of his right hand throughout the clip.",
+    "Kuafu shields his eyes with his right forearm instead of his left forearm."
+   ]
+  },
+  "filmSeconds": 9.25,
+  "pageSeconds": 9.25
+ },
+ {
+  "id": "s8",
+  "part": "single",
+  "beat": 8,
+  "line": "一天傍晚，夸父站在山顶上，望着慢慢沉下去的太阳。",
+  "caption": "One evening, Kuafu stood on the mountaintop watching the sun slowly sink below the horizon.",
+  "shows": "final",
+  "pageClip": "clips/feb84dc7c4.mp4",
+  "clipSha": "d7fadc29c4d6c5c73a7da42a265a55aa976268d1c18edb7b68002a8705443a18",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 8.11,
+  "pageSeconds": 8.11
+ },
+ {
+  "id": "s34",
+  "part": "single",
+  "beat": 34,
+  "line": "他手里的木杖轻轻滑落，安静地躺在了泥土上。",
+  "caption": "The wooden staff slipped softly from his fingers and came to rest quietly upon the soil.",
+  "shows": "final",
+  "pageClip": "clips/eeea491781.mp4",
+  "clipSha": "bf38a753850cbd5648a8d2439a93d60cf1c816abfdd984d8c1fa43256353e212",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 9.37,
+  "pageSeconds": 9.37
+ },
+ {
+  "id": "s17",
+  "part": "single",
+  "beat": 17,
+  "line": "太阳落下了，他就借着满天的星光，在黑夜里继续向前赶路。",
+  "caption": "When the sun went down, he pressed on through the dark night, guided by the light of the stars.",
+  "shows": "final",
+  "pageClip": "clips/7ce01f27b1.mp4",
+  "clipSha": "e55ce4c05a1671e9519bcbf6b2e2cb03c0e2543c679ed00d9db4fed2e022e706",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 8.1,
+  "pageSeconds": 8.1
+ },
+ {
+  "id": "s15",
+  "part": "single",
+  "beat": 15,
+  "line": "他踏过滚烫的沙漠，每个脚印都深得像一个小小的湖。",
+  "caption": "He trudged across the scorching desert, each giant footprint sinking as deep as a small lake.",
+  "shows": "final",
+  "pageClip": "clips/d2cf84f807.mp4",
+  "clipSha": "4964ca7aedba27cf20ca6284d1773ce407317eb8730a8eefeb542e5916ba5f09",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 2,
+   "majors": [
+    "Replace the repetitive in-place treadmilling gait with grounded forward steps so Kuafu's feet do not slide on the sand.",
+    "Have Kuafu actually advance toward the sun, shrink in perspective, and press new huge hollow footprints into the dune behind him."
+   ]
+  },
+  "filmSeconds": 9.0,
+  "pageSeconds": 8.69
+ },
+ {
+  "id": "s30",
+  "part": "single",
+  "beat": 30,
+  "line": "他拄起木杖，转身鼓起最后的力气，向北方奔去。",
+  "caption": "Leaning on his wooden staff, he turned north and ran with his remaining strength.",
+  "shows": "final",
+  "pageClip": "clips/ce3e4b8e11.mp4",
+  "clipSha": "245bb059231afd5654e5b564467f18b080bd205883f909afe3d88bfe107be61a",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 7.0,
+  "pageSeconds": 6.56
+ },
+ {
+  "id": "s41",
+  "part": "single",
+  "beat": 41,
+  "line": "老人们坐在桃树下，轻声给孩子们讲着夸父逐日的故事。",
+  "caption": "Under the peach canopy, elders gently told the children the story of Kuafu chasing the sun.",
+  "shows": "final",
+  "pageClip": "clips/9045faba4f.mp4",
+  "clipSha": "9520ac50d783a8ca1a56fba7e68f209353dceb41ebbc8006e7ede859cd2e4273",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 2,
+   "majors": [
+    "Have the grandfather raise a hand to stroke his beard rather than keeping both hands on his knees."
+   ]
+  },
+  "filmSeconds": 8.0,
+  "pageSeconds": 7.8
+ },
+ {
+  "id": "s20",
+  "part": "single",
+  "beat": 20,
+  "line": "就这样追了九天九夜，他离太阳越来越近，越来越近。",
+  "caption": "For nine days and nine nights he chased on, drawing closer and closer to the sun.",
+  "shows": "final",
+  "pageClip": "clips/7c75f48ef7.mp4",
+  "clipSha": "780f19c0c75fe771d8d6ca2f16c30d173ca16ed2b5302b663566743afd9c0059",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 9.0,
+  "pageSeconds": 8.55
+ },
+ {
+  "id": "s18",
+  "part": "single",
+  "beat": 18,
+  "line": "太阳一升起，他便迎着晨光再度加快了追赶的脚步。",
+  "caption": "As soon as the sun rose again, he leaned into the morning light and quickened his pace.",
+  "shows": "final",
+  "pageClip": "clips/4ecf82a74a.mp4",
+  "clipSha": "623a518209938696e54bc53c70a2b1e27e14a724e7800ca1dbc4ca5da0d8b77d",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 7.23,
+  "pageSeconds": 7.23
+ },
+ {
+  "id": "s6",
+  "part": "single",
+  "beat": 6,
+  "line": "天一黑，冷风吹起，林子里的野兽在夜色中嚎叫。",
+  "caption": "Once darkness fell, cold winds blew, and wild beasts howled inside the shadowy woods.",
+  "shows": "final",
+  "pageClip": "clips/9e051c01aa.mp4",
+  "clipSha": "b972a9a286387de3a86692918a469cf2eabcaa7254e1290557a05240c3502232",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 7.5,
+  "pageSeconds": 6.91
+ },
+ {
+  "id": "s11",
+  "part": "single",
+  "beat": 11,
+  "line": "他一步跨过一座山，脚下的大地发出咚咚的巨响。",
+  "caption": "He stepped over an entire mountain in a single stride, making the earth thunder beneath his feet.",
+  "shows": "final",
+  "pageClip": "clips/082d4682e3.mp4",
+  "clipSha": "a3c5ffe9c374183ce5440a0746000f4a6a431c2a5567f61893320306f17b1122",
+  "storedClipJudge": {
+   "verdict": "retake",
+   "direction": 4,
+   "majors": [
+    "Replace the opening pose so Kuafu holds the staff raised in his left hand with his right hand clenched back, matching the keyframe."
+   ]
+  },
+  "filmSeconds": 7.14,
+  "pageSeconds": 7.14
+ },
+ {
+  "id": "s5",
+  "part": "single",
+  "beat": 5,
+  "line": "可是每到傍晚，太阳就慢慢地向西边落下去。",
+  "caption": "Yet every evening, the sun sank slowly down toward the western horizon.",
+  "shows": "final",
+  "pageClip": "clips/61b59f13f2.mp4",
+  "clipSha": "89f22b97a14cc760ff630d0c617ecb6224b28bc34fe182cc1f21dc0bddf70ac7",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 6.68,
+  "pageSeconds": 6.09
+ },
+ {
+  "id": "s37",
+  "part": "single",
+  "beat": 37,
+  "line": "春天到了，这片桃林开满粉红的桃花，像云霞落满山野。",
+  "caption": "In spring, the peach forest bloomed with clouds of pink blossoms carpeting the hills.",
+  "shows": "final",
+  "pageClip": "clips/a6e13b67b0.mp4",
+  "clipSha": "a929ee1d3dfb07aabae77b02908236396a953c94aff6a9cda059682a29e274bd",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 3,
+   "majors": []
+  },
+  "filmSeconds": 9.03,
+  "pageSeconds": 9.03
+ },
+ {
+  "id": "s28",
+  "part": "single",
+  "beat": 28,
+  "line": "他又奔向渭河，把渭河也喝干了，可还是渴得厉害。",
+  "caption": "He rushed to the Wei River and drank it dry too, yet fierce thirst still burned inside him.",
+  "shows": "final",
+  "pageClip": "clips/b1a93b4476.mp4",
+  "clipSha": "9be64e4eac2dfa3f80062d1140cd11aa14104ea677b58cc6d3f6078d98a9fe92",
+  "storedClipJudge": {
+   "verdict": "ok",
+   "direction": 4,
+   "majors": []
+  },
+  "filmSeconds": 6.9,
+  "pageSeconds": 6.9
+ }
+]

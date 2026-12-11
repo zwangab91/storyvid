@@ -1,0 +1,1344 @@
+{
+ "format": 1,
+ "at": "2026-12-11T09:13:25Z",
+ "model": "gemini-4-hydrogen",
+ "other": "experiments/kuafu-long@1",
+ "beats": [
+  {
+   "index": 3,
+   "clip": "c981c073bbf8da41e7e315ec0f590c977107ef000eecba2503e5ad93425a39f7",
+   "otherClip": "3b4639b19bb4490a15d0970adc8acfd51fb074df1fdcfaeab6cd7b15106c7167",
+   "visibleSec": 8.99,
+   "otherVisibleSec": 9.59,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B plays the beat naturally and cleanly, while Clip A is marred by popping branches, materializing fans, glitching birds, and identical cloned elders.",
+     "clipA": "Four identical elders sit outside huts at the foot of collage mountains beneath the sun. Top-corner branches pop in suddenly, fans materialize out of thin air in two elders' hands, and birds glitch in the sky.",
+     "clipB": "Four varied elders sit on stools along a sunny village path before huts, fields, and mountains, nodding and conversing smoothly. Two male elders lack the character sheet's hair buns and ankle-length robes, though they fit the palette.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A delivers natural animation and believable elders, while Clip B is ruined by cloned faces and fans popping into existence out of thin air.",
+     "clipA": "Four elders sit outside thatched homes in warm sunlight at the mountain's foot, gesturing and nodding gently as birds fly past. Motion and collage style stay cohesive, with natural male elder variations alongside the reference design.",
+     "clipB": "Four identical clones of the reference elder sit outside village huts. Large leaf fans abruptly materialize in two elders' hands mid-clip, with one fan blocking a face and awkward bird shapes near the sun.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 4,
+   "clip": "468ee5e43349b095aec744597943529899d8297142f912a54775a7ec5aeab250",
+   "otherClip": "43eef7065159fd2c8de33bea28d9b4a17df509f6a982d046811fdd77a3721dbf",
+   "visibleSec": 7.2,
+   "otherVisibleSec": 7.54,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A better captures the joyful motion of children running across a field, whereas Clip B traps them in a stiff, stationary treadmill jog.",
+     "clipA": "Three identical twin-topknot children bound across a sunny meadow before stopping to raise their arms. The motion is lively and expressive, though having three exact clones of the reference character and a staged ending pose feels unnatural.",
+     "clipB": "Three distinct children run forward toward the camera in a flower-filled meadow. While the character variety fits the tribe well, they visibly jog in place against fixed flowers for the entire clip with stiff, repetitive arm movements.",
+     "raw": -1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A features three varied, expressive children with clean anatomy and cohesive paper-cutout warmth, whereas Clip B clones the same girl three times and suffers from stiff sideways jogging and overlapping limbs.",
+     "clipA": "Three distinct tribe children run joyfully forward across a sunlit flower meadow with butterflies and birds; characters stay on model and natural, though they mostly run in place without advancing.",
+     "clipB": "Three near-identical clones of the twin-topknot girl jog sideways in place against a static meadow before stopping to wave; a bird materializes out of the sun and their hands overlap awkwardly near the end.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 0.5,
+   "agree": false
+  },
+  {
+   "index": 7,
+   "clip": "b40367c3cfc1ff35c2b805cbe01fa11220a5f0089b658b75a43fd8f31111eb2b",
+   "otherClip": "ff7cc2fc62e8a790547eb80c9be12277e51cb4d719be6c501e53995e454ba10b",
+   "visibleSec": 7.06,
+   "otherVisibleSec": 7.43,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B captures the quiet, huddled warmth of waiting out a cold night without glaring errors, whereas Clip A suffers from cloned characters and an overly cheerful mood.",
+     "clipA": "Shows three elders and four children sitting around a bright campfire while a child hugs the middle elder. Every elder and child is an identical clone of the character sheets, and their cheerful grinning feels too playful for a cold, fearful night.",
+     "clipB": "Shows three elders and four children seated around the campfire, warming their hands and holding a baby quietly. The bearded elder lacks the neat hair bun from the character sheet, and the animation is quite subtle, though clean and cohesive.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B brings the beat to life with warm interaction and genuine movement, whereas Clip A feels mostly frozen despite its slightly better mood and varied children.",
+     "clipA": "Shows two elders and four varied children seated around a bright campfire at night while the left elder rubs her hands. Most figures stay nearly frozen, and the bearded elder strays from the reference.",
+     "clipB": "Shows three elders and four children gathered around a growing campfire as a child hugs the center elder. Motion is natural and expressive, though the four children are identical clones and look too cheerful for a tense night.",
+     "raw": 1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 0.5,
+   "agree": false
+  },
+  {
+   "index": 9,
+   "clip": "a6fca878d3b83eccfd692ea941283aa8cbdc7c48031426444cc10a49ffe783c4",
+   "otherClip": "7c6aa627eef76c415d40f6b6257f6a9a65ee3d878d185f5d8754db9398666167",
+   "visibleSec": 7.59,
+   "otherVisibleSec": 8.01,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B plays the moment continuously and keeps the staff in the same hand, while Clip A breaks continuity with a jarring cut that flips Kuafu and switches the staff's hand.",
+     "clipA": "Kuafu gazes at the sun and raises his left fist in resolve, then a sudden mid-shot cut flips his pose, swaps his staff to his left hand, and raises his glowing right arm.",
+     "clipB": "Kuafu gazes at the sun, raises his left fist in resolve as his wrist snake glows, and lowers it while leaves blow past, though his left ear-snake dissolves into the leaves and vanishes.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A delivers a clean, on-model performance of Kuafu's resolve, whereas Clip B has a glaring mid-shot flip that swaps his raised arm and teleports his staff.",
+     "clipA": "Kuafu stands firmly on the mountaintop before the setting sun, raising his left fist in resolve as his arm snake glows and leaves blow past; he stays on model with smooth, natural motion.",
+     "clipB": "Kuafu raises his left fist in determination, then abruptly mirrors his pose mid-shot so the staff teleports to his other hand and his head and hair flip direction.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 10,
+   "clip": "cf1cc924a4305b8f256416bb34f67df2c20c5c9c4f8e329da6ebc6f5de6f3f68",
+   "otherClip": "efa2aa70129a88b84c4e5e46e82a8f8793db2a04ef15e365a6d9a5500255eff7",
+   "visibleSec": 9.0,
+   "otherVisibleSec": 8.02,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A's livelier run is spoiled by a glaring error that spawns a second sun while leaving the first behind, whereas Clip B keeps one sun and a consistent model despite its slow, stiff walk.",
+     "clipA": "Kuafu starts on a cliff and bounds energetically across rocky ridges, leaping a chasm, but a second bright sun appears ahead while the original red sun remains behind him and his staff clips behind his legs.",
+     "clipB": "After holding nearly still for two seconds, Kuafu walks along the ridge toward the single glowing sun; he stays mostly on model, though his stride looks stiff and sluggish rather than mighty.",
+     "raw": 1,
+     "toward": 1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B captures a livelier chase, but spawning a second sun in the sky is a glaring error that makes the steadier Clip A better.",
+     "clipA": "Kuafu stands on a cliff holding his staff, then walks slowly along the ridge toward the sun. He stays on model, though his walk is stiff with slight foot-sliding, lacks giant-scale energy, and his staff clips behind his leg at the end.",
+     "clipB": "From the same opening pose, Kuafu breaks into a vigorous stride across the ridges. However, a second glowing sun appears on the right while the original red sun remains behind him, and his staff repeatedly clips behind his leg.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 1.5,
+   "agree": true
+  },
+  {
+   "index": 12,
+   "clip": "b5915f6eb8485601b5a4d3c3747a5e68fbdec588b7944d8d4b813af95dfe01f9",
+   "otherClip": "6f8c442a06439ace13a856fad70852fecb0fd0b28e4745b925eacc3b12a7e40e",
+   "visibleSec": 10.41,
+   "otherVisibleSec": 7.66,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A actually clears the river in a single mighty stride as the line describes, while Clip B falls short into the water and wastes time jogging.",
+     "clipA": "Kuafu leaps across the river in one giant stride with wind gusts and an ear-snake streaming behind him, landing on the far cliff. However, at the end he abruptly snaps into a static frontal pose and his staff teleports between hands.",
+     "clipB": "Kuafu leaps over the river with a stiffly trailing ear-snake, but splashes down in the water instead of clearing it and then jogs down a path. It also has a dark glitch across his face at takeoff and awkward staff switching.",
+     "raw": -1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B captures the giant scale, wind, and clean river-clearing stride much better than Clip A's smaller splash-landing and repetitive jog, though B is marred by its sudden end cut.",
+     "clipA": "Kuafu leaps across the river, splashes into the far edge, and then jogs along a path for six seconds with his ear-snake trailing stiffly. His staff clips across his face and swaps hands mid-leap before swapping back upon landing.",
+     "clipB": "Kuafu clears the river in one mighty cliff-to-cliff stride as wind ribbons and his ear-snake stream behind him, landing with heavy dust. At the very end, the clip abruptly jump-cuts to a static frontal pose with his staff in the other hand.",
+     "raw": 1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": -1.0,
+   "agree": true
+  },
+  {
+   "index": 13,
+   "clip": "4bb90c48629ad319ba01fdb404b690d8b673084ed2df6706de71182e51f6480e",
+   "otherClip": "d450a7a379332323249e710b54c83ade54a9a8acde5464a7e7f1835013452abf",
+   "visibleSec": 8.02,
+   "otherVisibleSec": 8.61,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B portrays Kuafu at true giant scale and keeps his model and prop consistent, whereas Clip A includes the character sheet, loses giant scale, and swaps the staff's hand.",
+     "clipA": "Opens on the forbidden character sheet before fading into a forest where Kuafu walks at ordinary scale as birds fill the sky, and his staff switches from his right hand to his left.",
+     "clipB": "Kuafu towers over the treetops, pushing forward through the dense forest with his staff in his right hand while startling flocks of birds into the sky.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A stays on model at true giant scale, whereas Clip B begins with the forbidden character sheet and switches the staff between hands.",
+     "clipA": "Kuafu towers above a dense forest, pushing branches aside and striding forward as flocks of colorful birds startle into the sky. The scale, collage style, and character details stay consistent, though his stride is a bit slow for charging.",
+     "clipB": "Opens directly on the character sheet before fading into Kuafu walking in place between trees while birds fill the sky. The staff teleports from his right hand to his left mid-shot, and his scale feels ordinary.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 14,
+   "clip": "620a9614f5577af24e66fe0d7fb10871b99e77903bed9909fa0a80dba3c93988",
+   "otherClip": "f255d323b377d80c4258a935f4f5642246c49cb507d9977b81b627f70f1860f0",
+   "visibleSec": 8.08,
+   "otherVisibleSec": 9.0,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B keeps Kuafu on model with continuous running energy and a consistent staff hand, whereas Clip A breaks prop continuity by switching hands and stalls into an awkward, sliding walk.",
+     "clipA": "Kuafu starts running across a grassy plain under a large sun with deer beside him, then slows to an awkward stroll. He switches his staff from his right hand to his left mid-stride, his feet slide against the ground, and a deer backs into the right edge of the frame.",
+     "clipB": "Kuafu strides energetically across an expansive grassland toward a rising sun while herds of knee-high deer gallop alongside him. He stays on model with his staff held consistently in his left hand, and the cutout motion remains smooth and cohesive.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A keeps Kuafu on model with the staff consistently in his left hand and a clean stride, while Clip B breaks continuity by swapping the staff between hands.",
+     "clipA": "Kuafu strides steadily across rolling green grasslands with herds of small deer galloping alongside him toward a rising sun. He stays on model with convincing giant scale, showing only slight floatiness in his carried staff and minor crowding among the deer.",
+     "clipB": "Kuafu walks across the grassland beneath a large sun with deer running near his feet. However, he repeatedly switches his wooden staff back and forth between his left and right hands as his arms swing, and his far ear-snake juts awkwardly past his chin.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 15,
+   "clip": "4964ca7aedba27cf20ca6284d1773ce407317eb8730a8eefeb542e5916ba5f09",
+   "otherClip": "11e6cbb69d472d7def695b298fc57fd3261fcffb31e67e3fbec3cd27b474cfb1",
+   "visibleSec": 9.0,
+   "otherVisibleSec": 8.31,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B captures the epic desert journey and giant footprint trail in a cohesive picture-book composition, whereas Clip A breaks immersion with a looping treadmill walk in a single puddle.",
+     "clipA": "Kuafu stays on model and steps into water pools that splash, but he walks in place on a treadmill over the same spot instead of crossing the desert, making the motion feel broken and repetitive.",
+     "clipB": "Kuafu walks away toward a blazing sun leaving deep footprints across the dunes, fitting the desert scale, though the prints lack a lake-like quality and his animation nearly freezes after a slow step.",
+     "raw": 1,
+     "toward": 1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A conveys the mythic scale, scorching desert, and giant footprints, while Clip B feels like an awkward treadmill walk in a small puddle.",
+     "clipA": "Kuafu walks away toward a blazing sun across desert dunes behind a trail of giant footprints, though his animation is very stiff and he barely moves forward or stamps new prints.",
+     "clipB": "Kuafu marches in place on a static dune, repeatedly splashing into a small puddle on the sand; he lacks giant scale and leaves no real trail of giant footprints.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 1.5,
+   "agree": true
+  },
+  {
+   "index": 16,
+   "clip": "55ef348bd5789e01f0cfc30f5609c4076bbdcc1df32f9d1200a35beb70a183e0",
+   "otherClip": "a39736c5a3868f39d131b9ed5e142b683ad788179d849e47e60b304b206ae95e",
+   "visibleSec": 10.0,
+   "otherVisibleSec": 7.91,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B plays the continuous chase cleanly and stays consistent, whereas Clip A suffers from a glaring mid-clip direction-flipping dissolve and stops at the end.",
+     "clipA": "Kuafu runs left near the sun, then abruptly cross-dissolves mid-clip into a reversed pose running right with his staff switching hands, before stopping completely at the end.",
+     "clipB": "Kuafu runs steadily right toward the sun without stopping, though his upper body is stiff, the sun sits still, and water-filled footprints strangely scroll in ahead of him.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A plays the continuous chase coherently and stays on-model, whereas Clip B breaks continuity with a mid-clip direction-flipping morph and stops moving.",
+     "clipA": "Kuafu runs right toward the sun without stopping, staying on-model in the collage style. However, his upper body is stiff in a repeating run loop, the sun stays static, and lake-like footprints scroll in ahead of him.",
+     "clipB": "Kuafu runs left past the sun before a glaring ghosted crossfade flips him and the sun to the right, switching the staff to his other hand. He then plants his staff and stops, contradicting the line.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 17,
+   "clip": "e55ce4c05a1671e9519bcbf6b2e2cb03c0e2543c679ed00d9db4fed2e022e706",
+   "otherClip": "e8d68e8c425f0e2453101256701bb9677bad20d7e75d3bd932e6b3793ebbeb4f",
+   "visibleSec": 8.1,
+   "otherVisibleSec": 6.66,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B provides continuous, natural walking motion and consistent prop handling that fits the giant's journey, while Clip A pauses idly and morphs the staff across Kuafu's face.",
+     "clipA": "Kuafu stands still on a rocky ridge under a crescent moon, awkwardly passes his staff across his face to switch hands, and begins a stiff, sliding walk.",
+     "clipB": "Kuafu strides steadily across mountain ridges under the starry night sky, staying on-model with consistent motion and the staff kept in his left hand.",
+     "raw": 1,
+     "toward": 1,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A maintains continuous, purposeful motion and clean model consistency throughout, whereas Clip B suffers from a static start and a glaring staff-clipping glitch during the turn.",
+     "clipA": "Kuafu strides steadily from left to right along a mountain ridge under a starry crescent-moon sky, staying on-model with only minor foot sliding.",
+     "clipB": "Kuafu starts in a static standing pose, then abruptly turns while his staff clips across his face to switch hands before he walks with a stiff, sliding gait.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 1.5,
+   "agree": true
+  },
+  {
+   "index": 18,
+   "clip": "623a518209938696e54bc53c70a2b1e27e14a724e7800ca1dbc4ca5da0d8b77d",
+   "otherClip": "207dc5bc969203b9de07e70ca483978b8123030c15cd21029037019b06958b23",
+   "visibleSec": 7.23,
+   "otherVisibleSec": 7.04,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A captures the beat by having Kuafu lean forward and accelerate into a run toward the morning light, whereas Clip B shows a slow, stiff stroll away from the camera.",
+     "clipA": "Kuafu strides toward the rising sun and leans into a brisk run while carrying his staff. He stays on model in the paper-collage style, though the running cycle feels slightly repetitive.",
+     "clipB": "Kuafu stands facing the rising sun, then slowly walks away down the ridge. His stiff, unhurried gait misses the quickened pace of the chase and produces odd dust blobs at his feet.",
+     "raw": -2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": true
+    },
+    {
+     "first": "this",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B delivers the beat with an energetic, on-model transition into a powerful run, whereas Clip A feels stiff, slow, and awkward.",
+     "clipA": "Kuafu stands still before a rising sun, then walks slowly and stiffly away down the ridge. The motion fails to show him quickening his pace, with an awkward gait and messy dust artifacts at his feet.",
+     "clipB": "Kuafu stays closely on model in profile, lowering his staff as he accelerates into a vigorous run across the sunlit mountain ridge. A minor quirk is that the rising sun sits slightly behind his torso rather than directly ahead.",
+     "raw": 2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": true
+    }
+   ],
+   "crf": 20,
+   "preference": -2.0,
+   "agree": true
+  },
+  {
+   "index": 19,
+   "clip": "1ec4e28b729a135c8355d18dcc841593ce52c6ddfc1a88d43d3b69171e4b5a42",
+   "otherClip": "6734aac8c4d73a96342984d4bd3eadf9c37e6147bbc527fa65c1722bde5a6c20",
+   "visibleSec": 7.67,
+   "otherVisibleSec": 7.79,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B sells Kuafu's giant scale with passing trees and delivers a natural, determined run, whereas Clip A looks stiff, taps the staff awkwardly, and adds an out-of-place smile.",
+     "clipA": "Kuafu leans on his planted staff to catch his breath, rises, and runs across the ridge. He stays on model, but his run looks stiff as he taps the staff vertically on each step, shifts into an odd smile at the end, and lacks scale cues while running.",
+     "clipB": "Kuafu rests on his staff, catches his breath, stands, and launches into a forward-leaning run. He stays on model with a determined, weary expression, natural staff carry, and passing trees that visually confirm his giant scale.",
+     "raw": 1,
+     "toward": 1,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, a little",
+     "keepA": true,
+     "keepB": true,
+     "decisive": "Clip A conveys Kuafu's giant scale and grueling determination better by passing miniature trees along the ridge and keeping a focused, weary expression throughout the run.",
+     "clipA": "Kuafu leans exhausted on his staff catching his breath, then straightens up and runs steadily forward across the ridge as tiny trees pass below his knees; his face, staff, snakes, and paper-collage style stay consistent.",
+     "clipB": "Kuafu similarly leans on his staff to catch his breath before launching into a brisk run along a rocky ridge; the animation is smooth and on-model, though only small rocks pass by and he briefly wears a slight smile at the end while his free arm swings close across the staff.",
+     "raw": -1,
+     "toward": 1,
+     "keepThis": true,
+     "keepOther": true
+    }
+   ],
+   "crf": 20,
+   "preference": 1.0,
+   "agree": true
+  },
+  {
+   "index": 20,
+   "clip": "780f19c0c75fe771d8d6ca2f16c30d173ca16ed2b5302b663566743afd9c0059",
+   "otherClip": "c6a4d16243db9ed6d27aec1b146883434fad21a0235063460503e7ab4856c8e4",
+   "visibleSec": 9.0,
+   "otherVisibleSec": 8.19,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A conveys the nine-day chase and approach toward the sun despite its sliding stride and duplicate horizon sun, whereas Clip B is a slow stroll that misses the beat's action.",
+     "clipA": "Kuafu strides right across mountain ridges beneath a banner of passing suns and moons, approaching a giant sun. His feet slide slightly on the rock, and a second sun remains on the horizon behind him at the end.",
+     "clipB": "Seen from behind, Kuafu walks slowly along a ridge toward a distant sun under moon phases and comes to a stop. He neither chases nor draws closer to the sun, and his arm snakes look like loose ribbons.",
+     "raw": -1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B captures the giant scale, dynamic chase, and passage of days and nights that the narration describes, whereas Clip A is a sluggish walk in place; however, Clip B's lingering second sun keeps its advantage modest.",
+     "clipA": "Kuafu is shown from behind slowly trudging in place on a rocky ridge while crescent moons shift across the sky toward a distant sun. His feet slide awkwardly without real forward momentum, the wrist snakes look like flat ribbons, and the slow plod fails to convey chasing or closing in on the sun.",
+     "clipB": "Kuafu strides powerfully across mountain peaks as a ribbon of suns, moons, and stars sweeps past to show days and nights passing, ending as he reaches toward a huge sun. However, the earlier horizon sun remains visible on the left while the giant second sun appears on the right, his feet glide slightly over the rocks, and he switches the staff between hands.",
+     "raw": 1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": -1.0,
+   "agree": true
+  },
+  {
+   "index": 21,
+   "clip": "56e55dbd216a06d63bbd4363ae222b6761fc216db900f85fa805e629be191e6c",
+   "otherClip": "9b0c4987741cbcb3be41d7ee523848aef9ae0e77563bea7a5513a3dc90d94786",
+   "visibleSec": 9.0,
+   "otherVisibleSec": 8.04,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A opens with the forbidden reference sheet and off-tone rainbow visuals, whereas Clip B immediately captures the blazing valley and Kuafu's heroic scale.",
+     "clipA": "Fades directly from the reference character sheet into a canyon with a rainbow sky and pink smoke rings while Kuafu stiffly shades his eyes, looking sideways instead of toward the sun behind him.",
+     "clipB": "Shows Kuafu on a cliff gazing out at a vast, blazing sun-filled valley as he shades his eyes, though his staff abruptly jumps from his left hand to his right around 1.5 seconds and his ear and right-arm snakes briefly morph or fade.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B visibly displays the forbidden character sheet for its opening second and adds distracting pink ripples under a rainbow sky, whereas Clip A keeps the viewer in the blazing, epic valley of the story.",
+     "clipA": "Kuafu stands on a canyon cliff overlooking a vast sunlit valley and raises a hand to shield his eyes toward the blazing sun. The scale and painted-collage look fit the beat, though his staff slides through the air from his left hand to his right and his right snake earring turns into a plain hoop.",
+     "clipB": "The clip opens directly on the reference character sheet with its portrait, full-body pose, and color swatches before cross-dissolving into a canyon with a rainbow sky. Kuafu raises a hand to look ahead while strange pink ripples pulse across the valley.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 22,
+   "clip": "09f3397e8a113aeaaddd8871056d13b9334ed04e445f997d42d7ade4c54df2a3",
+   "otherClip": "1d45a81d6d1fa8baab151ac6fe98956f8dfd91f4af9f7585af14c6dc7b25a21d",
+   "visibleSec": 8.76,
+   "otherVisibleSec": 7.55,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B maintains natural motion and prop continuity, while Clip A drops the staff and makes it disappear mid-shot.",
+     "clipA": "Kuafu stands before the blazing sun and reaches out his left hand as concentric flames spin and embers swirl. Midway through, he lets go of his wooden staff, which slides behind his hip and vanishes.",
+     "clipB": "Kuafu steps forward toward the colossal blazing sun, gripping his staff as wind-blown embers and crimson-gold light wrap around him. His anatomy, expression, and props remain consistent throughout.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A maintains character and prop continuity while conveying the sun's radiant warmth, whereas Clip B suffers from a glaring error when Kuafu's staff disappears into thin air.",
+     "clipA": "Kuafu steps forward on the ridge toward the blazing sun as glowing embers and crimson-gold light swirl around him. He stays on model with his staff intact, though the camera push-in and stepping motion are slightly stiff.",
+     "clipB": "Kuafu walks toward the sun and reaches out a hand, while the sun shifts into a swirling spiral. His wooden staff awkwardly drops behind his leg and vanishes completely mid-clip.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 23,
+   "clip": "e7b268542fac481c4172fdee0aa7931f91fa0534bc78fbefc9e47d7907d729d4",
+   "otherClip": "28e2d1a0d322200d7533d4b54cbf22531b8248347932343610322f0cc28ad8b6",
+   "visibleSec": 9.5,
+   "otherVisibleSec": 6.66,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A actually performs the required two-armed embrace gesture with mythic scale and momentum, whereas Clip B only raises one arm and stalls.",
+     "clipA": "Kuafu steps forward toward the giant sun and spreads both arms wide with wind and embers swirling around him, though his staff awkwardly morphs from behind his back into his hand before dropping out of frame.",
+     "clipB": "Kuafu steps forward holding his staff and extends only his right arm, failing to spread both arms to embrace the sun, then holds an almost frozen pose for the rest of the shot.",
+     "raw": -2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B gives a livelier performance for embracing the sun, but Clip A edges it out because Clip B suffers from a glaring prop-morphing error at the start.",
+     "clipA": "Kuafu steps forward on the cliff and spreads his arms wide toward the giant sun while still gripping his upright staff. The animation stays clean and on-model, though his expression is flat, the final pose holds too statically, and the staff makes the embrace look stiff.",
+     "clipB": "Kuafu steps forward, drops his staff down the cliff, and opens both empty arms wide toward the sun with windswept hair and an expressive upward gaze. However, in the first second the staff visibly morphs from behind his back into his left hand.",
+     "raw": -1,
+     "toward": 1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": -0.5,
+   "agree": false
+  },
+  {
+   "index": 24,
+   "clip": "8c29edc94270a95273ee355291fe01e99a88dcfc1b88ab7dd068e283eb527fcd",
+   "otherClip": "4eb0668be38868ea108274d1a8a4f1ad258f4e91642841f7ed384d02a9a377b2",
+   "visibleSec": 9.25,
+   "otherVisibleSec": 8.17,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B avoids Clip A's glaring prop error of duplicating Kuafu's staff and making the held one vanish mid-shot.",
+     "clipA": "Kuafu squints under the blazing sun, raises his left hand to shield his eyes, and sweats heavily. However, he has a second staff strapped across his chest to his back while holding another staff in his left hand that vanishes when he lifts his arm.",
+     "clipB": "Kuafu holds his single staff in his left hand, shields his brow with his right hand, and sweats under the sun. The right-arm snake morphs into two plain rings, and the sweat fades mid-shot before reappearing mildly.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A maintains a single staff and solid continuity throughout, whereas Clip B starts with a duplicate staff that vanishes mid-shot.",
+     "clipA": "Kuafu squints under the blazing sun, shields his brow with his right hand as sweat streams down, and holds his staff in his left hand. His right-arm snake turns into plain rings, yet the motion is cohesive and expressive.",
+     "clipB": "Kuafu appears with two staffs—one behind his back and another in his left hand—and as he raises his left hand to shield his face while sweating, the held staff melts away into thin air.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 25,
+   "clip": "bd20d2b2e630921e570c36f711c565fd88dae1558ba372ba12d85264d4c1514d",
+   "otherClip": "e4fa97b3dd3c748cd62bebed571d120ed61d2be04a25859c71fae07a3f1fce5f",
+   "visibleSec": 7.0,
+   "otherVisibleSec": 6.72,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A stays cleanly on-model and visually conveys the parched, smoking throat, whereas Clip B suffers from a glaring continuity error as the staff teleports from one hand to the other.",
+     "clipA": "Kuafu starts facing forward with his staff in his right hand, then clutches his throat, squeezes his eyes shut, and exhales stylized smoke from his mouth. The start is briefly stiff and the smoke is symmetrical, but his model, costume, snakes, and staff stay consistent.",
+     "clipB": "Sweating Kuafu looks distressed and clutches his throat, showing thirst without smoke. However, his wooden staff abruptly teleports across his body from his left hand to his right hand without crossing naturally, and the wrist snakes shift.",
+     "raw": -2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": true
+    },
+    {
+     "first": "this",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B stays on model and visually plays the parched-to-smoke beat, whereas Clip A suffers a glaring error where the staff teleports from one hand to the other.",
+     "clipA": "Kuafu sweats heavily and clutches his throat in pain, without showing the parched smoke from the line. The staff impossibly teleports from his left hand behind his head into his right hand, and the left ear snake distorts near his fingers.",
+     "clipB": "Kuafu starts in a stiff character-sheet stance before clutching his throat as stylized smoke curls from his mouth and nostrils. He stays on model with the staff properly in his right hand, though the opening pose is static and the smoke plumes turn overly symmetrical.",
+     "raw": 2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": -2.0,
+   "agree": true
+  },
+  {
+   "index": 26,
+   "clip": "9d80a13b45c90fee4772d32b173bf184f179c759e58238fff804af5b2b943f32",
+   "otherClip": "0908312cf9aaa1635f066ee4db278a40057b7c931eaf09f6851e9581f85a6488",
+   "visibleSec": 9.0,
+   "otherVisibleSec": 6.16,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Neither clip is clean enough to keep, but Clip B delivers a much smoother, more powerful giant stride than Clip A's bizarre spin and repeated mid-run staff breaking.",
+     "clipA": "Kuafu overlooks the canyon, performs an awkward full spin in place, and runs toward the surging river. His staff repeatedly shrinks and clips mid-run before switching hands, and the river abruptly rises to his cliff edge.",
+     "clipB": "Kuafu starts already mid-run along the ridge with mighty strides, missing the initial turn. His running motion and model stay consistent for most of the clip, until the staff briefly duplicates in both hands near the end while switching sides.",
+     "raw": 1,
+     "toward": 1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B plays the beat better by starting from a pause and ending crouched at the rushing river ready to drink, whereas Clip A misses the turn, runs endlessly in place, and splits the staff into two.",
+     "clipA": "Kuafu is already running along a canyon path toward the Yellow River and never turns as the line describes. He jogs in place while the background scrolls, his staff briefly duplicates into two staffs held in both hands at once, and river waves oddly wash over the rocky trail at his feet.",
+     "clipB": "Kuafu stands on a cliff, makes an awkward spin away from the river and back, runs toward the Yellow River, and crouches at the rushing water's edge. The motion fits the beat's progression, but his staff clips behind him during the spin and abruptly teleports from his left hand to his right at the end.",
+     "raw": 1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 0.0,
+   "agree": false
+  },
+  {
+   "index": 27,
+   "clip": "1ca2e3017ad542d3fc53a405027f61dd367f20a93ab91efcb672ad0fbe37fa12",
+   "otherClip": "44cc332c0a4ef2e38b712348a35e7211d286a5c9e76254fc2d045d41f415624e",
+   "visibleSec": 7.76,
+   "otherVisibleSec": 6.77,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A captures the crouched pose and full-river scale better, but the glaring error of the staff teleporting into his hand at the end tips the balance slightly to the cleaner Clip B.",
+     "clipA": "Kuafu drops on all fours beside the Yellow River and drinks it completely dry to the horizon, fitting the beat's staging and giant scale. However, the rising water stream looks slightly unnatural, and at the end his staff vanishes from the rock and teleports into his left hand.",
+     "clipB": "Kuafu kneels propped on his staff while stiff ribbons of water fly up into his mouth and the foreground riverbed cracks dry. His upright posture and the vacuum-like paper strips feel awkward, though his model and props remain consistent throughout.",
+     "raw": 1,
+     "toward": 1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B captures the giant's posture and the mighty scale of drinking the river dry, whereas Clip A stalls on a static pose and uses an awkward upright suction effect, even though Clip B has a late prop-continuity error.",
+     "clipA": "Kuafu kneels upright holding his staff during a slow, static zoom for over three seconds, then pulls a flat ribbon of water up into his mouth without bending down, leaving the riverbed cracked while he looks surprised.",
+     "clipB": "Kuafu crouches low over the river and visibly drains the entire waterway into his mouth until only cracked mud remains, though in the final half-second his wooden staff teleports from the ground into his left hand.",
+     "raw": 1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 0.0,
+   "agree": false
+  },
+  {
+   "index": 28,
+   "clip": "9be64e4eac2dfa3f80062d1140cd11aa14104ea677b58cc6d3f6078d98a9fe92",
+   "otherClip": "b8078eca39613f1264ee7d637875abe84ab981070fcb50dfcc2b6e0fd451c30c",
+   "visibleSec": 6.9,
+   "otherVisibleSec": 7.38,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B maintains proper physics and sells Kuafu's lingering thirst, whereas Clip A has the wooden staff magically levitate into his hand and loses the thirsty expression at the end.",
+     "clipA": "Kuafu drinks the winding river dry and wipes his mouth, then stops looking thirsty. The staff on the ground magically flies into his right hand on its own, white streaks briefly hang from his chin, and his final expression turns calm.",
+     "clipB": "Kuafu drinks the canyon river dry, then kneels in distress, wiping his brow and looking up with an open mouth to show his lingering thirst. Character details, snakes, and the resting staff remain consistent throughout.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A cleanly sells Kuafu's giant scale, the river draining dry, and his lingering thirst, whereas Clip B suffers from a glaring teleporting staff, odd chin drips, and a flat ending expression.",
+     "clipA": "Kuafu kneels giant-sized beside a canyon river, drinks it completely dry, then rises onto his knees and wipes his brow in visible distress and thirst. Aside from brief softening of the snake on his right forearm as he raises his arm, the character, staff, and paper-collage style stay consistent.",
+     "clipB": "Kuafu kneels by a river and drinks it dry, wipes his chin, and finishes looking forward calmly. The water splashes awkwardly around his mouth, strange white drips appear on his chin, and his wooden staff teleports off the ground into his right hand while his final expression loses the sense of fierce thirst.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 29,
+   "clip": "61fe23fd10f94935e7ec11b636e4b166d3c0f94101a19ed9556b5a89a7ef6136",
+   "otherClip": "6a16896cb0d0d7a0e0e01c3f472ca2a508396ecd72e31226eead42c85012cca0",
+   "visibleSec": 8.34,
+   "otherVisibleSec": 8.3,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A clearly illustrates Kuafu remembering the distant Great Marsh, whereas Clip B mistakenly places the marsh physically right in front of him.",
+     "clipA": "Kuafu stands in the dry landscape looking up while a painted thought bubble beside him shows a lush marsh with flying white birds. He stays on-model with smooth, subtle motion, though he holds his staff in his left hand and the thought bubble feels slightly literal.",
+     "clipB": "Seen from behind on cracked earth, Kuafu looks out at an actual marsh with birds right in front of him in the distance. The animation is very stiff and placing the marsh directly ahead contradicts the beat.",
+     "raw": -2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": true
+    },
+    {
+     "first": "this",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B clearly conveys Kuafu remembering the distant marsh with lively animation, while Clip A contradicts the beat by showing an actual lake right before him in a nearly static shot.",
+     "clipA": "Kuafu stands seen from behind on cracked earth looking at a nearby lake with distant birds. It contradicts the narration by showing a real marsh right in front of him instead of a memory, lacks giant scale, and is nearly static.",
+     "clipB": "A medium shot of Kuafu against arid hills with a painted-paper thought bubble showing a lush marsh of rippling water and flying herons. It plays lively and mostly on model, with minor flaws like his staff in the left hand and his forearm snake simplifying into rings.",
+     "raw": 2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": true
+    }
+   ],
+   "crf": 20,
+   "preference": -2.0,
+   "agree": true
+  },
+  {
+   "index": 32,
+   "clip": "0d4852421c4aed58bc3356366042bd74be723d256aaa9ccce361cd1ccf68ce2b",
+   "otherClip": "c0cd3977a43cf0c6917cba5bafc4187c438b4ec2211df9aad673c262d646f622",
+   "visibleSec": 8.9,
+   "otherVisibleSec": 7.74,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A actually animates Kuafu halting and sinking down in exhaustion, whereas Clip B begins with him already knelt and only zooms in.",
+     "clipA": "Kuafu steps down onto one knee as dust rises, leans heavily on his staff, and looks toward the sunset. His left hand fidgets between his knee and the staff, his ear snakes appear inconsistently, and foreground shrubs reduce his giant scale.",
+     "clipB": "Starts with Kuafu already kneeling while the camera slowly pushes in as he bows slightly and looks up. It skips the key action of sinking down, his ear snake morphs awkwardly, and he lacks giant scale.",
+     "raw": -2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B actually shows Kuafu sinking onto his knees as the narration describes, whereas Clip A begins with him already kneeling and offers only a static zoom.",
+     "clipA": "Kuafu starts already kneeling on one knee with his staff, bows slightly, then lifts his head to gaze ahead as the camera slowly pushes in. It fails to show him walking or sinking onto his knees, and his earring snakes stiffen awkwardly outward near the end.",
+     "clipB": "Kuafu begins in an exhausted stride, slowly sinks onto one knee kicking up dust, bows his head over his staff, and then looks up toward the western sun. His left hand briefly releases and re-grips the staff awkwardly mid-shot, and his earring snakes stick out stiffly at the end.",
+     "raw": 2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": true
+    }
+   ],
+   "crf": 20,
+   "preference": -2.0,
+   "agree": true
+  },
+  {
+   "index": 33,
+   "clip": "4aedd4c9ef397f2ef2fcbaeee593302f272eaddcce7758acb100fa69cd85c50f",
+   "otherClip": "2116cacf5cbe274d50a12355e9ae0add460f1abca3a4395dd69ef0eeb3337dcc",
+   "visibleSec": 9.15,
+   "otherVisibleSec": 8.3,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A actually animates Kuafu looking toward the sunset and lowering himself, whereas Clip B leaves him nearly motionless like a still cutout.",
+     "clipA": "Kuafu begins propped on his knees, sits up while pulling his staff upright to gaze toward the setting sun, then leans back down and sets the staff on the ground. He never actually sinks onto the earth, the staff slides awkwardly through his grip early on, and dropping it anticipates the next beat.",
+     "clipB": "Kuafu remains almost completely frozen in his kneeling, propped-up pose for the entire clip while painted clouds drift across the sky. He never sinks onto the earth or noticeably shifts his gaze.",
+     "raw": -1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A stays on-model without glaring errors despite being almost static, whereas Clip B suffers from a disappearing duplicate staff and confused motion that rises before leaning down.",
+     "clipA": "Kuafu remains nearly frozen on one knee, leaning on his staff and gazing toward the setting sun as clouds drift. While on-model, he never actually sinks onto the earth as the line describes.",
+     "clipB": "Two staffs appear at the start before one vanishes; Kuafu awkwardly rises to sit, then leans back down and sets the staff on the ground, never fully lying down.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 0.5,
+   "agree": false
+  },
+  {
+   "index": 34,
+   "clip": "bf38a753850cbd5648a8d2439a93d60cf1c816abfdd984d8c1fa43256353e212",
+   "otherClip": "df454ea9b38f0fd7a2552338dd8d0f3fb5185e49c7ccb00150e94e7ffeef7202",
+   "visibleSec": 9.37,
+   "otherVisibleSec": 8.06,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B accurately depicts the staff slipping quietly from Kuafu's hand, whereas Clip A hallucinates a duplicate torso fading in and prematurely transforms the scene into a tree.",
+     "clipA": "Starts with Kuafu's arm releasing the staff, then a second translucent torso fades in above it and morphs into a blooming tree, breaking continuity and spoiling later beats.",
+     "clipB": "Shows Kuafu lying exhausted on the earth as his fingers gently release the staff onto the soil, though his snake accessories appear as plain gold rings and motion is minimal.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B ruins a strong opening action with jarring ghostly fade-ins and a premature transformation into a tree, whereas Clip A remains visually coherent despite being overly static.",
+     "clipA": "Kuafu lies exhausted on cracked earth under a sunset sky, his hand resting on the staff already on the ground before his fingers slightly release it; the motion is mostly static, the action of the staff falling is barely shown, and the golden snakes look like plain rings.",
+     "clipB": "Shows the staff slipping nicely from Kuafu's hand onto the soil in close-up, but then a torso fades in from thin air behind the arm and Kuafu dissolves into a full-grown blooming tree, breaking anatomy and jumping ahead of the story.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 35,
+   "clip": "23f54f320d670bd9b851e8e3109ca00a5bd01838bda3743caaacfd555216bd5f",
+   "otherClip": "2cdaac2838bbbb72ddb4b796e354f5ff28f67c76d8e48a0037bcdcd7fb9305d4",
+   "visibleSec": 10.0,
+   "otherVisibleSec": 8.03,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A actually shows the fallen wooden staff where the sprouts appear, whereas Clip B replaces the staff with an already rooted tree.",
+     "clipA": "Shows the fallen wooden staff on cracked soil under a high sun, with green sprouts rising rapidly around it. Four tiny sprouts are already present at the start and warp slightly as taller stalks emerge, and the sun crops at the top.",
+     "clipB": "Shows an upright, rooted tree with leaves on cracked earth as green sprouts pop up beside it under a static sun. Replacing the fallen staff with a standing tree breaks story continuity.",
+     "raw": -2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": true
+    },
+    {
+     "first": "this",
+     "verdict": "B, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B properly depicts the fallen wooden staff central to the beat, while Clip A shows a standing tree instead.",
+     "clipA": "Shows a standing, rooted tree on cracked earth under a static sun as green sprouts grow around it. Fails to show the fallen wooden staff described in the line.",
+     "clipB": "Shows the fallen wooden staff on cracked earth under a shining sun as green sprouts emerge around it. The staff drifts upward and right, and the initial foreground sprouts vanish mid-shot.",
+     "raw": 1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": -1.5,
+   "agree": true
+  },
+  {
+   "index": 36,
+   "clip": "44ba6c60b60997552b904abec9937e472616b93cfe188bc16f333513edb1a96a",
+   "otherClip": "0bd9af132464892839ba8dc3863f40efac49fc6f37e1d9b0f2680a6a75315fc9",
+   "visibleSec": 9.0,
+   "otherVisibleSec": 10.29,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A grows a noticeably denser, more unified forest to match the scale of the line without Clip B's distracting leaf-to-bird morphing artifacts.",
+     "clipA": "Two foreground saplings grow into tall, gnarled trees as the camera pushes forward between them to reveal a dense, lush forest spreading across the distant hills while birds fly across the sky. Minor morphing occurs in small saplings during the initial growth, though it flows naturally at normal speed.",
+     "clipB": "Two large trees rise from the hillside while surrounding saplings stay small, and the camera pushes past them over somewhat sparser wooded hills. Several detached leaves visibly morph into birds in the sky, and a bird shapeshifts awkwardly near the end.",
+     "raw": -2,
+     "toward": -2,
+     "keepThis": false,
+     "keepOther": true
+    },
+    {
+     "first": "this",
+     "verdict": "A, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A lands the beat better by revealing a truly dense forest across the hills, whereas Clip B ends on sparser trees and small saplings that undercut the growth.",
+     "clipA": "Foreground trees grow tall and the camera glides out over a dense forest covering the distant hills. However, some saplings stay small, and detached leaves float up and morph into birds.",
+     "clipB": "Gnarled trees with roots grow into a thick canopy before the camera passes over the valley. Original saplings vanish during growth, and small saplings unexpectedly reappear in the final frames.",
+     "raw": -1,
+     "toward": 1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": -0.5,
+   "agree": false
+  },
+  {
+   "index": 37,
+   "clip": "a929ee1d3dfb07aabae77b02908236396a953c94aff6a9cda059682a29e274bd",
+   "otherClip": "ef42c829ab7907745c6546f454da1c44cc8a60f8f175e3eb8961c9df0ba596ed",
+   "visibleSec": 9.03,
+   "otherVisibleSec": 9.05,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "A, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A actually delivers the full bloom and petal-carpeted hills the line describes, whereas Clip B remains sparse and stuck in its pan despite avoiding A's mid-shot dissolve.",
+     "clipA": "Shows buds opening into full pink blossoms with petals falling to carpet the hills beneath two trees, matching the beat, though an awkward mid-clip morph/dissolve around 00:06 leaves ghosted branches in the sky as the framing shifts.",
+     "clipB": "Pans right across peach trees with drifting petals, keeping the collage look intact, but many buds stay closed, no blossoms carpet the hills, and the top-left branch stays pinned in place while the scene pans past it.",
+     "raw": -1,
+     "toward": -1,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, a little",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A preserves a consistent, clean collage world throughout its pan, while Clip B is spoiled by a glaring transition where foreground branches fade out like ghosts and morph into new trees.",
+     "clipA": "Pans smoothly right across collage peach trees as buds open and pink petals drift over green hills, though the bloom stays modest and never carpets the ground.",
+     "clipB": "Opens with blooming buds and drifting petals before pulling back to full trees and a petal-carpeted hillside, but the upper-left branches ghost into transparency and morph mid-shot.",
+     "raw": -1,
+     "toward": 1,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 0.0,
+   "agree": false
+  },
+  {
+   "index": 38,
+   "clip": "4b882e5a43c868078a602fbb74e55bd5f63b02062bc0b221d715a4fee4cee223",
+   "otherClip": "fd4d4af2f7a2bf2f5e5484cf4a4e212f596d87c537b1c67c6a350c5bc15c361b",
+   "visibleSec": 7.7,
+   "otherVisibleSec": 7.63,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, a little",
+     "keepA": true,
+     "keepB": true,
+     "decisive": "Clip B's graceful camera movement and parallax bring the heavy-laden branches to life better than Clip A's nearly still composition.",
+     "clipA": "Shows a lush branch heavy with rosy peaches in painted paper-collage style; clean and error-free, though almost static with only minimal zoom and faint sway.",
+     "clipB": "Shows the same peach-laden branch with a smooth camera drift, gentle zoom, and natural leaf sway; stays clean and on-style with subtle depth.",
+     "raw": 1,
+     "toward": 1,
+     "keepThis": true,
+     "keepOther": true
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A maintains smooth camera movement and gentle breeze motion all the way through, whereas Clip B freezes into a still image halfway through.",
+     "clipA": "Lush branches heavy with rosy peaches in paper-collage style, with a smooth continuous zoom-in and gentle leaf sway throughout the clip.",
+     "clipB": "Starts with the same peach branches and zooms in toward a peach that develops a bright sheen, before the motion stops and freezes completely for the last three seconds.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 1.5,
+   "agree": true
+  },
+  {
+   "index": 39,
+   "clip": "5715a7163edc3c30f96a7edf99e1503c05720627d82c195aff8b88c94a1a668c",
+   "otherClip": "9a07889a7dc13285cd0bc65fc6de4fccdfe1c7ba6dba20d4882147a31a88ee17",
+   "visibleSec": 10.36,
+   "otherVisibleSec": 7.06,
+   "lineChanged": true,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B clearly beats Clip A because it actually shows the weary travelers coming into the shade to rest and pick a peach without Clip A's jarring ghosting artifacts.",
+     "clipA": "Two travelers walk up and pause on the path while a third sits under the peach tree, picks an oversized peach, and takes a juicy bite. Severe ghosting smears the walking travelers at the start, and the newcomers never sit down to rest.",
+     "clipB": "Two travelers walk into the shade, sit down beside the third traveler, and the middle one reaches up to pick a peach. The newcomers hover in an unsupported sitting pose, and the middle traveler's walking stick briefly splits and shifts onto the ground as he sits.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, a little",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A plays the full beat of arriving to rest and picking a peach without Clip B's glaring opening ghosting glitch, though both have noticeable continuity flaws.",
+     "clipA": "Two travelers walk up to a third resting under the peach tree, sit in the shade, and the middle one picks a peach. The middle traveler's walking stick vanishes after he sits, the left traveler's stick duplicates, and the middle figure grows slightly oversized.",
+     "clipB": "Two travelers walk toward the seated traveler, who picks a very large peach and takes a bite with splashing juice. A severe ghosting glitch duplicates the walking travelers in the first second, and the arriving travelers stay standing awkwardly instead of resting.",
+     "raw": -1,
+     "toward": 1,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 1.5,
+   "agree": true
+  },
+  {
+   "index": 40,
+   "clip": "20f9e6ed2d5baaf56f02096a19f5b9a773842417fb3d4e82ec58d456ad917b31",
+   "otherClip": "8395342b5cb31e7ae6207681e15cd5055cd4bfae7b10840b2550c64aaed0f268",
+   "visibleSec": 8.0,
+   "otherVisibleSec": 7.65,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B presents varied, appealing children with mostly intact anatomy and costumes, whereas Clip A clones one design five times and suffers obvious morphing and color-flipping errors.",
+     "clipA": "Five identical clones of the character-sheet child dance and toss petals under peach trees. The center pair morphs awkwardly while spinning, tunic colors repeatedly flip between blue and yellow, and the stick morphs into a blob while another appears on the right.",
+     "clipB": "Five distinct tribe children play and dance beneath blooming peach trees in the painted paper-collage style. The motion is mostly bouncing in place, the far-right child wears trousers, and the left child's stick disappears briefly around the middle before reappearing.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A features varied, natural children with solid continuity, whereas Clip B suffers from identical cloned characters, color-morphing tunics, and a prop appearing out of nowhere.",
+     "clipA": "Five distinct children laugh and dance together beneath blossoming peach trees, with lively, varied motion and consistent outfits and props; the trees show blossoms rather than fruit and one boy wears trousers.",
+     "clipB": "Five identical clones of the character-sheet girl play beneath peach trees with fruit and falling petals, but the middle pair's tunics swap and shift colors mid-spin and a stick suddenly appears in the rightmost girl's hand.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 41,
+   "clip": "9520ac50d783a8ca1a56fba7e68f209353dceb41ebbc8006e7ede859cd2e4273",
+   "otherClip": "dd708207298d9b0ead4764e91e5ce69181a94c1273b3027a99aab55dd970ca07",
+   "visibleSec": 8.0,
+   "otherVisibleSec": 8.1,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip B avoids Clip A's heavy character cloning and vanishing props while offering a more natural composition and livelier children.",
+     "clipA": "Two identical elder women sit under peach trees telling a story to four identical children. The gesturing elder's hand covers the other elder's face, and the sticks near the front children gradually vanish.",
+     "clipB": "An elder woman and a bearded elder man sit under a blossoming peach tree speaking to four varied, attentive children. The elder woman's hand loops awkwardly close to the man's face, and the man's beard and trousers diverge from the elder sheet.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": false,
+     "keepB": false,
+     "decisive": "Clip A features varied, natural-looking elders and children, whereas Clip B awkwardly clones the exact same elder and child designs across every character.",
+     "clipA": "Two distinct elders sit under a blooming peach tree speaking to four varied children as petals drift down. The grandmother's gesturing hand passes awkwardly across the grandfather's face, and the children remain nearly static.",
+     "clipB": "Two identical elder women sit beneath peach trees speaking to five identical cloned children. The left elder's hand awkwardly crosses the other's face, and the characters show stiff, minimal movement.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": false,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  },
+  {
+   "index": 42,
+   "clip": "31a2004eb2e306ac1be4c1379b2cade62237512c90468dbfa7429f1aa1a39e34",
+   "otherClip": "9fe419d41e1c8c05cefd9c5c5672c319b82a2a183aba384d8567e49ff28b6185",
+   "visibleSec": 8.86,
+   "otherVisibleSec": 9.01,
+   "lineChanged": false,
+   "calls": [
+    {
+     "first": "other",
+     "verdict": "B, clearly",
+     "keepA": false,
+     "keepB": true,
+     "decisive": "Clip B provides a clean, atmospheric closing shot that fits the characterless scene, while Clip A introduces an unscripted giant with awkward morphing and stiff, broken arm anatomy.",
+     "clipA": "Shows a sunset over a peach orchard as a shadowy giant rises behind the mountains, reaches toward the sun, and bows while petals drift past. The figure morphs in from a dark smudge, holds stiff jointed poses, and loses an arm as it bows.",
+     "clipB": "Shows the sun setting behind the mountains over the peach orchard with soft light rays and drifting pink petals. Smooth camera pull-back and consistent collage style throughout, with no character appearing.",
+     "raw": 2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    },
+    {
+     "first": "this",
+     "verdict": "A, clearly",
+     "keepA": true,
+     "keepB": false,
+     "decisive": "Clip A stays cohesive and artifact-free as a poetic closing shot, whereas Clip B's added giant looks awkwardly stiff and suffers from morphing limbs.",
+     "clipA": "Shows the sunset sinking behind the mountains while peach petals drift across the valley in a steady, clean paper-collage style with no giant shown.",
+     "clipB": "Shows the same sunset and blowing petals, with a giant's silhouette rising behind the hills to reach for the sun, but the figure looks like a stiff jointed mannequin whose arms morph awkwardly at the end.",
+     "raw": -2,
+     "toward": 2,
+     "keepThis": true,
+     "keepOther": false
+    }
+   ],
+   "crf": 20,
+   "preference": 2.0,
+   "agree": true
+  }
+ ],
+ "summary": {
+  "pairs": 34,
+  "thisBetter": 22,
+  "otherBetter": 9,
+  "same": 3,
+  "bothOrders": 34,
+  "agree": 26,
+  "positionBias": -0.162
+ },
+ "usd": 2.7042
+}

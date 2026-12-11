@@ -325,8 +325,9 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   but not the beat's prompts or keyframe (which differ between versions, and the clip judge grades against them).
   It writes `pairs.json`: per beat both answers (from "A, clearly" to "B, clearly"), whether a careful editor would keep
   each clip, the reason, `preference` (-2 to +2 toward this film's clip), `agree` (both orders chose the same side), and
-  a `summary` with the position bias (the mean answer toward the clip shown second). ~$0.14 a call, two calls a beat
-  (a dry run pulls no clips, so its estimate counts every beat both versions have a clip for).
+  a `summary` with the position bias (the mean answer toward the clip shown second). ~$0.14 a call estimated (Kuafu's
+  34 pairs measured $0.04 a call), two calls a beat (a dry run pulls no clips, so its estimate counts every beat both
+  versions have a clip for).
   Both run like `only` (the film as it is, nothing else, within the manifest's budget and minutes;
   `paperwing/runs/pw_kuafu_judge.json`), and locally as `python -m paperwing review <dir> --again 2` or
   `--compare <other project dir>`.
@@ -346,8 +347,16 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
   it records; the page shows "Passed · Claude".
 - Audience: the judges review for a broad audience (adults as much as families), the owner's target (Dec 2026);
   nothing scores child-suitability.
-- Not yet measured: how often the judges agree with the owner (calibration on films the owner has rated), and
-  "engaging" against real audience retention. Free checks were tried on AI Studio's six 夸父 clips,
+- Calibration against the owner (2026-12-11, `docs/calibration/kuafu-judges-2026-12/`: the owner's blind calls on
+  76 Kuafu clips, the judges' records, `analyze.py`). Asked which of two takes of a beat plays it better, the pair
+  judge agreed with the owner on 22 of 30 pairs (19 of 23 where its two orders agreed); the clip judge's verdicts
+  decided 18 and got 14. The clip judge's retake verdict is miscalibrated: it would remake 17-24 of the final 42
+  clips, about 20 % of them ones the owner would (the owner: 7), because it grades compliance with the motion prompt
+  (stillness, which hand) while the owner remakes for glitches, cloned people, figures of speech drawn literally and
+  shots out of style; asked twice afresh, its verdict changed on 4 of 42. Nothing changed by default; the report's
+  recommendations (the pair judge for choosing takes, a rewritten clip-judge prompt measured on held-out labels)
+  wait for the owner. Not yet measured: "engaging" against real audience retention.
+  Free checks were tried on AI Studio's six 夸父 clips,
   `kuafu-nov30`'s eight and `kuafu-aistudio-prompts`' six: they find the sheet frame at 9.96 s of the last (past what
   the film shows), `kuafu-nov30` beat 3 opening on a bust (0.53), and the cuts, with no finding on the other clips;
   `kuafu-aistudio-prompts`' film measures -14.1 LUFS with a -0.5 dBFS peak, and every film so far runs 1.0-1.2 min.
