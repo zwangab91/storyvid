@@ -367,61 +367,52 @@ def clip_parts(body):
 
 
 def test_clip_options_change_only_the_clips_they_are_asked_for(tmp_path, gem, monkeypatch):
-    """The manifest's "clips" / PAPERWING_CLIPS (the workflow's `clips`): "no-sheets" sends Omni the keyframe without
-    the cast's sheets (their descriptions still go), "settle" swaps Paperwing's keep-moving paragraph for SETTLE_RULE;
-    unset, every clip is Paperwing's request."""
+    """The manifest's "clips" / PAPERWING_CLIPS (the workflow's `clips`): "heroic" adds HEROIC_RULE to Paperwing's clip
+    text and changes nothing else in the request (the same keyframe and sheets); unset, every clip is Paperwing's."""
+    from paperwing import pipeline as P
     monkeypatch.delenv("PAPERWING_CLIPS", raising=False)
     mf = manifest(tmp_path, pilot="pilot-kuafu")
     out = str(tmp_path / "out")
     M.run(mf, out, log=quiet)
     first = [c[2] for c in clip_calls(gem.calls)]
-    cast = [b for b in first if clip_parts(b)[0] > 1]  # beats whose tagged characters have sheets
-    assert cast and all("DYNAMIC ARTICULATION REQUIREMENT" in clip_parts(b)[1] for b in first)
-    assert all("PACING (CRITICAL)" not in clip_parts(b)[1] for b in first)
+    assert any(clip_parts(b)[0] > 1 for b in first)  # beats whose tagged characters have sheets
+    assert all("DYNAMIC ARTICULATION REQUIREMENT" in clip_parts(b)[1] for b in first)
+    assert all(P.HEROIC_RULE not in clip_parts(b)[1] for b in first)
     beat = next(s["index"] for s, b in zip(sorted(project(out)["scenes"], key=lambda s: s["index"]), first)
                 if clip_parts(b)[0] > 1)
     old = first[beat - 1]
     n = len(gem.calls)
-    monkeypatch.setenv("PAPERWING_CLIPS", "settle, no-sheets")
+    monkeypatch.setenv("PAPERWING_CLIPS", "heroic")
     M.run(mf, out, retake=(beat,), log=quiet)
     new = [c[2] for c in gem.calls[n:]]
     assert len(new) == 1 and clip_calls(gem.calls[n:])
-    images, text = clip_parts(new[0])
-    assert images == 1 and new[0]["input"][0] == old["input"][0]  # the same keyframe, and only it
-    assert "PACING (CRITICAL)" in text and "DYNAMIC ARTICULATION REQUIREMENT" not in text
-    assert "ACTIVE CHARACTER MODEL SPECIFICATIONS" in text and "IMAGE ROLES" not in text
+    assert new[0]["input"][:-1] == old["input"][:-1]  # the same keyframe and sheets
+    assert clip_parts(new[0])[1].replace("\n" + P.HEROIC_RULE, "") == clip_parts(old)[1]
     assert {k: v for k, v in new[0].items() if k != "input"} == {k: v for k, v in old.items() if k != "input"}
-    # each option alone; --clips "" (the command line) is Paperwing's request whatever the environment says
-    for given, sheets, settle in (("no-sheets", 1, False), ("settle", clip_parts(old)[0], True), ("", None, None)):
-        n = len(gem.calls)
-        M.run(mf, out, retake=(beat,), clips=given, log=quiet)
-        body = gem.calls[n][2]
-        if not given:
-            assert body == old
-            continue
-        assert clip_parts(body)[0] == sheets and ("PACING (CRITICAL)" in clip_parts(body)[1]) == settle
+    # --clips "" (the command line) is Paperwing's request whatever the environment says
+    n = len(gem.calls)
+    M.run(mf, out, retake=(beat,), clips="", log=quiet)
+    assert gem.calls[n][2] == old
 
 
 def test_clip_options_are_checked_before_any_call(tmp_path, gem, monkeypatch):
     monkeypatch.delenv("PAPERWING_CLIPS", raising=False)
     out = str(tmp_path / "out")
-    for bad in ("no-sheet", ["settle", 3], "sheets"):
+    for bad in ("no-sheets", "settle", ["heroic", 3], "native"):  # no-sheets and settle were removed in Dec 2026
         with pytest.raises(M.ManifestError, match="clip option"):
             M.run(manifest(tmp_path, pilot="pilot-kuafu", clips=bad), out, log=quiet)
     monkeypatch.setenv("PAPERWING_CLIPS", "faster")
     with pytest.raises(M.ManifestError, match="PAPERWING_CLIPS: not a clip option: faster"):
         M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
     assert not gem.calls
-    m = {"clips": ["settle"]}
-    off = {"heroic": False, "native": False}
-    assert M.clips_from(m, env={}) == {"sheets": True, "settle": True, **off}
-    assert M.clips_from(m, env={"PAPERWING_CLIPS": "no-sheets"}) == {"sheets": False, "settle": False, **off}
-    assert M.clips_from(m, env={"PAPERWING_CLIPS": "no-sheets"}, given="") == {"sheets": True, "settle": False, **off}
-    assert M.clips_from({}, env={}) == {"sheets": True, "settle": False, **off}  # Paperwing's request
-    assert M.clips_text({"sheets": False, "settle": True}) == "no-sheets settle"
-    assert M.clips_from({"clips": "heroic native"}, env={}) == {"sheets": True, "settle": False, "heroic": True,
-                                                                 "native": True}
-    assert M.clips_text({"sheets": True, "settle": False, "heroic": True, "native": True}) == "heroic native"
+    m = {"clips": ["heroic"]}
+    assert M.clips_from(m, env={}) == {"heroic": True, "native": False}
+    assert M.clips_from(m, env={"PAPERWING_CLIPS": "native"}) == {"heroic": False, "native": True}
+    assert M.clips_from(m, env={"PAPERWING_CLIPS": "native"}, given="") == {"heroic": False, "native": False}
+    assert M.clips_from({}, env={}) == {"heroic": False, "native": False}  # Paperwing's request
+    assert M.clips_from({"clips": "native heroic"}, env={}) == {"heroic": True, "native": True}
+    assert M.clips_text({"heroic": True, "native": True}) == "heroic native"
+    assert M.clips_text({"heroic": False, "native": False}) == ""
 
 
 def test_a_nov30_run_sends_the_requests_ai_studios_kuafu_was_made_with(tmp_path, gem):

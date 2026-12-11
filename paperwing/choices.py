@@ -6,10 +6,9 @@ here (Studio.choices is None).
   Paperwing's own request; a fal.ai one ("fal:<name>") gets the same request through fal.ImageRouter.
 - "clip_model": make the clips with a [clips] model of models.toml through fal.ai (fal.generate_scene_video), from the
   same keyframe, text and length.
-- "clips", how each clip is asked (CLIP_WORDS): "no-sheets" sends no character sheets (their descriptions still go);
-  "settle" finishes the action early and holds it (pipeline.SETTLE_RULE); "heroic" asks for it played big
-  (pipeline.HEROIC_RULE); "native", with a clip_model, sends that model its own kind of prompt
-  (fal.native_clip_prompt) in place of Paperwing's Omni text.
+- "clips", how each clip is asked (CLIP_WORDS): "heroic" asks for the action played big (pipeline.HEROIC_RULE);
+  "native", with a clip_model, sends that model its own kind of prompt (fal.native_clip_prompt) in place of
+  Paperwing's Omni text.
 - "takes": make each clip 2 to 4 times, check each take as the automatic review checks a clip (review.py) and keep
   the best (TAKE_SEVERE first).
 
@@ -36,8 +35,8 @@ class ManifestError(Exception):
     """A manifest (or its environment) asks for something a run cannot do. manifest.py raises it too."""
 
 
-CLIP_WORDS = ("no-sheets", "settle", "heroic", "native")  # the clip request's opt-in changes; none: Paperwing's
-PAPERWING_CLIPS = {"sheets": True, "settle": False, "heroic": False, "native": False}  # Paperwing's clip request
+CLIP_WORDS = ("heroic", "native")  # the clip request's opt-in changes, for experiments; none: Paperwing's
+PAPERWING_CLIPS = {"heroic": False, "native": False}  # Paperwing's clip request
 MAX_TAKES = 4
 # a take's major problems that rule it out before any other is weighed (Choices._use_take): the character sheet in the
 # picture, a second copy of a character, a character off-model, broken anatomy. On Kuafu's first takes (Dec 9) a tie
@@ -48,7 +47,7 @@ TAKE_SEVERE = ("sheet", "extra-character", "identity", "anatomy")
 # ----------------------------------------------------------------------------------------- reading a manifest
 
 def clip_words(raw, where: str) -> tuple[str, ...]:
-    """'no-sheets settle' (or a JSON list of the words) -> the words, sorted; refuses any other word."""
+    """'heroic native' (or a JSON list of the words) -> the words, sorted; refuses any other word."""
     if raw is None:
         return ()
     if isinstance(raw, str):
@@ -64,9 +63,9 @@ def clip_words(raw, where: str) -> tuple[str, ...]:
 
 
 def clips_from(m: dict, env=None, given: str | None = None) -> dict:
-    """-> how each beat's clip is asked for: {"sheets", "settle", "heroic", "native"}, each a bool. `given` (the command
+    """-> how each beat's clip is asked for: {"heroic", "native"}, each a bool. `given` (the command
     line's --clips, "" for none) overrides PAPERWING_CLIPS (environment, the Cloud Run workflow's `clips` input), which
-    overrides the manifest's "clips" when set; all are words from CLIP_WORDS, e.g. "no-sheets settle". None:
+    overrides the manifest's "clips" when set; all are words from CLIP_WORDS, e.g. "heroic". None:
     PAPERWING_CLIPS, Paperwing's request."""
     raw = ((env if env is not None else os.environ).get("PAPERWING_CLIPS") or "").strip()
     if given is not None:
@@ -75,14 +74,12 @@ def clips_from(m: dict, env=None, given: str | None = None) -> dict:
         words = clip_words(raw, "PAPERWING_CLIPS")
     else:
         words = clip_words(m.get("clips"), 'the manifest\'s "clips"')
-    return {"sheets": "no-sheets" not in words, "settle": "settle" in words, "heroic": "heroic" in words,
-            "native": "native" in words}
+    return {w: w in words for w in CLIP_WORDS}
 
 
 def clips_text(clips: dict) -> str:
     """The clip options a run uses, in CLIP_WORDS' words ("" for Paperwing's request)."""
-    return " ".join(w for w, on in (("no-sheets", not clips["sheets"]), ("settle", clips["settle"]),
-                                    ("heroic", clips.get("heroic")), ("native", clips.get("native"))) if on)
+    return " ".join(w for w in CLIP_WORDS if clips.get(w))
 
 
 def takes_from(m: dict) -> int:
@@ -213,8 +210,6 @@ class Choices:
     def render_clip(self, studio, scene: dict, keyframe: str, target: int, refs: list[dict]):
         """Studio.render_single_shot_video's clip, made as the run chose: each take (one, or "takes") is asked of Omni
         or the clip model; with more than one, each is checked and the best becomes the beat's clip."""
-        if not self.clips["sheets"]:  # "no-sheets": the characters' descriptions go, their sheets do not
-            refs = [{**r, "image": None} for r in refs]
         many = self.takes > 1
         takes, error = [], None
         for k in range(1, self.takes + 1):  # each take a planned clip, not a retry
@@ -256,14 +251,13 @@ class Choices:
                                           scene["motionPrompt"], target, p["styleProfile"],
                                           visual_prompt=scene["visualPrompt"], narration_text=scene["narrationText"],
                                           translation_text=scene.get("translationText"), language=p["language"],
-                                          character_references=refs or None, settle=c["settle"], **extra,
+                                          character_references=refs or None, **extra,
                                           **({"native": True} if c["native"] else {}))
         return P.generate_scene_video(studio.ai, studio.path(keyframe), scene["motionPrompt"], target,
                                       p["styleProfile"], visual_prompt=scene["visualPrompt"],
                                       narration_text=scene["narrationText"],
                                       translation_text=scene.get("translationText"), language=p["language"],
-                                      character_references=refs or None,
-                                      **({"settle": True} if c["settle"] else {}), **extra)
+                                      character_references=refs or None, **extra)
 
     def _judge_take(self, studio, scene: dict, clip: str) -> dict:
         """One take checked as the automatic review checks a beat's clip (review.free_checks and the clip judge, whose

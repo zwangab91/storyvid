@@ -11,7 +11,7 @@
 #   "image_model": a [pictures] entry, which draws the run's sheets and keyframes
 #   "clip_model":  a [clips] entry, which makes the run's clips
 #
-# and may change how the clips are asked: "clips" (no-sheets, settle, heroic, native) and "takes" (1 to 4), which
+# and may change how the clips are asked: "clips" (heroic, native) and "takes" (1 to 4), which
 # choices.py describes.
 #
 # Prices are list prices from each model's page on the date given. A dry run's estimate counts them, and the run's

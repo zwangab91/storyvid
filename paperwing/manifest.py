@@ -36,8 +36,8 @@ Cloud Run uses (paperwing/job.py).
       "parallel": 4,                                  # optional: the most paid steps in flight at once (1-8; absent,
                                                       # 0 or 1: one at a time, as Paperwing). PAPERWING_PARALLEL
                                                       # overrides it
-      "clips": ["no-sheets", "settle"],               # optional: changes to the clip request (absent: Paperwing's
-                                                      # request): no-sheets, settle, heroic, and native (with a
+      "clips": ["heroic"],                            # optional, for experiments: changes to the clip request
+                                                      # (absent: Paperwing's request): heroic, and native (with a
                                                       # clip_model). PAPERWING_CLIPS overrides it
       "takes": 2,                                     # optional: clips made of each beat, the judge picks one (1-4;
                                                       # absent: 1, as Paperwing)
@@ -101,7 +101,7 @@ does. The beats must exist and have a keyframe; a fresh rebuild, which makes eve
 without "videos" refuse it. Unset, nothing changes (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations").
 
 "clips" (or PAPERWING_CLIPS, environment, the Cloud Run workflow's `clips` input, which overrides it when set; `make
---clips`: "no-sheets", "settle", "heroic", "native") changes how each beat's clip is asked for, and "takes" (1-4) makes
+--clips`: "heroic", "native") changes how each beat's clip is asked for, and "takes" (1-4) makes
 that many clips of each beat and keeps the best one the judge finds; paperwing/choices.py says what each does. Absent,
 each clip is Paperwing's request (deviations, off unless set: docs/ARCHITECTURE.md, "Deviations"). Only clips made by
 the run change: give "retake" for clips already made.

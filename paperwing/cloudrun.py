@@ -55,7 +55,7 @@ MAX_RUN_USD = 100.0  # the most one run the studio starts may be given to spend
 RUN_MINUTES = 150  # a studio run's time limit (the job's task timeout is 3 h)
 REVIEW_MODES = ("off", "on", "free", "only", "again", "pairs")  # manifest.REVIEW_MODES
 AS_IT_IS = ("only", "again", "pairs")  # review modes that judge the film as it is and make nothing
-CLIP_WORDS = ("no-sheets", "settle", "heroic", "native")  # manifest.CLIP_WORDS (this module imports no pipeline)
+CLIP_WORDS = ("heroic", "native")  # manifest.CLIP_WORDS (this module imports no pipeline)
 REMAKE = ("voices", "sheets", "keyframes", "clips", "music")  # archive.REMAKE: what a run may make again
 BEATS_RANGE = (5, 60)  # pipeline.BEATS_RANGE: the beats a run may ask the Director for (or "story")
 DEFAULTS = {"region": "us-east1", "job": "paperwing-run"}
@@ -394,8 +394,8 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
     s.add_argument("--stages", default="")
     s.add_argument("--retake", default="", help="beats whose clips to make again, e.g. \"8\" or \"3 8\"")
     s.add_argument("--remake", default="", help="what to make again for the whole film, e.g. \"sheets keyframes\"")
-    s.add_argument("--clips", default="", help="how the run's clips are asked for: no-sheets, settle, heroic, "
-                                               "native (with a clip_model), any together "
+    s.add_argument("--clips", default="", help="how the run's clips are asked for, for experiments: heroic, "
+                                               "native (with a clip_model), or both "
                                                "(default: Paperwing's request)")
     s.add_argument("--review", default="", help="on (review the film when the run ends), free (only the free checks), "
                                                 "only (review the film as it is, nothing else), again (ask the clip "

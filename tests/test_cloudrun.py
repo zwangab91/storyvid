@@ -116,7 +116,7 @@ def test_inputs_are_checked_as_the_workflow_checks_them():
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_REVIEW": "pairs"})["PAPERWING_REVIEW"] == "pairs"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_RETAKE": "8, 3 8"})["PAPERWING_RETAKE"] == "3 8"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json",
-                           "PAPERWING_CLIPS": "settle, no-sheets settle"})["PAPERWING_CLIPS"] == "no-sheets settle"
+                           "PAPERWING_CLIPS": "native, heroic native"})["PAPERWING_CLIPS"] == "heroic native"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "Story"})["PAPERWING_BEATS"] == "story"
     assert C.check_inputs({"MANIFEST": "paperwing/runs/a.json", "PAPERWING_BEATS": "035"})["PAPERWING_BEATS"] == "35"
     assert C.target_of(ok) == ("films", "pw_red_r3")
@@ -182,7 +182,7 @@ def test_the_films_workflow_inputs_become_a_runs_inputs():
     run = C.check_inputs(C.workflow_inputs(env))  # from=new on a film: the film is new
     assert (run["NEW"], run["FROM"], run["PAPERWING_STAGES"], run["DRY_RUN"]) == ("true", "", "videos", "true")
     assert C.check_inputs(C.workflow_inputs({**env, "RETAKE": "8"}))["PAPERWING_RETAKE"] == "8"
-    assert C.check_inputs(C.workflow_inputs({**env, "CLIPS": "settle"}))["PAPERWING_CLIPS"] == "settle"
+    assert C.check_inputs(C.workflow_inputs({**env, "CLIPS": "heroic"}))["PAPERWING_CLIPS"] == "heroic"
     assert C.check_inputs(C.workflow_inputs({**env, "REVIEW": "free"}))["PAPERWING_REVIEW"] == "free"
     assert C.check_inputs(C.workflow_inputs({**env, "BEATS": "story"}))["PAPERWING_BEATS"] == "story"
     run = C.check_inputs(C.workflow_inputs({**env, "AREA": "experiments", "FROM": "new:films/pw_red_r3",

@@ -73,11 +73,10 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name
                                                  # a film with nothing in the bucket yet
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<id> -f retake=8 -f dry_run=false   # make beat 8's clip again (drifted off-model), one paid clip
-                                                 #   add -f clips="no-sheets settle" to ask without the sheets and
-                                                 #   to settle, "heroic" for the action played big, "native" (with
-                                                 #   a clip_model) for that model's own kind of prompt; a manifest's
-                                                 #   "takes": 2 makes two of each clip and the judge keeps the better
-                                                 #   (deviations; ARCHITECTURE.md, Deviations)
+                                                 #   experiments may add -f clips=heroic for the action played big,
+                                                 #   or "native" (with a clip_model) for that model's own kind of
+                                                 #   prompt; a manifest's "takes": 2 makes two of each clip and the
+                                                 #   judge keeps the better (deviations; ARCHITECTURE.md, Deviations)
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_rebuild_story_beats.json \
   -f area=experiments -f experiment=<name>-story-beats -f from=films/pw_<name> -f dry_run=false
                                                  # Rebuild From Scratch of the film's current story text with as
@@ -200,8 +199,9 @@ after saving everything: export locally with the command above.
   every clip (keyframe vs frames at 0/35/65/97 %; `python -m paperwing review <dir> --free` flags sheet frames, cuts
   and wrong openings first) before calling a film done; retake one that drifted (`retake`).
   The usual drift is the character sheet pasted into the clip (a frontal bust as a second head, a second copy of a
-  character, a pose from the sheet): Paperwing sends the sheets to Omni and asks it to keep moving for 10–13 s. The
-  opt-in `clips` input (`no-sheets`, `settle`) tests both causes; AI Studio's own Kuafu shows the same drift.
+  character, a pose from the sheet): Paperwing sends the sheets to Omni and asks it to keep moving for 10–13 s, and
+  AI Studio's own Kuafu shows the same drift. It is usually chance: one new take of the beat (the long-film skill's
+  `references/directing.md`).
 - Narration is recorded in One-Take chapters of up to six beats, and each scene lasts exactly its slice of the take:
   inside a chapter two lines are the narrator's own pause apart (~1.1 s), but where one chapter meets the next the
   next line starts ~0.1 s after the last one ends (Kuafu's 5-minute film: eight such seams). `"seam_pause": true` in

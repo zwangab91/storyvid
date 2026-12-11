@@ -439,9 +439,9 @@ def test_native_writes_the_beat_as_a_timed_shot_for_models_like_seedance(tmp_pat
     assert 'Story moment, told only in pictures: "He drank the river dry."' in lines  # a Chinese film: the English
     assert "IMAGE ROLES" not in t and "References:" not in t and lines[-1].startswith("No cuts, no zoom")
     assert "Performance:" not in t and not t.endswith("frozen acting.")
-    big = F.native_clip_prompt(MOTION, 12, "v", "n", None, "en", refs, ["Kuafu"], settle=True, heroic=True)
+    big = F.native_clip_prompt(MOTION, 12, "v", "n", None, "en", refs, ["Kuafu"], heroic=True)
     assert "Kuafu moves with the scale and power of their legend" in big and big.endswith("No small, timid or frozen acting.")
-    assert "8-12 seconds: He rises, clutching his chest. Then hold that final pose alive" in big
+    assert "9-12 seconds: He rises, clutching his chest." in big.split("\n")
     assert "References: Image 2 is Kuafu's model sheet" in big
     pan = F.native_clip_prompt("The camera pans as Kuafu runs.", 8, "v", "n", None, "en", [])
     assert "Action: The camera pans as Kuafu runs." in pan and "Camera: follow" in pan and "no zoom" not in pan
@@ -568,7 +568,7 @@ def test_a_run_that_chooses_nothing_is_paperwings(monkeypatch):
     from paperwing.choices import Choices
     plain = Choices.from_manifest({}, env={})
     assert plain.paperwing and plain.paperwing_clips and plain.for_run() is None
-    assert Choices.from_manifest({"clips": ["settle"]}, env={}).paperwing_clips is False
+    assert Choices.from_manifest({"clips": ["heroic"]}, env={}).paperwing_clips is False
     nb3 = Choices.from_manifest({"image_model": "gemini-nano-banana-3"}, env={})
     assert nb3.paperwing_clips and not nb3.paperwing
     monkeypatch.setattr(G, "PRICES", dict(G.PRICES))

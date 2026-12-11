@@ -147,8 +147,8 @@ def request_for(name: str, frame_url: str, prompt: str, seconds: int, sheet_urls
 def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: str, motion_prompt: str, duration_sec,
                          style_profile: dict, visual_prompt: str | None = None, narration_text: str | None = None,
                          translation_text: str | None = None, language: str = "en",
-                         character_references: list[dict] | None = None, settle: bool = False,
-                         heroic: bool = False, native: bool = False) -> dict:
+                         character_references: list[dict] | None = None, heroic: bool = False,
+                         native: bool = False) -> dict:
     """pipeline.generate_scene_video's clip, made by `name` (MODELS) through fal; the same answer. `heroic` adds
     pipeline.HEROIC_RULE (play the action big); `native` (a deviation, off by default) sends native_clip_prompt, the
     same beat written the way video models like Seedance are prompted, instead of Paperwing's Omni text."""
@@ -171,15 +171,15 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
     rest = "the @Element sheets" if label else "Image 2+"
     if native:
         prompt = native_clip_prompt(motion_prompt, seconds, visual_prompt, narration_text, translation_text, language,
-                                    active, sheets, settle, heroic, label=label)
+                                    active, sheets, heroic=heroic, label=label)
         full_chars = len(prompt)
     else:
         prompt = P.clip_prompt(motion_prompt, seconds, visual_prompt, narration_text, translation_text, language,
-                               active, sheets, settle, label=label, rest=rest, heroic=heroic)
+                               active, sheets, label=label, rest=rest, heroic=heroic)
         full_chars = len(prompt)
         if m.get("max_prompt") and full_chars > m["max_prompt"]:
             prompt = compact_clip_prompt(m["max_prompt"], motion_prompt, seconds, visual_prompt, narration_text,
-                                         translation_text, language, active, sheets, settle, label=label, rest=rest,
+                                         translation_text, language, active, sheets, label=label, rest=rest,
                                          heroic=heroic)
     usd = usd_for(name, seconds)
     ledger.check(usd, f"a {seconds}s {name} clip")
@@ -211,8 +211,8 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
 
 def compact_clip_prompt(limit: int, motion_prompt: str, dur: int, visual_prompt: str | None = None,
                         narration_text: str | None = None, translation_text: str | None = None, language: str = "en",
-                        active: list[dict] | None = None, sheets: list[str] | None = None, settle: bool = False,
-                        label=None, rest: str = "Image 2+", heroic: bool = False) -> str:
+                        active: list[dict] | None = None, sheets: list[str] | None = None, label=None,
+                        rest: str = "Image 2+", heroic: bool = False) -> str:
     """Paperwing's clip text (pipeline.clip_prompt) in at most `limit` characters, for a model that takes no more: the
     same parts in the same order, the scene's own words (choreography, characters, story beat) whole and the fixed
     rules said shortly. If that is still too long, the character descriptions are cut to share what is left, then the
@@ -230,8 +230,7 @@ def compact_clip_prompt(limit: int, motion_prompt: str, dur: int, visual_prompt:
     if sheets:
         roles.append(f"Never cut, fade or morph into the blank sheet layout of {rest}.")
     action = f"Action: {motion_prompt}"
-    alive = (P.SETTLE_RULE.format(dur=dur) if settle else
-             f"Keep the paper subjects and scene genuinely moving for all {dur} seconds (jointed limbs, posture, "
+    alive = (f"Keep the paper subjects and scene genuinely moving for all {dur} seconds (jointed limbs, posture, "
              f"gestures, head turns, expressions, drifting paper layers) from Start -> Middle -> End. No mere pan or "
              f"zoom of a still, no freezing, no snapping back, no loop, no cut.")
     if heroic:
@@ -276,8 +275,8 @@ def phases(motion_prompt: str) -> list[str] | None:
 
 def native_clip_prompt(motion_prompt: str, dur: int, visual_prompt: str | None = None,
                        narration_text: str | None = None, translation_text: str | None = None, language: str = "en",
-                       active: list[dict] | None = None, sheets: list[str] | None = None, settle: bool = False,
-                       heroic: bool = False, label=None) -> str:
+                       active: list[dict] | None = None, sheets: list[str] | None = None, heroic: bool = False,
+                       label=None) -> str:
     """The beat's clip asked for in the way image-to-video models such as Seedance 2.5 are prompted (fal's and
     Runware's Seedance 2.5 guides, Dec 2026), not in Paperwing's Omni text: what to make first, the camera as a plain
     clause (a locked-off shot unless the choreography moves it), the characters, the story moment, the choreography
@@ -311,13 +310,10 @@ def native_clip_prompt(motion_prompt: str, dur: int, visual_prompt: str | None =
     got = phases(motion_prompt)
     if got:
         a = max(1, round(dur * 0.25))
-        b = max(a + 1, round(dur * (2 / 3 if settle else 0.75)))
-        end = got[2] + (f" Then hold that final pose alive (breathing, blinking, hair and paper layers drifting) "
-                        f"until {dur} seconds." if settle else "")
-        lines += ["Timeline:", f"0-{a} seconds: {got[0]}", f"{a}-{b} seconds: {got[1]}", f"{b}-{dur} seconds: {end}"]
+        b = max(a + 1, round(dur * 0.75))
+        lines += ["Timeline:", f"0-{a} seconds: {got[0]}", f"{a}-{b} seconds: {got[1]}", f"{b}-{dur} seconds: {got[2]}"]
     else:
-        lines.append(f"Action: {motion_prompt}" + (" Finish it by two thirds of the shot, then hold the final pose "
-                                                    "alive." if settle else ""))
+        lines.append(f"Action: {motion_prompt}")
     if heroic:
         verb = "moves" if len(names) == 1 else "move"
         lines.append(f"Performance: a myth told as a picture book, played big. Each action has a clear wind-up, a "

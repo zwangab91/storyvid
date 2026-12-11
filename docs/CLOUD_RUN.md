@@ -29,7 +29,7 @@ same inputs again carries on from it.
 `paperwing/runs/`, baked into the image), `AREA` (`films` or `experiments`), `EXPERIMENT`, `FROM` (`films/<id>[@N]`,
 `experiments/<id>[@N]`, `new`, `new:films/<id>[@N]` or `new:experiments/<id>`), `NOTE`, `PAPERWING_STAGES`,
 `PAPERWING_RETAKE` (beats whose clips to make again, e.g. `8`), `PAPERWING_REMAKE` (what to make again for the whole
-film, e.g. `sheets keyframes`), `PAPERWING_CLIPS` (how the clips are asked for: `no-sheets`, `settle`, `heroic`,
+film, e.g. `sheets keyframes`), `PAPERWING_CLIPS` (how the clips are asked for: `heroic`,
 `native`; for experiments only, none adopted; docs/ARCHITECTURE.md, Deviations), `PAPERWING_REVIEW`, `PAPERWING_BEATS`
 (how many beats a new storyboard is asked for: `story`, as many as the story text needs, or 5–60; Deviations),
 `DRY_RUN`, `NEW`. A run the site starts names the film instead of a manifest: `FILM`, `BUDGET_USD` (what this run may
@@ -49,7 +49,7 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_red_r
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_tortoise_r3.json \
   -f area=experiments -f experiment=tortoise-r3-fresh -f retake=8 -f dry_run=false   # beat 8's clip again
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu_r3.json -f area=experiments \
-  -f experiment=kuafu-settle -f from=films/pw_kuafu_r3 -f retake="1 3" -f clips="no-sheets settle" -f dry_run=false
+  -f experiment=kuafu-heroic -f from=films/pw_kuafu_r3 -f retake="1 3" -f clips=heroic -f dry_run=false
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy     # deploy only
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu_r3.json -f area=experiments \
   -f experiment=kuafu-try -f review=on -f dry_run=false   # then the automatic review (review=only: just the review)
@@ -60,7 +60,7 @@ gh workflow run cloud-run.yml -f task=take -f area=experiments -f experiment=red
   -f marked_by=claude                                # put back beat 3's clip of v1 and beat 8's of v2
 # with Google credentials (Cloud Shell: PAPERWING_GCS_TOKEN=$(gcloud auth print-access-token))
 python -m paperwing.cloudrun start paperwing/runs/pw_red_r3.json [--area experiments --experiment ID --from REF \
-  --note TEXT --stages "videos" --retake "8" --clips "no-sheets settle" --review on --dry-run --new]
+  --note TEXT --stages "videos" --retake "8" --clips heroic --review on --dry-run --new]
 python -m paperwing.cloudrun list | status <execution> | logs <execution> | wait <execution> | cancel <execution>
 ```
 

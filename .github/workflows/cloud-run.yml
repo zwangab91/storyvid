@@ -4,7 +4,7 @@
 #   gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/<film>.json -f dry_run=false # the run
 #   gh workflow run cloud-run.yml --ref <branch> -f manifest=... -f area=experiments -f experiment=<id> -f retake=8 \
 #     -f dry_run=false                                     # make beat 8's clip again (it drifted), as a new version
-#   ... -f retake="3 8" -f clips="no-sheets settle"        # ... asking Omni without the character sheets, and to settle
+#   ... -f retake="3 8" -f clips=heroic                    # ... asking Omni for the action played big (experiments)
 #   gh workflow run cloud-run.yml --ref <branch> -f task=deploy                                         # deploy only
 #   gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=<film id>   # the experiment becomes the
 #                                                                      # film's next version (only when the owner says)
@@ -110,7 +110,7 @@ on:
         description: "What to make again for the whole film: voices, sheets, keyframes, clips, music, e.g. 'sheets keyframes' (with stages 'sheets keyframes': redraw the pictures, keep the clips; empty: nothing)"
         default: ""
       clips:
-        description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), 'heroic' (the action played big), 'native' (with a manifest's clip_model: that model's own kind of prompt), any of them together (empty: the manifest's, else Paperwing's). Experiments only: none was adopted, films use Paperwing's request"
+        description: "How the run's clips are asked for: 'heroic' (the action played big), 'native' (with a manifest's clip_model: that model's own kind of prompt), or both (empty: the manifest's, else Paperwing's). Experiments only: none was adopted, films use Paperwing's request"
         default: ""
       beats:
         description: "How many beats a new storyboard is asked for: story = as many as the story text needs (a beat per ~8 s of it read aloud), or 5-60 (empty: the manifest's, else Paperwing's 5 to 8)"

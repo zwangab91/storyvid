@@ -446,32 +446,25 @@ the requests and an upstream change ports line by line.
   clip stays in the version it was saved in. Refused before any call for beats that do not exist or have no keyframe,
   for a fresh rebuild (which makes every clip again anyway) and for stages without `videos`; a dry run prices the
   retakes. A run with it unset is Paperwing's.
-- `"clips"` (a manifest key, a list of `no-sheets`, `settle`, `heroic` and `native`; `PAPERWING_CLIPS`, the workflow's `clips` input,
-  overrides it when set, and `--clips` on `python -m paperwing make` overrides both; unset by default): changes to
-  the Omni clip request (`choices.Choices.render_clip`, `pipeline.generate_scene_video`), for clips that drift into the character
-  sheets. Paperwing sends each tagged character's reference sheet as Image 2+ (a head-on bust, a full-body pose and
-  swatches on cream paper) and asks Omni to keep everything moving "across the full N seconds", where N is
-  `ceil(voice + 0.9 s)`, often 10–13 s, while the motion prompt describes a few seconds of action. Late in such clips
-  Omni pastes the sheet in: Kuafu stands up from drinking into his sheet's frontal full-body pose, the tortoise grows
-  its sheet's head-on bust as a second head, a second hare appears, and Paperwing's own Kuafu (AI Studio, Dec 2)
-  ends beats 3 and 4 on its sheet's frontal bust. `no-sheets` sends only the keyframe (the characters' written
-  descriptions still go, as `ACTIVE CHARACTER MODEL SPECIFICATIONS`; the keyframe itself was drawn from the sheets).
-  `settle` swaps the keep-moving paragraph for `pipeline.SETTLE_RULE`: finish the choreography by about two thirds of
-  the clip, then hold the last pose with gentle motion; every subject once; no turning to the viewer unless asked.
-  `heroic` adds `pipeline.HEROIC_RULE` after the articulation paragraph: play the choreography big, as a myth (a clear
-  wind-up, full-body commitment and a weighty follow-through; mighty characters move with the power of their legend
-  and the world answers; never small, timid or frozen). Paperwing's Director writes each beat's motion as everyday
-  actions ("He lowers his head and drinks deeply"), and every model played Kuafu's drinking the Wei river as a man
-  sipping water (the owner's verdict on the Dec 9 clip bake-off). With a `clip_model` it goes into that model's text
-  too (the compact form says it shortly). `native` (only with a `clip_model`; refused without one) sends the model
-  `fal.native_clip_prompt` in place of Paperwing's Omni text: the same inputs written the way fal's and Runware's
-  Seedance 2.5 guides (Dec 2026) prompt such models: the first frame as the opening frame of one continuous shot in
-  the paper-collage style, the camera as one plain clause (static and locked-off unless the motion moves it), each
-  tagged character and description, the story line (a Chinese film's English translation), the choreography as a
-  timeline in seconds (Paperwing's Start / Middle / End at about 0-25 %, 25-75 % and 75-100 % of the clip; with
-  `settle` the end by two thirds and a held pose), the heroic line with `heroic`, a continuity line (the same face,
-  build, clothing and props, each on the same side), and the "No cuts, no zoom, ..." constraints last; the clip's spend
-  record says `native`.
+- `"clips"` (a manifest key, a list of `heroic` and `native`; `PAPERWING_CLIPS`, the workflow's `clips` input, overrides
+  it when set, and `--clips` on `python -m paperwing make` overrides both; unset by default; for experiments only,
+  neither adopted: CLAUDE.md, Next): changes to the clip request (`choices.Choices.render_clip`,
+  `pipeline.generate_scene_video`). `heroic` adds `pipeline.HEROIC_RULE` after the articulation paragraph: play the
+  choreography big, as a myth (a clear wind-up, full-body commitment and a weighty follow-through; mighty characters
+  move with the power of their legend and the world answers; never small, timid or frozen). Paperwing's Director writes
+  each beat's motion as everyday actions ("He lowers his head and drinks deeply"), and every model played Kuafu's
+  drinking the Wei river as a man sipping water (the owner's verdict on the Dec 9 clip bake-off). With a `clip_model` it
+  goes into that model's text too (the compact form says it shortly). `native` (only with a `clip_model`; refused
+  without one) sends the model `fal.native_clip_prompt` in place of Paperwing's Omni text: the same inputs written the
+  way fal's and Runware's Seedance 2.5 guides (Dec 2026) prompt such models: the first frame as the opening frame of one
+  continuous shot in the paper-collage style, the camera as one plain clause (static and locked-off unless the motion
+  moves it), each tagged character and description, the story line (a Chinese film's English translation), the
+  choreography as a timeline in seconds (Paperwing's Start / Middle / End at about 0-25 %, 25-75 % and 75-100 % of the
+  clip), the heroic line with `heroic`, a continuity line (the same face, build, clothing and props, each on the same
+  side), and the "No cuts, no zoom, ..." constraints last; the clip's spend record says `native`. Two more, `no-sheets`
+  (the keyframe without the character sheets) and `settle` (finish the action early and hold the last pose), were added
+  on Dec 8 against clips that drift into the character sheets and removed on Dec 11 without a paid run ever using them;
+  they are in the git history.
   Clip length, keyframes and everything else are Paperwing's. Only clips the run makes change, so give `retake` to
   try them on clips already made. A run with it unset is Paperwing's, and the parity check still compares that
   request.
@@ -524,7 +517,7 @@ the requests and an upstream change ports line by line.
   frame, Paperwing's clip text (`pipeline.clip_prompt`, the words the Omni request carries), the same length
   (Omni's, within the model's range), and, for Kling 3.0, whose `elements` take reference images beside the first
   frame, the tagged characters' sheets (the text names them `@Element1`, ... where Omni's says Image 2, ...). The others
-  take only the first frame, so their text is Paperwing's without sheets (as with `no-sheets`). A model that takes a
+  take only the first frame, so their text is Paperwing's without sheets. A model that takes a
   shorter text (Kling 3.0: at most 2,500 characters, which its schema does not say; fal answers more with a 422, and
   Paperwing's text for a beat with a described character runs to about 3,500) gets it in a compact form
   (`fal.compact_clip_prompt`): the same parts in the same order, the beat's own words whole (choreography, character
@@ -1150,7 +1143,7 @@ storyvid/
 | `PAPERWING_FONTS` | Folder of the web fonts the Paperwing export draws with (default `~/.cache/paperwing/fonts`; missing files download from github.com/google/fonts) |
 | `PAPERWING_MINUTES` | Time limit for a Paperwing manifest run, overriding the manifest's `minutes` (above 0) |
 | `PAPERWING_PARALLEL` | Most paid steps in flight at once in a Paperwing manifest run (a whole number from 1 to 8), overriding the manifest's `"parallel"`; unset and no key: one at a time, as Paperwing |
-| `PAPERWING_CLIPS` | How a Paperwing manifest run asks for its clips: any of `no-sheets`, `settle`, `heroic` and `native` (with a `"clip_model"`), overriding the manifest's `"clips"`; unset and no key: Paperwing's request |
+| `PAPERWING_CLIPS` | How a Paperwing manifest run asks for its clips, for experiments: `heroic`, `native` (with a `"clip_model"`) or both, overriding the manifest's `"clips"`; unset and no key: Paperwing's request |
 | `PAPERWING_BEATS` | How many beats a Paperwing manifest run's new storyboard is asked for: `story` (as many as the story text needs) or 5–60, overriding the manifest's `"beats"`; unset and no key: Paperwing's 5 to 8 |
 | `MANIFEST`, `AREA`, `EXPERIMENT`, `FROM`, `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE`, `PAPERWING_CLIPS`, `PAPERWING_REVIEW`, `PAPERWING_BEATS`, `DRY_RUN`, `NEW` | A Cloud Run run's inputs (`paperwing/job.py`; `cloudrun.check_inputs`) |
 | `FILM`, `BUDGET_USD`, `MINUTES`, `MODE`, `PAPERWING_PARALLEL`, `EXPORT_ONLY` | The inputs of a run the site starts (Auto Produce, the .mp4 render): the film instead of a manifest |
