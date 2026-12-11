@@ -12,17 +12,19 @@ The Cloud Run job `paperwing-run` runs this with its inputs in the environment (
     PAPERWING_RETAKE  beats whose clips to make again, e.g. "8" (empty: none; paperwing/manifest.py)
     PAPERWING_REMAKE  what to make again for the whole film, e.g. "sheets keyframes" (empty: nothing;
                       paperwing/manifest.py)
-    PAPERWING_CLIPS   how the clips are asked for: "no-sheets", "settle" or both (empty: the manifest's "clips", else
-                      Paperwing's request; paperwing/manifest.py)
+    PAPERWING_CLIPS   how the clips are asked for: "no-sheets", "settle", "heroic", "native" (with a "clip_model"), any
+                      together (empty: the manifest's "clips", else Paperwing's request; paperwing/manifest.py)
     PAPERWING_REVIEW  "on": review the film when the run ends; "free": only the free checks; "only": review the film
-                      as it is, nothing else (empty: the manifest's "review"; paperwing/review.py)
+                      as it is, nothing else; "again" / "pairs": ask the clip judge again / judge each clip beside
+                      the "compare_with" version's, on the film as it is (empty: the manifest's "review";
+                      paperwing/review.py)
     PAPERWING_BEATS   how many beats a new storyboard is asked for: 5-60, or "story" (the whole manuscript; empty: the
                       manifest's "beats", else Paperwing's "5 to 8"; paperwing/manifest.py)
     DRY_RUN           true: print the plan and estimate only
     NEW               true: the film (or the experiment's start) has nothing in the bucket yet, and that is intended
     GEMINI_API_KEY    from Secret Manager (the job's own setting; not an input)
-    FAL_KEY           from Secret Manager when the repository has the secret FAL_KEY: a manifest's "clip_model" asks
-                      fal.ai with it (paperwing/fal.py; not an input)
+    FAL_KEY           from Secret Manager when the repository has the secret FAL_KEY: a manifest's "clip_model", or an
+                      "image_model" of "fal:<name>", asks fal.ai with it (paperwing/fal.py; not an input)
 
 A run the studio starts (paperwing/webapp/runs.py: Auto Produce, or the Screening Room's MP4 export) names the film
 instead of a manifest, since a story made in the studio has none:

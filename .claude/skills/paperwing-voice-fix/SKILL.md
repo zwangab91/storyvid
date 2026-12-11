@@ -172,7 +172,8 @@ Edit the manifest:
 - Set `"export": true`.
 - Add the render settings the film was made with, such as `"peak_limit": -2` from the manifest that built it.
 
-Dry-run it: it should cost $0.00. Then commit, push and dispatch again, from the experiment:
+Dry-run it on the pulled experiment that holds the takes (on the film itself `use_voice_take` is refused: the
+takes are not there): it should cost $0.00. Then commit, push and dispatch again, from the experiment:
 
 ```bash
 python3 $L/dispatch.py task=run manifest=paperwing/runs/pw_<film>_voice_fix.json area=experiments \

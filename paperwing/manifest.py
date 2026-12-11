@@ -68,13 +68,15 @@ Cloud Run uses (paperwing/job.py).
                                                       # overrides it
     }
 
-Give one of "pilot", "custom" ("source" is relative to the manifest) or "archive" (a folder, relative to the
+Give one of "pilot", "custom" ("source" is relative to the manifest), "film" (true: work on the film the run pulls
+into the output folder, as the site's runs and the long films do) or "archive" (a folder, relative to the
 manifest; paperwing/archive.py opens it as Paperwing's "Load from Drive" does, then switches to "locale" and leaves out
 what "remake" names; a file the folder lacks is left out too, so Auto Produce makes it). A paid run needs "budget_usd" and "minutes",
 both above 0 (a dry run only warns without them). The output folder holds project.json, media/,
 spend.json and the film; running the manifest again resumes and pays only for what is missing (a fresh rebuild that
 stopped part-way continues as "smart-complete", so nothing already made is paid for twice; a dub whose every beat is
-already recorded is not recorded again).
+already recorded is not recorded again). Not a "film" manifest with "mode": "fresh-rebuild": like the site's Rebuild
+From Scratch, each run of it rebuilds from scratch (run_mode); carry on from its stop with a smart-complete one.
 
 PAPERWING_STAGES (environment; the Cloud Run workflow's `stages` input) limits a run to some of Auto Produce's
 stages, e.g. "storyboard voices sheets keyframes music" (everything before the clips) or "videos" (the clips). Unset, a
@@ -99,7 +101,7 @@ does. The beats must exist and have a keyframe; a fresh rebuild, which makes eve
 without "videos" refuse it. Unset, nothing changes (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations").
 
 "clips" (or PAPERWING_CLIPS, environment, the Cloud Run workflow's `clips` input, which overrides it when set; `make
---clips`: "no-sheets", "settle", "heroic", "native") changes how each beat's clip is asked for, and "takes" (2-4) makes
+--clips`: "no-sheets", "settle", "heroic", "native") changes how each beat's clip is asked for, and "takes" (1-4) makes
 that many clips of each beat and keeps the best one the judge finds; paperwing/choices.py says what each does. Absent,
 each clip is Paperwing's request (deviations, off unless set: docs/ARCHITECTURE.md, "Deviations"). Only clips made by
 the run change: give "retake" for clips already made.

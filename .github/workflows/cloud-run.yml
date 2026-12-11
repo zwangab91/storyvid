@@ -81,13 +81,13 @@ on:
         description: "Experiment id (area experiments); default <manifest name>-<random>"
         default: ""
       from:
-        description: "Experiment start: films/<id>[@N] (default: the film's latest version); new (from scratch); new:films/<id>[@N] (from scratch, shown as a branch of that version). For a film: new = it has nothing in the bucket yet"
+        description: "Experiment start: films/<id>[@N] (default: the film's latest version); experiments/<id>[@N] (build on another experiment); new (from scratch); new:films/<id>[@N] (from scratch, shown as a branch of that version). For a film: new = it has nothing in the bucket yet"
         default: ""
       note:
         description: "What this experiment changes (prompts, code); shown on its film's versions page"
         default: ""
       film:
-        description: "promote: the film the experiment becomes the next version of, e.g. pw_red_r3; story: the film"
+        description: "promote: the film the experiment becomes the next version of, e.g. pw_red_r3; story, and take in the films area: the film"
         default: ""
       story:
         description: "story: a text file in this ref, e.g. paperwing/runs/kuafu_zh.txt (the film's Source Story Manuscript)"
@@ -110,7 +110,7 @@ on:
         description: "What to make again for the whole film: voices, sheets, keyframes, clips, music, e.g. 'sheets keyframes' (with stages 'sheets keyframes': redraw the pictures, keep the clips; empty: nothing)"
         default: ""
       clips:
-        description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), or both (empty: the manifest's, else Paperwing's)"
+        description: "How the run's clips are asked for: 'no-sheets' (keyframe without the character sheets), 'settle' (finish the action early and hold), 'heroic' (the action played big), 'native' (with a manifest's clip_model: that model's own kind of prompt), any of them together (empty: the manifest's, else Paperwing's)"
         default: ""
       beats:
         description: "How many beats a new storyboard is asked for: story = as many as the story text needs (a beat per ~8 s of it read aloud), or 5-60 (empty: the manifest's, else Paperwing's 5 to 8)"
@@ -121,7 +121,7 @@ on:
         options: ["", "on", "free", "only", "again", "pairs", "off"]
         default: ""
       marked_by:
-        description: "mark: who gives this verdict (claude when a Claude session records it)"
+        description: "mark: who gives this verdict; promote, story, take, archive: who asked (claude when a Claude session does it)"
         type: choice
         options: [owner, claude]
         default: owner
@@ -283,7 +283,7 @@ jobs:
           if [ "$fp" != "$had" ]; then
             if ! printf %s "$FAL_KEY" | gcloud secrets versions add "$FAL_SECRET" --data-file=- >/dev/null 2>err.txt; then
               cat err.txt
-              echo "::warning title=The fal.ai key is not in Secret Manager yet::The repository has the secret FAL_KEY, but this deploy cannot add it to the Secret Manager secret $FAL_SECRET: the project owner runs scripts/setup_cloud_run.sh again in Google Cloud Shell (docs/CLOUD_RUN.md), then deploys again (gh workflow run cloud-run.yml -f task=deploy). Every run works without it except one with a clip_model."
+              echo "::warning title=The fal.ai key is not in Secret Manager yet::The repository has the secret FAL_KEY, but this deploy cannot add it to the Secret Manager secret $FAL_SECRET: the project owner runs scripts/setup_cloud_run.sh again in Google Cloud Shell (docs/CLOUD_RUN.md), then deploys again (gh workflow run cloud-run.yml -f task=deploy). Every run works without it except one with a clip_model or a fal: image_model."
               echo "has=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi

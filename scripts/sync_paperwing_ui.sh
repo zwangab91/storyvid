@@ -5,8 +5,8 @@
 #
 #   scripts/sync_paperwing_ui.sh <paperwing-studio checkout> [commit]   (default: the checkout's HEAD)
 #
-# Left out on purpose: the server (server.ts, server/; paperwing/webapp/paperwing_api.py answers its API here),
-# public/ (its own archive media) and Firebase config. The site serves these screens only behind its sign-in
+# Left out on purpose: the server (server.ts, server/; paperwing/webapp/paperwing_ui.py and hosted.py answer its API
+# here), public/ (its own archive media) and Firebase config. The site serves these screens only behind its sign-in
 # (middleware.ts), so the caterpillar pilot and the prompts' Eric Carle wording stay private (CLAUDE.md, Stories).
 set -euo pipefail
 src=${1:?usage: sync_paperwing_ui.sh <paperwing-studio checkout> [commit]}

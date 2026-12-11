@@ -1,7 +1,8 @@
 # storyvid: painted-paper picture-book films
 
 Paperwing Animation Studios' film pipeline. A public-domain story becomes a narrated painted-paper picture-book film.
-The Director writes 5–8 beats. Each beat gets:
+The Director writes 5–8 beats (Paperwing's), or as many as the story needs (`"beats": "story"`, the long films).
+Each beat gets:
 
 - a narrated line;
 - a keyframe painted from the cast's sheets;

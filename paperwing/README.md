@@ -71,7 +71,8 @@ found, so its findings can be checked by eye (free). ARCHITECTURE.md section 4.
 
 Auto Produce has Paperwing's two modes: `"smart-complete"` (default; keeps what is done and a pilot's own storyboard)
 and `"fresh-rebuild"` (re-runs the Director on the manuscript, even for a pilot, and remakes everything). Give a
-manifest `"mode": "fresh-rebuild"`; a resumed run of it continues without remaking what the first run made.
+manifest `"mode": "fresh-rebuild"`; a resumed run of it continues without remaking what the first run made (but a
+`"film"` manifest, like the site's Rebuild From Scratch, rebuilds from scratch on every run).
 `run` uses Auto Produce's own steps, which differ from the stage buttons' (they split deeper, never draw a sheet on the
 side, clip only keyframed beats, and leave nothing marked "generating" when a run stops); see ARCHITECTURE.md section 4.
 

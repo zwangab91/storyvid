@@ -24,11 +24,11 @@ catalogue of what Omni does badly and the wording that fixes it; add to it when 
 chapters, checked in the rendered film, a before/after clip for the owner.
 
 **Story texts** (a new film, a longer version, any manuscript a storyboard is built from): follow the project skill
-`.claude/skills/paperwing-manuscript/` (`/paperwing-manuscript`). First the spirit, the ending and the register for
-the story's kind (not every story poetic). Then an independent reading against its rubric, the caption translation,
-and the owner's read before any spending. After the storyboard, `scripts/fidelity.py` and a read-through check that
-the Director's retelling kept the spirit, the facts and the payoffs, with no contradictions, before the clips. Word
-for word is not the goal: the picture shows what the manuscript describes.
+`.claude/skills/paperwing-manuscript/` (`/paperwing-manuscript`). First the spirit, the ending and the register for the
+story's kind (not every story poetic). Then an independent reading against its rubric, the caption translation, and the
+owner's read before any spending. After the storyboard, the skill's `scripts/fidelity.py` and a read-through check that
+the Director's retelling kept the spirit, the facts and the payoffs, with no contradictions, before the clips. Word for
+word is not the goal: the picture shows what the manuscript describes.
 
 ## Commands
 
@@ -84,8 +84,8 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_rebui
                                                  #   many beats as it needs (one per ~8 s of it read aloud), not
                                                  #   Paperwing's 5 to 8 (a deviation; the site's Auto Produce offers
                                                  #   it as Film length). Its budget_usd is absolute (the film's
-                                                 #   spend.json total + this run's): set it first. (from=new:... would
-                                                 #   start from the manifest's pilot text, not the film's.)
+                                                 #   spend.json total + this run's): set it first. (from=new:... is
+                                                 #   refused: this manifest works on a film the run pulls.)
 gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_<name>.json -f area=experiments \
   -f experiment=<id> -f review=only -f dry_run=false   # the automatic review of what <id> holds: the owner's
                                                  #   evaluation dimensions scored 1-5 (~$0.55 for a 1-min film)
@@ -132,11 +132,13 @@ end, then the Library card's preview): read them with `python -m paperwing.store
 (`STUDIO_READ_TOKEN` reaches the site as a network secret of this environment), or on the site.
 
 A Paperwing manifest has `budget_usd` and `minutes`; a run that hits either saves what it has, and running the same
-manifest again continues from `project.json` without paying twice. An optional `"parallel": N` (1–8; the
-`PAPERWING_PARALLEL` env var overrides it) overlaps independent paid steps (later sheets together, each clip as soon as
-its keyframe lands, cues alongside) with the same requests; absent, a run is Paperwing's one call at a time. A run
-renders the film when every beat has a clip (even after a budget or time stop); if that fails, the run is
-marked failed after saving everything: export locally with the command above.
+manifest again continues from `project.json` without paying twice, except a `"film"` manifest with `"mode":
+"fresh-rebuild"` (`pw_rebuild_story_beats.json`, a long film's build manifest), which rebuilds from scratch every time:
+carry on from such a stop with a smart-complete manifest (a long film's fix manifest). An optional `"parallel": N` (1–8;
+the `PAPERWING_PARALLEL` env var overrides it) overlaps independent paid steps (later sheets together, each clip as soon
+as its keyframe lands, cues alongside) with the same requests; absent, a run is Paperwing's one call at a time. A run
+renders the film when every beat has a clip (even after a budget or time stop); if that fails, the run is marked failed
+after saving everything: export locally with the command above.
 
 ## Rules
 
@@ -147,8 +149,8 @@ marked failed after saving everything: export locally with the command above.
   After touching them (or when Paperwing changes upstream), run the parity check; all 15 cases must say IDENTICAL,
   and also with `--version b6556b2` against a `b6556b2` checkout (the `"paperwing": "b6556b2"` mode, which sends what
   AI Studio's Nov 30 Kuafu was made with).
-  After touching `studio.py`, `archive.py` or `manifest.py`, also run `archive_check.py` on both
-  `pw_kuafu_aistudio*.json` manifests: every request must say IDENTICAL.
+  After touching `studio.py`, `archive.py` or `manifest.py`, also run `archive_check.py` on
+  `pw_kuafu_aistudio.json` and `pw_kuafu_aistudio_keyframes.json`: every request must say IDENTICAL.
   Improvements that change requests or orchestration (identity checks, shorter clips, pilot fixes) go behind an
   explicit option that defaults to Paperwing's behaviour, and are documented as deviations.
 - **Docs move with the code.** Any commit that changes the architecture updates `docs/ARCHITECTURE.md` in the same

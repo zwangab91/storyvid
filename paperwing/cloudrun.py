@@ -394,7 +394,8 @@ def main(argv=None, cloud: CloudRun | None = None) -> int:
     s.add_argument("--stages", default="")
     s.add_argument("--retake", default="", help="beats whose clips to make again, e.g. \"8\" or \"3 8\"")
     s.add_argument("--remake", default="", help="what to make again for the whole film, e.g. \"sheets keyframes\"")
-    s.add_argument("--clips", default="", help="how the run's clips are asked for: no-sheets, settle, or both "
+    s.add_argument("--clips", default="", help="how the run's clips are asked for: no-sheets, settle, heroic, "
+                                               "native (with a clip_model), any together "
                                                "(default: Paperwing's request)")
     s.add_argument("--review", default="", help="on (review the film when the run ends), free (only the free checks), "
                                                 "only (review the film as it is, nothing else), again (ask the clip "

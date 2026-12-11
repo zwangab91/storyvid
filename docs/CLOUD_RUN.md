@@ -27,14 +27,16 @@ same inputs again carries on from it.
 
 **Inputs** are the job's environment, set per run (`paperwing/cloudrun.py`, `check_inputs`): `MANIFEST` (a file in
 `paperwing/runs/`, baked into the image), `AREA` (`films` or `experiments`), `EXPERIMENT`, `FROM` (`films/<id>[@N]`,
-`experiments/<id>[@N]`, `new` or `new:films/<id>[@N]`), `NOTE`, `PAPERWING_STAGES`, `PAPERWING_RETAKE` (beats whose
-clips to make again, e.g. `8`), `PAPERWING_CLIPS` (how the clips are asked for: `no-sheets`, `settle` or both;
-docs/ARCHITECTURE.md, Deviations), `PAPERWING_REVIEW`, `PAPERWING_BEATS` (how many beats a new storyboard is asked
-for: `story`, as many as the story text needs, or 5–60; Deviations), `DRY_RUN`, `NEW`. A run the site starts names the film
-instead of a manifest: `FILM`, `BUDGET_USD` (what this run may spend), `MODE` (`smart-complete` or `fresh-rebuild`),
-`PAPERWING_PARALLEL`, `PAPERWING_BEATS` (the dialog's Film length), `MINUTES` (default 150) or `EXPORT_ONLY=true` (render the film, no paid call); the job writes
-its manifest after loading the film. The image, the service account and `GEMINI_API_KEY` (from Secret Manager) are the
-job's own; a run cannot change them, and the image's entrypoint is fixed.
+`experiments/<id>[@N]`, `new`, `new:films/<id>[@N]` or `new:experiments/<id>`), `NOTE`, `PAPERWING_STAGES`,
+`PAPERWING_RETAKE` (beats whose clips to make again, e.g. `8`), `PAPERWING_REMAKE` (what to make again for the whole
+film, e.g. `sheets keyframes`), `PAPERWING_CLIPS` (how the clips are asked for: `no-sheets`, `settle`, `heroic`,
+`native`; docs/ARCHITECTURE.md, Deviations), `PAPERWING_REVIEW`, `PAPERWING_BEATS` (how many beats a new storyboard is
+asked for: `story`, as many as the story text needs, or 5–60; Deviations), `DRY_RUN`, `NEW`. A run the site starts names
+the film instead of a manifest: `FILM`, `BUDGET_USD` (what this run may spend), `MODE` (`smart-complete` or
+`fresh-rebuild`), `PAPERWING_PARALLEL`, `PAPERWING_BEATS` (the dialog's Film length), `MINUTES` (default 150) or
+`EXPORT_ONLY=true` (render the film, no paid call); the job writes its manifest after loading the film. The image, the
+service account and `GEMINI_API_KEY` (from Secret Manager) are the job's own; a run cannot change them, and the image's
+entrypoint is fixed.
 
 ## Starting and following runs
 
@@ -78,9 +80,11 @@ while an official film is locked. A verdict records who gave it: the dispatching
 "Claude, dispatched by <account>"; a Claude session always passes `marked_by=claude`, so the versions page never shows
 its verdicts as the owner's.
 
-`review` (`on`, `free`, `only`, `off`; empty: the manifest's `"review"`) runs the automatic review
-(paperwing/review.py, ARCHITECTURE.md section 4): after the run, or, with `only`, on the film or experiment as it is
-and nothing else. Its summary shows on the versions page as "Automatic check: ...".
+`review` (`on`, `free`, `only`, `again`, `pairs`, `off`; empty: the manifest's `"review"`) runs the automatic review
+(paperwing/review.py, ARCHITECTURE.md section 4): after the run, or, with `only`, on the film or experiment as it is and
+nothing else. `again` asks the clip judge again about every clip and `pairs` judges each clip beside the same beat's in
+the manifest's `"compare_with"` version, both on the film as it is (measuring the judges; CLAUDE.md). Its summary shows
+on the versions page as "Automatic check: ...".
 
 ## Runs from the site
 

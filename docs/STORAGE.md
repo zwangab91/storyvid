@@ -57,7 +57,7 @@ archive/<name>/<path>     files kept as a record that the public repository may 
   site's Google Cloud panel: a new name saves a copy there as a new film, another film of the same story gets its
   next version, and a folder holding another story is refused, so nothing can save into another story's film.
 - Media files are never overwritten. Names are readable plus a short content hash
-  (`media/beat-03-clip-1a2b3c4d.mp4`), so a re-render adds a file and the console listing still makes sense. Files
+  (`media/beat-03-clip.1a2b3c4d.mp4`), so a re-render adds a file and the console listing still makes sense. Files
   saved since December 7, 2026 carry `Cache-Control: private, max-age=43200, immutable`, so a browser keeps each for
   as long as the signed link it came by lives (links change every 6 hours, so it is not forever); older files have
   none and are asked for again on each view.
@@ -193,8 +193,7 @@ films, the old puppet pipeline's outputs). It had been public, so clones made be
   film the pipeline rendered is downloaded in the Screening Room. ARCHITECTURE.md section 4 ("Paperwing's own
   screens: the site").
 
-**Still to come:** Paperwing's paid buttons on the site, saving their outputs to the bucket under each film's budget;
-a Files view; "Run from this version"; the opt-in "reuse
+**Still to come:** a Files view; "Run from this version"; the opt-in "reuse
 unchanged steps"; the Drive delivery copy (needs the owner's one-time Google sign-in). Optional: keep MP4 only (halves
 film storage; YouTube needs only the MP4).
 
@@ -203,4 +202,5 @@ session cannot sign in to Google Cloud) and passes on the `PAPERWING_STORE {...}
 names, no secrets), which is committed as `paperwing/store.json`; then `scripts/setup_cloud_run.sh` (docs/CLOUD_RUN.md).
 On the Vercel project, set `STUDIO_PASSWORD`, `STUDIO_VIEW_PASSWORD` and `STUDIO_READ_TOKEN` and redeploy
 (docs/VERCEL.md), and give Claude Code's environment the read token as a network secret for the site's host, so
-sessions can pull films (`python -m paperwing.store --studio`).
+sessions can pull films (`python -m paperwing.store --studio`). Elsewhere, set `PAPERWING_STUDIO` (the site's URL, in
+place of `--studio`) and `PAPERWING_STUDIO_TOKEN` (the read token, sent as the Authorization header).

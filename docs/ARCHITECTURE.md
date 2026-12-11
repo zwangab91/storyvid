@@ -34,9 +34,10 @@ Mood music loops under the narration. The film is exported the way Paperwing's S
 | Storage | The bucket: `films/` (official) and `experiments/` (pipeline iterations); every save a version, each paid file uploaded as it lands, checkpoints for runs in progress, the Library's preview copies | `paperwing/gcs.py`, `paperwing/store.py`, `paperwing/previews.py` (docs/STORAGE.md) |
 | Site | https://paperwing-studio.vercel.app/, behind a sign-in: Paperwing's React screens (gallery, stages, Screening Room) over the bucket, a versions page per film, edits kept in a draft and saved as versions; its Generate, Auto Produce and render buttons go to Cloud Run | `paperwing/ui/`, `paperwing/webapp/`, `api/studio.py`, `middleware.ts`, `vercel.json` (docs/VERCEL.md) |
 
-**The films** are four pilots, each made by a fresh rebuild (the `*_r3` manifests: the Director re-run on the
-manuscript, then everything else made new): 精卫填海 Jingwei Fills the Sea and 夸父逐日 Kuafu Chases the Sun (Mandarin),
-Little Red Riding Hood and The Tortoise and the Hare (English). Stories must be free to use (CLAUDE.md).
+**The films** are 精卫填海 Jingwei Fills the Sea and 夸父逐日 Kuafu Chases the Sun (Mandarin), Little Red Riding Hood and
+The Tortoise and the Hare (English). The first three are Paperwing's pilots, each made by a fresh rebuild (the `*_r3`
+manifests: the Director re-run on the manuscript, then everything else made new); the Tortoise is a custom story.
+Stories must be free to use (CLAUDE.md).
 
 ---
 
@@ -1110,7 +1111,7 @@ sheet), and 夸父 beat 4 is tagged scenery-only although the narration has Kuaf
 ```text
 storyvid/
 ├── paperwing/          # the pipeline: Python port of Paperwing Studio (section 4)
-│   ├── runs/           # film manifests (pw_<film>_r3.json: the four pilots' fresh rebuilds)
+│   ├── runs/           # film manifests (pw_<film>_r3.json: three pilots' fresh rebuilds, one custom story)
 │   │   └── aistudio/kuafu/  # AI Studio's 夸父 as a Paperwing Studio archive (a manifest's "archive")
 │   ├── review.py       # the automatic review: the owner's evaluation dimensions, scored (opt-in; section 4)
 │   ├── job.py          # one film run on Cloud Run; cloudrun.py starts, lists and follows runs

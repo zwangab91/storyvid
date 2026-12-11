@@ -157,7 +157,9 @@ Kuafu's lessons but has not been run end to end yet; the proven fallback is one 
      stages="storyboard voices sheets keyframes music" review=off note="..." dry_run=false
    ```
    Then wait in the background (Monitor) with `bash $S/wait_version.sh experiments/<name>-long 0` (Path B:
-   `films/pw_<name> 0`).
+   `films/pw_<name> 0`). If the run stops on its budget or minutes, don't dispatch the build manifest again: a
+   `"film"` manifest with `"mode": "fresh-rebuild"` rebuilds from scratch on every run, storyboard included. Carry on
+   with the fix manifest (smart-complete), the same `stages` and `from=experiments/<name>-long`.
 2. **Pull it with media**: `python -m paperwing.store --studio $STUDIO pull <ref> /tmp/<name>/1`.
 3. **Read the storyboard**: `python3 -I $S/audit_storyboard.py /tmp/<name>/1 --full`. Check that it tells the whole
    manuscript in order, that the lines are complete sentences, that each beat has one action, and that the beat count
