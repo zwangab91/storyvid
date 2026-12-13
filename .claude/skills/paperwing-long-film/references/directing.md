@@ -101,9 +101,15 @@ as frame 0. Draw the pose *before* the action, then direct the action:
 one sun" [20]; "no trees grow and no flowers bloom, and the far mountain ridge stays still" [35]. Omni also fills a
 gap the keyframe marks: in 后羿 v12 it lit a tenth sun where a smoke curl showed the shot one had been (b32), and a
 fourth where the arrow aimed (b39). Draw a counted formation without gaps ("nine suns in three neat rows of three"),
-put a burst or a fall into the keyframe rather than asking for it, and say the count at each stage in the motion
-("three at the start, two after the first arrow, one at the end"). Count them yourself in the frames: the judges
-miscount.
+draw only whole things in the keyframe, and say the count at each stage in the motion ("three at the start, two after
+the first arrow, one at the end"). Don't draw a burst or a fall into the keyframe: in 后羿 v15 a burst drawn there
+re-formed into a whole sun (b39) or stayed lit the whole clip (b37), while a strike asked for as an action on a whole
+sun burst cleanly (b31, b34). End such a clip on something still moving (embers still falling at the last frame):
+when the action is spent early, Omni cuts back to its opening and the shot sun comes back whole (b31). The picture
+model miscounts a whole sky too (b37's keyframe drew eight suns for six): for the last few, show only the targets in
+a closer view. A line about a crow-sun falling, with the 金乌 sheet sent along, makes Omni hatch a big crow from the
+sun, usually standing on two legs: say the crow stays a flat silhouette inside its sun. Count them yourself in the
+frames: the judges miscount, and the film judge gave this film 4 on all eight with the count broken in three beats.
 
 **A group drawn as copies of one sheet** (identity, extra-character). Paperwing draws a group character from one
 sheet, so four elders come out as one elder four times. Name each member's distinct features in the visual: "four
