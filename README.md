@@ -29,6 +29,9 @@ manifest (paperwing/runs/*.json: the story, budget_usd, minutes)
   [docs/STORAGE.md](docs/STORAGE.md), runs in [docs/CLOUD_RUN.md](docs/CLOUD_RUN.md) and the site in
   [docs/VERCEL.md](docs/VERCEL.md).
 - **Working in the repo** (commands, rules, spending): [CLAUDE.md](CLAUDE.md).
+- **Proposed multi-model pipeline:** [design and execution modes](docs/MULTIMODEL_PIPELINE_DESIGN.md), covering
+  image, video, speech, and music routing, including the agent-assisted ChatGPT image handoff. Documentation only;
+  existing production defaults are unchanged.
 
 ```bash
 pip install -r requirements.txt                  # plus ffmpeg on PATH

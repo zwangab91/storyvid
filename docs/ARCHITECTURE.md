@@ -11,6 +11,11 @@ the same commit, so `git log -p docs/ARCHITECTURE.md` shows how the architecture
 repository also held an earlier procedural pipeline of rigged paper puppets, `storyvid/` and `hybrid/`; it is in the
 history from that date back.)
 
+Proposed extensions are documented separately in [Multi-model film pipeline design](MULTIMODEL_PIPELINE_DESIGN.md):
+provider-qualified image, video, speech, and music routes; an agent-assisted ChatGPT image handoff; local model
+workers; and a photorealistic film profile. That proposal is not implemented by this documentation change. The
+runtime behavior and production defaults described below remain the current system.
+
 ---
 
 ## 1. Overview
