@@ -355,7 +355,13 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
 - Storage and the site: `review.json` is a text record of the version (`store.RECORDS`), so a version's "what" says
   "automatic check", and the version's metadata carries `check` (the summary) and `scores` while every clip it judged
   is still the film's (`store.check_of`, `store.scores_of`; a retake makes them stale). The versions page shows them as
-  "Automatic check: ..." with a chip per dimension (green 4-5, grey 3, red 1-2), apart from the verdict. Verdicts
+  "Automatic check: ..." with a chip per dimension (green 4-5, grey 3, red 1-2), apart from the verdict. The film
+  judge's own eight 1-5 scores (identity, coherence, style, engaging, aesthetics, music, narration, match: the
+  long-film bar is 4 or more on all eight) travel as `judge` ("identity=4,coherence=3,...", `store.judge_of`, stale
+  as `check` is); the site reads it from the version's record when an older version's metadata lacks it
+  (`paperwing_ui._fill_judge`, cached per version), shows it as "film judge N/40" with a cell per dimension, and
+  draws each experiment's rounds as a strip, "Film judge by round", oldest first (a round is a version with its own
+  automatic check). Verdicts
   record who gave them (`verdictBy`): the workflow's `mark` task writes "<account> via GitHub Actions", or "Claude,
   dispatched by <account> via GitHub Actions" with `marked_by=claude`, which a Claude session uses for every verdict
   it records; the page shows "Passed · Claude".

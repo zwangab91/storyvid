@@ -75,6 +75,7 @@ interface VersionRow {
   note?: string;
   check?: string; // the automatic review's summary (paperwing/review.py), when the version has one for its clips
   scores?: string; // its 1-5 score per evaluation dimension: "identity=4,correctness=2,..."
+  judge?: string; // the film judge's eight 1-5 scores, "identity=4,coherence=3,..."; the long-film bar is 4 on all eight
   restoredFrom?: string | number; // its content started from this older version (Continue from)
   basedOn?: string | number; // its changes were made on this version, though a newer one had been saved
   parent?: string; // where it came from: films/<id>@N (the one before) or experiments/<id>@N (a promotion)
@@ -408,6 +409,92 @@ function CheckLine({ text, scores }: { text?: string; scores?: string }) {
           })}
         </div>
       )}
+    </div>
+  );
+}
+
+/** The film judge's eight scores (`judge`): the long-film bar is 4 or more on every one of them (32 of 40). */
+const JUDGE_DIMS = ['identity', 'coherence', 'style', 'engaging', 'aesthetics', 'music', 'narration', 'match'];
+
+function judgeOf(judge?: string): { dims: [string, number][]; total: number } | null {
+  const m = new Map((judge || '').split(',').map((x) => x.split('=') as [string, string]));
+  const dims = JUDGE_DIMS.map((k) => [k, Number(m.get(k))] as [string, number]);
+  if (dims.some(([, n]) => !(n >= 1 && n <= 5))) return null;
+  return { dims, total: dims.reduce((s, [, n]) => s + n, 0) };
+}
+
+function cellCls(n: number): string {
+  return n >= 4 ? 'bg-[#2B7A4B]' : n <= 2 ? 'bg-[#D63A2A]' : 'bg-[#C9C4B8]';
+}
+
+/** One row's film-judge scores as chips: on a version's own row, under its automatic check. */
+function JudgeLine({ judge }: { judge?: string }) {
+  const j = judgeOf(judge);
+  if (!j) return null;
+  const meets = j.dims.every(([, n]) => n >= 4);
+  return (
+    <div className="flex flex-wrap items-center gap-1 pl-5" title="The film judge's scores, 1 (poor) to 5 (excellent); the bar is 4 on all eight">
+      <span className={`font-mono text-[10px] font-medium ${meets ? 'text-[#2B7A4B]' : 'text-[#57534E]'}`}>
+        film judge {j.total}/40{meets ? ' · meets the bar' : ''}
+      </span>
+      {j.dims.map(([k, n]) => (
+        <span key={k} className="inline-flex items-center gap-0.5 font-mono text-[10px] text-[#57534E] tabular-nums">
+          <span className={`inline-block h-2 w-2 rounded-sm ${cellCls(n)}`} />
+          {k} {n}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** An experiment's rounds, oldest first: each version a run reviewed (its film-judge scores), so the progression of
+ * the scores shows on its row without unfolding it. A version only marked or with clips put back has no new review. */
+function Rounds({ rows, onPick }: { rows: VersionRow[]; onPick: () => void }) {
+  let prev = '';
+  const rounds = [...rows]
+    .reverse()
+    .map((r) => ({ r, j: judgeOf(r.judge) }))
+    .filter(({ r, j }) => {
+      if (!j) return false;
+      // a version a run reviewed is a round; one that carries the review before it (a verdict marked) is not
+      if (!/automatic check/i.test(r.what || '') && r.judge === prev) return false;
+      prev = r.judge || '';
+      return true;
+    });
+  if (rounds.length === 0) return null;
+  return (
+    <div className="space-y-1 pl-5">
+      <p className="text-[11px] text-[#57534E]">
+        <span className="font-medium">Film judge by round</span> · the bar is 4 on all eight (32 of 40)
+      </p>
+      <div className="flex flex-wrap gap-1">
+        {rounds.map(({ r, j }) => {
+          const meets = j!.dims.every(([, n]) => n >= 4);
+          return (
+            <button
+              key={r.version}
+              type="button"
+              onClick={onPick}
+              title={`Version ${r.version}: ${j!.dims.map(([k, n]) => `${k} ${n}`).join(', ')} = ${j!.total}/40${
+                r.note ? ` · ${r.note}` : ''
+              }`}
+              className={`flex cursor-pointer flex-col items-center gap-0.5 rounded border px-1.5 py-1 hover:bg-[#F2F0EB] ${
+                meets ? 'border-[#2B7A4B]/40 bg-[#2B7A4B]/5' : 'border-[#E4E1DA] bg-white'
+              }`}
+            >
+              <span className="font-mono text-[10px] text-[#57534E]">v{r.version}</span>
+              <span className="flex gap-px">
+                {j!.dims.map(([k, n]) => (
+                  <span key={k} className={`inline-block h-2.5 w-1.5 rounded-[1px] ${cellCls(n)}`} />
+                ))}
+              </span>
+              <span className={`font-mono text-[11px] font-semibold tabular-nums ${meets ? 'text-[#2B7A4B]' : 'text-[#18181B]'}`}>
+                {j!.total}
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -890,6 +977,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                           </p>
                         )}
                         <CheckLine text={r.check} scores={r.scores} />
+                        <JudgeLine judge={r.judge} />
                         <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
                           {r.beats ?? 0} scenes · {r.clips ?? 0}/{r.beats ?? 0} clips · {money(r.usd)} spent so far
                           {r.link && (
@@ -960,6 +1048,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                           </p>
                         )}
                         <CheckLine text={r.check} scores={r.scores} />
+                        <JudgeLine judge={r.judge} />
                         <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
                           {r.clips ?? 0}/{r.beats ?? 0} clips · {money(r.usd)} spent so far
                           {r.link && (
@@ -1043,6 +1132,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                           )
                         )}
                         {!open && <CheckLine text={e.check} scores={e.scores} />}
+                        {e.history && e.history.length > 0 && <Rounds rows={e.history} onPick={() => !open && fold(e.film)} />}
                         <div className="flex flex-wrap items-center gap-1.5">
                           {fromChip(e.from)}
                           {(e.promotedAs || []).map((x) => (

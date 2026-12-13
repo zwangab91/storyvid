@@ -172,6 +172,23 @@ def scores_of(rec: dict) -> str:
     return str(review.get("scores") or "")[:META_TEXT] if review else ""
 
 
+JUDGE_DIMS = ("identity", "coherence", "style", "engaging", "aesthetics", "music", "narration", "match")
+
+
+def judge_of(rec: dict) -> str:
+    """The film judge's eight 1-5 scores (paperwing/review.py, film.judge), compact: "identity=4,coherence=3,..."; the
+    long-film bar is 4 or more on all eight. "" as check_of: no review, or one about clips the version no longer holds."""
+    review = _review_of(rec)
+    sc = (((review or {}).get("film") or {}).get("judge") or {}).get("scores") or {}
+    out = []
+    for k in JUDGE_DIMS:
+        v = sc.get(k)
+        v = v.get("score") if isinstance(v, dict) else v
+        if isinstance(v, (int, float)) and 1 <= v <= 5:
+            out.append(f"{k}={int(v)}")
+    return ",".join(out) if len(out) == len(JUDGE_DIMS) else ""
+
+
 def ref_text(area: str, film: str, version: int | None = None) -> str:
     return f"{area}/{film}" + (f"@{version}" if version else "")
 
@@ -891,7 +908,7 @@ class Store:
                 "parent": ref_text(p["area"], p["film"], p["version"]) if p else "",
                 "commit": (rec.get("commit") or "")[:12], "link": rec.get("link") or "",
                 "verdict": rec.get("verdict") or "", "verdictBy": (rec.get("verdictBy") or "")[:80],
-                "note": (rec.get("note") or "")[:META_TEXT], "check": check_of(rec), "scores": scores_of(rec),
+                "note": (rec.get("note") or "")[:META_TEXT], "check": check_of(rec), "scores": scores_of(rec), "judge": judge_of(rec),
                 "restoredFrom": rec.get("restoredFrom") or "", "basedOn": rec.get("basedOn") or "",
                 "label": (rec.get("label") or "")[:META_TEXT],
                 "session": (rec.get("session") or "")[:40]}

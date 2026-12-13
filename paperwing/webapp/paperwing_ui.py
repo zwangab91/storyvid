@@ -307,7 +307,28 @@ class PaperwingUI:
 
     # ------------------------------------------------------------------ versions
     EXP_ROW = ("version", "saved", "by", "what", "usd", "beats", "clips", "verdict", "verdictBy", "note", "check",
-               "scores", "label", "link")
+               "scores", "judge", "label", "link")
+    _JUDGE: dict = {}  # (area, film, version) -> the film judge's eight scores: a saved version never changes
+
+    def _fill_judge(self, rows: list[tuple[str, str, dict]]) -> None:
+        """Versions saved before their summary carried the film judge's eight scores (`judge`): read them from the
+        version's own review, for each version that shows a review (its `scores`); remembered, as versions never
+        change."""
+        st = self.app.st
+        todo = [(a, n, x) for a, n, x in rows if "judge" not in x and x.get("scores") and x.get("version")]
+
+        def one(item):
+            a, n, x = item
+            k = (a, n, int(x["version"]))
+            if k not in self._JUDGE:
+                try:
+                    self._JUDGE[k] = S.judge_of(st.record(a, n, k[2]) or {})
+                except (StoreError, ValueError, TypeError):
+                    return
+            if self._JUDGE[k]:
+                x["judge"] = self._JUDGE[k]
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            list(ex.map(one, todo))
 
     def versions(self, key: str) -> dict:
         """The story's versions, newest first, and its experiments as branches: each with the version it started
@@ -360,6 +381,8 @@ class PaperwingUI:
                 return st.already_promoted(name, f.film, history=hist)  # a verdict or note recorded since
             with ThreadPoolExecutor(max_workers=8) as ex:
                 dones = dict(zip(mine, ex.map(done, mine)))
+            self._fill_judge([("experiments", n, x) for n in mine for x in hists[n]] +
+                             [(f.area, f.film, x) for x in hist])
             for name in mine:
                 h = hists[name]
                 if h:
@@ -369,7 +392,7 @@ class PaperwingUI:
                                  "promotedAs": promoted.get(name, []), "promoted": dones.get(name), **{
                                      k: last.get(k) for k in ("version", "saved", "by", "what", "usd", "beats",
                                                               "clips", "verdict", "verdictBy", "note", "check",
-                                                              "scores")},
+                                                              "scores", "judge")},
                                  # every version of it, newest first: the page draws each as a row on its line
                                  "history": [{k: x.get(k) for k in self.EXP_ROW if x.get(k) is not None}
                                              for x in reversed(h)]})

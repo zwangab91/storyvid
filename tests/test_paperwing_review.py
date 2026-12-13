@@ -718,3 +718,22 @@ def test_a_judge_call_that_failed_is_asked_again_not_kept_as_its_answer(tmp_path
         json.dump(saved, f, ensure_ascii=False)
     kept = R.reusable(p, folder)
     assert kept["narration"] is None and kept["story"] is None and kept["film"] is None
+
+
+def test_a_versions_film_judge_scores_are_kept_for_its_rounds_and_left_out_once_its_clips_change():
+    """The versions page draws each round's eight film-judge scores (the long-film bar: 4 on all eight)."""
+    p = {"scenes": [{"index": 1, "videoClipUrl": "media/clip-1.mp4"}]}
+    sc = {k: {"score": 4, "why": "ok"} for k in S.JUDGE_DIMS}
+    sc["coherence"] = {"score": 3, "why": "the bow vanishes"}
+    review = {"summary": "1/1 clips ok", "scores": "identity=4", "beats": [{"index": 1, "clip": "media/clip-1.mp4"}],
+              "film": {"judge": {"scores": sc}}}
+    rec = {"records": {"review.json": json.dumps(review), "project.json": json.dumps(p)}}
+    want = "identity=4,coherence=3,style=4,engaging=4,aesthetics=4,music=4,narration=4,match=4"
+    assert S.judge_of(rec) == want and S.Store.summary(rec)["judge"] == want
+    del sc["match"]  # a judge that did not score all eight says nothing
+    rec["records"]["review.json"] = json.dumps(review)
+    assert S.judge_of(rec) == "" and "judge" not in S.Store.summary(rec)
+    sc["match"] = {"score": 4}
+    p["scenes"][0]["videoClipUrl"] = "media/clip-1-retake.mp4"  # a retake since: the review is about other clips
+    rec["records"].update({"review.json": json.dumps(review), "project.json": json.dumps(p)})
+    assert S.judge_of(rec) == ""
