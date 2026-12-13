@@ -1,0 +1,140 @@
+{
+  "kind": "paperwing",
+  "film": true,
+  "story": "thumbelina_long_en.txt",
+  "image_model": "gemini-nano-banana-3",
+  "lines": {
+    "6": [
+      "The woman called her Thumbelina. Her cradle was a walnut shell, soft with violet petals and a rose-petal quilt.",
+      "女人叫她“拇指姑娘”。她的摇篮是一只胡桃壳，铺着紫罗兰花瓣，盖着玫瑰花瓣被子。"
+    ],
+    "9": [
+      "\"What a wife for my son!\" she croaked, and carried off the walnut shell with Thumbelina asleep inside.",
+      "“给我儿子做媳妇，多好啊！”她呱呱地说着，抱起胡桃壳就走，拇指姑娘还在里面睡着。"
+    ],
+    "11": [
+      "She set Thumbelina on the biggest lily pad, far out in the stream, an island to someone so small.",
+      "她把拇指姑娘放在小河里最大的一片睡莲叶上。对这么小的人儿来说，那就是一座小岛。"
+    ],
+    "15": [
+      "As the leaf drifted on, a big brown beetle swooped down and carried her up into the air.",
+      "叶子漂呀漂，一只大金龟子飞了下来，把她带到了半空中。"
+    ],
+    "21": [
+      "Then came the long, cold winter. The birds flew away, and every snowflake was as big as her head.",
+      "接着，又长又冷的冬天来了。鸟儿们飞走了，每一片雪花都有她的脑袋那么大。"
+    ],
+    "30": [
+      "When the others turned away, Thumbelina kissed the swallow's closed eyes. \"Thank you for your songs last summer,\" she whispered.",
+      "等别人转过身去，拇指姑娘亲了亲燕子闭着的眼睛。“谢谢你夏天为我唱的歌。”她轻轻地说。"
+    ],
+    "31": [
+      "She wove him a blanket of hay and laid her head on his breast. Thump, thump. He was alive!",
+      "她用干草给他织了一条毯子，把头贴在他的胸口上。怦怦，怦怦。他还活着！"
+    ],
+    "35": [
+      "In spring she opened the hole in the roof, and the sun shone in. \"Come with me,\" said the swallow.",
+      "春天来了，她打开了地道顶上的那个洞，太阳照了进来。“跟我走吧。”燕子说。"
+    ],
+    "36": [
+      "Thumbelina looked back toward the field mouse's house. \"She has been kind to me. I can't.\"",
+      "拇指姑娘回头望了望田鼠的家：“她待我很好。我不能走。”"
+    ],
+    "41": [
+      "On the autumn wedding day, the mole would take her deep underground, where the sun never shines. \"Goodbye, bright sun!\"",
+      "秋天，婚礼的日子到了。鼹鼠要把她带到深深的地底下去，那里从来没有阳光。“再见了，明亮的太阳！”"
+    ],
+    "42": [
+      "She hugged a little red flower. \"If you see my swallow, give him my love.\" \"Tweet, tweet!\" There he was!",
+      "她抱住一朵小红花：“要是你看见我的燕子，替我问他好。”“啾啾，啾啾！”他来了！"
+    ],
+    "43": [
+      "\"Come with me. You saved my life.\" \"Yes,\" said Thumbelina, and she tied her sash to his strongest feather.",
+      "“跟我走吧，你救过我的命。”“好。”拇指姑娘说着，把腰带系在了他最结实的一根羽毛上。"
+    ],
+    "45": [
+      "In the warm countries, the swallow said, \"Choose a flower.\" She chose a great white flower, its petals open wide.",
+      "到了温暖的国度，燕子说：“挑一朵花吧。”她挑了一朵很大的白花，花瓣大大地张开着。"
+    ],
+    "46": [
+      "Inside it stood a little prince, no bigger than she was, and he asked her to be his wife.",
+      "花心里站着一位小王子，个子和她一样小。他问她愿不愿意做他的妻子。"
+    ],
+    "47": [
+      "And this time, Thumbelina said yes. Lords and ladies her own size gave her a pair of white wings.",
+      "这一次，拇指姑娘自己答应了。和她一样大的小先生、小小姐们，送给她一对白色的翅膀。"
+    ],
+    "48": [
+      "The swallow sang at their wedding, but his song was sad, for he loved her. In spring he flew home.",
+      "燕子在他们的婚礼上唱歌，可他的歌声是忧伤的，因为他那么爱她。春天，他飞回了家。"
+    ],
+    "49": [
+      "\"Tweet, tweet,\" he sings above a storyteller's window. She kept him warm in the dark, and he carried her into the sun.",
+      "“啾啾，啾啾，”他在一个讲故事的人的窗户上面唱着。她在黑暗里温暖了他，他把她带进了阳光里。"
+    ]
+  },
+  "motion": {
+    "1": "The woman gazes down at the golden barleycorn in her cupped palms and slowly lifts her hands toward her heart with a soft, hopeful sigh; the barleycorn stays in plain view in her cupped palms the whole time; sunlit dust drifts by the window and the camera stays still.",
+    "2": "The woman presses the golden barleycorn gently into the dark soil of the flowerpot with one fingertip, pats the earth smooth, then rests her hands on the table and smiles at the pot; the camera stays still.",
+    "3": "The tall green tulip sways gently in its flowerpot on the sunlit table and its closed red-and-yellow bud trembles a little; the petals stay tightly shut and the camera stays still.",
+    "9": "The Mother Toad hugs the walnut shell to her chest and hops out through the broken window into the night, away from us; sleeping Thumbelina stays inside the shell, and the shell stays in plain view in the toad's arms the whole time; there is only one walnut shell.",
+    "10": "Silver ripples lap along the mudbank as the Mother Toad leans toward her son, holding the walnut shell up to show him; the son blinks his heavy-lidded eyes and puffs his throat; Thumbelina stays asleep in the shell, which stays in plain view in the toad's arms; the camera stays still.",
+    "14": "The camera drifts along with the lily pad as it floats downstream; the reeds and the green bank glide slowly past behind it, while tiny Thumbelina kneels on the pad and looks back the way she came; she stays tiny beside the water-lily flowers.",
+    "19": "Dappled golden sunbeams shimmer through the leaves while tiny Thumbelina, sitting under the great burdock leaf, leans back on her hands and looks up at it, smiling; the camera stays still.",
+    "21": "Big white snowflakes, each as big as her head, drift slowly down around tiny Thumbelina as she pulls the torn brown leaf tighter round her shivering shoulders; the camera stays still.",
+    "22": "Tiny Thumbelina trudges through the snow toward us between the towering stubble stalks, clutching her dead-leaf shawl, growing a little larger as she comes closer, and stops to shiver; the camera stays still.",
+    "24": "Firelight flickers on the earthen walls as tiny Thumbelina holds her small hands out to the warm hearth and smiles, and the big Field Mouse smiles down at her; the camera stays still.",
+    "25": "The Mole stands still in the doorway, smooths his black velvet coat with one stubby paw and turns his blind face toward tiny Thumbelina; the Field Mouse bows; Thumbelina watches quietly; the camera stays still and everyone ends standing still.",
+    "27": "The camera tracks sideways along with the Mole, the Field Mouse and tiny Thumbelina as they walk through the dark tunnel; the earthen walls glide past behind them; the glowing piece of wood stays in plain view in the Mole's mouth and lights their way; at the end the Mole stops and lifts his snout toward the tunnel roof.",
+    "28": "Dust drifts down through the shaft of pale daylight onto the still swallow; tiny Thumbelina takes one small step toward his head and stops; the Mole and the Field Mouse stand still; the swallow does not move and the camera stays still.",
+    "29": "The Mole waves one stubby paw at the still swallow and turns his back, and the Field Mouse turns with him; tiny Thumbelina kneels slowly beside the swallow's head and stays there; the swallow does not move and the camera stays still.",
+    "32": "Tiny Thumbelina lowers the green mint leaf over the swallow's head and gently tucks its edges in; the mint leaf stays in plain view and there is only one; the swallow stays still under the hay and the camera stays still.",
+    "33": "The swallow slowly blinks his dark eyes open and lifts his head a little from the hay; tiny Thumbelina leans toward him smiling, and the small glowing piece of wood stays in plain view in her hands; the camera stays still.",
+    "34": "Tiny Thumbelina lifts the petal of water up to the swallow's beak and he drinks from it slowly; she keeps hold of the petal with both hands the whole time; the camera stays still.",
+    "36": "Tiny Thumbelina looks back over her shoulder toward the dark passage, then turns to the swallow and slowly shakes her head, her hand still resting on his wing; the camera stays still.",
+    "38": "The Field Mouse nods happily toward the bowing Mole while tiny Thumbelina holds up her small hands and shakes her head; the camera stays still.",
+    "39": "The big Field Mouse wags one stern paw down at tiny Thumbelina, who covers her eyes and weeps quietly; nothing else appears and the camera stays still.",
+    "41": "Tiny Thumbelina slowly waves goodbye to the bright sun with both lifted arms, then lets them sink to her sides; the little red flower stays beside her; the camera stays still and there is only one sun.",
+    "42": "Tiny Thumbelina hugs the red flower's stem and looks up as the swallow swoops down and hovers right above her, chirping; her face lights up with joy; the camera stays still.",
+    "43": "Tiny Thumbelina pulls her coral-red sash into a firm knot around the swallow's strong feather and keeps hold of it; the swallow spreads his wings, ready to fly, and stays standing on the ground; the camera stays still.",
+    "44": "The camera flies along with the swallow as the snowy mountain peaks glide past below from right to left; tiny Thumbelina peeks out from his warm neck feathers; the swallow keeps the same size and the camera keeps pace with him.",
+    "45": "The swallow glides down and lands on the grass beside the great white flower, folding his wings, while tiny Thumbelina waves to him from its open petal; the camera stays still.",
+    "47": "Thumbelina spreads her new white wings and flutters up a little above the flower's heart, hovering, while the Flower Prince and the flower lords and ladies cheer; the camera stays still.",
+    "48": "The swallow lifts his beak and sings, then spreads his wings wide and holds them open, ready to fly home; the couple stay among the flowers below; the camera stays still."
+  },
+  "visual": {
+    "3": "Full-bleed 16:9 painted tissue-paper collage in bright morning daylight inside the cottage: on the same wooden table by the sunlit window, the terracotta flowerpot of dark soil now holds one tall green tulip with a plump closed bud of scarlet-red and buttercup-yellow striped petals, clasped tightly shut; soft sunbeams fall across the table and the quiet room.",
+    "10": "Full-bleed 16:9 painted tissue-paper collage in moonlit-indigo night beside a dark rippling stream edged with tall cut-paper reeds: the huge wet warty olive-green Mother Toad sits on the muddy bank hugging the small walnut shell to her chest, with tiny Thumbelina in her blush-pink petal tunic asleep inside it under a rose petal; beside her squats her smaller slimy pale-olive Toad's Son, his wide mouth open, still many times bigger than the walnut shell.",
+    "11": "Full-bleed 16:9 painted tissue-paper collage in moonlit-indigo night on a dark rippling stream: one broad round green lily pad floats far out from the reeds, and in its very middle lies tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash, curled up asleep; she is very small, and the lily pad around her is more than eight times as wide as she is long.",
+    "12": "Full-bleed 16:9 painted tissue-paper collage in pale dawn daylight on the stream among tall reeds: on the left, half in the water, the huge warty olive-green Mother Toad bows low beside her slimy pale-olive Toad's Son, his wide mouth open; on the right, on a broad green lily pad, sits tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash, her face in her hands, so small that the Mother Toad's head alone is bigger than her whole body.",
+    "13": "Full-bleed 16:9 painted tissue-paper collage, split-level, in bright daylight: above the water line, tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash sits crying in the middle of the broad green lily pad, which is many times wider than she is; below, in the clear turquoise water, three silver fish, each one longer than she is tall and each a little different (one slim, one round, one with a striped tail), swim toward the lily pad's single green stem.",
+    "14": "Full-bleed 16:9 painted tissue-paper collage in sunny daylight on a sparkling blue-and-teal stream: the broad green lily pad drifts downstream on the current, and tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash kneels near its middle, looking back the way she came; she is smaller than the yellow water-lily flower floating beside the pad, and the reeds on the banks rise many times higher than she is.",
+    "15": "Full-bleed 16:9 painted tissue-paper collage in bright daylight over the stream: tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash kneels on the broad green lily pad, looking up in surprise, smaller than the yellow water-lily flower beside her; just above her hovers a big glossy chestnut-brown and amber-tan beetle with fanned feelers, larger than she is, his amber wings spread and his front legs reaching down toward her.",
+    "17": "Full-bleed 16:9 painted tissue-paper collage in a dappled green tree: on a leafy branch tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands beside the big glossy chestnut-brown beetle who carried her there, who is larger than she is; around them three other beetles, each about her size and each clearly different (a bronze one with a stubby snout, a dark green one with long feelers, a reddish one with black stripes), lean in and point their feelers at her with sniffy, turned-up faces.",
+    "20": "Full-bleed 16:9 painted tissue-paper collage in warm summer daylight in the woods, seen from low on the ground: tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash sits on a clover leaf under the big green burdock leaf, smiling up; on a low mossy branch just above her perch three songbirds, a robin, a yellow finch and a blue tit, each bird many times bigger than she is, singing with open beaks.",
+    "21": "Full-bleed 16:9 painted tissue-paper collage in pale grey winter daylight in the bare woods, seen from the side: the burdock leaf hangs withered and brown, and under it tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash, a torn brown dead leaf wrapped round her shoulders, stands hugging herself and shivering; big white paper snowflakes, each one as big as her head, fall slowly around her, and one has just landed on the ground beside her feet.",
+    "23": "Full-bleed 16:9 painted tissue-paper collage in snowy winter daylight among towering golden stubble stalks: in the frozen earth under the roots a round wooden door stands open onto warm golden light, and in the doorway stands the plump grey-brown Field Mouse in her ochre woven apron, three times taller than Thumbelina, bending down toward her; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash, a torn dead-leaf shawl round her shoulders, stands shivering in the snow before the door, reaching only up to the mouse's knee.",
+    "24": "Full-bleed 16:9 painted tissue-paper collage in cozy warm firelight inside the Field Mouse's underground parlor, its walls lined with sacks of grain: tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash sits on a thimble by the glowing hearth, holding her small hands out to the warmth; beside her the plump grey-brown Field Mouse in her ochre woven apron, three times taller than Thumbelina, smiles down at her, and each grain of barley spilling from the open sack is as big as Thumbelina's hand.",
+    "25": "Full-bleed 16:9 painted tissue-paper collage in warm lamplight in the Field Mouse's parlor: in the open doorway stands the stout blind Mole in his fine black velvet coat, pink snout lifted and eyes shut, four times taller than Thumbelina; the plump grey-brown Field Mouse in her ochre woven apron, three times Thumbelina's height, bows to him; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands by the hearth, no taller than the Mole's knee, watching quietly.",
+    "26": "Full-bleed 16:9 painted tissue-paper collage in warm hearth glow in the Field Mouse's parlor: tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands on an upturned wooden spool beside the hearth, hands clasped, about to sing; the stout blind Mole in his fine black velvet coat, four times her height, sits in a big armchair turned toward her with his pink snout tilted to listen, and the plump grey-brown Field Mouse in her ochre woven apron, three times her height, beams beside him.",
+    "27": "Full-bleed 16:9 painted tissue-paper collage in deep indigo shadow inside a long earthen tunnel, seen from the side: the stout blind Mole in his fine black velvet coat walks ahead with a small glowing greenish-gold piece of wood held in his mouth, its light falling on the tunnel walls; behind him comes the plump grey-brown Field Mouse in her ochre woven apron, and last comes tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash, who reaches only up to the Field Mouse's knee.",
+    "28": "Full-bleed 16:9 painted tissue-paper collage in indigo tunnel shadow pierced by a shaft of pale winter daylight from a small hole in the earthen roof: in the light on the floor lies the sleek midnight-blue swallow with a russet-red throat, cream-white breast and forked tail, still and cold on his side, about three times as long as Thumbelina is tall; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands near his head, hands to her mouth; the black-velvet Mole and the aproned Field Mouse, both far taller than she is, stand a little way off.",
+    "29": "Full-bleed 16:9 painted tissue-paper collage in dim indigo tunnel shadow under the small hole in the roof: the midnight-blue swallow with his russet-red throat and cream-white breast lies still on his side, about three times as long as Thumbelina is tall; the black-velvet Mole, four times her height, turns away with a careless wave of his paw, the aproned Field Mouse at his side; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands by the swallow's head, looking down at him.",
+    "34": "Full-bleed 16:9 painted tissue-paper collage in a gentle warm glow in the same earthen tunnel under the small hole in the roof: the sleek midnight-blue swallow with a russet-red throat, cream-white breast, pointed wings and a deeply forked tail sits up on his bed of hay with the green mint leaf beside him, about three times as tall as Thumbelina; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands in front of him, holding up a flower petal full of water toward his beak with both hands.",
+    "35": "Full-bleed 16:9 painted tissue-paper collage in the earthen tunnel as bright spring sunlight pours down through the opened hole in the roof: the sleek midnight-blue swallow with a russet-red throat, cream-white breast, pointed wings and a deeply forked tail stands in the sunbeam with his wings folded, about three times as tall as Thumbelina; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands beside him, shading her eyes with one hand and looking up at the light.",
+    "36": "Full-bleed 16:9 painted tissue-paper collage in the earthen tunnel, spring sunlight falling through the open hole in the roof: the sleek midnight-blue swallow with a russet-red throat, cream-white breast, pointed wings and a deeply forked tail stands in the light, wings half open, about three times as tall as Thumbelina; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands by his feet, one hand on his wing feathers, looking back over her shoulder toward the dark passage to the Field Mouse's house.",
+    "38": "Full-bleed 16:9 painted tissue-paper collage in warm lamplight in the Field Mouse's parlor: the stout blind Mole in his fine black velvet coat, four times as tall as Thumbelina, bows stiffly to her; the plump grey-brown Field Mouse in her ochre woven apron, three times Thumbelina's height, clasps her paws in delight; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash, no taller than the Mole's knee, steps back in alarm with her hands raised.",
+    "39": "Full-bleed 16:9 painted tissue-paper collage in tense warm lamplight in the Field Mouse's parlor: the plump grey-brown Field Mouse in her ochre woven apron, three times as tall as Thumbelina, bends down over her with a stern frown and one paw raised; tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands below her, tears on her cheeks, looking up.",
+    "40": "Full-bleed 16:9 painted tissue-paper collage at sunset among towering golden stubble stalks, each stalk many times taller than Thumbelina: at the Field Mouse's round wooden door in the earth bank, a door three times her height, tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands on the threshold, shading her eyes with one hand and looking up at the streaked orange-and-rose sky.",
+    "41": "Full-bleed 16:9 painted tissue-paper collage in clear autumn morning light outside the Field Mouse's round door in the earth bank among towering golden stubble: tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands in the open with both arms lifted toward the bright golden sun in the sky; beside her grows a small wild red flower whose open bloom is as wide as she is tall.",
+    "42": "Full-bleed 16:9 painted tissue-paper collage in crisp blue autumn daylight among golden stubble: tiny thumb-sized Thumbelina with wavy golden-brown hair, in her scalloped blush-pink petal tunic and coral-red sash stands hugging the green stem of a small wild red flower whose open bloom above her head is as wide as she is tall, her face turned up; high above her the sleek midnight-blue swallow with a russet-red throat, cream-white breast, pointed wings and a deeply forked tail glides down toward her, wings spread wide, many times her size.",
+    "47": "Full-bleed 16:9 painted tissue-paper collage among sunlit white and pale-pink blossoms: in the heart of the great white flower stands Thumbelina, now wearing a small gold crown and translucent ivory-white wings with her blush-pink petal tunic and coral-red sash, beside the pearly glass-white Flower Prince; stepping out of the nearby flowers come four flower lords and ladies exactly her own size, each clearly different (a red-haired lady in poppy red, a dark-haired lord in leaf green, a lady with black braids in yellow, a fair lord in sky blue)."
+  },
+  "budget_usd": 48,
+  "minutes": 90,
+  "export": true,
+  "review": true,
+  "parallel": 4,
+  "peak_limit": -2,
+  "seam_pause": true
+}
