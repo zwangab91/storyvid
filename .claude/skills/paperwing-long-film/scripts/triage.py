@@ -78,7 +78,10 @@ def report(d):
             print(f"  voice b{r['beat']} {r['term']}: heard {r['heard']}, expected {r['expected']}")
     beats = rv.get("beats") or []
     bad = [b for b in beats if b.get("verdict") == "retake"]
-    print(f"\nCLIPS: {len(beats) - len(bad)} ok, {len(bad)} retake")
+    blind = [b for b in beats if b not in bad and unjudged(b)]
+    print(f"\nCLIPS: {len(beats) - len(bad) - len(blind)} ok, {len(bad)} retake"
+          + (f", {len(blind)} not judged (the judge's call failed: look at their frames): "
+             + " ".join(str(b["index"]) for b in blind) if blind else ""))
     for b in bad:
         i = int(b["index"])
         ms = majors(b)
@@ -95,11 +98,18 @@ def report(d):
     return rv
 
 
+def unjudged(b):
+    """A clip the paid judge was asked about but did not answer (a refused call, e.g. a 429 spending cap): its
+    verdict rests on the free checks alone, so "ok" means only that those found nothing."""
+    j = b.get("judge")
+    return isinstance(j, dict) and "error" in j
+
+
 def compare(old_dir, new_dir):
     old, _ = load(old_dir)
     new, _ = load(new_dir)
     ob = {int(b["index"]): b for b in old.get("beats") or []}
-    better, worse, same = [], [], []
+    better, worse, same, blind = [], [], [], []
     for b in new.get("beats") or []:
         i = int(b["index"])
         o = ob.get(i)
@@ -107,9 +117,13 @@ def compare(old_dir, new_dir):
             continue
         a, z = len(majors(o)), len(majors(b))
         row = f"b{i}: {o.get('verdict')}({a} major) -> {b.get('verdict')}({z} major)"
+        if unjudged(o) or unjudged(b):  # a failed judge call found nothing: no basis for better or worse
+            blind.append((i, row + f" (judge failed on the {'old' if unjudged(o) else 'new'} take)"))
+            continue
         (better if z < a else worse if z > a or (o.get("verdict") == "ok" and b.get("verdict") == "retake") else same).append((i, row))
     print(f"\n== new takes in {new_dir} against {old_dir}")
-    for name, rows in (("better", better), ("worse: put the old take back (task=take)", worse), ("no better", same)):
+    for name, rows in (("better", better), ("worse: put the old take back (task=take)", worse), ("no better", same),
+                       ("not comparable: compare their frames", blind)):
         print(f"{name}: {len(rows)}")
         for _, r in rows:
             print("   ", r)
