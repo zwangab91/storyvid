@@ -168,6 +168,13 @@ Write it as one sentence in the storyboard's own style, in this order (Kuafu's [
 
 Under ~90 words. Check it against its neighbours' keyframes: the same prop in the same hand, the light continuing.
 
+Keep what the line names out of the bottom third. The film's caption scrim darkens the lowest 220 px of 720 and the
+two caption lines sit at about y 595–690, so a prop drawn "at the front of the table" or across a lap is hidden in
+the film the judge watches, though the clip shows it plainly (Jack round 10: three golden eggs at y 590–640 read as
+"only one egg", match 3; the Nightingale round 11: the banner on the bed read as "gone"). Place it "in the middle of
+the picture, well clear of its lowest third". Before you redraw a beat the film judge says lacks something, look at
+the clip itself: if the thing is there, only its place in the frame needs to change.
+
 Redrawing two neighbouring beats in one run: the later keyframe is drawn with the earlier one attached as a
 reference, so it can come out a near copy of the new picture before it (牛郎织女 round 6: 43 copied the redrawn 42,
 lost the ball of thread its line names, and its clip opened zoomed in, likeness 0.58). Give the second one a clearly
