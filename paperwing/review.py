@@ -716,6 +716,11 @@ def story_key(project: dict) -> str:
     return _key(story_request(project)[0]["text"])
 
 
+def _answered(judgment) -> bool:
+    """A judge's saved result that is an answer, not a failed call's {"error": ...}."""
+    return isinstance(judgment, dict) and bool(judgment) and "error" not in judgment
+
+
 def reusable(project: dict, folder: str) -> dict:
     """What the folder's last review judged and still holds, so a review again pays only for what changed: a beat's
     clip judgment while the clip is the same (by content) and was asked this CLIP_JUDGE's questions, the narration's
@@ -737,12 +742,13 @@ def reusable(project: dict, folder: str) -> dict:
         # by content; a review from before clipSha (the first two, Dec 8 2026) by the clip's file name, as current() did
         if (b["clipSha"] == clip_sha(folder, s)) if b.get("clipSha") else (b.get("clip") == s.get("videoClipUrl")):
             keep["beats"][b["index"]] = b
-    if prev.get("narration") and prev.get("narrationKey") == narration_key(project, folder):
+    # a judge that failed (a refused call: {"error": ...}) is asked again, never kept as its answer
+    if _answered(prev.get("narration")) and prev.get("narrationKey") == narration_key(project, folder):
         keep["narration"] = prev["narration"]
-    if prev.get("story") and prev.get("storyKey") == story_key(project):
+    if _answered(prev.get("story")) and prev.get("storyKey") == story_key(project):
         keep["story"] = prev["story"]
     film, path = prev.get("film") or {}, master_film(project, folder)
-    if film.get("judge") and film.get("sha") and path and film["sha"] == _sha(path):
+    if _answered(film.get("judge")) and film.get("sha") and path and film["sha"] == _sha(path):
         keep["film"] = film["judge"]
     return keep
 

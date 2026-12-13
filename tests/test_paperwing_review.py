@@ -700,3 +700,21 @@ def test_judge_tests_run_from_a_film_manifest_and_change_nothing_else(tmp_path, 
     monkeypatch.setenv("PAPERWING_RETAKE", "2")
     with pytest.raises(M.ManifestError, match="as it is"):
         M.run(str(path), this, dry_run=True, log=quiet)
+
+
+def test_a_judge_call_that_failed_is_asked_again_not_kept_as_its_answer(tmp_path, fake):
+    folder = film(tmp_path, {1: shot(72), 2: shot(72)}, narration_sec=1.0)
+    p = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))
+    R.review(folder, client(fake), log=quiet)
+    saved = json.load(open(os.path.join(folder, "review.json"), encoding="utf-8"))
+    kept = R.reusable(p, folder)
+    answered = {k for k in ("narration", "story", "film") if kept[k]}
+    assert answered  # nothing changed: what was judged is kept
+    # the same review, but each of those judges' calls was refused (a 429 spending cap): none of them is kept
+    for k in ("narration", "story"):
+        saved[k] = {"error": "429 RESOURCE_EXHAUSTED: spending cap"}
+    saved["film"]["judge"] = {"error": "429 RESOURCE_EXHAUSTED: spending cap"}
+    with open(os.path.join(folder, "review.json"), "w", encoding="utf-8") as f:
+        json.dump(saved, f, ensure_ascii=False)
+    kept = R.reusable(p, folder)
+    assert kept["narration"] is None and kept["story"] is None and kept["film"] is None

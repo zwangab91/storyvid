@@ -346,7 +346,8 @@ scores the owner's evaluation dimensions (Dec 2026) and two of ours, 1-5 each (`
 - A review again pays only for what changed (`reusable`): it keeps, from the folder's last review by the same
   `REVIEW_MODEL`, a beat's clip judgment while the clip has the same content (`clipSha`; a retake keeps the clip's file
   name), the narration's while every take, line and checked word does (`narrationKey`), the story's while its text
-  does (`storyKey`), and the film's while the rendered film does (`film.sha`); `reused` lists what was kept, and
+  does (`storyKey`), and the film's while the rendered film does (`film.sha`). A judge whose call failed (saved as
+  `{"error": ...}`, e.g. a 429 spending-cap refusal) is asked again, never kept as its answer. `reused` lists what was kept, and
   `estimate_usd(project, folder=...)` leaves it out. The two reviews made before these keys (Dec 8, 2026) are matched
   by clip file name. Whether a saved review is still about a version's clips (`current`, `store.check_of`) is decided
   by the same content hashes against the version's files.
