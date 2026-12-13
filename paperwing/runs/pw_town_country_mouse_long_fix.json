@@ -1,0 +1,106 @@
+{
+  "kind": "paperwing",
+  "film": true,
+  "story": "town_country_mouse_long_en.txt",
+  "image_model": "gemini-nano-banana-3",
+  "lines": {
+    "7": [
+      "It was not much. But it was hers, and it was quiet: only the wind, and a cricket singing.",
+      "东西不多。可都是她自己的，日子也过得安安静静。四下里只听得见风声，还有一只蟋蟀在唱歌。"
+    ],
+    "16": [
+      "Through the stubble and under the hedges they ran, while the moon rose.",
+      "他们跑过麦茬地，钻过树篱，月亮慢慢升了起来。"
+    ],
+    "21": [
+      "There lay what was left of a great feast: cakes and jellies, cheese and honey, figs and raisins.",
+      "桌上摆着一场盛宴吃剩的东西：蛋糕和果冻，奶酪和蜂蜜，无花果和葡萄干。"
+    ],
+    "33": [
+      "\"Only the dogs,\" said the Town Mouse. \"Only?\" she said, paws over her ears. \"I don't like that music with my supper.\"",
+      "“只不过是几条狗，”城里老鼠说。“只不过？”她捂着耳朵说，“吃晚饭的时候，我可不爱听这种音乐。”"
+    ],
+    "36": [
+      "The Town Mouse, who was not afraid of any cat, was down his hole before she could squeak. Only his tail tip showed.",
+      "不怕什么猫的城里老鼠，没等她吱一声，就钻回了洞里，只露出一点尾巴尖。"
+    ],
+    "42": [
+      "Then the cat gave a wide yawn, stretched, and padded quietly away.",
+      "后来，猫大大地打了个哈欠，伸了个懒腰，悄悄地走开了。"
+    ],
+    "45": [
+      "Through the stubble she ran, as the sky turned grey. She had gone to a feast, and she came home hungry.",
+      "她跑过麦茬地，天色渐渐发白。她去赴了一场盛宴，却饿着肚子回了家。"
+    ],
+    "47": [
+      "Inside, her bed of thistledown and wool was warm, and her peas were just where she had left them.",
+      "屋里，用蓟绒和羊毛铺的小床暖暖和和，她的豌豆还在原来的地方。"
+    ],
+    "48": [
+      "Far away in town, the Town Mouse was back at the cake, eating fast, and glancing at the door.",
+      "远远的城里，城里老鼠又吃起了蛋糕，吃得飞快，眼睛还是老往门口瞟。"
+    ],
+    "49": [
+      "Outside, something rustled. The Country Mouse lifted her head. \"Only the wind,\" she said, and she smiled.",
+      "门外，有什么东西沙沙响。乡下老鼠抬起头。“只不过是风，”她说着，笑了。"
+    ],
+    "50": [
+      "She ate her breakfast slowly, one pea at a time. \"Better dry peas in peace,\" she said, \"than cake in fear.\"",
+      "她慢慢地吃着早饭，豌豆一粒一粒地吃。“安安心心吃干豆子，”她说，“胜过提心吊胆吃蛋糕。”"
+    ]
+  },
+  "motion": {
+    "7": "A soft breeze sways the golden stubble stalks gently back and forth, and the tiny green cricket on its stalk rubs its wings together as it sings; the cricket stays on its stalk, and no shapes or notes appear in the air. The camera does not move, and the field ends calm and still.",
+    "11": "Starting from this pose, the Country Mouse slides the wooden tray of peas and hazelnuts a little closer to her cousin and gestures warmly for him to eat, then sits back beside her own little plate of dry husks; the tray stays on the table and the Town Mouse stays seated on his cushion. The camera does not move.",
+    "13": "The Town Mouse puffs out his chest even further so his brass buttons gleam, then sweeps one paw grandly toward the sunlit doorway and holds it there, while the Country Mouse blinks at him, wide-eyed. No cat appears, nothing appears above his head, and his paws stay empty. The camera does not move.",
+    "15": "The camera tracks sideways along with the two mice as they walk along the dusk trail toward the left, the Town Mouse in front and the Country Mouse close behind: the stubble and the far hills glide past behind them, and their paws stay empty. At the end they slow and stand side by side, looking ahead.",
+    "16": "The two mice scurry away from us along the path under the arching hedge, growing smaller as they run toward the far hills, while the pale moon rises slowly higher in the violet sky; the camera stays still, and the clip ends with them small on the path beneath the moon.",
+    "25": "Starting from this pose, the tall door behind the mice swings open and warm candlelight spills across the tabletop; both mice stiffen and freeze, and the Country Mouse's mouth drops open in alarm while she keeps holding the crumb of cake. They hold still, staring at the door. The camera does not move.",
+    "26": "The Butler stands in the open doorway and slowly lifts his candle so its warm light sweeps across the room, his ring of keys swaying and jingling; on the tabletop the two tiny mice crouch lower and stay frozen. The candle and the keys stay in the same hands. The camera does not move.",
+    "27": "Both mice lose their footing at the brink and tumble off together, sliding and somersaulting down the long white tablecloth, and land on the dark floorboards far below, where they crouch low with their ears flat. The camera does not move.",
+    "32": "The Country Mouse is licking honey from her fingertip when, all at once, the plates and teacups on the table shake and rattle and the honey jar trembles; both mice jump with fright and crouch low, ears flat. No dog is ever seen, nothing is drawn in the air, and the camera does not move.",
+    "33": "The Country Mouse keeps both paws pressed over her ears and shakes her head with a frown, while the Town Mouse shrugs and waves one paw carelessly; the dishes stop rattling and grow still. No dog is seen and no musical notes appear. She ends still, paws over her ears. The camera does not move.",
+    "36": "Starting from this frame, the silver-grey tail tip poking out of the mousehole twitches once and stays put; up at the table's edge the Country Mouse stays frozen, staring down; in the doorway the ginger cat lowers its shoulders, ready to spring. Nothing else moves, and the camera does not move.",
+    "37": "Starting from its landing, the ginger cat's front paws come down on the white tablecloth; the silver dish tips and dark raisins roll and bounce across the cloth and over the edge; below, the tiny Country Mouse scurries away across the floorboards toward the wall. The cat ends crouched on the table, staring down. The camera does not move.",
+    "38": "The Country Mouse pushes at the packed hole with both paws, but it does not give: the grey fur inside stays wedged tight and only the thin tail tip twitches. She turns to look back over her shoulder in fright and holds still. The camera does not move.",
+    "44": "The camera tracks sideways along with the Country Mouse as she runs along the moonlit cobbles: the dark shuttered houses glide past behind her and the grand house falls away behind. At the end she slows to a stop at the edge of the sleeping town and looks ahead toward the dark fields.",
+    "45": "The Country Mouse runs toward us down the path, growing larger, while the pale rose light slowly brightens over the stubble behind her; then she slows, stops in the foreground, catches her breath and rests one paw on her empty tummy. The camera stays still.",
+    "46": "The small lark flutters and sings high in the bright morning sky, while the Country Mouse spreads her arms wide in joyful relief in front of her flat stone, then holds still, smiling at her own small door. There is only one lark, no musical notes appear, and the camera does not move.",
+    "49": "The golden stubble stalks beside her door rustle and sway in a soft breeze; the Country Mouse lifts her head from her breakfast and listens, then her face eases into a warm smile, and she holds still, smiling. The leaf of peas stays in her lap. The camera does not move.",
+    "50": "The Country Mouse slowly nibbles the one green pea, savouring it, and smiles with her eyes half closed; the leaf of peas stays in her lap and the flat stone above her stays still. She ends sitting peacefully in the warm morning sun. The camera does not move."
+  },
+  "visual": {
+    "9": "Full-bleed 16:9 cut-paper collage outside her home in bright afternoon daylight at the edge of the golden stubble field, her small arched doorway dug into a grassy earth bank beneath one huge flat slate-grey stone slab. On the left, the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch pops halfway out of the doorway, looking up in delight at the sleek silver-grey Town Mouse in his crimson-red waistcoat with three brass buttons, who stands on the sunlit grass on the right with both paws empty, carrying no cane.",
+    "10": "Full-bleed 16:9 cut-paper collage outside her home in bright afternoon daylight, her small arched doorway dug into a grassy earth bank beneath one huge flat slate-grey stone slab on the left. On the sunlit grass in front of it, the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch and the sleek silver-grey Town Mouse with extra-long white whiskers in his crimson-red waistcoat with three brass buttons face each other, laughing, their arms just opening wide for a hug; his paws are empty and he carries no cane.",
+    "13": "Full-bleed 16:9 cut-paper collage, a low view inside her earthy burrow lit by warm sunbeams from the doorway. In the centre, the sleek silver-grey Town Mouse with extra-long white whiskers in his crimson-red waistcoat with three brass buttons stands tall beside the little log table with its tray of dry green peas, chest puffed out and chin high, one empty paw lifted toward the sunlit doorway; he carries no cane. On the right, the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch leans back in surprise.",
+    "14": "Full-bleed 16:9 cut-paper collage, a close view inside her sunlit burrow. In the left foreground, the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch looks down thoughtfully at her little heap of dry green peas on the log table. On the right, the sleek silver-grey Town Mouse with extra-long white whiskers in his crimson-red waistcoat with three brass buttons stands close beside the table, the three shiny brass buttons on his waistcoat gleaming in a sunbeam; his paws are empty and he carries no cane.",
+    "15": "Full-bleed 16:9 cut-paper collage under a warm dusk sky of apricot fading to plum-violet, seen from the side: on a narrow dirt trail through the darkening golden stubble, the sleek silver-grey Town Mouse with extra-long white whiskers in his crimson-red waistcoat with three brass buttons walks in front on the left and the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch trots close behind him; both face left, both have empty paws, and they carry no cane and no bundle.",
+    "16": "Full-bleed 16:9 cut-paper collage at nightfall under a violet-blue sky, seen low from behind: under the arching dark-green branches of a tangled hedge, the sleek silver-grey Town Mouse in his crimson-red waistcoat and the small, round nut-brown Country Mouse in her forest-green apron crouch side by side with their backs to us and their paws empty, ready to run along the path through the stubble toward a pale moon just rising over the far hills.",
+    "18": "Full-bleed 16:9 cut-paper collage at midnight in moonlit-indigo light, a close view at the foot of a towering carved mahogany front door with a thin glowing gap beneath it above the stone step. The sleek silver-grey Town Mouse with extra-long white whiskers in his crimson-red waistcoat with three brass buttons crouches flat at the gap, and the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch crouches close behind him; both have empty paws, and nothing lies on the step.",
+    "22": "Full-bleed 16:9 cut-paper collage on the moonlit tabletop in indigo light. Beside a slice of frosted layer cake that towers far above them, the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch clasps both paws to her cheeks in wonder, while the sleek silver-grey Town Mouse with extra-long white whiskers in his crimson-red waistcoat with three brass buttons holds out one empty paw proudly toward the cake; he carries no cane.",
+    "23": "Full-bleed 16:9 cut-paper tabletop scene in moonlit-indigo. Beside the honey pot and yellow cheese wedge, the sleek silver-grey Town Mouse in his crimson waistcoat with brass buttons balances a golden crumb of cake, while the round nut-brown Country Mouse in her patched green apron waits eagerly by a silver plate. The mice stand on the long white linen tablecloth that covers the whole table top (the same white cloth as the wide shots); no bare wood shows under them.",
+    "24": "Full-bleed 16:9 cut-paper collage, a closer view on the moonlit tabletop in indigo shadow. The sleek silver-grey Town Mouse with extra-long white whiskers in his crimson-red waistcoat with three brass buttons nibbles fast at a corner of cheese held in both paws, his head turned to glance back over his shoulder at the tall closed wooden door in the dark background, while beside him the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch watches him, her paws clasped.",
+    "25": "Full-bleed 16:9 cut-paper dining scene in moonlit-indigo. In the foreground, the round nut-brown Country Mouse in her green apron with brown pocket patch lifts a golden crumb of cake toward her mouth beside the sleek silver-grey Town Mouse in his crimson waistcoat. Behind them, the tall wooden door cracks open spilling a thin wedge of warm light. The mice stand on the long white linen tablecloth that covers the whole table top (the same white cloth as the wide shots); no bare wood shows under them.",
+    "26": "Full-bleed 16:9 cut-paper collage in moonlit-indigo shadow with warm candlelight, a wide low view along the long dining table toward the far door. In the near foreground two tiny mice crouch frozen on the tabletop beside a cheese wedge bigger than they are: the nut-brown Country Mouse in her green apron with its brown pocket patch and the silver-grey Town Mouse in his crimson waistcoat with brass buttons. Far across the room, the tall thin Butler in his charcoal-black tailcoat and striped trousers towers in the open doorway, holding a glowing candle on a brass saucer and a ring of brass keys.",
+    "27": "Full-bleed 16:9 cut-paper collage in moonlit-indigo shadow, a tall side view: the edge of the high dining table runs across the top of the frame, its long white tablecloth hanging down to the dark wooden floorboards far below at the bottom of the frame. At the very brink of the tabletop the two tiny mice teeter in fright, about to tumble off: the nut-brown Country Mouse in her green apron with its brown pocket patch and the silver-grey Town Mouse in his crimson waistcoat with brass buttons, both with empty paws.",
+    "29": "Full-bleed 16:9 cut-paper dining room in moonlit-indigo shadow. In the distance, the tall Butler in charcoal tailcoat and striped trousers walks back out through the wide-open doorway carrying his flickering candle, leaving the door propped open. In the lower foreground, tiny ears and whiskers of the nut-brown Country Mouse and silver-grey Town Mouse peek cautiously from the baseboard hole. The hole is the same one every time: a small arched mousehole cut into the dark wooden baseboard at the bottom of the plain wall, not a box, panel or cupboard.",
+    "30": "Full-bleed 16:9 cut-paper floor view outside the baseboard hole in moonlit-indigo. The sleek silver-grey Town Mouse stands upright casually adjusting his crimson waistcoat with brass buttons, while beside him the round nut-brown Country Mouse in her green apron with brown pocket patch crouches hugging herself tightly, looking pale with fear. The hole is the same one every time: a small arched mousehole cut into the dark wooden baseboard at the bottom of the plain wall, not a box, panel or cupboard.",
+    "32": "Full-bleed 16:9 cut-paper tabletop close-up in moonlit-indigo light. The round nut-brown Country Mouse in her green apron with brown pocket patch leans near the golden honey pot tasting honey off one fingertip, while the sleek silver-grey Town Mouse in his crimson waistcoat stands beside silver plates and porcelain cups resting still. The mice stand on the long white linen tablecloth that covers the whole table top (the same white cloth as the wide shots); no bare wood shows under them.",
+    "33": "Full-bleed 16:9 cut-paper collage, a closer view on the moonlit wooden tabletop beside the honey jar and the teacups. In the foreground, the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch crouches with both paws pressed flat over both her pink ears, eyes squeezed shut and frowning, while just behind her the sleek silver-grey Town Mouse with extra-long white whiskers in his crimson-red waistcoat with three brass buttons stands at ease, shrugging, one paw raised carelessly.",
+    "34": "Full-bleed 16:9 cut-paper tabletop scene in quiet moonlit-indigo shadow. The round nut-brown Country Mouse in her green apron with brown pocket patch stretches one cautious paw toward a big wrinkled dark-purple raisin on the white cloth, while the sleek silver-grey Town Mouse in his crimson waistcoat nibbles a fig nearby. The mice stand on the long white linen tablecloth that covers the whole table top (the same white cloth as the wide shots); no bare wood shows under them.",
+    "35": "Full-bleed 16:9 cut-paper depth shot in moonlit-indigo shadow. In the tabletop foreground, the round nut-brown Country Mouse in her patched green apron freezes beside the raisin. Framed silently inside the open dark doorway behind the table crouches the huge orange-ginger striped cat with cream muzzle and glowing emerald-green cut-paper eyes. The mice stand on the long white linen tablecloth that covers the whole table top (the same white cloth as the wide shots); no bare wood shows under them.",
+    "36": "Full-bleed 16:9 cut-paper collage, a low floor-level view in moonlit-indigo shadow. In the right foreground is the small arched mousehole in the dark wooden baseboard, and only the thin silver-grey tail tip of the Town Mouse pokes out of it: he himself is out of sight inside. In the middle distance, high up at the edge of the long white-clothed table, the tiny nut-brown Country Mouse in her forest-green apron stands alone, frozen in fright. In the far background, the huge orange-ginger striped cat with emerald-green eyes crouches in the open doorway.",
+    "38": "Full-bleed 16:9 cut-paper collage, a close floor-level view at the dark wooden baseboard in moonlit-indigo shadow. The small arched mousehole is packed full: the Town Mouse's silver-grey fur fills the opening edge to edge, wedged tight inside, and only his thin grey tail tip hangs out. In front of it on the floorboards, the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch stands with both paws pressed against the blocked hole, looking back over her shoulder in fright.",
+    "45": "Full-bleed 16:9 cut-paper collage at grey first light, the sky fading from slate-grey to pale rose. On a dirt path through the dry golden stubble beside a dark hedge, the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch runs toward us down the middle of the path, tired and hungry, one paw pressed to her empty tummy, the path winding far back behind her to the horizon.",
+    "46": "Full-bleed 16:9 cut-paper collage in bright early-morning light, a wide view across her golden stubble field: a radiant sun has just risen over the far horizon and one small brown lark rises singing into the pale sky. In the foreground is her home, her small arched doorway dug into a grassy earth bank beneath one huge flat slate-grey stone slab, and in front of it the small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch stands smiling with joy.",
+    "49": "Full-bleed 16:9 cut-paper collage in warm golden morning light, at her small arched doorway dug into a grassy earth bank beneath one huge flat slate-grey stone slab, with the sunlit golden stubble field stretching away on the right. The small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch sits on her doorstep with a green leaf heaped with dry peas in her lap, her head bent over her breakfast. Beside the door, tall golden stubble stalks lean in a soft breeze.",
+    "50": "Full-bleed 16:9 cut-paper collage, a warm close view at her own small arched doorway beneath the big flat slate-grey stone, the morning sun glowing low over the golden stubble field behind her. The small, round nut-brown Country Mouse in her forest-green apron with its stitched brown pocket patch sits contentedly on her doorstep, a green leaf heaped with dry peas in her lap, holding one small green pea in both paws near her smiling mouth."
+  },
+  "budget_usd": 47,
+  "minutes": 90,
+  "export": true,
+  "review": true,
+  "parallel": 4,
+  "peak_limit": -2,
+  "seam_pause": true
+}

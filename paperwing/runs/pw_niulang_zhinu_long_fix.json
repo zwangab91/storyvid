@@ -1,0 +1,92 @@
+{
+  "kind": "paperwing",
+  "film": true,
+  "story": "niulang_zhinu_long_zh.txt",
+  "image_model": "gemini-nano-banana-3",
+  "pronunciation": "札札 (zhá zhá)",
+  "budget_usd": 46,
+  "minutes": 90,
+  "export": true,
+  "review": true,
+  "parallel": 4,
+  "peak_limit": -2,
+  "seam_pause": true,
+  "lines": {
+    "3": [
+      "很久以前，银河边住着天帝的女儿织女。札札，札札，她织着五彩云锦。",
+      "Long, long ago, Zhinu, daughter of the Heavenly Emperor, lived beside the Milky Way. Clack, clack, clack, clack, she wove five-colored cloud brocade."
+    ],
+    "4": [
+      "五彩云锦轻轻飘下织布机，就变成了天边的彩霞。",
+      "The colorful cloud brocade drifted gently off her loom and became the rosy clouds of the sky."
+    ],
+    "5": [
+      "早上的彩霞，傍晚的彩霞，都是她织的。",
+      "The rosy clouds of morning, the rosy clouds of evening: she wove them all."
+    ],
+    "23": [
+      "妹妹穿着红衣裳，扎着两个小辫子，拿着妈妈的一团彩线学穿针。",
+      "The younger sister, in red clothes and two little braids, held her mother's ball of colored thread and learned to thread a needle."
+    ],
+    "36": [
+      "每天，牛郎和孩子守在河这边。星浪哗哗地响，他们望得见，却说不上一句话。",
+      "Every day, Niulang and the children kept watch on this bank. The waves of stars rushed and roared; they could see each other, but could not say a single word."
+    ],
+    "38": [
+      "天帝看着不肯走的牛郎和孩子，叹了口气：每年七月初七，你们可以见一次面。",
+      "The Heavenly Emperor looked at Niulang and the children, who would not leave, and he sighed: 'Every year, on the seventh day of the seventh month, you may meet once.'"
+    ],
+    "44": [
+      "天快亮时，妹妹拉着妈妈的衣角，不肯松手。织女回到对岸，喜鹊飞散了。",
+      "Just before dawn, the younger sister clung to her mother's dress and would not let go. Zhinu went back to her bank, and the magpies flew away."
+    ],
+    "46": [
+      "抬头看看吧：银河那边是织女星；这边，牛郎星牵着老牛，带着哥哥和妹妹。",
+      "Look up: on the far side of the Milky Way shines Zhinu's star, Vega. On this side Niulang's star, Altair, leads his old ox, with the brother and the sister beside him as two small stars."
+    ],
+    "47": [
+      "他们一年只能相聚一次。可是每一个夜晚，他们都隔着银河，望着对方。",
+      "They can meet only once a year. But every night, across the Milky Way, they are looking at each other."
+    ]
+  },
+  "motion": {
+    "3": "Zhinu passes the shuttle through the rainbow threads and the woven cloud brocade grows a little longer off the loom; the shuttle stays in the same hand; she ends with the shuttle at rest on the threads. The camera stays still.",
+    "10": "The camera tracks sideways along with Niulang and the old yellow ox as they walk home along the earthen path: the fields and willows glide past behind them; the willow switch stays in the same hand; they slow and stop at the end, the ox lifting its head toward the sunset.",
+    "13": "Starting with the cloud-brocade shawl already fluttering in the air above the stream, it drifts down and settles softly on the water, where it floats; Zhinu reaches toward it with one hand and holds that pose. The camera stays still.",
+    "18": "Zhinu slowly lifts her cupped hands and one firefly rises from them past her laughing face; the other fireflies drift and glow around her; Niulang stays still behind her, smiling; she ends gazing up after the firefly, smiling. The camera stays still.",
+    "26": "Tiandi frowns more deeply and slowly turns his head to look down at the grey clouds below; his sleeves stay lowered at his sides and his beard stirs a little in the wind; the grey clouds drift slowly; he ends still and stern, gazing down. The camera stays still.",
+    "27": "The soft white cloud floats gently down through the leaves toward them; Zhinu and the little sister look up at it; the ball of colored thread stays in Zhinu's hand and the needle in the girl's; the cloud settles low beside the bench and stops. The camera stays still.",
+    "28": "Zhinu, resting on the soft white cloud, leans down and presses the ball of colored thread into her daughter's small hands; the girl closes both hands around it; the cloud then carries Zhinu gently a little higher and she looks back down at her daughter. The ball of thread stays in the girl's hands. The camera stays still.",
+    "29": "The children reach up toward the sky while Niulang holds both of them close, all three staying where they are; high above, the small white cloud with Zhinu drifts slowly higher and smaller but stays in view; the ball of thread stays in the little sister's hand. They end still, looking up. The camera stays still.",
+    "31": "Starting with all three already seated on the ox's back, Niulang hugs the little sister closer in his arms and the elder brother tightens his arms around his father's waist; the old ox lifts its head and paws the ground once, ready to rise; the ball of thread stays in the little sister's hands; they end still, looking up at the sky. The camera stays still.",
+    "32": "White clouds billow under the ox's hooves and the ox climbs steadily up into the starry night sky toward the upper right; the camera rises along with them, so the cottage roof and dark treetops sink away below; the family stays seated in the same order, the brother's arms around his father's waist; they end soaring high among the stars.",
+    "34": "Starting from his outstretched arm, Tiandi sweeps his wide indigo sleeve once in a broad arc down toward the river of stars below, and a wave of silver starlight rolls off the sleeve's edge; then he lowers his arm and stands still, stern. He makes this one gesture only. The camera stays still.",
+    "35": "The star-waves of the Milky Way swell higher and roll between the two banks, glittering; the old ox plants its hooves and Niulang draws the children close, all of them staying where they stand; far across, Zhinu stays beside her loom. The river ends wide and rough between them. The camera stays still.",
+    "36": "The family stands still on the near bank and looks across; the glittering star-waves roll and crash between the banks; the little sister lifts one hand in a small wave and Zhinu, far across, presses a hand to her heart; nobody walks; the halter rope stays in Niulang's hand; they end still, gazing across the river. The camera stays still.",
+    "38": "Tiandi lets out a slow sigh, his shoulders sinking, and lowers his gaze toward his daughter and the family; below, the star-waves keep rolling between the banks and the family stays still, looking up; Zhinu lifts her tearful face toward her father; he ends with a gentle, sorrowful look. The camera stays still.",
+    "39": "The elder brother calls out with his hands cupped around his mouth, then waves one arm high at the sky; far across, Zhinu calls softly upward; the others stay still and look up; high in the dark sky a few tiny black-and-white magpies appear and grow nearer. No sound waves or rings of light are drawn. The camera stays still.",
+    "41": "The last three magpies glide down into the small gap at the top of the bridge and spread their wings to join their neighbours, closing the arch; the whole bridge of birds then holds still, wingtip to wingtip, as a soft glow runs along it; the families on both banks stay where they are. The camera stays still.",
+    "42": "Zhinu and Niulang step together and the whole family folds into one tight embrace at the top of the bridge, the children hugging their mother's waist; they hold the embrace, still; the magpies of the bridge stay in place under their feet, wings spread. The camera stays still.",
+    "43": "The little sister lifts the ball of colored thread and the threaded needle higher to show her mother, beaming; Zhinu laughs through her tears and strokes the girl's cheek; Niulang and the brother smile; the ball of thread stays in the girl's hand; they end still, close together. The camera stays still.",
+    "44": "The little sister holds on to her mother's hem; Zhinu bends and strokes her daughter's head, and the girl slowly lets go; at the edges of the bridge the magpies begin to lift their wings; everyone ends still in the dawn light. The camera stays still.",
+    "46": "The girls slowly lift their faces from their needles to the stars; the paper lanterns sway gently; the Milky Way shimmers and the stars twinkle softly; the needles and thread stay in the girls' hands; they end still, gazing up. There is only one blue-white star, and the warm-white star keeps its two small stars. The camera stays still.",
+    "47": "The Milky Way shimmers softly; the blue-white star and the warm-white star with its two small stars twinkle gently toward each other across it; nothing else moves; there are only these two bright stars and the two small stars; it ends in still, glowing night. The camera stays still."
+  },
+  "visual": {
+    "18": "Full-bleed 16:9 hand-painted tissue-paper collage in a moonlit meadow at night: a close-up of Zhinu's face and shoulders, dark hair in its ribboned topknot, her five-colored cloud-brocade shawl over her pink gauze robe, laughing with pure delight as dozens of glowing golden paper fireflies float around her face and her gently cupped hands; Niulang in his patched brown hemp tunic and cloth headband is softly visible just behind her shoulder, smiling at her.",
+    "26": "Full-bleed 16:9 hand-painted tissue-paper collage high among heavy flat grey clouds under a dull colourless sky: the Heavenly Emperor Tiandi, long silver-white beard, tall gold-and-jade crown and deep-indigo gold-trimmed wide-sleeved robes, stands on a grey cloud with his brows drawn together and both arms lowered at his sides, looking down at the grey sky below; no lightning and no rain.",
+    "27": "Full-bleed 16:9 hand-painted tissue-paper collage in the sunny cottage courtyard under a leafy tree: Zhinu in her pink gauze robe and five-colored cloud-brocade shawl sits on a wooden bench beside the little sister (two pigtails tied with red cords, vermilion-red outfit), holding the one ball of colored thread in her hand while the girl holds a needle; both look up in surprise at a soft white cloud floating down above the tree; there is only one ball of thread and no basket.",
+    "29": "Full-bleed 16:9 hand-painted tissue-paper collage in the sunny cottage courtyard, looking up toward a small white cloud high in the blue sky that carries tiny Zhinu away: in the foreground Niulang in his patched brown hemp tunic kneels with both arms around both children, the blue-jacketed elder brother and the red-clad little sister with two pigtails, who reach up toward the cloud; the little sister holds the ball of colored thread tight against her chest with her other hand.",
+    "32": "Full-bleed 16:9 hand-painted tissue-paper collage in the moonlit indigo night sky just above the thatched cottage roof: the golden-ochre old yellow ox with curved dark horns and a hemp halter stands on billowing white paper clouds, facing right, carrying the family on its back in order: Niulang in his patched brown hemp tunic sits in the middle holding the red-clad little sister in his arms in front of him (she holds her ball of colored thread), and the blue-jacketed elder brother sits behind him with both arms around his waist.",
+    "35": "Full-bleed 16:9 hand-painted tissue-paper collage high in the moonlit night sky: the Milky Way is a wide river of rolling star-waves made of glittering silver and pale-gold paper stars, not sea water; on the near bank of cloud and grass on the left the golden-ochre old yellow ox, Niulang in his patched brown tunic, the blue-jacketed brother and the red-clad sister holding her ball of colored thread stand together; far across the star-waves on the right bank Zhinu in her pink gauze robe stands beside her loom.",
+    "36": "Full-bleed 16:9 hand-painted tissue-paper collage under pale grey daylight clouds: the Milky Way is a wide river of rolling star-waves made of glittering silver and pale-gold paper stars, not sea water; on the near bank of cloud and grass on the left Niulang in his patched brown tunic holds the halter rope of the golden-ochre old yellow ox, with the blue-jacketed brother and the red-clad sister (holding her ball of colored thread) beside him; far across on the right bank small Zhinu in her pink gauze robe stands beside her loom.",
+    "38": "Full-bleed 16:9 hand-painted tissue-paper collage under heavy grey colourless clouds: high in the upper clouds the Heavenly Emperor Tiandi, long silver-white beard, gold-and-jade crown and deep-indigo robes, looks down with a softened, sorrowful face; below, the wide river of glittering silver paper star-waves still divides the two banks, with weeping Zhinu in her pink gauze robe on the far right bank, and Niulang with the golden-ochre old ox, the blue-jacketed brother and the red-clad sister holding her ball of colored thread on the near left bank.",
+    "39": "Full-bleed 16:9 hand-painted tissue-paper collage in the moonlit indigo sky on the seventh night: the Milky Way is a wide river of rolling star-waves made of glittering silver and pale-gold paper stars, not sea water; on the near left bank stand the golden-ochre old ox, Niulang in his patched brown tunic, the red-clad sister holding her ball of colored thread, and the blue-jacketed elder brother with both hands cupped around his mouth; on the far right bank Zhinu in her pink gauze robe looks up at the sky, one hand near her mouth.",
+    "41": "Full-bleed 16:9 hand-painted tissue-paper collage high in the moonlit sky over the wide river of glittering silver paper star-waves: hundreds of black-and-white magpies sit side by side with their wings spread wingtip to wingtip, forming one smooth arched bridge from the near left bank to the far right bank, made only of birds, with one small gap at its very top where three magpies are flying in; on the left bank Niulang, the blue-jacketed brother and the red-clad sister wait; on the right bank Zhinu in her pink gauze robe waits.",
+    "42": "Full-bleed 16:9 hand-painted tissue-paper collage at the top of the arched magpie bridge over the glittering star-river at night, a bridge made only of black-and-white magpies side by side, wings spread wingtip to wingtip, no wood or stone: Zhinu in her pink gauze robe and five-colored cloud-brocade shawl, come from the right, and Niulang in his patched brown tunic with the blue-jacketed brother and the red-clad sister (holding her ball of colored thread), come from the left, stand one step apart with their arms just opening toward each other.",
+    "43": "Full-bleed 16:9 hand-painted tissue-paper collage at the top of the magpie bridge at night, a bridge made only of black-and-white magpies side by side, wings spread wingtip to wingtip, no wood or stone: Zhinu in her pink gauze robe kneels with happy tears, facing the red-clad little sister with two pigtails, who holds her ball of colored thread up high in one hand and a threaded needle in the other; Niulang in his patched brown tunic and the blue-jacketed brother kneel beside them, smiling.",
+    "44": "Full-bleed 16:9 hand-painted tissue-paper collage on the magpie bridge at dawn, the sky turning pale rose and gold, a bridge made only of black-and-white magpies side by side, wings spread wingtip to wingtip, no wood or stone: Zhinu in her pink gauze robe stands on the right, turned toward the far bank, and the red-clad little sister holds the hem of her mother's dress with one hand and her ball of colored thread in the other; Niulang in his patched brown tunic and the blue-jacketed brother stand behind the girl.",
+    "46": "Full-bleed 16:9 hand-painted tissue-paper collage of a lantern-lit courtyard on earth on the seventh night of the seventh month: three girls who each look different, with gentle painted faces (one tall in pink with a long braid, one round-faced in green, one small in yellow with two buns), sit at a wooden table with colored thread and needles, looking up; above the roofs hangs a half moon, and the Milky Way crosses the sky with one bright blue-white star above it and one warm-white star below it between two small stars.",
+    "47": "Full-bleed 16:9 hand-painted tissue-paper collage of the vast summer night sky above gentle sleeping hills, with no moon: the sparkling silver Milky Way flows diagonally across the middle of the sky from the lower left to the upper right; above it, on the far side, shines one radiant blue-white star; below it, on this side nearer the hills, shines one bright warm-white star with one small star on either side of it; the stars have no faces."
+  }
+}
