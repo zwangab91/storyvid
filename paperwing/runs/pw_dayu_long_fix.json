@@ -113,6 +113,14 @@
    "他在大树上刻下记号，告诉后面的人往哪里挖。",
    "He cut marks on the great trees, to show the diggers behind him where to dig."
   ],
+  "28": [
+   "跟着禹一起挖河的，有白胡子老爷爷、大个子年轻人和梳辫子的姑娘。",
+   "Digging the rivers beside Yu came a white-bearded grandfather, a big young man, and a girl with braids."
+  ],
+  "29": [
+   "挖通小沟流走积水，挖通大河露出田野；小沟连大河，一路通向大海。",
+   "Dig a ditch, and a pool drains away; dig a river, and the fields come back. The ditches join the rivers, and all of them run to the sea."
+  ],
   "30": [
    "一个春天的晚上，禹第一次路过自己的家门。",
    "One spring night, Yu passed his own door for the first time."
@@ -149,6 +157,10 @@
    "最难的，是黄河上的一座大山。它挡住了河道，河水只好倒流回来。",
    "Hardest of all was a great mountain on the Yellow River. It stood across the river's path, so the water flowed backward."
   ],
+  "40": [
+   "终于，大山被挖开一道口子，黄河轰隆隆冲过龙门山口，一路向东奔向大海。",
+   "At last a gap was dug through the mountain, and the Yellow River thundered through the pass at Longmen and raced east to the sea."
+  ],
   "41": [
    "大水一天天退下去了。山坡露出来了，田野也露出来了。",
    "Day by day, the flood went down. The hillsides came out of the water, and then the fields."
@@ -175,21 +187,25 @@
   ]
  },
  "motion": {
-  "13": "The dark floodwater on the left rises a little, and the earthen wall swells upward by itself to stay just above it; the water rises again and the wall grows again; Gun and Sturdy Young Man stand still at its foot, looking up; the camera stays still.",
-  "17": "Gun glances back once over his shoulder toward the flooded land, then walks slowly away from us along the lonely trail toward the dark mountains, growing smaller, as indigo mist drifts across the path; the staff stays in the same hand; the camera stays still.",
+  "12": "Gun tosses glowing golden crumbs from the clump in his hand onto the wet mud, and where they land, smooth mounds of packed brown earth swell up by themselves and join into one long, rounded earthen bank that rises above his head, with no bricks, no stones and no battlements; the glowing clump stays in his hand; he looks up at the bank; the camera stays still.",
+  "13": "The long earthen wall grows taller by itself in one slow, steady rise, its smooth rounded brown top swelling upward, and the dark floodwater on the left rises with it, always just below the top and never spilling over; Gun and Sturdy Young Man stand still at its foot and tilt their heads back to watch it grow; the camera stays still.",
+  "16": "The White-Bearded Grandfather and the Braided Maiden hurry up the rocky slope toward the right, and the camera tracks sideways along with them, while behind them the foaming flood surges across the valley and over the cottage roofs; at the end they stop on the high rocks and look back at the water; there are only these two people, and their spades stay in the same hands.",
+  "17": "Gun walks slowly away from us along the lonely trail toward the dark mountains, growing smaller, keeping his back to us the whole time; he is the only person in the picture; indigo mist drifts across the path behind him; the staff stays in the same hand; the camera stays still.",
+  "22": "Yu speaks to the three and sweeps his free arm toward the far horizon, his spade staying in the same hand; the White-Bearded Grandfather, the Sturdy Young Man and the Braided Maiden listen and nod together, each keeping the one spade they already hold resting on the ground; no new tools appear and nobody lifts anything; the camera stays still.",
   "24": "Yu looks at Tushan Shi for a long moment and nods; then he turns away toward the path that winds into the hills and stands there with his back to us, the spade staying on the same shoulder; Tushan Shi stays in the doorway; the camera stays still.",
-  "25": "Far down the path, tiny Yu walks on away from us toward the distant bend, growing smaller; Tushan Shi stays still in the doorway with her hand on the doorframe, watching, as the wind stirs her skirt; at the end Yu is a tiny figure at the bend and she is still watching; the camera stays still.",
+  "25": "Yu walks on away from us along the winding path toward the distant bend, growing smaller, keeping his back to us; Tushan Shi stays still in the doorway with her hand on the doorframe, watching, as the wind stirs her skirt; at the end Yu is a tiny figure at the bend; there is only one Yu on the path; the spade stays on the same shoulder; the camera stays still.",
   "28": "The four dig in a steady rhythm in the muddy riverbed, each with their own tool, and the Braided Maiden lifts her basket of earth onto her hip; then they all straighten up together and look ahead along the new channel; the camera stays still.",
-  "29": "Bright water runs along the small ditches into the streams, from the streams into the broad rivers, and down the rivers toward the sea; the brown pools in the low fields shrink and green fields appear; the four tiny diggers keep working; the camera drifts slowly forward.",
+  "29": "Bright water runs along the small ditches into the streams and down the broad rivers toward the sea, and the brown pools in the low fields slowly shrink; in the foreground the four tiny diggers keep digging where they are and stay tiny; nobody else appears and nobody comes closer; the camera stays still, high above.",
   "30": "Yu walks slowly away from us up the moonlit lane toward his cottage and stops a few steps from the closed door, looking at the glowing window; the spade stays in the same hand; the camera stays still.",
   "31": "Yu stands still beside the glowing window and leans his head a little closer, listening; the warm lamplight flickers softly behind the paper, and his face softens into a quiet smile; the door stays closed, nothing appears in the air, and the spade stays in the same hand; the camera stays still.",
   "32": "Yu slowly takes his hand from the closed door, turns away and walks down the moonlit lane toward us, then stops and looks back once at the glowing window; the door stays closed; the spade stays in the same hand; the camera stays still.",
   "33": "Tushan Shi steps forward onto the stone step, holding Baby Qi up toward Yu; Yu stays where he is on the path and looks at them, his face softening; the spade stays in the same hand; the camera stays still.",
-  "34": "Baby Qi stretches both little arms toward Yu; Yu waves to them with his free hand, then points far off toward the floodwater on the right; he does not step toward the door and stays on the path, looking back at them; the spade stays in the same hand; the camera stays still.",
+  "34": "Baby Qi stretches both little arms toward Yu; Yu raises his free hand and waves to them, then with that same free hand points far off toward the brown floodwater behind him; his spade stays in the same hand the whole time; he stays on the path and does not step toward the door; Tushan Shi stays on the step holding Baby Qi; the camera stays still.",
   "37": "Yu crouches down in the snow to Little Qi's height, his wooden spade planted upright beside him and staying in the same hand, and strokes the boy's hair with his free hand; Little Qi nods bravely, lets go and steps back, and they hold still, looking at each other, as the snow falls; the camera stays still.",
+  "42": "The Grown Tree-Child, his arm around his silver-haired mother, walks slowly with her toward the new timber frame on the right and stops beside it; they look up at it together and smile; she stays on the left with her walking stick and he stays on the right with his mallet; the timber frame stays as it is and nothing flies through the air; the camera stays still.",
   "43": "The White-Bearded Grandfather and the Sturdy Young Man wave toward the cottages; the Braided Maiden and her small child walk a few steps toward us along the lane hand in hand, then stop, smiling; chimney smoke curls up; the camera stays still.",
   "44": "Yu leans his worn wooden spade upright against the wall beside the door, where it stays in plain view; then he lifts his hand and rests it on the closed door; the warm light stays the same and the camera stays still.",
-  "45": "Yu stands just inside the doorway; Tushan Shi under the lamp and Young Qi beside her turn to him and smile; Young Qi steps up close to his father, the top of his head level with Yu's shoulder, and the three hold still together in the warm lamplight; the spade stays leaning by the door; the camera stays still."
+  "45": "Yu walks slowly into the lamplit room and stops close in front of Tushan Shi and Young Qi; they smile at him, and the three stand together in the warm lamplight, Young Qi's head level with his father's shoulder; Young Qi stays beside his mother and there is only one boy in the room; the spade stays leaning by the door outside; the camera stays still."
  },
  "visual": {
   "13": "Full-bleed 16:9 painted tissue-paper collage under an overcast grey-cream daylight sky. A towering wall of packed brown earth, smooth and rounded like a long earthen bank, with no bricks, no stones and no battlements, divides the frame; on its left, dark muddy floodwater stands high against it, just below its top; on the dry right side, small at its foot, Gun with his grey-streaked topknot and beard, dark-brown hemp tunic and red scarf, and Sturdy Young Man in his earthen-brown vest and red headband look up at it.",
@@ -197,7 +213,7 @@
   "19": "Full-bleed 16:9 painted tissue-paper collage under a bright daylight sky, seen from below: the broken end of the great brown earthen wall with its wide jagged gap, and through the gap a thin bright stream of water trickling downhill across the mud toward a low hollow in the foreground; above, lean Yu in his off-white hemp robe, straw hat slung on his back, stands on the broken edge of the wall and leans forward to look down at the stream, his two-pronged wooden spade upright in his right hand.",
   "23": "Full-bleed 16:9 painted tissue-paper collage under a warm apricot-and-rose dusk sky, red paper lanterns glowing under the eaves of a small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, a blossoming tree beside it. Before the door, clean-shaven Yu in his off-white hemp robe, straw hat on his back, stands hand in hand with his bride Tushan Shi, a graceful young woman with black hair in a low bun and a wooden hairpin, in an indigo-blue and cream hemp jacket and a long terracotta skirt; his two-pronged wooden spade leans by the door.",
   "24": "Full-bleed 16:9 painted tissue-paper collage under a crisp morning sky. On the left, red lanterns still hang under the eaves of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, and Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands in the open doorway; in the centre, on a path winding away to the right into misty green hills, Yu in his straw hat and off-white hemp robe, his two-pronged wooden spade over his right shoulder, faces her; nothing leans by the door.",
-  "25": "Full-bleed 16:9 painted tissue-paper collage under a bright pale daylight sky. On the left, Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands alone in the plank doorway of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, one hand on the doorframe, looking down a long winding path that leads away into green terraced hills, where far away Yu, a tiny figure in a straw hat with a spade on his shoulder, walks away from us toward a bend.",
+  "25": "Full-bleed 16:9 painted tissue-paper collage under a bright pale daylight sky. On the left, Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands alone in the plank doorway of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, one hand on the doorframe; a long winding path leads away into green terraced hills, and in the middle distance along it Yu in his straw hat and off-white hemp robe, his two-pronged wooden spade over his right shoulder, walks away from us, his back to us.",
   "28": "Full-bleed 16:9 painted tissue-paper collage under a bright daylight sky, seen from low in a wide muddy riverbed: four diggers side by side in a line receding diagonally into the distance, each clearly different: in front Yu in his straw hat and off-white robe with his two-pronged wooden spade; then the stooped White-Bearded Grandfather, bald, long white beard, ash-grey robe, with a spade; the tall, broad Sturdy Young Man in a sleeveless earthen-brown vest and red headband, with a spade; last the Braided Maiden, two long black braids tied with red cords, willow-green blouse, holding a basket of earth.",
   "29": "Full-bleed 16:9 painted tissue-paper collage seen from high above under a bright daylight sky: a wide green land where many small blue ditches join into streams, the streams join into broad rivers, and the rivers wind away to a wide blue sea on the horizon; a few brown pools of floodwater still lie in the low fields; along one ditch in the foreground four tiny diggers with spades and a basket are at work.",
   "30": "Full-bleed 16:9 painted tissue-paper collage of a quiet village lane under a deep moonlit-indigo spring night sky, with willow branches and pale peach blossoms. Seen from behind and a little above, Yu, straw hat slung on his back, his two-pronged wooden spade in his right hand and a basket at his left hip, walks up the lane toward the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door at the end of it; the paper-lattice window glows with warm lamplight and the door is closed.",
@@ -208,7 +224,7 @@
   "44": "Full-bleed 16:9 painted tissue-paper collage under a tender golden-rose spring dusk sky with pink peach blossoms. Before the closed plank door of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, whose window glows with warm lamplight, weathered Yu in his worn off-white hemp robe, straw hat slung on his back, stands facing the door, his worn two-pronged wooden spade in his right hand.",
   "45": "Full-bleed 16:9 painted tissue-paper collage at warm spring dusk, seen from just outside the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door: Yu's worn two-pronged wooden spade leans upright against the wall beside the open door, and Yu in his worn off-white robe, straw hat on his back, hands empty, has just stepped over the threshold into the lamplit room, where Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands under a glowing lamp beside Young Qi, a tall slender empty-handed boy in a sage-green tunic, as tall as his father's shoulder."
  },
- "budget_usd": 48,
+ "budget_usd": 56,
  "minutes": 90,
  "export": true,
  "review": true,
