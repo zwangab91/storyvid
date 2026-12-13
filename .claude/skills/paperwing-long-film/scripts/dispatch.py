@@ -10,7 +10,8 @@
 Every key=value is a workflow input (cloud-run.yml); dry_run keeps the workflow's default (true) unless given, so a
 paid run needs dry_run=false. Before sending it waits until origin has this branch at HEAD; after, it finds the new
 run and checks its head_sha: a run that picked up the previous commit (it happens right after a push) is cancelled
-before its start step, which spends nothing, and dispatched once more. Prints the run's id and URL. Uses `gh api`.
+before its start step, which spends nothing, and dispatched once more (a later commit that contains this one, pushed
+while it waited, is kept). Prints the run's id and URL. Uses `gh api`.
 """
 import json
 import subprocess
@@ -86,6 +87,13 @@ def committed(inputs):
     return bad
 
 
+def newer(sha, head, branch):
+    """True if `sha` is a later commit of the branch that contains `head` (a push landed while this waited): the run
+    has everything this dispatch meant to run, so it is kept."""
+    subprocess.run(["git", "fetch", "-q", "origin", branch], capture_output=True)
+    return subprocess.run(["git", "merge-base", "--is-ancestor", head, sha], capture_output=True).returncode == 0
+
+
 def main(argv):
     show = "--print" in argv
     inputs = dict(a.split("=", 1) for a in argv if a != "--print")
@@ -108,8 +116,8 @@ def main(argv):
     time.sleep(15)  # the dispatch API can still resolve the branch to the previous commit for a few seconds
     for attempt in (1, 2):
         run = dispatch(rp, branch, inputs)
-        if run["head_sha"] == head:
-            print(f"run {run['id']} on {head[:7]}: {run['html_url']}")
+        if run["head_sha"] == head or newer(run["head_sha"], head, branch):
+            print(f"run {run['id']} on {run['head_sha'][:7]}: {run['html_url']}")
             return
         print(f"run {run['id']} picked up {run['head_sha'][:7]}, not {head[:7]}: cancelling it", file=sys.stderr)
         subprocess.run(["gh", "api", "-X", "POST", f"repos/{rp}/actions/runs/{run['id']}/cancel"], capture_output=True)
