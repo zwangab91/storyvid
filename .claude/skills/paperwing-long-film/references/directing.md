@@ -55,6 +55,10 @@ shot Omni makes anyway, a tracking shot, or movement along the camera axis:
   growing smaller as the morning rays fan wider across the sky; the camera stays still and the staff stays in his
   right hand." [18]
 
+The tracking shot is a draw, not a guarantee: in 愚公 v8 the same wording tracked in beat 9 and stayed a treadmill in
+16 and 21 (profile, facing the right way, the land never moved). Away from the camera, seen from behind and shrinking,
+has been the surer of the two; check every travel beat in a strip whichever you choose.
+
 **Travelling: they walk backwards, or crab sideways.** Two ways a travel beat reads as people walking the wrong way,
 both missed by the film and clip judges (愚公 v7, beats 17, 16, 9 and 21; the owner caught it):
 - Walkers drawn facing us, with a motion that asks "the camera moves slowly back ahead of them": Omni pulls back
@@ -94,7 +98,12 @@ as frame 0. Draw the pose *before* the action, then direct the action:
   gripping his long wooden staff, planted upright in the ground beside him" [27, visual].
 
 **Extra things appear: a second sun, trees growing, flowers.** Negate them in the motion prompt: "there is only ever
-one sun" [20]; "no trees grow and no flowers bloom, and the far mountain ridge stays still" [35].
+one sun" [20]; "no trees grow and no flowers bloom, and the far mountain ridge stays still" [35]. Omni also fills a
+gap the keyframe marks: in 后羿 v12 it lit a tenth sun where a smoke curl showed the shot one had been (b32), and a
+fourth where the arrow aimed (b39). Draw a counted formation without gaps ("nine suns in three neat rows of three"),
+put a burst or a fall into the keyframe rather than asking for it, and say the count at each stage in the motion
+("three at the start, two after the first arrow, one at the end"). Count them yourself in the frames: the judges
+miscount.
 
 **A group drawn as copies of one sheet** (identity, extra-character). Paperwing draws a group character from one
 sheet, so four elders come out as one elder four times. Name each member's distinct features in the visual: "four
