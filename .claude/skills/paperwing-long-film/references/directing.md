@@ -168,6 +168,11 @@ Write it as one sentence in the storyboard's own style, in this order (Kuafu's [
 
 Under ~90 words. Check it against its neighbours' keyframes: the same prop in the same hand, the light continuing.
 
+Redrawing two neighbouring beats in one run: the later keyframe is drawn with the earlier one attached as a
+reference, so it can come out a near copy of the new picture before it (牛郎织女 round 6: 43 copied the redrawn 42,
+lost the ball of thread its line names, and its clip opened zoomed in, likeness 0.58). Give the second one a clearly
+different framing (a close two-shot after a wide one) and name in it what the line needs that the first does not show.
+
 ## 5. Writing a motion override
 
 One action, then the camera, then what must stay, then the ending:
