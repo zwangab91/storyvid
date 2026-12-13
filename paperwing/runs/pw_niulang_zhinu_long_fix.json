@@ -95,9 +95,7 @@
     "46": "Full-bleed 16:9 hand-painted tissue-paper collage of the summer night sky seen from a quiet lantern-lit courtyard on earth: dark tiled roof edges and two red paper lanterns run along the bottom of the frame, and small in the lower left corner a grandmother and a little child sit on the courtyard steps with their backs to us, looking up; the deep indigo sky, with no moon, fills most of the frame: the sparkling silver Milky Way crosses it from lower left to upper right; above it, on the far side, shines one radiant blue-white star; below it, on this side, one bright warm-white star with one small star on either side of it; the stars have no faces.",
     "47": "Full-bleed 16:9 hand-painted tissue-paper collage of the vast summer night sky above gentle sleeping hills, with no moon: the sparkling silver Milky Way flows diagonally across the middle of the sky from the lower left to the upper right; above it, on the far side, shines one radiant blue-white star; below it, on this side nearer the hills, shines one bright warm-white star with one small star on either side of it; the stars have no faces."
   },
-  "voice_takes": {
-    "3": 4,
-    "24": 4,
-    "45": 4
+  "use_voice_take": {
+    "45": 9
   }
 }
