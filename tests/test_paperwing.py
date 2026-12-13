@@ -188,6 +188,29 @@ def test_the_opt_in_peak_limit_only_touches_the_peaks(made):
     assert np.abs(limited).max() <= 10 ** (ceiling / 20) + 1e-6
 
 
+def test_peak_limit_lowers_its_ceiling_until_the_encoded_film_is_under_minus_1_dbtp(tmp_path):
+    from paperwing.cinema import fit_true_peak, encoded_true_peak
+    rng = np.random.default_rng(2)
+    mix = rng.uniform(-0.3, 0.3, (48000 * 2, 2))
+    mix[30000:30400] = rng.uniform(-1.0, 1.0, (400, 2))  # a loud burst
+    seen, logs = [], []
+
+    def overshooting_encoder(m):  # a stand-in for AAC: 1.2 dB over the mix's loudest sample
+        seen.append(20 * np.log10(np.abs(m).max()))
+        return round(seen[-1] + 1.2, 1)
+
+    out = fit_true_peak(mix, -2.0, str(tmp_path), logs.append, measure=overshooting_encoder)
+    assert out.dtype == np.float32 and len(seen) == 2  # measured at -2 (true peak -0.8), lowered once, measured again
+    assert abs(seen[0] + 2.0) < 1e-3 and seen[1] + 1.2 <= -1.0 and "instead of -2.00" in logs[0]
+    calm = lambda m: -1.5  # already under -1: the mix is limited at the manifest's ceiling and nothing more
+    assert np.array_equal(fit_true_peak(mix, -2.0, str(tmp_path), logs.append, measure=calm),
+                          fit_true_peak(mix, -2.0, str(tmp_path), logs.append, measure=lambda m: None))
+    # the real measurement: the soundtrack encoded as the export encodes it (Opus and AAC), read by ffmpeg's meter
+    half = (mix * 0.5).astype(np.float32)  # loudest sample about -6 dBFS
+    tp = encoded_true_peak(half, str(tmp_path))
+    assert tp is not None and -8.0 < tp < 0.0 and os.listdir(tmp_path) == []
+
+
 def test_pilot_run_keeps_paperwings_storyboard(tmp_path):
     from paperwing_fake import FakeGemini
     fake = FakeGemini()

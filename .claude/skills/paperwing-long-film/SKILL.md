@@ -118,7 +118,7 @@ no film.
 
 `budget_usd` is absolute: the lineage's `spend.json` total plus what this run may spend. Raise it each round by that
 round's cap, so a round that goes wrong stops at its own cap. `peak_limit: -2` keeps the true peak under -1 dBFS
-(Kuafu's build peaked at -0.4). `seam_pause: true` gives every scene change the narrator's own pause: without it,
+(Kuafu's build peaked at -0.4; a louder film's limit goes lower on its own until the encoded film is under -1). `seam_pause: true` gives every scene change the narrator's own pause: without it,
 where one One-Take chapter (about five beats) meets the next, the next line starts about 0.1 s after the last one
 ends (Kuafu had eight such seams until it was added; it is free and saved with the film).
 

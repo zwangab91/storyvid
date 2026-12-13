@@ -260,7 +260,8 @@ def main(argv=None):
     e.add_argument("--mp4")
     e.add_argument("--locale", choices=LOCALES, help="export this audio locale's film, then switch back")
     e.add_argument("--peak-limit", type=float, metavar="DB",
-                   help="limit the soundtrack's peaks to DB dBFS, e.g. -2 (a deviation: Paperwing has no limiter)")
+                   help="limit the soundtrack's peaks to DB dBFS, e.g. -2, or lower if the encoded film's true peak "
+                        "would pass -1 dBTP (a deviation: Paperwing has no limiter)")
     e.add_argument("--seam-pause", type=_seam_arg, metavar="SEC",
                    help="for this export, a pause where one One-Take chapter meets the next: natural (the narrator's "
                         "median pause between beats), seconds, or off (default: the film's own \"seamPause\"; a "

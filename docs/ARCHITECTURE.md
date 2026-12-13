@@ -399,6 +399,12 @@ the requests and an upstream change ports line by line.
   a line read loudly reaches about -0.5 dBFS, and after AAC or Opus a true peak near -0.7, over the -1 the review asks
   for. With `"peak_limit": -2` no sample passes -2 dBFS: on Kuafu's 5-minute film it took at most 1.45 dB off about
   9 s of short peaks in all, left the loudness at -15.8 LUFS, and brought the true peak to -1.4 (MP4) and -1.2 (WebM).
+  The encoders overshoot more on a louder film: 美猴王's (-12.4 LUFS) limited to -2 came out of AAC with samples at
+  -1.2 and a true peak of -0.8. So the export then checks the soundtrack as it will encode it (`cinema.fit_true_peak`:
+  only the sound, Opus 128k and AAC 192k, measured with ffmpeg's EBU R128 meter as the review measures it, about 20 s
+  for a 6-minute film) and, while the true peak is over -1 dBTP, lowers the ceiling by the excess and 0.1 dB more and
+  limits again (美猴王's: -2.5). The log names the ceiling it used. A film already under -1 is limited at the manifest's
+  ceiling, as before.
 - `"seam_pause"` (a manifest's, saved with the film as its `"seamPause"`; or `export --seam-pause natural|SEC|off`
   for one render; off by default): a pause where one One-Take chapter of narration meets the next. Paperwing records
   the narration in chapters of up to six beats (~55 s) and gives each scene exactly its slice of the take

@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import subprocess
 import tempfile
 
@@ -613,6 +614,14 @@ class Film:
     # ------------------------------------------------------------------ audio
 
     def audio(self, sr: int = SAMPLE_RATE) -> np.ndarray:
+        """The film's soundtrack as Paperwing mixes it (and, with peak_limit, its peaks limited), float32 in [-1, 1]."""
+        mix = self.mix(sr)
+        if self.peak_limit is not None:
+            mix = limit_peaks(mix, self.peak_limit)
+        return np.clip(mix, -1.0, 1.0).astype(np.float32)
+
+    def mix(self, sr: int = SAMPLE_RATE) -> np.ndarray:
+        """The voices and the music cues mixed (float64), before any limiting or clipping."""
         p = self.p
         n_total = int(math.ceil(self.total * sr))
         vol = p.get("musicVolume", 0.28)
@@ -739,9 +748,7 @@ class Film:
             length = min(length, n_total - s0)
             if length > 0 and o0 >= 0:
                 mix[s0:s0 + length] += buf[o0:o0 + length]
-        if self.peak_limit is not None:
-            mix = limit_peaks(mix, self.peak_limit)
-        return np.clip(mix, -1.0, 1.0).astype(np.float32)
+        return mix
 
     # ------------------------------------------------------------------ encode
 
@@ -750,7 +757,10 @@ class Film:
         self.log(f"[export] {self.p['title']}: {len(self.assets)} scenes, {self.total:.1f}s, {n_frames} frames")
         with tempfile.TemporaryDirectory() as tmp:
             wav = os.path.join(tmp, "mix.wav")
-            mix = self.audio()
+            if self.peak_limit is None:
+                mix = self.audio()
+            else:
+                mix = fit_true_peak(self.mix(), self.peak_limit, tmp, self.log, mp4=bool(out_mp4))
             _write_wav_f32(wav, mix, SAMPLE_RATE)
             cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s",
                    f"{CANVAS_WIDTH}x{CANVAS_HEIGHT}", "-r", str(fps), "-i", "-", "-i", wav,
@@ -806,6 +816,60 @@ def limit_peaks(mix: np.ndarray, ceiling_db: float, block: int = 64, hold: int =
     gain = np.convolve(np.pad(held, smooth, mode="edge"), np.ones(2 * smooth + 1) / (2 * smooth + 1), mode="valid")
     per_sample = np.interp(np.arange(n), np.arange(nb) * block + block / 2, gain)
     return mix * np.minimum(per_sample, 1.0)[:, None]
+
+
+TRUE_PEAK_TARGET = -1.0  # dBTP: where the automatic review's sound check draws the line (review.py), as deliveries do
+
+
+def encoded_true_peak(mix: np.ndarray, tmp: str, mp4: bool = True) -> float | None:
+    """The true peak (dBTP, ffmpeg's EBU R128 meter, as the review measures it) of the soundtrack once encoded as the
+    export encodes it: Opus 128k for the WebM and AAC 192k for the MP4, audio only, the higher of the two. None when
+    ffmpeg gives no reading."""
+    wav = os.path.join(tmp, "peak_check.wav")
+    _write_wav_f32(wav, mix, SAMPLE_RATE)
+    outs = [(os.path.join(tmp, "peak_check.webm"), ["-c:a", "libopus", "-b:a", "128k"])]
+    if mp4:
+        outs.append((os.path.join(tmp, "peak_check.m4a"), ["-c:a", "aac", "-b:a", "192k"]))
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", wav]
+    for path, codec in outs:
+        cmd += ["-map", "0:a", *codec, path]
+    subprocess.run(cmd, check=True)
+    peaks = []
+    for path, _ in outs:
+        err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true",
+                              "-f", "null", "-"], capture_output=True, text=True).stderr
+        m = re.search(r"True peak:\s*Peak:\s*(-?\d+(?:\.\d+)?)", err)
+        if m:
+            peaks.append(float(m.group(1)))
+    for path in [wav] + [o[0] for o in outs]:
+        if os.path.exists(path):
+            os.remove(path)
+    return max(peaks) if peaks else None
+
+
+def fit_true_peak(mix: np.ndarray, ceiling_db: float, tmp: str, log=print, mp4: bool = True,
+                  target: float = TRUE_PEAK_TARGET, passes: int = 4, measure=None) -> np.ndarray:
+    """limit_peaks at ceiling_db, then the soundtrack checked as the export will encode it (part of the deviation
+    "peak_limit"). An encoder overshoots: 美猴王's mix limited to -2 dBFS came out of AAC with samples at -1.2 and a
+    true peak of -0.8 (a loud film, -12.4 LUFS; Kuafu's, at -15.8, came out at -1.4). While the encoded true peak is
+    over `target`, the ceiling goes down by the excess and 0.1 dB more and the mix is limited again (a few seconds a
+    pass: only the sound is encoded). -> the float32 mix to encode."""
+    measure = measure or (lambda m: encoded_true_peak(m, tmp, mp4))
+    ceiling = ceiling_db
+    for k in range(passes):
+        out = np.clip(limit_peaks(mix, ceiling), -1.0, 1.0).astype(np.float32)
+        if k == passes - 1:
+            break
+        tp = measure(out)
+        if tp is None or tp <= target:
+            break
+        lower = ceiling - (tp - target) - 0.1
+        log(f"[export] true peak {tp:g} dBTP once encoded, over {target:g}: peaks limited to {lower:.2f} dBFS "
+            f"instead of {ceiling:.2f}")
+        ceiling = lower
+    if ceiling != ceiling_db:
+        log(f"[export] peaks limited to {ceiling:.2f} dBFS so that the encoded film stays under {target:g} dBTP")
+    return out
 
 
 def _write_wav_f32(path: str, data: np.ndarray, sr: int):
