@@ -234,8 +234,7 @@
  "parallel": 4,
  "peak_limit": -2,
  "seam_pause": true,
- "voice_takes": {
-  "1": 6,
-  "2": 6
+ "use_voice_take": {
+  "2": 3
  }
 }
