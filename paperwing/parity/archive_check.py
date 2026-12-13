@@ -13,9 +13,11 @@ archive's images reach Paperwing's side as Paperwing's "Load from Drive" holds t
 typed by extension (googleDriveArchive.ts, EXT_TO_MIME). Use a checkout of the manifest's "paperwing" version.
 """
 import argparse
+import atexit
 import base64
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -61,6 +63,7 @@ def ts_durations(scenes, language):
 
 # ------------------------------------------------------------------ the port: the run itself
 port_dir = tempfile.mkdtemp(prefix="paperwing-archive-check-")
+atexit.register(shutil.rmtree, port_dir, ignore_errors=True)  # ~32 MB of the run's media a check
 cap = C.Capture(REPLIES)
 M.Client = lambda **kw: Client(session=cap, **{**kw, "api_key": "test-key"})
 cinema.export_story_film = lambda *a, **k: None

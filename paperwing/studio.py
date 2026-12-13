@@ -33,6 +33,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+from . import house_look as H
 from . import pipeline as P
 from .genai import Client, GeminiError, StopRun
 from .locales import get_project_audio_locale, is_locale_recorded, sanitize_archive_segment, set_locale_script, \
@@ -141,6 +142,10 @@ class Studio:
         # whose sheet of this character the film uses, as the manifest names it), "from" (that version, resolved:
         # "films/pw_houyi@3"; None until fetched), "file" (the fetched sheet, a path; None until fetched)}
         self.locked_cast = None
+        # the house look for people the run gives the film (manifest's "house_look", a deviation): None, the film's own
+        # (none, or what an earlier run saved); a name of house_look.NAMES, or house_look.OFF to take it away.
+        # put_house_look sets it at the start of the run and again after a storyboard the run makes
+        self.house_look = None
         # one lock for every change to the project, media write, save and log line, so steps running at the same time
         # (run's `parallel`) never save a half-changed project or interleave a line; re-entrant, as updates save
         self.lock = threading.RLock()
@@ -375,9 +380,23 @@ class Studio:
         p["storyboardRaw"] = {k: v for k, v in result.items() if k != "scenes"}
         if pinned:  # the locked characters' sheets from other films, in place of whatever the rebuild kept
             self.put_locked_sheets(replace=True)
+        self.put_house_look()  # the run's house look over the Director's new styleProfile (unset: the film's own)
         self.save()
         self.log(f"[stage 1] {len(scenes)} beats, {len(chars or [])} characters: "
                  f"{', '.join(c['id'] for c in chars or [])}")
+
+    def put_house_look(self) -> bool:
+        """Give the film the run's house look for people (`house_look`, a manifest's, a deviation), in its
+        styleProfile, where every picture request's style block reads it (pipeline.house_look_line); OFF takes it
+        away. Unset, the film keeps what it has. -> whether the project changed (the caller saves it)."""
+        if self.house_look is None:
+            return False
+        with self.lock:
+            style = dict(self.p.get("styleProfile") or {})
+            if not H.put(style, self.house_look):
+                return False
+            self.p["styleProfile"] = style
+        return True
 
     def _pin_cast(self, cast, pinned: list[dict], scenes: list[dict]) -> list[dict]:
         """The Director's characters with each locked one exactly as the manifest gives it (name, description, and role

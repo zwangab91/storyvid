@@ -214,6 +214,25 @@ def test_a_keyframe_sends_what_paperwing_sends_and_comes_back_as_the_films_file(
     assert all(c["what"] == "keyframe" and c["request"] for c in led["calls"])
 
 
+def test_a_generate_button_draws_with_the_films_house_look(bucket):
+    """The film's house look for people (a manifest's "house_look", saved in its styleProfile) reaches the site's
+    Generate buttons as part of the styleProfile they send: a sheet and a keyframe carry it in their style block."""
+    from paperwing import house_look as H
+    svc, gem = make_service(bucket)
+    p = project(bucket)
+    style = {**p["styleProfile"], "houseLook": H.text("chinese"), "houseLookName": "chinese"}
+    status, out = svc.handle("style-sheet", {"title": p["title"], "styleProfile": style, "imageQuality": "high",
+                                             "character": {"id": "kuafu", "name": "夸父", "role": "Hero",
+                                                           "description": "A giant in a hemp tunic"}}, claims())
+    assert status == 200, out
+    status, out = svc.handle("keyframe", {"storyTitle": p["title"], "sceneTitle": "Beat 1", "visualPrompt": "Visual 1",
+                                          "backgroundTone": "daylight-paper", "styleProfile": style,
+                                          "imageQuality": "high", "useCastMode": True}, claims())
+    assert status == 200, out
+    texts = [part["text"] for _, _, body in gem.calls for part in body["contents"][0]["parts"] if "text" in part]
+    assert len(texts) == 2 and all("\n- " + H.text("chinese") + "\n- Strict constraints:" in t for t in texts)
+
+
 def test_pictures_that_are_not_the_studios_files_are_refused_before_anything_is_spent(bucket):
     svc, gem = make_service(bucket)
     p = project(bucket)

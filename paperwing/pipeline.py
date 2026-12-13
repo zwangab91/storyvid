@@ -112,6 +112,15 @@ BACKDROP_MAP = {
 }
 
 
+def house_look_line(style_profile: dict) -> str:
+    """The style block's line for the film's house look for people (styleProfile.houseLook; a manifest's
+    "house_look", paperwing/house_look.toml; a deviation): "" when the film has none, so the block is Paperwing's. It
+    goes into every picture request (the character sheets and the keyframes, in both of the block's modes), where
+    characterBible and styleNotes reach neither a dedicated sheet nor a cast-mode keyframe."""
+    look = style_profile.get("houseLook")
+    return f"- {look.strip()}" if isinstance(look, str) and look.strip() else ""
+
+
 def compile_carle_style_block(style_profile: dict, include_character_bible: bool = True) -> str:
     palette = style_profile.get("palette") or []
     if include_character_bible:
@@ -132,6 +141,7 @@ def compile_carle_style_block(style_profile: dict, include_character_bible: bool
          if swatches else ""),
         (f"- Art direction notes: {style_profile['styleNotes']}"
          if include_character_bible and style_profile.get("styleNotes") else ""),
+        house_look_line(style_profile),  # a deviation, in both modes; "" without one, as Paperwing's block
         "- Strict constraints: Edge-to-edge full-bleed 16:9 2D children’s picture-book collage illustration ONLY. "
         "Absolutely NO picture frames, NO painted borders, NO white/cream margins framing dark skies, NO blank "
         "rectangular background voids, NO 3D CGI, NO glossy plastic rendering, NO digital airbrush gradients, NO "

@@ -272,6 +272,11 @@ after saving everything: export locally with the command above.
   at three hooks. Paperwing's own models stay in `pipeline.py` as Paperwing writes them (the parity check compares
   those requests), so changing what films use by default is a code change, a documented deviation and the owner's
   call.
+- **The house look for people** (the owner's brand decision, 2026-12-13): every new film's manifest names its house
+  look, `"house_look": "chinese"` (Chinese myths and stories set in China), `"european"` (Grimm, Andersen, Perrault,
+  English tales) or `"people"` (no particular folk). The texts are in `paperwing/house_look.toml`; the film keeps the
+  one it was given, and it goes into every sheet and keyframe request (ARCHITECTURE.md, Deviations). Films in
+  production change only if their manifest names one.
 
 ## Backlog (proposed in chat, Dec 2026; confirm priorities with the owner)
 

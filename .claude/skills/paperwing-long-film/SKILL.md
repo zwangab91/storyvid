@@ -85,7 +85,7 @@ Path A, a film that already exists (`films/pw_<name>`); the run is an experiment
 
 ```json
 {"kind": "paperwing", "film": true, "story": "<name>_long_<lang>.txt", "mode": "fresh-rebuild", "beats": "story",
- "image_model": "gemini-nano-banana-3", "pronunciation": "<entries>",
+ "image_model": "gemini-nano-banana-3", "pronunciation": "<entries>", "house_look": "<chinese|european|people>",
  "budget_usd": <the film's spend.json total + this run's cap>, "minutes": 130,
  "export": true, "review": true, "parallel": 4, "seam_pause": true}
 ```
@@ -99,8 +99,16 @@ run, which spends far less, and lets the proven fallback (one full build) run wi
 {"kind": "paperwing",
  "custom": {"title": "<English title>", "nativeTitle": "<native title>", "language": "<zh|en>", "source": "<name>_long_<lang>.txt"},
  "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "<entries>",
+ "house_look": "<chinese|european|people>",
  "budget_usd": <this run's cap>, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}
 ```
+
+`house_look` draws the film's people in the Paperwing house look (the owner's brand decision of 2026-12-13): round,
+simple picture-book faces with warm cheeks, adults with real proportions, and the dress of the story's folk
+(`paperwing/house_look.toml`). Every new film sets it: `"chinese"` for Chinese myths, fables and stories set in China;
+`"european"` for Grimm, Andersen, Perrault and English tales set in Europe; `"people"` otherwise (Aesop's or Kipling's
+animals with the odd human). It is saved with the film, so the fix manifest need not repeat it. On Path A the rebuild
+draws every picture again, so the long version takes it; the film's older versions keep their look.
 
 **The fix manifest** `pw_<name>_long_fix.json` continues the film without a new storyboard. Every round edits it,
 and every run applies all of it again, so it holds the film's whole direction:
@@ -167,7 +175,10 @@ Kuafu's lessons but has not been run end to end yet; the proven fallback is one 
 4. **Look at the pictures**: `python3 -I $S/film_grid.py /tmp/<name>/1 /tmp/<name>/grid1.png` (keyframes, since there
    are no clips yet) and the cast sheets (`characters[].referenceSheetImage`); Read the PNGs. Look for groups drawn as
    copies, a prop that changes hands or vanishes between neighbouring keyframes, mid-action poses, five similar
-   framings in a row, details the narration names but the picture lacks, and an off-model hero.
+   framings in a row, details the narration names but the picture lacks, and an off-model hero. Check the people:
+   drawn in the house look (round, simple faces with warm cheeks, adults with adult proportions, not baby-faced; the
+   folk's dress, never modern), and every person in a group different in age, height, build, face, hair and colours.
+   A sheet or keyframe that misses it gets a `visual` (keyframe) or `recast` (sheet) that says what is wrong.
 5. **Check what the storyboard kept of the manuscript.** The Director retells it in its own beat-sized lines, which
    is fine; word for word is not the goal. But Kuafu's storyboard dropped 后土 and added a contradiction, and both
    were found only after the clips were paid for. Run:
@@ -215,7 +226,8 @@ on 4–6.
    eight scores with reasons, the film-level issues by beat, the story and voice problems, every failing clip's major
    findings with a first move, and which new takes got better or worse.
 3. **Look** at every beat you might touch: `python3 -I $S/contact.py /tmp/<name>/cur /tmp/<name>/c<N>.png 12 14 27`
-   (the keyframe, then frames at 2/35/65/97 %). The judges miss faults and invent some; the strip decides.
+   (the keyframe, then frames at 2/35/65/97 %). The judges miss faults and invent some; the strip decides. Check the
+   people too: still in the house look, and no two alike in a group.
    `python -m paperwing review /tmp/<name>/cur --strips /tmp/<name>/strips<N>` shows close-ups of each major finding.
 4. **Put back** takes that got worse: `python3 $S/dispatch.py task=take area=experiments experiment=<name>-long
    retake="14@3 22@3" marked_by=claude` (free). The next run renders with them.

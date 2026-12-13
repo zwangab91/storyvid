@@ -83,6 +83,30 @@ def test_changes_are_kept_in_the_draft_and_save_version_makes_the_next_version(s
     assert code == 200 and body["draft"] is False and js("GET", f"/api/ui/versions?key={KEY}")[1]["draft"] is None
 
 
+def test_the_films_house_look_stays_in_its_style_through_a_draft_and_a_version(studio, bucket):
+    """A key the screens do not know in the film's styleProfile (the house look a manifest saved: "houseLook",
+    "houseLookName") is served with the film and kept by every change saved from the screens."""
+    s = studio()
+    js = s["json"]
+    s["login"]()
+    film = stories(js)[-1]
+    film["styleProfile"] = {**film["styleProfile"], "houseLook": "PEOPLE, THE PAPERWING HOUSE LOOK: round faces.",
+                            "houseLookName": "people"}
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": "0", "project": film})
+    assert code == 200 and body["draft"], body
+    film = stories(js)[-1]
+    assert film["styleProfile"]["houseLookName"] == "people"
+    film["scenes"][0]["narrationText"] = "The hare laughs."  # another change, made on top
+    code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 1, "draftGen": body["draftGen"], "project": film})
+    assert code == 200, body
+    code, body = js("POST", "/api/ui/commit", {"key": KEY, "draftGen": body["draftGen"]})
+    assert code == 200 and body["version"] == 2, body
+    p = json.loads(bucket["st"].record("films", KEY)["records"]["project.json"])
+    assert p["styleProfile"]["houseLook"] == "PEOPLE, THE PAPERWING HOUSE LOOK: round faces."
+    assert p["styleProfile"]["houseLookName"] == "people" and p["scenes"][0]["narrationText"] == "The hare laughs."
+    assert stories(js)[-1]["styleProfile"]["houseLookName"] == "people"
+
+
 def test_discard_continue_from_a_version_and_a_draft_a_run_overtook(studio, bucket):
     s = studio()
     js = s["json"]

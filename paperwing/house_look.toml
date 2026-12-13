@@ -1,0 +1,28 @@
+# The Paperwing house look for people: one way of drawing every human figure across Paperwing's films, for brand
+# consistency (the owner's decision of 2026-12-13). Picture-book people: round, simple faces with warm cheeks, adults
+# with real proportions and bearing; the race, costume and colours true to the story's setting and shared by stories of
+# the same tradition; every person in a group different, never cloned. paperwing/house_look.py reads this file and
+# checks it when it loads.
+#
+# A manifest names an entry in "house_look":
+#
+#   "house_look": "chinese"     people, then [folk.chinese]: Chinese myths, fables and stories set in China
+#   "house_look": "european"    people, then [folk.european]: Grimm, Andersen, Perrault, English tales set in Europe
+#   "house_look": "people"      people alone: a story with no particular folk (animals with the odd human)
+#   "house_look": "off"         takes a film's saved house look away
+#
+# The text is saved with the film (styleProfile.houseLook, and its name in styleProfile.houseLookName), so later runs
+# and the site's Generate buttons keep it. It goes into the style block every picture request carries
+# (pipeline.compile_carle_style_block): the character sheets and the keyframes. Absent, a film keeps what it has; a
+# film without one is drawn as Paperwing draws it (a deviation, off by default: docs/ARCHITECTURE.md, Deviations).
+#
+# A new folk is a new [folk.<name>] table with a "text". Changing a text changes only films whose manifest names it
+# again: a film keeps the text it was saved with until then.
+
+people = "PEOPLE, THE PAPERWING HOUSE LOOK (this sets how every human figure, gods and immortals in human form included, is drawn; each character's own description sets who they are): picture-book people cut from hand-painted tissue paper, warm and simple, never photographic or realistic portraiture. Faces are round to softly oval with small simple features: small dark eyes, a short soft nose, a small mouth, warm rosy cheeks and expressive brows. Adults keep natural adult proportions, about six heads tall, with real bearing and strength, heroes broad and heroic; children are small and rounder. Age and character show through silhouette, posture, hair, beard and clothes, with only a few simple lines for old age, never detailed wrinkles or realistic skin. Every person in a group is individually different in age, height, build, face shape, hairstyle and clothing colour: never two identical or mirrored people."
+
+[folk.chinese]
+text = "Ordinary people in this story are ancient Chinese village folk (East Asian), dressed for the story's legendary past and never in modern clothes: cross-collar hemp or cotton tunics with sash belts, wrap skirts or loose trousers bound at the shin, straw sandals, straw hats or cloth head-wraps; hair in topknots, buns or braids; earth tones (ochre, umber, indigo, sage, rust) with a few brighter accents for children and festivals."
+
+[folk.european]
+text = "Ordinary people in this story are European country folk of the old fairy-tale past and never in modern clothes: linen shirts, wool waistcoats and breeches, long skirts with aprons and shawls, bonnets, caps and kerchiefs, wooden clogs or worn leather shoes; earthy blues, browns, russet and cream, with brighter accents for children and holidays."

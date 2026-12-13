@@ -58,6 +58,10 @@ Cloud Run uses (paperwing/job.py).
                        "role": "...", "description": "...",  # Director as Paperwing's locked cast; "sheet_from"
                        "sheet_from": "films/pw_houyi@3"}],   # (optional): use that version's sheet of the same id
                                                       # (absent: the Director designs the cast)
+      "house_look": "chinese",                        # optional: draw people in the Paperwing house look, the people
+                                                      # text and a folk's from house_look.toml (chinese, european;
+                                                      # "people": the people text alone; "off" takes it away); saved
+                                                      # with the film (absent: as the film has it)
       "story": "kuafu_zh.txt",                        # optional, with "film": the story text (a file beside the
                                                       # manifest), set at the start of every run as typed into
                                                       # Paperwing's Source Story Manuscript
@@ -220,6 +224,17 @@ copied, and a paid run that needs one without it is refused. A run that keeps it
 only where the character has none (the sheets remade); a character it does not have, or has with another description
 or sheet, is reported and left as it is. Absent, the Director designs the cast, as Paperwing's Auto Produce
 (docs/ARCHITECTURE.md, "Deviations"). Not with "paperwing": "b6556b2", which had no locked cast.
+
+"house_look" draws the film's people in the Paperwing house look (the owner's brand decision of 2026-12-13): one way of
+drawing every human figure across the films, with the folk's race, costume and colours true to the story's setting. It
+names an entry of paperwing/house_look.toml: a folk ("chinese", "european"), whose text follows the people text, or
+"people" for the people text alone; "off" takes a film's house look away; any other name is refused, with the names
+the file has. The text is saved with the film, in its styleProfile ("houseLook", and "houseLookName" the name), at the
+start of the run and again after a storyboard the run makes (the Director writes a new styleProfile), so later runs and
+the site's Generate buttons keep it; it goes into the style block of every picture request (the character sheets and
+the keyframes; pipeline.house_look_line). It changes only pictures drawn from then on: give PAPERWING_REMAKE "sheets
+keyframes" (or "visual") to draw a film's pictures again with it. Absent, the film keeps what it has (none: Paperwing's
+style block). The estimate does not change (a deviation, off unless set: docs/ARCHITECTURE.md, "Deviations").
 """
 from __future__ import annotations
 
@@ -239,6 +254,7 @@ from .moods import normalize_pronunciation_guide
 from .studio import MODES, STAGES, Studio, custom_project, is_scene_voice_fresh, now_ms, pilot_project, \
     run as run_studio
 from . import archive as A
+from . import house_look as H
 from .choices import CLIP_WORDS, MAX_TAKES, Choices, ManifestError, clip_model_from, clip_words, \
     clips_from, clips_text, image_model_from, takes_from  # noqa: F401 (the manifest's model settings: choices.py)
 from . import review as R
@@ -615,6 +631,26 @@ def locked_cast_from(m: dict) -> list[dict]:
     return out
 
 
+def house_look_from(m: dict) -> str:
+    """The manifest's "house_look": a name of house_look.toml (house_look.NAMES: "people", or a folk such as "chinese")
+    or "off", which takes a film's house look away; raises ManifestError for any other value, naming those the file
+    has."""
+    v = m["house_look"]
+    if v == H.OFF or v in H.NAMES:
+        return v
+    raise ManifestError(f'"house_look" must name an entry of house_look.toml ({", ".join(H.NAMES)}) or be "{H.OFF}", '
+                        f"not {v!r}")
+
+
+def house_look_words(project: dict, had: str | None, look: str | None) -> str:
+    """The plan line's words for the house look the run's pictures are drawn with (`had`: the one the film had,
+    house_look.described; `look`: the manifest's)."""
+    now = H.described(project.get("styleProfile"))
+    if now is not None:
+        return "; people drawn in the house look" + (f" ({now})" if now else "")
+    return "; the house look taken off" if look == H.OFF and had is not None else ""
+
+
 def fetch_locked_sheets(locked: list[dict], st, folder: str, media: bool = True, log=print) -> dict:
     """For each locked character with "sheet_from": read that version's record (the latest without @N) from the store
     `st` (store.Store), find its character of the same id and that one sheet, and download the sheet into `folder`
@@ -738,6 +774,8 @@ def load(path: str) -> dict:
         raise ManifestError('"peak_limit" must be a number of dBFS from -6 to -0.5 (e.g. -2)')
     if "seam_pause" in m:
         seam_pause_from(m)
+    if "house_look" in m:
+        m["_house_look"] = house_look_from(m)
     try:
         m["_voice_takes"], m["_use_voice_take"] = V.parse(m)
     except V.VoiceTakeError as e:
@@ -1045,6 +1083,11 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             sc["recordedNarrationText"] = sc["narrationText"]
             sc["recordedPronunciationGuide"] = normalize_pronunciation_guide(project.get("pronunciationGuide"),
                                                                              sc.get("pronunciationNotes"))
+    look = m.get("_house_look")  # None: the film keeps the house look it has (none: Paperwing's style block)
+    had_look = H.described(project.get("styleProfile"))
+    if look is not None:  # in memory here: the plan line says what the pictures are drawn with
+        project["styleProfile"] = dict(project.get("styleProfile") or {})
+        H.put(project["styleProfile"], look)
     locked = m.get("_locked_cast") or []
     staged = staged_sheets(locked, os.environ.get("PAPERWING_LOCKED_SHEETS")) if locked else {}
     est = estimate(project, mode, m["_dub"], stages, version, beats=beats, **choices.prices(),
@@ -1083,6 +1126,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + ((f"; the Director asked for {beats_text(beats)}" if est["storyboard"] else
             f"; beats: {beats_text(beats)} is for a new storyboard, and this run keeps the film's") if beats else "")
         + locked_words
+        + house_look_words(project, had_look, look)
         + (f"; Paperwing {version} (Nov 30) requests" if version != PAPERWING else "")
         + (f"; then a review (~${review_usd:.2f})" if checking == "on" else
            "; then the free checks" if checking == "free" else "")
@@ -1110,6 +1154,13 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     studio.paperwing = version  # unset: 32bc637's requests
     if locked:
         studio.locked_cast = locked_entries  # unset: the Director designs the cast, as Paperwing's Auto Produce
+    if look is not None:  # unset: the film's own house look; given, it is put back after a storyboard the run makes
+        studio.house_look = look
+        if studio.put_house_look():  # an existing film (a new one has it already, from the project above)
+            with studio.lock:
+                studio.save()
+            log("[paperwing] the house look taken off" if look == H.OFF else
+                f"[paperwing] people drawn in the house look ({look}), saved with the film")
     for s in retake_scenes(studio.p, retake, mode, stages) if retake else []:
         studio.update_scene(s["id"], RETAKE_DROPS)  # saved: a run that stops before the new clip still lacks one
     if remake:  # saved: a run that stops part-way still lacks what it had not made again

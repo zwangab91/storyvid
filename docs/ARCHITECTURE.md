@@ -129,6 +129,7 @@ request sent by its real server functions). For AI Studio's Kuafu at `b6556b2` a
 | `cinema.py`, `canvas.py`, `audio_param.py`, `fonts.py` | `src/utils/cinemaEngine.ts`: a CanvasRenderingContext2D stand-in on Skia (HarfBuzz shaping, per-character font fallback, the web fonts the page loads with Chrome's weight matching and optical sizing), and Web Audio `AudioParam` automation rendered incrementally |
 | `manifest.py` | `"kind": "paperwing"` manifests (`paperwing/runs/`), made by `python -m paperwing make` on Cloud Run |
 | `models.toml`, `models.py`, `choices.py`, `fal.py` | not ported: the models and ways of asking a manifest may choose in place of Paperwing's (the deviations `image_model`, `clip_model`, `clips`, `takes`, below); the catalogue with settings and prices, its reader, a run's choices, the fal.ai client |
+| `house_look.toml`, `house_look.py` | not ported: the Paperwing house look for people (the deviation `house_look`, below); its texts, and their reader |
 | `archive.py` | `src/utils/googleDriveArchive.ts` `loadProjectFromDrive` ("Load from Drive"): a Paperwing Studio archive folder (`project_manifest.json`, `01_story/` … `06_renders/`) as a project, for a manifest's `"archive"` |
 | `gcs.py`, `store.py` | not ported (Paperwing saves to Drive by hand): the bucket and its film versions, below |
 | `pilots.json`, `pilot_assets/` | `src/data/pilotStories.ts` and the pilot art Paperwing ships |
@@ -625,6 +626,38 @@ the requests and an upstream change ports line by line.
   designs a new cast: fix a description there with `"locked_cast"`), an archive manifest (its `"remake"`), `"paperwing":
   "b6556b2"` (for comparing with AI Studio's own films) and stages without `sheets`. A run with it unset is
   Paperwing's; the sheet request itself is Paperwing's (the parity check's `sheet` case).
+- `"house_look"` (a manifest key, a name in `house_look.toml`: `chinese`, `european` or `people`, or `off`; unset by
+  default): draw the film's people in the Paperwing house look. On 2026-12-13 the owner chose one way of drawing
+  people across Paperwing's films, for brand consistency: picture-book people, with round, simple faces and warm
+  cheeks, but adults with real proportions and bearing (not baby-faced); the race, costume and colours true to the
+  story's setting, shared by stories of the same tradition; every person in a group different, never cloned. It is
+  for new films, and for any film whose manifest asks for it; films in production change only if theirs does.
+  - The text. `house_look.toml` holds a `people` text (how every human figure is drawn, gods and immortals in human
+    form included) and one text per folk (`[folk.chinese]`, `[folk.european]`: dress, hair and colours of the
+    story's ordinary people). A folk name sends `people` and then the folk's text; `people` sends that text alone (a
+    story with no particular folk, such as animals with the odd human). `house_look.py` reads and checks the file;
+    a new folk is a new table there. `manifest.load` refuses any other name, listing those the file has.
+  - Where it goes. Into the style block, `pipeline.compile_carle_style_block`, as one more line before the strict
+    constraints (`pipeline.house_look_line`), in both of its modes. Every picture request takes its style from that
+    block: the dedicated character sheets, the master sheet, and the keyframes in cast mode and in Paperwing's other
+    modes. The project's `characterBible` and `styleNotes` reach neither a dedicated sheet nor a cast-mode keyframe,
+    which is what the films use, so the house look could not go there. Omni's clip request has no style block: a
+    clip gets the house look only through its pictures (the keyframe as frame 0, and the tagged characters' sheets).
+    Without a house look the line is empty and the block is Paperwing's, byte for byte (the parity check).
+  - Where it is kept. In the film's `styleProfile`: `houseLook` (the text) and `houseLookName` (the name). So later
+    runs, the site's Rebuild From Scratch and Auto Produce (Cloud Run runs without the key) and the site's Generate
+    buttons (`service.py`, which get the styleProfile from the screens) all draw with it. The site's screens keep
+    styleProfile keys they do not know: they spread the old styleProfile when they change it, send it whole with each
+    Generate, and save the whole project to the film's draft, which the site's API keeps whole
+    (`test_paperwing_ui.py`). They do not show it. The automatic review's film judge reads every text in the
+    styleProfile as the intended look, so it sees the house look too.
+  - When it is applied. `manifest.run` sets it (`Studio.put_house_look`) when the run starts, and
+    `Studio.stage1_storyboard` sets it again over the Director's new styleProfile when the run makes a storyboard (a
+    fresh rebuild, or a new story). Without the key a run keeps the film's own (the storyboard step merges into the
+    old styleProfile); `off` takes it away. Only pictures drawn from then on change: on a film already made, give
+    `remake` `sheets keyframes` (or a beat's `"visual"`) to draw them again with it. The dry run's plan line says
+    "people drawn in the house look (chinese)"; the estimate does not change.
+  - A run with it unset, on a film that has none, is Paperwing's, and the parity check still compares those requests.
 - `"review"` (a manifest key; `PAPERWING_REVIEW`, the workflow's `review` input, overrides it; off by default): the
   automatic review above, after the run's last Paperwing step. It adds calls (`REVIEW_MODEL`) but changes none of
   Paperwing's requests or their order; `only` runs nothing of Paperwing's.
@@ -1188,6 +1221,7 @@ storyvid/
 │   ├── estimate.py     # what a run would pay for (the dry run, the site's Auto Produce dialog, the service)
 │   ├── models.toml     # models a manifest may choose instead of Paperwing's, their settings and prices (models.py)
 │   ├── choices.py      # a run's model and clip choices (image_model, clip_model, clips, takes); fal.py: fal.ai
+│   ├── house_look.toml # the house look for people a manifest names ("house_look"; house_look.py reads it)
 │   ├── gcs.py, store.py, previews.py   # the bucket, film versions, the Library's preview copies
 │   ├── parity/         # the parity check against Paperwing's TypeScript server
 │   ├── webapp/         # the site's API (hosted.py, served by api/studio.py; runs.py: runs, tickets) and its preview
