@@ -8,7 +8,9 @@ CGI blends tangible historical surroundings with an increasingly extraordinary d
 This brief supersedes narration-led planning for the Tianmu project. The poem supplies its imagery, emotional
 movement, and final assertion of freedom. It does not impose a spoken line on every shot or require a continuous
 recital of every verse. This is a creative direction and proposed dramatic structure, not a finished screenplay,
-historical reconstruction, or approved generation plan. Existing Paperwing film defaults remain unchanged.
+historical reconstruction, or approved generation plan. The accompanying
+[screenplay and pilot package](../paperwing/runs/tianmu/README.md) develops this proposal into a first dramatic draft.
+Existing Paperwing film defaults remain unchanged.
 
 ## What the reference establishes
 
@@ -49,11 +51,11 @@ fixed shot count or a requirement to pad generated clips to particular lengths.
 
 | Sequence | Working time | Dramatic function |
 | --- | --- | --- |
-| Court and departure | 0:00–1:30 | Establish Li Bai's character through a consequential encounter. Use looks, restraint, behavior, and a concrete departure rather than explaining his personality. |
-| Farewell among friends | 1:30–3:00 | Give the journey a human relationship and an unresolved question. Dialogue creates a reason to enter the dream. |
-| Moonlit crossing and ascent | 3:00–5:30 | Turn movement through water and mountain into discovery, effort, and changing expectations. Alternate intimate action with landscape scale. |
-| Storm and threshold | 5:30–7:00 | Build uncertainty and physical danger with clear geography. A sound, action, or revelation changes the apparent rules of the world. |
-| The celestial assembly | 7:00–10:30 | Deliver wonder, then an emotional complication. Li Bai responds and acts; the sequence does more than display palaces and immortals. |
+| Court and departure | 0:00–1:40 | Establish Li Bai's character through a consequential encounter. Use looks, restraint, behavior, and a concrete departure rather than explaining his personality. |
+| Farewell and falling asleep | 1:40–3:20 | Give the journey a human relationship and an unresolved question. Dialogue creates a reason to enter the dream. |
+| Moonlit crossing and ascent | 3:20–6:35 | Turn movement through water and mountain into discovery, effort, and changing expectations. Alternate intimate action with landscape scale. |
+| Storm and threshold | 6:35–8:15 | Build uncertainty and physical danger with clear geography. A sound, action, or revelation changes the apparent rules of the world. |
+| The celestial assembly and its loss | 8:15–10:30 | Deliver wonder, then an emotional complication and abrupt waking. Li Bai responds and acts; the sequence does more than display palaces and immortals. |
 | Awakening and chosen departure | 10:30–12:30 | Let the disappearance of the dream have an emotional cost. Resolve the human question through a decision, an image, and, if earned, a selected line of the poem. |
 
 Write scene objectives and turns before expanding this into a screenplay. A scene needs an entry state, an action
@@ -113,5 +115,7 @@ Review the film at two levels:
    coherent visual and musical motifs, and an ending earned by the opening.
 
 Automated quality checks can flag technical defects; they cannot certify the studio-quality ambition. Use human
-review of performance, the assembled scenes, and the final sound mix. The next creative deliverable is a screenplay
-and scene treatment built to this brief, followed by an animatic and a separately budgeted production plan.
+review of performance, the assembled scenes, and the final sound mix. The
+[screenplay draft](../paperwing/runs/tianmu/SCREENPLAY_ZH.md) and
+[pilot plan](../paperwing/runs/tianmu/PILOT_PLAN.md) are available for editorial review. The next step is a timed
+performance and animatic, followed by a complete, separately budgeted production plan.

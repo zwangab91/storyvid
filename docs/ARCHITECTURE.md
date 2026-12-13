@@ -14,7 +14,9 @@ history from that date back.)
 Proposed extensions are documented separately in [Multi-model film pipeline design](MULTIMODEL_PIPELINE_DESIGN.md):
 provider-qualified image, video, speech, and music routes; an agent-assisted ChatGPT image handoff; local model
 workers; and an explicit dramatic film mode with a photorealistic profile. The
-[Tianmu creative brief](TIANMU_CREATIVE_BRIEF.md) defines the scene, performance, and sound direction. These proposals
+[Tianmu creative brief](TIANMU_CREATIVE_BRIEF.md) defines the scene, performance, and sound direction; its
+[screenplay and pilot package](../paperwing/runs/tianmu/README.md) provides the draft scenes, bilingual lines and
+pilot edit worksheet. These proposals
 are not implemented by this documentation change. The runtime behavior and production defaults described below
 remain the current system.
 

@@ -32,6 +32,8 @@ manifest (paperwing/runs/*.json: the story, budget_usd, minutes)
 - **Proposed multi-model pipeline:** [design and execution modes](docs/MULTIMODEL_PIPELINE_DESIGN.md), covering
   image, video, speech, and music routing, including the agent-assisted ChatGPT image handoff and a dramatic film
   mode. The [Tianmu creative brief](docs/TIANMU_CREATIVE_BRIEF.md) defines the film's performance and visual direction.
+  Its [screenplay and pilot package](paperwing/runs/tianmu/README.md) contains the Mandarin dramatic draft, English
+  captions, and a 90-second pilot shot plan.
   Documentation only; existing production defaults are unchanged.
 
 ```bash

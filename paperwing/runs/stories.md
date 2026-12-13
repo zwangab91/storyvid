@@ -30,3 +30,13 @@ Kuafu and Jingwei about 8 beats, $7.45 (the current ~200-character texts: about 
 $8.26 (current text: $6.64). The Director condenses long texts, so films usually come in under these.
 For the Chinese texts, check 禺谷 (Yúgǔ), 发鸠山 (Fājiū Shān) and 柘树 (zhèshù) by ear, or set them in the
 Pronunciation Guide.
+
+## Dramatic film drafts
+
+These are development documents, **not narration texts for `task=story` or executable generation manifests**.
+Their runtime comes from acted scenes and the edit, not the speech-length estimator. Owner review and a complete
+budget precede paid production.
+
+| Package | Film | Sources and choices | Independent reading |
+| --- | --- | --- | --- |
+| [Tianmu](tianmu/README.md): Mandarin screenplay, English captions, 90-second pilot plan | 《梦游天姥》, target 12:30; owner approval pending | Li Bai's complete poem checked 2026-12-13 against a [pinned anthology transcription](https://github.com/chinese-poetry/chinese-poetry/blob/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%85%A8%E5%94%90%E8%AF%97/%E5%94%90%E8%AF%97%E4%B8%89%E7%99%BE%E9%A6%96.json). [Adaptation notes](tianmu/ADAPTATION_NOTES.md) list retained imagery, the invented court/friend/host scenes, and omissions. Three poem excerpts are spoken; action and dialogue carry the rest. | Three fresh readers; final scores 5/4/4/5/5/5/4/5/5 (spirit, sources, shape, ending, transitions, voice, music, pictures, audience). Inferred spirit matched. Continuity fixes incorporated; final caption pass included the time-change intertitle. Actual duration, acting, sound and synchronization await rehearsal/animatic. |

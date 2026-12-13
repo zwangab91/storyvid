@@ -249,6 +249,8 @@ design does not grant a generation budget or establish shared billing between Ch
 ## 7. Film continuity and timing
 
 **Dramatic structure.** The [creative brief](TIANMU_CREATIVE_BRIEF.md) governs Tianmu's screenplay and scene review.
+The [development package](../paperwing/runs/tianmu/README.md) contains the draft screenplay, bilingual lines, and
+pilot shot worksheet. Its times and quantities are planning data, not an executable legacy manifest.
 The poem supplies imagery, emotional movement, and selected words; it is not a mandatory continuous narration track.
 Scenes must develop character and change the situation through dialogue, action, reaction, or revelation. Assess the
 whole sequence and its cuts, not just whether each generated clip depicts a verse attractively.
