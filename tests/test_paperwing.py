@@ -356,6 +356,26 @@ def test_seam_pause_timings():
     assert t2[2]["clipDelaySec"] == pytest.approx(1.2)
 
 
+def test_a_pickup_beat_meets_its_neighbours_at_a_seam():
+    """A line recorded on its own (a one-beat chapter is a pickup) has no One-Take span, but the cut into it or out of
+    it is as tight as a chapter seam (houyi-long v1: 0.29 s before its last line), so it gets the pause too."""
+    from paperwing.cinema import scene_timings, is_one_take_seam
+    p = _seam_project()
+    m = p["masterNarrationTracks"]
+    pick = {"id": "s5", "index": 5, "narrationAudio": "media/pickup-5.wav", "narrationDurationSec": 4.0,
+            "motionMode": "ai-video", "videoClipUrl": "media/clip-5.mp4", "videoDurationSec": 8, "pauseAfterSec": None}
+    silent = {"id": "s6", "index": 6, "motionMode": "ai-video", "videoClipUrl": "media/clip-6.mp4",
+              "videoDurationSec": 6, "pauseAfterSec": None}
+    p["scenes"] = p["scenes"] + [pick, dict(pick, id="s7", index=7), silent]
+    s = p["scenes"]
+    # 2 -> 3 a chapter seam, 4 -> 5 into a pickup, 5 -> 6 between two pickups; never into or out of a silent beat
+    assert [is_one_take_seam(s[i], s[i + 1], m) for i in range(6)] == [False, True, False, True, True, False]
+    assert not is_one_take_seam(dict(pick, narrationAudio=None), s[5], m)
+    t, plain = scene_timings(p, seam_pause=1.0), scene_timings(p)
+    assert [x["padBeforeSec"] > 0 for x in t] == [False, False, True, False, True, True, False]
+    assert sum(x["durationSec"] for x in t) == pytest.approx(sum(x["durationSec"] for x in plain) + 3.0)
+
+
 def test_seam_pause_in_the_render_and_the_review_timeline(made):
     """The fake film is two One-Take chapters: the voice after the seam starts the pause later, nothing before it moves,
     and the review's timeline is the render's."""

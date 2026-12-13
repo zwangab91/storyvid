@@ -110,9 +110,19 @@ def resolve_seam_pause(project: dict, override=None) -> float | None:
     raise ValueError(f"seam pause must be true, \"natural\", a number of seconds or off (got {v!r})")
 
 
+def _narrated(scene: dict, masters) -> bool:
+    """The beat plays a voice: a One-Take span, or a line recorded on its own (a pickup: a one-beat chapter, a
+    re-recorded line)."""
+    if get_scene_one_take_span(scene, masters):
+        return True
+    nd = scene.get("narrationDurationSec")
+    return bool(scene.get("narrationAudio") and _num(nd) and nd > 0)
+
+
 def is_one_take_seam(prev: dict, nxt: dict, masters) -> bool:
-    """Two beats that both play a One-Take span but not one continuing the other: a chapter ends between them."""
-    return bool(get_scene_one_take_span(prev, masters) and get_scene_one_take_span(nxt, masters)
+    """Two narrated beats whose voices were not read in one take, so nothing but the slices' 0.14 s and 0.08 s trims
+    (or a pickup's 0.15 s preroll) lies between them: a chapter ends between them, or one of them is a pickup."""
+    return bool(_narrated(prev, masters) and _narrated(nxt, masters)
                 and not is_contiguous_one_take_pair(prev, nxt, masters))
 
 

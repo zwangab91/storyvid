@@ -211,7 +211,8 @@ after saving everything: export locally with the command above.
 - Narration is recorded in One-Take chapters of up to six beats, and each scene lasts exactly its slice of the take:
   inside a chapter two lines are the narrator's own pause apart (~1.1 s), but where one chapter meets the next the
   next line starts ~0.1 s after the last one ends (Kuafu's 5-minute film: eight such seams). `"seam_pause": true` in
-  a manifest (saved with the film as `"seamPause"`) gives each seam the film's own pause, free (a deviation;
+  a manifest (saved with the film as `"seamPause"`) gives each seam (and each cut into or out of a line recorded on
+  its own, a pickup) the film's own pause, free (a deviation;
   ARCHITECTURE.md). The long-film skill's `scripts/gaps.py` measures every cut.
 - `paperwing/runs/aistudio/kuafu/` is AI Studio's own 夸父 as a Paperwing Studio archive (its Drive folder, without
   clips or master films). A manifest's `"archive"` starts a run from it (`archive.py` opens it as Paperwing's "Load

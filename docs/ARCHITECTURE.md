@@ -412,7 +412,7 @@ the requests and an upstream change ports line by line.
   plays under the next dissolve), the rest is silence at the start of the scene after, its voice starting that much
   later; if that beat's clip is short too, it starts that much later as well (never later than its voice), holding its
   first frame, the keyframe, under the dissolve. Only seams change; no clip, voice or keyframe is made again, so it is
-  free. Kuafu's eight seams went to 1.21-1.29 s, the film 9.4 s longer. `review.timeline` and `visible_seconds` use
+  free. Kuafu's eight seams went to 1.21-1.29 s, the film 9.4 s longer. A pickup (a line recorded on its own, such as a one-beat last chapter) counts too: the cut into or out of it is as tight (its own 0.15 s preroll; houyi-long v1's last line came 0.29 s after the one before), so it gets the same pause. `review.timeline` and `visible_seconds` use
   the same timings, so the review's beat times match the render. The site's Screening Room plays the project in the
   browser with Paperwing's own engine, so its live preview keeps Paperwing's timing; the rendered films (the Library's
   player, the downloads) have the pauses.
