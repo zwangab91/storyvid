@@ -103,7 +103,7 @@
   "46": "The whole sun, with Jinwu standing inside it, rises slowly and steadily up from the treetop toward the top of the frame, the last turquoise drops falling from it; Jinwu holds its wings spread wide and does not fly off: the crow and its sun rise together as one, and all three feet stay on the rim; the camera stays still. There is only ever one sun and one crow.",
   "47": "The children stamp in the puddles, sending paper water droplets flying, while King Yao, standing in place, scatters a handful of golden seeds in a wide arc over the wet field and the villagers sow beside him; the camera stays still. Everyone keeps hold of their own basket. There is only one sun in the sky.",
   "48": "The tall millet sways softly in the autumn breeze like a calm golden sea, flecks of chaff catching the light, while the one sun shines gently above; the camera stays still. There is only one sun, with no face.",
-  "49": "Houyi walks slowly toward us along the narrow path through the waist-high millet, letting his fingertips brush the heavy grain heads, which nod and spring back; the camera draws slowly back ahead of him, and he stops and smiles. The red bow stays slung on his back.",
+  "49": "The camera stays still. Houyi walks slowly toward the camera along the narrow path through the waist-high millet and grows larger step by step, letting his fingertips brush the heavy grain heads, which nod and spring back; he keeps facing us and walking toward us, then stops close to us and smiles. The red bow stays slung on his back.",
   "50": "Outside the open wooden window the single golden sun glows steadily as warm diagonal beams of sunlit paper spread gently across the windowsill, ending in a calm, still picture; the camera stays still. There is only one sun, with no face."
  },
  "visual": {
@@ -144,7 +144,7 @@
  "use_voice_take": {
   "15": 6
  },
- "budget_usd": 79,
+ "budget_usd": 80,
  "minutes": 90,
  "export": true,
  "review": true,
