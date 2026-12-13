@@ -1,276 +1,289 @@
 {
- "kind": "paperwing",
- "film": true,
- "story": "fisherman_wife_long_en.txt",
- "image_model": "gemini-nano-banana-3",
- "budget_usd": 0,
- "minutes": 90,
- "export": true,
- "review": true,
- "parallel": 4,
- "peak_limit": -2,
- "seam_pause": true,
- "lines": {
-  "1": [
-   "Once upon a time a fisherman and his wife lived in a hovel by the sea.",
-   "从前，有个渔夫和他的妻子，住在海边的一间小破屋里。"
-  ],
-  "2": [
-   "It was dark inside, and the wind blew in through every crack.",
-   "屋里很暗，风从每一道缝里钻进来。"
-  ],
-  "3": [
-   "Every day the fisherman went down to the shore with his rod.",
-   "渔夫每天拿着钓竿，到海边去。"
-  ],
-  "4": [
-   "He sat on the rocks, and he fished and he fished.",
-   "他坐在岸边的岩石上，钓啊，钓啊。"
-  ],
-  "5": [
-   "One morning his line went deep down into the clear water, and pulled tight.",
-   "一天早上，鱼线一直沉到清清的海水深处，一下子绷紧了。"
-  ],
-  "6": [
-   "He pulled and he pulled, and up out of the sea came a great flounder.",
-   "他拉呀拉，从海里拉上来一条大比目鱼。"
-  ],
-  "7": [
-   "\"Let me live,\" said the flounder. \"I am an enchanted prince.\"",
-   "“饶了我吧，”比目鱼说，“我是一位中了魔法的王子。”"
-  ],
-  "8": [
-   "\"You need not beg,\" said the fisherman. \"I would never keep a fish that can talk.\"",
-   "“不用求我，”渔夫说，“会说话的鱼，我可不会留。”"
-  ],
-  "9": [
-   "He put him gently back into the deep, and down the flounder swam.",
-   "他轻轻地把比目鱼放回深深的海里，比目鱼游了下去。"
-  ],
-  "10": [
-   "At home he told his wife about the talking flounder he had set free.",
-   "回到家，渔夫告诉妻子，他放走了一条会说话的比目鱼。"
-  ],
-  "11": [
-   "In her old patched apron, she looked round the dark hovel. \"An enchanted prince, and you wished for nothing?\"",
-   "妻子系着打补丁的旧围裙，看了看昏暗的小破屋。“一位中了魔法的王子，你什么愿望也没许？”"
-  ],
-  "13": [
-   "The clear sea had turned green and yellow. He stood at the edge and called:",
-   "清清的海水变得又绿又黄。他站在水边，喊道："
-  ],
-  "14": [
-   "\"Flounder, flounder, in the sea, come, I pray you, up to me! For my wife, good Ilsabill, wants a thing against my will.\"",
-   "“比目鱼，比目鱼，海里的比目鱼，求你游上来，到我这里！我的好妻子伊尔莎比尔，想要的偏不合我心意。”"
-  ],
-  "15": [
-   "Up came the flounder. \"Well, what does she want?\" \"A little cottage,\" said the fisherman. \"Go home,\" said the flounder. \"She has it already.\"",
-   "比目鱼游了上来。“她想要什么呀？”“一座小房子。”渔夫说。“回家去吧，”比目鱼说，“她已经有了。”"
-  ],
-  "16": [
-   "Where the hovel had stood, there was a cottage, with hens and a flower garden.",
-   "原来小破屋的地方，立着一座小房子，院子里有鸡，还有一个小花园。"
-  ],
-  "17": [
-   "His wife sat by the door in a clean white apron. \"Now we have all we need,\" he said. \"We will think about that,\" said his wife.",
-   "妻子系着干净的白围裙，坐在门口。“现在我们什么都不缺了。”渔夫说。“这个嘛，我们再想想。”妻子说。"
-  ],
-  "18": [
-   "For a week or two all went well. Then she walked from room to room, and it took only a dozen steps.",
-   "一两个星期，日子过得好好的。后来，妻子在屋里走来走去，从这间到那间，只要十几步。"
-  ],
-  "19": [
-   "\"It is too small,\" she said. \"Ask the flounder for a great stone castle.\"",
-   "“太小了，”她说，“去求比目鱼，给我们一座大石头城堡。”"
-  ],
-  "20": [
-   "\"It is not right,\" he said to himself, but he went. The sea was purple and grey.",
-   "“这样不对。”渔夫自言自语，可他还是去了。大海变成了紫色和灰色。"
-  ],
-  "21": [
-   "\"Flounder, flounder, in the sea!\" he called, and the flounder said, \"Go home. She is standing at the castle door.\"",
-   "“比目鱼，比目鱼，海里的比目鱼！”他一喊，比目鱼就说：“回家去吧，她正站在城堡门口呢。”"
-  ],
-  "22": [
-   "There stood a great stone castle, and his wife waited on the steps in a blue velvet gown.",
-   "那里立着一座大石头城堡，妻子穿着蓝丝绒长裙，等在台阶上。"
-  ],
-  "23": [
-   "\"Now we have all we need,\" said the fisherman. \"We will think about that,\" said his wife.",
-   "“现在我们什么都不缺了。”渔夫说。“这个嘛，我们再想想。”妻子说。"
-  ],
-  "24": [
-   "At daybreak she woke. Through the window she saw the whole land: fields, woods and hills.",
-   "天刚亮，妻子就醒了。从窗户望出去，她看见整片大地：田野、树林和山冈。"
-  ],
-  "26": [
-   "\"It is not right, not right at all,\" he thought. The sea was dark grey now. He called, and the flounder said, \"Go home. She is king already.\"",
-   "“这样不对，一点儿也不对。”渔夫心想。大海成了深灰色。他一喊，比目鱼就说：“回家去吧，她已经是国王了。”"
-  ],
-  "27": [
-   "When he came home, the castle had become a palace with a tall tower.",
-   "等他回到家，城堡已经变成了一座有高塔的宫殿。"
-  ],
-  "28": [
-   "Inside, his wife wore a golden crown, but she could not sit still.",
-   "宫殿里，妻子戴着金王冠，可她坐不住。"
-  ],
-  "29": [
-   "She walked the great hall from end to end, and back again.",
-   "她在大殿里从这头走到那头，又走回来。"
-  ],
-  "30": [
-   "\"I am king,\" she said, \"but the days are so long. I must be emperor.\"",
-   "“我是国王了，”她说，“可是日子太长了。我要当皇帝。”"
-  ],
-  "31": [
-   "\"This will not end well,\" he thought. The sea was black now, and the sky was red all round.",
-   "“这样下去，不会有好结果的。”渔夫心想。大海黑了，四面的天空一片通红。"
-  ],
-  "32": [
-   "Only in the middle was one patch of blue. He called, and the flounder said, \"Go home. She is emperor already.\"",
-   "只在正中间留着一小块蓝。他一喊，比目鱼就说：“回家去吧，她已经是皇帝了。”"
-  ],
-  "33": [
-   "Now his wife sat on a throne so high he had to tip his head back to see her.",
-   "如今，妻子坐在高高的宝座上，渔夫得仰起头才看得见她。"
-  ],
-  "34": [
-   "\"Now you have all there is,\" he said. \"I will think about that,\" said his wife.",
-   "“天底下的东西，你全都有了。”他说。“这个嘛，我再想想。”妻子说。"
-  ],
-  "35": [
-   "That night he slept soundly, but she lay awake, turning from side to side.",
-   "那天夜里，渔夫睡得很香，妻子却翻来覆去，怎么也睡不着。"
-  ],
-  "36": [
-   "At last the window grew red, and she sat up to watch the sun rise.",
-   "终于，窗户红了，她坐起来看太阳升起。"
-  ],
-  "37": [
-   "She shook her husband. \"Go to the flounder. I want to make the sun and the moon rise.\" He fell out of bed in fright.",
-   "她摇醒丈夫：“去找比目鱼，我要叫太阳和月亮升起来。”渔夫吓得从床上滚了下来。"
-  ],
-  "38": [
-   "\"They come up when they please and never ask me,\" she said. \"I will never have a quiet hour again.\"",
-   "“它们想升就升，从来不问我一声，”她说，“我再也不会有一刻安宁了。”"
-  ],
-  "39": [
-   "He pulled on his trousers and ran out into a storm. Trees bent and broke.",
-   "渔夫套上裤子，跑进了暴风雨里。大树弯了腰、折断了。"
-  ],
-  "40": [
-   "Lightning split the black sky, and black waves rose as high as hills. He shouted into the wind:",
-   "闪电劈开漆黑的天空，黑色的浪头像小山一样高。他迎着风大声喊："
-  ],
-  "41": [
-   "\"Flounder, flounder, in the sea, come, I pray you, up to me! For my wife, good Ilsabill, wants a thing against my will.\"",
-   "“比目鱼，比目鱼，海里的比目鱼，求你游上来，到我这里！我的好妻子伊尔莎比尔，想要的偏不合我心意。”"
-  ],
-  "42": [
-   "Up came the flounder. \"Well, what does she want now?\" \"The sun and the moon.\" \"Go home,\" said the flounder. \"She is in her old hovel again.\"",
-   "比目鱼游了上来。“她又想要什么呀？”“太阳和月亮。”“回家去吧，”比目鱼说，“她又回到她的小破屋里去了。”"
-  ],
-  "43": [
-   "So he went home through the wind and the rain, along the dark shore.",
-   "于是，渔夫顶着风雨，沿着昏暗的海边往家走。"
-  ],
-  "44": [
-   "There was no palace, no castle and no cottage, only the hovel by the sea.",
-   "没有宫殿，没有城堡，也没有小房子，只有海边那间小破屋。"
-  ],
-  "45": [
-   "He went in, and there sat his wife in her old patched apron.",
-   "他走进屋，妻子系着打补丁的旧围裙，坐在屋里。"
-  ],
-  "46": [
-   "Then the storm passed, and the sea lay clear and still again. And there was the sun, climbing the sky as it does every morning, without asking anyone at all.",
-   "后来，暴风雨过去了，大海又变得清清的、静静的。太阳正往天上爬，就像每天早上一样，谁也不问一声。"
-  ],
-  "47": [
-   "It shone in through every crack of the old hovel, onto the fisherman and his wife, as warm as in any palace.",
-   "阳光从小破屋的每一道缝里照进来，照在渔夫和妻子身上，跟在哪座宫殿里都一样暖和。"
-  ],
-  "48": [
-   "And this time his wife sat still, and let it warm her. And there they are living still, to this very day.",
-   "这一回，妻子静静地坐着，让阳光暖着她。直到今天，他们还住在那里呢。"
-  ]
- },
- "motion": {
-  "3": "The camera tracks sideways along with the fisherman as he walks down the sandy path toward the sea, the dunes and grass gliding past behind him; the bamboo rod stays on the same shoulder. He slows, stops at the flat rocks by the calm, clear water and stands still, looking out to sea.",
-  "4": "The fisherman sits still on the rock, holding his rod steady over the calm, clear water; small ripples spread around the line and sun sparkles drift on the sea, and he leans his chin slightly forward to watch the quiet surface. The rod stays in the same hands; the camera stays still.",
-  "5": "Starting from his upright seat, the line suddenly snaps taut and the bamboo rod bends into a deep curve; he jolts forward, braces his feet against the rock and grips hard. The rod stays in the same hands and there is only one rod; the camera stays still.",
-  "9": "Under the clear turquoise water the flounder ripples its broad flat body and glides slowly down and away into the deep blue, growing smaller; at the end it is still in view, a small dim shape near the sandy bottom. Nothing trails behind it; the camera stays still.",
-  "10": "The fisherman spreads his hands wide to show how big the flounder was, then lowers them with a gentle smile; his wife listens with folded arms, her eyebrows knitting, and looks past him at the cracked walls. His hands stay empty (no fishing rod); the camera stays still.",
-  "11": "His wife turns her head slowly and looks round the bare, cracked walls of the hovel, then turns back to her husband and sweeps one arm toward them, frowning; he shrinks back a little with worried eyes. His hands stay empty (no fishing rod); the camera stays still.",
-  "12": "The fisherman hangs his head and trudges away from us down the sandy path toward the sea, growing smaller; his wife stays in the doorway, pointing, then folds her arms and holds still. His hands stay empty (no fishing rod); the camera stays still.",
-  "13": "The fisherman stands at the edge and stares at the strange green-and-yellow water as its murky waves heave and slide and dull foam curls onto the shore; then he lifts both hands, cups them around his mouth and holds still. His hands stay empty (no fishing rod); the camera stays still.",
-  "14": "The fisherman calls out across the murky green-and-yellow sea, his chest rising with each line, while faint ripples spread from the shore; at the end a dark oval shadow begins to rise beneath the surface. His hands stay empty (no fishing rod); the camera stays still.",
-  "15": "The flounder floats at the surface facing the fisherman and opens its mouth to speak; the fisherman answers with a timid shrug; the flounder nods once and sinks slowly back beneath the green-yellow water, and the fisherman stays where he is. His hands stay empty (no fishing rod); the camera stays still.",
-  "17": "The fisherman smiles and opens one hand toward the garden and the cottage; his wife sits still on the bench, tilts her chin and gives him a cool, unmoved glance, then looks away past the garden. His hands stay empty (no fishing rod), her apron stays clean and white, and the camera stays still.",
-  "18": "She walks slowly toward us across the little room, counting her steps on her fingers, and stops after only a few steps, close to us, frowning under the low ceiling beam. Her apron stays clean and white; the camera stays still.",
-  "19": "His wife spreads both arms wide and high to show the great walls she wants; the fisherman bows his shoulders and slowly stands up from the table. His hands stay empty (no fishing rod), her apron stays clean and white, and the camera stays still.",
-  "20": "The fisherman stands still at the edge and slowly shakes his head while thick bands of purple and grey water rise and settle sluggishly; then he takes one step toward the water and stops. His hands stay empty (no fishing rod); the camera stays still.",
-  "21": "The fisherman calls out; the flounder lifts its head from the purple-grey water, opens its mouth and speaks calmly, then glides down beneath the surface; the fisherman lowers his hand and turns toward home. His hands stay empty (no fishing rod); the camera stays still.",
-  "22": "The fisherman walks slowly up the path toward the steps, away from us, and stops at the foot of the steps; his wife stands still at the top in her blue velvet gown while pennants ripple on the towers. His hands stay empty (no fishing rod), her gown stays blue velvet, and the camera stays still.",
-  "23": "The fisherman opens one hand toward the grand hall and smiles hopefully; his wife lifts her chin, turns her sharp profile away from him and holds still, unimpressed. His hands stay empty (no fishing rod), her gown stays blue velvet, and the camera stays still.",
-  "24": "Morning mist drifts slowly over the distant fields and hills while she looks from left to right across the whole land; at the end her fingers tighten on the stone sill and she holds still. No sun appears in the sky; her gown stays blue velvet; the camera stays still.",
-  "25": "His wife pokes her husband's shoulder twice and points out of the tall window toward the land; the fisherman sits up, rubbing his eyes, and looks where she points. Her gown stays blue velvet; the camera stays still.",
-  "26": "The dark grey swells heave up and roll toward the rocks; the flounder rises on a crest, looks at the fisherman and speaks calmly, then dips back under; the fisherman turns away with his head bowed. His hands stay empty (no fishing rod); the camera stays still.",
-  "27": "Golden banners ripple slowly on their poles and warm light glows in the tall palace windows as the dusk deepens; the courtyards stay empty and nobody appears; the camera stays still.",
-  "28": "The King grips the arm of her throne, then rises restlessly to her feet and stands; the fisherman watches her uneasily. The scepter stays in the same hand, his hands stay empty (no fishing rod), and the camera stays still.",
-  "29": "The King walks slowly down the long hall straight toward us, frowning, her crimson mantle swinging behind her, then stops close to the camera and stands still. The scepter stays in the same hand; the camera stays still.",
-  "30": "The fisherman pleads with clasped hands while the King looks down at him; she raises her scepter and cuts him off with a cold gesture, and he lowers his head. The scepter stays in the same hand, his hands stay empty (no fishing rod), and the camera stays still.",
-  "31": "The black waves churn and rise against the rocks while the red clouds drift slowly round the one patch of blue; the wind tugs at the fisherman's hair and shirt as he braces and stares at the sea, then holds still. His hands stay empty (no fishing rod), the patch of blue stays in the middle of the red sky, and the camera stays still.",
-  "32": "The flounder lifts its head from the black water, looks at the fisherman and speaks calmly, then sinks back beneath the waves; the fisherman stands still and stares after it. The red sky and its one patch of blue stay the same, his hands stay empty (no fishing rod), and the camera stays still.",
-  "33": "The tiny fisherman tips his head further back to look up at the Emperor; candlelight flickers on the golden throne while she sits still high above; he takes one small step back and holds still. The scepter and orb stay in the same hands, his hands stay empty (no fishing rod), and the camera stays still.",
-  "34": "The fisherman lifts his open hands toward her as he speaks; the Emperor looks down at him, narrows her eyes, answers coolly and turns her gaze away, unmoved. The scepter and orb stay in the same hands, his hands stay empty (no fishing rod), and the camera stays still.",
-  "37": "His wife grips the fisherman's shoulder and shakes him, then points toward the window red with dawn; startled, he slides back off the edge of the mattress and tumbles to the floor. Her crown, scepter and orb stay on the bedside table; the camera stays still.",
-  "38": "She points at the red dawn in the window as she speaks, then lowers her arm and clenches her hands, staring out at the sky; the fisherman stays sitting on the carpet, looking up at her. Her crown stays on the bedside table; the camera stays still.",
-  "39": "The camera tracks sideways along with the fisherman as he runs into the gale toward the sea: the bent trees and the slanting rain glide past behind him, and a pine trunk snaps and falls behind him. At the end he stops at the edge of the shore, bracing against the wind. His hands stay empty (no fishing rod).",
-  "41": "The fisherman shouts into the wind with all his might, hands cupped around his mouth, as sheets of white spray burst over the rock and the black waves heave; at the end a faint oval shape rises toward the surface of the black water. His hands stay empty (no fishing rod); the camera stays still.",
-  "42": "The flounder holds steady among the crashing black waves, speaks calmly to the fisherman, then plunges straight down into the black water; the fisherman stands still, staring at the place where it went down. His hands stay empty (no fishing rod); the camera stays still.",
-  "43": "The fisherman trudges away from us along the wet path toward home, growing smaller, as the rain blows across; the dark sea stays rough beside him. His hands stay empty (no fishing rod); the camera stays still.",
-  "44": "The fisherman stands still on the path and looks at the lonely hovel, then walks slowly toward its low door, away from us, and stops at the door. His hands stay empty (no fishing rod); the camera stays still.",
-  "45": "The fisherman steps in from the doorway and stops, looking at his wife; she sits quietly on her stool and lifts her eyes to him, and both hold still. His hands stay empty (no fishing rod); the camera stays still.",
-  "46": "The grey clouds drift apart toward the edges of the sky, the calm clear sea sparkles in gentle ripples, and the golden sun climbs slowly higher. There is only ever one sun; the camera stays still.",
-  "47": "The golden rays through the cracks slowly brighten and widen across the floor and over the two of them as dust motes float in the light; the fisherman turns a gentle smile toward his wife. The door stays shut, his hands stay empty (no fishing rod), and the camera stays still.",
-  "48": "His wife lifts her face to the sun, closes her eyes and sits quite still, letting it warm her; the fisherman looks at her and smiles; gentle waves lap the clear, calm sea. His hands stay empty (no fishing rod); they hold still at the end and the camera stays still."
- },
- "visual": {
-  "10": "Full-bleed 16:9 cut-paper collage inside the dim wooden hovel, thin morning light slipping through the cracks between the planks. Standing at left, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), spreads his open hands as he tells his story; at right stands his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron, arms folded, listening.",
-  "11": "Full-bleed 16:9 cut-paper collage inside the dark, cramped wooden hovel, thin light through the cracks in the bare plank walls. In the centre stands his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron, looking round at the cracked walls with a frown; at left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers stands empty-handed (no fishing rod), shoulders slumped.",
-  "12": "Full-bleed 16:9 cut-paper collage at the open crooked doorway of the weathered grey-brown plank hovel, a calm, clear turquoise-green sea in the distance. Inside the doorway his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron points toward the shore; on the threshold, seen from behind, the clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, empty-handed (no fishing rod), is about to set off down the sandy path and glances back at her over one shoulder.",
-  "13": "Full-bleed 16:9 cut-paper collage of the rocky shore under a pale overcast sky. The sea has turned green and yellow: murky chartreuse and olive-green tissue-paper water, no longer smooth, with dull foam at the edge. On the rocks at left, in three-quarter back view, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers stands at the water's edge, empty-handed (no fishing rod), his arms at his sides.",
-  "14": "Full-bleed 16:9 cut-paper collage, medium shot at the shore under a pale overcast sky; behind him the sea is murky green and yellow and no longer smooth. the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers leans toward the water with both hands cupped around his mouth, calling out across the yellow-green waves; he carries no fishing rod.",
-  "15": "Full-bleed 16:9 cut-paper collage of the shore under a pale overcast sky, the sea murky green and yellow and no longer smooth. At left on the rocks stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), shoulders slumped; rising from the yellow-green waves at right, the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown looks steadily at him.",
-  "16": "Full-bleed 16:9 cut-paper collage of a neat whitewashed timber-and-thatch cottage in a sunny meadow where the hovel stood, with a clean bench by its wooden door, red-and-brown hens pecking along the path and a bright flower garden; beyond it the sea in the distance is murky green and yellow. No people.",
-  "17": "Full-bleed 16:9 cut-paper collage outside the door of the neat whitewashed timber-and-thatch cottage, with flowers and pecking hens nearby. On a wooden bench by the door sits his wife, slender and sharp-featured with her chestnut-brown braid, in her russet-grey dress and cream kerchief with a crisp, clean, bright-white apron that has no patches, hands folded in her lap; beside her stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), smiling toward the garden.",
-  "18": "Full-bleed 16:9 cut-paper collage inside the small cottage: one little parlour with shiny pots on the shelf and a doorway into a tiny bedroom. At the far side of the room, by the bedroom doorway, stands his wife, slender and sharp-featured with her chestnut-brown braid, in her russet-grey dress and cream kerchief with a crisp, clean, bright-white apron that has no patches, facing us with her arms folded, about to walk across the room. No one else.",
-  "19": "Full-bleed 16:9 cut-paper collage inside the cosy cottage parlour. At left his wife, slender and sharp-featured with her chestnut-brown braid, in her russet-grey dress and cream kerchief with a crisp, clean, bright-white apron that has no patches leans forward with one finger raised; at right the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers sits at the table looking up at her in dismay, his empty hands resting on the tabletop (no fishing rod).",
-  "20": "Full-bleed 16:9 cut-paper collage of the shore under a dusky violet sky. The sea is purple and grey: thick, dull layers of violet and slate-grey tissue paper, darker and heavier than before. On the dark boulders at left, in three-quarter back view, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers stands empty-handed (no fishing rod), looking out at the purple-grey water.",
-  "21": "Full-bleed 16:9 cut-paper collage of the shore under a dusky violet sky, the sea purple and grey, thick and dull. On the rocks at left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers leans toward the water, one hand raised beside his mouth to call, empty-handed (no fishing rod); in the purple-grey sea at right floats the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown.",
-  "22": "Full-bleed 16:9 cut-paper collage under a warm dusk sky: a great castle of hand-cut grey stone blocks with towers, arched windows and wide stone steps up to an arched gate. On the top step waits his wife, slender and sharp-featured with her chestnut-brown braid, now in a long blue velvet gown (no apron, no crown); on the path below, seen from behind, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), looks up at her. No other people.",
-  "23": "Full-bleed 16:9 cut-paper collage in the castle's great hall of marble columns, golden candlesticks and a crimson carpet in warm dusk light, no other people. At left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), looks hopefully at his wife; at right stands his wife, slender and sharp-featured with her chestnut-brown braid, now in a long blue velvet gown (no apron, no crown), straight-backed, hands on her hips.",
-  "24": "Full-bleed 16:9 cut-paper collage from inside a high arched castle window of hand-cut stone at daybreak, in pale grey-gold early light with the sun not yet up and nowhere in the sky. At the window, in three-quarter back view, stands his wife, slender and sharp-featured with her chestnut-brown braid, now in a long blue velvet gown (no apron, no crown), her hands on the sill, looking out over the whole land: green fields, dark woods and pale blue hills.",
-  "25": "Full-bleed 16:9 cut-paper collage inside the castle bedchamber in pale early light. Leaning over the carved wooden bed, his wife, slender and sharp-featured with her chestnut-brown braid, now in a long blue velvet gown (no apron, no crown) pokes the shoulder of the clean-shaven fisherman with tousled dark-brown hair in his slate-blue shirt, who sits half up from the blankets, blinking.",
-  "26": "Full-bleed 16:9 cut-paper collage of the shore under a heavy grey sky. The sea is dark grey now, heaving up from below in big rolling swells, rougher than before. On the dark rocks at left stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), shoulders bowed; out of the dark grey swell at right rises the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown.",
-  "27": "Full-bleed 16:9 cut-paper collage under a warm dusk sky: where the castle stood there is now a great palace of pale cream marble with gilded domes and one very tall tower in the middle, with wide stairs and courtyards and banners on poles. The courtyards and stairs are empty: no people, no soldiers, no guards.",
-  "28": "Full-bleed 16:9 cut-paper collage inside the palace's warm golden hall with torches and banners, no other people. On a gilded throne raised on just two low steps at right sits his wife as King in her spiked golden crown and crimson-and-gold brocade mantle over a burgundy tunic, her golden scepter in one hand, her other hand gripping the arm of the throne as if about to get up; at left, near her, stands the clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, empty-handed (no fishing rod).",
-  "31": "Full-bleed 16:9 cut-paper collage of the shore: the sky is red all round, layered crimson and scarlet tissue clouds, with one patch of clear blue in the middle; no moon. The sea is black now, thick ink-black waves churning up from below. On the rocks at left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers braces against the wind, empty-handed (no fishing rod), looking out at the black sea.",
-  "32": "Full-bleed 16:9 cut-paper collage of the same shore under the same sky, red all round with one patch of clear blue in the middle, no moon; the sea is black and churning. On the rocks at left stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod); out of the black waves at right rises the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown.",
-  "33": "Full-bleed 16:9 cut-paper collage, low angle, inside an immense dark-blue imperial hall lit by tall candles, no other people. A massive golden throne rises almost to the top of the frame; high on it sits his wife as Emperor in her tall gem-studded golden crown and scarlet-and-gold imperial robe, a golden scepter in one hand and a golden orb in the other; far below at its foot the tiny clean-shaven fisherman in his slate-blue shirt, empty-handed (no fishing rod), tips his head far back to look up at her.",
-  "34": "Full-bleed 16:9 cut-paper collage high on the steps of the golden throne in the candlelit dark-blue imperial hall, no other people. His wife as Emperor in her tall gem-studded golden crown and scarlet-and-gold imperial robe sits on the throne, a golden scepter in one hand and a golden orb in the other, looking coldly down at the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, who stands on the steps below her, empty-handed (no fishing rod), looking up.",
-  "38": "Full-bleed 16:9 cut-paper collage in the imperial bedchamber, the tall arched window at left glowing red with dawn. His wife as Emperor, bareheaded in her scarlet-and-gold silk nightrobe with her chestnut hair loose, stands beside the bed facing the window with one arm stretched toward it, her face set and restless; her golden crown, scepter and orb lie on the bedside table. On the carpet at right sits the clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, fallen from the bed, looking up at her.",
-  "39": "Full-bleed 16:9 cut-paper collage under a pitch-black storm sky with slanting rain: a windswept coastal path, pine trees bent steeply by the gale, and beyond them a black storm sea with towering black waves crowned with white foam. On the path at left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers runs barefoot into the wind toward the right, leaning forward, both hands empty (no fishing rod).",
-  "40": "Full-bleed 16:9 cut-paper collage of a terrible storm at sea under a pitch-black sky: a jagged fork of yellow-white lightning splits the clouds, and huge black waves as high as hills, crowned with torn white foam, rise and crash against the black rocks of the shore. No moon, no people.",
-  "41": "Full-bleed 16:9 cut-paper collage on a rocky ledge above the black storm sea under a pitch-black sky with slanting rain, black waves as high as hills and crowned with white foam towering behind him. the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, his hair windswept and his shirt soaked, braces both bare feet on a boulder and leans forward with both hands cupped around his mouth, shouting into the wind; he carries no fishing rod.",
-  "42": "Full-bleed 16:9 cut-paper collage of the storm: a pitch-black sky with slanting rain over a black sea of towering white-crested waves. On the rocky ledge at left stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, soaked and exhausted, empty-handed (no fishing rod); rising out of the black foam at right, the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown looks steadily at him.",
-  "43": "Full-bleed 16:9 cut-paper collage of the coastal path under a low dark storm sky with thinning rain, the dark sea still rough beside it. Seen from behind, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, soaked and tired, empty-handed (no fishing rod), walks away from us along the muddy path toward home, shoulders hunched.",
-  "44": "Full-bleed 16:9 cut-paper collage of the bare, windswept shore under a low grey sky, the sea dark and still rough. Alone on the bluff stands only the small crooked hovel of weathered grey-brown planks with its sagging moss-green roof: no palace, no castle, no cottage, nothing else. On the path in the foreground, seen from behind, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), has stopped and looks at it.",
-  "45": "Full-bleed 16:9 cut-paper collage inside the dim wooden hovel, grey daylight in the cracks between the planks. In the open doorway at left stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod); on a wooden stool at right sits his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron, hands in her lap, quiet.",
-  "46": "Full-bleed 16:9 cut-paper collage looking out over the coastal bluff in the morning: the grey storm clouds are parting toward the edges of the sky, and the sea lies clear, calm and still again, turquoise-green as at the start. One warm golden sun is climbing the open blue sky above the sea. On the bluff stands only the small crooked hovel of weathered grey-brown planks with its sagging moss-green roof. No people.",
-  "47": "Full-bleed 16:9 cut-paper collage inside the old wooden hovel with its door shut: through every crack between the weathered wall planks pour bright ribbons of golden morning sunlight, falling across the floor and onto the fisherman and his wife, who sit side by side on low stools: the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers (no fishing rod), and his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron.",
-  "48": "Full-bleed 16:9 cut-paper collage outside the small crooked hovel of weathered grey-brown planks with its sagging moss-green roof, beside a calm, clear turquoise-green sea under one warm golden morning sun. By the open door sit, side by side on low stools, the clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, hands on his knees (no fishing rod), and his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron, sitting still with her hands in her lap."
- }
+  "kind": "paperwing",
+  "film": true,
+  "story": "fisherman_wife_long_en.txt",
+  "image_model": "gemini-nano-banana-3",
+  "recast": {
+    "fisherman": "A lean, middle-aged coastal fisherman with a sun-weathered pale complexion, clean-shaven jaw, kind worried dark eyes, and short tousled dark-brown hair; always dressed in a faded slate-blue homespun linen shirt with rolled sleeves, sturdy patched dark-brown wool trousers, and bare feet or worn brown leather shoes, his hands empty; no fishing rod, net or tool anywhere on the sheet."
+  },
+  "budget_usd": 53,
+  "minutes": 90,
+  "export": true,
+  "review": true,
+  "parallel": 4,
+  "peak_limit": -2,
+  "seam_pause": true,
+  "lines": {
+    "1": [
+      "Once upon a time a fisherman and his wife lived in a hovel by the sea.",
+      "从前，有个渔夫和他的妻子，住在海边的一间小破屋里。"
+    ],
+    "2": [
+      "It was dark inside, and the wind blew in through every crack.",
+      "屋里很暗，风从每一道缝里钻进来。"
+    ],
+    "3": [
+      "Every day the fisherman went down to the shore with his rod.",
+      "渔夫每天拿着钓竿，到海边去。"
+    ],
+    "4": [
+      "He sat on the rocks, and he fished and he fished.",
+      "他坐在岸边的岩石上，钓啊，钓啊。"
+    ],
+    "5": [
+      "One morning his line went deep down into the clear water, and pulled tight.",
+      "一天早上，鱼线一直沉到清清的海水深处，一下子绷紧了。"
+    ],
+    "6": [
+      "He pulled and he pulled, and up out of the sea came a great flounder.",
+      "他拉呀拉，从海里拉上来一条大比目鱼。"
+    ],
+    "7": [
+      "\"Let me live,\" said the flounder. \"I am an enchanted prince.\"",
+      "“饶了我吧，”比目鱼说，“我是一位中了魔法的王子。”"
+    ],
+    "8": [
+      "\"You need not beg,\" said the fisherman. \"I would never keep a fish that can talk.\"",
+      "“不用求我，”渔夫说，“会说话的鱼，我可不会留。”"
+    ],
+    "9": [
+      "He put him gently back into the deep, and down the flounder swam.",
+      "他轻轻地把比目鱼放回深深的海里，比目鱼游了下去。"
+    ],
+    "10": [
+      "At home he told his wife about the talking flounder he had set free.",
+      "回到家，渔夫告诉妻子，他放走了一条会说话的比目鱼。"
+    ],
+    "11": [
+      "In her old patched apron, she looked round the dark hovel. \"An enchanted prince, and you wished for nothing?\"",
+      "妻子系着打补丁的旧围裙，看了看昏暗的小破屋。“一位中了魔法的王子，你什么愿望也没许？”"
+    ],
+    "13": [
+      "The clear sea had turned green and yellow. He stood at the edge and called:",
+      "清清的海水变得又绿又黄。他站在水边，喊道："
+    ],
+    "14": [
+      "\"Flounder, flounder, in the sea, come, I pray you, up to me! For my wife, good Ilsabill, wants a thing against my will.\"",
+      "“比目鱼，比目鱼，海里的比目鱼，求你游上来，到我这里！我的好妻子伊尔莎比尔，想要的偏不合我心意。”"
+    ],
+    "15": [
+      "Up came the flounder. \"Well, what does she want?\" \"A little cottage,\" said the fisherman. \"Go home,\" said the flounder. \"She has it already.\"",
+      "比目鱼游了上来。“她想要什么呀？”“一座小房子。”渔夫说。“回家去吧，”比目鱼说，“她已经有了。”"
+    ],
+    "16": [
+      "Where the hovel had stood, there was a cottage, with hens and a flower garden.",
+      "原来小破屋的地方，立着一座小房子，院子里有鸡，还有一个小花园。"
+    ],
+    "17": [
+      "His wife sat by the door in a clean white apron. \"Now we have all we need,\" he said. \"We will think about that,\" said his wife.",
+      "妻子系着干净的白围裙，坐在门口。“现在我们什么都不缺了。”渔夫说。“这个嘛，我们再想想。”妻子说。"
+    ],
+    "18": [
+      "For a week or two all went well. Then she walked from room to room, and it took only a dozen steps.",
+      "一两个星期，日子过得好好的。后来，妻子在屋里走来走去，从这间到那间，只要十几步。"
+    ],
+    "19": [
+      "\"It is too small,\" she said. \"Ask the flounder for a great stone castle.\"",
+      "“太小了，”她说，“去求比目鱼，给我们一座大石头城堡。”"
+    ],
+    "20": [
+      "\"It is not right,\" he said to himself, but he went. The sea was purple and grey.",
+      "“这样不对。”渔夫自言自语，可他还是去了。大海变成了紫色和灰色。"
+    ],
+    "21": [
+      "\"Flounder, flounder, in the sea!\" he called, and the flounder said, \"Go home. She is standing at the castle door.\"",
+      "“比目鱼，比目鱼，海里的比目鱼！”他一喊，比目鱼就说：“回家去吧，她正站在城堡门口呢。”"
+    ],
+    "22": [
+      "There stood a great stone castle, and his wife waited on the steps in a blue velvet gown.",
+      "那里立着一座大石头城堡，妻子穿着蓝丝绒长裙，等在台阶上。"
+    ],
+    "23": [
+      "\"Now we have all we need,\" said the fisherman. \"We will think about that,\" said his wife.",
+      "“现在我们什么都不缺了。”渔夫说。“这个嘛，我们再想想。”妻子说。"
+    ],
+    "24": [
+      "At daybreak she woke. Through the window she saw the whole land: fields, woods and hills.",
+      "天刚亮，妻子就醒了。从窗户望出去，她看见整片大地：田野、树林和山冈。"
+    ],
+    "26": [
+      "\"It is not right, not right at all,\" he thought. The sea was dark grey now. He called, and the flounder said, \"Go home. She is king already.\"",
+      "“这样不对，一点儿也不对。”渔夫心想。大海成了深灰色。他一喊，比目鱼就说：“回家去吧，她已经是国王了。”"
+    ],
+    "27": [
+      "When he came home, the castle had become a palace with a tall tower.",
+      "等他回到家，城堡已经变成了一座有高塔的宫殿。"
+    ],
+    "28": [
+      "Inside, his wife wore a golden crown, but she could not sit still.",
+      "宫殿里，妻子戴着金王冠，可她坐不住。"
+    ],
+    "29": [
+      "She walked the great hall from end to end, and back again.",
+      "她在大殿里从这头走到那头，又走回来。"
+    ],
+    "30": [
+      "\"I am king,\" she said, \"but the days are so long. I must be emperor.\"",
+      "“我是国王了，”她说，“可是日子太长了。我要当皇帝。”"
+    ],
+    "31": [
+      "\"This will not end well,\" he thought. The sea was black now, and the sky was red all round.",
+      "“这样下去，不会有好结果的。”渔夫心想。大海黑了，四面的天空一片通红。"
+    ],
+    "32": [
+      "Only in the middle was one patch of blue. He called, and the flounder said, \"Go home. She is emperor already.\"",
+      "只在正中间留着一小块蓝。他一喊，比目鱼就说：“回家去吧，她已经是皇帝了。”"
+    ],
+    "33": [
+      "Now his wife sat on a throne so high he had to tip his head back to see her.",
+      "如今，妻子坐在高高的宝座上，渔夫得仰起头才看得见她。"
+    ],
+    "34": [
+      "\"Now you have all there is,\" he said. \"I will think about that,\" said his wife.",
+      "“天底下的东西，你全都有了。”他说。“这个嘛，我再想想。”妻子说。"
+    ],
+    "35": [
+      "That night he slept soundly, but she lay awake, turning from side to side.",
+      "那天夜里，渔夫睡得很香，妻子却翻来覆去，怎么也睡不着。"
+    ],
+    "36": [
+      "At last the window grew red, and she sat up to watch the sun rise.",
+      "终于，窗户红了，她坐起来看太阳升起。"
+    ],
+    "37": [
+      "She shook her husband. \"Go to the flounder. I want to make the sun and the moon rise.\" He fell out of bed in fright.",
+      "她摇醒丈夫：“去找比目鱼，我要叫太阳和月亮升起来。”渔夫吓得从床上滚了下来。"
+    ],
+    "38": [
+      "\"They come up when they please and never ask me,\" she said. \"I will never have a quiet hour again.\"",
+      "“它们想升就升，从来不问我一声，”她说，“我再也不会有一刻安宁了。”"
+    ],
+    "39": [
+      "He pulled on his trousers and ran out into a storm. Trees bent and broke.",
+      "渔夫套上裤子，跑进了暴风雨里。大树弯了腰、折断了。"
+    ],
+    "40": [
+      "Lightning split the black sky, and black waves rose as high as hills. He shouted into the wind:",
+      "闪电劈开漆黑的天空，黑色的浪头像小山一样高。他迎着风大声喊："
+    ],
+    "41": [
+      "\"Flounder, flounder, in the sea, come, I pray you, up to me! For my wife, good Ilsabill, wants a thing against my will.\"",
+      "“比目鱼，比目鱼，海里的比目鱼，求你游上来，到我这里！我的好妻子伊尔莎比尔，想要的偏不合我心意。”"
+    ],
+    "42": [
+      "Up came the flounder. \"Well, what does she want now?\" \"The sun and the moon.\" \"Go home,\" said the flounder. \"She is in her old hovel again.\"",
+      "比目鱼游了上来。“她又想要什么呀？”“太阳和月亮。”“回家去吧，”比目鱼说，“她又回到她的小破屋里去了。”"
+    ],
+    "43": [
+      "So he went home through the wind and the rain, along the dark shore.",
+      "于是，渔夫顶着风雨，沿着昏暗的海边往家走。"
+    ],
+    "44": [
+      "There was no palace, no castle and no cottage, only the hovel by the sea.",
+      "没有宫殿，没有城堡，也没有小房子，只有海边那间小破屋。"
+    ],
+    "45": [
+      "He went in, and there sat his wife in her old patched apron.",
+      "他走进屋，妻子系着打补丁的旧围裙，坐在屋里。"
+    ],
+    "46": [
+      "Then the storm passed. And there was the sun, climbing the sky as it does every morning, without asking anyone at all.",
+      "后来，暴风雨过去了。太阳正往天上爬，就像每天早上一样，谁也不问一声。"
+    ],
+    "47": [
+      "It shone in through every crack of the old hovel, onto the fisherman and his wife, as warm as in any palace.",
+      "阳光从小破屋的每一道缝里照进来，照在渔夫和妻子身上，跟在哪座宫殿里都一样暖和。"
+    ],
+    "48": [
+      "And this time his wife sat still, and let it warm her. And there they are living still, to this very day.",
+      "这一回，妻子静静地坐着，让阳光暖着她。直到今天，他们还住在那里呢。"
+    ]
+  },
+  "motion": {
+    "3": "The camera tracks sideways along with the fisherman as he walks down the sandy path toward the sea, the dunes and grass gliding past behind him; the bamboo rod stays on the same shoulder. He slows, stops at the flat rocks by the calm, clear water and stands still, looking out to sea.",
+    "4": "The fisherman sits still on the rock, holding his rod steady over the calm, clear water; small ripples spread around the line and sun sparkles drift on the sea, and he leans his chin slightly forward to watch the quiet surface. The rod stays in the same hands; the camera stays still.",
+    "5": "Starting from his upright seat, the line suddenly snaps taut and the bamboo rod bends into a deep curve; he jolts forward, braces his feet against the rock and grips hard. The rod stays in the same hands and there is only one rod; the camera stays still.",
+    "9": "Under the clear turquoise water the flounder ripples its broad flat body and glides slowly down and away into the deep blue, growing smaller; at the end it is still in view, a small dim shape near the sandy bottom. Nothing trails behind it; the camera stays still.",
+    "10": "The fisherman spreads his hands wide to show how big the flounder was, then lowers them with a gentle smile; his wife listens with folded arms, her eyebrows knitting, and looks past him at the cracked walls. His hands stay empty (no fishing rod); the camera stays still.",
+    "11": "His wife turns her head slowly and looks round the bare, cracked walls of the hovel, then turns back to her husband and sweeps one arm toward them, frowning; he shrinks back a little with worried eyes. His hands stay empty (no fishing rod); the camera stays still.",
+    "12": "The fisherman hangs his head and trudges away from us down the sandy path toward the sea, growing smaller; his wife stays in the doorway, pointing, then folds her arms and holds still. His hands stay empty (no fishing rod); the camera stays still.",
+    "13": "The fisherman stands at the edge and stares at the strange green-and-yellow water as its murky waves heave and slide and dull foam curls onto the shore; then he lifts both hands, cups them around his mouth and holds still. His hands stay empty (no fishing rod); the camera stays still.",
+    "14": "The fisherman calls out across the murky green-and-yellow sea, his chest rising with each line, while faint ripples spread from the shore; at the end a dark oval shadow begins to rise beneath the surface. His hands stay empty (no fishing rod); the camera stays still.",
+    "15": "The flounder floats at the surface facing the fisherman and opens its mouth to speak; the fisherman answers with a timid shrug; the flounder nods once and sinks slowly back beneath the green-yellow water, and the fisherman stays where he is. His hands stay empty (no fishing rod); the camera stays still.",
+    "17": "The fisherman smiles and opens one hand toward the garden and the cottage; his wife sits still on the bench, tilts her chin and gives him a cool, unmoved glance, then looks away past the garden. His hands stay empty (no fishing rod), her apron stays clean and white, and the camera stays still.",
+    "18": "She walks slowly toward us across the little room, counting her steps on her fingers, and stops after only a few steps, close to us, frowning under the low ceiling beam. Her apron stays clean and white; the camera stays still.",
+    "19": "His wife spreads both arms wide and high to show the great walls she wants; the fisherman bows his shoulders and slowly stands up from the table. His hands stay empty (no fishing rod), her apron stays clean and white, and the camera stays still.",
+    "20": "The fisherman stands still at the edge and slowly shakes his head while thick bands of purple and grey water rise and settle sluggishly; then he takes one step toward the water and stops. His hands stay empty (no fishing rod); the camera stays still.",
+    "21": "The fisherman calls out; the flounder lifts its head from the purple-grey water, opens its mouth and speaks calmly, then glides down beneath the surface; the fisherman lowers his hand and turns toward home. His hands stay empty (no fishing rod); the camera stays still.",
+    "22": "The fisherman walks slowly up the path toward the steps, away from us, and stops at the foot of the steps; his wife stands still at the top in her blue velvet gown while pennants ripple on the towers. His hands stay empty (no fishing rod), her gown stays blue velvet, and the camera stays still.",
+    "23": "The fisherman opens one hand toward the grand hall and smiles hopefully; his wife lifts her chin, turns her sharp profile away from him and holds still, unimpressed. His hands stay empty (no fishing rod), her gown stays blue velvet, and the camera stays still.",
+    "24": "Morning mist drifts slowly over the distant fields and hills while she looks from left to right across the whole land; at the end her fingers tighten on the stone sill and she holds still. No sun appears in the sky; her gown stays blue velvet; the camera stays still.",
+    "25": "His wife pokes her husband's shoulder twice and points out of the tall window toward the land; the fisherman sits up, rubbing his eyes, and looks where she points. Her gown stays blue velvet; the camera stays still.",
+    "26": "The dark grey swells heave up and roll toward the rocks; the flounder rises on a crest, looks at the fisherman and speaks calmly, then dips back under; the fisherman turns away with his head bowed. His hands stay empty (no fishing rod); the camera stays still.",
+    "27": "Golden banners ripple slowly on their poles and warm light glows in the tall palace windows as the dusk deepens; the courtyards stay empty and nobody appears; the camera stays still.",
+    "28": "The King grips the arm of her throne, then rises restlessly to her feet and stands; the fisherman watches her uneasily. The scepter stays in the same hand, his hands stay empty (no fishing rod), and the camera stays still.",
+    "29": "The King walks slowly down the long hall straight toward us, frowning, her crimson mantle swinging behind her, then stops close to the camera and stands still. The scepter stays in the same hand; the camera stays still.",
+    "30": "The fisherman pleads with clasped hands while the King looks down at him; she raises her scepter and cuts him off with a cold gesture, and he lowers his head. The scepter stays in the same hand, his hands stay empty (no fishing rod), and the camera stays still.",
+    "31": "The black waves churn and rise against the rocks while the red clouds drift slowly round the one patch of blue; the wind tugs at the fisherman's hair and shirt as he braces and stares at the sea, then holds still. His hands stay empty (no fishing rod), the patch of blue stays in the middle of the red sky, and the camera stays still.",
+    "32": "The flounder lifts its head from the black water, looks at the fisherman and speaks calmly, then sinks back beneath the waves; the fisherman stands still and stares after it. The red sky and its one patch of blue stay the same, his hands stay empty (no fishing rod), and the camera stays still.",
+    "33": "The tiny fisherman tips his head further back to look up at the Emperor; candlelight flickers on the golden throne while she sits still high above; he takes one small step back and holds still. The scepter and orb stay in the same hands, his hands stay empty (no fishing rod), and the camera stays still.",
+    "34": "The fisherman lifts his open hands toward her as he speaks; the Emperor looks down at him, narrows her eyes, answers coolly and turns her gaze away, unmoved. The scepter and orb stay in the same hands, his hands stay empty (no fishing rod), and the camera stays still.",
+    "37": "His wife grips the fisherman's shoulder and shakes him, then points toward the window red with dawn; startled, he slides back off the edge of the mattress and tumbles to the floor. Her crown, scepter and orb stay on the bedside table; the camera stays still.",
+    "38": "She points at the red dawn in the window as she speaks, then lowers her arm and clenches her hands, staring out at the sky; the fisherman stays sitting on the carpet, looking up at her. Her crown stays on the bedside table; the camera stays still.",
+    "39": "The camera tracks sideways along with the fisherman as he runs into the gale toward the sea: the bent trees and the slanting rain glide past behind him, and a pine trunk snaps and falls behind him. At the end he stops at the edge of the shore, bracing against the wind. His hands stay empty (no fishing rod).",
+    "41": "The fisherman shouts into the wind with all his might, hands cupped around his mouth, as sheets of white spray burst over the rock and the black waves heave; at the end a faint oval shape rises toward the surface of the black water. His hands stay empty (no fishing rod); the camera stays still.",
+    "42": "The flounder holds steady among the crashing black waves, speaks calmly to the fisherman, then plunges straight down into the black water; the fisherman stands still, staring at the place where it went down. His hands stay empty (no fishing rod); the camera stays still.",
+    "43": "The fisherman trudges away from us along the wet path toward home, growing smaller, as the rain blows across; the dark sea stays rough beside him. His hands stay empty (no fishing rod); the camera stays still.",
+    "44": "The fisherman stands still on the path and looks at the lonely hovel, then walks slowly toward its low door, away from us, and stops at the door. His hands stay empty (no fishing rod); the camera stays still.",
+    "45": "The fisherman steps in from the doorway and stops, looking at his wife; she sits quietly on her stool and lifts her eyes to him, and both hold still. His hands stay empty (no fishing rod); the camera stays still.",
+    "46": "The grey clouds drift apart toward the edges of the sky, the calm clear sea sparkles in gentle ripples, and the golden sun climbs slowly higher. There is only ever one sun; the camera stays still.",
+    "47": "The golden rays through the cracks slowly brighten and widen across the floor and over the two of them as dust motes float in the light; the fisherman turns a gentle smile toward his wife. The door stays shut, his hands stay empty (no fishing rod), and the camera stays still.",
+    "48": "His wife lifts her face to the sun, closes her eyes and sits quite still, letting it warm her; the fisherman looks at her and smiles; gentle waves lap the clear, calm sea. His hands stay empty (no fishing rod); they hold still at the end and the camera stays still."
+  },
+  "visual": {
+    "2": "Full-bleed 16:9 cut-paper collage interior of the dim wooden hovel with cracks of morning light glowing through plank walls. On a low stool sits the lean middle-aged fisherman, clean-shaven with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves, and patched dark-brown wool trousers, mending a net. Across from him stands Ilsabill, slender and sharp-featured with tightly braided chestnut-brown hair and a plain russet-grey homespun dress with cream kerchief, arms folded. No fishing rod is in this picture.",
+    "3": "Full-bleed 16:9 cut-paper collage of a bright coastal path winding down toward a clear cobalt-and-teal sea. In the left foreground, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt, patched dark-brown trousers, and bare feet walks forward in side profile, carrying his long slender bamboo fishing rod resting over one shoulder under a sunlit daylight-paper sky. His fishing rod is a long, slender bamboo pole with a thin white line.",
+    "4": "Full-bleed 16:9 cut-paper collage. Seated on layered ochre-and-grey shore boulders at left is the lean fisherman with tousled dark-brown hair, clean-shaven profile, slate-blue linen shirt, and patched dark-brown trousers, holding his bamboo fishing rod angled out over translucent turquoise-and-cobalt tissue-paper water so clear that pebbles glimmer on the seabed below. His fishing rod is a long, slender bamboo pole with a thin white line.",
+    "5": "Full-bleed 16:9 cut-paper collage. On the coastal rock at left, the lean clean-shaven fisherman in his faded slate-blue linen shirt and patched dark-brown trousers sits upright, both hands gripping his bamboo rod as the thin white line plunges straight down into deep shimmering cobalt paper water. His fishing rod is a long, slender bamboo pole with a thin white line.",
+    "6": "Full-bleed 16:9 cut-paper collage. The fisherman, clean-shaven with tousled dark-brown hair, slate-blue shirt, and patched brown trousers, leans back on the rock hauling his bent bamboo rod as the head and broad oval edge of a huge mottled olive-brown and sandy-ochre flounder with scalloped fins and golden-rimmed eyes break through the foaming turquoise surface. His fishing rod is a long, slender bamboo pole with a thin white line.",
+    "7": "Full-bleed 16:9 cut-paper collage medium shot. On the left, the clean-shaven fisherman in his faded slate-blue linen shirt and patched dark-brown trousers gazes in wide-eyed astonishment down at the large mottled olive-brown and sandy-ochre flounder hovering near the rock at the end of his line, its two golden-rimmed eyes upturned and oval mouth slightly parted. His fishing rod is a long, slender bamboo pole with a thin white line.",
+    "8": "Full-bleed 16:9 cut-paper collage close-up by the sunlit shore. The kind clean-shaven fisherman with tousled dark-brown hair and slate-blue rolled sleeves kneels on the rock edge, cradling the large mottled olive-brown flatfish gently in both hands just inches above the calm clear cobalt water. His bamboo fishing rod lies on the rock beside him, in plain view.",
+    "10": "Full-bleed 16:9 cut-paper collage inside the dim wooden hovel, thin morning light slipping through the cracks between the planks. Standing at left, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), spreads his open hands as he tells his story; at right stands his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron, arms folded, listening.",
+    "11": "Full-bleed 16:9 cut-paper collage inside the dark, cramped wooden hovel, thin light through the cracks in the bare plank walls. In the centre stands his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron, looking round at the cracked walls with a frown; at left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers stands empty-handed (no fishing rod), shoulders slumped.",
+    "12": "Full-bleed 16:9 cut-paper collage at the open crooked doorway of the weathered grey-brown plank hovel, a calm, clear turquoise-green sea in the distance. Inside the doorway his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron points toward the shore; on the threshold, seen from behind, the clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, empty-handed (no fishing rod), is about to set off down the sandy path and glances back at her over one shoulder.",
+    "13": "Full-bleed 16:9 cut-paper collage of the rocky shore under a pale overcast sky. The sea has turned green and yellow: murky chartreuse and olive-green tissue-paper water, no longer smooth, with dull foam at the edge. On the rocks at left, in three-quarter back view, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers stands at the water's edge, empty-handed (no fishing rod), his arms at his sides.",
+    "14": "Full-bleed 16:9 cut-paper collage, medium shot at the shore under a pale overcast sky; behind him the sea is murky green and yellow and no longer smooth. the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers leans toward the water with both hands cupped around his mouth, calling out across the yellow-green waves; he carries no fishing rod.",
+    "15": "Full-bleed 16:9 cut-paper collage of the shore under a pale overcast sky, the sea murky green and yellow and no longer smooth. At left on the rocks stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), shoulders slumped; rising from the yellow-green waves at right, the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown looks steadily at him.",
+    "16": "Full-bleed 16:9 cut-paper collage of a neat whitewashed timber-and-thatch cottage in a sunny meadow where the hovel stood, with a clean bench by its wooden door, red-and-brown hens pecking along the path and a bright flower garden; beyond it the sea in the distance is murky green and yellow. No people.",
+    "17": "Full-bleed 16:9 cut-paper collage outside the door of the neat whitewashed timber-and-thatch cottage, with flowers and pecking hens nearby. On a wooden bench by the door sits his wife, slender and sharp-featured with her chestnut-brown braid, in her russet-grey dress and cream kerchief with a crisp, clean, bright-white apron that has no patches, hands folded in her lap; beside her stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), smiling toward the garden.",
+    "18": "Full-bleed 16:9 cut-paper collage inside the small cottage: one little parlour with shiny pots on the shelf and a doorway into a tiny bedroom. At the far side of the room, by the bedroom doorway, stands his wife, slender and sharp-featured with her chestnut-brown braid, in her russet-grey dress and cream kerchief with a crisp, clean, bright-white apron that has no patches, facing us with her arms folded, about to walk across the room. No one else.",
+    "19": "Full-bleed 16:9 cut-paper collage inside the cosy cottage parlour. At left his wife, slender and sharp-featured with her chestnut-brown braid, in her russet-grey dress and cream kerchief with a crisp, clean, bright-white apron that has no patches leans forward with one finger raised; at right the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers sits at the table looking up at her in dismay, his empty hands resting on the tabletop (no fishing rod).",
+    "20": "Full-bleed 16:9 cut-paper collage of the shore under a dusky violet sky. The sea is purple and grey: thick, dull layers of violet and slate-grey tissue paper, darker and heavier than before. On the dark boulders at left, in three-quarter back view, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers stands empty-handed (no fishing rod), looking out at the purple-grey water.",
+    "21": "Full-bleed 16:9 cut-paper collage of the shore under a dusky violet sky, the sea purple and grey, thick and dull. On the rocks at left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers leans toward the water, one hand raised beside his mouth to call, empty-handed (no fishing rod); in the purple-grey sea at right floats the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown.",
+    "22": "Full-bleed 16:9 cut-paper collage under a warm dusk sky: a great castle of hand-cut grey stone blocks with towers, arched windows and wide stone steps up to an arched gate. On the top step waits his wife, slender and sharp-featured with her chestnut-brown braid, now in a long blue velvet gown (no apron, no crown); on the path below, seen from behind, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), looks up at her. No other people.",
+    "23": "Full-bleed 16:9 cut-paper collage in the castle's great hall of marble columns, golden candlesticks and a crimson carpet in warm dusk light, no other people. At left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), looks hopefully at his wife; at right stands his wife, slender and sharp-featured with her chestnut-brown braid, now in a long blue velvet gown (no apron, no crown), straight-backed, hands on her hips.",
+    "24": "Full-bleed 16:9 cut-paper collage from inside a high arched castle window of hand-cut stone at daybreak, in pale grey-gold early light with the sun not yet up and nowhere in the sky. At the window, in three-quarter back view, stands his wife, slender and sharp-featured with her chestnut-brown braid, now in a long blue velvet gown (no apron, no crown), her hands on the sill, looking out over the whole land: green fields, dark woods and pale blue hills.",
+    "25": "Full-bleed 16:9 cut-paper collage inside the castle bedchamber in pale early light. Leaning over the carved wooden bed, his wife, slender and sharp-featured with her chestnut-brown braid, now in a long blue velvet gown (no apron, no crown) pokes the shoulder of the clean-shaven fisherman with tousled dark-brown hair in his slate-blue shirt, who sits half up from the blankets, blinking.",
+    "26": "Full-bleed 16:9 cut-paper collage of the shore under a heavy grey sky. The sea is dark grey now, heaving up from below in big rolling swells, rougher than before. On the dark rocks at left stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), shoulders bowed; out of the dark grey swell at right rises the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown.",
+    "27": "Full-bleed 16:9 cut-paper collage under a warm dusk sky: where the castle stood there is now a great palace of pale cream marble with gilded domes and one very tall tower in the middle, with wide stairs and courtyards and banners on poles. The courtyards and stairs are empty: no people, no soldiers, no guards.",
+    "28": "Full-bleed 16:9 cut-paper collage inside the palace's warm golden hall with torches and banners, no other people. On a gilded throne raised on just two low steps at right sits his wife as King in her spiked golden crown and crimson-and-gold brocade mantle over a burgundy tunic, her golden scepter in one hand, her other hand gripping the arm of the throne as if about to get up; at left, near her, stands the clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, empty-handed (no fishing rod).",
+    "30": "Full-bleed 16:9 cut-paper collage close-up in the shadowed palace hall. On the left, his wife as King in her spiked golden crown, crimson-and-gold mantle and burgundy tunic leans down imperiously with her golden scepter raised; on the right, the worried clean-shaven fisherman with tousled dark-brown hair, in his slate-blue shirt and patched dark-brown trousers, clasps his empty hands in a desperate plea (no fishing rod).",
+    "31": "Full-bleed 16:9 cut-paper collage of the shore: the sky is red all round, layered crimson and scarlet tissue clouds, with one patch of clear blue in the middle; no moon. The sea is black now, thick ink-black waves churning up from below. On the rocks at left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers braces against the wind, empty-handed (no fishing rod), looking out at the black sea.",
+    "32": "Full-bleed 16:9 cut-paper collage of the same shore under the same sky, red all round with one patch of clear blue in the middle, no moon; the sea is black and churning. On the rocks at left stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod); out of the black waves at right rises the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown.",
+    "33": "Full-bleed 16:9 cut-paper collage, low angle, inside an immense dark-blue imperial hall lit by tall candles, no other people. A massive golden throne rises almost to the top of the frame; high on it sits his wife as Emperor in her tall gem-studded golden crown and scarlet-and-gold imperial robe, a golden scepter in one hand and a golden orb in the other; far below at its foot the tiny clean-shaven fisherman in his slate-blue shirt, empty-handed (no fishing rod), tips his head far back to look up at her.",
+    "34": "Full-bleed 16:9 cut-paper collage high on the steps of the golden throne in the candlelit dark-blue imperial hall, no other people. His wife as Emperor in her tall gem-studded golden crown and scarlet-and-gold imperial robe sits on the throne, a golden scepter in one hand and a golden orb in the other, looking coldly down at the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, who stands on the steps below her, empty-handed (no fishing rod), looking up.",
+    "35": "Full-bleed 16:9 cut-paper collage inside the shadowy moonlit-indigo imperial bedchamber. Under rich covers in the grand golden four-poster bed, the clean-shaven fisherman in a simple slate-blue nightshirt sleeps peacefully. Beside him lies his wife as Emperor in a scarlet-and-gold silk nightrobe with her chestnut hair loose on the pillows, awake and staring into the dark; her towering gem-studded golden crown, golden scepter and golden orb lie on the bedside table.",
+    "37": "Full-bleed 16:9 cut-paper collage in the imperial bedchamber, the tall arched window glowing red with dawn. Leaning over the bed in her scarlet-and-gold silk nightrobe with her chestnut hair loose, his wife as Emperor grips the shoulder of the startled clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, who sits on the edge of the bed with empty hands (no fishing rod); her golden crown, scepter and orb lie on the bedside table.",
+    "38": "Full-bleed 16:9 cut-paper collage in the imperial bedchamber, the tall arched window at left glowing red with dawn. His wife as Emperor, bareheaded in her scarlet-and-gold silk nightrobe with her chestnut hair loose, stands beside the bed facing the window with one arm stretched toward it, her face set and restless; her golden crown, scepter and orb lie on the bedside table. On the carpet at right sits the clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, fallen from the bed, looking up at her.",
+    "39": "Full-bleed 16:9 cut-paper collage under a pitch-black storm sky with slanting rain: a windswept coastal path, pine trees bent steeply by the gale, and beyond them a black storm sea with towering black waves crowned with white foam. On the path at left the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers runs barefoot into the wind toward the right, leaning forward, both hands empty (no fishing rod).",
+    "40": "Full-bleed 16:9 cut-paper collage of a terrible storm at sea under a pitch-black sky: a jagged fork of yellow-white lightning splits the clouds, and huge black waves as high as hills, crowned with torn white foam, rise and crash against the black rocks of the shore. No moon, no people.",
+    "41": "Full-bleed 16:9 cut-paper collage on a rocky ledge above the black storm sea under a pitch-black sky with slanting rain, black waves as high as hills and crowned with white foam towering behind him. the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, his hair windswept and his shirt soaked, braces both bare feet on a boulder and leans forward with both hands cupped around his mouth, shouting into the wind; he carries no fishing rod.",
+    "42": "Full-bleed 16:9 cut-paper collage of the storm: a pitch-black sky with slanting rain over a black sea of towering white-crested waves. On the rocky ledge at left stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, soaked and exhausted, empty-handed (no fishing rod); rising out of the black foam at right, the large mottled olive-brown and sandy-ochre flounder with scalloped fins, golden-rimmed eyes and its small golden crown looks steadily at him.",
+    "43": "Full-bleed 16:9 cut-paper collage of the coastal path under a low dark storm sky with thinning rain, the dark sea still rough beside it. Seen from behind, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, soaked and tired, empty-handed (no fishing rod), walks away from us along the muddy path toward home, shoulders hunched.",
+    "44": "Full-bleed 16:9 cut-paper collage of the bare, windswept shore under a low grey sky, the sea dark and still rough. Alone on the bluff stands only the small crooked hovel of weathered grey-brown planks with its sagging moss-green roof: no palace, no castle, no cottage, nothing else. On the path in the foreground, seen from behind, the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod), has stopped and looks at it.",
+    "45": "Full-bleed 16:9 cut-paper collage inside the dim wooden hovel, grey daylight in the cracks between the planks. In the open doorway at left stands the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers, empty-handed (no fishing rod); on a wooden stool at right sits his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron, hands in her lap, quiet.",
+    "46": "Full-bleed 16:9 cut-paper collage looking out over the coastal bluff in the morning: the grey storm clouds are parting toward the edges of the sky, and the sea lies clear, calm and still again, turquoise-green as at the start. One warm golden sun is climbing the open blue sky above the sea. On the bluff stands only the small crooked hovel of weathered grey-brown planks with its sagging moss-green roof. No people.",
+    "47": "Full-bleed 16:9 cut-paper collage inside the old wooden hovel with its door shut: through every crack between the weathered wall planks pour bright ribbons of golden morning sunlight, falling across the floor and onto the fisherman and his wife, who sit side by side on low stools: the lean clean-shaven fisherman with tousled dark-brown hair, faded slate-blue linen shirt with rolled sleeves and patched dark-brown trousers (no fishing rod), and his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron.",
+    "48": "Full-bleed 16:9 cut-paper collage outside the small crooked hovel of weathered grey-brown planks with its sagging moss-green roof, beside a calm, clear turquoise-green sea under one warm golden morning sun. By the open door sit, side by side on low stools, the clean-shaven fisherman in his slate-blue shirt and patched dark-brown trousers, hands on his knees (no fishing rod), and his wife, slender and sharp-featured with her chestnut-brown braid, in her plain russet-grey dress, cream kerchief and old patched apron, sitting still with her hands in her lap."
+  }
 }

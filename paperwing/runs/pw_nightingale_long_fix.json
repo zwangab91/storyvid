@@ -1,0 +1,283 @@
+{
+  "kind": "paperwing",
+  "film": true,
+  "story": "nightingale_long_en.txt",
+  "image_model": "gemini-nano-banana-3",
+  "budget_usd": 56,
+  "minutes": 90,
+  "export": true,
+  "review": true,
+  "parallel": 4,
+  "peak_limit": -2,
+  "seam_pause": true,
+  "recast": {
+    "death": "A tall, gentle, solemn figure in a long, soft hooded cloak of smoky-grey and dove-grey tissue paper, the deep hood shadowing a calm, pale grey human face with softly lowered eyes and a quiet mouth, and slender pale hands (not a skeleton: no skull, no bones, no hollow eye sockets, no scythe), wearing the Emperor's golden crown with tall square gold panels over his hood and holding the Emperor's golden sword and his red embroidered imperial banner."
+  },
+  "lines": {
+    "1": [
+      "Long ago, the emperor of China lived in a palace made of porcelain.",
+      "很久很久以前，中国的皇帝住在一座瓷做的宫殿里。"
+    ],
+    "2": [
+      "His garden of rare flowers reached all the way to a forest.",
+      "他那开满珍奇花朵的花园，一直通到一片树林。"
+    ],
+    "3": [
+      "The forest ran down to the deep blue sea, where little fishing boats rocked.",
+      "树林一直延伸到深蓝的大海边，海上摇晃着小小的渔船。"
+    ],
+    "4": [
+      "And there, high in its leafy trees, lived a little nightingale.",
+      "就在那里，高高的枝叶间，住着一只小夜莺。"
+    ],
+    "5": [
+      "She sang so sweetly that a poor fisherman, hauling his nets at night, stopped to listen. \"How beautiful!\" he said.",
+      "她唱得那么动听，连夜里收网的穷渔夫，也会停下来听。“真好听啊！”他说。"
+    ],
+    "6": [
+      "Travellers wrote books about the palace, but praised the nightingale best of all.",
+      "旅行的人写了许多书，称赞皇帝的宫殿，可他们最称赞的，还是那只夜莺。"
+    ],
+    "7": [
+      "The emperor read one of those books on his golden throne. \"A nightingale?\" he cried. \"In my own garden?\"",
+      "皇帝坐在金色的宝座上，读着其中一本书。“夜莺？”他叫了起来，“在我自己的花园里？”"
+    ],
+    "8": [
+      "\"And I have to read about it in a book?\" he said to the Lord Chamberlain. \"Find her!\"",
+      "“我竟然要从书上才知道？”他对内务大臣说，“找到她！”"
+    ],
+    "9": [
+      "The Lord Chamberlain was so grand that he answered most people only \"Pah!\" But he had never heard of her.",
+      "内务大臣架子很大，大多数人跟他说话，他只回一声：“哼！”可他也从没听说过夜莺。"
+    ],
+    "10": [
+      "He searched high and low, up every stair and through every hall, but nobody had heard of her.",
+      "他上上下下到处找，跑遍了每一道楼梯、每一座大厅，可谁也没听说过她。"
+    ],
+    "11": [
+      "At last a little kitchen maid said, \"I know her! Every evening I take scraps to my sick mother by the shore.\"",
+      "最后，一个小厨娘说：“我认识她！每天傍晚，我把剩饭带给海边生病的妈妈。”"
+    ],
+    "12": [
+      "\"On the way back I rest in the wood, and the nightingale sings. It is as if my mother kissed me.\"",
+      "“回来的路上，我在林子里歇一歇，夜莺就唱起来。那感觉，就像妈妈亲了我一下。”"
+    ],
+    "13": [
+      "She led them into the wood, with the Lord Chamberlain and half the court behind her.",
+      "她领着他们走进树林，内务大臣和半个朝廷的人都跟在后面。"
+    ],
+    "14": [
+      "A cow mooed. \"There she is!\" cried the Lord Chamberlain. \"That's a cow,\" said the girl.",
+      "一头牛“哞”地叫了一声。“就是她！”内务大臣喊道。“那是牛。”女孩说。"
+    ],
+    "15": [
+      "Then a song came from the branches. \"There she is,\" whispered the girl.",
+      "接着，枝头传来了歌声。“这才是她。”女孩轻声说。"
+    ],
+    "16": [
+      "It was a little grey bird, singing high on a bough above them.",
+      "那是一只灰色的小鸟，在他们头顶高高的枝头上唱歌。"
+    ],
+    "17": [
+      "\"How plain!\" said the Lord Chamberlain, peering at her down his nose.",
+      "“真不起眼！”内务大臣说着，眯起眼睛打量她。"
+    ],
+    "18": [
+      "\"Little nightingale,\" called the girl, \"the emperor wishes you to sing for him.\"",
+      "“小夜莺，”女孩喊道，“皇帝想请你去为他唱歌。”"
+    ],
+    "19": [
+      "\"My song sounds best in the green wood,\" said the nightingale. But she came gladly.",
+      "“我的歌，在绿树林里才最好听。”夜莺说。可她还是高高兴兴地去了。"
+    ],
+    "20": [
+      "That night, in the lantern-lit palace, she sang from a golden perch. The kitchen maid peeped in at the door.",
+      "那天夜里，宫殿里点满了灯笼，夜莺停在一根金色的栖木上唱歌。小厨娘在门口偷偷地看。"
+    ],
+    "21": [
+      "She sang so sweetly that tears rolled down the emperor's cheeks.",
+      "她唱得那么动听，泪水顺着皇帝的脸颊流了下来。"
+    ],
+    "22": [
+      "\"I have seen tears in an emperor's eyes,\" said the nightingale. \"I need no other reward.\"",
+      "“我看见了皇帝眼里的泪水，”夜莺说，“我不需要别的赏赐了。”"
+    ],
+    "23": [
+      "Now she had to stay at court, and she lived in a golden cage.",
+      "从此，她只能留在宫里，住在一只金笼子里。"
+    ],
+    "24": [
+      "She could fly out only on silk threads that servants held tight.",
+      "她出去飞的时候，腿上拴着丝线，仆人们紧紧地拉着。"
+    ],
+    "25": [
+      "One day a gift arrived: a jewelled bird, covered in diamonds, rubies and sapphires.",
+      "有一天，宫里收到一件礼物：一只宝石鸟，浑身镶满了钻石、红宝石和蓝宝石。"
+    ],
+    "26": [
+      "Wound up with its golden key, it sang one song thirty-three times, and the Music Master beamed.",
+      "用金钥匙上紧发条，它就把同一支曲子唱了三十三遍，乐师乐得眉开眼笑。"
+    ],
+    "27": [
+      "While everyone crowded round it, the nightingale flew from her open cage, out of the window, home to her green wood.",
+      "大家都围着宝石鸟的时候，夜莺从打开的笼子里飞出来，飞出窗口，飞回了她的绿树林。"
+    ],
+    "28": [
+      "\"With a real nightingale, you never know what is coming,\" said the Music Master. \"Then she shall never come back,\" said the emperor.",
+      "“真的夜莺，”乐师说，“你永远不知道她下一句唱什么。”“那她就永远别回来了！”皇帝说。"
+    ],
+    "29": [
+      "When the jewelled bird sang in the square, the poor fisherman shook his head. \"Pretty,\" he said, \"but something is missing.\"",
+      "宝石鸟在广场上唱歌的时候，穷渔夫却摇了摇头。“好听是好听，”他说，“可总缺了点什么。”"
+    ],
+    "30": [
+      "The jewelled bird took her place, on a silk cushion by the emperor's bed.",
+      "宝石鸟占了她的位置，摆在皇帝床边的丝绸垫子上。"
+    ],
+    "31": [
+      "A year later, something inside it went \"Whizz!\" and the music stopped.",
+      "过了一年，宝石鸟肚子里“嗖”的一声，歌声停了。"
+    ],
+    "32": [
+      "The Music Master looked inside and shook his head. After that, it could sing only once a year.",
+      "乐师打开它看了看，摇了摇头。从那以后，它一年只能唱一次。"
+    ],
+    "33": [
+      "Five years later, the emperor fell ill. Everyone said he would die.",
+      "五年后，皇帝病倒了。大家都说他活不成了。"
+    ],
+    "34": [
+      "The Lord Chamberlain and the Music Master hurried away to bow to someone new.",
+      "内务大臣和乐师急急忙忙走了，赶着去向别人鞠躬。"
+    ],
+    "35": [
+      "The palace fell quiet, so quiet. The emperor lay still in bed, under a high open window full of moonlight.",
+      "宫殿里静悄悄的，静极了。皇帝一动不动地躺在床上，高高的窗子开着，洒进满窗的月光。"
+    ],
+    "36": [
+      "At the foot of the bed sat Death, pale and solemn, wearing the emperor's golden crown and holding his sword and banner.",
+      "床脚坐着死神，苍白而庄重，头戴皇帝的皇冠，手里拿着皇帝的宝剑和旗帜。"
+    ],
+    "37": [
+      "\"Sing, jewelled bird!\" whispered the emperor. But it stood silent on its cushion, with no one to wind it up.",
+      "“唱吧，宝石鸟！”皇帝低声说。可它一声不响地站在垫子上，没有人给它上发条。"
+    ],
+    "38": [
+      "Then, through the open window, came the loveliest song. On a branch outside sat the little grey nightingale.",
+      "就在这时，敞开的窗外传来了最美的歌声。窗外的树枝上，停着那只灰色的小夜莺。"
+    ],
+    "39": [
+      "She had come to sing him comfort and hope. As she sang, colour came back to the emperor's cheeks.",
+      "她是来给皇帝唱安慰、唱希望的。她唱着唱着，皇帝的脸上有了血色。"
+    ],
+    "40": [
+      "And even Death listened. \"Go on, little nightingale,\" he said.",
+      "连死神也听得入了迷。“唱下去，小夜莺。”他说。"
+    ],
+    "41": [
+      "\"Will you give me the sword?\" she asked. \"The banner? The crown?\"",
+      "“那你肯把宝剑给我吗？”夜莺问，“还有旗帜？还有皇冠？”"
+    ],
+    "42": [
+      "For each song, Death laid one down: the sword, the banner, and at last the crown.",
+      "她每唱一支歌，死神就放下一样：宝剑，旗帜，最后是皇冠。"
+    ],
+    "43": [
+      "Then she sang of Death's own quiet garden, where white roses grow, and Death longed to go home.",
+      "接着，她唱起死神自己那座安静的花园，那里开着白玫瑰。死神听着听着，想回家了。"
+    ],
+    "44": [
+      "He became a cold white mist, and drifted out of the window.",
+      "他化作一团冰冷的白雾，从窗口飘走了。"
+    ],
+    "45": [
+      "\"Thank you, little bird,\" whispered the emperor. \"I sent you away, and still you came. How can I reward you?\"",
+      "“谢谢你，小鸟，”皇帝轻声说，“我把你赶走了，你还是来了。我该怎么报答你呢？”"
+    ],
+    "46": [
+      "\"You already have,\" said the nightingale. \"I saw tears in your eyes. Those are the jewels a singer loves.\"",
+      "“你早就报答过我了，”夜莺说，“我看见过你眼里的泪水。那才是唱歌的人最爱的宝石。”"
+    ],
+    "47": [
+      "She sang him to sleep, and when he woke, the sun shone in. \"Stay with me always,\" said the emperor.",
+      "她把皇帝唱进了梦乡。他醒来时，阳光照进了窗子。“永远留在我身边吧。”皇帝说。"
+    ],
+    "48": [
+      "\"I cannot build my nest in a palace. But each evening I will sing at your window. I love your heart more than your crown.\"",
+      "“我没法在宫殿里筑巢。可每天傍晚，我都会来你的窗前唱歌。我爱你的心，胜过爱你的皇冠。”"
+    ],
+    "49": [
+      "The Lord Chamberlain tiptoed in, thinking the emperor was dead. \"Good morning!\" said the emperor. For once, the Lord Chamberlain could not even say \"Pah.\"",
+      "内务大臣踮着脚走进来，以为皇帝已经死了。“早上好！”皇帝说。这一回，内务大臣连一声“哼”都说不出来了。"
+    ],
+    "50": [
+      "Every evening after that, she sang at the emperor's window, then flew home to the wood by the sea. The fisherman stopped and listened. \"How beautiful,\" he said.",
+      "从那以后，每天傍晚，夜莺都在皇帝的窗前唱歌，然后飞回海边的树林。渔夫停下来，听着。“真好听啊。”他说。"
+    ]
+  },
+  "visual": {
+    "3": "Full-bleed 16:9 painted tissue-paper collage of tall layered emerald-and-moss forest trees on a rocky shore overhanging the deep-blue sea under a bright morning sky, where three small wooden Chinese fishing junks with ribbed, fan-shaped tan sails rock on the scalloped waves close below the branches; no tall ships, no people.",
+    "6": "Full-bleed 16:9 painted tissue-paper collage of a sunlit dark-wood writing desk beside an open lattice window, with a neat stack of three closed cloth-bound travel books tied with a red ribbon, their plain covers blank, and a brush resting on an ink stone; through the window, the curved blue-tiled roofs of the white porcelain palace and green treetops. Every book is closed; no pages, no writing anywhere.",
+    "15": "Full-bleed 16:9 painted tissue-paper collage at warm dusk in a quiet forest clearing under tall emerald-and-olive trees: the little kitchen maid with rosy cheeks, twin dark buns tied with scarlet ribbons, ochre tunic, cream apron and bamboo basket on her arm stands on the path gazing up into the branches, and beside her the tall Lord Chamberlain with black-and-silver goatee, winged black-and-gold court hat and peacock-blue robes cups one hand to his ear; no pond, no frogs.",
+    "19": "Full-bleed 16:9 painted tissue-paper collage under a moonlit indigo sky at the edge of the dark green wood at nightfall: a winding path leads out between the tree trunks toward the white porcelain palace in the distance, its curved blue-tiled roofs and red pillars glowing with rows of round golden paper lanterns under a crescent moon; scenery only, no people.",
+    "21": "Full-bleed 16:9 painted tissue-paper collage at night inside the lantern-lit palace hall with carved lattice doors, a close view: the tiny, plain grey-brown nightingale with dark bead eyes sings on the horizontal bar of her tall golden perch-stand on the left, and on the right the elderly emperor with his silver-white mustache and slender beard, in crimson-and-gold dragon robes and golden crown, sits listening with shining tears on his cheeks, his empty hands resting in his lap.",
+    "22": "Full-bleed 16:9 painted tissue-paper collage at night inside the lantern-lit palace hall, a medium shot: the tiny, plain grey-brown nightingale with dark bead eyes stands on the horizontal bar of her tall golden perch-stand on the left, head bowed toward the elderly emperor with his silver-white mustache and slender beard, in crimson-and-gold dragon robes and golden crown, who sits on his golden chair on the right smiling through his tears, his empty hands resting on his knees.",
+    "24": "Full-bleed 16:9 painted tissue-paper collage of the sunlit palace garden among peonies and green trees: the tiny, plain grey-brown nightingale with dark bead eyes hovers low above the grass with exactly two thin white silk threads tied to one leg, and the two threads lead down to two servants' hands reaching in from the bottom corners of the frame, one in a plain green sleeve and one in a plain blue sleeve, each holding one thread tight.",
+    "27": "Full-bleed 16:9 painted tissue-paper collage at warm dusk beside a tall dark-wood lattice window standing wide open in the palace: the same pagoda-shaped golden birdcage with its blue-and-gold roof hangs by the window with its little door standing open, and the tiny, plain grey-brown nightingale with dark bead eyes stands in the open doorway of the cage, wings folded, facing the window; beyond it the green wood and the deep-blue sea glow under an apricot sky.",
+    "30": "Full-bleed 16:9 painted tissue-paper collage at night in the emperor's blue-curtained bedchamber: on the bedside table the gold-and-silver jewelled clockwork bird, set with diamonds, rubies and sapphires, a golden key in its side, sits on a plump scarlet silk cushion, nothing else beside it, and the elderly emperor with his silver-white mustache and slender beard lies contentedly in his carved bed in a pale-ivory sleeping robe, red paper lanterns glowing above.",
+    "31": "Full-bleed 16:9 painted tissue-paper collage at night in the emperor's bedchamber with deep-blue silk bed-curtains, a close view of the bedside table: the gold-and-silver jewelled clockwork bird, set with diamonds, rubies and sapphires, a golden key in its side, stands stiffly on its plump scarlet silk cushion, beak open, with nothing else on the table, while behind it the elderly emperor with his silver-white mustache and slender beard lies in bed in his pale-ivory sleeping robe watching it.",
+    "34": "Full-bleed 16:9 painted tissue-paper collage of a long sunlit palace veranda with red pillars and lattice railings, seen from behind: the tall Lord Chamberlain in his winged black-and-gold court hat and peacock-blue robes and the Music Master in his black silk skullcap and plum-and-gold robes hurry away from us side by side down the veranda, their backs turned, small in the middle distance; no one else.",
+    "35": "Full-bleed 16:9 painted tissue-paper collage at night, a wide, quiet view of the emperor's blue-curtained bedchamber, its carved dark-wood bed under a deep-blue quilt and its tall lattice window wide open on the right, a blossoming plum branch just outside: the elderly emperor with his silver-white mustache and slender beard lies very still under the deep-blue quilt in his pale-ivory sleeping robe, his head on the left, and silver moonlight pours in through the open window across the floor; the room is empty and hushed.",
+    "36": "Full-bleed 16:9 painted tissue-paper collage at night in the emperor's blue-curtained bedchamber, its carved dark-wood bed under a deep-blue quilt and its tall lattice window wide open on the right, a blossoming plum branch just outside: the elderly emperor with his silver-white mustache and slender beard lies pale and still in his pale-ivory sleeping robe, head on the left; at the foot of the bed sits gentle hooded Death in long soft smoky-grey robes, his calm pale face half in the shadow of his hood, eyes lowered (no skull, no bones), the emperor's golden crown on his hood, the golden sword and red banner upright in his hands.",
+    "37": "Full-bleed 16:9 painted tissue-paper collage at night in the emperor's blue-curtained bedchamber: the elderly emperor with his silver-white mustache and slender beard lies weakly on his pillow on the left in a pale-ivory sleeping robe, gazing at the gold-and-silver jewelled clockwork bird, set with diamonds, rubies and sapphires, a golden key in its side, silent on its scarlet cushion on the bedside table; at the foot of the bed sits gentle hooded Death in long soft smoky-grey robes, his calm pale face half in the shadow of his hood, eyes lowered (no skull, no bones), the emperor's golden crown on his hood, holding the sword and banner.",
+    "38": "Full-bleed 16:9 painted tissue-paper collage at night, seen from inside the dark bedchamber: the tall dark-wood lattice window stands wide open between deep-blue silk curtains, and just outside it, on a blossoming plum branch in silver moonlight under a starry sky, sits the tiny, plain grey-brown nightingale with dark bead eyes, facing into the room.",
+    "39": "Full-bleed 16:9 painted tissue-paper collage at night in the emperor's blue-curtained bedchamber, its carved dark-wood bed under a deep-blue quilt and its tall lattice window wide open on the right, a blossoming plum branch just outside: the elderly emperor with his silver-white mustache and slender beard lies on the left in his pale-ivory sleeping robe, a little colour in his cheeks; gentle hooded Death in long soft smoky-grey robes, his calm pale face half in the shadow of his hood, eyes lowered (no skull, no bones) sits at the foot of the bed with the emperor's golden crown on his hood, holding the sword and banner; the tiny, plain grey-brown nightingale with dark bead eyes sings on the plum branch.",
+    "40": "Full-bleed 16:9 painted tissue-paper collage at night, a two-shot by the open lattice window of the bedchamber: on the left gentle hooded Death in long soft smoky-grey robes, his calm pale face half in the shadow of his hood, eyes lowered (no skull, no bones) sits at the foot of the bed, the emperor's golden crown on his hood, the sword and banner upright, his head turned to the window; on the right the tiny, plain grey-brown nightingale with dark bead eyes sings on the blossoming plum branch outside.",
+    "41": "Full-bleed 16:9 painted tissue-paper collage at night, a close view of the tiny, plain grey-brown nightingale with dark bead eyes on the blossoming plum branch just outside the wide-open lattice window, beak closed, facing left into the bedchamber, where gentle hooded Death in long soft smoky-grey robes, his calm pale face half in the shadow of his hood, eyes lowered (no skull, no bones) sits softly out of focus at the foot of the bed, the emperor's golden crown on his hood, holding the golden sword and red banner.",
+    "42": "Full-bleed 16:9 painted tissue-paper collage at night in the emperor's blue-curtained bedchamber, its carved dark-wood bed under a deep-blue quilt and its tall lattice window wide open on the right, a blossoming plum branch just outside: at the foot of the bed gentle hooded Death in long soft smoky-grey robes, his calm pale face half in the shadow of his hood, eyes lowered (no skull, no bones) holds the emperor's golden crown in both hands just above the quilt, where the golden sword and red banner already lie; the elderly emperor with his silver-white mustache and slender beard sleeps on the left; the tiny, plain grey-brown nightingale with dark bead eyes sings on the plum branch.",
+    "43": "Full-bleed 16:9 painted tissue-paper collage at night in the emperor's blue-curtained bedchamber, its carved dark-wood bed under a deep-blue quilt and its tall lattice window wide open on the right, a blossoming plum branch just outside: gentle hooded Death in long soft smoky-grey robes, his calm pale face half in the shadow of his hood, eyes lowered (no skull, no bones), bare-hooded and empty-handed, stands at the open window gazing out at a moonlit garden of white roses; the tiny, plain grey-brown nightingale with dark bead eyes sings on the plum branch; the elderly emperor with his silver-white mustache and slender beard sleeps on the left, the crown, sword and banner lying on his quilt.",
+    "44": "Full-bleed 16:9 painted tissue-paper collage at night, a close view of the wide-open lattice window of the emperor's bedchamber: gentle hooded Death in long soft smoky-grey robes, his calm pale face half in the shadow of his hood, eyes lowered (no skull, no bones), bare-hooded and empty-handed, stands at the sill facing out toward the moonlit garden of white roses, the hem of his robes already pale and wispy like white mist; the tiny, plain grey-brown nightingale with dark bead eyes sings on the blossoming plum branch just outside.",
+    "45": "Full-bleed 16:9 painted tissue-paper collage at night in the emperor's blue-curtained bedchamber, its carved dark-wood bed under a deep-blue quilt and its tall lattice window wide open on the right, a blossoming plum branch just outside, now calm: the elderly emperor with his silver-white mustache and slender beard, colour back in his cheeks, lies propped on his pillow in a pale-ivory sleeping robe, turned toward the tiny, plain grey-brown nightingale with dark bead eyes on the plum branch outside the window; the crown, sword and banner lie at the foot of the bed.",
+    "46": "Full-bleed 16:9 painted tissue-paper collage at night, a close two-shot by the wide-open lattice window of the bedchamber: on the left, the elderly emperor with his silver-white mustache and slender beard rests his gentle face on the pillow in his pale-ivory sleeping robe, eyes heavy and smiling; on the right, close to him on the blossoming plum branch just outside the window, the tiny, plain grey-brown nightingale with dark bead eyes sings softly under the moon.",
+    "47": "Full-bleed 16:9 painted tissue-paper collage in bright morning sunlight in the emperor's blue-curtained bedchamber, its carved dark-wood bed under a deep-blue quilt and its tall lattice window wide open on the right, a blossoming plum branch just outside: the elderly emperor with his silver-white mustache and slender beard sits up in bed in a pale-ivory sleeping robe, smiling; on the bedside table the gold-and-silver jewelled clockwork bird, set with diamonds, rubies and sapphires, a golden key in its side, stands whole on its scarlet cushion beside his golden crown; the tiny, plain grey-brown nightingale with dark bead eyes sits on the plum branch.",
+    "48": "Full-bleed 16:9 painted tissue-paper collage in morning sunlight at the wide-open dark-wood lattice window of the emperor's bedchamber, between deep-blue silk curtains: the elderly emperor with his silver-white mustache and slender beard, in his pale-ivory sleeping robe, stands at the window on the left with one hand on his heart, smiling, and close to him on the blossoming plum branch just outside, the tiny, plain grey-brown nightingale with dark bead eyes sings; the palace garden and the far blue sea shine beyond.",
+    "49": "Full-bleed 16:9 painted tissue-paper collage in morning sunlight in the emperor's bedchamber, the carved dark-wood bed with its deep-blue silk curtains behind: the elderly emperor with his silver-white mustache and slender beard stands tall and radiant in crimson-and-gold dragon robes and his golden crown, hands folded, smiling; on the right, the tall Lord Chamberlain with black-and-silver goatee, winged black-and-gold court hat and peacock-blue robes peeks round the half-open door, frozen, his mouth open."
+  },
+  "motion": {
+    "3": "The little fishing junks rock gently on the rolling waves and their sails swell softly, while the leafy branches above sway in the sea breeze; the camera stays still.",
+    "5": "The fisherman stops hauling, holds the wet net still, and slowly lifts his face toward the branch with a quiet smile as the little grey nightingale sings above him; the net stays in the same hands and the camera stays still.",
+    "6": "A soft breeze from the open window lifts the end of the red ribbon round the stacked books and the leaves sway outside; the books stay closed and the camera stays still.",
+    "7": "The emperor reads, then looks up from the open book in astonishment, his silver-white eyebrows rising; the book stays in the same hands with its pages facing him, and the camera stays still.",
+    "10": "The Lord Chamberlain stands at the foot of the white porcelain stairs, looks up the empty steps and all around, mops his brow with his wide sleeve and throws up his hands in comic despair, then holds still; his court hat stays on his head and the camera stays still.",
+    "13": "The little kitchen maid leads the way along the winding path toward us, the Lord Chamberlain lifting his robes over the roots behind her and the courtiers following further back; she stops and points ahead into the trees, and they all halt; her basket stays on her arm and the camera stays still.",
+    "15": "The kitchen maid lifts one finger to her lips and tilts her head up toward the branches, listening, and the Lord Chamberlain cups his ear and peers up into the leaves; they both hold still and listen; her basket stays on her arm and the camera stays still.",
+    "19": "The golden lanterns of the distant palace glow and sway gently beyond the dark trees and the leaves stir in the night breeze, as the camera drifts slowly along the path toward the palace.",
+    "21": "The little grey nightingale sings on her golden perch while clear tears roll slowly down the emperor's cheeks and he smiles softly, his hands resting in his lap; the camera stays still.",
+    "22": "The little grey nightingale bows her head gently to the emperor and settles her wings, and the emperor wipes a tear with his sleeve and smiles; the camera stays still.",
+    "24": "The little grey nightingale flutters up toward the garden trees, but the two silk threads tied to her leg pull taut and the two hands hold them tight, so she can only hover low; there are only two threads, they stay tied and stay in the same hands; the camera stays still.",
+    "25": "The emperor leans toward the open chest in delight as the jewelled bird glitters on its silk lining, little sparkles of diamond, ruby and sapphire light dancing across his face, and the Lord Chamberlain bows proudly; the jewelled bird stays in plain view in the chest and the camera stays still.",
+    "26": "The golden key in the jewelled bird's side turns round and round as it sings, its beak opening and closing in a stiff, even rhythm and its jewelled tail ticking up and down; the Music Master beams and beats time with his rolled scroll, and the emperor smiles; the camera stays still.",
+    "27": "The little grey nightingale hops out through the open door of the golden cage onto the window sill, spreads her wings and flies out of the open window toward the green wood and the sea, growing smaller and smaller; the cage stays hanging still and the camera stays still.",
+    "28": "The emperor turns from the empty golden cage and sweeps his crimson sleeve toward the window in anger, while the Music Master nods and gestures proudly at the jewelled bird; the jewelled bird stays on its red stand and the camera stays still.",
+    "29": "The jewelled bird ticks stiffly on its stand as it sings; the fisherman listens, then slowly shakes his head with a wistful frown and looks out toward the sea; the net stays over his shoulder and the camera stays still.",
+    "30": "Lantern light glints across the jewelled bird's diamonds and rubies as its tail sways slowly on the silk cushion, while the emperor rests his head contentedly on his pillow and smiles; the camera stays still.",
+    "31": "The jewelled bird sings stiffly on its cushion, then gives a sudden shudder: its tail drops and its beak stops open; the emperor lifts his head from the pillow in surprise; the bird stays on its cushion and the camera stays still.",
+    "34": "The Lord Chamberlain and the Music Master hurry away from us down the long veranda, lifting their silk hems and growing smaller, then stop far down at its end and bow low toward the distance, holding the bow; the camera stays still.",
+    "35": "Silver moonlight drifts slowly across the quiet room and the bed curtains stir faintly in the night air, while the emperor lies still and turns his head a little toward the open window; the camera stays still.",
+    "36": "Death sits very still at the foot of the bed and slowly lifts his hooded head toward the emperor, the golden crown glinting in the moonlight; the sword and banner stay upright in the same hands; the emperor breathes slowly, and the camera stays still.",
+    "37": "The emperor lifts a trembling hand toward the jewelled bird on its cushion, then lets it sink back to the quilt; the jewelled bird stays silent and still, and Death sits quietly at the foot of the bed, and the sword and banner stay in the same hands; the camera stays still.",
+    "38": "The little grey nightingale lifts her head on the moonlit plum branch, opens her beak and sings toward the room, her throat trembling and her tail flicking, as the blossoms stir softly; the camera stays still.",
+    "39": "The little grey nightingale sings on the branch outside the open window, and soft rosy colour slowly returns to the emperor's cheeks; at the foot of the bed Death turns his hooded head toward the window to listen; the sword and banner stay in the same hands and the camera stays still.",
+    "40": "Death leans a little toward the window, listening, and slowly nods his hooded head, while the little grey nightingale sings on; the crown stays on his hood, the sword and banner stay in the same hands, and the camera stays still.",
+    "41": "The little grey nightingale lifts her head and sings a clear, bright phrase toward Death, who sits still and listens with the crown on his hood; the sword and banner stay in the same hands and the camera stays still.",
+    "42": "Death slowly lowers the golden crown from his hands onto the quilt beside the sword and banner already lying there, then rests his empty hands in his lap; the sword and banner stay in plain view on the quilt, there is only one crown, and the little grey nightingale keeps singing on her branch; the camera stays still.",
+    "43": "Death rises slowly and turns toward the open window, gazing out at the white roses glowing in the moonlit garden, while the little grey nightingale sings on her branch and the emperor sleeps peacefully; the crown, sword and banner stay on the quilt and the camera stays still.",
+    "44": "Death's soft grey robes turn into a cold white mist that drifts slowly out through the open window and away over the white roses into the night, until only the little grey nightingale is left singing on her branch; the camera stays still.",
+    "45": "The emperor turns his head on the pillow toward the window and whispers his thanks, and the little grey nightingale hops along the branch closer to him; the camera stays still.",
+    "46": "The little grey nightingale sings softly, and the emperor smiles as his eyes slowly close and he falls asleep; the moonlight stays soft and the camera stays still.",
+    "47": "Morning sunlight spreads across the room; the emperor smiles and reaches one open hand toward the little grey nightingale on the branch; the jewelled bird stays whole and still on its cushion, and the camera stays still.",
+    "48": "The little grey nightingale sings to the emperor from the plum branch, then spreads her wings and flies away over the garden, and the emperor watches her go with his hand on his heart, smiling; the branch sways gently and the camera stays still.",
+    "49": "The Lord Chamberlain freezes in the doorway with his mouth falling open, while the emperor raises one wide sleeve in a cheerful greeting and laughs; the camera stays still.",
+    "50": "The little grey nightingale sings on the branch; the fisherman stops pulling his net, looks up with a peaceful smile and stands still, listening, as golden ripples shimmer across the deep blue sea; the net stays in the same hands and the camera stays still."
+  }
+}
