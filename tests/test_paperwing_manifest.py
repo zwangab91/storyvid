@@ -863,6 +863,38 @@ def test_voice_takes_for_a_line_the_new_guide_changes(tmp_path, gem):
     assert p["scenes"][0]["voiceTake"] == 1 and p["pronunciationGuide"] == guide
 
 
+def test_a_chapter_found_from_its_slices_allows_paperwings_floor_cut(tmp_path):
+    """Paperwing cuts each beat's slice at floor(start·sr); a start of 8.29 s is 198959.99… samples at 24 kHz, one
+    sample before round(start·sr). The chapter is still found from its master and slices (牛郎织女's beat 45)."""
+    import types
+    import numpy as np
+    from paperwing import pipeline as P, voicetakes as V
+    sr = 24000
+    rng = np.random.default_rng(7)
+    x = (rng.standard_normal(int(16 * sr)) * 3000).astype(np.int16)
+    media = tmp_path / "media"
+    media.mkdir()
+    master = {"samples": x, "sampleRate": sr, "numChannels": 1, "durationSec": len(x) / sr}
+    (media / "master-ch.wav").write_bytes(P.encode_pcm16_to_wav(x, sr))
+    spans = [(0.0, 8.29), (8.29, 15.5)]
+    assert int(round(8.29 * sr)) == int(8.29 * sr) + 1  # the case: floor and round disagree
+    scenes = []
+    for n, (a, b) in enumerate(spans, 1):
+        sl = P.slice_pcm_with_fade(master, a, b)
+        (media / f"voice-s{n}.wav").write_bytes(P.encode_pcm16_to_wav(sl["samples"], sr))
+        scenes.append({"id": f"s{n}", "index": n, "oneTakeTrackId": "ch", "oneTakeStartSec": a, "oneTakeEndSec": b})
+    scenes[0]["voiceTake"] = 1  # a take is being put into the chapter for the first time
+    scenes[0]["oneTakeEndSec"] = 8.29
+    studio = types.SimpleNamespace(p={"masterNarrationTracks": {"ch": "media/master-ch.wav"}}, out=str(tmp_path),
+                                   audio_name=lambda base: base)
+    rec = V._recorded(studio, "ch", scenes)
+    assert rec["master"] == "media/master-ch.wav" and rec["spans"]["s2"] == [8.29, 15.5]
+    # a slice that is not the master's is still refused
+    (media / "voice-s2.wav").write_bytes(P.encode_pcm16_to_wav(x[::-1][:int(7.21 * sr)].copy(), sr))
+    with pytest.raises(V.VoiceTakeError, match="does not match its slice"):
+        V._recorded(studio, "ch", scenes)
+
+
 def test_voice_takes_are_checked(tmp_path, gem):
     out = str(tmp_path / "out")
     for bad in ({"32": 0}, {"x": 2}, {"3": 9}, [3], {"3": True}):

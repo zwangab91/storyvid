@@ -200,10 +200,15 @@ def _recorded(studio, tid: str, scenes: list[dict]) -> dict:
         own = os.path.join(studio.out, _own(studio, f"voice-{s['id']}"))
         if os.path.exists(own):  # Paperwing's slice is this stretch of the master (with its edge fades)
             y = _mono(_read(own))
-            i = int(round(a * sr))
-            z = x[i:i + len(y)]
             e = int(0.05 * sr)
-            if len(z) != len(y) or len(y) <= 2 * e or np.corrcoef(z[e:-e], y[e:-e])[0, 1] < 0.999:
+            # Paperwing's slicer cuts at floor(a·sr) and a take's slice here at round(a·sr): a start such as
+            # 8.29 s (198959.99… samples at 24 kHz) puts them one sample apart, so the slice may sit one off
+            i0, r = int(round(a * sr)), -1.0
+            for i in (i0, i0 - 1, i0 + 1):
+                z = x[max(0, i):max(0, i) + len(y)]
+                if i >= 0 and len(z) == len(y) and len(y) > 2 * e:
+                    r = max(r, float(np.corrcoef(z[e:-e], y[e:-e])[0, 1]))
+            if r < 0.999:
                 raise VoiceTakeError(f"beat {s['index']}: chapter {tid} as recorded does not match its slice")
         spans[s["id"]] = [a, b]
     return {"master": master, "spans": spans}
