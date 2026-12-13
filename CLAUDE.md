@@ -198,7 +198,10 @@ after saving everything: export locally with the command above.
   clips it would remake, about one in five are ones the owner would. It flags prompt compliance (stillness, walking in
   place, which hand holds a prop) the owner tolerates, and misses what the owner remakes for: props appearing or
   jumping, identical cloned people, a figure of speech drawn literally, a shot out of style. Treat its findings as a
-  list to look at, not a gate. To choose between two takes of a beat, the pair judge (`review=pairs`, both orders)
+  list to look at, not a gate, but look at every one about walking: people walking backwards (facing us while they
+  shrink), sideways against their facing, or obviously in place are not tolerated (愚公 v7, Dec 13: the clip judge
+  flagged three of its four such beats, as "in place", and they were waved through). The long-film skill's
+  `references/directing.md` has the fix. To choose between two takes of a beat, the pair judge (`review=pairs`, both orders)
   matched the owner on 22 of 30. The judges are `paperwing/review.py`; a change to a judge's questions is measured
   on that calibration's labels (held-out beats, or a second film the owner labels) before a run relies on it.
 - Omni sometimes ignores the keyframe as frame 0 and drifts off-model late in long multi-character clips. Inspect
