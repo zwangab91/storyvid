@@ -1,0 +1,198 @@
+{
+ "kind": "paperwing",
+ "film": true,
+ "story": "dayu_long_zh.txt",
+ "image_model": "gemini-nano-banana-3",
+ "pronunciation": "鲧 = 滚; 息壤 (xī rǎng); 涂山氏 (Tú shān shì)",
+ "lines": {
+  "1": [
+   "很久很久以前，天下发了一场大洪水，大水漫过了田野。",
+   "Long, long ago, a great flood covered the world, and the water rose over the fields."
+  ],
+  "2": [
+   "大水又漫过村庄，漫过屋顶，只露出高高的树梢。",
+   "It rose over the villages and over the rooftops, until only the tall treetops showed."
+  ],
+  "3": [
+   "大水顺着山坡往上涨，一直涨到了半山腰。",
+   "The water climbed the slopes, all the way halfway up the mountains."
+  ],
+  "4": [
+   "人们没有了家。有的人背着包袱爬上山顶，住进了山洞。",
+   "The people had lost their homes. Some carried their bundles up the mountains and lived in caves."
+  ],
+  "5": [
+   "还有的人爬上大树，在树枝间搭起了窝棚。",
+   "Some climbed the trees and built huts among the branches."
+  ],
+  "6": [
+   "一位母亲抱着孩子，坐在高高的树枝上，望着脚下的大水。",
+   "A mother sat high in a tree, holding her child, and looked down at the water."
+  ],
+  "7": [
+   "他们的家，那座小小的房子，静静地沉在了水底下。",
+   "Their home, their little house, lay quietly beneath the water."
+  ],
+  "8": [
+   "没有家的人们聚在山坡上，大家一起请鲧去治水。",
+   "The homeless people gathered on a hillside, and everyone asked Gun to tame the flood."
+  ],
+  "9": [
+   "鲧带着大家挖土，筑起一道道土墙，要把大水挡住。",
+   "Gun led them in digging earth and building walls, to wall the water out."
+  ],
+  "10": [
+   "可是刚堆好的土，一下子就被大水冲走了。土总是不够用。",
+   "But the water washed the new earth away as soon as it was piled up. There was never enough earth."
+  ],
+  "11": [
+   "传说，鲧在一个深夜，偷偷伸手拿走了天帝的息壤。",
+   "Legend says that late one night, Gun reached up and stole the Heavenly Emperor's Xirang, the living earth."
+  ],
+  "12": [
+   "他把这种神土撒在地上，它就自己往上长，长成了一道土墙。",
+   "He scattered the magic earth on the ground, and it grew up and up by itself, into a wall of earth."
+  ],
+  "13": [
+   "水涨一尺，墙高一尺；水涨一丈，墙高一丈。墙越长越高，水也越涨越高。",
+   "When the water rose a foot, the wall rose a foot; when the water rose ten feet, the wall rose ten feet. The higher the wall grew, the higher the water rose."
+  ],
+  "14": [
+   "九年过去了，墙后的大水，已经比屋顶还要高。",
+   "Nine years went by, and the water behind the wall stood higher than the rooftops."
+  ],
+  "15": [
+   "终于有一天，轰隆一声，土墙再也挡不住，被大水冲垮了。",
+   "Then one day, with a great roar, the wall could hold no longer, and the flood burst it."
+  ],
+  "16": [
+   "大水冲了出来，冲过山谷，淹没了更多的村庄。",
+   "The water rushed out across the valley and drowned even more villages."
+  ],
+  "18": [
+   "鲧的儿子叫禹。他站在父亲留下的断墙上，望着大水，看了很久。",
+   "Gun's son was called Yu. He stood on the broken wall his father had left, and looked at the water for a long time."
+  ],
+  "19": [
+   "禹看见缺口下，一股细细的水正往低处淌。",
+   "Below the gap, Yu saw a thin stream trickling downhill."
+  ],
+  "20": [
+   "禹拿起一把木锹，在积满水的泥坑边挖了一道小沟。",
+   "Yu took up a wooden spade and dug a little channel from a muddy pool full of water."
+  ],
+  "21": [
+   "坑里的水顺着小沟哗哗地流走了，泥坑很快就见了底。",
+   "The water gushed away down the channel, and soon the bottom of the pool showed."
+  ],
+  "24": [
+   "可是成亲才四天，禹就扛起木锹，出发去治水了。",
+   "Only four days after the wedding, he shouldered his wooden spade and set out to tame the flood."
+  ],
+  "25": [
+   "涂山氏站在家门口，一直望着他越走越远。",
+   "Tushan Shi stood at the door and watched him walk farther and farther away."
+  ],
+  "26": [
+   "禹爬上一座又一座高山，看清大水往哪里流。",
+   "Yu climbed mountain after mountain to see which way the water ran."
+  ],
+  "27": [
+   "他在大树上刻下记号，告诉后面的人往哪里挖。",
+   "He cut marks on the great trees, to show the diggers behind him where to dig."
+  ],
+  "30": [
+   "一个春天的晚上，禹赶路去治水，第一次路过自己的家门。",
+   "One spring night, on his way to the flood, Yu passed his own door for the first time."
+  ],
+  "31": [
+   "窗子里亮着灯，屋里传来“哇哇”的哭声。他的儿子启出生了。",
+   "Lamplight glowed in the window, and a baby was crying inside. His son Qi had been born."
+  ],
+  "32": [
+   "禹在门外听了一会儿，没有推门，转身回到了河边。",
+   "Yu listened outside the door a while. He did not push it open; he turned and went back to the river."
+  ],
+  "33": [
+   "第二年夏天，禹第二次路过家门。涂山氏抱着小启，站在门口。",
+   "The next summer, Yu passed his door a second time. Tushan Shi stood in the doorway holding little Qi."
+  ],
+  "34": [
+   "小小的启朝他伸出两只手。禹挥挥手，指指远处还没退的大水，没有进门。",
+   "Little Qi reached out both hands to him. Yu waved, pointed far off to the flood that had not yet gone down, and did not go in."
+  ],
+  "36": [
+   "第三次路过家门，是一个下雪的冬天。小启跑出门，拉住禹的手：“爸爸，回家吧！”",
+   "The third time he passed his door, it was a snowy winter. Little Qi ran out of the door and took Yu's hand. “Father, come home!”"
+  ],
+  "37": [
+   "禹蹲下来，摸摸他的头：“等大水退了，我就回家。”小启点点头，松开了小手。",
+   "Yu crouched down and stroked his hair. “When the flood is gone, I will come home.” Little Qi nodded, and let go of his hand."
+  ],
+  "41": [
+   "大水一天天退下去了。山坡露出来了，田野也露出来了。",
+   "Day by day, the flood went down. The hillsides came out of the water, and then the fields."
+  ],
+  "43": [
+   "白胡子老爷爷、大个子年轻人都回家了，当年梳辫子的姑娘，也牵着孩子回家了。",
+   "The white-bearded grandfather and the big young man went home, and the girl who once wore braids went home too, leading her own child by the hand."
+  ],
+  "44": [
+   "第十三年的春天，禹最后一个回到了家门口。这一次，他把木锹靠在了门边。",
+   "In the spring of the thirteenth year, Yu was the last to come home. This time, he leaned his wooden spade beside the door."
+  ],
+  "46": [
+   "直到今天，大河还向东流进大海，传说那是禹开出的路。",
+   "To this day, the great rivers still flow east into the sea; legend says they follow the roads Yu opened."
+  ],
+  "47": [
+   "每到傍晚，河两岸家家户户亮起了灯。人们说起大禹，总说他“三过家门而不入”。",
+   "Every evening, lamps are lit in the homes along the banks. Whenever people speak of Great Yu, they say: three times he passed his own door, and three times he did not go in."
+  ],
+  "48": [
+   "他三次走过自己的家门，是为了让天下的人都能回家。",
+   "He walked past his own home, so that everyone in the world could go home."
+  ]
+ },
+ "motion": {
+  "13": "The dark floodwater on the left rises a little, and the earthen wall swells upward by itself to stay just above it; the water rises again and the wall grows again; Gun and Sturdy Young Man stand still at its foot, looking up; the camera stays still.",
+  "17": "Gun glances back once over his shoulder toward the flooded land, then walks slowly away from us along the lonely trail toward the dark mountains, growing smaller, as indigo mist drifts across the path; the staff stays in the same hand; the camera stays still.",
+  "24": "Yu looks at Tushan Shi for a long moment and nods; then he turns away toward the path that winds into the hills and stands there with his back to us, the spade staying on the same shoulder; Tushan Shi stays in the doorway; the camera stays still.",
+  "25": "Far down the path, tiny Yu walks on away from us toward the distant bend, growing smaller; Tushan Shi stays still in the doorway with her hand on the doorframe, watching, as the wind stirs her skirt; at the end Yu is a tiny figure at the bend and she is still watching; the camera stays still.",
+  "28": "The four dig in a steady rhythm in the muddy riverbed, each with their own tool, and the Braided Maiden lifts her basket of earth onto her hip; then they all straighten up together and look ahead along the new channel; the camera stays still.",
+  "29": "Bright water runs along the small ditches into the streams, from the streams into the broad rivers, and down the rivers toward the sea; the brown pools in the low fields shrink and green fields appear; the four tiny diggers keep working; the camera drifts slowly forward.",
+  "30": "Yu walks slowly away from us up the moonlit lane toward his cottage and stops a few steps from the closed door, looking at the glowing window; the spade stays in the same hand; the camera stays still.",
+  "31": "Yu stands still beside the glowing window and leans his head a little closer, listening; the warm lamplight flickers softly behind the paper, and his face softens into a quiet smile; the door stays closed, nothing appears in the air, and the spade stays in the same hand; the camera stays still.",
+  "32": "Yu slowly takes his hand from the closed door, turns away and walks down the moonlit lane toward us, then stops and looks back once at the glowing window; the door stays closed; the spade stays in the same hand; the camera stays still.",
+  "33": "Tushan Shi steps forward onto the stone step, holding Baby Qi up toward Yu; Yu stays where he is on the path and looks at them, his face softening; the spade stays in the same hand; the camera stays still.",
+  "34": "Baby Qi stretches both little arms toward Yu; Yu waves to them with his free hand, then points far off toward the floodwater on the right; he does not step toward the door and stays on the path, looking back at them; the spade stays in the same hand; the camera stays still.",
+  "37": "Yu crouches down in the snow to Little Qi's height, his wooden spade planted upright beside him and staying in the same hand, and strokes the boy's hair with his free hand; Little Qi nods bravely, lets go and steps back, and they hold still, looking at each other, as the snow falls; the camera stays still.",
+  "43": "The White-Bearded Grandfather and the Sturdy Young Man wave toward the cottages; the Braided Maiden and her small child walk a few steps toward us along the lane hand in hand, then stop, smiling; chimney smoke curls up; the camera stays still.",
+  "44": "Yu leans his worn wooden spade upright against the wall beside the door, where it stays in plain view; then he lifts his hand and rests it on the closed door; the warm light stays the same and the camera stays still.",
+  "45": "Yu stands just inside the doorway; Tushan Shi under the lamp and Young Qi beside her turn to him and smile; Young Qi steps up close to his father, the top of his head level with Yu's shoulder, and the three hold still together in the warm lamplight; the spade stays leaning by the door; the camera stays still."
+ },
+ "visual": {
+  "13": "Full-bleed 16:9 painted tissue-paper collage under an overcast grey-cream daylight sky. A towering wall of packed brown earth, smooth and rounded like a long earthen bank, with no bricks, no stones and no battlements, divides the frame; on its left, dark muddy floodwater stands high against it, just below its top; on the dry right side, small at its foot, Gun with his grey-streaked topknot and beard, dark-brown hemp tunic and red scarf, and Sturdy Young Man in his earthen-brown vest and red headband look up at it.",
+  "18": "Full-bleed 16:9 painted tissue-paper collage under a pale celadon daylight sky. Lean, sunburned, clean-shaven Yu, his black hair tied back, in his worn off-white hemp robe tied with hemp cord, straw hat slung on his back, stands still on top of the broken end of his father's great wall of packed brown earth, a wide jagged gap torn through the wall beside him, his two-pronged wooden spade upright in his right hand, gazing out over the wide brown floodwater.",
+  "19": "Full-bleed 16:9 painted tissue-paper collage under a bright daylight sky, seen from below: the broken end of the great brown earthen wall with its wide jagged gap, and through the gap a thin bright stream of water trickling downhill across the mud toward a low hollow in the foreground; above, lean Yu in his off-white hemp robe, straw hat slung on his back, stands on the broken edge of the wall and leans forward to look down at the stream, his two-pronged wooden spade upright in his right hand.",
+  "23": "Full-bleed 16:9 painted tissue-paper collage under a warm apricot-and-rose dusk sky, red paper lanterns glowing under the eaves of a small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, a blossoming tree beside it. Before the door, clean-shaven Yu in his off-white hemp robe, straw hat on his back, stands hand in hand with his bride Tushan Shi, a graceful young woman with black hair in a low bun and a wooden hairpin, in an indigo-blue and cream hemp jacket and a long terracotta skirt; his two-pronged wooden spade leans by the door.",
+  "24": "Full-bleed 16:9 painted tissue-paper collage under a crisp morning sky. On the left, red lanterns still hang under the eaves of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, and Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands in the open doorway; in the centre, on a path winding away to the right into misty green hills, Yu in his straw hat and off-white hemp robe, his two-pronged wooden spade over his right shoulder, faces her; nothing leans by the door.",
+  "25": "Full-bleed 16:9 painted tissue-paper collage under a bright pale daylight sky. On the left, Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands alone in the plank doorway of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, one hand on the doorframe, looking down a long winding path that leads away into green terraced hills, where far away Yu, a tiny figure in a straw hat with a spade on his shoulder, walks away from us toward a bend.",
+  "28": "Full-bleed 16:9 painted tissue-paper collage under a bright daylight sky, seen from low in a wide muddy riverbed: four diggers side by side in a line receding diagonally into the distance, each clearly different: in front Yu in his straw hat and off-white robe with his two-pronged wooden spade; then the stooped White-Bearded Grandfather, bald, long white beard, ash-grey robe, with a spade; the tall, broad Sturdy Young Man in a sleeveless earthen-brown vest and red headband, with a spade; last the Braided Maiden, two long black braids tied with red cords, willow-green blouse, holding a basket of earth.",
+  "29": "Full-bleed 16:9 painted tissue-paper collage seen from high above under a bright daylight sky: a wide green land where many small blue ditches join into streams, the streams join into broad rivers, and the rivers wind away to a wide blue sea on the horizon; a few brown pools of floodwater still lie in the low fields; along one ditch in the foreground four tiny diggers with spades and a basket are at work.",
+  "30": "Full-bleed 16:9 painted tissue-paper collage of a quiet village lane under a deep moonlit-indigo spring night sky, with willow branches and pale peach blossoms. Seen from behind and a little above, Yu, straw hat slung on his back, his two-pronged wooden spade in his right hand and a basket at his left hip, walks up the lane toward the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door at the end of it; the paper-lattice window glows with warm lamplight and the door is closed.",
+  "31": "Full-bleed 16:9 painted tissue-paper collage under a deep moonlit-indigo spring night sky, peach blossoms on a branch above. Beside the closed door of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, Yu in his off-white hemp robe, straw hat slung on his back, his two-pronged wooden spade upright in his right hand, stands close to the paper-lattice window, which glows with warm amber lamplight, his head turned toward it, listening; nothing is drawn in the air around the window.",
+  "32": "Full-bleed 16:9 painted tissue-paper collage under a deep moonlit-indigo spring night sky. Yu, straw hat slung on his back, stands at the closed plank door of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, his left hand resting flat on the door and his two-pronged wooden spade in his right hand; beside him the paper-lattice window glows with warm lamplight; behind him the moonlit lane leads down toward a silver river.",
+  "33": "Full-bleed 16:9 painted tissue-paper collage under a hot summer sky with green willows, brown floodwater still covering the far fields. Seen from just behind Yu's shoulder: Yu in his straw hat and off-white robe, two-pronged wooden spade in his right hand, has stopped on the path; ahead, in the open doorway of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) holds plump Baby Qi in his peach-and-cream swaddle.",
+  "34": "Full-bleed 16:9 painted tissue-paper collage under a summer sky, seen from the side. On the left, Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands on the stone step of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, holding Baby Qi in his peach-and-cream swaddle; on the right, a few steps away on the path, Yu in his straw hat and off-white robe faces them, his two-pronged wooden spade in his right hand; far beyond him, past the willows, brown floodwater still covers the fields.",
+  "44": "Full-bleed 16:9 painted tissue-paper collage under a tender golden-rose spring dusk sky with pink peach blossoms. Before the closed plank door of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, whose window glows with warm lamplight, weathered Yu in his worn off-white hemp robe, straw hat slung on his back, stands facing the door, his worn two-pronged wooden spade in his right hand.",
+  "45": "Full-bleed 16:9 painted tissue-paper collage at warm spring dusk, seen from just outside the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door: Yu's worn two-pronged wooden spade leans upright against the wall beside the open door, and Yu in his worn off-white robe, straw hat on his back, hands empty, has just stepped over the threshold into the lamplit room, where Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands under a glowing lamp beside Young Qi, a tall slender empty-handed boy in a sage-green tunic, as tall as his father's shoulder."
+ },
+ "budget_usd": 200,
+ "minutes": 90,
+ "export": true,
+ "review": true,
+ "parallel": 4,
+ "peak_limit": -2,
+ "seam_pause": true
+}
