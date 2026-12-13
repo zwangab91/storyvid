@@ -164,6 +164,14 @@ comes back, the motion asks for too much (several characters moving, a long acti
 **Omni refuses a clip: "Interpolation duration 12 seconds exceeds maximum duration 10 seconds".** Intermittent and
 unbilled; the run saves the rest. One re-run of the same manifest asks only for the missing clip and has filled it.
 
+**Omni refuses a clip: "refused by the safety filter".** A redrawn beat can be refused again and again (Monkey King
+32, the monkeys stepping through the water curtain, four times). Re-queue once with no retakes; if it is refused
+again, put back the beat's last good take with its keyframe (`task=take`, `32@12k`) and **leave the manifest's visual
+and motion for that beat as they are**. A put-back restores only the keyframe and the clip, and the next run compares
+the manifest with the prompts the version holds now (the ones that were refused), not with the ones the old take was
+made from. Restoring the old prompts in the manifest reads as a change: the run redraws the keyframe, asks for the
+clip again and is refused once more (Monkey King v15).
+
 ## 4. Writing a visual override
 
 Write it as one sentence in the storyboard's own style, in this order (Kuafu's [23] as the example):
