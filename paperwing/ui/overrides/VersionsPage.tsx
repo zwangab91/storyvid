@@ -6,7 +6,9 @@
 //   the film's line      its versions on one rail: the film has one current state, its latest version.
 //   the draft            unsaved changes, on top, joined (dashed) to the version they started from.
 //   experiments          runs that tried a change, each branching off the version it started from, and off another
-//                        experiment when it started from one (a /goal session's explorations, side by side).
+//                        experiment when it started from one (a /goal session's explorations, side by side). Each
+//                        experiment's own versions are rows of their own down its line, newest first (Show/Hide its
+//                        versions; folded at first when a film has more than three experiments).
 //   chips                "promoted from experiment X" on a version an experiment became, "promoted as version N" on
 //                        the experiment, "from version N" on a version whose content started from an older one
 //                        (Continue from, or saved over a newer version). Each jumps to the row it names.
@@ -16,7 +18,8 @@
 //   a saved version       opens read-only; the banner over the pipeline (VersionBanner) offers "Continue from this
 //                         version", which starts a draft from it (POST /api/ui/continue); Save Version then makes it
 //                         the newest.
-//   an experiment         opens read-only; Promote makes it the film's next version (POST
+//   an experiment         its newest version, or any of its versions from its row, opens read-only; Promote makes
+//                         its newest version the film's next version (POST
 //                         /api/projects/exp~<name>/promote), after asking. A promotion replaces the film with what the
 //                         experiment made (there is no merge): the question says which saved versions it does not have.
 //                         Once the film has what it holds (`promoted`), the row says Promoted: the server refuses a copy.
@@ -26,6 +29,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
+  ChevronRight,
   ExternalLink,
   FlaskConical,
   GitBranch,
@@ -88,6 +93,7 @@ interface Experiment extends VersionRow {
   from?: Ref; // the version it started from: of this film, or of another experiment of this film
   promotedAs?: { version: number; from: number | string }[]; // film versions it became
   promoted?: number | null; // the film version that already is its latest: nothing new to promote
+  history?: VersionRow[]; // each of its versions, newest first: a row each on its line while it is unfolded
 }
 
 interface DraftRow {
@@ -188,7 +194,8 @@ function detail(r: VersionRow): string {
 type Node =
   | { kind: 'draft'; id: string; d: DraftRow }
   | { kind: 'version'; id: string; r: VersionRow }
-  | { kind: 'exp'; id: string; e: Experiment };
+  | { kind: 'exp'; id: string; e: Experiment }
+  | { kind: 'step'; id: string; e: Experiment; r: VersionRow; newest: boolean }; // one version of an unfolded experiment
 
 type Seg =
   | { kind: 'through' | 'top' | 'bottom'; lane: number; dashed?: boolean }
@@ -203,8 +210,11 @@ interface Layout {
 
 const versionId = (n: number | string) => `version-${n}`;
 const expId = (film: string) => `experiment-${film}`;
+const stepId = (film: string, n: number | string) => `experiment-${film}-version-${n}`;
 
-function layout(data: VersionsAnswer): Layout {
+/** `unfolded`: the experiments whose versions are drawn as rows of their own, newest first, down the experiment's
+ *  lane under its row (an experiment started from one of them branches off that row). */
+function layout(data: VersionsAnswer, unfolded: Set<string>): Layout {
   const nodes: Node[] = [];
   const dots: number[] = [];
   const edges: { from: number; to: number; lane: number; dashed?: boolean }[] = [];
@@ -225,16 +235,30 @@ function layout(data: VersionsAnswer): Layout {
     nodes.push({ kind: 'draft', id: 'draft', d: data.draft });
     dots.push(0);
   }
-  const branch = (parent: number, k: string, seen: Set<string>) => {
-    for (const e of kids.get(k) ?? []) {
+  const attach = (parent: number, list: Experiment[], seen: Set<string>) => {
+    for (const e of list) {
       if (seen.has(e.film)) continue;
       const i = nodes.length;
       nodes.push({ kind: 'exp', id: expId(e.film), e });
       dots.push(dots[parent] + 1);
       edges.push({ from: parent, to: i, lane: dots[parent] });
-      branch(i, `e:${e.film}`, new Set([...seen, e.film]));
+      const inner = new Set([...seen, e.film]);
+      const sub = kids.get(`e:${e.film}`) ?? [];
+      const steps = unfolded.has(e.film) ? e.history ?? [] : [];
+      const at = (c: Experiment) => steps.findIndex((h) => Number(h.version) === Number(c.from?.version));
+      attach(i, sub.filter((c) => at(c) < 0), inner); // folded, or started from a version not listed
+      let above = i;
+      steps.forEach((r, j) => {
+        const k = nodes.length;
+        nodes.push({ kind: 'step', id: stepId(e.film, r.version), e, r, newest: j === 0 });
+        dots.push(dots[i]);
+        edges.push({ from: above, to: k, lane: dots[i] });
+        above = k;
+        attach(k, sub.filter((c) => at(c) === j), inner);
+      });
     }
   };
+  const branch = (parent: number, k: string, seen: Set<string>) => attach(parent, kids.get(k) ?? [], seen);
   let prev = -1;
   for (const r of data.versions) {
     const i = nodes.length;
@@ -266,7 +290,9 @@ const LANE = 22; // px between lanes
 const DOT_Y = 30; // px from a row's top to its dot, level with the row's first line
 const laneX = (lane: number) => 18 + lane * LANE;
 
-function Rail({ segs, lane, dot }: { segs: Seg[]; lane: number; dot: 'latest' | 'version' | 'draft' | { verdict?: string } }) {
+type DotKind = 'latest' | 'version' | 'draft' | 'step' | { verdict?: string };
+
+function Rail({ segs, lane, dot }: { segs: Seg[]; lane: number; dot: DotKind }) {
   const line = (s: Seg) => ({
     stroke: s.dashed ? '#D97706' : '#A8A29E',
     strokeWidth: s.kind !== 'elbow' && 'lane' in s && s.lane === 0 && !s.dashed ? 2 : 1.5,
@@ -295,6 +321,8 @@ function Rail({ segs, lane, dot }: { segs: Seg[]; lane: number; dot: 'latest' | 
         <circle cx={cx} cy={DOT_Y} r={5.5} fill="#18181B" stroke="#fff" strokeWidth={2.5} />
       ) : dot === 'draft' ? (
         <circle cx={cx} cy={DOT_Y} r={6} fill="#FFFBEB" stroke="#D97706" strokeWidth={2} strokeDasharray="3 2" />
+      ) : dot === 'step' ? (
+        <circle cx={cx} cy={DOT_Y} r={4} fill="#57534E" stroke="#fff" strokeWidth={2} />
       ) : (
         <circle
           cx={cx}
@@ -687,7 +715,18 @@ interface TreeProps {
 
 /** The story's versions and experiments as a tree (layout() above). */
 function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onPromote }: TreeProps) {
-  const { nodes, dots, segs, lanes } = layout(data);
+  // each experiment's versions are rows of their own; with many experiments (Kuafu's) they start folded
+  const [unfolded, setUnfolded] = useState<Set<string>>(
+    () => new Set(data.experiments.length <= 3 ? data.experiments.map((e) => e.film) : []),
+  );
+  const fold = (film: string) =>
+    setUnfolded((u) => {
+      const n = new Set(u);
+      if (n.has(film)) n.delete(film);
+      else n.add(film);
+      return n;
+    });
+  const { nodes, dots, segs, lanes } = layout(data, unfolded);
   const gutter = laneX(lanes - 1) + 18;
   const spin = <Loader2 className="h-3.5 w-3.5 animate-spin" />;
   const fromChip = (f: Ref | undefined) => {
@@ -745,14 +784,26 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
               : latestRow && !data.draft
                 ? 'bg-[#FAFAF8]'
                 : 'bg-white';
-        const dot = n.kind === 'draft' ? 'draft' : n.kind === 'exp' ? { verdict: n.e.verdict } : latestRow ? 'latest' : 'version';
+        const dot: DotKind =
+          n.kind === 'draft'
+            ? 'draft'
+            : n.kind === 'exp'
+              ? { verdict: n.e.verdict }
+              : n.kind === 'step'
+                ? 'step'
+                : latestRow
+                  ? 'latest'
+                  : 'version';
+        const step = n.kind === 'step';
         return (
           <article key={n.id} id={n.id} className={`flex scroll-mt-24 transition-colors duration-500 ${bg}`}>
             <div className="relative shrink-0 self-stretch" style={{ width: gutter }}>
-              <Rail segs={segs[i]} lane={dots[i]} dot={dot as 'latest' | 'version' | 'draft' | { verdict?: string }} />
+              <Rail segs={segs[i]} lane={dots[i]} dot={dot} />
             </div>
             <div
-              className={`flex min-w-0 flex-1 flex-col gap-3 py-4 pr-5 sm:flex-row sm:items-center ${i ? 'border-t border-[#E4E1DA]' : ''}`}
+              className={`flex min-w-0 flex-1 flex-col gap-3 pr-5 sm:flex-row sm:items-center ${step ? 'py-2.5' : 'py-4'} ${
+                i ? `border-t ${step ? 'border-dashed border-[#EDEBE6]' : 'border-[#E4E1DA]'}` : ''
+              }`}
             >
               {n.kind === 'draft' ? (
                 <>
@@ -873,10 +924,81 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                     </>
                   );
                 })()
+              ) : n.kind === 'step' ? (
+                (() => {
+                  const r = n.r;
+                  const v = r.verdict ? VERDICT[r.verdict] : undefined;
+                  const text = r.note || detail(r);
+                  return (
+                    <>
+                      <div className="flex w-14 shrink-0 flex-col items-start">
+                        <span
+                          className="font-mono text-sm font-semibold tabular-nums text-[#57534E]"
+                          title={`Version ${r.version} of experiment ${n.e.film}`}
+                        >
+                          {r.version}
+                        </span>
+                        {n.newest && (
+                          <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#57534E]">Newest</span>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                          <h3 className="font-sans text-[13px] font-medium text-[#18181B]">{r.label || who(r.by) || 'Saved'}</h3>
+                          {v && (
+                            <span
+                              className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${v.cls}`}
+                              title={r.verdictBy ? `Verdict recorded by ${r.verdictBy}` : undefined}
+                            >
+                              {v.text}
+                              {verdictWho(r.verdictBy) && <span className="font-normal"> · {verdictWho(r.verdictBy)}</span>}
+                            </span>
+                          )}
+                          <span className="text-xs text-[#57534E] tabular-nums">{when(r.saved)}</span>
+                        </div>
+                        {text && (
+                          <p className="text-[12.5px] text-[#57534E] line-clamp-2" title={r.what}>
+                            {text}
+                          </p>
+                        )}
+                        <CheckLine text={r.check} scores={r.scores} />
+                        <p className="font-mono text-[11px] text-[#57534E] tabular-nums">
+                          {r.clips ?? 0}/{r.beats ?? 0} clips · {money(r.usd)} spent so far
+                          {r.link && (
+                            <>
+                              {' · '}
+                              <a
+                                href={r.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-0.5 underline hover:text-[#18181B]"
+                              >
+                                run log <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </>
+                          )}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={Boolean(busy)}
+                          onClick={() => onOpen(n.newest ? null : r.version, n.e.key)}
+                          className={LIGHT}
+                        >
+                          {busy === `open-${n.e.key}${n.newest ? 'latest' : r.version}` && spin}
+                          Open read-only
+                        </button>
+                      </div>
+                    </>
+                  );
+                })()
               ) : (
                 (() => {
                   const e = n.e;
                   const v = e.verdict ? VERDICT[e.verdict] : undefined;
+                  const steps = e.history?.length ?? 0;
+                  const open = steps > 0 && unfolded.has(e.film);
                   // what it holds already is a film version (a verdict or note since changes nothing): Promote would
                   // only copy it; going back to it is that version's Continue from
                   const done = e.promoted ? Number(e.promoted) : null;
@@ -889,12 +1011,12 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                           <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#57534E]">Experiment</span>
                           <h3 className="font-mono text-sm font-semibold text-[#18181B] break-all">{e.film}</h3>
-                          {e.version ? (
+                          {e.version && !open ? (
                             <span
                               className="font-mono text-[11px] text-[#18181B] tabular-nums"
-                              title={`This row shows the experiment's newest version, ${e.version}; Open read-only opens it`}
+                              title={`Its newest version is ${e.version}; Open read-only opens it`}
                             >
-                              version {e.version}
+                              newest: version {e.version}
                             </span>
                           ) : null}
                           {v ? (
@@ -910,7 +1032,8 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                           )}
                           <span className="text-xs text-[#57534E] tabular-nums">{when(e.saved)}</span>
                         </div>
-                        {e.note ? (
+                        {/* unfolded, the newest version's row below shows its note and check */}
+                        {open ? null : e.note ? (
                           <p className="text-[13px] text-[#18181B] line-clamp-2" title={e.what}>
                             {e.note}
                           </p>
@@ -921,7 +1044,7 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                             </p>
                           )
                         )}
-                        <CheckLine text={e.check} scores={e.scores} />
+                        {!open && <CheckLine text={e.check} scores={e.scores} />}
                         <div className="flex flex-wrap items-center gap-1.5">
                           {fromChip(e.from)}
                           {(e.promotedAs || []).map((x) => (
@@ -933,17 +1056,32 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                               onClick={() => goto(versionId(x.version))}
                             />
                           ))}
+                          {steps > 0 ? (
+                            <button
+                              type="button"
+                              aria-expanded={open}
+                              onClick={() => fold(e.film)}
+                              className="inline-flex items-center gap-0.5 rounded px-1 font-mono text-[11px] text-[#18181B] hover:bg-[#F2F0EB] cursor-pointer"
+                            >
+                              {open ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+                              {open
+                                ? `Hide its ${e.versions} version${e.versions === 1 ? '' : 's'}`
+                                : `Show its ${e.versions} version${e.versions === 1 ? '' : 's'}`}
+                            </button>
+                          ) : null}
                           <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
-                            {e.versions} version{e.versions === 1 ? '' : 's'} · {e.clips ?? 0}/{e.beats ?? 0} clips ·{' '}
-                            {money(e.usd)} spent
+                            {steps > 0 ? '' : `${e.versions} version${e.versions === 1 ? '' : 's'} · `}
+                            {e.clips ?? 0}/{e.beats ?? 0} clips · {money(e.usd)} spent
                           </span>
                         </div>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <button type="button" disabled={Boolean(busy)} onClick={() => onOpen(null, e.key)} className={LIGHT}>
-                          {busy === `open-${e.key}latest` && spin}
-                          Open read-only
-                        </button>
+                        {!open && (
+                          <button type="button" disabled={Boolean(busy)} onClick={() => onOpen(null, e.key)} className={LIGHT}>
+                            {busy === `open-${e.key}latest` && spin}
+                            Open read-only
+                          </button>
+                        )}
                         {done ? (
                           <span
                             className="inline-flex items-center gap-1 px-2 text-xs font-medium text-[#2B7A4B]"

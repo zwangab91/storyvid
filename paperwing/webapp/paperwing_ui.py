@@ -306,11 +306,16 @@ class PaperwingUI:
         return {"projects": projects, "readOnly": not app.can_edit(role)}
 
     # ------------------------------------------------------------------ versions
+    EXP_ROW = ("version", "saved", "by", "what", "usd", "beats", "clips", "verdict", "verdictBy", "note", "check",
+               "scores", "label", "link")
+
     def versions(self, key: str) -> dict:
         """The story's versions, newest first, and its experiments as branches: each with the version it started
         from (`from`; an experiment may start from another experiment of this film), the film versions it was
-        promoted as (`promotedAs`), and `promoted`: the film version that already is its latest (Promote is refused). A version's own `parent` says where it came from (the one before, or the
-        experiment promoted into it); `restoredFrom` / `basedOn` that its content started from an older version."""
+        promoted as (`promotedAs`), `promoted`: the film version that already is its latest (Promote is refused), and
+        `history`: each of its versions, newest first (a row each on the page). A version's own `parent` says where it
+        came from (the one before, or the experiment promoted into it); `restoredFrom` / `basedOn` that its content
+        started from an older version."""
         st = self.app.st
         f = self.app.folder(key)
         if f is None:
@@ -364,7 +369,10 @@ class PaperwingUI:
                                  "promotedAs": promoted.get(name, []), "promoted": dones.get(name), **{
                                      k: last.get(k) for k in ("version", "saved", "by", "what", "usd", "beats",
                                                               "clips", "verdict", "verdictBy", "note", "check",
-                                                              "scores")}})
+                                                              "scores")},
+                                 # every version of it, newest first: the page draws each as a row on its line
+                                 "history": [{k: x.get(k) for k in self.EXP_ROW if x.get(k) is not None}
+                                             for x in reversed(h)]})
             exps.sort(key=lambda e: e.get("saved") or "", reverse=True)
         draft = None
         if f.area == "films":

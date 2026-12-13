@@ -201,6 +201,9 @@ def test_versions_newest_first_with_experiments_and_an_old_one_opens_read_only(s
     assert [x["version"] for x in v["versions"]] == [2, 1] and v["versions"][0]["what"] == "story"
     assert [e["film"] for e in v["experiments"]] == ["tortoise-try"]
     assert v["experiments"][0]["note"] == "new motion prompt"
+    e = v["experiments"][0]  # each of its versions, newest first: the page draws a row for each
+    assert [x["version"] for x in e["history"]] == list(range(e["versions"], 0, -1))
+    assert e["history"][0]["note"] == e["note"] and e["history"][0]["version"] == e["version"]
     code, old = js("GET", f"/api/ui/project?key={KEY}&version=1")
     assert code == 200
     st = old["project"]["storyvidStorage"]
