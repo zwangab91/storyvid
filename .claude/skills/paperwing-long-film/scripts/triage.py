@@ -106,6 +106,9 @@ def unjudged(b):
 
 
 def compare(old_dir, new_dir):
+    if not (Path(old_dir) / "review.json").exists():  # e.g. a version never rendered (clips missing): no review
+        print(f"\n== {old_dir} has no review.json (never reviewed): compare its takes with {new_dir}'s by their frames")
+        return
     old, _ = load(old_dir)
     new, _ = load(new_dir)
     ob = {int(b["index"]): b for b in old.get("beats") or []}
