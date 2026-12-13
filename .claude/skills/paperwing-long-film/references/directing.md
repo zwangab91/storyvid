@@ -55,6 +55,21 @@ shot Omni makes anyway, a tracking shot, or movement along the camera axis:
   growing smaller as the morning rays fan wider across the sky; the camera stays still and the staff stays in his
   right hand." [18]
 
+**Travelling: they walk backwards, or crab sideways.** Two ways a travel beat reads as people walking the wrong way,
+both missed by the film and clip judges (愚公 v7, beats 17, 16, 9 and 21; the owner caught it):
+- Walkers drawn facing us, with a motion that asks "the camera moves slowly back ahead of them": Omni pulls back
+  faster than they walk, so they shrink while facing us and recede face-first. Never pair "toward the camera" with a
+  camera that moves back; write "The camera stays still. They walk toward the camera and grow larger step by step".
+  Draw them a little way off, full figures, so they have room to grow.
+- Walkers drawn facing us or the other way, with a motion that asks them to travel sideways ("trudge to the right"
+  with a tracking camera): the land slides one way while they face another, so they drift sideways or backwards, or
+  walk in place. Redraw them "seen exactly from the side ... drawn in profile facing right, mid-step toward the
+  right", and in the motion name the direction the land glides ("glide past behind them toward the left") and "every
+  one facing right, the way he walks". Give a return journey the other direction (going home: facing left).
+To check: in a strip of the clip (frames at 0/35/65/97 %), compare each walker's facing with the way he moves
+against the ground; a figure facing us that shrinks, or one whose back leads, is walking backwards. Overlaying the
+first and last frames (`mergeplanes`) shows the move at a glance.
+
 **A run of travel beats is repetitive.** Five side-on tracking shots in a row read as one long shot. Vary the
 framing with visual overrides: high and behind ("seen from high above and behind: small in the middle distance,
 giant Kuafu ... walks away from us toward the blazing sun on the horizon, and a long winding trail of huge, deep, dry
