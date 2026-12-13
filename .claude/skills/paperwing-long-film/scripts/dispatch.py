@@ -45,13 +45,21 @@ def wait_pushed(branch, head):
     sys.exit(f"origin/{branch} is not at HEAD {head[:7]}: push first (git push -u origin {branch})")
 
 
-def find_run(rp, branch, since):
+def find_run(rp, branch, since, inputs=None):
+    """The run this dispatch started: the first new one whose title (the workflow's run-name) names this dispatch's
+    manifest, experiment, film or folder, so two dispatches at once (a queue and a take) don't take each other's run."""
+    keys = [inputs.get(k) for k in ("manifest", "experiment", "film", "folder")] if inputs else []
+    keys = [k for k in keys if k]
+    new = []
     for _ in range(30):
         runs = gh(f"repos/{rp}/actions/workflows/{WORKFLOW}/runs?branch={branch}&event=workflow_dispatch&per_page=10")
         new = [r for r in runs.get("workflow_runs") or [] if r["created_at"] >= since]
-        if new:
-            return min(new, key=lambda r: r["created_at"])
+        mine = [r for r in new if not keys or all(k in (r.get("display_title") or "") for k in keys)]
+        if mine:
+            return min(mine, key=lambda r: r["created_at"])
         time.sleep(5)
+    if new:  # a title this does not foresee: the old rule, the first new run
+        return min(new, key=lambda r: r["created_at"])
     sys.exit("the dispatch was accepted but no new run appeared within 150 s; check the Actions page")
 
 
@@ -60,7 +68,7 @@ def dispatch(rp, branch, inputs):
     body = json.dumps({"ref": branch, "inputs": inputs})
     subprocess.run(["gh", "api", "-X", "POST", f"repos/{rp}/actions/workflows/{WORKFLOW}/dispatches", "--input", "-"],
                    input=body, text=True, check=True, capture_output=True)
-    return find_run(rp, branch, since)
+    return find_run(rp, branch, since, inputs)
 
 
 def committed(inputs):
