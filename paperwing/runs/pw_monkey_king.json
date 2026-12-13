@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "The Monkey King Is Born", "nativeTitle": "美猴王出世", "language": "zh", "source": "monkey_king_long_zh.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "通背猿猴 (tōngbèi yuánhóu — 背 is fourth tone bèi)", "budget_usd": 49, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

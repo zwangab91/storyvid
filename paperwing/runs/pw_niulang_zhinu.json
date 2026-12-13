@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "The Cowherd and the Weaver Girl", "nativeTitle": "牛郎织女", "language": "zh", "source": "niulang_zhinu_long_zh.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "札札 (zhá zhá)", "budget_usd": 48, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

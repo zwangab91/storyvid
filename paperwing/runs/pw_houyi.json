@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "Houyi Shoots the Suns", "nativeTitle": "后羿射日", "language": "zh", "source": "houyi_long_zh.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "后羿 (Hòu Yì — 羿 is fourth tone yì, as in 义)", "budget_usd": 48, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

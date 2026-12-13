@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "The Elephant's Child", "nativeTitle": "象宝宝", "language": "en", "source": "elephants_child_long_en.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "budget_usd": 49, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

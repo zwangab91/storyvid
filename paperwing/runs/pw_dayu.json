@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "Yu Tames the Flood", "nativeTitle": "大禹治水", "language": "zh", "source": "dayu_long_zh.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "鲧 (Gǔn — third tone, as in 滚); 禹 (Yǔ); 息壤 (xīrǎng); 涂山氏 (Túshān shì)", "budget_usd": 49, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}
