@@ -230,7 +230,9 @@ on 4–6.
    people too: still in the house look, and no two alike in a group.
    `python -m paperwing review /tmp/<name>/cur --strips /tmp/<name>/strips<N>` shows close-ups of each major finding.
 4. **Put back** takes that got worse: `python3 $S/dispatch.py task=take area=experiments experiment=<name>-long
-   retake="14@3 22@3" marked_by=claude` (free). The next run renders with them.
+   retake="14@3 22@3" marked_by=claude` (free). The next run renders with them. If the beat's keyframe was redrawn
+   since that version, put back the keyframe too (`14@3k`): a clip alone shows in the free checks as a wrong
+   opening (likeness near 0), and a later retake of the beat would start from a picture the clip never had.
 5. **Decide each beat's fix** (`references/directing.md`):
    - a fault seen for the first time that is usually chance (the sheet pasted in, a cut inside the shot, an extra
      copy, odd anatomy): one new take, no prompt change. **One blind round at most**, right after the clips.

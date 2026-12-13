@@ -74,7 +74,8 @@ The same workflow records an experiment's verdict and note (`task=mark`) and pro
 (`task=promote`, only when the owner says so; refused while the film is locked as Golden Master on the site), with
 `python -m paperwing.store` signed in as the storage account, so a Claude Code session needs no Google credentials or
 site password for either. It also puts back clips that beats had in earlier versions (`task=take`, `retake` as
-beat@version: `python -m paperwing.store take`, the Library's Restore by beat), as a new version whose film the next
+beat@version, or `13@2k` for the clip and the keyframe it opened on: `python -m paperwing.store take`, the Library's
+Restore by beat), as a new version whose film the next
 run renders, so a session that retakes beats over several rounds keeps the best clip each one has had; it is refused
 while an official film is locked. A verdict records who gave it: the dispatching account, or with `marked_by=claude`
 "Claude, dispatched by <account>"; a Claude session always passes `marked_by=claude`, so the versions page never shows

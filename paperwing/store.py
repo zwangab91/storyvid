@@ -1519,10 +1519,11 @@ def main(argv=None, store: Store | None = None) -> int:
     s.add_argument("ref")
     s.add_argument("file")
     s.add_argument("--by")
-    s = sub.add_parser("take", help="put the clips beats had in earlier versions back, e.g. 9@1 13@2 (beat 9's clip "
-                                     "as version 1 had it): the film's next version, rendered by its next run")
+    s = sub.add_parser("take", help="put the clips beats had in earlier versions back, e.g. 9@1 13@2k (beat 9's clip "
+                                     "as version 1 had it; beat 13's clip and its keyframe as version 2 had them): "
+                                     "the film's next version, rendered by its next run")
     s.add_argument("ref")
-    s.add_argument("picks", nargs="+", metavar="beat@version")
+    s.add_argument("picks", nargs="+", metavar="beat@version[k]")
     s.add_argument("--by")
     s = sub.add_parser("mark")
     s.add_argument("ref")
@@ -1636,7 +1637,7 @@ def main(argv=None, store: Store | None = None) -> int:
             except BadRequest as e:
                 raise StoreError(400, str(e))
             print(ref_text(area, film, n) if n else f"[store] {ref_text(area, film, None)}: every beat already has "
-                  "that clip; nothing saved")
+                  "those takes; nothing saved")
         elif a.cmd == "mark":
             area, film, _ = parse_ref(a.ref)
             print(ref_text(area, film, st.mark(area, film, by, a.verdict, a.note)))

@@ -980,7 +980,10 @@ them.
     save versions; **Load** (`POST /api/ui/load`): the story opens as that film. Restore by beat, for a Claude session
     or the workflow (`python -m paperwing.store take <film> 9@1 13@2`, `task=take`): `takes.put_back` puts back the
     clip each named beat had in the named version, through the same `use_take`, as one new version ("clips put back:
-    beat 9 from v1, ..."); it renders nothing, so the film's next run renders the film with those clips.
+    beat 9 from v1, ..."); it renders nothing, so the film's next run renders the film with those clips. A pick with
+    a `k` (`13@2k`) also puts back the keyframe that clip opened on in that version, so the free review compares the
+    clip with the picture it was made from (a clip alone put back after a beat was redrawn shows as a wrong opening)
+    and a later retake starts from it; the beat's visual prompt stays, so no run draws it again.
   - **Sign-in** (`overrides/googleAuth.ts`): signed in with the studio password, the panel and Library show as
     connected; with the view password, Paperwing's sign-in button ("Sign in to the studio") signs out and goes back to
     the password page.

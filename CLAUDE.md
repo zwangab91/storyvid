@@ -110,7 +110,8 @@ gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f
 gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=pw_<name>   # only when the owner says so
 gh workflow run cloud-run.yml -f task=take -f area=experiments -f experiment=<id> -f retake="9@1 13@2" -f marked_by=claude
                                                  # put back beat 9's clip from v1 and beat 13's from v2 (after rounds
-                                                 #   of retakes, the best each beat has had); free; the next run renders
+                                                 #   of retakes, the best each beat has had); free; the next run renders;
+                                                 #   "13@2k" also puts back the keyframe that clip opened on
 gh workflow run cloud-run.yml -f task=story -f film=pw_<name> -f story=paperwing/runs/<text>.txt
                                                  # the film's next version with that story text (paperwing/runs/
                                                  #   stories.md), for Rebuild From Scratch; free, refused while the

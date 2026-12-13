@@ -135,24 +135,31 @@ def use_take(folder, project: dict, takes: dict, scene_id: str, kind: str, take_
 # ------------------------------------------------------------------------------------- put back by beat
 
 
-def parse_picks(words) -> list[tuple[int, int]]:
-    """["9@1", "13@2"] -> [(9, 1), (13, 2)]: beat 9's clip as version 1 had it, beat 13's as version 2 had it."""
+def parse_picks(words) -> list[tuple[int, int, bool]]:
+    """["9@1", "13@2k"] -> [(9, 1, False), (13, 2, True)]: beat 9's clip as version 1 had it, beat 13's clip and the
+    keyframe it opened on as version 2 had them (a "k" after the version)."""
     out = []
     for w in (x for word in words for x in str(word).replace(",", " ").split()):
         beat, _, ver = w.partition("@")
+        kf = ver.endswith("k")
+        ver = ver[:-1] if kf else ver
         if not (beat.isascii() and beat.isdigit() and ver.isascii() and ver.isdigit() and int(beat) and int(ver)):
-            raise BadRequest(f"not a beat and a version: {w!r} (e.g. 9@1: beat 9's clip as version 1 had it)")
-        out.append((int(beat), int(ver)))
-    beats = [b for b, _ in out]
+            raise BadRequest(f"not a beat and a version: {w!r} (e.g. 9@1: beat 9's clip as version 1 had it; 9@1k: "
+                             "its clip and keyframe)")
+        out.append((int(beat), int(ver), kf))
+    beats = [b for b, _, _ in out]
     dup = sorted({b for b in beats if beats.count(b) > 1})
     if dup:
         raise BadRequest(f"beat {', '.join(map(str, dup))} is given twice")
     return out
 
 
-def put_back(st: S.Store, area: str, film: str, picks: list[tuple[int, int]], by: str) -> int | None:
-    """Put each (beat, version) pick's clip back in the film, as the Drive Library's Restore does one take: the film's
-    next version, or None if every beat already has that clip. For a Claude session or the workflow's take task, which
+def put_back(st: S.Store, area: str, film: str, picks: list[tuple[int, int, bool]], by: str) -> int | None:
+    """Put each (beat, version, keyframe) pick's clip back in the film, and with keyframe also the keyframe it opened
+    on in that version, as the Drive Library's Restore does one take: the film's next version, or None if every beat
+    already has them. The keyframe keeps the beat's opening check honest (the free review compares a clip's first
+    frames with the beat's keyframe) and gives a later retake of the beat the picture this clip was made from; the
+    beat's visual prompt is left as it is, so no run draws it again. For a Claude session or the workflow's take task, which
     choose the best clip each beat has had after rounds of retakes. The film is not rendered again here: the next run
     (or the studio's export) renders it with these clips."""
     from .bucket import BucketFolder  # the site's own version of a film (bucket.py imports this module's peers)
@@ -165,7 +172,7 @@ def put_back(st: S.Store, area: str, film: str, picks: list[tuple[int, int]], by
         idx = Takes(st).index(area, film)
         by_index = {s.get("index"): s for s in project.get("scenes") or []}
         edits, said = [], []
-        for beat, version in picks:
+        for beat, version, with_keyframe in picks:
             scene = by_index.get(beat)
             if not scene:
                 raise BadRequest(f"{area}/{film} has no beat {beat}")
@@ -177,10 +184,16 @@ def put_back(st: S.Store, area: str, film: str, picks: list[tuple[int, int]], by
             take = take_id_of((old.get("files") or {}).get((then or {}).get(FIELD["clip"])))
             if not take:
                 raise BadRequest(f"beat {beat} had no clip in version {version}")
-            edit = use_take(folder, project, idx, scene["id"], "clip", take)
-            if edit:
-                edits.append(edit)
-                said.append(f"{beat} from v{version}")
+            made = [use_take(folder, project, idx, scene["id"], "clip", take)]
+            if with_keyframe:
+                kf = take_id_of((old.get("files") or {}).get((then or {}).get(FIELD["keyframe"])))
+                if not kf:
+                    raise BadRequest(f"beat {beat} had no keyframe in version {version}")
+                made.append(use_take(folder, project, idx, scene["id"], "keyframe", kf))
+            made = [e for e in made if e]
+            if made:
+                edits += made
+                said.append(f"{beat} from v{version}" + (" (with its keyframe)" if with_keyframe else ""))
         if not edits:
             return None
         try:

@@ -119,6 +119,34 @@ def test_take_puts_back_the_clip_a_beat_had_in_an_earlier_version(bucket, capsys
     assert st.latest_number("films", KEY) == 3
 
 
+def test_take_with_k_also_puts_back_the_keyframe_that_clip_opened_on(bucket):
+    """2@1k: beat 2's clip and its keyframe as version 1 had them, so the free review compares the clip's opening with
+    the picture it was made from; the beat's visual prompt stays, so no run draws it again."""
+    import os
+    from paperwing import store as S
+    st = bucket["st"]
+    with open(os.path.join(bucket["folder"], "media", "kf-2.jpg"), "wb") as f:
+        f.write(b"\xff\xd8\xff a redrawn keyframe")
+    st.push(bucket["folder"], "films", KEY, by="test")  # version 2: scene 2 redrawn and animated again
+    first = st.record("films", KEY, 1)
+    then = json.loads(first["records"]["project.json"])["scenes"][1]
+    shas = {k: first["files"][then[k]]["sha256"] for k in ("videoClipUrl", "keyframeImage")}
+    prompt = json.loads(st.record("films", KEY)["records"]["project.json"])["scenes"][1].get("visualPrompt")
+    assert S.main(["take", f"films/{KEY}", "2@1k", "--by", "Claude"], store=st) == 0
+    rec = st.record("films", KEY)
+    scene = json.loads(rec["records"]["project.json"])["scenes"][1]
+    assert {k: rec["files"][scene[k]]["sha256"] for k in shas} == shas
+    assert scene.get("visualPrompt") == prompt
+    h = st.history("films", KEY)[-1]
+    assert h["what"] == "clips put back: beat 2 from v1 (with its keyframe)", h
+    edits = json.loads(rec["records"]["studio.json"])["edits"]
+    assert [e["field"] for e in edits[-2:]] == ["take:clip", "take:keyframe"]
+    # 2@1 after 2@1k changes nothing; a "k" with no version is refused
+    assert S.main(["take", f"films/{KEY}", "2@1"], store=st) == 0
+    assert st.latest_number("films", KEY) == 3
+    assert S.main(["take", f"films/{KEY}", "2@k"], store=st) == 2
+
+
 def test_a_golden_master_refuses_sync_restore_and_promote_until_unlocked(studio, bucket):
     s = studio()
     js = s["json"]

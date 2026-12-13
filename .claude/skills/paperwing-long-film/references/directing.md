@@ -20,7 +20,7 @@ again, so the manifest is the film's whole direction. Keep it in git.
 | `"voice_takes": {"32": 6}` | six new takes of one beat's line, kept side by side (the `paperwing-voice-fix` skill) | ~$0.02 a take | – |
 | `"use_voice_take": {"32": 4}` | puts take 4 into the beat's One-Take chapter in place of its line | free | the takes made |
 | `retake` input, no prompt change | a new take of the same request | one clip | – |
-| `task=take`, `retake="12@6 33@24"` | puts back the clip a beat had in that version | free (the next run renders, ~$0.18 with review) | – |
+| `task=take`, `retake="12@6 33@24k"` | puts back the clip a beat had in that version (`k`: and its keyframe) | free (the next run renders, ~$0.18 with review) | – |
 | `"peak_limit": -2` | limits the soundtrack's peaks when rendering | free | – |
 | `"seam_pause": true` | about a second of the narrator's own pause where One-Take chapters meet (else ~0.1 s) | free | – |
 

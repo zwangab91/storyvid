@@ -61,7 +61,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`; take: put back the clips beats had in earlier versions (`retake`: beat@version, e.g. '9@1 13@2'); archive: run `folder`/archive.sh and keep what it builds in the bucket's archive/"
+        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`; take: put back the clips beats had in earlier versions (`retake`: beat@version, e.g. '9@1 13@2'; '13@2k' also puts back the keyframe that clip opened on); archive: run `folder`/archive.sh and keep what it builds in the bucket's archive/"
         type: choice
         options: [run, deploy, promote, mark, story, take, archive]
         default: run
@@ -104,7 +104,7 @@ on:
         description: "Only these Auto Produce stages, e.g. 'storyboard voices sheets keyframes music' or 'videos' (empty: all, as Paperwing)"
         default: ""
       retake:
-        description: "Beats whose clips to make again, e.g. '8' or '3 8': one paid clip each, then the film is rendered again (empty: none). take: beat@version, e.g. '9@1 13@2'"
+        description: "Beats whose clips to make again, e.g. '8' or '3 8': one paid clip each, then the film is rendered again (empty: none). take: beat@version, e.g. '9@1 13@2' ('13@2k': the clip and its keyframe)"
         default: ""
       remake:
         description: "What to make again for the whole film: voices, sheets, keyframes, clips, music, e.g. 'sheets keyframes' (with stages 'sheets keyframes': redraw the pictures, keep the clips; empty: nothing)"
