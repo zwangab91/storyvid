@@ -12,10 +12,6 @@
   "peak_limit": -2,
   "seam_pause": true,
   "lines": {
-    "3": [
-      "很久以前，银河边住着天帝的女儿织女。札札，札札，她织着五彩云锦。",
-      "Long, long ago, Zhinu, daughter of the Heavenly Emperor, lived beside the Milky Way. Clack, clack, clack, clack, she wove five-colored cloud brocade."
-    ],
     "4": [
       "五彩云锦轻轻飘下织布机，就变成了天边的彩霞。",
       "The colorful cloud brocade drifted gently off her loom and became the rosy clouds of the sky."
@@ -98,5 +94,10 @@
     "44": "Full-bleed 16:9 hand-painted tissue-paper collage on the magpie bridge at dawn, under one continuous pale rose-and-gold sky with no boxes, panels or patches in it; the bridge is made only of black-and-white magpies side by side, wings spread wingtip to wingtip: Zhinu in her pink gauze robe and cloud-brocade shawl stands on the right, half turned toward the far bank and looking back at her daughter; the red-clad little sister holds the hem of her mother's robe with one hand and her ball of colored thread in the other; Niulang in his patched brown tunic and the blue-jacketed brother with his small wooden bowl stand behind the girl.",
     "46": "Full-bleed 16:9 hand-painted tissue-paper collage of the summer night sky seen from a quiet lantern-lit courtyard on earth: dark tiled roof edges and two red paper lanterns run along the bottom of the frame, and small in the lower left corner a grandmother and a little child sit on the courtyard steps with their backs to us, looking up; the deep indigo sky, with no moon, fills most of the frame: the sparkling silver Milky Way crosses it from lower left to upper right; above it, on the far side, shines one radiant blue-white star; below it, on this side, one bright warm-white star with one small star on either side of it; the stars have no faces.",
     "47": "Full-bleed 16:9 hand-painted tissue-paper collage of the vast summer night sky above gentle sleeping hills, with no moon: the sparkling silver Milky Way flows diagonally across the middle of the sky from the lower left to the upper right; above it, on the far side, shines one radiant blue-white star; below it, on this side nearer the hills, shines one bright warm-white star with one small star on either side of it; the stars have no faces."
+  },
+  "voice_takes": {
+    "3": 6,
+    "24": 6,
+    "45": 6
   }
 }
