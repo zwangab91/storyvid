@@ -30,8 +30,9 @@ manifest (paperwing/runs/*.json: the story, budget_usd, minutes)
   [docs/VERCEL.md](docs/VERCEL.md).
 - **Working in the repo** (commands, rules, spending): [CLAUDE.md](CLAUDE.md).
 - **Proposed multi-model pipeline:** [design and execution modes](docs/MULTIMODEL_PIPELINE_DESIGN.md), covering
-  image, video, speech, and music routing, including the agent-assisted ChatGPT image handoff. Documentation only;
-  existing production defaults are unchanged.
+  image, video, speech, and music routing, including the agent-assisted ChatGPT image handoff and a dramatic film
+  mode. The [Tianmu creative brief](docs/TIANMU_CREATIVE_BRIEF.md) defines the film's performance and visual direction.
+  Documentation only; existing production defaults are unchanged.
 
 ```bash
 pip install -r requirements.txt                  # plus ffmpeg on PATH
