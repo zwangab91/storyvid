@@ -6,9 +6,9 @@
 //   the film's line      its versions on one rail: the film has one current state, its latest version.
 //   the draft            unsaved changes, on top, joined (dashed) to the version they started from.
 //   experiments          runs that tried a change, each branching off the version it started from, and off another
-//                        experiment when it started from one (a /goal session's explorations, side by side). Each
-//                        experiment's own versions are rows of their own down its line, newest first (Show/Hide its
-//                        versions; folded at first when a film has more than three experiments).
+//                        experiment when it started from one (a /goal session's explorations, side by side). An
+//                        experiment is one row (its newest version); Show its versions draws each of its versions as a
+//                        row of its own down its line, newest first.
 //   chips                "promoted from experiment X" on a version an experiment became, "promoted as version N" on
 //                        the experiment, "from version N" on a version whose content started from an older one
 //                        (Continue from, or saved over a newer version). Each jumps to the row it names.
@@ -715,10 +715,8 @@ interface TreeProps {
 
 /** The story's versions and experiments as a tree (layout() above). */
 function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onPromote }: TreeProps) {
-  // each experiment's versions are rows of their own; with many experiments (Kuafu's) they start folded
-  const [unfolded, setUnfolded] = useState<Set<string>>(
-    () => new Set(data.experiments.length <= 3 ? data.experiments.map((e) => e.film) : []),
-  );
+  // an experiment is one row, as on Kuafu's page; Show its versions draws each of its versions as a row of its own
+  const [unfolded, setUnfolded] = useState<Set<string>>(() => new Set());
   const fold = (film: string) =>
     setUnfolded((u) => {
       const n = new Set(u);

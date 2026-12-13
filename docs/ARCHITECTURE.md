@@ -911,10 +911,10 @@ them.
   - **experiments** branch off the version they started from (`from`, their version 1's parent), and off another
     experiment when they started from one (a `/goal` session's explorations side by side); each with its verdict (and
     who gave it: "Passed · Claude" for one a Claude session recorded), note, the automatic check's summary, versions
-    and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`). Each of an experiment's
-    versions is a row of its own down the experiment's line, newest first (`history`; its note, verdict, check,
-    clips, spend and Open read-only of that version), folded behind "Show its N versions" when a film has more than
-    three experiments; an experiment started from one of them branches off that row. Once the film already
+    and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`). An experiment is one row
+    (its newest version); "Show its N versions" unfolds each of its versions as a row of its own down the
+    experiment's line, newest first (`history`; its note, verdict, check, clips, spend and Open read-only of that
+    version), and an experiment started from one of them then branches off that row. Once the film already
     has what the experiment holds (`promoted`: a version it was promoted as, with only verdicts or notes recorded on
     the experiment since; `Store.already_promoted`), the row says Promoted instead, and `Store.promote` refuses a
     second copy (409, also from `store promote`): going back to it is that version's Continue
