@@ -18,40 +18,40 @@
    "The water climbed the slopes, all the way halfway up the mountains."
   ],
   "4": [
-   "人们没有了家。有的人背着包袱爬上山顶，住进了山洞。",
-   "The people had lost their homes. Some carried their bundles up the mountains and lived in caves."
+   "人们没有了家。有的人爬上山顶，住进了山洞。",
+   "The people had lost their homes. Some climbed the mountains and lived in caves."
   ],
   "5": [
    "还有的人爬上大树，在树枝间搭起了窝棚。",
    "Some climbed the trees and built huts among the branches."
   ],
   "6": [
-   "一位母亲抱着孩子，坐在高高的树枝上，望着脚下的大水。",
-   "A mother sat high in a tree, holding her child, and looked down at the water."
+   "一位母亲抱着孩子坐在树上，望着脚下的大水。",
+   "A mother sat in a tree, holding her child, and looked down at the water."
   ],
   "7": [
    "他们的家，那座小小的房子，静静地沉在了水底下。",
    "Their home, their little house, lay quietly beneath the water."
   ],
   "8": [
-   "没有家的人们聚在山坡上，大家一起请鲧去治水。",
-   "The homeless people gathered on a hillside, and everyone asked Gun to tame the flood."
+   "没有家的人们聚在山坡上，一起请鲧去治水。",
+   "The homeless people gathered on a hillside, and together they asked Gun to tame the flood."
   ],
   "9": [
    "鲧带着大家挖土，筑起一道道土墙，要把大水挡住。",
    "Gun led them in digging earth and building walls, to wall the water out."
   ],
   "10": [
-   "可是刚堆好的土，一下子就被大水冲走了。土总是不够用。",
-   "But the water washed the new earth away as soon as it was piled up. There was never enough earth."
+   "可是刚堆好的土，一下子就被冲走了，土总是不够用。",
+   "But the new earth was washed away as soon as it was piled up, and there was never enough earth."
   ],
   "11": [
    "传说，鲧在一个深夜，偷偷伸手拿走了天帝的息壤。",
    "Legend says that late one night, Gun reached up and stole the Heavenly Emperor's Xirang, the living earth."
   ],
   "12": [
-   "他把这种神土撒在地上，它就自己往上长，长成了一道土墙。",
-   "He scattered the magic earth on the ground, and it grew up and up by itself, into a wall of earth."
+   "这种神土撒在地上，会自己往上长，长成一道土墙。",
+   "Scattered on the ground, this magic earth grew up and up by itself, into a wall of earth."
   ],
   "13": [
    "水涨一尺，墙高一尺；水涨一丈，墙高一丈。墙越长越高，水也越涨越高。",
@@ -69,6 +69,10 @@
    "大水冲了出来，冲过山谷，淹没了更多的村庄。",
    "The water rushed out across the valley and drowned even more villages."
   ],
+  "17": [
+   "天帝知道息壤被偷了，就罚鲧去了很远的地方。鲧再也没有回来。",
+   "When the Heavenly Emperor found that his Xirang had been stolen, he sent Gun far away. Gun never came back."
+  ],
   "18": [
    "鲧的儿子叫禹。他站在父亲留下的断墙上，望着大水，看了很久。",
    "Gun's son was called Yu. He stood on the broken wall his father had left, and looked at the water for a long time."
@@ -84,6 +88,14 @@
   "21": [
    "坑里的水顺着小沟哗哗地流走了，泥坑很快就见了底。",
    "The water gushed away down the channel, and soon the bottom of the pool showed."
+  ],
+  "22": [
+   "禹说：“水是堵不住的。要给它开一条路，把它引到大海里去。”",
+   "Yu said, “Water will not be held back. We must open a road for it, and lead it to the sea.”"
+  ],
+  "23": [
+   "大家听了，就请禹去治水。不久，禹在涂山娶了妻子涂山氏。",
+   "When the people heard this, they asked Yu to tame the flood. Soon after, at Mount Tushan, Yu married Tushan Shi."
   ],
   "24": [
    "可是成亲才四天，禹就扛起木锹，出发去治水了。",
@@ -102,8 +114,8 @@
    "He cut marks on the great trees, to show the diggers behind him where to dig."
   ],
   "30": [
-   "一个春天的晚上，禹赶路去治水，第一次路过自己的家门。",
-   "One spring night, on his way to the flood, Yu passed his own door for the first time."
+   "一个春天的晚上，禹第一次路过自己的家门。",
+   "One spring night, Yu passed his own door for the first time."
   ],
   "31": [
    "窗子里亮着灯，屋里传来“哇哇”的哭声。他的儿子启出生了。",
@@ -121,24 +133,32 @@
    "小小的启朝他伸出两只手。禹挥挥手，指指远处还没退的大水，没有进门。",
    "Little Qi reached out both hands to him. Yu waved, pointed far off to the flood that had not yet gone down, and did not go in."
   ],
+  "35": [
+   "一年又一年，太阳晒黑了禹的脸，大风吹乱了他的头发，手上磨出了厚茧。",
+   "Year after year, the sun burned Yu's face brown, the wind tossed his hair, and his hands grew thick with calluses."
+  ],
   "36": [
-   "第三次路过家门，是一个下雪的冬天。小启跑出门，拉住禹的手：“爸爸，回家吧！”",
+   "第三次路过家门，是个下雪的冬天。小启跑出门，拉住禹的手：“爸爸，回家吧！”",
    "The third time he passed his door, it was a snowy winter. Little Qi ran out of the door and took Yu's hand. “Father, come home!”"
   ],
   "37": [
    "禹蹲下来，摸摸他的头：“等大水退了，我就回家。”小启点点头，松开了小手。",
    "Yu crouched down and stroked his hair. “When the flood is gone, I will come home.” Little Qi nodded, and let go of his hand."
   ],
+  "38": [
+   "最难的，是黄河上的一座大山。它挡住了河道，河水只好倒流回来。",
+   "Hardest of all was a great mountain on the Yellow River. It stood across the river's path, so the water flowed backward."
+  ],
   "41": [
    "大水一天天退下去了。山坡露出来了，田野也露出来了。",
    "Day by day, the flood went down. The hillsides came out of the water, and then the fields."
   ],
   "43": [
-   "白胡子老爷爷、大个子年轻人都回家了，当年梳辫子的姑娘，也牵着孩子回家了。",
+   "白胡子爷爷、大个子年轻人都回了家，当年梳辫子的姑娘也牵着孩子回家了。",
    "The white-bearded grandfather and the big young man went home, and the girl who once wore braids went home too, leading her own child by the hand."
   ],
   "44": [
-   "第十三年的春天，禹最后一个回到了家门口。这一次，他把木锹靠在了门边。",
+   "第十三年的春天，禹最后一个回到了家门口。这一次，他把木锹靠在门边。",
    "In the spring of the thirteenth year, Yu was the last to come home. This time, he leaned his wooden spade beside the door."
   ],
   "46": [
@@ -188,7 +208,7 @@
   "44": "Full-bleed 16:9 painted tissue-paper collage under a tender golden-rose spring dusk sky with pink peach blossoms. Before the closed plank door of the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door, whose window glows with warm lamplight, weathered Yu in his worn off-white hemp robe, straw hat slung on his back, stands facing the door, his worn two-pronged wooden spade in his right hand.",
   "45": "Full-bleed 16:9 painted tissue-paper collage at warm spring dusk, seen from just outside the small thatched timber cottage with a plank door on a stone step and a paper-lattice window left of the door: Yu's worn two-pronged wooden spade leans upright against the wall beside the open door, and Yu in his worn off-white robe, straw hat on his back, hands empty, has just stepped over the threshold into the lamplit room, where Tushan Shi (black hair in a low bun with a wooden hairpin, indigo-blue jacket, long terracotta skirt) stands under a glowing lamp beside Young Qi, a tall slender empty-handed boy in a sage-green tunic, as tall as his father's shoulder."
  },
- "budget_usd": 200,
+ "budget_usd": 0,
  "minutes": 90,
  "export": true,
  "review": true,
