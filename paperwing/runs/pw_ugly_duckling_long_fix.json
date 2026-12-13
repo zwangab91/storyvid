@@ -96,9 +96,17 @@
    "Autumn came and blew gold leaves over the water. He had grown big, but he was still grey and ragged.",
    "秋天来了，风把金黄的叶子吹到水面上。他长大了，可还是灰扑扑的，羽毛乱蓬蓬的。"
   ],
+  "32": [
+   "They were swans! Spreading wide snowy wings, they soared high away toward warmer lands.",
+   "那是天鹅！它们张开宽大的雪白翅膀，高高地飞向温暖的地方。"
+  ],
   "33": [
    "He stretched his neck after them and gave a cry so loud and strange that it frightened him.",
    "他伸长脖子望着它们，发出一声又响又怪的叫声，连自己都吓了一跳。"
+  ],
+  "34": [
+   "He loved those noble birds beyond words, yet never dreamed he could ever look like them.",
+   "他爱那些高贵的鸟儿，爱得说不出来，却从没梦想过自己会像它们一样。"
   ],
   "38": [
    "The farmer's children wanted to play, but he thought they meant him harm, and flapped into the milk pan.",
@@ -114,7 +122,7 @@
   ],
   "41": [
    "He spread his wings. They were strong now, and they carried him over the fields, a dark shape against the sun.",
-   "他张开翅膀，翅膀已经很有力了，带着他飞过田野。迎着太阳，他只是一个黑黑的影子。"
+   "他张开翅膀，翅膀已经很有力了，带着他飞过田野，衬着太阳，只是一个黑黑的影子。"
   ],
   "42": [
    "He landed in a great garden, where apple trees blossomed and lilacs bent low over the water.",
@@ -147,7 +155,7 @@
  },
  "motion": {
   "4": "One by one the three small eggs break open and three little pale-yellow duckling heads poke out, peeping: one with a tuft of down, one with a brown spot, one tiny. The big egg stays whole and still; the mother duck leans down to them; the camera stays still; end held.",
-  "5": "The three ducklings shake out their down and peep up at their mother, the tiny one tumbling over and getting up again; the big egg lies still; the camera stays still; end held.",
+  "5": "The three ducklings shake out their down and peep up at their mother, each staying as it is: the tufted one keeps its tuft, the spotted one its brown spot, and the tiny one stays half the size of the others; no other duckling grows a tuft; the big egg lies still; the camera stays still; end held.",
   "6": "Starting beside the broken shell halves, the big grey duckling wobbles on his big feet, shakes the bits of shell from his scruffy down and blinks around; the mother duck and the three little ducklings lean back in surprise; the camera stays still; end with him looking up at his mother.",
   "7": "The three little ducklings hop off the bank one after another and plop into the water behind their mother; then the big grey duckling jumps in with a big white splash, bobs up and paddles after them, and he stays in the water; nobody climbs back onto the bank; the camera stays still; end with all four ducklings afloat in a line behind their mother and the bank empty.",
   "8": "The camera tracks sideways along with them as they all swim toward the left: the big grey duckling glides smoothly in front, low in the water, his big feet paddling out of sight beneath it, and the mother duck and the three little ducklings follow behind him in a line; nobody turns round; the reeds glide past behind them; end with him still in front.",
@@ -170,12 +178,13 @@
   "36": "He stays low and still in the ice with his eyes closed, too weak to move; frost slowly sparkles over his ragged feathers and a few snowflakes fall; he never stands up or rises out of the ice; there is only one moon and it stays still; the camera does not move; end held.",
   "37": "The farmer stamps his wooden clog down and cracks the ice around the frozen duckling, then bends and lifts the duckling gently into the crook of his free arm, holding him against his chest; the walking stick stays in the same hand the whole time and there is only one stick; the camera stays still; end with the farmer standing, the duckling held safe.",
   "38": "He flaps up in fright and lands with a splash in the wide milk pan, white drops of milk flying; the children stay in the doorway with their hands out; there is no smoke, dust or cloud; the camera stays still; end with him crouched in the milk pan, looking at the open door.",
+  "40": "A few small larks flutter slowly across the bright sky near the sun, always the same few birds, never touching one another; the grass and the dandelions sway gently in the warm breeze and the stream sparkles as it flows; nothing grows or unfolds; the camera stays still; end held on the sunny valley.",
   "41": "He flies on with slow, strong wingbeats, staying one flat black silhouette in front of the blazing sun the whole time; the camera moves along with him so the sun's disc stays right behind him, and the green fields glide past far below; he never turns round; end with him gliding on outstretched wings.",
   "42": "He folds his wings and drifts slowly forward, staying in the deep shade of the lilacs, a dark shape; petals drift down onto the water; the camera stays still; end with him floating still in the shade, looking out at the bright water.",
-  "43": "The three white swans glide slowly a short way toward the left across the sunlit water, always far apart, never overlapping and never coming near him; there are only ever three white swans and no other swan appears; in the shade he slowly lifts his head toward them and stays dark; the camera stays still; end held with the three swans still apart on the sunlit water.",
+  "43": "The three white swans float almost still in their places on the sunlit water, only turning their long necks gently toward him; they do not swim, they never move closer together and never come near him; there are only ever three white swans and no other swan appears; in the shade he slowly raises his head toward them and stays dark; the camera stays still; end held.",
   "44": "He drifts slowly forward to the very edge of the shade and bows his long neck down until his bill almost touches the water, and waits; he stays in the deep shade, a dark shape, the whole time; the three swans glide closer with their wings half raised; the camera stays still; end with his head bowed low over the dark water.",
   "45": "He stays bowed over the water, gazing at his white reflection, and slowly blinks; a petal lands on the water beyond him and its small ripples spread and settle; his reflection always mirrors him exactly and his feet stay hidden under the water; the warm light stays the same and the camera very slowly moves a little closer; end held, his head still bowed over his reflection.",
-  "46": "The young swan keeps his head tucked deep in the feathers of his wing the whole time and never lifts it; behind him the three swans glide a little closer and gently bow their heads toward him; petals drift on the water; the camera stays still; end held, his head still hidden in his wing.",
+  "46": "Starting from his resting pose, the young white swan in the middle foreground keeps his head tucked deep in the feathers of his wing the whole time and never lifts it; the three swans behind him stay where they are and gently bow their heads toward him; there are only ever four swans, him and the three, and no other swan appears; petals drift on the water; the camera stays still; end held.",
   "47": "The boy points and cheers and his sister tosses a piece of bread from her basket onto the water, the basket staying on her arm; the young white swan lifts his long slender neck high and calls out with his bill open; the camera stays still; end with his neck held high.",
   "48": "The lilac boughs bend gently down toward him in the breeze and the warm sunlight brightens on his white feathers; the swans float still; the camera moves slowly a little closer to him; end held on the young swan under the lilacs."
  },
@@ -204,14 +213,14 @@
   "39": "Full-bleed 16:9 painted tissue-paper collage of a snowy marsh in pale winter daylight: the big grey youngster, grown gangly now and nearly the size of a goose, with a longer, thinner neck, his blackish-grey feathers ragged and patchy, a dull grey-ochre bill and wide anxious dark eyes, no longer a round fluffy duckling, huddles alone among snow-dusted beige reeds, white tissue-paper snowflakes falling around him.",
   "41": "Full-bleed 16:9 painted tissue-paper collage of a bright spring morning, seen from far below: the young swan flies high across the middle of the huge blazing low sun, facing right, his long neck stretched out and his broad wings spread wide, cut from flat black paper so that his whole body is one solid black silhouette with no feather colour or detail; green fields far below.",
   "42": "Full-bleed 16:9 painted tissue-paper collage of a great sunny spring garden: blossoming apple trees and purple lilac bushes bend low over a clear, still canal; on the left third, in the deep blue-green shade under the overhanging lilac boughs, the young swan floats on the water in profile facing right, his long neck raised, his whole body dark charcoal-grey like a shadow, with no white or pale feathers anywhere; the sunlit water and garden glow beyond him.",
-  "43": "Full-bleed 16:9 painted tissue-paper collage of the sunny garden canal under purple lilacs and pink apple blossom: in the left foreground, in the deep blue-green shade under the lilac boughs, the young swan floats on the water in profile facing right, his whole body dark charcoal-grey like a shadow; out on the sunlit water on the right, before tall green reeds, three white swans swim in a line far apart from one another, each clearly different: a big, broad-chested swan in front, then a slender swan with a very thin neck, last a small old swan with dull, ruffled feathers and a low neck.",
+  "43": "Full-bleed 16:9 painted tissue-paper collage of the sunny garden canal under purple lilacs and apple blossom: on the left third, in the deep blue-green shade under the lilac boughs, the young swan floats in profile facing right, his whole body dark charcoal-grey like a shadow, no pale feathers anywhere; on the sunlit water at the right, before tall green reeds, three white swans float side by side with wide gaps between them, each clearly different: a big broad-chested swan, a slender swan with a very thin neck, a small old swan with dull, ruffled feathers.",
   "44": "Full-bleed 16:9 painted tissue-paper collage seen from low behind him, in the deep blue shade under the overhanging lilac boughs: in the left foreground the young swan floats in the shade, seen from behind, only his dark shadowed outline visible, his long neck bowed toward the water; beyond the edge of the shade, on the glittering sunlit canal, three white swans glide toward him with wings half raised, each clearly different (a big, broad-chested swan, a slender swan with a very thin neck, a small old swan with dull, ruffled feathers).",
   "45": "Full-bleed 16:9 painted tissue-paper collage, a close view across the clear, mirror-still garden water in full sunlight: the young swan floats low on the water, his body resting on the surface and his feet hidden underwater, his long neck bowed over the water; he and his sharp reflection below are plainly a pure white swan with crisp snowy layered feathers, a long slender S-curving neck and a bright orange-amber bill with a small black base; pink petals float on the water, purple lilac boughs at the top edge.",
   "46": "Full-bleed 16:9 painted tissue-paper collage of the sunny garden canal under purple lilacs: in the middle foreground the young white swan floats low on the water, resting like a sleeping swan, his long neck laid back along his body and his head tucked deep into the snowy feathers of his folded wing, so that his head and bill are hidden; behind him float three white swans, each clearly different (a big, broad-chested swan, a slender swan with a very thin neck, a small old swan with dull, ruffled feathers), all three bowing their heads gently toward him; pink petals on the water.",
   "47": "Full-bleed 16:9 painted tissue-paper collage of the sunny canal bank under purple lilacs: only two of the barefoot garden children stand on the grassy bank at the left, a small boy in a blue tunic and a blue cap pointing at the swans, and his sister in a yellow dress with a basket of bread on her arm; on the water the young white swan floats nearest them, the big, the slender and the old swan behind him; bread crumbs float on the water.",
   "48": "Full-bleed 16:9 painted tissue-paper collage bathed in warm golden spring sunshine: the young white swan floats in the middle of the clear garden canal with his long slender neck held high, the big, the slender and the old swan resting calmly near him, purple lilac boughs bending low over him and pink apple blossom above; sunlight glows warm on his snowy white feathers."
  },
- "budget_usd": 61,
+ "budget_usd": 66,
  "minutes": 90,
  "export": true,
  "review": true,
