@@ -71,6 +71,8 @@ Cloud Run uses (paperwing/job.py).
                                                       # Paperwing's storyboard stage; retake those beats to use them
       "visual": {"40": "Five children…"},             # optional, with "film": beats' visual prompts (the keyframe);
                                                       # a changed one is drawn and animated again
+      "recast": {"golden-harp": "An ornate…"},        # optional, on a film already made: characters' new
+                                                      # descriptions; a changed one's sheet alone is drawn again
       "review": true                                  # optional: check the film when the run ends (paperwing/review.py;
                                                       # "free": only the checks that cost nothing). PAPERWING_REVIEW
                                                       # overrides it
@@ -168,6 +170,20 @@ beats in the retake. For a direction the clip model keeps failing (an action it 
 keyframe, as an owner edits it and presses that keyframe's Generate: a beat whose visual prompt changed loses its
 keyframe and its clip, and Auto Produce draws and animates it again (once: on the next run the prompt is the film's).
 For a picture that has to change (a group drawn as copies of one character sheet).
+
+"recast" (on a film already made: a "film" manifest, or a pilot or custom one run again on its folder) gives
+characters a new description, {"<character id>": text}, as an owner types it into Paperwing's style bible stage
+and presses that character's sheet Generate: a character whose description changed loses its sheet (archive.drop_sheet,
+what PAPERWING_REMAKE "sheets" does to every character), and Auto Produce's sheet step draws it again from the new
+description, anchored on the film's first sheet as any missing sheet is (once: on the next run the description is
+the film's, and nothing is drawn). Only that sheet: the keyframes and clips of the character's beats are kept, drawn
+with the old sheet, so give the beats that show it a "visual" to draw them again with the new one (the run's log
+names them). For a character whose design has to change without redrawing the cast (PAPERWING_REMAKE "sheets" would
+put every keyframe off-model). Refused before any call for a character the film does not have, one whose sheet
+"locked_cast" copies from another film ("sheet_from"; a locked character without one needs the same description in
+both), a fresh rebuild or a run that makes a storyboard (which designs a new cast: "locked_cast" fixes a description
+there), an archive manifest, "paperwing": "b6556b2", and stages without "sheets". Absent, the cast is the film's (a
+deviation: docs/ARCHITECTURE.md, "Deviations").
 
 "review" (or PAPERWING_REVIEW, environment, the Cloud Run workflow's `review` input, which overrides it: "on", "free",
 "only" or "off") reviews the film when the run ends (paperwing/review.py): free checks of every clip (a frame of the
@@ -350,6 +366,89 @@ def set_visual(project: dict, visual: dict, mode: str) -> list[dict]:
         s["visualPrompt"] = visual[s["index"]]
         _patch(s, {"keyframeImage": None, "keyframeStatus": "idle", "keyframeError": None, **RETAKE_DROPS})
     return changed
+
+
+def recast_from(m: dict) -> dict[str, str]:
+    """The manifest's "recast": {"golden-harp": "An ornate standing harp…"} -> {character id: new description};
+    refuses anything else."""
+    raw = m["recast"]
+    if not isinstance(raw, dict) or not raw:
+        raise ManifestError('"recast" must map character ids to new descriptions, e.g. {"golden-harp": "An ornate '
+                            'standing harp…"}')
+    out = {}
+    for k, v in raw.items():
+        if not (isinstance(v, str) and v.strip()):
+            raise ManifestError(f'"recast": {k!r} needs a new description, a text')
+        out[k] = v.strip()
+    return out
+
+
+def check_recast(project: dict, recast: dict, mode: str, stages=None):
+    """A run's "recast", checked against the film in its folder and the run's mode and stages; raises ManifestError."""
+    if mode == "fresh-rebuild":
+        raise ManifestError('"recast" redraws a character of a film that has been made: this run is a fresh rebuild, '
+                            'whose storyboard designs a new cast (give the description in "locked_cast" instead)')
+    if needs_storyboard(project):
+        raise ManifestError(f'"recast": {project.get("title")} has no storyboard yet, so this run makes one with a new '
+                            'cast (give the description in "locked_cast" instead)')
+    if stages and "sheets" not in stages:
+        raise ManifestError(f'"recast" needs the sheets stage (this run\'s stages: {" ".join(stages)})')
+    cast = [c.get("id") for c in project.get("characters") or [] if isinstance(c, dict)]
+    unknown = [k for k in recast if k not in cast]
+    if unknown:
+        raise ManifestError(f'"recast": {project.get("title")} has no character {", ".join(map(repr, unknown))} '
+                            f'(its cast: {", ".join(map(str, cast)) or "none"})')
+
+
+def set_recast(project: dict, recast: dict) -> list[dict]:
+    """Give the characters in `recast` their new description, in place, as an owner types it into Paperwing's style
+    bible stage and presses that character's sheet Generate: a character whose description changed loses its sheet
+    (archive.drop_sheet), so Auto Produce's sheet step draws it again from the new one -> those characters. One that
+    already has the description keeps its sheet, so the same manifest run again draws nothing."""
+    chars = [c for c in project.get("characters") or [] if isinstance(c, dict)]
+    changed = []
+    for c in chars:
+        want = recast.get(c.get("id"))
+        if want is None or (c.get("description") or "").strip() == want:
+            continue
+        old = c.get("referenceSheetImage")
+        c["description"] = want
+        A.drop_sheet(c)
+        if old and project.get("referenceSheetImage") == old:  # the project's copy of the first ready sheet
+            first = next((o["referenceSheetImage"] for o in chars if o.get("referenceSheetImage")), None)
+            if first:
+                project["referenceSheetImage"] = first
+            else:
+                project.pop("referenceSheetImage", None)
+                project["referenceSheetStatus"] = "idle"
+        changed.append(c)
+    return changed
+
+
+def _beat_list(beats: list) -> str:
+    return ("beat " if len(beats) == 1 else "beats ") + ", ".join(map(str, beats))
+
+
+def recast_lines(project: dict, recast: dict, changed: list[dict], stages=None) -> list[str]:
+    """The log's line for each character in a run's "recast", from the project as the run will start (in memory)."""
+    out = []
+    for cid in recast:
+        c = next(c for c in project["characters"] if c.get("id") == cid)
+        who = f"[paperwing] recast {cid} ({c.get('name')}): "
+        if not any(c is x for x in changed):
+            out.append(who + "the film already has this description, " + (
+                "and its sheet" if c.get("referenceSheetImage") else "and its sheet, missing, is drawn"))
+            continue
+        tagged = [s for s in project.get("scenes") or [] if cid in (s.get("characterIds") or [])]
+        new = [s.get("index") for s in tagged if not s.get("keyframeImage")]
+        kept = [s.get("index") for s in tagged if s.get("keyframeImage")]
+        gets = "gets a new keyframe" if len(new) == 1 else "get new keyframes"
+        keeps = "keeps its keyframe and clip" if len(kept) == 1 else "keep their keyframes and clips"
+        out.append(who + "a new description, so its sheet is drawn again"
+                   + (f"; {_beat_list(new)} {gets} with it" if new and "keyframes" in (stages or STAGES) else "")
+                   + (f'; {_beat_list(kept)} {keeps}, drawn with the old sheet (a "visual" draws a beat again)'
+                      if kept else ""))
+    return out
 
 
 def retake_from_env(env=None) -> tuple[int, ...] | None:
@@ -656,6 +755,21 @@ def load(path: str) -> dict:
         if paperwing_from(m) != PAPERWING:
             raise ManifestError(f'"locked_cast" needs Paperwing {PAPERWING}\'s requests: {paperwing_from(m)} had no '
                                 'locked cast')
+    if "recast" in m:
+        m["_recast"] = recast_from(m)
+        if m.get("archive"):
+            raise ManifestError('"recast" redraws a character of a film that has been made, not of an archive (its '
+                                '"remake": ["sheets"] redraws every sheet)')
+        if paperwing_from(m) != PAPERWING:
+            raise ManifestError(f'"recast" needs Paperwing {PAPERWING}\'s requests: "paperwing": "{paperwing_from(m)}" '
+                                "sends AI Studio's Nov 30 requests, to compare films made from the same inputs")
+        for e in m.get("_locked_cast") or []:
+            if e["id"] in m["_recast"] and e.get("sheet_from"):
+                raise ManifestError(f'"recast": {e["id"]}\'s sheet is copied from {e["sheet_from"]} ("locked_cast" '
+                                    '"sheet_from"), never drawn')
+            if e["id"] in m["_recast"] and e["description"] != m["_recast"][e["id"]]:
+                raise ManifestError(f'"recast": "locked_cast" gives {e["id"]} another description: give it the same one '
+                                    'in both, so a storyboard made later keeps the new design')
     review_from(m, env={})  # the manifest's own "review"
     rounds = m.get("rejudge_rounds", 2)
     if isinstance(rounds, bool) or not isinstance(rounds, int) or not REJUDGE_ROUNDS[0] <= rounds <= REJUDGE_ROUNDS[1]:
@@ -903,12 +1017,19 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         if stages and not {"keyframes", "videos"} <= set(stages):
             raise ManifestError(f'"visual" needs the stages keyframes and videos (this run\'s stages: {" ".join(stages)})')
         set_visual(project, m["_visual"], mode)
+    recast = None  # the characters whose description "recast" changes
+    if "_recast" in m:
+        if fresh:
+            raise ManifestError(f'"recast": {out_dir} has no film yet, so there is no character to draw again')
+        check_recast(project, m["_recast"], mode, stages)
+        recast = set_recast(project, m["_recast"])  # in memory here: the estimate counts the sheets drawn again
     remake = remake_from_env()
     if remake:
         if fresh:
             raise ManifestError(f"PAPERWING_REMAKE: {out_dir} has no film yet, so there is nothing to make again")
         check_remake(remake, mode, stages)
         A.drop_assets(project, remake)  # in memory here: the estimate counts what is made again
+    recast_said = recast_lines(project, m["_recast"], recast, stages) if recast is not None else []
     vtakes, vpicks = m.get("_voice_takes") or {}, m.get("_use_voice_take") or {}
     if vtakes or vpicks:
         both = sorted((set(vtakes) | set(vpicks)) & {int(b) for b in (m.get("_lines") or {})})
@@ -966,6 +1087,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; then a review (~${review_usd:.2f})" if checking == "on" else
            "; then the free checks" if checking == "free" else "")
         + (f"; up to {width} paid steps at once" if width > 1 else ""))
+    for line in recast_said:
+        log(line)
     if dry_run:
         if capped:
             log(f"[paperwing] warning: {capped}; a paid run of this manifest is refused")
@@ -1018,12 +1141,14 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         with studio.lock:
             if apply_seam_pause(studio.p, m, log):
                 studio.save()
-    if "_lines" in m or "_motion" in m or "_visual" in m:
-        with studio.lock:  # as typed into Paperwing's storyboard stage
+    if "_lines" in m or "_motion" in m or "_visual" in m or "_recast" in m:
+        with studio.lock:  # as typed into Paperwing's storyboard stage (and its style bible stage: "recast")
             was = json.dumps(studio.p, sort_keys=True)
             changed = set_lines(studio.p, m["_lines"], mode) if "_lines" in m else []
             moved = set_motion(studio.p, m["_motion"], mode) if "_motion" in m else []
             drawn = set_visual(studio.p, m["_visual"], mode) if "_visual" in m else []
+            if "_recast" in m:  # logged above (recast_lines)
+                set_recast(studio.p, m["_recast"])
             if json.dumps(studio.p, sort_keys=True) != was:
                 studio.save()
         if drawn:

@@ -344,9 +344,7 @@ def drop_assets(project: dict, remake=()) -> dict:
             project.pop("coverImage", None)
         elif kind == "sheets":
             for c in project.get("characters") or []:
-                c.pop("referenceSheetImage", None)
-                c.pop("referenceSheetFrom", None)  # a locked_cast sheet's origin (studio.put_locked_sheets) goes with it
-                c["referenceSheetStatus"] = "idle"
+                drop_sheet(c)
             project.pop("referenceSheetImage", None)
             project["referenceSheetStatus"] = "idle"
         elif kind == "music":
@@ -356,3 +354,12 @@ def drop_assets(project: dict, remake=()) -> dict:
             project.pop("musicAudio", None)
             project["musicStatus"] = "idle"
     return project
+
+
+def drop_sheet(character: dict) -> dict:
+    """Take one character's sheet out, in place, so Auto Produce's sheet step draws it again: what drop_assets
+    "sheets" does to every character, and a manifest's "recast" (paperwing/manifest.py) to one. -> the character."""
+    character.pop("referenceSheetImage", None)
+    character.pop("referenceSheetFrom", None)  # a locked_cast sheet's origin (studio.put_locked_sheets) goes with it
+    character["referenceSheetStatus"] = "idle"
+    return character

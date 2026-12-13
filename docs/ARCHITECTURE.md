@@ -244,7 +244,9 @@ the clip model keeps failing (`pw_kuafu_long_fix.json`: walking beats drawn as a
 nobody holds). Its `"visual"` (`{"40": "Five children…"}`) sets beats' visual prompts, the description each keyframe is
 drawn from, as an owner edits one and presses that keyframe's Generate (`set_visual`): a beat whose visual prompt
 changed loses its keyframe and the clip that opens on it, and Auto Produce draws and animates it again, once (for a
-group Paperwing's keyframes draw as copies of one character sheet: Kuafu's elders and children).
+group Paperwing's keyframes draw as copies of one character sheet: Kuafu's elders and children). Its `"recast"`
+(`{"golden-harp": "An ornate standing harp…"}`) gives a character a new description and draws only that sheet again
+(a deviation: "Deliberate deviations" below).
 
 **Automatic review** (`paperwing/review.py`; not part of Paperwing, opt-in, and it changes no Paperwing request). It
 reads a finished project folder and writes `review.json` beside `project.json`; the film itself is not touched. It
@@ -595,6 +597,27 @@ the requests and an upstream change ports line by line.
   was not fetched is refused before any call. The site's runs (Auto Produce, Rebuild From Scratch) have no
   manifest, so they send no locked cast: a site rebuild designs the cast anew, as Paperwing's does. A run with it
   unset is Paperwing's, and the parity check still compares the locked-cast request (`storyboard-locked`).
+- `"recast"` (a manifest key, `{"<character id>": "<new description>"}`; unset by default): one character's design
+  changed in a film already made, without redrawing the cast (`PAPERWING_REMAKE` `sheets` would redraw every sheet and
+  put every keyframe off-model): Jack and the Beanstalk's golden harp, whose description ("a serene sculpted golden
+  face motif crowning its curved pillar") drew the studio version's lady harp. In Paperwing an owner types the new
+  description (the "Cut-Paper Construction Spec") into the style bible stage and presses that character's sheet
+  Generate. With the key, `manifest.run` sets the description at the start of the run (`set_recast`) and, where it
+  differs from the film's, takes that character's sheet out (`archive.drop_sheet`, what `drop_assets` `sheets` does to
+  every character: `referenceSheetImage` and `referenceSheetFrom` gone, status idle; the project's copy of the first
+  sheet moves to the next one if it was this one), so Auto Produce's sheet step draws it again with Paperwing's
+  request from the new description, anchored on the film's first sheet as any missing sheet is, before the run's
+  keyframes and clips. It acts once: on the next run the description is the film's, so the same fix manifest draws
+  nothing again (a run that stopped before the sheet draws it then). Only the sheet: the keyframes and clips of the
+  beats that show the character are kept, drawn with the old sheet, so give those beats a `"visual"` to draw and
+  animate them again with the new one (the run's log names them, one line per recast character); every keyframe drawn
+  later sends the new description and sheet. The estimate counts the sheet. Refused before any call for a character
+  the film does not have (the error lists its cast), one whose sheet `"locked_cast"` copies from another film
+  (`"sheet_from"`: never drawn), a locked character given another description there (give both the same, so a later
+  storyboard keeps the design), a folder with no film yet, a fresh rebuild or any run that makes a storyboard (it
+  designs a new cast: fix a description there with `"locked_cast"`), an archive manifest (its `"remake"`), `"paperwing":
+  "b6556b2"` (for comparing with AI Studio's own films) and stages without `sheets`. A run with it unset is
+  Paperwing's; the sheet request itself is Paperwing's (the parity check's `sheet` case).
 - `"review"` (a manifest key; `PAPERWING_REVIEW`, the workflow's `review` input, overrides it; off by default): the
   automatic review above, after the run's last Paperwing step. It adds calls (`REVIEW_MODEL`) but changes none of
   Paperwing's requests or their order; `only` runs nothing of Paperwing's.

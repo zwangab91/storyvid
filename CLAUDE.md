@@ -192,7 +192,8 @@ after saving everything: export locally with the command above.
   `"locked_cast": [{"id", "name", "role", "description", "sheet_from": "films/pw_houyi@3"}]` (ARCHITECTURE.md,
   Deviations). It acts only when the run makes a storyboard (or puts back remade sheets), so add it before the first
   run, pin `sheet_from` to a version (`@N`), and repeat it in later fix manifests; the site's own Rebuild From Scratch
-  sends no locked cast.
+  sends no locked cast. To change one character's design in a film already made, a fix manifest's `"recast":
+  {"<id>": "<new description>"}` redraws only that sheet; its beats' keyframes need a `"visual"` to be redrawn.
 - The clip judge's "retake" verdict does not match the owner's eye (`docs/calibration/kuafu-judges-2026-12/`): of the
   clips it would remake, about one in five are ones the owner would. It flags prompt compliance (stillness, walking in
   place, which hand holds a prop) the owner tolerates, and misses what the owner remakes for: props appearing or

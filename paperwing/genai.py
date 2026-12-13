@@ -297,8 +297,13 @@ class Client:
             if r.status_code == 200:
                 return r
             try:
-                err = r.json().get("error", {})
-                msg = f"{r.status_code} {err.get('status', '')}: {err.get('message', '')}"
+                answer = r.json()  # not `body`: that is the request, sent again on a retry
+                if isinstance(answer, list) and answer:  # some refusals come wrapped in a list: [{"error": {...}}]
+                    answer = answer[0]
+                err = (answer.get("error") if isinstance(answer, dict) else None) or {}
+                if not isinstance(err, dict):
+                    err = {"message": str(err)}
+                msg = f"{r.status_code} {err.get('status', '')}: {err.get('message', '') or r.text[:300]}"
             except ValueError:
                 msg = f"{r.status_code}: {r.text[:300]}"
             last = msg
