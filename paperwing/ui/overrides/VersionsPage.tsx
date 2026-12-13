@@ -889,6 +889,14 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                           <span className="font-mono text-[10px] font-medium uppercase tracking-wide text-[#57534E]">Experiment</span>
                           <h3 className="font-mono text-sm font-semibold text-[#18181B] break-all">{e.film}</h3>
+                          {e.version ? (
+                            <span
+                              className="font-mono text-[11px] text-[#18181B] tabular-nums"
+                              title={`This row shows the experiment's newest version, ${e.version}; Open read-only opens it`}
+                            >
+                              version {e.version}
+                            </span>
+                          ) : null}
                           {v ? (
                             <span
                               className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${v.cls}`}
