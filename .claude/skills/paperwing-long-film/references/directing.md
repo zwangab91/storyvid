@@ -111,6 +111,14 @@ a closer view. A line about a crow-sun falling, with the 金乌 sheet sent along
 sun, usually standing on two legs: say the crow stays a flat silhouette inside its sun. Count them yourself in the
 frames: the judges miscount, and the film judge gave this film 4 on all eight with the count broken in three beats.
 
+**Two moons in the dissolve.** Each clip keeps playing under the next one's 0.9 s dissolve, so two beats that
+both show a moon, a sun or a figure in nearly the same place stack them for a moment: the Nightingale v12's film judge
+called "two overlapping crescent moons" at 41 a major, though the clip itself showed one moon throughout (the 40>41
+and 41>42 dissolves held 40's and 42's moons beside it). Before you redraw a beat for a doubled thing, blend the frames
+either side of each cut it sits in. The fix is to leave the thing out of the beat whose camera faces away from it
+("no moon anywhere in it, only small scattered stars") [Nightingale 41], or to draw it in the same place in both
+beats.
+
 **A group drawn as copies of one sheet** (identity, extra-character). Paperwing draws a group character from one
 sheet, so four elders come out as one elder four times. Name each member's distinct features in the visual: "four
 small-scale Tribe Elders who each look clearly different (a stooped grandmother with a silvery bun, a bald grandfather
