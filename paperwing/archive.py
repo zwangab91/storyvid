@@ -345,6 +345,7 @@ def drop_assets(project: dict, remake=()) -> dict:
         elif kind == "sheets":
             for c in project.get("characters") or []:
                 c.pop("referenceSheetImage", None)
+                c.pop("referenceSheetFrom", None)  # a locked_cast sheet's origin (studio.put_locked_sheets) goes with it
                 c["referenceSheetStatus"] = "idle"
             project.pop("referenceSheetImage", None)
             project["referenceSheetStatus"] = "idle"

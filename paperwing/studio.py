@@ -136,6 +136,11 @@ class Studio:
         # how many beats a storyboard this run makes is asked for (manifest's "beats", a deviation): None, Paperwing's
         # "5 to 8"; a number from P.BEATS_RANGE; or "story", the whole manuscript (P.story_beats)
         self.beats = None
+        # characters whose design the run fixes (manifest's "locked_cast", a deviation): None, Paperwing's cast. Else a
+        # list of {"id", "name", "role" (None: not given), "description", "sheet_from" (None, or the saved version
+        # whose sheet of this character the film uses, as the manifest names it), "from" (that version, resolved:
+        # "films/pw_houyi@3"; None until fetched), "file" (the fetched sheet, a path; None until fetched)}
+        self.locked_cast = None
         # one lock for every change to the project, media write, save and log line, so steps running at the same time
         # (run's `parallel`) never save a half-changed project or interleave a line; re-entrant, as updates save
         self.lock = threading.RLock()
@@ -247,22 +252,31 @@ class Studio:
         """StageStoryBeats.handleGenerateStoryboard ("Generate Storyboard"), or, with auto_mode, Auto Produce's
         storyboard step (autoPipelineRunner.ts): "smart-complete" keeps sheets and music whose inputs are unchanged,
         "fresh-rebuild" redraws everything. Auto Produce never sends the locked cast; the button does when
-        the project's cast is locked."""
+        the project's cast is locked.
+
+        With `locked_cast` (a manifest's, a deviation) the request carries those characters as Paperwing's locked cast,
+        in either mode; the project is then built as without a lock (the Director's bible, notes, palette and the rest
+        of the cast), each locked character given exactly its name, role and description (`_pin_cast`), and one whose
+        sheet comes from another film given that sheet (`put_locked_sheets`)."""
         p = self.p
         fresh = auto_mode == "fresh-rebuild"
         lock = auto_mode is None and bool(p.get("castLocked") and p.get("characters")) and self.paperwing != P.NOV30
+        pinned = list(self.locked_cast or []) if self.paperwing != P.NOV30 else []  # b6556b2 had no locked cast
         beats = P.story_beats(p["sourceText"], p["language"]) if self.beats == "story" else self.beats
         self.log(f"[stage 1] storyboard for {p['title']} ({p['nativeTitle']})"
                  + (f", {auto_mode}" if auto_mode else "") + (", cast locked" if lock else "")
+                 + (f", locked cast {', '.join(c['id'] for c in pinned)}" if pinned else "")
                  + (f", about {beats} beats" + (" (the whole manuscript)" if self.beats == "story" else "")
                     if beats else ""))
         result = P.generate_storyboard(
             self.ai, p["title"], p["nativeTitle"], p["language"], p["sourceText"],
             bool(p.get("useSearchGrounding")),  # StageStoryBeats: Boolean(project.useSearchGrounding); run() resolves
             # an unset value to True first, as resolveAutoParameters does
-            preserve_locked_cast=lock,
-            locked_characters=[{k: c.get(k) for k in ("id", "name", "role", "description")}
-                               for c in p.get("characters") or []] if lock else None, paperwing=self.paperwing,
+            preserve_locked_cast=lock or bool(pinned),
+            locked_characters=[{"id": c["id"], "name": c["name"], "role": c.get("role") or "",
+                                "description": c["description"]} for c in pinned] if pinned else
+            [{k: c.get(k) for k in ("id", "name", "role", "description")}
+             for c in p.get("characters") or []] if lock else None, paperwing=self.paperwing,
             **({"beats": beats} if beats else {}))
         if not isinstance(result.get("scenes"), list) or not result["scenes"]:
             raise P.GeminiError("Storyboard generation returned no scenes. Please try again.")
@@ -285,7 +299,8 @@ class Studio:
             scenes.append(scene)
 
         prev = p
-        keep_locked = lock
+        keep_locked = lock and not pinned  # a manifest's locked cast is built as a new film's cast, not kept verbatim
+        cast_in = self._pin_cast(result.get("characters"), pinned, scenes) if pinned else result.get("characters")
         prev_bible = prev["styleProfile"].get("characterBible") or ""
         next_bible = prev_bible if keep_locked else (result.get("characterBible") or prev_bible)
         bible_changed = not keep_locked and next_bible.strip() != prev_bible.strip()
@@ -296,9 +311,9 @@ class Studio:
             chars = list(prev.get("characters") or []) + [
                 {"id": c["id"], "name": c["name"], "role": c["role"], "description": c["description"],
                  "referenceSheetStatus": "idle"} for c in result.get("characters") or [] if c["id"] not in existing]
-        elif isinstance(result.get("characters"), list) and result["characters"]:
+        elif isinstance(cast_in, list) and cast_in:
             chars = []
-            for c in result["characters"]:
+            for c in cast_in:
                 pc = existing.get(c["id"])
                 same = bool(pc and pc["description"].strip() == c["description"].strip()) and not fresh
                 ch = {"id": c["id"], "name": c["name"], "role": c["role"], "description": c["description"],
@@ -358,9 +373,88 @@ class Studio:
                                  "palette": result["palette"][:5] if result.get("palette") else p["styleProfile"].get("palette")}
         p["scenes"] = scenes
         p["storyboardRaw"] = {k: v for k, v in result.items() if k != "scenes"}
+        if pinned:  # the locked characters' sheets from other films, in place of whatever the rebuild kept
+            self.put_locked_sheets(replace=True)
         self.save()
         self.log(f"[stage 1] {len(scenes)} beats, {len(chars or [])} characters: "
                  f"{', '.join(c['id'] for c in chars or [])}")
+
+    def _pin_cast(self, cast, pinned: list[dict], scenes: list[dict]) -> list[dict]:
+        """The Director's characters with each locked one exactly as the manifest gives it (name, description, and role
+        when given), for a storyboard sent with `locked_cast`: one the Director gave another id under the same name
+        takes the locked id (in the beats' characterIds too), and one it left out is added at the end. The
+        storyboard's raw answer (`storyboardRaw`) keeps what the Director returned."""
+        cast = [dict(c) for c in cast if isinstance(c, dict)] if isinstance(cast, list) else []
+        locked_ids = {e["id"] for e in pinned}
+        notes = []
+        for e in pinned:
+            c = next((c for c in cast if c.get("id") == e["id"]), None)
+            how = "as the Director gave it"
+            if c is None:
+                c = next((c for c in cast if c.get("id") not in locked_ids
+                          and str(c.get("name") or "").strip() == e["name"].strip()), None)
+                if c is not None:  # the same character under another id: its beats are tagged with that id
+                    old, c["id"] = c.get("id"), e["id"]
+                    for s in scenes:
+                        if isinstance(s.get("characterIds"), list):
+                            s["characterIds"] = [e["id"] if x == old else x for x in s["characterIds"]]
+                    how = f"the Director's {old!r} renamed"
+                else:
+                    c = {"id": e["id"], "name": e["name"], "role": e.get("role") or "", "description": e["description"]}
+                    cast.append(c)
+                    how = "added: the Director left it out"
+            elif (c.get("name"), c.get("description")) != (e["name"], e["description"]) or \
+                    (e.get("role") is not None and c.get("role") != e["role"]):
+                how = "its name, role and description put back"
+            c["name"], c["description"] = e["name"], e["description"]
+            if e.get("role") is not None:
+                c["role"] = e["role"]
+            c.setdefault("role", "")
+            tagged = sum(1 for s in scenes if e["id"] in (s.get("characterIds") or []))
+            notes.append(f"{e['id']} ({how}; in {tagged} beat{'' if tagged == 1 else 's'})")
+        self.log(f"[stage 1] locked cast: {', '.join(notes)}")
+        return cast
+
+    def put_locked_sheets(self, replace: bool = False) -> list[str]:
+        """Give each locked character whose sheet comes from another film (a manifest's `locked_cast` with
+        "sheet_from") that sheet: the fetched file copied into this film's media, ready, and `referenceSheetFrom`
+        naming the version it came from. With `replace` (a new storyboard), whatever sheet it had; else only one that
+        has none (the sheets remade, a run that stopped). The first ready sheet becomes the project's reference sheet,
+        as when Auto Produce's sheet lands. -> the ids given one."""
+        got = []
+        with self.lock:
+            for e in self.locked_cast or []:
+                if not e.get("sheet_from"):
+                    continue
+                c = next((c for c in self.characters() if c.get("id") == e["id"]), None)
+                if c is None or (c.get("referenceSheetImage") and not replace):
+                    continue
+                if not (e.get("file") and e.get("from")):
+                    raise ValueError(f"locked cast: the sheet of {e['id']} from {e['sheet_from']} has not been fetched")
+                area, _, rest = e["from"].partition("/")
+                film, _, version = rest.partition("@")
+                stem = media_stem(f"sheet-{e['id']}-{area}-{film}-v{version}")
+                rel = f"media/{stem}{os.path.splitext(e['file'])[1] or '.png'}"
+                dst = os.path.join(self.out, rel)
+                with open(e["file"], "rb") as f:
+                    data = f.read()
+                there = None
+                if os.path.isfile(dst):
+                    with open(dst, "rb") as f:
+                        there = f.read()
+                if there != data:
+                    with open(dst, "wb") as f:
+                        f.write(data)
+                c.pop("referenceSheetError", None)
+                c.update({"referenceSheetImage": rel, "referenceSheetStatus": "ready", "referenceSheetFrom": e["from"]})
+                got.append(e["id"])
+                self.log(f"  sheet {e['id']} copied from {e['from']}")
+            if got:
+                self.p["referenceSheetImage"] = next(c["referenceSheetImage"] for c in self.characters()
+                                                     if c.get("referenceSheetImage"))
+                self.p["referenceSheetStatus"] = "ready"
+                self.save()
+        return got
 
     def stage1_extract_cast(self):
         """Auto Produce: an existing storyboard with no cast list gets one, and every scene is tagged."""
@@ -611,9 +705,18 @@ class Studio:
         chars = copy.deepcopy(self.characters())
         if chars:
             targets = chars if fresh else [c for c in chars if not c.get("referenceSheetImage")]
-            self.log(f"[stage 2] cast sheets: {len(targets)} to draw of {len(chars)}")
+            # a locked character's sheet from another film (a manifest's locked_cast "sheet_from", a deviation) is never
+            # drawn, also in a fresh rebuild, where it is the anchor, as the first sheet drawn would be
+            kept = {e["id"] for e in self.locked_cast or [] if e.get("sheet_from")} & \
+                {c["id"] for c in chars if c.get("referenceSheetImage")}
+            if kept:
+                targets = [c for c in targets if c["id"] not in kept]
+            self.log(f"[stage 2] cast sheets: {len(targets)} to draw of {len(chars)}"
+                     + (f" ({', '.join(sorted(kept))} from another film)" if kept else ""))
             anchor = None if fresh else next((c["referenceSheetImage"] for c in chars if c.get("referenceSheetImage")),
                                              None)
+            if kept and fresh:
+                anchor = next(c["referenceSheetImage"] for c in chars if c["id"] in kept)
             if parallel > 1 and len(targets) > 1 and _own_files([f"sheet-{c['id']}" for c in targets], [anchor]):
                 rest = list(targets)
                 while rest and not anchor:  # one at a time until a sheet is drawn: it anchors the rest

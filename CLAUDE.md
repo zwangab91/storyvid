@@ -188,6 +188,11 @@ after saving everything: export locally with the command above.
 - A pilot manifest without `"mode": "fresh-rebuild"` keeps the pilot's own five-beat storyboard (old prompts, Kuafu in
   only three beats). Paperwing's current films come from a fresh rebuild (the Director re-run on the manuscript with
   search grounding); use the `*_r3` manifests, which do that, to match them.
+- A character two films share (后羿 in `pw_houyi` and `pw_change`), or one whose design the owner fixes: a manifest's
+  `"locked_cast": [{"id", "name", "role", "description", "sheet_from": "films/pw_houyi@3"}]` (ARCHITECTURE.md,
+  Deviations). It acts only when the run makes a storyboard (or puts back remade sheets), so add it before the first
+  run, pin `sheet_from` to a version (`@N`), and repeat it in later fix manifests; the site's own Rebuild From Scratch
+  sends no locked cast.
 - The clip judge's "retake" verdict does not match the owner's eye (`docs/calibration/kuafu-judges-2026-12/`): of the
   clips it would remake, about one in five are ones the owner would. It flags prompt compliance (stillness, walking in
   place, which hand holds a prop) the owner tolerates, and misses what the owner remakes for: props appearing or

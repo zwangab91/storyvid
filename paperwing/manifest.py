@@ -54,6 +54,10 @@ Cloud Run uses (paperwing/job.py).
                                                       # Paperwing's "5 to 8"). PAPERWING_BEATS overrides it
       "paperwing": "b6556b2",                         # optional: send the requests of Paperwing as it was on Nov 30
                                                       # (absent: 32bc637, the version this port follows)
+      "locked_cast": [{"id": "hou-yi", "name": "后羿",  # optional: characters whose design the film fixes, sent to the
+                       "role": "...", "description": "...",  # Director as Paperwing's locked cast; "sheet_from"
+                       "sheet_from": "films/pw_houyi@3"}],   # (optional): use that version's sheet of the same id
+                                                      # (absent: the Director designs the cast)
       "story": "kuafu_zh.txt",                        # optional, with "film": the story text (a file beside the
                                                       # manifest), set at the start of every run as typed into
                                                       # Paperwing's Source Story Manuscript
@@ -184,6 +188,22 @@ beat lengths, long beats split in ~10 s parts), its narration style and one-take
 structure" in the keyframe's identity lock, and clips of the voiceover plus 1.0 s (not 0.9 s). Everything else was
 the same on Nov 30. For comparing our films with AI Studio's; absent, a run is 32bc637's (docs/ARCHITECTURE.md,
 "Deviations").
+
+"locked_cast" fixes characters' designs, for a character two films share (后羿 in 后羿射日 and 嫦娥奔月) or one the owner
+wants drawn a certain way: a list of {"id", "name", "description"[, "role"][, "sheet_from"]}. A storyboard the run makes
+(either Auto Produce mode) sends them as Paperwing's locked cast (the "LOCKED RECURRING CHARACTER CAST" section and
+directive the Generate Storyboard button sends for a locked project), so the Director keeps their ids, names and
+descriptions and repeats the appearance in every visual prompt; the film is then built as a new storyboard is (the
+Director's bible, notes, palette and the rest of the cast), each locked character exactly as given (added if the
+Director left it out: Studio._pin_cast). "sheet_from" (films/<id>[@N] or experiments/<id>[@N], latest without @N)
+gives the character that version's sheet of the same id, copied into this film's media (Studio.put_locked_sheets):
+it is never drawn, also not in a fresh rebuild, and the film's other sheets anchor on it as Paperwing anchors on a
+first sheet. The Cloud Run job fetches each such version's record and that one sheet before the run
+(fetch_locked_sheets, into the folder PAPERWING_LOCKED_SHEETS names); a dry run without them says what would be
+copied, and a paid run that needs one without it is refused. A run that keeps its storyboard puts a fetched sheet in
+only where the character has none (the sheets remade); a character it does not have, or has with another description
+or sheet, is reported and left as it is. Absent, the Director designs the cast, as Paperwing's Auto Produce
+(docs/ARCHITECTURE.md, "Deviations"). Not with "paperwing": "b6556b2", which had no locked cast.
 """
 from __future__ import annotations
 
@@ -456,6 +476,153 @@ def paperwing_from(m: dict) -> str:
     return version
 
 
+LOCKED_KEYS = ("id", "name", "role", "description", "sheet_from")
+# a saved version, as the workflow's `from` input names one (cloudrun.FROM without "new")
+SHEET_FROM = re.compile(r"^(?:films|experiments)/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}(?:@[0-9]{1,6})?$")
+LOCKED_SHEETS = "cast.json"  # in the folder PAPERWING_LOCKED_SHEETS names: what fetch_locked_sheets fetched
+
+
+def locked_cast_from(m: dict) -> list[dict]:
+    """The manifest's "locked_cast" as [{"id", "name", "role" (None: not given), "description", "sheet_from" (None: the
+    sheet is drawn)}]; refuses anything else."""
+    raw = m.get("locked_cast")
+    if not isinstance(raw, list) or not raw:
+        raise ManifestError('"locked_cast" must be a list of characters, e.g. [{"id": "hou-yi", "name": "后羿", '
+                            '"role": "...", "description": "...", "sheet_from": "films/pw_houyi@3"}]')
+    out = []
+    for i, e in enumerate(raw, 1):
+        if not isinstance(e, dict):
+            raise ManifestError(f'"locked_cast": entry {i} must be an object with "id", "name" and "description"')
+        unknown = sorted(set(e) - set(LOCKED_KEYS))
+        if unknown:
+            raise ManifestError(f'"locked_cast" entry {i}: unknown {", ".join(unknown)} (an entry may give '
+                                f'{", ".join(LOCKED_KEYS)})')
+        for k in ("id", "name", "description"):
+            if not (isinstance(e.get(k), str) and e[k].strip()):
+                raise ManifestError(f'"locked_cast" entry {i}: "{k}" must be a text')
+        if e["id"] != P.kebab(e["id"]) or len(e["id"]) > 64:  # Paperwing keeps every character id kebab-case
+            raise ManifestError(f'"locked_cast": {e["id"]!r} is not a character id: short kebab-case, lower-case letters '
+                                'and digits joined by -, e.g. "hou-yi"')
+        if any(o["id"] == e["id"] for o in out):
+            raise ManifestError(f'"locked_cast": {e["id"]!r} is listed twice')
+        if e.get("role") is not None and not isinstance(e["role"], str):
+            raise ManifestError(f'"locked_cast" {e["id"]}: "role" must be a text')
+        frm = e.get("sheet_from")
+        if frm is not None and not (isinstance(frm, str) and SHEET_FROM.match(frm) and ".." not in frm):
+            raise ManifestError(f'"locked_cast" {e["id"]}: "sheet_from" must name a saved version, films/<id>[@N] or '
+                                f'experiments/<id>[@N] (got {frm!r})')
+        out.append({"id": e["id"], "name": e["name"].strip(), "role": e["role"].strip() if e.get("role") else e.get("role"),
+                    "description": e["description"].strip(), "sheet_from": frm})
+    return out
+
+
+def fetch_locked_sheets(locked: list[dict], st, folder: str, media: bool = True, log=print) -> dict:
+    """For each locked character with "sheet_from": read that version's record (the latest without @N) from the store
+    `st` (store.Store), find its character of the same id and that one sheet, and download the sheet into `folder`
+    (media=False, a dry run: the record only). Writes folder/cast.json, which `staged_sheets` reads in the run, and
+    returns it. Raises ManifestError for a version that is not saved, or has no such character or sheet. The Cloud Run
+    job calls it before the run (paperwing/job.py)."""
+    from .store import StoreError, parse_ref, ref_text
+    sheets = []
+    for e in locked:
+        if not e.get("sheet_from"):
+            continue
+        try:
+            area, film, version = parse_ref(e["sheet_from"])
+            rec = st.record(area, film, version)
+        except StoreError as err:
+            raise ManifestError(f'"locked_cast" {e["id"]}: cannot read {e["sheet_from"]} ({err.message})') from None
+        if rec is None:
+            raise ManifestError(f'"locked_cast" {e["id"]}: {e["sheet_from"]} is not saved in the bucket')
+        at = ref_text(area, film, rec["version"])
+        try:
+            project = json.loads((rec.get("records") or {}).get("project.json") or "")
+        except ValueError:
+            raise ManifestError(f'"locked_cast" {e["id"]}: {at} has no project.json') from None
+        cast = [c for c in project.get("characters") or [] if isinstance(c, dict)]
+        c = next((c for c in cast if c.get("id") == e["id"]), None)
+        if c is None:
+            raise ManifestError(f'"locked_cast": {at} has no character {e["id"]!r} (its cast: '
+                                f'{", ".join(str(x.get("id")) for x in cast) or "none"})')
+        rel = c.get("referenceSheetImage")
+        entry = (rec.get("files") or {}).get(rel) if isinstance(rel, str) else None
+        if not entry:
+            raise ManifestError(f'"locked_cast": {at} has no sheet of {e["id"]} ({c.get("name")}) to copy')
+        sub = os.path.join(area, film, f"v{rec['version']}")
+        if media:
+            try:
+                st.write_folder({"files": {rel: entry}}, os.path.join(folder, sub), what=f"{e['id']}'s sheet of {at}")
+            except StoreError as err:
+                raise ManifestError(f'"locked_cast" {e["id"]}: cannot fetch {at}\'s {rel} ({err.message})') from None
+        sheets.append({"id": e["id"], "sheet_from": e["sheet_from"], "from": at, "sheet": rel,
+                       "bytes": entry.get("bytes"), "file": f"{sub}/{rel}" if media else None,
+                       "name": c.get("name"), "description": c.get("description")})
+        log(f"[paperwing] locked cast: {e['id']}'s sheet is {at}'s {rel} ({(entry.get('bytes') or 0) / 1e6:.1f} MB)"
+            + ("" if media else ", not downloaded in a dry run"))
+        if (c.get("description") or "").strip() != e["description"]:
+            log(f"[paperwing] warning: locked cast {e['id']}: the manifest's description is not {at}'s, which its "
+                "sheet was drawn from")
+    os.makedirs(folder, exist_ok=True)
+    staged = {"sheets": sheets}
+    with open(os.path.join(folder, LOCKED_SHEETS), "w", encoding="utf-8") as f:
+        json.dump(staged, f, ensure_ascii=False, indent=1)
+    return staged
+
+
+def staged_sheets(locked: list[dict], folder: str | None) -> dict[str, dict]:
+    """What fetch_locked_sheets fetched into `folder` (PAPERWING_LOCKED_SHEETS) for these entries: {id: {"from",
+    "sheet", "bytes", "file" (an absolute path, or None in a dry run)}}; {} without a folder."""
+    if not folder:
+        return {}
+    try:
+        with open(os.path.join(folder, LOCKED_SHEETS), encoding="utf-8") as f:
+            listed = json.load(f).get("sheets") or []
+    except (OSError, ValueError, AttributeError) as e:
+        raise ManifestError(f"PAPERWING_LOCKED_SHEETS: no fetched sheets in {folder} ({e})") from None
+    out = {}
+    for e in locked:
+        got = next((s for s in listed if s.get("id") == e["id"] and s.get("sheet_from") == e.get("sheet_from")), None)
+        if e.get("sheet_from") and got:
+            path = os.path.join(folder, got["file"]) if got.get("file") else None
+            if path and not os.path.isfile(path):
+                raise ManifestError(f"PAPERWING_LOCKED_SHEETS: {e['id']}'s sheet is missing from {folder}")
+            out[e["id"]] = {**got, "file": path}
+    return out
+
+
+def locked_plan(locked: list[dict], staged: dict, project: dict, storyboard: bool) -> tuple[list[str], list[dict], str]:
+    """What a run does with the locked cast: -> (ids whose sheet it copies in, the Studio's locked_cast entries, the
+    log line's words). `storyboard`: the run makes a storyboard (every locked character is then built anew)."""
+    chars = {c.get("id"): c for c in project.get("characters") or [] if isinstance(c, dict)}
+    copy_in, words = [], []
+    for e in locked:
+        c = chars.get(e["id"])
+        got = staged.get(e["id"]) or {}
+        notes = []
+        if not storyboard and c is None:
+            words.append(f"{e['id']} (not in the film's cast: locked_cast changes the cast when a run makes the "
+                         "storyboard)")
+            continue
+        if not storyboard and (c.get("name"), c.get("description")) != (e["name"], e["description"]):
+            notes.append("the film has another name or description for it: locked_cast changes the cast when a run "
+                         "makes the storyboard")
+        if e.get("sheet_from"):
+            if storyboard or not c.get("referenceSheetImage"):
+                copy_in.append(e["id"])
+                notes.append(f"sheet copied from {got.get('from') or e['sheet_from']}"
+                             + (f": {got['sheet']}, {(got.get('bytes') or 0) / 1e6:.1f} MB" if got else
+                                ", which the Cloud Run job fetches from the bucket before the run"))
+            elif c.get("referenceSheetFrom") and c["referenceSheetFrom"] == got.get("from", c["referenceSheetFrom"]):
+                notes.append(f"keeps its sheet from {c['referenceSheetFrom']}")
+            else:  # a sheet of its own, or one from another version: left as it is, keyframes and clips with it
+                notes.append(f"keeps the sheet it has, not {got.get('from') or e['sheet_from']}'s: remake its sheets "
+                             "to put that one in")
+        words.append(e["id"] + (f" ({'; '.join(notes)})" if notes else ""))
+    entries = [{**e, "from": (staged.get(e["id"]) or {}).get("from"), "file": (staged.get(e["id"]) or {}).get("file")}
+               for e in locked]
+    return copy_in, entries, "; locked cast: " + ", ".join(words)
+
+
 def load(path: str) -> dict:
     with open(path, encoding="utf-8") as f:
         m = json.load(f)
@@ -484,6 +651,11 @@ def load(path: str) -> dict:
     Choices.from_manifest(m, env={})  # its models, "clips" and "takes" (choices.py), likewise
     beats_from(m, env={})  # and its "beats"
     paperwing_from(m)
+    if "locked_cast" in m:
+        m["_locked_cast"] = locked_cast_from(m)
+        if paperwing_from(m) != PAPERWING:
+            raise ManifestError(f'"locked_cast" needs Paperwing {PAPERWING}\'s requests: {paperwing_from(m)} had no '
+                                'locked cast')
     review_from(m, env={})  # the manifest's own "review"
     rounds = m.get("rejudge_rounds", 2)
     if isinstance(rounds, bool) or not isinstance(rounds, int) or not REJUDGE_ROUNDS[0] <= rounds <= REJUDGE_ROUNDS[1]:
@@ -752,7 +924,12 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             sc["recordedNarrationText"] = sc["narrationText"]
             sc["recordedPronunciationGuide"] = normalize_pronunciation_guide(project.get("pronunciationGuide"),
                                                                              sc.get("pronunciationNotes"))
-    est = estimate(project, mode, m["_dub"], stages, version, beats=beats, **choices.prices())
+    locked = m.get("_locked_cast") or []
+    staged = staged_sheets(locked, os.environ.get("PAPERWING_LOCKED_SHEETS")) if locked else {}
+    est = estimate(project, mode, m["_dub"], stages, version, beats=beats, **choices.prices(),
+                   kept={e["id"] for e in locked if e.get("sheet_from")})
+    copy_in, locked_entries, locked_words = locked_plan(locked, staged, project, est["storyboard"]) if locked else \
+        ([], None, "")
     choices.add_takes(est, project)
     if vtakes:
         est["usd"] = round(est["usd"] + V.usd(vtakes, VOICE_TAKE_USD), 2)
@@ -784,6 +961,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + choices.describe(est)
         + ((f"; the Director asked for {beats_text(beats)}" if est["storyboard"] else
             f"; beats: {beats_text(beats)} is for a new storyboard, and this run keeps the film's") if beats else "")
+        + locked_words
         + (f"; Paperwing {version} (Nov 30) requests" if version != PAPERWING else "")
         + (f"; then a review (~${review_usd:.2f})" if checking == "on" else
            "; then the free checks" if checking == "free" else "")
@@ -794,6 +972,11 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         return {"estimated_usd": est["usd"], "spent_usd": 0.0}
     if capped:
         raise capped
+    unfetched = [i for i in copy_in if not (staged.get(i) or {}).get("file")]
+    if unfetched:
+        raise ManifestError(f'"locked_cast": the sheet of {", ".join(unfetched)} from another film has not been fetched: '
+                            "the Cloud Run job fetches it from the bucket before the run (paperwing/job.py, into the "
+                            "folder PAPERWING_LOCKED_SHEETS names)")
     choices = choices.for_run(log)  # None: Paperwing's run; a fal.ai model without FAL_KEY stops here
     ledger = Ledger(os.path.join(out_dir, "spend.json"), budget, time.time() + minutes * 60)
     before = ledger.total
@@ -802,6 +985,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     studio.choices = choices  # unset: Paperwing's models and requests
     studio.beats = beats  # unset: Paperwing's "5 to 8" beats
     studio.paperwing = version  # unset: 32bc637's requests
+    if locked:
+        studio.locked_cast = locked_entries  # unset: the Director designs the cast, as Paperwing's Auto Produce
     for s in retake_scenes(studio.p, retake, mode, stages) if retake else []:
         studio.update_scene(s["id"], RETAKE_DROPS)  # saved: a run that stops before the new clip still lacks one
     if remake:  # saved: a run that stops part-way still lacks what it had not made again
@@ -809,6 +994,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             A.drop_assets(studio.p, remake)
             studio.save()
         log(f"[paperwing] making the film's {' and '.join(remake)} again")
+    if copy_in and not est["storyboard"]:  # a storyboard the run makes puts them in itself
+        studio.put_locked_sheets()
     if mode == "fresh-rebuild" and stages and "storyboard" not in stages:
         _record_fresh_pass(studio, ledger, stages)
     if get_project_audio_locale(studio.p) != base:  # a run that stopped mid-dub: the picture's own locale first

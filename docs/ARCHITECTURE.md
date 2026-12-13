@@ -562,6 +562,39 @@ the requests and an upstream change ports line by line.
   job's 3-hour timeout cover about 60 beats). The estimate prices the beats asked for, and `autoProduce.beats` in
   `project.json` records them. A run that keeps its storyboard ignores it. A run with it unset is Paperwing's, and
   the parity check still compares that request.
+- `"locked_cast"` (a manifest key, a list of `{"id", "name", "description"[, "role"][, "sheet_from"]}`; unset by
+  default; not with `"paperwing": "b6556b2"`, which had no locked cast): characters whose design the film fixes,
+  for a character two films share (后羿 in 后羿射日 and 嫦娥奔月: the same description and the very same sheet) or one
+  the owner wants drawn a certain way (女娲 with a serpent's tail). Paperwing already has a locked cast: its Generate
+  Storyboard button, on a project whose cast is locked, sends the cast to the Director as "LOCKED RECURRING CHARACTER
+  CAST" lines and a "CRITICAL LOCKED CAST CONTINUITY" directive (keep each id, name and description verbatim, repeat
+  the appearance in every visual prompt where the character appears, tag its id), and then keeps the old cast, bible
+  and style verbatim; Auto Produce never sends it. With the key, a storyboard the run makes (either Auto Produce
+  mode) sends exactly that section and directive with the manifest's entries (`Studio.stage1_storyboard`; a missing
+  role is sent as `""`); the project is then built as a new storyboard is (the Director's character bible, style
+  notes, palette, music and the rest of its cast), and `Studio._pin_cast` makes each locked character exactly the
+  manifest's (name, description, and role when given): one the Director returned under another id with the same name
+  takes the locked id in the beats' `characterIds` too, and one it left out is added at the end of the cast.
+  `storyboardRaw` keeps the Director's own answer. Ids must be kebab-case, as Paperwing keeps every character id.
+  `"sheet_from"` (`films/<id>[@N]` or `experiments/<id>[@N]`, the forms the workflow's `from` takes; the latest
+  version without `@N`) gives the character that version's sheet of the same id instead of drawing one. The Cloud
+  Run job reads that version's record (its `project.json`) and downloads only that sheet, before the run, into a
+  folder beside the film's that the version does not keep (`job.fetch_cast`, `manifest.fetch_locked_sheets`, named
+  to the make command as `PAPERWING_LOCKED_SHEETS`); a version that is not saved, or has no character of that id or
+  no sheet of it, refuses the run before it starts, and a description that differs from the one the sheet was drawn
+  from is logged. `Studio.put_locked_sheets` copies the sheet into the film's media
+  (`media/sheet-<id>-<area>-<film>-v<N>` with the sheet's own extension), ready, with `referenceSheetFrom` naming the version, so the review, the
+  keyframes and the clips use it as any sheet. Auto Produce's sheet step never draws it, also in a fresh rebuild, and
+  the film's other sheets anchor on it as Paperwing anchors on the first sheet (a fresh rebuild anchors on the first
+  sheet it draws; with a copied sheet, on that one), which keeps the two films' paper craft alike. A run that keeps
+  its storyboard (a smart-complete re-run, a `"film"` fix manifest that repeats the key) changes nothing that is in
+  place: it copies the sheet in only where the character has none (`PAPERWING_REMAKE` `sheets`, which also drops
+  `referenceSheetFrom`), and reports a locked character the film lacks or has with another description or sheet
+  (remake its sheets to take the named one). A dry run prices the copied sheets at $0 and says what it would copy,
+  from the record the job fetched or, with no bucket at hand, from the manifest; a paid run that needs a sheet that
+  was not fetched is refused before any call. The site's runs (Auto Produce, Rebuild From Scratch) have no
+  manifest, so they send no locked cast: a site rebuild designs the cast anew, as Paperwing's does. A run with it
+  unset is Paperwing's, and the parity check still compares the locked-cast request (`storyboard-locked`).
 - `"review"` (a manifest key; `PAPERWING_REVIEW`, the workflow's `review` input, overrides it; off by default): the
   automatic review above, after the run's last Paperwing step. It adds calls (`REVIEW_MODEL`) but changes none of
   Paperwing's requests or their order; `only` runs nothing of Paperwing's.
@@ -1071,7 +1104,8 @@ then `python -m paperwing make` exits 1 and the execution is marked failed.
 
 **Cloud Run (`docs/CLOUD_RUN.md`).** Every paid run is an execution of the Cloud Run job `paperwing-run`, in the
 bucket's project. `paperwing/job.py` is one program: load (checkpoint, else latest version, else an experiment's
-start); run `python -m paperwing make` with `store.watch` beside it; save one version, then the preview copy. A run
+start, and the sheets a manifest's `"locked_cast"` copies from other films: the deviation above); run
+`python -m paperwing make` with `store.watch` beside it; save one version, then the preview copy. A run
 the site starts names the film (`FILM`) instead of a manifest, and the job writes the manifest for it (above). A film
 with no version in the bucket is refused unless the run says `NEW=true` (`from=new` in the workflow), and a run
 is refused while another execution is making the same film.

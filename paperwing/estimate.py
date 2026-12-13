@@ -65,14 +65,16 @@ def storyboard_usd(beats: int | None = None) -> float:
 
 def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = (), stages=None,
              paperwing: str = PAPERWING, beats=None, clip_usd_per_sec: float | None = None,
-             image_usd: float | None = None) -> dict:
+             image_usd: float | None = None, kept=()) -> dict:
     """What a run of these stages (None: all) would pay for, at list prices: only what Auto Produce will make, i.e.
     what is missing or out of date (everything, in a fresh rebuild), not the film already made. A storyboard the run
     makes (a fresh rebuild, or a story without one) is priced as new_beats() beats of CLIP_SEC; a known beat's clip at
     its own target length (ceil(voice + 0.9 s) once voiced). `beats` (a run's "beats": a number, or "story") is how
     many beats a new storyboard is asked for; it changes nothing for a run that keeps its storyboard.
     `clip_usd_per_sec`: the price of a second of clip when another model makes the clips (models.toml; None: Omni's);
-    `image_usd`: the price of a picture when another model draws them (models.toml; None: IMAGE_USD)."""
+    `image_usd`: the price of a picture when another model draws them (models.toml; None: IMAGE_USD).
+    `kept`: ids of characters whose sheet the run copies from another film (a manifest's locked_cast "sheet_from"), not
+    drawn."""
     stages = tuple(stages or STAGES)
     lang = project["language"]
     fresh = mode == "fresh-rebuild"
@@ -82,7 +84,7 @@ def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()
             new_beats(estimate_speech_seconds(project.get("sourceText") or "", lang))
         secs = [CLIP_SEC] * n
         voices = "voices" in stages
-        sheets = len(project.get("characters") or []) + 3 if "sheets" in stages else 0
+        sheets = max(0, len(project.get("characters") or []) + 3 - len(kept)) if "sheets" in stages else 0
         keyframes = n if "keyframes" in stages else 0
         video = n * CLIP_SEC if "videos" in stages else 0
         cues = len(MUSIC_MOOD_ORDER) if "music" in stages else 0
@@ -95,8 +97,8 @@ def estimate(project: dict, mode: str = "smart-complete", dub: list | tuple = ()
         chars = project.get("characters") or []
         sheets = 0
         if "sheets" in stages:
-            sheets = (len(chars) if fresh else sum(1 for c in chars if not c.get("referenceSheetImage"))) if chars \
-                else int(fresh or not project.get("referenceSheetImage"))
+            sheets = sum(1 for c in chars if (fresh or not c.get("referenceSheetImage")) and c.get("id") not in kept) \
+                if chars else int(fresh or not project.get("referenceSheetImage"))
         keyframes = 0
         if "keyframes" in stages:
             keyframes = len(scenes) if fresh else sum(1 for s in scenes if not s.get("keyframeImage"))

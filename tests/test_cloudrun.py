@@ -335,6 +335,7 @@ FAKE_MAKE = textwrap.dedent('''
     with open(log, "a") as f:
         f.write(json.dumps({"argv": sys.argv[1:], "seen": seen, "stages": os.environ.get("PAPERWING_STAGES"),
                             "beats": os.environ.get("PAPERWING_BEATS"),
+                            "locked": os.environ.get("PAPERWING_LOCKED_SHEETS"),
                             "key": os.environ.get("GEMINI_API_KEY")}) + "\\n")
     if "--dry-run" in sys.argv:
         print("[paperwing] dry run: estimate $1.00")
@@ -474,6 +475,51 @@ def test_a_studio_run_works_on_the_film_as_saved_with_its_own_manifest(jobenv, c
     # a film the bucket does not have is refused: the studio runs only films it has saved
     rc, calls = go(4, MANIFEST="", FILM="not-saved", BUDGET_USD="1")
     assert rc == 3 and calls == [] and "has no versions" in capsys.readouterr().out
+
+
+def test_a_locked_cast_sheet_from_another_film_is_fetched_beside_the_films_folder(jobenv, tmp_path, capsys):
+    """A manifest's "locked_cast" with "sheet_from" (paperwing/manifest.py): before the run the job reads that version's
+    record and downloads only the one sheet, into a folder beside the film's, and names it to the make command."""
+    st, go, fake = jobenv["st"], jobenv["go"], jobenv["fake"]
+    src = tmp_path / "houyi"
+    (src / "media").mkdir(parents=True)
+    sheet = b"\x89PNG hou-yi's sheet" * 64
+    (src / "media" / "sheet-hou-yi.png").write_bytes(sheet)
+    (src / "media" / "video-1.mp4").write_bytes(b"a clip the run must not fetch" * 64)
+    (src / "project.json").write_text(json.dumps({"id": "custom-1", "title": "Houyi", "scenes": [
+        {"id": "s1", "videoClipUrl": "media/video-1.mp4"}], "characters": [
+        {"id": "hou-yi", "name": "后羿", "role": "Archer", "description": "A tall archer with a red bow",
+         "referenceSheetImage": "media/sheet-hou-yi.png", "referenceSheetStatus": "ready"}]}), encoding="utf-8")
+    assert st.push(str(src), "films", "pw_houyi", by="test") == 1
+    hou_yi = {"id": "hou-yi", "name": "后羿", "description": "A tall archer with a red bow", "sheet_from": "films/pw_houyi"}
+    runs = os.path.join("paperwing", "runs")
+    with open(os.path.join(runs, "pw_change.json"), "w", encoding="utf-8") as f:
+        json.dump({"kind": "paperwing", "pilot": "x", "locked_cast": [hou_yi]}, f)
+    fake.calls.clear()
+    rc, calls = go(1, MANIFEST="paperwing/runs/pw_change.json", NEW="true")
+    assert rc == 0
+    folder, out = calls[0]["locked"], calls[0]["argv"][2]
+    assert os.path.dirname(folder) == os.path.dirname(out) and os.path.basename(folder) == ".pw_change.cast"
+    with open(os.path.join(folder, "cast.json"), encoding="utf-8") as f:
+        [got] = json.load(f)["sheets"]
+    assert (got["id"], got["from"], got["sheet"]) == ("hou-yi", "films/pw_houyi@1", "media/sheet-hou-yi.png")
+    with open(os.path.join(folder, got["file"]), "rb") as f:
+        assert f.read() == sheet
+    read = [u for m, u in fake.calls if m == "GET" and gcs._q("films/pw_houyi/media/") in u]
+    assert len(read) == 1 and gcs._q("films/pw_houyi/media/sheet-hou-yi.") in read[0]  # that sheet, not the version
+    assert set(st.record("films", "pw_change")["files"]) == {"media/video-1.mp4"}  # the version keeps none of it
+    # a dry run reads the record, not the picture, and still says what it would copy
+    rc, calls = go(2, MANIFEST="paperwing/runs/pw_change.json", DRY_RUN="true")
+    with open(os.path.join(calls[0]["locked"], "cast.json"), encoding="utf-8") as f:
+        assert rc == 0 and json.load(f)["sheets"][0]["file"] is None
+    assert "hou-yi's sheet is films/pw_houyi@1's media/sheet-hou-yi.png" in capsys.readouterr().out
+    # a character the version does not have refuses the run before it starts
+    with open(os.path.join(runs, "pw_bad.json"), "w", encoding="utf-8") as f:
+        json.dump({"kind": "paperwing", "pilot": "x", "locked_cast": [{**hou_yi, "id": "chang-e"}]}, f)
+    rc, calls = go(3, MANIFEST="paperwing/runs/pw_bad.json", NEW="true")
+    assert rc == 3 and calls == [] and "films/pw_houyi@1 has no character 'chang-e'" in capsys.readouterr().out
+    rc, calls = go(4, NEW="true")  # a manifest without one: nothing fetched, nothing named
+    assert rc == 0 and calls[0]["locked"] is None
 
 
 def test_the_job_refuses_what_it_cannot_run(jobenv, capsys):

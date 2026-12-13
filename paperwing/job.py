@@ -40,7 +40,9 @@ instead of a manifest, since a story made in the studio has none:
 The job writes a "film" manifest for it (paperwing/manifest.py) beside the run's folder, after loading the film.
 
 It (1) loads the film: an unfinished checkpoint of the same target first (a run that died before
-its save: nothing paid is paid for again), else the target's latest version, else an experiment's start; (2) runs
+its save: nothing paid is paid for again), else the target's latest version, else an experiment's start, and for a
+manifest whose "locked_cast" copies sheets from other films, each such version's record and that one sheet, beside the
+film's folder (fetch_cast; a version, character or sheet the bucket lacks refuses the run); (2) runs
 `python -m paperwing make` on the manifest while a watcher uploads each paid file as it lands; (3) saves the run as
 one version, then makes the Library card's preview copy. A film with no version in the bucket is refused unless
 NEW=true, so a typo in a manifest's name does not quietly start a film from scratch.
@@ -115,6 +117,27 @@ def load(st: Store, inputs: dict, out: str) -> tuple[str, str, dict | None]:
                       "Check the manifest's name; for a new film, start the run with from=new (NEW=true).")
     log(f"{ref_text(area, film)} is new" + (" (a dry run: its estimate is for a film made from scratch)" if dry else ""))
     return area, film, None
+
+
+def fetch_cast(st: Store, manifest: str, folder: str, dry: bool) -> str | None:
+    """A manifest's "locked_cast" sheets from other films ("sheet_from"): each version's record and that one sheet (the
+    record only in a dry run) into `folder`, beside the film's so the version does not keep it, for the run to copy in
+    (manifest.fetch_locked_sheets; the make command finds them through PAPERWING_LOCKED_SHEETS). -> the folder, or None
+    when the manifest copies no sheet. Raises Refused for a version, character or sheet the bucket does not have."""
+    import json
+    with open(manifest, encoding="utf-8") as f:
+        m = json.load(f)
+    if not m.get("locked_cast"):
+        return None
+    from .manifest import ManifestError, fetch_locked_sheets, locked_cast_from  # the pipeline, only when needed
+    try:
+        locked = locked_cast_from(m)
+        if not any(e.get("sheet_from") for e in locked):
+            return None
+        fetch_locked_sheets(locked, st, folder, media=not dry, log=log)
+    except ManifestError as e:
+        raise Refused(str(e)) from None
+    return folder
 
 
 def film_manifest(inputs: dict, out: str, path: str) -> str:
@@ -213,6 +236,8 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
     out = os.path.join(work, "film", film if film_run else os.path.basename(manifest)[:-5])
     try:
         area, film, base = load(st, inputs, out)
+        cast = None if film_run else \
+            fetch_cast(st, manifest, os.path.join(work, "film", f".{os.path.basename(out)}.cast"), dry)
     except Refused as e:
         log(f"[job] error: {e}")
         return 3
@@ -228,6 +253,9 @@ def main(env=None, st: Store | None = None, cloud=None, workdir: str | None = No
         child_env["PAPERWING_PARALLEL"] = inputs["PAPERWING_PARALLEL"]
     if inputs.get("PAPERWING_BEATS"):  # unset: the manifest's own "beats"
         child_env["PAPERWING_BEATS"] = inputs["PAPERWING_BEATS"]
+    child_env.pop("PAPERWING_LOCKED_SHEETS", None)
+    if cast:  # the locked cast's sheets from other films, fetched above
+        child_env["PAPERWING_LOCKED_SHEETS"] = cast
     if dry:
         return subprocess.call(args + ["--dry-run"], env=child_env)
 

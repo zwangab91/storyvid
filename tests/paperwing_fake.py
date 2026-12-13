@@ -222,6 +222,7 @@ class FakeGemini:
     # -------------------------------------------------------------- storyboard
     def storyboard(self, prompt: str) -> dict:
         src = prompt.split("Source Story:\n", 1)[1].split("\n\nVerified Canonical Fact Sheet", 1)[0]
+        src = src.split("\n\nLOCKED RECURRING CHARACTER CAST", 1)[0]  # a locked cast follows the story
         sents = _sentences(src)
         beats, i = [], 0
         while i < len(sents):
