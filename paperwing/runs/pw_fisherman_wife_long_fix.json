@@ -13,6 +13,7 @@
   "parallel": 4,
   "peak_limit": -2,
   "seam_pause": true,
+  "music_loop": "seamless",
   "lines": {
     "1": [
       "Once upon a time a fisherman and his wife lived in a hovel by the sea.",

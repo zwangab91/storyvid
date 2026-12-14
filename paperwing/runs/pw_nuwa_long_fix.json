@@ -142,6 +142,7 @@
  "parallel": 4,
  "peak_limit": -2,
  "seam_pause": true,
+ "music_loop": "seamless",
  "use_voice_take": {
   "8": 3,
   "36": 2,

@@ -10,6 +10,7 @@
   "parallel": 4,
   "peak_limit": -2,
   "seam_pause": true,
+  "music_loop": "seamless",
   "recast": {
     "death": "A tall, gentle, solemn figure in a long, soft hooded cloak of smoky-grey and dove-grey tissue paper, the deep hood shadowing a calm, pale grey human face with softly lowered eyes and a quiet mouth, and slender pale hands (not a skeleton: no skull, no bones, no hollow eye sockets, no scythe), wearing over his hood the Emperor's own ornate golden crown, a gold band rising into five tall pointed, faceted gold points with a small gold pin sticking out at each side (no square battlements), and holding the Emperor's golden sword and his red embroidered imperial banner."
   },

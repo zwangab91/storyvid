@@ -11,6 +11,7 @@
   "parallel": 4,
   "peak_limit": -2,
   "seam_pause": true,
+  "music_loop": "seamless",
   "recast": {
     "yugong-wife": "Elderly human woman in her late eighties with a gentle round face, warm weathered skin, and silver-white hair coiled cleanly into a low traditional bun under a plain cornflower-blue cloth headscarf that covers her head and is tied at the nape. Wears a muted sage-green and warm-ochre coarse hemp wrap tunic over an earth-brown skirt and soft cloth shoes.",
     "descendant-elder": "Broad-shouldered adult human villager in his forties, a full, thick black beard covering his square jaw and cheeks, short dark-brown hair tied in a simple cloth-wrapped topknot, wearing a faded slate-blue hemp work tunic with rolled sleeves, brown waist sash, dark trousers, and woven straw sandals; carries a heavy wooden shoulder pole and rock-splitting iron chisel and mallet.",

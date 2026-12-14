@@ -159,5 +159,6 @@
   "review": true,
   "parallel": 4,
   "peak_limit": -2,
-  "seam_pause": true
+  "seam_pause": true,
+  "music_loop": "seamless"
 }
