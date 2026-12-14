@@ -4,7 +4,7 @@
   "story": "yugong_long_zh.txt",
   "image_model": "gemini-nano-banana-3",
   "pronunciation": "太行 = 太杭; 夸娥 = 夸鹅",
-  "budget_usd": 100,
+  "budget_usd": 103.5,
   "minutes": 90,
   "export": true,
   "review": true,
