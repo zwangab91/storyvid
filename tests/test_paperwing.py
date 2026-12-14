@@ -435,3 +435,102 @@ def test_seam_pause_in_the_render_and_the_review_timeline(made):
     assert np.allclose(a[:n], b[:n])
     # the held clip: the frame drawn at the scene's start and one just before its delay ends are the same picture
     assert paused.frame(paused.starts[k] + 0.95).shape == (720, 1280, 4)
+
+
+# --------------------------------------------------------------------------- seamless music loops (a deviation, opt-in)
+
+SR = 48000
+
+
+def _padded_cue(seconds=1.95, lead=0.05, trail=0.0, seed=7):
+    """A cue as Lyria's decode: 50 ms of encoder silence, then music (noise here, so head and tail are unrelated, as
+    in a real cue), ending at full level (louder than its body, as the warm and somber cues do)."""
+    body = np.random.default_rng(seed).uniform(-0.2, 0.2, (int(seconds * SR), 2)).astype(np.float32)
+    body[-int(0.5 * SR):] *= 2.5
+    z = lambda s: np.zeros((int(round(s * SR)), 2), np.float32)  # noqa: E731
+    return np.concatenate([z(lead), body, z(trail)])
+
+
+def _rms10(x):
+    """RMS of each 10 ms window."""
+    k = len(x) // 480
+    return np.sqrt((x[:k * 480].astype(np.float64).reshape(k, 480, -1) ** 2).mean(axis=(1, 2)))
+
+
+def test_trim_cue_silence():
+    from paperwing.cinema import trim_cue_silence
+    cue = _padded_cue()
+    assert np.array_equal(trim_cue_silence(cue), cue[int(0.05 * SR):])  # the 50 ms of padding, nothing else
+    long_tail = _padded_cue(lead=0.4, trail=0.4)
+    assert len(trim_cue_silence(long_tail)) == len(long_tail) - 2 * int(0.25 * SR)  # never more than 250 ms an end
+    quiet = cue.copy()
+    quiet[:int(0.05 * SR)] = 0.002  # -54 dBFS: music, not padding
+    assert np.array_equal(trim_cue_silence(quiet), quiet)
+    silent = np.zeros((SR, 2), np.float32)
+    assert trim_cue_silence(silent) is silent and len(trim_cue_silence(silent[:0])) == 0
+
+
+def test_seamless_loop_has_no_seam():
+    from paperwing.cinema import seamless_loop, trim_cue_silence
+    raw = _padded_cue()
+    c = trim_cue_silence(raw)
+    m, n = len(c), 5 * len(raw)
+    xf = min(int(1.5 * SR), m // 4)
+    out = seamless_loop(c, n)
+    assert out.shape == (n, 2) and out.dtype == c.dtype
+    # the cue once from its start, then L = head fading in over tail fading out, then the body, round and round
+    t = (np.arange(xf) / xf)[:, None] * (math.pi / 2)
+    L = np.concatenate([c[:xf] * np.sin(t) + c[m - xf:] * np.cos(t), c[xf:m - xf]])
+    assert np.array_equal(out[:m - xf], c[:m - xf])
+    assert np.allclose(out[m - xf:], L[np.arange(n - (m - xf)) % len(L)], atol=1e-6)
+    # Paperwing's loop of the decoded cue drops to silence at every loop point; the seamless one never dips
+    plain = _rms10(raw[np.arange(n) % len(raw)])
+    smooth = _rms10(out)
+    for j in (1, 2, 3):
+        w = j * len(raw) // 480
+        assert plain[w:w + 4].min() < 1e-6
+    assert smooth.min() > 0.08  # the body's own level is ~0.115 (uniform noise of +-0.2); the tail is louder
+    # a short cue crossfades over a quarter of itself; a tiny one is looped as it is
+    short = c[:SR // 2]
+    assert np.allclose(seamless_loop(short, 3 * SR)[:len(short) - len(short) // 4], short[:len(short) - len(short) // 4])
+    tiny = c[:5]
+    assert np.array_equal(seamless_loop(tiny, 23), tiny[np.arange(23) % 5])
+
+
+def test_music_loop_in_the_render(made, tmp_path, monkeypatch):
+    """Absent (or anything but "seamless", or export --music-loop off): Paperwing's loop, the same mix as before, with
+    its silence at every loop point. "seamless": no dip anywhere in the music."""
+    import copy
+    from paperwing import cinema
+    from paperwing.cinema import Film, resolve_music_loop
+    st, _, out = made
+    wav = str(tmp_path / "cue.wav")
+    raw = _padded_cue()
+    cinema._write_wav_f32(wav, raw, SR)
+    assert resolve_music_loop({}) is None and resolve_music_loop({"musicLoop": "seamless"}) == "seamless"
+    assert resolve_music_loop({"musicLoop": "seamless"}, "off") is None and resolve_music_loop({}, "seamless")
+    assert resolve_music_loop({"musicLoop": True}) is None
+
+    def music_only(project, **kw):
+        f = Film(copy.deepcopy(project), out, log=lambda *a: None, **kw)
+        for a in f.assets:  # one cue under every beat, no voices: the music alone at a steady level
+            a.update(musicKey="cue", musicUrl=wav, masterSpan=None, narrationPath=None)
+        return f, f.audio()
+
+    p = st.p
+    f, plain = music_only(p)
+    assert f.music_loop is None and f.end_start > 4 * len(raw) / SR
+    with monkeypatch.context() as mp:  # Paperwing's path never reaches the seamless code
+        for name in ("seamless_loop", "trim_cue_silence"):
+            mp.setattr(cinema, name, lambda *a, **k: (_ for _ in ()).throw(AssertionError("not Paperwing's loop")))
+        assert np.array_equal(music_only(p)[1], plain)
+        assert np.array_equal(music_only({**p, "musicLoop": "smooth"})[1], plain)
+        assert np.array_equal(music_only({**p, "musicLoop": "seamless"}, music_loop="off")[1], plain)
+    f, smooth = music_only({**p, "musicLoop": "seamless"})
+    assert f.music_loop == "seamless"
+    a, b = int(3.0 * SR) // 480, int(f.end_start * SR) // 480  # after the opening fade-in, before the end card
+    loops = [k * len(raw) // 480 for k in range(1, 99) if a < k * len(raw) // 480 < b - 4]
+    assert len(loops) >= 3
+    r = _rms10(plain)
+    assert all(r[w:w + 4].min() < 1e-6 for w in loops)  # the 50 ms of padding, every ~2 s here (every ~31 s in a film)
+    assert _rms10(smooth)[a:b].min() > 0.3 * np.median(_rms10(smooth)[a:b])

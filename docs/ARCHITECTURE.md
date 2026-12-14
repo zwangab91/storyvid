@@ -430,6 +430,24 @@ the requests and an upstream change ports line by line.
   the same timings, so the review's beat times match the render. The site's Screening Room plays the project in the
   browser with Paperwing's own engine, so its live preview keeps Paperwing's timing; the rendered films (the Library's
   player, the downloads) have the pauses.
+- `"music_loop": "seamless"` (a manifest's, saved with the film as its `"musicLoop"`; `false` takes it off; or
+  `export --music-loop seamless|off` for one render; off by default): mood cues that loop without a seam. Paperwing
+  plays each cue as a looping buffer on the film's clock (`cinemaEngine.ts`: an `AudioBufferSourceNode` with
+  `loop = true`; `Film.audio`: `buf[i % len(buf)]`), exactly as decoded. Lyria's cue mp3s carry the encoder's
+  padding: each decoded cue opens with about 50 ms of digital silence, and the warm and somber cues end at full level
+  (about -14 dB), so every ~30.8 s the music cuts to silence for 50 ms and restarts its phrase with a click. In a
+  quiet passage the whole film drops out (Fisherman's Wife r14: the full mix at -75 dB at 123.1 s and -64 dB at
+  153.9 s, the music alone at digital silence at all twelve loop points). Seamless (`cinema.trim_cue_silence`,
+  `cinema.seamless_loop`): each decoded cue loses the near-silence at its ends (every channel below -60 dBFS, at most
+  250 ms an end), then plays once from its start and loops a body whose first 1.5 s (at most a quarter of the cue)
+  is its head fading in over its tail fading out, equal power (sin/cos), so the signal is continuous wherever the loop
+  comes round. Gains, mood changes and voices are untouched; only the music's samples change, and its loop points
+  move (a period of the trimmed cue less the crossfade, ~29.2 s). It changes no request and makes nothing again, so
+  it is free. On Fisherman's Wife r14 the music's 10 ms level stays within its own range through every crossfade
+  (no dip more than 12 dB below the surrounding second but the mood changes' own v-fades, which both versions have),
+  and the full mix's quietest moment at the old loop points is -36.8 dB at 123.1 s and -40.7 dB at 153.9 s. As with
+  the seam pause, the site's Screening Room preview plays Paperwing's own loop; the rendered films have the seamless
+  one.
 - `"voice_takes"` and `"use_voice_take"` (a `"film"` manifest's; off by default; `voicetakes.py`): record one beat's
   line again, several times, and put the chosen take into the film. Paperwing's fix for one misread line is the
   beat's Generate Voice (a pickup: `generate_scene_narration`, one TTS request); a change to the Pronunciation Guide

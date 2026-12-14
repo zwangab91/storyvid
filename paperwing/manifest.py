@@ -25,6 +25,11 @@ Cloud Run uses (paperwing/job.py).
                                                       # meets the next (true: the narrator's own median pause between
                                                       # beats; or seconds, 0.3-2); saved with the film as its
                                                       # "seamPause"; false takes it off (absent: as the film has it)
+      "music_loop": "seamless",                       # optional: loop the mood cues without a seam (each decoded
+                                                      # cue's padding trimmed, its tail crossfaded into its head;
+                                                      # Paperwing's loop drops out ~50 ms every ~31 s); saved with the
+                                                      # film as its "musicLoop"; false takes it off (absent: as the
+                                                      # film has it)
       "voice_takes": {"32": 5},                       # optional, a "film" run: record beat 32's line again 5 times
                                                       # (Paperwing's Generate Voice request each), keeping every take
       "use_voice_take": {"32": 3},                    # optional: put take 3 of beat 32 into the film, inside its
@@ -776,6 +781,8 @@ def load(path: str) -> dict:
         seam_pause_from(m)
     if "house_look" in m:
         m["_house_look"] = house_look_from(m)
+    if "music_loop" in m:
+        music_loop_from(m)
     try:
         m["_voice_takes"], m["_use_voice_take"] = V.parse(m)
     except V.VoiceTakeError as e:
@@ -1188,9 +1195,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             V.apply(studio, vtakes, vpicks, is_scene_voice_fresh, log)
         except V.VoiceTakeError as e:
             raise ManifestError(str(e)) from None
-    if "seam_pause" in m:
+    if "seam_pause" in m or "music_loop" in m:
         with studio.lock:
-            if apply_seam_pause(studio.p, m, log):
+            if apply_seam_pause(studio.p, m, log) | apply_music_loop(studio.p, m, log):
                 studio.save()
     if "_lines" in m or "_motion" in m or "_visual" in m or "_recast" in m:
         with studio.lock:  # as typed into Paperwing's storyboard stage (and its style bible stage: "recast")
@@ -1293,7 +1300,7 @@ def _export_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, log, retake)
     if dry_run:
         return {"estimated_usd": 0.0, "spent_usd": 0.0}
     studio = Studio.open(out_dir, Client(api_key="", ledger=Ledger(None, 0.0)), log)
-    if apply_seam_pause(studio.p, m, log):
+    if apply_seam_pause(studio.p, m, log) | apply_music_loop(studio.p, m, log):
         studio.save()
     failed = []
     _export(studio, None, f"{p['slug']}.webm", f"{p['slug']}.mp4", log, failed, m.get("peak_limit"))
@@ -1444,6 +1451,35 @@ def apply_seam_pause(project: dict, m: dict, log) -> bool:
         project["seamPause"] = want
         log(f"[paperwing] seam pause: {resolve_seam_pause(project):g} s where one chapter of narration meets the next"
             + (" (the narrator's median pause between beats)" if want is True else ""))
+    return True
+
+
+def music_loop_from(m: dict):
+    """The manifest's "music_loop" as the film keeps it ("musicLoop"): "seamless", or None for false (Paperwing's
+    loop)."""
+    v = m["music_loop"]
+    if v is False:
+        return None
+    if v == "seamless":
+        return v
+    raise ManifestError('"music_loop" must be "seamless" or false')
+
+
+def apply_music_loop(project: dict, m: dict, log) -> bool:
+    """Set the film's "musicLoop" from the manifest's "music_loop" (a deviation: Paperwing loops each mood cue as
+    decoded, its encoder padding and all, so the music drops out for ~50 ms and restarts at every loop) -> whether it
+    changed. Absent from the manifest: the film keeps what it has."""
+    if "music_loop" not in m:
+        return False
+    want = music_loop_from(m)
+    if project.get("musicLoop") == want or (want is None and "musicLoop" not in project):
+        return False
+    if want is None:
+        project.pop("musicLoop", None)
+        log("[paperwing] music loop: Paperwing's, each mood cue looped as decoded")
+    else:
+        project["musicLoop"] = want
+        log("[paperwing] music loop: seamless, each mood cue's padding trimmed and its tail crossfaded into its head")
     return True
 
 

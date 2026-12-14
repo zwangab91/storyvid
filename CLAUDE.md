@@ -218,6 +218,10 @@ after saving everything: export locally with the command above.
   a manifest (saved with the film as `"seamPause"`) gives each seam (and each cut into or out of a line recorded on
   its own, a pickup) the film's own pause, free (a deviation;
   ARCHITECTURE.md). The long-film skill's `scripts/gaps.py` measures every cut.
+- Lyria's mood cues open with ~50 ms of encoder silence and most end at full level, so Paperwing's loop drops the
+  music out and restarts it every ~30.8 s (Fisherman's Wife: the whole mix at -75 dB at 123.1 s). `"music_loop":
+  "seamless"` in a manifest (saved with the film as `"musicLoop"`; `export --music-loop`) trims the padding and
+  crossfades each cue's tail into its head, free (a deviation; ARCHITECTURE.md).
 - `paperwing/runs/aistudio/kuafu/` is AI Studio's own 夸父 as a Paperwing Studio archive (its Drive folder, without
   clips or master films). A manifest's `"archive"` starts a run from it (`archive.py` opens it as Paperwing's "Load
   from Drive" does), `"locale"` picks the audio locale and `"remake"` names what to make again. `pw_kuafu_aistudio`

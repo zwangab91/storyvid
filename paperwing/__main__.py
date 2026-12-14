@@ -158,7 +158,8 @@ def _seam_arg(v: str):
 
 def cmd_export(a):
     from .cinema import export_story_film
-    extra = {k: v for k, v in (("peak_limit", a.peak_limit), ("seam_pause", a.seam_pause)) if v is not None}
+    extra = {k: v for k, v in (("peak_limit", a.peak_limit), ("seam_pause", a.seam_pause),
+                               ("music_loop", a.music_loop)) if v is not None}
     if not a.locale:
         export_story_film(a.out, a.webm, a.mp4, _log, **extra)
         return
@@ -266,6 +267,10 @@ def main(argv=None):
                    help="for this export, a pause where one One-Take chapter meets the next: natural (the narrator's "
                         "median pause between beats), seconds, or off (default: the film's own \"seamPause\"; a "
                         "deviation: Paperwing joins chapters with about 0.1 s between the voices)")
+    e.add_argument("--music-loop", choices=("seamless", "off"),
+                   help="for this export, how the mood cues loop: seamless (padding trimmed, tail crossfaded into "
+                        "head) or off (default: the film's own \"musicLoop\"; a deviation: Paperwing loops each cue "
+                        "as decoded, with a short silence at every loop)")
     d = sub.add_parser("dub", help="record a second narration (audio locale) over the same picture")
     d.add_argument("out")
     d.add_argument("--locale", choices=LOCALES, required=True)

@@ -514,6 +514,34 @@ def test_a_manifest_can_set_the_films_seam_pause(tmp_path, gem, monkeypatch):
     assert M.seam_pause_from({"seam_pause": "natural"}) is True
 
 
+def test_a_manifest_can_set_the_films_music_loop(tmp_path, gem, monkeypatch):
+    """"music_loop": "seamless" is saved with the film ("musicLoop") as "seam_pause" is, so every later render keeps
+    it; absent, the film keeps what it has; false takes it off. `export --music-loop` overrides it for one render."""
+    from paperwing import __main__ as cli
+    asked = []
+    monkeypatch.setattr(cinema, "export_story_film", lambda d, webm, mp4, log, **kw: asked.append(kw))
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    assert "musicLoop" not in project(out) and asked == [{}]  # absent: Paperwing's loop
+    M.run(manifest(tmp_path, "on", film=True, music_loop="seamless"), out, log=quiet)
+    assert project(out)["musicLoop"] == "seamless" and asked[-1] == {}  # the film carries it, not the export call
+    M.run(manifest(tmp_path, "kept", film=True, seam_pause=True), out, log=quiet)
+    assert project(out)["musicLoop"] == "seamless" and project(out)["seamPause"] is True
+    M.run(manifest(tmp_path, "off", film=True, music_loop=False), out, log=quiet)
+    assert "musicLoop" not in project(out) and project(out)["seamPause"] is True
+    M.run(manifest(tmp_path, "render", film=True, export_only=True, music_loop="seamless"), out, log=quiet)
+    assert project(out)["musicLoop"] == "seamless"
+    for bad in (True, "on", 1, "Seamless", ["seamless"]):
+        with pytest.raises(M.ManifestError, match="music_loop"):
+            M.load(manifest(tmp_path, "pw_bad", pilot="pilot-kuafu", music_loop=bad))
+    assert M.music_loop_from({"music_loop": False}) is None
+    del asked[:]
+    cli.main(["export", out])
+    cli.main(["export", out, "--music-loop", "off"])
+    cli.main(["export", out, "--music-loop", "seamless"])
+    assert asked == [{}, {"music_loop": "off"}, {"music_loop": "seamless"}]
+
+
 # --------------------------------------------------------------------------- caps
 
 def test_a_paid_run_needs_a_budget_and_a_time_limit(tmp_path, gem):

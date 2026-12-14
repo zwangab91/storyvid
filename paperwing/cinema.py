@@ -164,6 +164,60 @@ def scene_timings(project: dict, masters=None, seam_pause=None) -> list[dict]:
              "padBeforeSec": round(pad_before[k], 3), "clipDelaySec": round(delay[k], 3)} for k in range(n)]
 
 
+# ---- seamless music loops (a deviation, opt-in: a project's "musicLoop": "seamless", set by a manifest's "music_loop"
+# or for one export by `export --music-loop`). Paperwing plays each mood cue as a looping buffer on the film's clock
+# (an AudioBufferSourceNode with loop = true; here buf[i % len(buf)]). Lyria's cue mp3s carry the encoder's padding: a
+# decoded cue opens with about 50 ms of digital silence, and most cues end at full level (about -14 dB), so every
+# ~30.8 s the music drops out for 50 ms and starts its phrase again with a click. Seamless: each decoded cue is
+# trimmed of its near-silent ends and looped with an equal-power crossfade of its tail into its head.
+
+MUSIC_LOOP_MODES = ("seamless",)
+LOOP_SILENCE_DB = -60.0  # a cue's ends quieter than this (sample peak, dBFS) are padding
+LOOP_TRIM_MAX_SEC = 0.25  # ... but never more than this is trimmed from either end
+LOOP_CROSSFADE_SEC = 1.5  # the tail fades into the head over this long (at most a quarter of the trimmed cue)
+
+
+def resolve_music_loop(project: dict, override=None) -> str | None:
+    """How the mood cues loop: "seamless", or None (Paperwing's loop). `override` (export --music-loop seamless|off)
+    wins over the project's "musicLoop"; any value but "seamless" is Paperwing's loop."""
+    v = project.get("musicLoop") if override is None else override
+    return v if v in MUSIC_LOOP_MODES else None
+
+
+def trim_cue_silence(buf: np.ndarray, sr: int = SAMPLE_RATE, floor_db: float = LOOP_SILENCE_DB,
+                     max_sec: float = LOOP_TRIM_MAX_SEC) -> np.ndarray:
+    """The cue without the near-silence (every channel below floor_db) at its start and end, at most max_sec from
+    each end. A cue that is silent throughout is returned as it is."""
+    loud = np.nonzero(np.abs(buf).max(axis=1) > 10 ** (floor_db / 20))[0] if len(buf) else []
+    if not len(loud):
+        return buf
+    most = int(round(max_sec * sr))
+    head = min(int(loud[0]), most)
+    tail = min(len(buf) - 1 - int(loud[-1]), most)
+    return buf[head:len(buf) - tail]
+
+
+def seamless_loop(cue: np.ndarray, n: int, sr: int = SAMPLE_RATE, crossfade_sec: float = LOOP_CROSSFADE_SEC) -> np.ndarray:
+    """n samples of the cue looped without a seam: the cue once from its start, then, over and over, a body whose
+    first xf samples are the cue's head fading in (sin) mixed with its tail fading out (cos), equal power, then the
+    rest of the cue up to that tail. With c the cue (length m): sample i is c[i] for i < m - xf, else
+    L[(i - (m - xf)) % len(L)] with L = concat(c[:xf] * fade_in + c[m - xf:] * fade_out, c[xf:m - xf]), so the signal
+    is continuous where the first play hands over to the loop and wherever the loop comes round again."""
+    m = len(cue)
+    xf = min(int(round(crossfade_sec * sr)), m // 4)
+    if xf < 2:  # too short to crossfade: Paperwing's loop of the (trimmed) cue
+        return cue[np.arange(n) % m]
+    t = (np.arange(xf, dtype=np.float64) / xf)[:, None] * (math.pi / 2)
+    joint = cue[:xf] * np.sin(t) + cue[m - xf:] * np.cos(t)
+    body = np.concatenate([joint.astype(cue.dtype), cue[xf:m - xf]])
+    first = min(n, m - xf)
+    out = np.empty((n,) + cue.shape[1:], dtype=cue.dtype)
+    out[:first] = cue[:first]
+    if n > first:
+        out[first:] = body[np.arange(n - first) % len(body)]
+    return out
+
+
 def get_scene_caption_lines(scene: dict, caption_mode: str, language: str) -> list[str]:
     if caption_mode == "off":
         return []
@@ -516,9 +570,12 @@ def decode_audio(path: str, sr: int = SAMPLE_RATE) -> np.ndarray | None:
 
 
 class Film:
-    def __init__(self, project: dict, root: str, log=print, peak_limit: float | None = None, seam_pause=None):
+    def __init__(self, project: dict, root: str, log=print, peak_limit: float | None = None, seam_pause=None,
+                 music_loop=None):
         self.p, self.root, self.log = project, root, log
         self.peak_limit = peak_limit  # a deviation, off by default: limit_peaks() on the mix before it is encoded
+        # a deviation, off unless the project's "musicLoop" (or `music_loop`, export --music-loop) asks for it
+        self.music_loop = resolve_music_loop(project, music_loop)
         scenes = project["scenes"]
         if not scenes:
             raise ValueError("No scenes available to export.")
@@ -629,6 +686,8 @@ class Film:
         for a in self.assets:
             if a["musicKey"] and a["musicKey"] not in music and a["musicUrl"]:
                 buf = decode_audio(a["musicUrl"], sr)
+                if buf is not None and self.music_loop:
+                    buf = trim_cue_silence(buf, sr)
                 if buf is not None and len(buf):
                     music[a["musicKey"]] = buf
         gains = {k: AudioParam(0.0001, sr, n_total) for k in music}
@@ -736,7 +795,8 @@ class Film:
         mix = np.zeros((n_total, 2), dtype=np.float64)
         idx = np.arange(n_total)
         for k, buf in music.items():
-            mix += buf[idx % len(buf)] * gains[k].finish()[:, None]
+            looped = seamless_loop(buf, n_total, sr) if self.music_loop else buf[idx % len(buf)]
+            mix += looped * gains[k].finish()[:, None]
         for buf, start, offset, duration, stop in voices:
             s0 = int(round(start * sr))
             o0 = int(round(offset * sr))
@@ -883,14 +943,18 @@ def _write_wav_f32(path: str, data: np.ndarray, sr: int):
 
 
 def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: str | None = None, log=print,
-                      peak_limit: float | None = None, seam_pause=None) -> str:
-    """Export Story Film. `seam_pause` (export --seam-pause) overrides the project's "seamPause" for this export."""
+                      peak_limit: float | None = None, seam_pause=None, music_loop=None) -> str:
+    """Export Story Film. `seam_pause` (export --seam-pause) overrides the project's "seamPause" for this export, and
+    `music_loop` (export --music-loop) its "musicLoop"."""
     with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
         project = json.load(f)
     out_webm = out_webm or os.path.join(project_dir, f"{project['slug']}.webm")
     if peak_limit is not None:
         log(f"[export] peaks limited to {peak_limit:g} dBFS (a deviation: Paperwing's mix has no limiter)")
-    film = Film(project, project_dir, log, peak_limit=peak_limit, seam_pause=seam_pause)
+    film = Film(project, project_dir, log, peak_limit=peak_limit, seam_pause=seam_pause, music_loop=music_loop)
+    if film.music_loop:
+        log("[export] mood cues looped seamlessly: padding trimmed, tail crossfaded into head (a deviation: "
+            "Paperwing loops each cue as decoded, with a short silence and a restart at every loop)")
     if film.seam_pause:
         seams = sum(1 for a in film.assets if a["padBeforeSec"] > 0)
         log(f"[export] {film.seam_pause:g} s at each of {seams} One-Take chapter seams (a deviation: Paperwing joins "
