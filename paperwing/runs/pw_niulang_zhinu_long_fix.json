@@ -4,7 +4,7 @@
   "story": "niulang_zhinu_long_zh.txt",
   "image_model": "gemini-nano-banana-3",
   "pronunciation": "札札 = 闸闸",
-  "budget_usd": 98,
+  "budget_usd": 400,
   "minutes": 90,
   "export": true,
   "review": true,
@@ -37,12 +37,12 @@
       "Just before dawn, the younger sister clung to her mother's dress and would not let go. Zhinu went back to her bank, and the magpies flew away."
     ],
     "46": [
-      "抬头看看吧：银河那边是织女星；这边，牛郎星牵着老牛，带着哥哥和妹妹。",
-      "Look up: on the far side of the Milky Way shines Zhinu's star, Vega. On this side Niulang's star, Altair, leads his old ox, with the brother and the sister beside him as two small stars."
+      "直到今天，每年七夕，姑娘们还在月下用彩线穿针，盼着双手像织女一样巧。",
+      "To this day, every year at Qixi, girls still thread needles with colored thread under the moon, hoping their hands will be as skillful as Zhinu's."
     ],
     "47": [
-      "他们一年只能相聚一次。可是每一个夜晚，他们都隔着银河，望着对方。",
-      "They can meet only once a year. But every night, across the Milky Way, they are looking at each other."
+      "牛郎星和哥哥妹妹，一年只能见织女星一次，可是每个夜晚，都隔着银河望着对方。",
+      "Niulang's star, Altair, and the brother and sister, two small stars beside him, can see Zhinu's star, Vega, only once a year. But every night, across the Milky Way, they are looking at each other."
     ]
   },
   "motion": {
@@ -82,7 +82,7 @@
     "43": "Starting from the picture as drawn, the little sister keeps the big ball of thread held up high, beaming as she speaks proudly; Zhinu laughs through her happy tears and gently strokes the girl's cheek; the ball stays up in the girl's raised hand the whole time and there is only one ball; they end still, smiling at each other. The camera stays still.",
     "44": "Starting from the picture as drawn, the little sister's fingers slowly slip from the hem; Zhinu, her back to us the whole time, walks on along the magpies' backs away from us toward the far bank, step by step, growing smaller and never turning round; the bridge stays a ribbon of living magpies, never planks, steps or stone; a few loose magpies lift off from its edges into the dawn sky; the family stays on the grass, their backs to us. The camera stays still.",
     "45": "Smiling, Zhinu lowers the one wooden shuttle in her hand to the bright threads and lifts it again, twice, in a quick steady rhythm, and lively strips of five-colored cloud brocade billow off the loom and drift up across the sky as glowing evening clouds; the shuttle stays in her hand and in view, and no other shuttle appears; she ends smiling up at the glowing sky. The camera stays still.",
-    "46": "The Milky Way shimmers and the stars twinkle softly where they are; the faint star-map outline of the ox stays still and faint behind the warm-white star, which keeps its two small stars; the two red lanterns sway gently and nobody appears in the courtyard; no beams, trails or new lights; there is only one blue-white star. The camera stays still.",
+    "46": "Starting from the picture as drawn, the three girls hold their needles up to the lantern light and carefully push their colored threads through the needles' eyes, then lift them a little higher, smiling; each needle and thread stays in the same girl's hands; the lanterns sway gently and the Milky Way shimmers; there is only one half moon and no other people appear. The camera stays still.",
     "47": "The Milky Way shimmers softly in place and the stars twinkle gently; the blue-white star above it and the warm-white star below it, with one small star on either side, each glow where they are; no beams, trails, sparks or bursts, and nothing breaks apart or flies; there are only these two bright stars and the two small stars. It ends in still, glowing night. The camera stays still."
   },
   "visual": {
@@ -114,10 +114,7 @@
     "42": "Full-bleed 16:9 hand-painted tissue-paper collage, a close view at the top of the magpie bridge at night, a bridge made only of black-and-white magpies wingtip to wingtip, the deep-indigo starry sky and crescent moon behind: the family kneels in one tight embrace, Zhinu in her pink gauze robe and cloud-brocade shawl with both arms around the blue-jacketed brother and the red-clad little sister, their faces pressed happily to her shoulders; the little sister's free hand holds her round ball of colored thread against her mother's shoulder, in plain view in the middle of the picture; Niulang in his patched brown tunic, with no staff and no hat, wraps his arms around all three; the brother's small wooden bowl of golden millet sits on the bridge beside his knees.",
     "43": "Full-bleed 16:9 hand-painted tissue-paper collage, a close two-shot on the magpie bridge at night with only Zhinu and the little sister in the frame, magpie wings along the bottom edge and the starry indigo sky behind: on the left the red-clad little sister with two red-corded pigtails beams, holding up high above her head in one hand a big round ball of five-colored thread, as big as her face, a threaded silver needle dangling from its loose end; on the right Zhinu in her pink gauze robe and cloud-brocade shawl kneels facing her, happy tears on her cheeks, one hand lifted toward the girl's cheek.",
     "44": "Full-bleed 16:9 hand-painted tissue-paper collage at dawn under one continuous pale rose-and-gold sky, seen from behind the family on the grassy near bank: a long ribbon of hundreds of black-and-white magpies, wings spread wingtip to wingtip, curves up and away across the glittering river of stars to the far bank, made only of birds, with no planks, steps or rails and open water beneath it; just onto it, seen exactly from behind, Zhinu in her pink gauze robe and cloud-brocade shawl walks away from us toward the far bank, her back fully to us and her face hidden, her long robe hem trailing behind her; the red-clad little sister holds the end of that hem, beside Niulang in his patched brown tunic, with no hat or staff, and the blue-jacketed brother holding his small wooden bowl, all three with their backs to us.",
-    "46": "Full-bleed 16:9 hand-painted tissue-paper collage of the summer night sky seen from a quiet lantern-lit courtyard on earth: dark tiled roof edges and two red paper lanterns run along the bottom of the frame, with no people anywhere; the deep indigo sky, with no moon, fills most of the frame: the sparkling silver Milky Way crosses it from lower left to upper right; above it, on the far side, shines one radiant blue-white star; below it, on this side, one bright warm-white star with one small star on either side of it, and just behind them the faint outline of an ox traced by tiny pale stars joined by thin silver lines, like a star map; the stars have no faces.",
+    "46": "Full-bleed 16:9 hand-painted tissue-paper collage of a quiet lantern-lit courtyard on earth on the seventh night, one half moon and the sparkling silver Milky Way in the deep indigo sky above dark tiled roof edges: under two glowing red paper lanterns, seen from the waist up, three young village girls who each look clearly different (a tall girl in a green jacket with one long braid, a round-faced girl in a yellow jacket with her hair in a bun, and a small girl in a blue jacket with short hair) hold silver needles and long bright colored threads up to the lantern light in the middle of the picture, well clear of its lowest third, each about to thread her needle.",
     "47": "Full-bleed 16:9 hand-painted tissue-paper collage of the vast summer night sky above gentle sleeping hills, with no moon: the sparkling silver Milky Way flows diagonally across the middle of the sky from the lower left to the upper right; above it, on the far side, shines one radiant blue-white star; below it, on this side nearer the hills, shines one bright warm-white star with one small star on either side of it; the stars have no faces."
-  },
-  "use_voice_take": {
-    "45": 9
   }
 }
