@@ -38,7 +38,14 @@ clip that is retaken.
    10 failing clips into passes; in round 1 alone 13 takes improved, 10 got worse and 7 didn't change.
 3. **Is it the clip or the cut?** The film judge's continuity and transition notes are about the joins between beats
    (section 3, "The cut between two beats jumps"). Map their time to a beat with the timeline triage prints.
-4. **Fix what a viewer sees first**: the hero off-model or doubled, props jumping, a broken cut, the action not
+4. **Look at the earlier takes before paying for a new one.** After a few rounds a beat has several takes, and the
+   best is often an old one: a put-back (`task=take`, `beat@version`, `k` for its keyframe) is free. In the 14 films'
+   last rounds, free put-backs removed a cloned son (愚公 46), a hard cut with an invented door (Town Mouse 27), ice
+   that healed itself (Ugly Duckling 37) and a hero walking in place (嫦娥 16). The film judge scores the same take
+   differently next to different neighbours (Town Mouse 38@10: no note, minor or major across five reviews), and its
+   engaging and music scores move between 3 and 4 on cuts that changed nowhere they look (后羿 music, 愚公 engaging),
+   so a 3 that cites no fault needs a look at the film, not a retake.
+5. **Fix what a viewer sees first**: the hero off-model or doubled, props jumping, a broken cut, the action not
    done. A minor note about mist curling oddly can wait, possibly forever.
 
 ## 3. The catalogue
@@ -171,6 +178,30 @@ and motion for that beat as they are**. A put-back restores only the keyframe an
 the manifest with the prompts the version holds now (the ones that were refused), not with the ones the old take was
 made from. Restoring the old prompts in the manifest reads as a change: the run redraws the keyframe, asks for the
 clip again and is refused once more (Monkey King v15).
+
+**A prop reads as gone when it is only hidden.** A bow slung behind the body, or showing only its string and tips
+against a wall of the same colour, is scored as "the bow vanishes" (嫦娥 v27, beats 17 and 34; the bow was there in
+every frame). Draw the prop on the side of the body that faces the camera, against a contrasting background, and name
+that in the visual ("the red bow's whole arc plain across his back against the pale sky"). A take that cuts to a
+close shot hides props the same way.
+
+**A count the judge gets wrong.** The film judge counts across the dissolves between beats, so a burst landing just
+after a cut, or a big sun with a crow in it beside nine small ones, is counted short ("only nine suns", 后羿 v24, beats
+31 and 39; both right in the clips). Count in the clip's own middle frames before you redraw. If the count is right,
+make the counted thing unmistakable rather than redrawing it.
+
+**A line that contradicts a locked costume.** A character locked with `locked_cast` (or recast) keeps its costume in
+every redraw, so a line naming something the sheet lacks, or lacks something the sheet has, cannot be fixed with a
+visual (Thumbelina v17, beat 43: the sash). Change the line (it re-records the narration) or accept the 3.
+
+**A hero recoloured from frame 0 in a small, far shot.** Omni can repaint a figure in another colour when it is
+small (Monkey King 47 since v17: the ash-grey King on the raft painted brown, with a brown pole); no judge flagged it
+in seven versions. In every far shot, check the hero's colours against the sheet. An earlier take that kept them is a
+free put-back.
+
+**The clip judge's anatomy and prop flags are often wrong.** A second tail (Town Mouse 39 and 41), a pea appearing
+from nowhere (Town Mouse 50: her paw dips into the bowl), steam "reversing" (后羿 3: optical flow rises in every
+quarter-second): check each frame by frame before acting. The real faults it misses are usually the ones above.
 
 ## 4. Writing a visual override
 
