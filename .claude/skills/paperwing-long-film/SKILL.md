@@ -173,7 +173,9 @@ Kuafu's lessons but has not been run end to end yet; the proven fallback is one 
    manuscript in order, that the lines are complete sentences, that each beat has one action, and that the beat count
    is near the estimate. On Kuafu's v1 storyboard the audit flags 23 beats, and 19 of those failed their first clip.
 4. **Look at the pictures**: `python3 -I $S/film_grid.py /tmp/<name>/1 /tmp/<name>/grid1.png` (keyframes, since there
-   are no clips yet) and the cast sheets (`characters[].referenceSheetImage`); Read the PNGs. Look for groups drawn as
+   are no clips yet) and the cast (`python3 -I $S/castsheet.py /tmp/<name>/1 /tmp/<name>/cast.jpg`); Read the
+   images. First judge every design as a viewer from the story's own culture would (`references/inspection.md`,
+   dimension 1): 女娲's 共工 came out as a Japanese anime hero in a Chinese myth and nobody looked (Dec 15). Look for groups drawn as
    copies, a prop that changes hands or vanishes between neighbouring keyframes, mid-action poses, five similar
    framings in a row, details the narration names but the picture lacks, and an off-model hero. Check the people:
    drawn in the house look (round, simple faces with warm cheeks, adults with adult proportions, not baby-faced; the
@@ -308,9 +310,11 @@ The film judge's `continuity` and `transition` issues are about joins, and they 
 2. **Final render and review**: dispatch the fix manifest with no `retake` (about $0.18 with the review). Pull it,
    triage it, look at the grid, and check the names: the narration judge's readings, then by pitch
    (`.claude/skills/paperwing-voice-fix/scripts/pitch.py`) or the owner's ear, since the judge passes wrong tones.
-   Fix a misread with the `paperwing-voice-fix` skill. Then read the cut as a story one last time with
-   `storysheet.py` against the ledger (Phase 3, step 5): retakes since then can bring in people, sizes or props the
-   story doesn't allow.
+   Fix a misread with the `paperwing-voice-fix` skill. Then inspect the cut on every dimension of
+   `references/inspection.md` (look and culture, style, consistency, story logic, picture against line, captions,
+   motion, sound, tone, opening and ending, publishing safety), reading it as a story one last time with
+   `storysheet.py` against the ledger: retakes since Phase 3 can bring in people, sizes or props the story doesn't
+   allow. Find everything yourself; the owner should not be the one to find it.
 3. **Verdict**, recorded as yours:
    `python3 $S/dispatch.py task=mark experiment=<name>-long verdict=pass marked_by=claude note="v<N>: <length>, film judge <scores>, <loudness/peak>, minor notes left: ...; spend $<total> ($<new> since <start>)"`
 4. **Report to the owner**: the length, the scores, what is left, and the actual cost from `spend.json` (the total
@@ -328,6 +332,9 @@ The film judge's `continuity` and `transition` issues are about joins, and they 
   Cloud Run runs the executions side by side.
 - **One session owns git and dispatches.** Pushes and dispatches go one at a time (`dispatch.py` checks each run's
   commit). Subagents can triage a film and propose overrides, but they hand them back instead of pushing.
+- **Inspect the batch before it goes out** (`references/inspection.md`): every film on every dimension, one inspector
+  per two or three films, one for sound across all of them, one for the cross-film view (shared characters, one
+  studio's look). Give the inspectors the whole list of dimensions and tell them to find kinds of problems it lacks.
 - **Keep a ledger**: per film, its rounds, what changed, the clips passing, the film judge scores, and spend from
   `spend.json`. Report the batch total from the ledger, not from estimates.
 - **Feed the catalogue**: when a new fix works (or a rule fails) on another story, add it to
@@ -350,6 +357,8 @@ python3 -I .claude/skills/paperwing-manuscript/scripts/fidelity.py <dir> <text> 
 python3 -I $S/triage.py <dir> [--before <dir>]      # a round's plan
 python3 -I $S/contact.py <dir> <png> <beats|all>    # keyframe + 4 frames per beat
 python3 -I $S/film_grid.py <dir> <png>              # one frame per beat
+python3 -I $S/castsheet.py <dir> <jpg>             # every character sheet: judge the designs
+python3 -I $S/storysheet.py <dir> <out>            # lines beside pictures, in story order
 python3 -I $S/gaps.py <dir> [--seam-pause natural]  # the pause between two lines at every cut
 # a misread name or tone in the narration: the paperwing-voice-fix skill (/paperwing-voice-fix)
 python3 -I $S/besttakes.py <rec>/<N>... [--since b,b:V] [--why]   # best take per beat across versions

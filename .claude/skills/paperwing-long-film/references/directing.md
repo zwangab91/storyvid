@@ -68,6 +68,19 @@ women, no old people and no grey or silver hair anywhere in the picture." Put th
 the sheet is sent with the clip too. For a size: anchor it to something in the frame ("an ordinary man, the same
 height as the villagers beside him"). When the sheet is what's wrong for the whole film, `recast` it.
 
+**A character drawn in another culture's or medium's style.** The image model drifts to anime, manga and
+video-game looks for fierce gods, warriors and monsters, and to modern clothes for plain working people, whatever
+the story's tradition. 女娲 (Dec 15): 共工, the water god of a Chinese myth, came out as a Japanese anime hero (spiky
+upswept flame hair, a shonen scowl, game armour) from a description that said only "wild flame-red hair ... water-
+ripple scale armor". The red hair is right (the sources call him 朱发); the styling is not. No check looked, the
+owner did. Judge every cast sheet as a viewer from the story's culture (`castsheet.py`; `references/inspection.md`,
+dimension 1). The fix names the tradition and excludes the drift, in the sheet's description (`recast`, and the same
+text in `locked_cast`) and in every visual that describes the character: "drawn the way Chinese temple murals and old
+woodblock illustrations draw a fierce god, retold in the same warm painted tissue-paper picture-book style as the rest
+of the film ... long heavy dark-red hair drawn up into a high topknot ... falling down his back in thick wet locks like
+river weed, never spiky ... a cross-collared robe of deep indigo silk patterned with curling Chinese wave scrolls ...
+Not anime, not manga and not a video-game warrior: no spiky hair, no big shiny eyes, no plate armour."
+
 **Travelling: he walks in place ("treadmill").** Omni keeps a character where the keyframe puts him and scrolls
 nothing, whether he faces us or is drawn in profile with room to cross. Don't ask him to cross the frame; ask for the
 shot Omni makes anyway, a tracking shot, or movement along the camera axis:
