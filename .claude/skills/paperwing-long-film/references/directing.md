@@ -232,6 +232,52 @@ free put-back.
 from nowhere (Town Mouse 50: her paw dips into the bowl), steam "reversing" (后羿 3: optical flow rises in every
 quarter-second): check each frame by frame before acting. The real faults it misses are usually the ones above.
 
+**A bridge of birds becomes a bridge of stone or wood.** 牛郎织女 44 (Dec 15, two takes): the magpie bridge turned
+into a stone arch, then a wooden one, mid-clip, however firmly the prompt said "only living magpies". Omni reads any
+arch over water as a bridge. Show the moment without the arch: the parting on the bank, the magpies scattering and
+flying apart in the sky.
+
+**A mound or crowd sits in the caption band.** 愚公 6: "its top on the halfway line" did not lift the mound out of the
+bottom third. Write the shot instead: "a wide shot from a little above, the family's feet on the halfway line, the
+bottom third of the picture an empty yard".
+
+**Crossing the frame clones the character.** Asking someone to cross the picture to reach someone, or leaving open
+room behind a group, made copies: 愚公 22 (a boy running across), 大禹 45 (a mother and two sons doubled in an open
+room), 牛郎织女 44. Keep them where they stand ("no running; he stays where he is"), put a group against a plain back
+wall with nothing behind them, and count them ("only three people").
+
+**A child with an adult's sheet grows to the sheet's size.** 美猴王 7 and 8 (Dec 15): the newborn Stone Monkey stood
+up and grew into the sheet's grown monkey within the clip, and every beat that day drawn from the sheet showed the
+adult (9, 10, 11, 14). Keep him sitting where the line allows, anchor his size ("no taller than a third of the
+stone; he never grows"), and give every beat of that age the same young wording, or recast the sheet as the child.
+
+**Action played ahead of its line.** The swallow woke in Thumbelina 31 when 33 says he opened his eyes; a tulip
+opened while she kissed its closed petals. Keep the payoff for its own beat in the motion: "his eyes stay shut, his
+beak closed, to the last frame".
+
+**A size phrase met by changing the other figure.** Jack 28: "the giant's head stays as big as Jack" was met by Jack
+growing to 1.3 times his size. Say which figure keeps its size: "Jack stays the same small size as in the first
+frame". And a giant whose boots alone fill the frame shrank to a kneeling giant 1.5 times Jack (Jack 37): keep only
+his boots in the picture ("his body, hands and head stay above the top edge of the frame").
+
+**A fix's own words invite the error.** "Plain grey jacket" drew a modern jacket over a T-shirt; "hemp tunics" a
+waistcoat and jeans; "dark eagles" bald eagles; "warm countries" domes and minarets; "cottages" and "village" alone
+European gables and chimneys in a Chinese film; "stubble" ripe standing grain. Name the period form positively
+("cross-collar tunic wrapped right over left, tied with a sash"; "mud-walled thatched houses, no chimneys") and
+exclude the modern or foreign one by name.
+
+**A sheet's wording contradicts what the character is.** "A sharp curved beak" made 金乌, a crow, an eagle; spread
+wings in a sun disc read as a heraldic eagle. A described complexion became another people: 黑脸膛 drew a
+Polynesian-looking man (say "Han Chinese face" and the colour). A mother goddess drawn as a girl in a one-shoulder
+top. Read every sheet as a picture before the keyframes: species, age, people, era.
+
+**A fix that breaks a neighbour.** Fixing the size or look on some shots of a scene leaves the others contradicting
+it (Ugly Duckling 27 after 24 to 26 were fixed). Look at every shot of the scene before and after.
+
+**A character two films share has two designs.** 帝俊 differed between 后羿射日 and 嫦娥奔月, and 天帝 between 愚公移山
+and 牛郎织女. Give the second film's recast the first film's exact description (or `locked_cast` with `sheet_from`
+when the ids match), and compare the two sheets side by side.
+
 ## 4. Writing a visual override
 
 Write it as one sentence in the storyboard's own style, in this order (Kuafu's [23] as the example):

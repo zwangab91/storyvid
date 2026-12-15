@@ -53,6 +53,9 @@ scale: 共工's anime styling was plain at full size.
    - Anachronisms anywhere: glass lanterns, light bulbs, chimneys or half-timbered houses in ancient China, Western
      hardback books, clocks, spectacles, guns, plastic.
    - No stereotype or caricature of any people.
+   - Wildlife, plants and landscapes of the story's own country (bald eagles and American red-rock canyons in a
+     Chinese myth; Greek columns for 天柱; a spotted European dairy cow in Andersen's China), and its own interiors
+     (a kang, not futons on floor mats; plank doors, not Western barn doors with strap hinges).
 2. **Art style.** The painted tissue-paper collage look in every shot. Flag a shot that looks 3D-rendered,
    photographic, anime or flat vector, or jars against its neighbours; writing, letters, signatures or watermarks.
 3. **Character consistency.** The same character keeps the same face, age, hair, costume, colours and size from
@@ -63,11 +66,16 @@ scale: 共工's anime styling was plain at full size.
    (SKILL.md, Phase 3 step 5.)
 5. **Picture against line.** The right characters, action and emotion for each line; nothing the line names that
    nobody can see.
-6. **Captions.** Accurate, natural, no typos, consistent names, nothing unintentionally funny.
+6. **Captions.** Accurate, natural, no typos, consistent names, nothing unintentionally funny. Chinese captions use
+   Chinese quotation marks (“ ”), never typewriter quotes; a translation reads in time (about 13 characters a second
+   or fewer); a word means what the line means (见 here is "meet", not "see").
 7. **Motion faults.** Walking backwards, sideways or in place; melting faces; extra limbs; cloned people; props
    appearing, vanishing or changing hands; the sheet pasted into a clip; an opening far from the keyframe.
 8. **Sound.** Loudness (−14 LUFS, under −1 dBTP), music dropouts and wrong moods, seams and dead air, names and
-   tones (Chinese names by pitch: the narration judge passes wrong tones), clicks at the ends.
+   tones (Chinese names by pitch: the narration judge passes wrong tones), clicks at the ends. One beat of another
+   mood in a run of beats (a single somber beat in a climax) makes the music drop out and restart: give it its
+   neighbours' mood (`"mood"`, free). A name that turns into another word is a should-fix: 女娲 with a rising 娲 is
+   heard as 女娃 "little girl", 汤谷 with a rising 汤 as 糖果 "candy", 石猴 with a flat 猴 as 时候 "time".
 9. **Tone and child-appropriateness.** Nothing more frightening, graphic or cruel than the story needs; the mood
    right for the moment (not smiling at a deathbed).
 10. **Opening and ending.** The first shot invites, the last shot lands the story's turn.
