@@ -126,6 +126,9 @@
     "golden-harp": "An ornate standing harp of burnished saffron-gold paper with taut ivory strings; its curved pillar ends in a simple carved scroll and a small golden bird's head; no human face, figure or crown anywhere on it."
   },
   "mood": {
-    "38": "heroic-warm"
+    "38": "heroic-warm",
+    "23": "somber-tense",
+    "35": "somber-tense",
+    "41": "somber-tense"
   }
 }

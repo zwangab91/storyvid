@@ -228,5 +228,8 @@
   "peak_limit": -3,
   "seam_pause": true,
   "music_loop": "seamless",
-  "loudness": -14
+  "loudness": -14,
+  "mood": {
+    "17": "heroic-warm"
+  }
 }

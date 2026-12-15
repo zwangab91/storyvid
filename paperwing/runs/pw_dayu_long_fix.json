@@ -243,5 +243,8 @@
  "loudness": -14,
  "use_voice_take": {
   "2": 3
+ },
+ "mood": {
+  "33": "somber-tense"
  }
 }

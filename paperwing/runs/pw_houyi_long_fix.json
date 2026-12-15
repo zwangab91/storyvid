@@ -161,5 +161,13 @@
  "peak_limit": -2,
  "seam_pause": true,
  "music_loop": "seamless",
- "loudness": -14
+ "loudness": -14,
+ "mood": {
+  "25": "heroic-warm",
+  "28": "heroic-warm",
+  "33": "heroic-warm"
+ },
+ "voice_takes": {
+  "2": 6
+ }
 }
