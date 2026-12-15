@@ -95,10 +95,10 @@
     "5": "With a sharp tremor the immortal stone splits along its crack into two tall halves that lean slightly apart and stay standing side by side, and the round grey stone egg rolls out of the gap and comes to rest on the moss in front of them; the camera stays still.",
     "6": "The wind ribbons swirl gently around the egg, the broken pieces of shell fall away onto the moss, and the little ash-grey Stone Monkey uncurls and sits up, blinking his bright yellow eyes in wonder; the two stone halves behind him stay still and there is only one monkey; the camera stays still.",
     "7": "The little grey Stone Monkey sits on the grass where he is the whole time and never stands up: he blinks his big yellow eyes in wonder, twitches his ears, wriggles the fingers of one small hand and the toes of one small foot, and tilts his head up toward the bright sky. He stays tiny beside the split stone, no taller than a quarter of its halves, with his round baby head and short limbs, to the last frame; the camera stays still and does not move closer.",
-    "8": "The camera stays still. Starting on his hands and knees, the tiny Stone Monkey crawls a few short paces toward the split stone, then slowly and shakily pushes himself up onto his short bow legs where he is, arms held out for balance, and totters two small steps closer to the stone. Standing, he is still a tiny baby monkey with a round head, big round eyes and short limbs, no taller than a third of the stone halves; he never grows. He faces the stone the whole time, never turns toward us, and ends standing still, wobbling, arms out.",
-    "9": "Kneeling upright on the open grass, well away from the stone, the tiny grey Stone Monkey bows his head low to the far horizon in front of him, then turns on his knees to face each of the other directions in turn, his small paws pressed together, bowing once to each; he bows only to the open sky and the far mountains and never touches the stone, and he stays tiny, with his round baby head and short limbs, to the last frame; the camera stays still.",
+    "8": "The camera stays still and wide, as drawn. The character sheet shows him grown up; in this shot he is a newborn, a tiny baby monkey with a round head, big round eyes and short limbs, as small as he is drawn in the first frame, and he stays exactly that small to the last frame. On his hands and knees he crawls a few short paces sideways along the grass, staying the same distance from the stone and from us, then pushes himself up onto his short bow legs where he is, wobbles with his little arms held out for balance, totters one tiny step and plops down to sit. His head never rises above the lower third of the stone halves; he never walks toward the stone, never comes closer to us and never turns toward us. Only this one little monkey, in one continuous shot.",
+    "9": "One continuous shot; the camera stays still and the framing never changes. The character sheet shows him grown up; in this shot he is a newborn, a tiny baby monkey with a round head, big round eyes and short limbs, as small as he is drawn in the first frame, and he stays exactly that small to the last frame. Kneeling upright on the open grass, well away from the stone, the Stone Monkey bows his head low to the far horizon in front of him, then turns on his knees to face each of the other directions in turn, his small paws pressed together, bowing once to each; he bows only to the open sky and the far mountains, never touches the stone and stays on the same spot.",
     "10": "Starting from his upturned face, the Stone Monkey's eyes flare and two straight beams of golden tissue-paper light shoot from them high into the sky; the clouds part around the beams, and the two beams keep shining steadily from his eyes to the very end of the shot; he stays sitting on the grass, tiny, with his round baby head and short limbs, to the last frame, the sun stays small in its corner and the camera stays still.",
-    "11": "Starting from his pose, the tiny Stone Monkey drinks the spring water from his cupped paws, then, still kneeling where he is, reaches up to the low branch beside him, plucks one red fruit and bites into it, holding it up near his face; meanwhile the two golden beams from his eyes slowly grow fainter and fade away; he stays tiny, with his round baby head and short limbs, to the last frame; the bitten fruit on the flat stone stays where it is, the sun stays as it is and the camera stays still.",
+    "11": "The camera stays still. The character sheet shows him grown up; in this shot he is a newborn, a tiny baby monkey with a round head, big round eyes and short limbs, as small as he is drawn in the first frame, and he stays exactly that small to the last frame. He stays sitting on the same spot by the stream, far from the stone, the whole time: he drinks the spring water from his cupped paws, then leans over to the flat stone beside him, picks up the red fruit lying there and takes a bite, holding it near his face; meanwhile the two golden beams from his eyes slowly grow fainter and fade away. He never moves to the big stone, never comes closer to us, and the sun stays as it is.",
     "12": "The little grey Stone Monkey waves a small friendly paw while the taller grown macaques and gibbons around him hop closer, nodding their heads and touching paws with him in cheerful greeting; he stays the smallest and youngest-looking of them, the camera stays still.",
     "13": "Dragonflies dart across the leafy canopy while the little grey Stone Monkey swings playfully by one arm from the bough and the bigger chestnut monkeys scramble along the bouncing paper branches beside him; he stays smaller than them the whole time and the camera stays still.",
     "14": "The little grey Stone Monkey leans back contentedly against the chestnut mother monkey as she carefully parts and combs his fur, while the other monkeys pat shoulders and yawn peacefully in the warm dusk glow. He stays small, about half as tall as the grown monkeys, with his round young head, to the last frame; there is only one grey monkey and the camera stays still.",
@@ -183,12 +183,8 @@
     "47": "Full-bleed 16:9 cut-paper collage from a high sea cliff at warm dusk, the white mountain waterfall pouring down the cliff into the golden-and-cobalt sea; on the cliff top a small crowd of mountain monkeys who each look clearly different, none of them ash-grey (a white-whiskered grandfather, a slim tawny one, a lanky cream-faced youngster, a plump dark-chocolate one, a stocky chestnut one, a small reddish juvenile), some kneeling and bowing toward the sea, some standing and waving; far out on the glowing water, in the glittering path of the low sun, a tiny pine-log raft carries the tiny ash-grey Handsome Monkey King with his bamboo pole.",
     "48": "Full-bleed 16:9 cut-paper collage at warm amber dusk, seen from behind on the very top of Flower-Fruit Mountain, high above a sea of soft white clouds: in the foreground the two tall split halves of the grey-ochre immortal stone, pierced with round holes, stand side by side on the mossy peak, with brown, chestnut and tan monkeys of different sizes, none of them ash-grey, sitting quietly beside them with their backs to us; below the peak, layer after layer of green pine-clad ridges and drifting clouds fall far away to the distant shining sea, where a tiny pine-log raft with a tiny ash-grey figure holding a bamboo pole sails along the glittering path of the low setting sun."
   },
-  "use_voice_take": {
-    "4": 1,
-    "12": 6,
-    "22": 7
-  },
-  "budget_usd": 101,
+  "use_voice_take": {"4": 1, "12": 6, "22": 7, "31": 1, "36": 1},
+  "budget_usd": 104,
   "minutes": 90,
   "export": true,
   "review": true,
@@ -196,9 +192,5 @@
   "peak_limit": -2,
   "seam_pause": true,
   "music_loop": "seamless",
-  "loudness": -14,
-  "voice_takes": {
-    "31": 6,
-    "36": 6
-  }
+  "loudness": -14
 }
