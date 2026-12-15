@@ -52,6 +52,22 @@ clip that is retaken.
 
 Each entry: the symptom → why it happens → what to write → the Kuafu beat where it worked.
 
+**A picture that can't exist at that point of the story.** Every other entry here compares a picture with its own
+prompt. This one compares it with the story, because the prompts themselves can be wrong. Examples, all passed by
+every judge and every frame check before the owner saw them:
+- 女娲 (Dec 15): grey-haired grandmothers among the very first people she has just shaped from clay, who call her
+  妈妈 (beats 8, 9, 11). The Director's "earth people" sheet itself listed "elders with silver hair", and a sheet goes
+  into every beat it is cast in.
+- 后羿射日: 后羿 drawn twice the villagers' height. He is a man, an archer, not a giant like 夸父.
+
+Read the film as a story with `storysheet.py`, against a ledger of who exists at each stage, their ages, sizes, counts
+and states (Phase 3, step 5). The fix names exactly who is there, with their ages, counts and sizes, then excludes the
+rest in plain words. For 女娲 8: "six tiny clay children she has just made, each no bigger than her hand ... They are
+all little children of the same young age, the very first people in the world: there are no adults, no grown men or
+women, no old people and no grey or silver hair anywhere in the picture." Put the same exclusion in the motion, since
+the sheet is sent with the clip too. For a size: anchor it to something in the frame ("an ordinary man, the same
+height as the villagers beside him"). When the sheet is what's wrong for the whole film, `recast` it.
+
 **Travelling: he walks in place ("treadmill").** Omni keeps a character where the keyframe puts him and scrolls
 nothing, whether he faces us or is drawn in profile with room to cross. Don't ask him to cross the frame; ask for the
 shot Omni makes anyway, a tracking shot, or movement along the camera axis:

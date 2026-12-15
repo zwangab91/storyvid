@@ -179,7 +179,21 @@ Kuafu's lessons but has not been run end to end yet; the proven fallback is one 
    drawn in the house look (round, simple faces with warm cheeks, adults with adult proportions, not baby-faced; the
    folk's dress, never modern), and every person in a group different in age, height, build, face, hair and colours.
    A sheet or keyframe that misses it gets a `visual` (keyframe) or `recast` (sheet) that says what is wrong.
-5. **Check what the storyboard kept of the manuscript.** The Director retells it in its own beat-sized lines, which
+5. **Read the pictures as the story.** Every check in step 4 compares a picture with its own prompt, and the prompts
+   can be wrong. 女娲's cast sheet of "earth people" included elders, so grey-haired grandmothers stood among the
+   first people she had just made, who call her 妈妈. Every check passed them, and so did 后羿 drawn twice the
+   villagers' height, though he is a man, not a giant (Dec 15; the owner caught both). Before any clip:
+   - Read the manuscript and write a ledger of who exists at each stage of the story: their ages and generations,
+     their sizes relative to one another, the counts that matter (suns, sisters, children), and each one's state and
+     belongings as the story changes them (a nose that grows, a house that grows and shrinks). Note the place, the
+     time and the season of each stage.
+   - Then run `python3 -I $S/storysheet.py /tmp/<name>/1 /tmp/<name>/story` (each beat's line beside its pictures,
+     in story order) and ask of every beat: given what the story has told us so far, can this picture exist now?
+   - Check the cast sheets against the ledger too. A sheet with someone who can't exist yet puts them into every beat
+     it is cast in.
+   - Fix a failing beat with a `visual` that names exactly who is there and excludes the rest, or fix the sheet with
+     `recast` (`references/directing.md`, the first catalogue entry).
+6. **Check what the storyboard kept of the manuscript.** The Director retells it in its own beat-sized lines, which
    is fine; word for word is not the goal. But Kuafu's storyboard dropped 后土 and added a contradiction, and both
    were found only after the clips were paid for. Run:
    ```bash
@@ -189,9 +203,9 @@ Kuafu's lessons but has not been run end to end yet; the proven fallback is one 
    Read the lines in order and check the spirit and ending, the facts, the plants and payoffs, contradictions, and
    ornament (the manuscript skill, step 10). Fix only beats that fail, with `lines` and your own translations. Do it
    now: there are no clips yet, so it costs only a new narration.
-6. **Write overrides** in the fix manifest, using `references/directing.md`: `visual` for pictures that must change,
+7. **Write overrides** in the fix manifest, using `references/directing.md`: `visual` for pictures that must change,
    `motion` for flagged directions (travel as a tracking shot or toward/away from the camera; the prop "stays in the
-   same hand"; end in a held pose; negate extras), `lines` for the beats step 5 found and lines the Director cut too short or got wrong. Fix what
+   same hand"; end in a held pose; negate extras), `lines` for the beats step 6 found and lines the Director cut too short or got wrong. Fix what
    the catalogue says breaks; leave the rest to Paperwing.
 
 ## Phase 4: The clips
@@ -263,7 +277,9 @@ on 4–6.
    catalogue grows.
 
 **When to stop**: the film judge gives 4 or more on all eight dimensions with no major issue, the free checks are clean,
-the film is at least 5:00, and watching the contact grid and the joins shows nothing a viewer would stop on. Also
+the film is at least 5:00, watching the contact grid and the joins shows nothing a viewer would stop on, and reading
+the cut as a story (`storysheet.py`, Phase 3 step 5's question at every beat) finds nothing that couldn't happen at
+that point. Also
 stop at the budget, or after three rounds without a gain: then report and ask the owner. Don't chase the review's
 "correctness" line to 4; it stays at 2 while more than one clip has any major direction finding (Kuafu ended there).
 The film judge varies by about ±1 between near-identical cuts, so judge a fix by the clip it targets.
@@ -292,7 +308,9 @@ The film judge's `continuity` and `transition` issues are about joins, and they 
 2. **Final render and review**: dispatch the fix manifest with no `retake` (about $0.18 with the review). Pull it,
    triage it, look at the grid, and check the names: the narration judge's readings, then by pitch
    (`.claude/skills/paperwing-voice-fix/scripts/pitch.py`) or the owner's ear, since the judge passes wrong tones.
-   Fix a misread with the `paperwing-voice-fix` skill.
+   Fix a misread with the `paperwing-voice-fix` skill. Then read the cut as a story one last time with
+   `storysheet.py` against the ledger (Phase 3, step 5): retakes since then can bring in people, sizes or props the
+   story doesn't allow.
 3. **Verdict**, recorded as yours:
    `python3 $S/dispatch.py task=mark experiment=<name>-long verdict=pass marked_by=claude note="v<N>: <length>, film judge <scores>, <loudness/peak>, minor notes left: ...; spend $<total> ($<new> since <start>)"`
 4. **Report to the owner**: the length, the scores, what is left, and the actual cost from `spend.json` (the total
