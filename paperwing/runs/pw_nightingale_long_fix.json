@@ -3,7 +3,7 @@
   "film": true,
   "story": "nightingale_long_en.txt",
   "image_model": "gemini-nano-banana-3",
-  "budget_usd": 127,
+  "budget_usd": 131,
   "minutes": 90,
   "export": true,
   "review": true,
@@ -262,6 +262,7 @@
     "25": "Full-bleed 16:9 daylight painted tissue-paper collage in the throne hall where an open silk-lined chest holds the jewelled mechanical bird encrusted with cut-paper diamonds, crimson rubies, sapphires, silver-and-gold tail, and tiny silk neck ribbon, admired by the Emperor in crimson-and-gold robes and his gold winged crown (a rounded gold filigree cap with two upright rounded gold wings at the back, no points) and the Lord Chamberlain in winged court hat and peacock-blue robes."
   },
   "motion": {
+    "14": "Only these three in the picture the whole time: the one yellow cow, the Lord Chamberlain and the one little kitchen maid at his side. The cow lifts its wide head and moos; the Lord Chamberlain points at the cow, delighted; the little kitchen maid, standing on the same spot beside him with her basket, giggles and shakes her head. No other child or person appears, she is never doubled, nobody walks in or out; the camera stays still.",
     "1": "Wisp-thin white tissue-paper clouds drift slowly across the morning sky from left to right and sunlight shimmers across the glazed porcelain roofs; no birds fly, the sky stays empty and the camera stays still.",
     "3": "The little fishing junks rock gently on the rolling waves and their sails swell softly, while the leafy branches above sway in the sea breeze; the camera stays still.",
     "5": "The fisherman stops hauling, holds the wet net still, and slowly lifts his face toward the branch with a quiet smile as the little grey nightingale sings above him; the net stays in the same hands and the camera stays still.",
