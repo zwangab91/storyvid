@@ -445,15 +445,33 @@ def _veil(ctx: Ctx, alpha: float, stops):
     ctx.restore()
 
 
-def _titles(caption_mode, story_title, native_title):
+# ---- the title order (a deviation, opt-in: a project's "titleOrder": "narration", set by a manifest's "title_order"
+# or export --title-order). Paperwing's title and end cards lead with the Chinese title ("nativeTitle") whatever the
+# narration's language, so an English film with bilingual captions opens on 杰克与魔豆 with "Jack and the Beanstalk"
+# small below it. "narration" leads with the title in the narration's language and puts the other one below.
+TITLE_ORDERS = ("narration",)
+
+
+def resolve_title_order(project: dict, override=None) -> str | None:
+    """Which title leads the title and end cards: "narration", or None (Paperwing's). `override` (export
+    --title-order narration|off) wins over the project's "titleOrder"."""
+    v = project.get("titleOrder") if override is None else override
+    return v if v in TITLE_ORDERS else None
+
+
+def _titles(caption_mode, story_title, native_title, language=None, title_order=None):
+    """-> (the large title, the small one under it or None)."""
+    both = bool(story_title and native_title and story_title.strip() != native_title.strip())
+    if title_order == "narration" and language and language != "zh":
+        return story_title or native_title, (native_title if both and caption_mode not in ("en", "native", "zh")
+                                             else None)
     primary = story_title if caption_mode == "en" else (native_title or story_title)
-    secondary = (bool(story_title and native_title and story_title.strip() != native_title.strip())
-                 and caption_mode not in ("en", "native", "zh"))
-    return primary, secondary
+    secondary = both and caption_mode not in ("en", "native", "zh")
+    return primary, (story_title if secondary else None)
 
 
 def draw_title_card_frame(ctx: Ctx, story_title, native_title, language, caption_mode, title_progress,
-                          first_scene=None, first_media=None, is_playing=False):
+                          first_scene=None, first_media=None, is_playing=False, title_order=None):
     w, h = CANVAS_WIDTH, CANVAS_HEIGHT
     ctx.set(fill="#FAF8F3")
     ctx.fill_rect(0, 0, w, h)
@@ -475,7 +493,7 @@ def draw_title_card_frame(ctx: Ctx, story_title, native_title, language, caption
         ctx.save()
         ctx.global_alpha = text_alpha
         ctx.set(align="center")
-        primary, secondary = _titles(caption_mode, story_title, native_title)
+        primary, secondary = _titles(caption_mode, story_title, native_title, language, title_order)
         if language == "zh":
             kicker = ("P A P E R W I N G   P I C T U R E   B O O K" if caption_mode == "en" else
                       "纸 翼 拼 贴 绘 本" if caption_mode in ("zh", "native") else "纸 翼 绘 本   ·   P A P E R W I N G")
@@ -490,7 +508,7 @@ def draw_title_card_frame(ctx: Ctx, story_title, native_title, language, caption
         ctx.fill_text(primary, w / 2, cy + 6)
         if secondary:
             ctx.set(fill="#57534E", font=FONT_SANS_400_22)
-            ctx.fill_text(story_title, w / 2, cy + 48)
+            ctx.fill_text(secondary, w / 2, cy + 48)
         ctx.restore()
     _frame_edge(ctx)
 
@@ -562,7 +580,7 @@ def draw_story_frame(ctx: Ctx, scene, scene_progress, media, caption_mode, langu
 
 
 def draw_end_card_frame(ctx: Ctx, story_title, native_title, language, caption_mode, end_progress,
-                        outgoing_scene=None, outgoing_media=None, crossfade_progress=1.0):
+                        outgoing_scene=None, outgoing_media=None, crossfade_progress=1.0, title_order=None):
     w, h = CANVAS_WIDTH, CANVAS_HEIGHT
     ctx.set(fill="#FAF8F3")
     ctx.fill_rect(0, 0, w, h)
@@ -579,7 +597,7 @@ def draw_end_card_frame(ctx: Ctx, story_title, native_title, language, caption_m
         ctx.save()
         ctx.global_alpha = text_alpha
         ctx.set(align="center")
-        primary, secondary = _titles(caption_mode, story_title, native_title)
+        primary, secondary = _titles(caption_mode, story_title, native_title, language, title_order)
         if language == "zh":
             label = ("T H E   E N D" if caption_mode == "en" else "完" if caption_mode in ("zh", "native")
                      else "完   ·   T H E   E N D")
@@ -592,7 +610,7 @@ def draw_end_card_frame(ctx: Ctx, story_title, native_title, language, caption_m
         ctx.fill_text(primary, w / 2, cy - 6)
         if secondary:
             ctx.set(fill="#57534E", font=FONT_SANS_400_22)
-            ctx.fill_text(story_title, w / 2, cy + 34)
+            ctx.fill_text(secondary, w / 2, cy + 34)
         ctx.set(fill="#78716C", font='500 16px "JetBrains Mono", "Noto Sans SC", monospace')
         ctx.fill_text(label, w / 2, cy + (82 if secondary else 52))
         ctx.restore()
@@ -621,8 +639,10 @@ def decode_audio(path: str, sr: int = SAMPLE_RATE) -> np.ndarray | None:
 
 class Film:
     def __init__(self, project: dict, root: str, log=print, peak_limit: float | None = None, seam_pause=None,
-                 music_loop=None, loudness=None):
+                 music_loop=None, loudness=None, title_order=None):
         self.p, self.root, self.log = project, root, log
+        # a deviation, off unless the project's "titleOrder" (or `title_order`, export --title-order) asks for it
+        self.title_order = resolve_title_order(project, title_order)
         self.peak_limit = peak_limit  # a deviation, off by default: limit_peaks() on the mix before it is encoded
         # a deviation, off unless the project's "loudnessTarget" (or `loudness`, export --loudness) asks for it
         self.loudness = resolve_loudness(project, loudness)
@@ -689,7 +709,8 @@ class Film:
         if t < TITLE_CARD_DURATION_SEC:
             media = self._seek(first, 0.0)  # paused at currentTime 0 under the title card
             draw_title_card_frame(ctx, p["title"], p["nativeTitle"], p["language"], p["captionMode"],
-                                  min(1.0, t / TITLE_CARD_DURATION_SEC), first["scene"], media, True)
+                                  min(1.0, t / TITLE_CARD_DURATION_SEC), first["scene"], media, True,
+                                  self.title_order)
             return ctx.rgba()
         if t < self.end_start:
             i = max(k for k, s in enumerate(self.starts) if s <= t + 1e-9)
@@ -717,7 +738,7 @@ class Film:
         media = self._seek(last, last["durationSec"] - last["clipDelaySec"]
                            + min(local, END_CARD_CROSSFADE_SEC))  # paused after the dissolve
         draw_end_card_frame(ctx, p["title"], p["nativeTitle"], p["language"], p["captionMode"],
-                            min(1.0, local / END_CARD_DURATION_SEC), last["scene"], media, cfp)
+                            min(1.0, local / END_CARD_DURATION_SEC), last["scene"], media, cfp, self.title_order)
         return ctx.rgba()
 
     # ------------------------------------------------------------------ audio
@@ -1015,16 +1036,20 @@ def _write_wav_f32(path: str, data: np.ndarray, sr: int):
 
 
 def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: str | None = None, log=print,
-                      peak_limit: float | None = None, seam_pause=None, music_loop=None, loudness=None) -> str:
-    """Export Story Film. `seam_pause` (export --seam-pause) overrides the project's "seamPause" for this export, and
-    `music_loop` (export --music-loop) its "musicLoop"."""
+                      peak_limit: float | None = None, seam_pause=None, music_loop=None, loudness=None,
+                      title_order=None) -> str:
+    """Export Story Film. `seam_pause` (export --seam-pause) overrides the project's "seamPause" for this export,
+    `music_loop` (export --music-loop) its "musicLoop" and `title_order` (export --title-order) its "titleOrder"."""
     with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
         project = json.load(f)
     out_webm = out_webm or os.path.join(project_dir, f"{project['slug']}.webm")
     if peak_limit is not None:
         log(f"[export] peaks limited to {peak_limit:g} dBFS (a deviation: Paperwing's mix has no limiter)")
     film = Film(project, project_dir, log, peak_limit=peak_limit, seam_pause=seam_pause, music_loop=music_loop,
-                loudness=loudness)
+                loudness=loudness, title_order=title_order)
+    if film.title_order:
+        log("[export] title and end cards lead with the narration's title (a deviation: Paperwing leads with the "
+            "Chinese title whatever the narration's language)")
     if film.music_loop:
         log("[export] mood cues looped seamlessly: padding trimmed, tail crossfaded into head (a deviation: "
             "Paperwing loops each cue as decoded, with a short silence and a restart at every loop)")

@@ -467,6 +467,14 @@ the requests and an upstream change ports line by line.
   and the full mix's quietest moment at the old loop points is -36.8 dB at 123.1 s and -40.7 dB at 153.9 s. As with
   the seam pause, the site's Screening Room preview plays Paperwing's own loop; the rendered films have the seamless
   one.
+- `"title_order": "narration"` (a manifest's, saved with the film as its `"titleOrder"`; `false` takes it off; or
+  `export --title-order narration|off` for one render; off by default): the title and end cards lead with the title
+  in the narration's language. Paperwing's cards (`cinema._titles`, as its `cinemaEngine.ts`) put the Chinese title
+  (`"nativeTitle"`) large and the English one small below it whenever the captions are bilingual, whatever the
+  narration's language, so an English film opens on 杰克与魔豆 with "Jack and the Beanstalk" under it. With
+  `"narration"` an English film's cards show its English title large and the Chinese one below; a Chinese film's
+  cards are as Paperwing's. Only the two cards' text changes, so it is a free re-render. The site's Screening Room
+  preview draws Paperwing's own order.
 - `"voice_takes"` and `"use_voice_take"` (a `"film"` manifest's; off by default; `voicetakes.py`): record one beat's
   line again, several times, and put the chosen take into the film. Paperwing's fix for one misread line is the
   beat's Generate Voice (a pickup: `generate_scene_narration`, one TTS request); a change to the Pronunciation Guide

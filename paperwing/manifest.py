@@ -34,6 +34,11 @@ Cloud Run uses (paperwing/job.py).
                                                       # LUFS (-24 to -10), its peaks limited after; saved with the
                                                       # film as its "loudnessTarget"; false takes it off (absent: as
                                                       # the film has it; Paperwing's mix as it comes)
+      "title_order": "narration",                     # optional: the title and end cards lead with the title in the
+                                                      # narration's language (an English film: its English title, the
+                                                      # Chinese one below); saved with the film as its "titleOrder";
+                                                      # false takes it off (absent: as the film has it; Paperwing leads
+                                                      # with the Chinese title)
       "voice_takes": {"32": 5},                       # optional, a "film" run: record beat 32's line again 5 times
                                                       # (Paperwing's Generate Voice request each), keeping every take
       "use_voice_take": {"32": 3},                    # optional: put take 3 of beat 32 into the film, inside its
@@ -823,6 +828,8 @@ def load(path: str) -> dict:
         music_loop_from(m)
     if "loudness" in m:
         loudness_from(m)
+    if "title_order" in m:
+        title_order_from(m)
     try:
         m["_voice_takes"], m["_use_voice_take"] = V.parse(m)
     except V.VoiceTakeError as e:
@@ -1239,9 +1246,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             V.apply(studio, vtakes, vpicks, is_scene_voice_fresh, log)
         except V.VoiceTakeError as e:
             raise ManifestError(str(e)) from None
-    if "seam_pause" in m or "music_loop" in m or "loudness" in m:
+    if "seam_pause" in m or "music_loop" in m or "loudness" in m or "title_order" in m:
         with studio.lock:
-            if apply_seam_pause(studio.p, m, log) | apply_music_loop(studio.p, m, log) | apply_loudness(studio.p, m, log):
+            if apply_render_options(studio.p, m, log):
                 studio.save()
     if "_lines" in m or "_motion" in m or "_visual" in m or "_recast" in m or "_mood" in m:
         with studio.lock:  # as typed into Paperwing's storyboard stage (and its style bible stage: "recast")
@@ -1348,7 +1355,7 @@ def _export_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, log, retake)
     if dry_run:
         return {"estimated_usd": 0.0, "spent_usd": 0.0}
     studio = Studio.open(out_dir, Client(api_key="", ledger=Ledger(None, 0.0)), log)
-    if apply_seam_pause(studio.p, m, log) | apply_music_loop(studio.p, m, log) | apply_loudness(studio.p, m, log):
+    if apply_render_options(studio.p, m, log):
         studio.save()
     failed = []
     _export(studio, None, f"{p['slug']}.webm", f"{p['slug']}.mp4", log, failed, m.get("peak_limit"))
@@ -1559,6 +1566,42 @@ def apply_loudness(project: dict, m: dict, log) -> bool:
         project["loudnessTarget"] = want
         log(f"[paperwing] loudness: the rendered film brought to {want:g} LUFS, its peaks limited after")
     return True
+
+
+def title_order_from(m: dict):
+    """The manifest's "title_order" as the film keeps it ("titleOrder"): "narration", or None for false (Paperwing's
+    order, the Chinese title first)."""
+    v = m["title_order"]
+    if v is False:
+        return None
+    if v == "narration":
+        return v
+    raise ManifestError('"title_order" must be "narration" or false')
+
+
+def apply_title_order(project: dict, m: dict, log) -> bool:
+    """Set the film's "titleOrder" from the manifest's "title_order" (a deviation: Paperwing's title and end cards
+    lead with the Chinese title whatever the narration's language) -> whether it changed. Absent from the manifest:
+    the film keeps what it has."""
+    if "title_order" not in m:
+        return False
+    want = title_order_from(m)
+    if project.get("titleOrder") == want or (want is None and "titleOrder" not in project):
+        return False
+    if want is None:
+        project.pop("titleOrder", None)
+        log("[paperwing] title order: Paperwing's, the Chinese title first")
+    else:
+        project["titleOrder"] = want
+        log("[paperwing] title order: the title and end cards lead with the title in the narration's language")
+    return True
+
+
+def apply_render_options(project: dict, m: dict, log) -> bool:
+    """The manifest's render options saved with the film (seam pause, music loop, loudness, title order) -> whether
+    any changed."""
+    return (apply_seam_pause(project, m, log) | apply_music_loop(project, m, log) | apply_loudness(project, m, log)
+            | apply_title_order(project, m, log))
 
 
 def _limit(peak_limit) -> dict:

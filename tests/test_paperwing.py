@@ -217,6 +217,32 @@ def test_the_opt_in_loudness_target_brings_the_film_to_it(tmp_path):
     assert resolve_loudness({"loudnessTarget": -40}) is None  # out of range: the mix as it comes
 
 
+def test_the_opt_in_title_order_leads_an_english_film_with_its_english_title():
+    """Paperwing's cards lead with the Chinese title ("nativeTitle") whatever the narration's language; "titleOrder":
+    "narration" leads with the narration's title on a non-Chinese film, and changes nothing on a Chinese one."""
+    from paperwing.cinema import _titles, resolve_title_order
+    en, zh = "Jack and the Beanstalk", "杰克与魔豆"
+    assert _titles("bilingual", en, zh, "en") == (zh, en)  # Paperwing's
+    assert _titles("bilingual", en, zh, "en", "narration") == (en, zh)
+    assert _titles("en", en, zh, "en", "narration") == (en, None) and _titles("en", en, zh, "en") == (en, None)
+    assert _titles("bilingual", "Houyi", "后羿射日", "zh", "narration") == _titles("bilingual", "Houyi", "后羿射日", "zh")
+    assert _titles("bilingual", en, en, "en", "narration") == (en, None)
+    assert resolve_title_order({}) is None and resolve_title_order({"titleOrder": "narration"}) == "narration"
+    assert resolve_title_order({"titleOrder": "narration"}, "off") is None
+    assert resolve_title_order({}, "narration") == "narration" and resolve_title_order({"titleOrder": True}) is None
+
+
+def test_the_manifest_title_order_is_saved_with_the_film():
+    from paperwing.manifest import ManifestError, apply_title_order, title_order_from
+    p, logs = {}, []
+    assert not apply_title_order(p, {}, logs.append) and p == {}
+    assert apply_title_order(p, {"title_order": "narration"}, logs.append) and p["titleOrder"] == "narration"
+    assert not apply_title_order(p, {"title_order": "narration"}, logs.append)
+    assert apply_title_order(p, {"title_order": False}, logs.append) and "titleOrder" not in p
+    with pytest.raises(ManifestError):
+        title_order_from({"title_order": "english"})
+
+
 def test_peak_limit_lowers_its_ceiling_until_the_encoded_film_is_under_minus_1_dbtp(tmp_path):
     from paperwing.cinema import fit_true_peak, encoded_true_peak
     rng = np.random.default_rng(2)
