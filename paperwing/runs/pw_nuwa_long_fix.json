@@ -157,7 +157,7 @@
   "49": "Full-bleed 16:9 hand-painted tissue-paper collage. Ethereal memory-portrait woven into luminous five-colored dusk clouds: gentle Nüwa—serene, smiling grown woman's face with dark almond eyes, high black bun with green jade pin, jade bangles at her wrists, cross-collared leaf-green robe top with wide sky-blue sleeves and a sky-blue sash, and coiled golden serpent tail—lifts both open, warm hands softly toward the glowing rainbow horizon. Nüwa is a grown woman, never a girl, with her shoulders covered by her robe.",
   "2": "Full-bleed 16:9 hand-painted tissue-paper collage. Seen from high above, a sweeping green-and-ochre land stretches away under a bright cerulean sky dome, and at its four far edges stand four colossal sky-pillars of mottled slate-gray and warm umber paper: each a rough, natural column of rock like a towering mountain crag, the way Mount Buzhou is drawn, rising from the land straight up into the sky dome, the two nearer ones on the left and right of the picture and two more small with distance on the far horizon; the tops of all four are lost high in the clouds where they hold the sky up. The pillars are raw natural rock: no carved capitals, no square plinths or bases, no Greek or Roman columns, no temple ruins."
  },
- "budget_usd": 135,
+ "budget_usd": 131.5,
  "minutes": 90,
  "export": true,
  "review": true,
@@ -168,6 +168,7 @@
  "loudness": -14,
  "use_voice_take": {
   "8": 3,
+  "31": 6,
   "36": 2,
   "38": 5,
   "39": 3
@@ -175,9 +176,5 @@
  "mood": {
   "31": "heroic-warm",
   "38": "joyful-finale"
- },
- "voice_takes": {
-  "4": 6,
-  "31": 6
  }
 }
