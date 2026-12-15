@@ -30,6 +30,10 @@ Cloud Run uses (paperwing/job.py).
                                                       # Paperwing's loop drops out ~50 ms every ~31 s); saved with the
                                                       # film as its "musicLoop"; false takes it off (absent: as the
                                                       # film has it)
+      "loudness": -14,                                # optional: bring the rendered film's soundtrack to this many
+                                                      # LUFS (-24 to -10), its peaks limited after; saved with the
+                                                      # film as its "loudnessTarget"; false takes it off (absent: as
+                                                      # the film has it; Paperwing's mix as it comes)
       "voice_takes": {"32": 5},                       # optional, a "film" run: record beat 32's line again 5 times
                                                       # (Paperwing's Generate Voice request each), keeping every take
       "use_voice_take": {"32": 3},                    # optional: put take 3 of beat 32 into the film, inside its
@@ -80,6 +84,9 @@ Cloud Run uses (paperwing/job.py).
                                                       # Paperwing's storyboard stage; retake those beats to use them
       "visual": {"40": "Five children…"},             # optional, with "film": beats' visual prompts (the keyframe);
                                                       # a changed one is drawn and animated again
+      "mood": {"38": "heroic-warm"},                  # optional, with "film": beats' music mood (heroic-warm,
+                                                      # somber-tense, joyful-finale), as set in Paperwing's storyboard
+                                                      # stage; free: the next render plays that cue under the beat
       "recast": {"golden-harp": "An ornate…"},        # optional, on a film already made: characters' new
                                                       # descriptions; a changed one's sheet alone is drawn again
       "review": true                                  # optional: check the film when the run ends (paperwing/review.py;
@@ -339,6 +346,37 @@ def prompts_from(m: dict, key: str) -> dict[int, str]:
             raise ManifestError(f'"{key}": beat {k} needs {what}, a text')
         out[int(k)] = v.strip()
     return out
+
+
+MUSIC_MOODS = ("heroic-warm", "somber-tense", "joyful-finale")  # Paperwing's three mood cues (moods.py)
+
+
+def moods_from(m: dict) -> dict[int, str]:
+    """The manifest's "mood": {"38": "heroic-warm"} -> {38: "heroic-warm"}; refuses anything else."""
+    if not m.get("film"):
+        raise ManifestError('"mood" goes with "film": it edits the beats of a film that has been made')
+    raw = m["mood"]
+    if not isinstance(raw, dict) or not raw:
+        raise ManifestError('"mood" must map beat numbers to a music mood, e.g. {"38": "heroic-warm"}')
+    out = {}
+    for k, v in raw.items():
+        if not (isinstance(k, str) and k.isascii() and k.isdigit() and int(k) >= 1):
+            raise ManifestError(f'"mood": {k!r} is not a beat number')
+        if v not in MUSIC_MOODS:
+            raise ManifestError(f'"mood": beat {k} needs one of {", ".join(MUSIC_MOODS)}')
+        out[int(k)] = v
+    return out
+
+
+def set_moods(project: dict, moods: dict, mode: str) -> list[dict]:
+    """Give the beats in `moods` their music mood, in place (Paperwing's storyboard stage: a scene's mood picks which
+    of the film's mood cues plays under it) -> the scenes that changed. Free: the cues exist, nothing is made again;
+    the next render plays the new cue."""
+    scenes = _beats(project, moods, "mood", mode)
+    changed = [scenes[b] for b in sorted(moods) if scenes[b].get("musicMood") != moods[b]]
+    for s in changed:
+        s["musicMood"] = moods[s["index"]]
+    return changed
 
 
 def _beats(project: dict, edits: dict, key: str, mode: str) -> dict:
@@ -783,6 +821,8 @@ def load(path: str) -> dict:
         m["_house_look"] = house_look_from(m)
     if "music_loop" in m:
         music_loop_from(m)
+    if "loudness" in m:
+        loudness_from(m)
     try:
         m["_voice_takes"], m["_use_voice_take"] = V.parse(m)
     except V.VoiceTakeError as e:
@@ -847,6 +887,8 @@ def load(path: str) -> dict:
     for key in ("motion", "visual"):
         if key in m:
             m["_" + key] = prompts_from(m, key)
+    if "mood" in m:
+        m["_mood"] = moods_from(m)
     if m.get("archive"):
         m["_archive"] = os.path.normpath(os.path.join(m["_dir"], m["archive"]))
         if not os.path.isfile(os.path.join(m["_archive"], "project_manifest.json")):
@@ -1058,6 +1100,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         set_lines(project, m["_lines"], mode)
     if "_motion" in m:
         set_motion(project, m["_motion"], mode)
+    if "_mood" in m:
+        set_moods(project, m["_mood"], mode)
     if "_visual" in m:
         if stages and not {"keyframes", "videos"} <= set(stages):
             raise ManifestError(f'"visual" needs the stages keyframes and videos (this run\'s stages: {" ".join(stages)})')
@@ -1195,15 +1239,19 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             V.apply(studio, vtakes, vpicks, is_scene_voice_fresh, log)
         except V.VoiceTakeError as e:
             raise ManifestError(str(e)) from None
-    if "seam_pause" in m or "music_loop" in m:
+    if "seam_pause" in m or "music_loop" in m or "loudness" in m:
         with studio.lock:
-            if apply_seam_pause(studio.p, m, log) | apply_music_loop(studio.p, m, log):
+            if apply_seam_pause(studio.p, m, log) | apply_music_loop(studio.p, m, log) | apply_loudness(studio.p, m, log):
                 studio.save()
-    if "_lines" in m or "_motion" in m or "_visual" in m or "_recast" in m:
+    if "_lines" in m or "_motion" in m or "_visual" in m or "_recast" in m or "_mood" in m:
         with studio.lock:  # as typed into Paperwing's storyboard stage (and its style bible stage: "recast")
             was = json.dumps(studio.p, sort_keys=True)
             changed = set_lines(studio.p, m["_lines"], mode) if "_lines" in m else []
             moved = set_motion(studio.p, m["_motion"], mode) if "_motion" in m else []
+            mooded = set_moods(studio.p, m["_mood"], mode) if "_mood" in m else []
+            if mooded:
+                log(f"[paperwing] new music mood for beat {', '.join(str(s['index']) for s in mooded)}: free, the "
+                    "next render plays it")
             drawn = set_visual(studio.p, m["_visual"], mode) if "_visual" in m else []
             if "_recast" in m:  # logged above (recast_lines)
                 set_recast(studio.p, m["_recast"])
@@ -1300,7 +1348,7 @@ def _export_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, log, retake)
     if dry_run:
         return {"estimated_usd": 0.0, "spent_usd": 0.0}
     studio = Studio.open(out_dir, Client(api_key="", ledger=Ledger(None, 0.0)), log)
-    if apply_seam_pause(studio.p, m, log) | apply_music_loop(studio.p, m, log):
+    if apply_seam_pause(studio.p, m, log) | apply_music_loop(studio.p, m, log) | apply_loudness(studio.p, m, log):
         studio.save()
     failed = []
     _export(studio, None, f"{p['slug']}.webm", f"{p['slug']}.mp4", log, failed, m.get("peak_limit"))
@@ -1480,6 +1528,36 @@ def apply_music_loop(project: dict, m: dict, log) -> bool:
     else:
         project["musicLoop"] = want
         log("[paperwing] music loop: seamless, each mood cue's padding trimmed and its tail crossfaded into its head")
+    return True
+
+
+def loudness_from(m: dict):
+    """The manifest's "loudness" as the film keeps it ("loudnessTarget"): LUFS from -24 to -10, or None for false
+    (the mix as it comes, Paperwing's)."""
+    v = m["loudness"]
+    if v is False:
+        return None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not -24 <= v <= -10:
+        raise ManifestError('"loudness" must be a number of LUFS from -24 to -10 (e.g. -14), or false')
+    return v
+
+
+def apply_loudness(project: dict, m: dict, log) -> bool:
+    """Set the film's "loudnessTarget" from the manifest's "loudness" (a deviation: Paperwing exports the mix at
+    whatever loudness its gains give, about -13 LUFS for a Chinese film and -17.4 for an English one; YouTube turns a
+    loud film down to about -14 but never a quiet one up) -> whether it changed. Absent from the manifest: the film
+    keeps what it has."""
+    if "loudness" not in m:
+        return False
+    want = loudness_from(m)
+    if project.get("loudnessTarget") == want or (want is None and "loudnessTarget" not in project):
+        return False
+    if want is None:
+        project.pop("loudnessTarget", None)
+        log("[paperwing] loudness: the mix as it comes, as Paperwing's")
+    else:
+        project["loudnessTarget"] = want
+        log(f"[paperwing] loudness: the rendered film brought to {want:g} LUFS, its peaks limited after")
     return True
 
 

@@ -16,9 +16,17 @@
       "鼻子眼睛样样不缺，胳膊腿儿一个不少。他是石头里生的，就叫石猴。",
       "Nose and eyes, all in place; arms and legs, not one missing. He was born of stone, so his name was Stone Monkey."
     ],
+    "23": [
+      "猴子们拍着手欢呼：“好水！它一直流进大海里去呢！”",
+      "The monkeys clapped and cheered: “Fine water! It flows all the way to the sea!”"
+    ],
     "24": [
       "“谁能钻进瀑布再出来，就拜他做大王！”大家连喊三遍，谁也不敢动。",
       "“Whoever can go in through the waterfall and come out again, we will bow to him as our king!” Three times they called it out, and nobody dared to move."
+    ],
+    "25": [
+      "忽然，石猴从猴群里跳出来大喊：“我进去！我进去！”",
+      "Suddenly the Stone Monkey leaped out from the crowd, shouting: “I'll go in! I'll go in!”"
     ],
     "29": [
       "这就是水帘洞！走过铁板桥，里面是一个又宽又亮的大石洞。",
@@ -32,6 +40,10 @@
       "石猴坐上高高的石座：“我进来又出去，出去又进来，说话可要算数呀！”",
       "Stone Monkey sat himself up on the high stone seat. “I went in and came out, and came out and went in. A promise is a promise!”"
     ],
+    "35": [
+      "猴子们排得整整齐齐，一齐跪拜高呼：“千岁大王！”",
+      "Lining up in neat rows, the monkeys bowed low and hailed him: “Thousand-Year Great King!”"
+    ],
     "36": [
       "从此，石猴成了人人敬爱、自由自在的美猴王！",
       "From then on, Stone Monkey was the Handsome Monkey King, loved by all and free as the wind!"
@@ -43,6 +55,14 @@
     "41": [
       "“石头不会老，可是我们会老。总有一天，老得跳不动，再也不能在一起了。”",
       "“Stones never grow old, but we do. One day we will be too old to leap, and we won't be together any more.”"
+    ],
+    "42": [
+      "这时，通背猿猴跳出来说：“古洞仙山里，有长生不老的佛和神仙！”",
+      "Then a Long-Armed Gibbon stepped forth: “In ancient caves and sacred peaks dwell Buddhas and Immortals who never age!”"
+    ],
+    "43": [
+      "美猴王擦干眼泪笑道：“明天我就出海，去学长生不老之法！”",
+      "Wiping his tears with a grin, the king vowed: “Tomorrow I set sail to learn immortality!”"
     ],
     "44": [
       "当天，猴子们摘来仙桃野果，一个接一个走上前，献给大王。",
@@ -150,15 +170,15 @@
   "use_voice_take": {
     "4": 1,
     "12": 6,
-    "22": 7,
-    "42": 3
+    "22": 7
   },
-  "budget_usd": 92.6,
+  "budget_usd": 93.24,
   "minutes": 90,
   "export": true,
   "review": true,
   "parallel": 4,
   "peak_limit": -2,
   "seam_pause": true,
-  "music_loop": "seamless"
+  "music_loop": "seamless",
+  "loudness": -14
 }

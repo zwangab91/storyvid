@@ -184,6 +184,36 @@ def resolve_music_loop(project: dict, override=None) -> str | None:
     return v if v in MUSIC_LOOP_MODES else None
 
 
+LOUDNESS_RANGE = (-24.0, -10.0)  # LUFS a film's "loudnessTarget" may ask for
+LOUDNESS_CEILING = -2.0  # dBFS: the peak ceiling a loudness target brings with it when the film sets no peak_limit
+
+
+def resolve_loudness(project: dict, override=None) -> float | None:
+    """The integrated loudness (LUFS) the soundtrack is brought to, or None (as mixed, Paperwing's). `override`
+    (export --loudness LUFS|off) wins over the project's "loudnessTarget"."""
+    v = project.get("loudnessTarget") if override is None else override
+    if v is None or v == "off" or isinstance(v, bool):
+        return None
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    return v if LOUDNESS_RANGE[0] <= v <= LOUDNESS_RANGE[1] else None
+
+
+def measure_loudness(mix: np.ndarray, tmp: str) -> float | None:
+    """The integrated loudness (LUFS, ffmpeg's EBU R128 meter, as the review measures it) of a float mix, or None."""
+    wav = os.path.join(tmp, "loudness_check.wav")
+    _write_wav_f32(wav, mix.astype(np.float32), SAMPLE_RATE)
+    try:
+        err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", "ebur128", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+    finally:
+        os.remove(wav)
+    m = re.search(r"Integrated loudness:\s*I:\s*(-?\d+(?:\.\d+)?)\s*LUFS", err)
+    return float(m.group(1)) if m else None
+
+
 def trim_cue_silence(buf: np.ndarray, sr: int = SAMPLE_RATE, floor_db: float = LOOP_SILENCE_DB,
                      max_sec: float = LOOP_TRIM_MAX_SEC) -> np.ndarray:
     """The cue without the near-silence (every channel below floor_db) at its start and end, at most max_sec from
@@ -249,7 +279,27 @@ def wrap_canvas_text(ctx: Ctx, text: str, max_width: float) -> list[str]:
             cur = test
     if cur.strip():
         lines.append(cur.strip())
-    return lines
+    return keep_punctuation_attached(lines)
+
+
+# A deviation (always on): Paperwing's wrapCanvasText breaks Chinese text before any character, so a caption line could
+# start with a closing mark (愚公 v22 beat 6: a line "、王屋？”"; beat 31: "。" alone on the second line). As Chinese
+# typesetting does (禁则), a closing mark stays at the end of the line before, and an opening mark goes down with the
+# word it opens. English text breaks at spaces and is never touched.
+NO_LINE_START = set("，。、！？；：”’）》」』】〕〉…·%,.!?;:)]}")
+NO_LINE_END = set("“‘（《「『【〔〈([{")
+
+
+def keep_punctuation_attached(lines: list[str]) -> list[str]:
+    """Move a closing mark that starts a line to the end of the line before, and an opening mark that ends a line to
+    the start of the next (the lines a width-based wrap gave) -> the lines; a line left empty is dropped."""
+    out = list(lines)
+    for i in range(1, len(out)):
+        while out[i] and out[i][0] in NO_LINE_START and out[i - 1]:
+            out[i - 1], out[i] = out[i - 1] + out[i][0], out[i][1:]
+        while len(out[i - 1]) > 1 and out[i - 1][-1] in NO_LINE_END and out[i]:
+            out[i - 1], out[i] = out[i - 1][:-1], out[i - 1][-1] + out[i]
+    return [ln for ln in out if ln.strip()]
 
 
 def _tone_fill(scene: dict) -> str:
@@ -571,9 +621,11 @@ def decode_audio(path: str, sr: int = SAMPLE_RATE) -> np.ndarray | None:
 
 class Film:
     def __init__(self, project: dict, root: str, log=print, peak_limit: float | None = None, seam_pause=None,
-                 music_loop=None):
+                 music_loop=None, loudness=None):
         self.p, self.root, self.log = project, root, log
         self.peak_limit = peak_limit  # a deviation, off by default: limit_peaks() on the mix before it is encoded
+        # a deviation, off unless the project's "loudnessTarget" (or `loudness`, export --loudness) asks for it
+        self.loudness = resolve_loudness(project, loudness)
         # a deviation, off unless the project's "musicLoop" (or `music_loop`, export --music-loop) asks for it
         self.music_loop = resolve_music_loop(project, music_loop)
         scenes = project["scenes"]
@@ -676,6 +728,18 @@ class Film:
         if self.peak_limit is not None:
             mix = limit_peaks(mix, self.peak_limit)
         return np.clip(mix, -1.0, 1.0).astype(np.float32)
+
+    def match_loudness(self, mix: np.ndarray, tmp: str) -> np.ndarray:
+        """The mix scaled to the film's loudness target (a deviation: Paperwing exports the mix at whatever loudness
+        its gains give: about -13 LUFS for a Chinese film, -17.4 for an English one). Peaks are limited afterwards."""
+        got = measure_loudness(mix, tmp)
+        if got is None or not math.isfinite(got):
+            self.log("[export] loudness not measured: the mix is left as it is")
+            return mix
+        gain = self.loudness - got
+        self.log(f"[export] loudness {got:g} LUFS, {gain:+.2f} dB to {self.loudness:g} LUFS (a deviation: Paperwing "
+                 "exports the mix as it comes)")
+        return mix * (10 ** (gain / 20))
 
     def mix(self, sr: int = SAMPLE_RATE) -> np.ndarray:
         """The voices and the music cues mixed (float64), before any limiting or clipping."""
@@ -817,10 +881,18 @@ class Film:
         self.log(f"[export] {self.p['title']}: {len(self.assets)} scenes, {self.total:.1f}s, {n_frames} frames")
         with tempfile.TemporaryDirectory() as tmp:
             wav = os.path.join(tmp, "mix.wav")
-            if self.peak_limit is None:
+            if self.peak_limit is None and self.loudness is None:
                 mix = self.audio()
             else:
-                mix = fit_true_peak(self.mix(), self.peak_limit, tmp, self.log, mp4=bool(out_mp4))
+                raw = self.mix()
+                if self.loudness is not None:
+                    raw = self.match_loudness(raw, tmp)
+                ceiling = self.peak_limit if self.peak_limit is not None else LOUDNESS_CEILING
+                mix = fit_true_peak(raw, ceiling, tmp, self.log, mp4=bool(out_mp4))
+                if self.loudness is not None:
+                    got = measure_loudness(mix, tmp)
+                    if got is not None:
+                        self.log(f"[export] loudness {got:g} LUFS after peak limiting")
             _write_wav_f32(wav, mix, SAMPLE_RATE)
             cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s",
                    f"{CANVAS_WIDTH}x{CANVAS_HEIGHT}", "-r", str(fps), "-i", "-", "-i", wav,
@@ -943,7 +1015,7 @@ def _write_wav_f32(path: str, data: np.ndarray, sr: int):
 
 
 def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: str | None = None, log=print,
-                      peak_limit: float | None = None, seam_pause=None, music_loop=None) -> str:
+                      peak_limit: float | None = None, seam_pause=None, music_loop=None, loudness=None) -> str:
     """Export Story Film. `seam_pause` (export --seam-pause) overrides the project's "seamPause" for this export, and
     `music_loop` (export --music-loop) its "musicLoop"."""
     with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
@@ -951,7 +1023,8 @@ def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: st
     out_webm = out_webm or os.path.join(project_dir, f"{project['slug']}.webm")
     if peak_limit is not None:
         log(f"[export] peaks limited to {peak_limit:g} dBFS (a deviation: Paperwing's mix has no limiter)")
-    film = Film(project, project_dir, log, peak_limit=peak_limit, seam_pause=seam_pause, music_loop=music_loop)
+    film = Film(project, project_dir, log, peak_limit=peak_limit, seam_pause=seam_pause, music_loop=music_loop,
+                loudness=loudness)
     if film.music_loop:
         log("[export] mood cues looped seamlessly: padding trimmed, tail crossfaded into head (a deviation: "
             "Paperwing loops each cue as decoded, with a short silence and a restart at every loop)")

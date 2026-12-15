@@ -222,6 +222,10 @@ after saving everything: export locally with the command above.
   music out and restarts it every ~30.8 s (Fisherman's Wife: the whole mix at -75 dB at 123.1 s). `"music_loop":
   "seamless"` in a manifest (saved with the film as `"musicLoop"`; `export --music-loop`) trims the padding and
   crossfades each cue's tail into its head, free (a deviation; ARCHITECTURE.md).
+- Paperwing's mix comes out at about -13 LUFS for a Chinese film but -17.4 for an English one, and YouTube never turns
+  a quiet film up. `"loudness": -14` in a manifest (saved as `"loudnessTarget"`; `export --loudness`) brings the
+  render to -14 LUFS under a -1 dBTP peak, free (a deviation; ARCHITECTURE.md). A beat whose music fades out under
+  its line (Jack beat 38) gets another of the film's cues with `"mood": {"38": "heroic-warm"}`, free.
 - `paperwing/runs/aistudio/kuafu/` is AI Studio's own 夸父 as a Paperwing Studio archive (its Drive folder, without
   clips or master films). A manifest's `"archive"` starts a run from it (`archive.py` opens it as Paperwing's "Load
   from Drive" does), `"locale"` picks the audio locale and `"remake"` names what to make again. `pw_kuafu_aistudio`

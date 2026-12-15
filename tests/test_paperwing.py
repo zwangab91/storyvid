@@ -188,6 +188,35 @@ def test_the_opt_in_peak_limit_only_touches_the_peaks(made):
     assert np.abs(limited).max() <= 10 ** (ceiling / 20) + 1e-6
 
 
+def test_a_caption_line_never_starts_with_a_closing_mark():
+    """Chinese captions wrap between any two characters; a closing mark stays on the line before (愚公 v22 beat 6
+    had a line "、王屋？”", beat 31 a lone "。"), an opening mark goes down with its word, English is untouched."""
+    from paperwing.cinema import keep_punctuation_attached
+    assert keep_punctuation_attached(["要搬走太行", "、王屋？”"]) == ["要搬走太行、", "王屋？”"]
+    assert keep_punctuation_attached(["他们一筐一筐地挑着土", "。"]) == ["他们一筐一筐地挑着土。"]
+    assert keep_punctuation_attached(["智叟笑着说：“", "你太老了”"]) == ["智叟笑着说：", "“你太老了”"]
+    assert keep_punctuation_attached(["他说：", "”好。"]) == ["他说：”", "好。"]
+    english = ["The old man said, “We will dig,", "and our children will dig after us.”"]
+    assert keep_punctuation_attached(english) == english
+    assert keep_punctuation_attached(["一行"]) == ["一行"]
+
+
+def test_the_opt_in_loudness_target_brings_the_film_to_it(tmp_path):
+    """"loudnessTarget" scales the mix to the target before the peak limiter, measured as the review measures it."""
+    from paperwing.cinema import Film, measure_loudness, resolve_loudness
+    t = np.arange(48000 * 4) / 48000
+    tone = (0.05 * np.sin(2 * np.pi * 440 * t))[:, None].repeat(2, axis=1)
+    before = measure_loudness(tone, str(tmp_path))
+    assert before is not None and before < -20
+    film = Film.__new__(Film)
+    film.loudness, film.log = -14.0, (lambda *a: None)
+    after = measure_loudness(film.match_loudness(tone, str(tmp_path)), str(tmp_path))
+    assert abs(after - -14.0) < 0.3
+    assert resolve_loudness({}) is None and resolve_loudness({"loudnessTarget": -14}) == -14.0
+    assert resolve_loudness({"loudnessTarget": -14}, "off") is None and resolve_loudness({}, -16) == -16.0
+    assert resolve_loudness({"loudnessTarget": -40}) is None  # out of range: the mix as it comes
+
+
 def test_peak_limit_lowers_its_ceiling_until_the_encoded_film_is_under_minus_1_dbtp(tmp_path):
     from paperwing.cinema import fit_true_peak, encoded_true_peak
     rng = np.random.default_rng(2)

@@ -4,7 +4,7 @@
   "story": "niulang_zhinu_long_zh.txt",
   "image_model": "gemini-nano-banana-3",
   "pronunciation": "札札 = 闸闸",
-  "budget_usd": 105.5,
+  "budget_usd": 106.9,
   "minutes": 90,
   "export": true,
   "review": true,
@@ -12,6 +12,7 @@
   "peak_limit": -2,
   "seam_pause": true,
   "music_loop": "seamless",
+  "loudness": -14,
   "lines": {
     "4": [
       "五彩云锦轻轻飘下织布机，就变成了天边的彩霞。",
@@ -25,6 +26,14 @@
       "妹妹穿着红衣裳，扎着两个小辫子，拿着妈妈的一团彩线学穿针。",
       "The younger sister, in red clothes and two little braids, held her mother's ball of colored thread and learned to thread a needle."
     ],
+    "24": [
+      "织女天天陪着丈夫和孩子，天上的织布机不再札札地响了。",
+      "Spending every day with her husband and children, Zhinu left her loom in Heaven, and its clack fell silent."
+    ],
+    "25": [
+      "没有了织女的云锦，天上的彩霞越来越淡，只剩灰灰的云。",
+      "Without Zhinu's brocade, the rosy clouds in the sky grew paler and paler, until only dull grey clouds remained."
+    ],
     "36": [
       "每天，牛郎和孩子守在河这边。星浪哗哗地响，他们望得见，却说不上一句话。",
       "Every day, Niulang and the children kept watch on this bank. The waves of stars rushed and roared; they could see each other, but could not say a single word."
@@ -36,6 +45,10 @@
     "44": [
       "天快亮时，妹妹拉着妈妈的衣角，不肯松手。织女回到对岸，喜鹊飞散了。",
       "Just before dawn, the younger sister clung to her mother's dress and would not let go. Zhinu went back to her bank, and the magpies flew away."
+    ],
+    "45": [
+      "札札，札札，织布机又响了起来，天边又飘起了绚丽的彩霞。",
+      "Clack, clack, clack, clack, the loom sounded once more, and radiant rainbow clouds drifted across the sky again."
     ],
     "46": [
       "直到今天，每年七夕，姑娘们还在月下用彩线穿针，盼着双手像织女一样巧。",
@@ -81,10 +94,10 @@
     "41": "The last three magpies glide down into the small gap at the top of the bridge and spread their wings to join their neighbours, closing the arch; every bird of the bridge stays a separate black-and-white magpie with spread wings, gently flapping, to the last frame, with no glow, light or ribbon along it; Niulang keeps both hands on the children's shoulders and all three stand still on the near bank, and Zhinu stands still on the far bank; nobody steps onto the bridge. The camera stays still.",
     "42": "Starting from the picture as drawn, Zhinu runs the last few steps along the bridge and Niulang and the children step forward to meet her; they kneel together into one tight embrace in the middle of the bridge and hold it, Zhinu's cheek pressed to the children's heads with tears of joy; only these four people are on the bridge, one boy and one girl; the ball of thread stays in the girl's hand and the bowl in the boy's hand, in plain view; the bridge stays made only of magpies. The camera stays still.",
     "43": "Starting from the picture as drawn, the little sister keeps the big ball of thread held up high, beaming as she speaks proudly; Zhinu laughs through her happy tears and gently strokes the girl's cheek; the ball stays up in the girl's raised hand the whole time and there is only one ball; they end still, smiling at each other. The camera stays still.",
-    "44": "Starting from the picture as drawn, for the first half of the clip the little sister keeps clinging to her mother's robe with both fists and shakes her head, and Zhinu, her back to us, strokes her hair; only then do the girl's fingers slowly open, Niulang draws her gently back to his side, and Zhinu walks on along the magpies' backs away from us toward the far bank, growing smaller, never turning round; the bridge stays only living magpies wingtip to wingtip to the last frame, never planks, steps or a path, while a flock of loose magpies flies off into the dawn sky above it. The camera stays still.",
+    "44": "Starting from the picture as drawn, for the first half of the clip the little sister keeps clinging to her mother's robe with both fists and shakes her head while Zhinu strokes her hair; then the girl's fingers slowly open and she steps back to Niulang's side, and Zhinu steps up onto the arch of magpies and walks away from us over it toward the far bank, growing smaller with the distance, solid and in full colour to the last frame, never turning round; the bridge stays only living magpies wingtip to wingtip with the starry water showing beneath it, never wood, and as she nears the far bank the magpies nearest us rise into the dawn sky; Niulang and the children keep their sizes, the sister reaching only to his waist. The camera stays still.",
     "45": "Smiling, Zhinu lowers the one wooden shuttle in her hand to the bright threads and lifts it again, twice, in a quick steady rhythm, and lively strips of five-colored cloud brocade billow off the loom and drift up across the sky as glowing evening clouds; the shuttle stays in her hand and in view, and no other shuttle appears; she ends smiling up at the glowing sky. The camera stays still.",
     "46": "Starting from the picture as drawn, the three girls hold their needles up to the lantern light and carefully push their colored threads through the needles' eyes, then lift them a little higher, smiling; each needle and thread stays in the same girl's hands; the lanterns sway gently and the Milky Way shimmers; there is only one half moon and no other people appear. The camera stays still.",
-    "47": "The Milky Way shimmers softly in place and the stars twinkle gently; the blue-white star above it and the warm-white star below it, with one small star on either side, each glow where they are; no beams, trails, sparks or bursts, and nothing breaks apart or flies; there are only these two bright stars and the two small stars. It ends in still, glowing night. The camera stays still."
+    "47": "The Milky Way shimmers softly in place and the stars twinkle gently where they are; the blue-white star above it and the warm-white star below it glow steadily, and there are only ever two small stars beside the warm-white star, one on its left and one on its right, from the first frame to the last; no new star appears near them or anywhere else, and nothing moves, breaks apart or flies. It ends in still, glowing night. The camera stays still."
   },
   "visual": {
     "6": "Full-bleed 16:9 hand-painted tissue-paper collage on a quiet pale-blue celestial terrace in daylight, a white stone balustrade and soft white paper clouds behind her: a medium close-up of Zhinu sitting alone at her wide wooden loom, her face, shoulders and hands filling the left half of the frame, dark hair in its ribboned topknot, in her pink gauze robe and five-colored cloud-brocade shawl, resting her cheek on one slender hand with downcast eyes, her other hand still on the woven cloth; no shuttle anywhere.",
@@ -114,7 +127,7 @@
     "41": "Full-bleed 16:9 hand-painted tissue-paper collage high in the moonlit sky over the wide river of glittering silver paper star-waves: hundreds of black-and-white magpies sit side by side with their wings spread wingtip to wingtip, forming one smooth arched bridge from the near left bank to the far right bank, made only of birds, with one small gap at its very top where three magpies are flying in; on the grass of the near left bank Niulang in his patched brown tunic, with no staff, no rope and no hat, stands with his hands on the shoulders of the blue-jacketed brother, who holds his small wooden bowl, and the red-clad sister, who holds her ball of colored thread; on the grass of the far right bank Zhinu in her pink gauze robe waits.",
     "42": "Full-bleed 16:9 hand-painted tissue-paper collage seen from the side on top of the magpie bridge at night, a bridge made only of black-and-white magpies wingtip to wingtip, the deep-indigo starry sky and one crescent moon behind: on the right Zhinu in her pink gauze robe and cloud-brocade shawl runs toward the left along the bridge, drawn in profile facing left, mid-stride with both arms reaching out; a few steps away on the left, facing her, Niulang in his patched brown tunic, with no hat or staff, and the two children step toward her with open arms: exactly one boy, the blue-jacketed brother with his small wooden bowl of golden millet in one hand, and one girl, the red-clad little sister with two red-corded pigtails and her round ball of colored thread in one hand; all four in the middle of the picture, well clear of its lowest third.",
     "43": "Full-bleed 16:9 hand-painted tissue-paper collage, a close two-shot on the magpie bridge at night with only Zhinu and the little sister in the frame, magpie wings along the bottom edge and the starry indigo sky behind: on the left the red-clad little sister with two red-corded pigtails beams, holding up high above her head in one hand a big round ball of five-colored thread, as big as her face, a threaded silver needle dangling from its loose end; on the right Zhinu in her pink gauze robe and cloud-brocade shawl kneels facing her, happy tears on her cheeks, one hand lifted toward the girl's cheek.",
-    "44": "Full-bleed 16:9 hand-painted tissue-paper collage at dawn under a pale rose-and-gold sky, a close view from behind on the grassy near bank at the foot of the bridge of black-and-white magpies, wingtip to wingtip with no planks or rails, that runs away from us across the glittering river of stars: on its first magpies stands Zhinu in her pink gauze robe and cloud-brocade shawl, her back to us, her head bent toward her daughter and one hand on the girl's hair; the red-clad little sister with two red-corded pigtails, seen from behind, clings with both fists to a fold of her mother's long robe; mother and daughter, full figures, stand in the middle of the picture, well clear of its lowest third; just behind them on the left Niulang in his patched brown tunic, with no hat or staff, and the blue-jacketed brother holding his small wooden bowl stand with their backs to us.",
+    "44": "Full-bleed 16:9 hand-painted tissue-paper collage at dawn under a pale rose-and-gold sky, seen from behind on the grassy near bank of the glittering river of stars: from the bank's edge an arched bridge made only of ordinary black-and-white magpies, wingtip to wingtip, each magpie smaller than the little sister, rises away across the river to the far bank, the starry water showing beneath it all along; on the grass at its foot stands Zhinu in her pink gauze robe and cloud-brocade shawl, her back to us, one hand on the hair of the red-clad little sister with two red-corded pigtails, who clings with both fists to her mother's robe and reaches only to her waist; just behind them on the left Niulang in his patched brown tunic, with no hat or staff, a little taller than Zhinu, and the blue-jacketed brother, a little taller than his sister, holding his small wooden bowl, stand with their backs to us; their heads and shoulders in the middle of the picture, well clear of its lowest third.",
     "46": "Full-bleed 16:9 hand-painted tissue-paper collage of a quiet lantern-lit courtyard on earth on the seventh night, one half moon and the sparkling silver Milky Way in the deep indigo sky above dark tiled roof edges: under two glowing red paper lanterns, seen from the waist up, three young village girls who each look clearly different (a tall girl in a green jacket with one long braid, a round-faced girl in a yellow jacket with her hair in a bun, and a small girl in a blue jacket with short hair) hold silver needles and long bright colored threads up to the lantern light in the middle of the picture, well clear of its lowest third, each about to thread her needle.",
     "47": "Full-bleed 16:9 hand-painted tissue-paper collage of the vast summer night sky above gentle sleeping hills, with no moon: the sparkling silver Milky Way flows diagonally across the middle of the sky from the lower left to the upper right; above it, on the far side, shines one radiant blue-white star; below it, on this side nearer the hills, shines one bright warm-white star with one small star on either side of it; the stars have no faces."
   }

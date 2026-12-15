@@ -156,10 +156,22 @@ def _seam_arg(v: str):
     return x
 
 
+def _loudness_arg(v: str):
+    if v == "off":
+        return v
+    try:
+        x = float(v)
+    except ValueError:
+        raise argparse.ArgumentTypeError("a number of LUFS from -24 to -10, or off") from None
+    if not -24 <= x <= -10:
+        raise argparse.ArgumentTypeError("a number of LUFS from -24 to -10, or off")
+    return x
+
+
 def cmd_export(a):
     from .cinema import export_story_film
     extra = {k: v for k, v in (("peak_limit", a.peak_limit), ("seam_pause", a.seam_pause),
-                               ("music_loop", a.music_loop)) if v is not None}
+                               ("music_loop", a.music_loop), ("loudness", a.loudness)) if v is not None}
     if not a.locale:
         export_story_film(a.out, a.webm, a.mp4, _log, **extra)
         return
@@ -271,6 +283,10 @@ def main(argv=None):
                    help="for this export, how the mood cues loop: seamless (padding trimmed, tail crossfaded into "
                         "head) or off (default: the film's own \"musicLoop\"; a deviation: Paperwing loops each cue "
                         "as decoded, with a short silence at every loop)")
+    e.add_argument("--loudness", type=_loudness_arg, metavar="LUFS",
+                   help="for this export, bring the soundtrack to LUFS (-24 to -10, e.g. -14; peaks limited after), "
+                        "or off (default: the film's own \"loudnessTarget\"; a deviation: Paperwing exports the mix "
+                        "as it comes)")
     d = sub.add_parser("dub", help="record a second narration (audio locale) over the same picture")
     d.add_argument("out")
     d.add_argument("--locale", choices=LOCALES, required=True)

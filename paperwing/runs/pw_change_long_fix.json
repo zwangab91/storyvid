@@ -14,9 +14,45 @@
     }
   ],
   "lines": {
+    "4": [
+      "天上派来神射手后羿，大神帝俊送他红弓和白箭。",
+      "Heaven sent the divine archer Houyi, and the great god Dijun gave him a red bow and white arrows."
+    ],
+    "5": [
+      "后羿站在山巅，稳稳拉开红弓，搭上一支白箭。",
+      "Standing on a mountain peak, Houyi steadily drew his red bow and nocked a white arrow."
+    ],
+    "6": [
+      "一箭一个，后羿射落九个太阳，只留下一个温暖的太阳。",
+      "Arrow after arrow, Houyi shot down nine suns, leaving only one warm sun behind."
+    ],
+    "7": [
+      "人们走出山洞，围着后羿欢呼着，又唱又跳。",
+      "People emerged from the caves and gathered around Houyi, singing and dancing with joy."
+    ],
+    "8": [
+      "后羿留在人间，和温柔的妻子嫦娥住在小村子里。",
+      "Houyi stayed on earth, living with his gentle wife Chang'e in a quiet little village."
+    ],
+    "9": [
+      "白天，后羿总是背着红弓，大步上山去打猎。",
+      "By day, Houyi would sling his red bow over his shoulder and stride up the hills to hunt."
+    ],
+    "12": [
+      "嫦娥看了又看，轻声问：月亮上面，是什么样子呢？",
+      "Chang'e gazed and gazed, and asked softly, “What is it like up on the moon?”"
+    ],
+    "13": [
+      "一个秋夜，月亮又圆又亮，后羿说真想永远这样在一起。",
+      "One autumn night, the moon shone round and bright, and Houyi wished they could stay together forever."
+    ],
     "14": [
       "嫦娥轻轻拉起他的手：说好了，我们永远不分开。",
       "Chang'e gently took his hand. “It's a promise: we'll never be apart.”"
+    ],
+    "15": [
+      "第二天一早，后羿背起红弓，说要去远方取一件宝贝。",
+      "Early next morning, Houyi shouldered his red bow and said he was going far away to fetch a treasure."
     ],
     "21": [
       "西王母拿出一颗仙药：这是世上唯一的不老仙药。",
@@ -24,19 +60,43 @@
     ],
     "22": [
       "手拉手各吃一半，就永远在一起；一人吃下整颗，就会飞上天再也回不来。",
-      "Hand in hand, half each, and you are together for ever; one who takes the whole pill flies up into the sky and never comes back."
+      "“Hand in hand, half each, and you are together forever; whoever takes the whole pill flies up into the sky and never comes back.”"
+    ],
+    "23": [
+      "后羿回到家，把西王母的叮嘱一五一十告诉嫦娥。",
+      "Houyi returned home and told Chang'e every single word Xiwangmu had spoken."
     ],
     "24": [
       "他把仙药藏上屋梁，说：“八月十五月圆夜，我们手拉着手，一人吃一半。”",
       "He hid the pill in the roof beams and said, “On the night of the full moon, the fifteenth of the eighth month, we'll hold hands and take half each.”"
     ],
+    "26": [
+      "八月十五傍晚，后羿背弓进山打猎，说月升就回来。",
+      "At dusk on the fifteenth of the eighth month, Houyi took his bow into the hills, promising to be back when the moon rose."
+    ],
+    "27": [
+      "月亮悄悄升起来了，可是后羿却还没有回来。",
+      "The full moon silently rose into the sky, yet Houyi still had not returned."
+    ],
+    "29": [
+      "嫦娥搬来梯子爬上去，小心翼翼地捧下那件宝贝。",
+      "Chang'e brought a wooden ladder, climbed up, and carefully lifted down the treasure."
+    ],
     "30": [
       "她望望门外小路，又望望月亮，小声说：“吃下整颗，就会一个人飞上月亮……”",
       "She looked out at the path beyond the door, then up at the moon. “Take the whole pill,” she whispered, “and you fly to the moon alone...”"
     ],
+    "31": [
+      "嫦娥咬了咬嘴唇，把整颗亮晶晶的仙药吞了下去。",
+      "Biting her lip, Chang'e swallowed the whole shining pill."
+    ],
+    "34": [
+      "这时后羿正好走进院子，猛地跳起来想去拉住嫦娥。",
+      "Just then Houyi walked into the courtyard and leaped high into the air trying to catch Chang'e."
+    ],
     "36": [
       "嫦娥越飞越高越变越小，后羿仰头大喊：别怕！别怕！",
-      "Chang'e flew higher and higher, smaller and smaller. Hou Yi looked up and cried out, “Don't be afraid! Don't be afraid!”"
+      "Chang'e flew higher and higher, smaller and smaller. Houyi looked up and cried out, “Don't be afraid! Don't be afraid!”"
     ],
     "37": [
       "他手里的红弓射落过九个太阳，这一次却一点儿也帮不上忙。",
@@ -48,7 +108,7 @@
     ],
     "40": [
       "桂树下，一只白白的玉兔正一下一下地捣着桂花。",
-      "Beneath the osmanthus tree, a snow-white jade rabbit was pounding osmanthus flowers, stroke after stroke."
+      "Beneath the osmanthus tree, a snow-white jade rabbit pounded osmanthus flowers, stroke by stroke."
     ],
     "41": [
       "玉兔轻轻蹦过来，温柔地靠在嫦娥的脚边。",
@@ -60,15 +120,15 @@
     ],
     "43": [
       "很远的地方，后羿还仰着头望着她。嫦娥的眼泪一颗颗落下来，她后悔了。",
-      "Far, far below, Hou Yi was still gazing up at her. Chang'e's tears fell one by one. She wished she had never taken it."
+      "Far, far below, Houyi was still gazing up at her. Chang'e's tears fell one by one. She wished she had never taken it."
     ],
     "44": [
       "仙药只有一颗，后羿再也飞不上去。他每晚坐在小院里，身边空着一个位子。",
-      "There had been only one pill, and Hou Yi could never fly up to her. Every night he sat in the courtyard, with an empty place beside him."
+      "There had been only one pill, and Houyi could never fly up to her. Every night he sat in the courtyard, with an empty place beside him."
     ],
     "45": [
       "第二年八月十五，后羿摆上嫦娥爱吃的瓜果，乡亲们端着圆饼坐到他身边。",
-      "The next year, on the fifteenth of the eighth month, Hou Yi set out Chang'e's favourite fruit, and the villagers came with round cakes and sat down beside him."
+      "The next year, on the fifteenth of the eighth month, Houyi set out Chang'e's favourite fruit, and the villagers came with round cakes and sat down beside him."
     ],
     "46": [
       "人们说，从那以后，谁也不让谁一个人看月亮，八月十五家家团聚。",
@@ -88,7 +148,8 @@
     "3": "The villagers stay seated together on the rock ledge in the cool shade and fan their hot faces with their big green leaves, the grandmother fanning the baby and the little boy beside her, while heat shimmer ripples over the glaring land outside the cave mouth. They stay where they are and the same size the whole time; no one else appears, no one comes out of the rock walls, and the camera stays still.",
     "4": "Starting from the keyframe's pose, Di Jun lays the red bow and the quiver of white arrows in Hou Yi's outstretched hands; Hou Yi takes them carefully and bows his head, without stepping back or forward. There is only one bow and one quiver; the clouds drift slowly and the camera stays still.",
     "5": "Starting at full draw, Hou Yi holds the red bow steady and aims up at the suns, the white arrow on the string; only his sash and hair stir in the hot wind, and he does not let the arrow go. There are always exactly ten suns; the camera slowly moves closer.",
-    "6": "Hou Yi looses arrow after arrow; one by one the nine burning suns pierced by white arrows tumble down out of the sky and vanish below the frame, while the one whole sun at the top stays where it is. At the end exactly one sun shines in a clear sky; the bow stays in the same hand and the camera stays still.",
+    "6": "Houyi looses arrow after arrow; each struck sun bursts softly into a shower of orange and gold paper scraps that flutter down and fade, with no smoke, fire or explosion, while the one whole sun at the top stays where it is. At the end exactly one sun shines in a clear sky; the bow stays in the same hand and the camera stays still.",
+    "7": "The villagers dance in a ring around Houyi, holding hands and clapping, while he laughs and waves one arm; paper flower petals flutter across the brightening valley. Everyone stays the same size, Houyi's head stays level with the other men's heads, and the camera slowly pulls back, ending on the whole ring dancing.",
     "8": "Hou Yi and Chang'e stand together by their garden; Chang'e smiles softly and Hou Yi turns warmly toward her, while sunlit leaves sway above the cottage eaves. Her hands stay empty and folded at her waist and she holds nothing; the bow and quiver stay on his back, and the camera slowly moves a little closer.",
     "9": "Hou Yi strides on away from us up the winding trail toward the pines and the hills, growing a little smaller step by step; he keeps his back to us and does not turn around, his empty hands swing as he walks, and the red bow and the quiver stay slung on his back the whole time. The pine boughs sway in the breeze and the camera stays still.",
     "12": "Chang'e keeps gazing up at the big moon and softly asks her question, her lips moving; Hou Yi slowly leans in from the left edge until his face comes into the picture beside the moon, and he looks up at it with her. There is only one moon and it stays where it is; the camera stays still.",
@@ -114,11 +175,12 @@
     "35": "Chang'e strains her hand down toward Hou Yi's reaching hands as she keeps drifting slowly up and away, so a thin gap of dark starry sky always stays between her fingertips and his; their hands never meet or overlap, and the gap slowly widens. The bow and the quiver stay slung on his back with only their tops showing above his shoulder, his hands stay empty, and the camera stays still.",
     "36": "Hou Yi calls up with both hands cupped around his mouth; far above, tiny Chang'e drifts higher toward the huge moon and grows smaller. The red bow and the quiver stay slung on his back; the camera stays still.",
     "37": "Hou Yi slowly lifts the red bow before him in both hands and looks down at it, then lets it sink back to his side and bows his head. He never aims it, never draws the string and never takes an arrow from the quiver, and he stays the same size in the frame; a single leaf drifts past and the camera stays still.",
-    "41": "Starting from this picture, the white rabbit, crouched on the left between the jade mortar and Chang'e, hops softly forward across the open ground and nestles against her feet at the hem of her robe; it stays between the mortar and Chang'e the whole time and never crosses to her other side. She stays sitting, looks down at it and smiles. The mortar and its pestle stay exactly where they are; the camera stays still.",
+    "40": "The small white rabbit raises the jade pestle and brings it down into the mortar again and again, puffing tiny golden osmanthus sparks softly upward, while Chang'e watches with a gentle smile; the camera stays still. The rabbit stays small, its ears never higher than Chang'e's waist, everyone stays the same size, and there is only one mortar and one pestle.",
+    "41": "The small white rabbit hops softly forward across the open ground and nestles against Chang'e's feet at the hem of her robe; she stays sitting, looks down at it and smiles. The rabbit stays small, its ears never higher than her waist; the mortar and its pestle stay where they are, and the camera stays still.",
     "42": "Chang'e holds the white rabbit close in her arms and slowly lowers her gaze, looking down toward the earth far below, while golden osmanthus petals drift past. She stays where she is; there is only one jade mortar, beside her knee, and no other appears; the camera stays still.",
     "43": "Chang'e gazes down at Hou Yi far below as tears roll slowly down her cheeks one by one and drop onto the white rabbit's fur, and she hugs the rabbit closer; far below in the moonlit yard, Hou Yi stands still with his face turned up to her and one arm raised toward her. She is on the moon itself, so no moon ever appears in the sky above her, only stars; the camera stays still.",
     "44": "Hou Yi turns his head to look at the empty place beside him and slowly lays his hand on it, then lifts his face to the moon again, while the camera slowly pulls back and rises a little so that he grows smaller beneath the huge moon. No one else appears and the place beside him stays empty; the bow stays leaning against the bench.",
-    "45": "The old grandmother holds out her plate of round cakes to Hou Yi, and he turns to her with a grateful smile and nods; the grandfather, the young mother and the small boy stay standing where they are beside the bench, smiling and holding their plates. There are only ever these four villagers, each clearly different, and no one else appears; the camera stays still.",
+    "45": "The grandmother turns and holds out her plate of round cakes to Houyi; he takes one with a grateful smile and nods, while the young mother and the small boy stay seated beside him, smiling. Everyone stays seated and the same size, Houyi's head level with the women's heads; only these three villagers appear, the red bow stays leaning against the bench, and the camera stays still.",
     "46": "The grandfather points up at the moon as he tells the old story, and the two children lean in and look up at it while the others smile and listen. The mooncakes stay on their plate and no one else appears; the lanterns sway gently, a few osmanthus petals drift down, and the camera slowly moves closer.",
     "48": "The family stands hand in hand looking up at the moon while the little girl in the middle gently swings the joined hands; lanterns glow in the village below. Their hands stay joined, and the camera slowly rises toward the moon."
   },
@@ -126,6 +188,7 @@
     "2": "Full-bleed 16:9 hand-painted cut-paper collage seen from high above, looking straight down at a cracked, bone-dry riverbed that snakes across the whole picture between scorched fields of drooping brown rice stalks and parched yellow earth, the ground filling the frame from edge to edge; a harsh white-gold glare from above bleaches everything, every stalk and pebble casts a short, sharp dark shadow, and heat shimmer rises from the cracks; no sky, no horizon and no sun anywhere in the picture; no people.",
     "3": "Full-bleed 16:9 hand-painted cut-paper collage inside a cool, shadowy slate-grey stone cave, its wide bright mouth behind them opening onto a blinding orange-white glare of scorched hills: in the middle of the picture, well clear of its lowest third and filling about half its height, five villagers who each look clearly different (a stooped grandmother with a silver bun, a thin old man with a wispy white beard, a young mother holding a baby, a sturdy farmer with a straw hat on his knee, and a small barefoot boy), in simple earth-toned hemp tunics with their hair in buns and topknots, sit close together on a low rock ledge in the shade, hot and weary, each holding a big green leaf as a fan.",
     "5": "Full-bleed 16:9 hand-painted cut-paper collage on a high jagged rock crag under a scorching orange sky in which exactly ten blazing vermilion sun discs burn in a wide arc across the right half of the frame: tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, dark brown wrapped trousers, straw sandals, the quiver of white-feathered arrows on his back) stands braced on the left third facing right, the large lacquered red bow raised at full draw with one white-feathered arrow on the string, aimed up at the suns.",
+    "7": "Full-bleed 16:9 hand-painted cut-paper collage in a freshening green valley beside a sparkling blue river under one warm sun, seen at eye level: young Houyi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, red bow and quiver of white-feathered arrows on his back) stands smiling in the middle of a ring of villagers in bright paper tunics, men and women holding hands with a few small children, all in the middle of the frame; Houyi is an ordinary man of normal human height: his head is level with the other men's heads.",
     "8": "Full-bleed 16:9 hand-painted cut-paper collage of a cozy wooden cottage with a golden-thatch roof, a bamboo garden fence and rows of vegetables beside a winding river under a soft sunlit sky: tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, dark brown wrapped trousers, straw sandals, the large lacquered red bow and the quiver of white-feathered arrows on his back, his hands empty) stands happily on the left beside Chang'e (pale-white face, black cloud-looped chignon with one pale-jade crescent hairpin, ivory-cream and celadon wide-sleeved robe with celadon waist ribbons) on the right; her hands are empty and folded softly at her waist, and she holds nothing.",
     "9": "Full-bleed 16:9 hand-painted cut-paper collage of a sunny morning mountainside, a winding dirt trail climbing between tall green pines and mossy rocks toward layered blue-green hills under a soft cream sky with a round pale-gold sun: seen from behind and a little to the side, tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, dark brown wrapped trousers, straw sandals) strides away from us up the trail in the lower middle of the frame, mid-step; the large lacquered red bow is slung diagonally across his back, clearly visible from his shoulder to his hip beside the quiver of white-feathered arrows, and both his hands are empty.",
     "12": "Full-bleed 16:9 hand-painted cut-paper collage of the same moonlit stone-paved courtyard beneath dark pine boughs, seen from a little lower and further away: small in the lower left of the frame, tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, dark brown wrapped trousers, straw sandals, the red bow leaning against the end of the bench) and Chang'e (pale-white face, black cloud-looped chignon with one pale-jade crescent hairpin, ivory-cream and celadon wide-sleeved robe with celadon waist ribbons) sit side by side on the low wooden bench, full figures; a huge luminous pale-gold full moon rises above the layered indigo hills in the upper right, and Chang'e has turned her face up toward it, one hand lifted a little toward the moon, while Hou Yi looks at her.",
@@ -145,19 +208,21 @@
     "35": "Full-bleed 16:9 hand-painted cut-paper collage, a close moonlit indigo shot against the edge of the huge bright full moon: on the left, seen from a little below, tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash), his face straining upward full of longing, reaches up with both open, empty hands, his head and hands at the middle height of the picture, well clear of its lowest third; the quiver of white-feathered arrows and the red bow are slung on his back, so only their tops show above his shoulder and nothing crosses his chest; from the upper right Chang'e (pale-white face glistening with sorrow, black cloud-looped chignon with one pale-jade crescent hairpin, billowing ivory-cream and celadon sleeves and ribbons) stretches her slender fingers down toward his, separated by only a sliver of silver light.",
     "36": "Full-bleed 16:9 hand-painted cut-paper collage, a wide view of the moonlit yard of the thatched cottage (thatched eaves, open wooden shutters, a wicker fence), seen from a little above: tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, dark brown wrapped trousers, straw sandals, the red bow and the quiver of white-feathered arrows slung on his back) stands small in the lower left, head tilted back and both hands cupped around his mouth, calling up to a tiny Chang'e in ivory-cream and celadon robes drifting far up against a huge glowing full moon in the upper right.",
     "37": "Full-bleed 16:9 hand-painted cut-paper collage, a closer shot from the knees up in the empty moonlit yard of the thatched cottage, the thatched eaves at the left edge: tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, dark brown wrapped trousers, the quiver of white-feathered arrows on his back) stands alone in three-quarter view on the left half of the frame, sorrowful, the large lacquered red bow hanging loosely from one lowered hand with no arrow on the string, his face turned up to the distant full moon in the upper right.",
-    "41": "Full-bleed 16:9 hand-painted cut-paper collage, a slightly closer view on the frosty silver ground of the moon under the golden-blossomed osmanthus tree, the starry indigo sky behind: Chang'e (pale-white face, black cloud-looped chignon with one pale-jade crescent hairpin, ivory-cream and celadon wide-sleeved robe with celadon waist ribbons, both hands resting in her lap) sits on the ground beside the tree trunk on the right, the hem of her robe spread in front of her, looking down; on the left stands the pale-green jade mortar with its pestle resting in it, and between the mortar and Chang'e, with open silver ground in front of her, the plump snow-white Jade Rabbit (long upright pink-lined ears, ruby-dark eyes, a red ribbon at its neck) crouches on its hind legs with its back to the mortar, facing her, ready to hop.",
+    "40": "Full-bleed 16:9 hand-painted cut-paper collage on the frosty silver ground of the moon beneath the golden-blossomed osmanthus tree, seen at eye level: on the left a small snow-white Jade Rabbit no bigger than a real rabbit (upright pink-lined ears, ruby-dark eyes, red ribbon at its neck) kneels upright by a small jade mortar of golden blossoms, the pale-green jade pestle raised in both front paws; on the right Chang'e (pale-white face, jade crescent hairpin, ivory-celadon wide-sleeved robe) kneels by the trunk watching it; the rabbit's ears reach only to her waist, all clear of the picture's lowest third.",
+    "41": "Full-bleed 16:9 hand-painted cut-paper collage, a closer view on the frosty silver ground of the moon under the golden-blossomed osmanthus tree: Chang'e (pale-white face, jade crescent hairpin, ivory-celadon wide-sleeved robe) sits on the ground by the trunk on the right, looking down; on the left stands the small jade mortar with its pestle resting in it, and between them on open silver ground the small snow-white Jade Rabbit (upright pink-lined ears, ruby-dark eyes, red ribbon at its neck) crouches facing her, ready to hop, its ears reaching only to her waist.",
     "43": "Full-bleed 16:9 hand-painted cut-paper collage at night: on the curved frosty-silver rim of the moon in the left half of the frame, Chang'e (pale-white face with tears on her cheeks and a sorrowful, regretful look, black cloud-looped chignon with one pale-jade crescent hairpin, ivory-cream and celadon wide-sleeved robe with celadon waist ribbons) kneels holding the snow-white Jade Rabbit in her arms and leans forward, looking down to the right; in the right half of the picture, at its middle height and well clear of its lowest third, the drifting clouds part over the moonlit yard of the thatched cottage far below, where Hou Yi (topknot, ochre-brown short-sleeved tunic, wide crimson sash) stands clearly visible, large enough to see his face turned up to her and one arm raised toward her.",
     "44": "Full-bleed 16:9 hand-painted cut-paper collage in the moonlit stone-paved courtyard by the low dry-stone wall beneath dark pine boughs, a huge bright round ivory-gold full moon above the indigo hills: tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, dark brown wrapped trousers, straw sandals, the quiver of white-feathered arrows on his back, the red bow leaning against the end of the bench) sits alone at the left end of the low wooden bench gazing up at the moon, and the place beside him on the bench is empty.",
-    "45": "Full-bleed 16:9 hand-painted cut-paper collage in the moonlit stone-paved courtyard by the low dry-stone wall: tall young Hou Yi (clean-shaven, topknot bound with a narrow brown band, ochre-brown short-sleeved tunic, wide crimson sash, the red bow leaning against the bench) sits on the low wooden bench beside a small table set with a dish of peaches, pears and melon, and four villagers who each look clearly different (a stooped grandmother with a silver bun, a bald grandfather with a long white beard, a young mother in a blue jacket, and a small boy with a tuft of hair) stand beside the bench, each holding a plate of round cakes.",
+    "45": "Full-bleed 16:9 hand-painted cut-paper collage in the moonlit stone-paved courtyard, seen from the front: young Houyi (clean-shaven, topknot bound with a narrow brown band, ochre-brown tunic, wide crimson sash) sits in the middle of a long low wooden bench, the red bow leaning against its end, a small high table of peaches, pears and melon at his side; a grandmother with a silver bun and a young mother in a blue jacket sit beside him, each holding up a plate of round cakes, a small boy on a stool; Houyi is an ordinary man of normal human height: seated, his head is level with the two women's heads.",
     "46": "Full-bleed 16:9 hand-painted cut-paper collage of a moonlit ancient village courtyard under blooming osmanthus boughs, red paper lanterns glowing along the tiled eaves and a giant bright full moon above: around a low wooden table set with one plate of round golden mooncakes and teacups sits one family in ancient village dress (cross-collar hemp and cotton tunics and long skirts in earth tones, straw sandals), each clearly different: a plump grandmother with a silver bun, a thin grandfather with a grey goatee, a stocky round-faced middle-aged father with a short black beard, a dark blue cloth head-wrap and a plain grey jacket, a mother with a long braid, a little girl with two buns and a small boy with a tuft of hair.",
     "48": "Full-bleed 16:9 hand-painted cut-paper collage of a grassy hillside at night above a village glowing with warm amber lanterns, a colossal luminous golden-ivory full moon in the upper middle: in the foreground, seen from behind, one family stands in a row hand in hand looking up at the moon, each clearly different (a grandmother with a silver bun, a grandfather in a dark jacket, a tall father, a mother with a long braid, and a small girl with two buns in the middle holding both parents' hands), their joined hands clearly visible; smaller families further down the hill also hold hands."
   },
-  "budget_usd": 75.6,
+  "budget_usd": 79.9,
   "minutes": 90,
   "export": true,
   "review": true,
   "parallel": 4,
   "peak_limit": -3,
   "seam_pause": true,
-  "music_loop": "seamless"
+  "music_loop": "seamless",
+  "loudness": -14
 }

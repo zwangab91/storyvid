@@ -542,6 +542,54 @@ def test_a_manifest_can_set_the_films_music_loop(tmp_path, gem, monkeypatch):
     assert asked == [{}, {"music_loop": "off"}, {"music_loop": "seamless"}]
 
 
+def test_a_manifest_can_set_a_beats_music_mood(tmp_path, gem):
+    """"mood": {"2": "somber-tense"} sets the beat's music mood as Paperwing's storyboard stage does; free: no
+    paid call; a bad mood or a beat the film does not have is refused."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    calls = len(gem.calls)
+    before = {s["index"]: s.get("musicMood") for s in project(out)["scenes"]}
+    want = "somber-tense" if before[2] != "somber-tense" else "joyful-finale"
+    M.run(manifest(tmp_path, "mood", film=True, mood={"2": want}), out, log=quiet)
+    after = {s["index"]: s.get("musicMood") for s in project(out)["scenes"]}
+    assert after[2] == want and {k: v for k, v in after.items() if k != 2} == {k: v for k, v in before.items() if k != 2}
+    assert len(gem.calls) == calls  # nothing made again
+    for bad in ({"2": "happy"}, {"x": "heroic-warm"}, {}, ["heroic-warm"]):
+        with pytest.raises(M.ManifestError, match="mood"):
+            M.load(manifest(tmp_path, "pw_bad", film=True, mood=bad))
+    with pytest.raises(M.ManifestError, match="mood"):
+        M.load(manifest(tmp_path, "pw_bad2", pilot="pilot-kuafu", mood={"2": "heroic-warm"}))
+    with pytest.raises(M.ManifestError, match="99"):
+        M.run(manifest(tmp_path, "mood99", film=True, mood={"99": "heroic-warm"}), out, log=quiet)
+
+
+def test_a_manifest_can_set_the_films_loudness(tmp_path, gem, monkeypatch):
+    """"loudness": -14 is saved with the film ("loudnessTarget") as "music_loop" is; absent, the film keeps what it
+    has; false takes it off. `export --loudness` overrides it for one render."""
+    from paperwing import __main__ as cli
+    asked = []
+    monkeypatch.setattr(cinema, "export_story_film", lambda d, webm, mp4, log, **kw: asked.append(kw))
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    assert "loudnessTarget" not in project(out) and asked == [{}]  # absent: the mix as it comes
+    M.run(manifest(tmp_path, "on", film=True, loudness=-14), out, log=quiet)
+    assert project(out)["loudnessTarget"] == -14 and asked[-1] == {}  # the film carries it, not the export call
+    M.run(manifest(tmp_path, "kept", film=True, music_loop="seamless"), out, log=quiet)
+    assert project(out)["loudnessTarget"] == -14 and project(out)["musicLoop"] == "seamless"
+    M.run(manifest(tmp_path, "off", film=True, loudness=False), out, log=quiet)
+    assert "loudnessTarget" not in project(out)
+    M.run(manifest(tmp_path, "render", film=True, export_only=True, loudness=-16), out, log=quiet)
+    assert project(out)["loudnessTarget"] == -16
+    for bad in (True, "-14", -30, -5, [-14]):
+        with pytest.raises(M.ManifestError, match="loudness"):
+            M.load(manifest(tmp_path, "pw_bad", pilot="pilot-kuafu", loudness=bad))
+    del asked[:]
+    cli.main(["export", out])
+    cli.main(["export", out, "--loudness", "off"])
+    cli.main(["export", out, "--loudness", "-14"])
+    assert asked == [{}, {"loudness": "off"}, {"loudness": -14.0}]
+
+
 # --------------------------------------------------------------------------- caps
 
 def test_a_paid_run_needs_a_budget_and_a_time_limit(tmp_path, gem):

@@ -245,7 +245,11 @@ the clip model keeps failing (`pw_kuafu_long_fix.json`: walking beats drawn as a
 nobody holds). Its `"visual"` (`{"40": "Five children…"}`) sets beats' visual prompts, the description each keyframe is
 drawn from, as an owner edits one and presses that keyframe's Generate (`set_visual`): a beat whose visual prompt
 changed loses its keyframe and the clip that opens on it, and Auto Produce draws and animates it again, once (for a
-group Paperwing's keyframes draw as copies of one character sheet: Kuafu's elders and children). Its `"recast"`
+group Paperwing's keyframes draw as copies of one character sheet: Kuafu's elders and children). Its `"mood"`
+(`{"38": "heroic-warm"}`, one of `heroic-warm`, `somber-tense`, `joyful-finale`) sets beats' music mood, which of
+the film's Lyria cues plays under them, as an owner picks it in the storyboard stage (`set_moods`): free when the film
+already has that cue, and the next render plays it (Jack's beat 38: its somber-tense cue faded to about -62 dB under
+the line, so the music seemed to stop; heroic-warm carries on from beat 37's). Its `"recast"`
 (`{"golden-harp": "An ornate standing harp…"}`) gives a character a new description and draws only that sheet again
 (a deviation: "Deliberate deviations" below).
 
@@ -430,6 +434,21 @@ the requests and an upstream change ports line by line.
   the same timings, so the review's beat times match the render. The site's Screening Room plays the project in the
   browser with Paperwing's own engine, so its live preview keeps Paperwing's timing; the rendered films (the Library's
   player, the downloads) have the pauses.
+- `"loudness"` (a manifest's, LUFS from -24 to -10, saved with the film as its `"loudnessTarget"`; `false` takes it
+  off; or `export --loudness LUFS|off` for one render; off by default): the rendered film's soundtrack brought to a
+  loudness. Paperwing exports the mix at whatever level its gains give: about -13 LUFS for a Chinese film and -17.4
+  for an English one (Dec 2026's 14 films). YouTube turns a film louder than about -14 down but never a quiet one up,
+  so the English films played 3-4 dB quieter than the Chinese ones and than the platform. With `"loudness": -14` the
+  export measures the mix's integrated loudness (`cinema.measure_loudness`: ffmpeg's EBU R128 meter, as the review
+  measures it), scales it by the difference (`Film.match_loudness`), then limits its peaks as `"peak_limit"` does
+  (the manifest's ceiling, or -2 dBFS when it has none, lowered until the encoded film is under -1 dBTP), and logs the
+  loudness it ended at. Only the level changes: the balance of voice and music, the timing and every file stay as
+  they are, so it is free. The site's Screening Room preview plays Paperwing's own mix.
+- Caption lines (always on): Paperwing's `wrapCanvasText` breaks a caption without spaces (Chinese) between any two
+  characters, so a line could start with a closing mark (愚公 v22: a caption line "、王屋？”" in beat 6, a lone "。" on
+  the second line of beat 31). `cinema.keep_punctuation_attached`, after the same width-based wrap, keeps a closing
+  mark at the end of the line before and moves an opening mark down with the word it opens, as Chinese typesetting
+  does; the line may run one mark wider than the wrap's width. English captions break at spaces and are not touched.
 - `"music_loop": "seamless"` (a manifest's, saved with the film as its `"musicLoop"`; `false` takes it off; or
   `export --music-loop seamless|off` for one render; off by default): mood cues that loop without a seam. Paperwing
   plays each cue as a looping buffer on the film's clock (`cinemaEngine.ts`: an `AudioBufferSourceNode` with
