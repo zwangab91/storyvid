@@ -966,7 +966,10 @@ them.
     and spend, Open read-only and **Promote** (`POST /api/projects/exp~<id>/promote`). An experiment is one row
     (its newest version); "Show its N versions" unfolds each of its versions as a row of its own down the
     experiment's line, newest first (`history`; its note, verdict, check, clips, spend and Open read-only of that
-    version), and an experiment started from one of them then branches off that row. Once the film already
+    version), and an experiment started from one of them then branches off that row. A verdict shows on the version
+    it was given on: the store keeps it on the experiment's later versions, so their rows say "not judged yet"
+    (`verdictOn`, `PaperwingUI.verdict_on`) and the experiment's badge names that version ("Passed · Claude · on
+    v22") once a newer run came after it. Once the film already
     has what the experiment holds (`promoted`: a version it was promoted as, with only verdicts or notes recorded on
     the experiment since; `Store.already_promoted`), the row says Promoted instead, and `Store.promote` refuses a
     second copy (409, also from `store promote`): going back to it is that version's Continue

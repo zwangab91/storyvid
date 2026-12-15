@@ -371,3 +371,14 @@ def test_links_anywhere_in_the_project_go_back_to_references_and_a_stray_signed_
     code, body = js("POST", "/api/ui/save", {"key": KEY, "base": 3, "draftGen": film["storyvidStorage"]["draftGen"],
                                              "project": film})
     assert code == 400, body
+
+
+def test_a_verdict_shows_on_the_version_it_was_given_on():
+    from paperwing.webapp.paperwing_ui import PaperwingUI
+    h = [{"version": 1, "what": "run"},
+         {"version": 2, "what": "verdict: pass; note", "verdict": "pass", "verdictBy": "Claude"},
+         {"version": 3, "what": "3 clips", "verdict": "pass", "verdictBy": "Claude"},  # a later run carries it
+         {"version": 4, "what": "verdict: pass", "verdict": "pass", "verdictBy": "Claude"},  # marked again
+         {"version": 5, "what": "2 clips", "verdict": "pass", "verdictBy": "Claude"},
+         {"version": 6, "what": "verdict: fail", "verdict": "fail", "verdictBy": "owner"}]
+    assert PaperwingUI.verdict_on(h) == [None, 2, 2, 4, 4, 6]

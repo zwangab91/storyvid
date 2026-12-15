@@ -330,6 +330,22 @@ class PaperwingUI:
         with ThreadPoolExecutor(max_workers=8) as ex:
             list(ex.map(one, todo))
 
+    @staticmethod
+    def verdict_on(h: list[dict]) -> list:
+        """For each version of an experiment (oldest first), the version its verdict was given on (None: no verdict).
+        A verdict stays on an experiment's later versions (store.py carries it, so the experiment keeps its verdict);
+        it was given where it changed, or where a mark recorded it ("verdict: ..." in what the version did)."""
+        out, on, prev = [], None, {}
+        for x in h:
+            if not x.get("verdict"):
+                on = None
+            elif (on is None or x.get("verdict") != prev.get("verdict") or x.get("verdictBy") != prev.get("verdictBy")
+                  or (x.get("what") or "").startswith("verdict:")):
+                on = x.get("version")
+            out.append(on)
+            prev = x
+        return out
+
     def versions(self, key: str) -> dict:
         """The story's versions, newest first, and its experiments as branches: each with the version it started
         from (`from`; an experiment may start from another experiment of this film), the film versions it was
@@ -387,15 +403,23 @@ class PaperwingUI:
                 h = hists[name]
                 if h:
                     last, par = h[-1], parents[name] or {}
+                    on = self.verdict_on(h)
+                    rows = [{k: x.get(k) for k in self.EXP_ROW if x.get(k) is not None} for x in h]
+                    for x, given in zip(rows, on):
+                        if x.get("verdict") and given != x["version"]:  # carried over from where it was given
+                            x.pop("verdict"), x.pop("verdictBy", None)
+                            x["verdictOn"] = given
                     exps.append({"key": key_of("experiments", name), "film": name, "versions": len(h),
                                  "from": {k: par.get(k) for k in ("area", "film", "version")},
                                  "promotedAs": promoted.get(name, []), "promoted": dones.get(name), **{
                                      k: last.get(k) for k in ("version", "saved", "by", "what", "usd", "beats",
                                                               "clips", "verdict", "verdictBy", "note", "check",
                                                               "scores", "judge")},
+                                 # the version its verdict was given on, when newer versions came after it
+                                 **({"verdictOn": on[-1]} if last.get("verdict") and on[-1] != last.get("version")
+                                    else {}),
                                  # every version of it, newest first: the page draws each as a row on its line
-                                 "history": [{k: x.get(k) for k in self.EXP_ROW if x.get(k) is not None}
-                                             for x in reversed(h)]})
+                                 "history": rows[::-1]})
             exps.sort(key=lambda e: e.get("saved") or "", reverse=True)
         draft = None
         if f.area == "films":

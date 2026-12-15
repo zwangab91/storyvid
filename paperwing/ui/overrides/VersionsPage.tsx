@@ -72,6 +72,9 @@ interface VersionRow {
   link?: string;
   verdict?: string;
   verdictBy?: string; // who recorded the verdict: the owner's account, or "Claude, dispatched by ..."
+  // an experiment's verdict stays on its later versions: those carry no verdict of their own, only the version it was
+  // given on (and an experiment whose newest version is newer says which version its verdict judged)
+  verdictOn?: number;
   note?: string;
   check?: string; // the automatic review's summary (paperwing/review.py), when the version has one for its clips
   scores?: string; // its 1-5 score per evaluation dimension: "identity=4,correctness=2,..."
@@ -1040,6 +1043,14 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                               {verdictWho(r.verdictBy) && <span className="font-normal"> · {verdictWho(r.verdictBy)}</span>}
                             </span>
                           )}
+                          {!v && r.verdictOn ? (
+                            <span
+                              className="text-[11px] text-[#57534E]"
+                              title={`The experiment's verdict was given on version ${r.verdictOn}; this version has not been judged`}
+                            >
+                              not judged yet
+                            </span>
+                          ) : null}
                           <span className="text-xs text-[#57534E] tabular-nums">{when(r.saved)}</span>
                         </div>
                         {text && (
@@ -1109,10 +1120,17 @@ function Tree({ data, canEdit, busy, flash, goto, onOpen, onDiscard, onSave, onP
                           {v ? (
                             <span
                               className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${v.cls}`}
-                              title={e.verdictBy ? `Verdict recorded by ${e.verdictBy}` : undefined}
+                              title={
+                                e.verdictOn
+                                  ? `Given on version ${e.verdictOn}${e.verdictBy ? ` by ${e.verdictBy}` : ''}; the versions since have not been judged`
+                                  : e.verdictBy
+                                    ? `Verdict recorded by ${e.verdictBy}`
+                                    : undefined
+                              }
                             >
                               {v.text}
                               {verdictWho(e.verdictBy) && <span className="font-normal"> · {verdictWho(e.verdictBy)}</span>}
+                              {e.verdictOn ? <span className="font-normal"> · on v{e.verdictOn}</span> : null}
                             </span>
                           ) : (
                             <span className="text-[11px] text-[#57534E]">no verdict yet</span>
