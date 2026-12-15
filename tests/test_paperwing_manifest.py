@@ -804,6 +804,28 @@ def _tts_calls(gem):
     return [c for c in gem.calls if "tts" in c[0]]
 
 
+def test_a_new_caption_goes_with_a_chosen_voice_take_but_a_new_line_does_not(tmp_path, gem):
+    """A beat whose voice take was chosen can get a new caption (the narration as it was) in the same run, free;
+    a new narration with a take is refused (the line first, then its takes)."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    sc = project(out)["scenes"]
+    k = next(i for i in range(1, len(sc) - 1) if sc[i].get("oneTakeTrackId")
+             and sc[i + 1].get("oneTakeTrackId") == sc[i]["oneTakeTrackId"]) + 1
+    M.run(manifest(tmp_path, "pw_takes", film=True, voice_takes={str(k): 2}), out, log=quiet)
+    M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 2}), out, log=quiet)
+    before = project(out)
+    calls = len(gem.calls)
+    line = [sc[k - 1]["narrationText"], "A better caption."]
+    M.run(manifest(tmp_path, "pw_cap", film=True, use_voice_take={str(k): 2}, lines={str(k): line}), out, log=quiet)
+    after = project(out)
+    assert len(gem.calls) == calls and after["scenes"][k - 1]["translationText"] == "A better caption."
+    assert after["masterNarrationTracks"] == before["masterNarrationTracks"]
+    with pytest.raises(M.ManifestError, match="not both in one run"):
+        M.run(manifest(tmp_path, "pw_cap", film=True, use_voice_take={str(k): 2},
+                       lines={str(k): ["A new line.", "A new line."]}), out, dry_run=True, log=quiet)
+
+
 def test_voice_takes_record_one_line_again_and_put_the_chosen_take_into_its_chapter(tmp_path, gem):
     """"voice_takes" records a beat's line alone (Paperwing's Generate Voice request) and keeps every take; the film
     keeps its line until "use_voice_take" puts one in (free), into the beat's place in its One-Take chapter: the

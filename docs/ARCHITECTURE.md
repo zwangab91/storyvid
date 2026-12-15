@@ -491,7 +491,8 @@ the requests and an upstream change ports line by line.
   narration, as Paperwing's button leaves it. The run checks first that no other beat's line is out of date, and a
   listed beat whose line the manifest's new guide changed gets its first new take that fits until one is chosen. On
   Kuafu's film, putting a beat's own slice back changed nothing but the 10 ms fades (largest sample difference
-  94/32768).
+  94/32768). A beat cannot get a new narration (`"lines"`) and takes in one run (the line first, then its takes);
+  a new caption alone, with the narration as it was, can go with them.
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages: the pictures first (`storyboard voices sheets keyframes music`), say, and the clips (`videos`) once they

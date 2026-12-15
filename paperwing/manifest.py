@@ -1096,8 +1096,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         for s in retake_scenes(project, retake, mode, stages):  # in memory here: the estimate counts the retakes
             _patch(s, RETAKE_DROPS)
     # in memory here, after the retakes as in the run: the estimate counts what the storyboard edits make again
-    if "_lines" in m:
-        set_lines(project, m["_lines"], mode)
+    new_lines = set_lines(project, m["_lines"], mode) if "_lines" in m else []  # scenes whose narration changed
     if "_motion" in m:
         set_motion(project, m["_motion"], mode)
     if "_mood" in m:
@@ -1121,7 +1120,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     recast_said = recast_lines(project, m["_recast"], recast, stages) if recast is not None else []
     vtakes, vpicks = m.get("_voice_takes") or {}, m.get("_use_voice_take") or {}
     if vtakes or vpicks:
-        both = sorted((set(vtakes) | set(vpicks)) & {int(b) for b in (m.get("_lines") or {})})
+        # a new caption alone (the narration as it was) leaves the recording, and so the takes, as they are
+        both = sorted((set(vtakes) | set(vpicks)) & {s["index"] for s in new_lines})
         if both:
             raise ManifestError(f"beat {', '.join(map(str, both))}: give a new line (\"lines\") or voice takes, not "
                                 "both in one run (the line first, then its takes)")
