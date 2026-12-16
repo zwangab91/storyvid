@@ -188,7 +188,8 @@ thing to vanish, fade or disappear: show it going (flying off and growing smalle
 Untested (round 2): plank doors pushed open swung out, vanished, and other doors faded in, already open inward (愚公
 42, twice), so ask for the inward swing Omni ends on anyway, "until each door stands wide open against the inside wall
 ... in plain view to the last frame"; a fan grew in an empty hand under a breeze ribbon although the motion said
-"nothing new appears" (后羿 35), so say which hands hold what and that "every other hand stays empty".
+"nothing new appears" (后羿 35), so say which hands hold what and that "every other hand stays empty" (verified,
+后羿 35 round 2: the empty hand at the brow stayed empty).
 
 **Extra things appear: a second sun, trees growing, flowers.** Negate them in the motion prompt: "there is only ever
 one sun" [20]; "no trees grow and no flowers bloom, and the far mountain ridge stays still" [35]. Omni also fills a
@@ -203,15 +204,28 @@ model miscounts a whole sky too (b37's keyframe drew eight suns for six): for th
 a closer view. Crows hatching out of struck suns: the next entry. Count them yourself in the frames: the judges
 miscount, and the film judge gave this film 4 on all eight with the count broken in three beats.
 
+**A repeated action comes out with the wrong count.** Asked for three shots, 后羿 34 shot four in two takes and faked
+one in another: its keyframe drew an arrow already nocked, Omni shot it in the first second, and three more
+draw-and-shoot cycles of about 2 s fit in the 8 s left. Each reload right after that first shot broke too (an arrow
+popping in, a dry release, an arrow flying back out of the sky onto the bow). Draw the pose before the first cycle
+(the string empty, the hand at the quiver) so that the counted cycles fill the clip, and end on the last one still
+happening ("the third arrow ... is still flying up out of the frame at the last frame"). Count the cycles yourself in
+the frames (round 3, untested).
+
 **A crow hatches out of a struck sun (金乌).** With the 金乌 sheet sent with the beat, an arrow striking a sun makes
 Omni hatch a big bird out of it, usually black and two-legged, that flies off or falls burning, feet up (后羿 37 in
 four takes, 39). This file's old advice failed: "its small flat crow silhouette tumbling down among them, wings
 closed ... No crow ever opens its wings or flies" (37), and "no bird appears" (39, whose keyframe drew plain discs of
 fire). A beat that shows only the aftermath hatched nothing (verified, 后羿 32: "the tall white splash falls back into
 the sea ... the few golden feathers drift down and settle on the water ... nothing dives in and nothing rises").
-Untested (round 2): 39's suns "drop out of the sky as a ball of fire behind the far ridges ... each sun stays a plain
-disc of fire"; in 37, where the line itself drops one 金乌 into the sea, exactly one crow "drops straight down like a
-stone, wings folded and legs tucked ... never opens its wings, burns or smokes". Sending a strike beat without the 金乌
+Round 2: 39's suns "drop out of the sky as a ball of fire behind the far ridges ... each sun stays a plain disc of
+fire" hatched no bird (verified), but "the lowest sun", "the middle sun" and "the top sun" made Omni add a new lowest
+sun to shoot: four at the start, two at the end. Name counted things left to right, shoot first the one the drawn
+arrow aims at, and say the count first (round 3, untested). In 37, where the line itself drops one 金乌 into the sea,
+"drops straight down like a stone, wings folded and legs tucked ... no bigger than in its sun" hatched a crow the
+size of a sun at the strike, with the arrow frozen in the sky behind it: asking for the crow at all brings the
+sheet's bird. Round 3 sinks the whole struck sun "like a setting sun, a bright golden disc with its small flat crow
+silhouette inside" (untested). Sending a strike beat without the 金乌
 sheet would be surer: a code change and the owner's call. A crow that must stay in its sun: "keeps facing us the whole
 time ... and never turns sideways; its three legs ... stay planted on the sun's lower rim in plain view to the last
 frame" (verified, 后羿 9). Asked to drift with its sun, 后羿 8's crow turned side-on, lost a leg and flew out: the
@@ -224,8 +238,11 @@ heat shimmer, drifting dust and falling leaves move" (verified, 后羿 16); "Bot
 are and keep their shape: the land never turns into water" (verified, 大禹 46, whose camera had glided forward). Water
 too: "the men's side stays dry and no water ever appears in front of the bank" (verified, 大禹 13). A moving camera
 invites the change: rising behind the climbing 后羿, it cross-faded the stone stairway into another summit in four
-frames (后羿 27). Untested (round 2): "One continuous shot, no cut or dissolve: the camera rises slowly behind him,
-keeping him the same size, and the steps and rocks slide smoothly down the frame without changing shape"; for a
+frames (后羿 27). "One continuous shot, no cut or dissolve: the camera rises slowly behind him, keeping him the same
+size, and the steps and rocks slide smoothly down the frame without changing shape" kept the land (verified, 后羿 27
+round 2), but the camera still pushed in, and where the motion had him arrive and stand for his last 3 s, Omni
+redrew him at that moment without the bow on his back. Both takes broke at the arrival: keep the action going to the
+last frame ("he is still climbing at the last frame") and name the prop on his back (round 3, untested); for a
 branch that faded into an empty corner of sky (愚公 14), "The sky above them stays clear and empty: no tree, branch or
 leaves grow into the picture" (verified, 愚公 14 round 2).
 
@@ -287,7 +304,8 @@ If it repeats, the keyframe's pose is too far from the action: redraw it.
 
 **The keyframe's fault plays on, whatever the motion says.** Omni animates what frame 0 shows: stones drawn mid-fall
 kept falling to the last frame though the motion said nothing more falls (愚公 19, two takes); a pale clearing drawn
-behind a sun opened into a hollow in the tree as the sun climbed (后羿 6, two takes); a feather drawn lying on the
+behind a sun opened into a hollow in the tree as the sun climbed (后羿 6, two takes; redrawn with a full crown of
+leaves, it passed in round 2); a feather drawn lying on the
 water floated for 4 s under "even a feather could not float" (嫦娥 17); a face drawn beaming beamed at the saddest line
 (Thumbelina 41). The same fault in two takes: look at the keyframe first, and redraw it to hold only what may be there
 at frame 0 (empty baskets, a full crown of leaves, the feather half under). Verified on 愚公 19: empty baskets held
@@ -412,7 +430,8 @@ ever four diggers and only one Yu".
 **Two people standing close fuse at the arms or tools.** The brothers' inner arms clasped and became one arm with a
 single hand (愚公 37, two takes); two farmers' hoes fenced and crossed whenever one was lifted (后羿 10, two takes).
 No arm action at all, from the same keyframe, with the clouds kept behind their heads: "their arms hang at their
-own sides the whole time and never move toward each other" (verified, 愚公 37 round 2). Untested: tools kept low, "no hoe rises above the knee or comes near anyone"; failing that, redraw them well apart.
+own sides the whole time and never move toward each other" (verified, 愚公 37 round 2). Tools kept low, "no hoe rises above the knee or comes near anyone", stopped the fencing (verified, 后羿 10 round 2; two
+blades still touched at the shins for a moment, a minor); failing that, redraw them well apart.
 Verified neighbour: a grandson cheered "only with his free hand", his pole "steadied by one hand", and his arm no
 longer passed through the pole (愚公 5).
 
