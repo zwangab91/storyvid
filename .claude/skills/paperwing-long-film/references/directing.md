@@ -168,6 +168,10 @@ as frame 0. Draw the pose *before* the action, then direct the action:
   grabbed a second fork instead of 禹's hand). Redraw it planted upright on the far side, the meeting hand empty
   (verified, 大禹 36 round 2: one spade, the boy takes the empty hand and holds it), but name the place the next beat
   shows, or the redraw changes it ("A fix that breaks a neighbour", below).
+- A hand-hold for the whole clip: "takes Yu's empty hand ... and keeps hold of it to the end" let go twice, once under
+  the very line that names the hold, and ended apart, so the next beat's "let go" was spent (大禹 36 round 3). Name the
+  hands and the grip to the last frame: "from then to the last frame his two hands stay closed around Yu's hand and
+  never open or let go" (untested, round 4).
 - Both arms raised get a tool each. "The four cheer, holding up their tools" gave the young man a second shovel in
   his raised free hand, then fused the two into one double-bladed tool (大禹 40 round 2, a blocker the take before
   did not have). Name each person's one tool and that nobody picks up a second one; don't ask for raised tools.
@@ -317,6 +321,10 @@ an action done facing away and lock the whole body: "Both keep facing the moon w
 their heads, shoulders and bodies never turn toward us, neither of them turns around, and we never see Chang'e's
 face, only the back of her head and her long black hair" (verified, 嫦娥 13, with his arm round her shoulders as the
 action; also 后羿 17, "Everyone keeps their back to us the whole time and nobody turns around or looks back").
+A walk away that opens on standing turns too: 大禹 32's "Yu walks away from us down the moonlit lane" stood him
+still for 2 s first, then turned him to the camera as a different man (bald crown, another face) before he walked.
+Start the walk at frame 0 and lock the back view the same way: "From the very first frame Yu walks away from us ...
+He keeps his back to us the whole time ... we never see his face" (untested, round 4).
 
 **A body flips its facing in one frame** (front to back, or a mirror flip). It comes with a turn, a lift or a flight
 the motion asked for. Remove the turn and say which way the body faces: "his body facing us the whole time ... He
@@ -485,8 +493,10 @@ the pail jumped hands; 23 and 24 shared a camera, so the table vanished between 
 
 **Dug earth goes into the water.** Three takes of 大禹 20 ("lifts out clod after clod ... tipping each onto the dry
 bank") tipped clods into the pool he was draining, or let one vanish as it landed, or floated one across his legs.
-Untested: no lifted earth at all, "he drags the prongs through the soft mud ... so a narrow groove opens ... nothing
-is lifted, thrown or dropped, and nothing goes into the water".
+No lifted earth at all fixed it: "Yu drags the spade's two prongs through the soft mud at the water's edge, pulling them
+back toward his feet stroke after stroke, so a narrow groove opens ... nothing is lifted, thrown or dropped, and nothing
+goes into the water ... Both hands stay on the handle and he never lets go of the one spade" (verified, 大禹 20 round 3:
+no clods, one spade, and the end pose given for the next beat's opening carried the cut).
 
 **A character two films share has two designs.** 帝俊 differed between 后羿射日 and 嫦娥奔月, and 天帝 between 愚公移山
 and 牛郎织女. Give the second film's recast the first film's exact description (or `locked_cast` with `sheet_from`
