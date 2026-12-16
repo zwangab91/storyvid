@@ -122,6 +122,7 @@
   "seam_pause": true,
   "music_loop": "seamless",
   "loudness": -14,
+  "title_order": "narration",
   "recast": {
     "golden-harp": "An ornate standing harp of burnished saffron-gold paper with taut ivory strings; its curved pillar ends in a simple carved scroll and a small golden bird's head; no human face, figure or crown anywhere on it."
   },

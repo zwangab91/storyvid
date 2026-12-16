@@ -169,5 +169,6 @@
   "peak_limit": -2,
   "seam_pause": true,
   "music_loop": "seamless",
-  "loudness": -14
+  "loudness": -14,
+  "title_order": "narration"
 }

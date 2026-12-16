@@ -180,6 +180,7 @@
   "seam_pause": true,
   "music_loop": "seamless",
   "loudness": -14,
+  "title_order": "narration",
   "mood": {
     "24": "somber-tense",
     "26": "somber-tense"

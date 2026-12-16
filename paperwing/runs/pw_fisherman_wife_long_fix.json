@@ -15,6 +15,7 @@
   "seam_pause": true,
   "music_loop": "seamless",
   "loudness": -14,
+  "title_order": "narration",
   "lines": {
     "1": [
       "Once upon a time a fisherman and his wife lived in a hovel by the sea.",

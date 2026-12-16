@@ -12,6 +12,7 @@
   "seam_pause": true,
   "music_loop": "seamless",
   "loudness": -14,
+  "title_order": "narration",
   "recast": {
     "death": "A tall, gentle, solemn figure in a long, soft hooded cloak of smoky-grey and dove-grey tissue paper, the deep hood shadowing a calm, pale grey human face with softly lowered eyes and a quiet mouth, and slender pale hands (not a skeleton: no skull, no bones, no hollow eye sockets, no scythe), wearing over his hood the Emperor's own golden crown, a Chinese emperor's gold winged crown: a rounded cap of fine gold filigree with two small gold dragons on top and two upright rounded gold wings at the back (no points, no spikes, not a European crown), and holding the Emperor's golden sword, a straight Chinese jian with a gold hilt and a red silk tassel, and his red silk imperial banner embroidered with a golden dragon.",
     "music-master": "A scholarly ethnic Chinese court musician with bright, attentive dark eyes and no spectacles or glasses, a neat thin dark mustache, a small black silk skullcap, and deep plum-and-gold brocade robes, carrying a rolled paper scroll.",
