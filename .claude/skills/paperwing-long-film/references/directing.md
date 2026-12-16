@@ -117,10 +117,11 @@ and grow larger step by step ... they are still walking toward us at the last fr
 quarters of the frame's height, 40 at nine tenths: marching on the spot) or already out in the open mid-stride (后羿
 36: two seconds of walk, then 4.6 s stepping in place). "Hurry away ... lifting their silk hems" hurried in place for
 2.4 s, drifting toward us, before they receded (Nightingale 34). Overlaying the first and last frames shows a treadmill
-at once. Untested (round 2): "from the very first frame ... walk briskly away ... at a steady pace" (Nightingale 34);
-giants drawn small from high behind, with the camera rising and pulling back (愚公 40); and where the line does not
-need the journey, its action on the spot: "His bare feet stay planted flat on the same spot the whole time: he
-takes no step" (愚公 38).
+at once. Where the line does not need the journey, give it its action on the spot: "His bare feet stay planted flat
+on the same spot the whole time: he takes no step" (verified, 愚公 38 round 2, heaving at the mountain). Untested
+(round 2): "from the very first frame ... walk briskly away ... at a steady pace" (Nightingale 34). Giants drawn
+small from high behind, with the camera rising and pulling back, still walked in place, drawn big again and pushed
+in (愚公 40 round 2); round 3 redraws them smaller still.
 
 **Travelling: they walk backwards, or crab sideways.** Two ways a travel beat reads as people walking the wrong way,
 both missed by the film and clip judges (愚公 v7, beats 17, 16, 9 and 21; the owner caught it):
@@ -226,7 +227,7 @@ invites the change: rising behind the climbing 后羿, it cross-faded the stone 
 frames (后羿 27). Untested (round 2): "One continuous shot, no cut or dissolve: the camera rises slowly behind him,
 keeping him the same size, and the steps and rocks slide smoothly down the frame without changing shape"; for a
 branch that faded into an empty corner of sky (愚公 14), "The sky above them stays clear and empty: no tree, branch or
-leaves grow into the picture".
+leaves grow into the picture" (verified, 愚公 14 round 2).
 
 **Two moons in the dissolve.** Each clip keeps playing under the next one's 0.9 s dissolve, so two beats that
 both show a moon, a sun or a figure in nearly the same place stack them for a moment: the Nightingale v12's film judge
@@ -289,7 +290,8 @@ kept falling to the last frame though the motion said nothing more falls (愚公
 behind a sun opened into a hollow in the tree as the sun climbed (后羿 6, two takes); a feather drawn lying on the
 water floated for 4 s under "even a feather could not float" (嫦娥 17); a face drawn beaming beamed at the saddest line
 (Thumbelina 41). The same fault in two takes: look at the keyframe first, and redraw it to hold only what may be there
-at frame 0 (empty baskets, a full crown of leaves, the feather half under). Untested (round 2).
+at frame 0 (empty baskets, a full crown of leaves, the feather half under). Verified on 愚公 19: empty baskets held
+out over the drop, a clean ledge and the splash drawn out at sea, and nothing fell in round 2.
 
 **The face plays the wrong feeling, or plays to the camera.** Thumbelina beamed and cheered at "where the sun never
 shines. 'Goodbye, bright sun!'" (41); villagers smiled at the camera instead of looking up at the hero (后羿 36); the
@@ -340,8 +342,8 @@ beside the small one the keyframe drew, then a second copy fading in (嫦娥 47)
 ("on his head or slung across his back": a second straw hat on 禹's head while his own hung behind, 大禹 32); the
 sheet's pose snapped into on a line (the Lord Chamberlain, peeking round a door, squared up to us with folded arms on
 "Good morning!", Nightingale 49, two takes); the sheet's design beating the text (the crown redrawn as the emperor's
-own cap, Nightingale 45). Twice in a row is the request, not chance. Untested (round 2): one action for the long beat
-(愚公 35); draw the pose Omni goes to anyway and give that character nothing to do (49); frame the object out (45);
+own cap, Nightingale 45). Twice in a row is the request, not chance. One action for the long beat, from the same keyframe, held the
+picture (verified, 愚公 35 round 2). Untested (round 2): draw the pose Omni goes to anyway and give that character nothing to do (49); frame the object out (45);
 "His head stays bare and his one straw hat hangs on his back the whole time" (32). "One continuous shot, no cut" did
 remove 后羿 39's cut inside the clip (verified for the cut; the beat failed on other counts).
 
@@ -372,7 +374,9 @@ every redraw, so a line naming something the sheet lacks, or lacks something the
 visual (Thumbelina v17, beat 43: the sash). Change the line (it re-records the narration) or accept the 3. A feature
 can be hidden instead: the boy's locked sheet has a gap-toothed grin, and a redraw for "the boy's new front tooth had
 grown in" drew the gap large and centred (愚公 22). "Keeps the same small smile with his lips closed" kept it out of 46
-(verified; 27, lips pressed shut, too); round 2 gives 22 "with his lips closed, no teeth showing" (untested).
+(verified; 27, lips pressed shut, too); round 2 gave 22 "with his lips closed, no teeth showing": the lips still parted, but the boy was drawn small (about
+a third of the frame) and his upper teeth showed one full, even row with no gap, which passed. A close-up would bring
+the sheet's gap back.
 
 **A hero recoloured from frame 0 in a small, far shot.** Omni can repaint a figure in another colour when it is
 small (Monkey King 47 since v17: the ash-grey King on the raft painted brown, with a brown pole); no judge flagged it
@@ -407,8 +411,8 @@ ever four diggers and only one Yu".
 
 **Two people standing close fuse at the arms or tools.** The brothers' inner arms clasped and became one arm with a
 single hand (愚公 37, two takes); two farmers' hoes fenced and crossed whenever one was lifted (后羿 10, two takes).
-Untested (round 2): no arm action at all, "their arms hang at their own sides the whole time and never move toward
-each other"; tools kept low, "no hoe rises above the knee or comes near anyone"; failing that, redraw them well apart.
+No arm action at all, from the same keyframe, with the clouds kept behind their heads: "their arms hang at their
+own sides the whole time and never move toward each other" (verified, 愚公 37 round 2). Untested: tools kept low, "no hoe rises above the knee or comes near anyone"; failing that, redraw them well apart.
 Verified neighbour: a grandson cheered "only with his free hand", his pole "steadied by one hand", and his arm no
 longer passed through the pole (愚公 5).
 
