@@ -380,6 +380,18 @@ jobs:
             echo '```'; cat started.txt; echo '```'
             echo "Follow it at the link above, or with \`python -m paperwing.cloudrun status|logs <execution>\`."
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Did it stop at once?
+        # a run the job refuses (a wrong film, a bad manifest) ends within seconds, and this workflow would still show
+        # success: wait up to two minutes and fail here, with its log, if it has already failed (2: still running)
+        shell: bash
+        run: |
+          exe=$(grep -o 'paperwing-run-[a-z0-9]*' started.txt | head -1)
+          set +e; python -m paperwing.cloudrun wait "$exe" --minutes 2; rc=$?; set -e
+          if [ "$rc" = 1 ]; then
+            python -m paperwing.cloudrun logs "$exe" --tail 30 | tee stopped.txt
+            { echo "### It stopped at once"; echo '```'; cat stopped.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::$exe stopped at once: its log is above"; exit 1
+          fi
 
   store:
     if: ${{ github.event_name == 'workflow_dispatch' && (inputs.task == 'promote' || inputs.task == 'mark' ||

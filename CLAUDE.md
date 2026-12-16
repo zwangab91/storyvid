@@ -128,7 +128,12 @@ gh workflow run cloud-run.yml --ref <branch> -f task=archive -f folder=docs/cali
 
 Right after a push, a dispatch can still start on the previous commit even when the branch already shows the new one:
 check the new run's `head_sha` and, if it is the old commit, cancel the run before its start step (nothing is spent)
-and dispatch again. Follow a run at the Cloud console link the workflow's start step prints, or with
+and dispatch again. An experiment starts from `films/<the manifest's file name>` unless `-f from=` says otherwise: a
+fix manifest (`pw_<name>_long_fix.json`) run as a new experiment needs `-f from=films/pw_<name>` (or
+`experiments/<id>`), or the job stops at once (English titles, Dec 16: seven runs ended in seconds, $0, while
+GitHub showed success; the start step now waits two minutes and fails with the log when that happens). Several runs
+dispatched while the job must be deployed first queue on the deploy, and GitHub cancels all but the newest waiting
+one: dispatch one, let its deploy finish, then the rest. Follow a run at the Cloud console link the workflow's start step prints, or with
 `python -m paperwing.cloudrun status|logs <execution>` where Google credentials exist; its version then shows on the
 site. Runs save to the private bucket named in `paperwing/store.json` (each paid file as it lands, a version at the
 end, then the Library card's preview): read them with `python -m paperwing.store --studio ...` above
