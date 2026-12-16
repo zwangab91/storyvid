@@ -10,8 +10,8 @@
  },
  "lines": {
   "6": [
-   "山风轻轻一吹，圆滚滚的石蛋，竟变成了一只灰灰的小猴子！",
-   "The mountain wind blew softly over it, and the round stone egg became a little grey monkey!"
+   "山风轻轻一吹，圆滚滚的石蛋，竟变成了一只金灿灿的小猴子！",
+   "The mountain wind blew softly over it, and the round stone egg became a little golden monkey!"
   ],
   "7": [
    "鼻子眼睛样样不缺，胳膊腿儿一个不少。他是石头里生的，就叫石猴。",
@@ -183,6 +183,9 @@
   "46": "Full-bleed 16:9 cut-paper collage on the sunny turquoise shore, seen from the beach behind a row of six monkeys of different sizes, all of them dark-furred (dark-chocolate, chestnut, umber, grey-brown, reddish-brown), none of them golden, yellow, cream or pale, waving with their backs to us: just off the shore floats the same raft of dark pine logs lashed with vines and loaded with peaches, and on it stands the compact golden Handsome Monkey King with sunken cheeks, pointed snout, wide forehead, protruding ears, bright golden eyes and tiny fangs, bow-legged, gripping the single long green bamboo pole planted in the shallow water; he is the only golden monkey in the whole picture.",
   "47": "Full-bleed 16:9 cut-paper collage from a high sea cliff at warm dusk, the white mountain waterfall pouring down the cliff into the golden-and-cobalt sea; on the cliff top a small crowd of mountain monkeys who each look clearly different, none of them golden (a white-whiskered grandfather, a slim grey-brown one, a lanky cream-faced youngster, a plump dark-chocolate one, a stocky chestnut one, a small reddish juvenile), some kneeling and bowing toward the sea, some standing and waving; far out on the glowing water, in the glittering path of the low sun, a tiny pine-log raft carries the tiny golden Handsome Monkey King with his bamboo pole.",
   "48": "Full-bleed 16:9 cut-paper collage at warm amber dusk, seen from behind on the very top of Flower-Fruit Mountain, high above a sea of soft white clouds: in the foreground the two tall split halves of the grey-ochre immortal stone, pierced with round holes, stand side by side on the mossy peak, with brown, chestnut and tan monkeys of different sizes, none of them golden, sitting quietly beside them with their backs to us; below the peak, layer after layer of green pine-clad ridges and drifting clouds fall far away to the distant shining sea, where a tiny pine-log raft with a tiny golden figure holding a bamboo pole sails along the glittering path of the low setting sun."
+ },
+ "voice_takes": {
+  "6": 3
  },
  "use_voice_take": {
   "4": 1,

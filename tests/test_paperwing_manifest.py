@@ -821,9 +821,47 @@ def test_a_new_caption_goes_with_a_chosen_voice_take_but_a_new_line_does_not(tmp
     after = project(out)
     assert len(gem.calls) == calls and after["scenes"][k - 1]["translationText"] == "A better caption."
     assert after["masterNarrationTracks"] == before["masterNarrationTracks"]
-    with pytest.raises(M.ManifestError, match="not both in one run"):
+    with pytest.raises(M.ManifestError, match="cannot go with"):
         M.run(manifest(tmp_path, "pw_cap", film=True, use_voice_take={str(k): 2},
                        lines={str(k): ["A new line.", "A new line."]}), out, dry_run=True, log=quiet)
+
+
+def test_a_new_line_with_voice_takes_is_recorded_alone_into_its_chapter(tmp_path, gem):
+    """A new narration ("lines") with "voice_takes" for the same beat: the run sets the line first, records takes of
+    it (Paperwing's Generate Voice request, the new text), puts the first that fits into the beat's place in its
+    One-Take chapter, and makes only that beat's clip again; the other beats' lines are not recorded again. A take of
+    the earlier line cannot be chosen afterwards."""
+    from paperwing.studio import is_scene_voice_fresh
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    p0 = project(out)
+    sc = p0["scenes"]
+    k = next(i for i in range(1, len(sc) - 1) if sc[i].get("oneTakeTrackId")
+             and sc[i + 1].get("oneTakeTrackId") == sc[i]["oneTakeTrackId"]) + 1  # a beat inside a chapter
+    tid = sc[k - 1]["oneTakeTrackId"]
+    M.run(manifest(tmp_path, "pw_old", film=True, voice_takes={str(k): 1}), out, log=quiet)  # a take of the old line
+    new = ["The wind blew, and out came a little golden monkey.", "A little golden monkey."]
+    m = manifest(tmp_path, "pw_new", film=True, lines={str(k): new}, voice_takes={str(k): 2})
+    est = M.run(m, out, dry_run=True, log=quiet)
+    assert est["estimated_usd"] > round(2 * M.VOICE_TAKE_USD, 2)  # the takes and the beat's clip
+    n = len(_tts_calls(gem))
+    M.run(m, out, log=quiet)
+    tts = _tts_calls(gem)[n:]
+    assert len(tts) == 2 and all(new[0] in c[2]["contents"][0]["parts"][0]["text"] for c in tts)
+    p1 = project(out)
+    s1 = p1["scenes"][k - 1]
+    assert s1["narrationText"] == new[0] and s1["voiceTake"] == 2
+    assert [t.get("text") for t in s1["voiceTakes"]] == [sc[k - 1]["narrationText"], new[0], new[0]]
+    assert p1["masterNarrationTracks"][tid] != p0["masterNarrationTracks"][tid]
+    assert all(is_scene_voice_fresh(p1, s) for s in p1["scenes"] if s["narrationText"].strip())
+    assert all(a.get("oneTakeTrackId") == b.get("oneTakeTrackId") for a, b in zip(p1["scenes"], sc))
+    remade = [i + 1 for i, (a, b) in enumerate(zip(p1["scenes"], sc))
+              if a.get("videoRenderedNarrationText") != b.get("videoRenderedNarrationText")]
+    assert remade == [k] and s1["videoRenderedNarrationText"] == new[0]
+    with pytest.raises(M.ManifestError, match="earlier line"):
+        M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 1}), out, log=quiet)
+    M.run(manifest(tmp_path, "pw_use", film=True, use_voice_take={str(k): 3}), out, log=quiet)
+    assert project(out)["scenes"][k - 1]["voiceTake"] == 3
 
 
 def test_voice_takes_record_one_line_again_and_put_the_chosen_take_into_its_chapter(tmp_path, gem):
@@ -1011,5 +1049,7 @@ def test_voice_takes_are_checked(tmp_path, gem):
     with pytest.raises(M.ManifestError, match="no take 2"):
         M.run(manifest(tmp_path, "pw_b", film=True, use_voice_take={"1": 2}), out, log=quiet)
     line = project(out)["scenes"][0]["narrationText"] + "。"
-    with pytest.raises(M.ManifestError, match="not both"):
-        M.run(manifest(tmp_path, "pw_b", film=True, lines={"1": [line, "x"]}, voice_takes={"1": 1}), out, log=quiet)
+    M.run(manifest(tmp_path, "pw_b", film=True, voice_takes={"1": 1}), out, log=quiet)
+    with pytest.raises(M.ManifestError, match="cannot go with"):
+        M.run(manifest(tmp_path, "pw_b", film=True, lines={"1": [line, "x"]}, use_voice_take={"1": 1}), out,
+              log=quiet)

@@ -40,7 +40,9 @@ Cloud Run uses (paperwing/job.py).
                                                       # false takes it off (absent: as the film has it; Paperwing leads
                                                       # with the Chinese title)
       "voice_takes": {"32": 5},                       # optional, a "film" run: record beat 32's line again 5 times
-                                                      # (Paperwing's Generate Voice request each), keeping every take
+                                                      # (Paperwing's Generate Voice request each), keeping every take;
+                                                      # with a new line in "lines", takes of the new line, the first
+                                                      # that fits put in (only that line is recorded again)
       "use_voice_take": {"32": 3},                    # optional: put take 3 of beat 32 into the film, inside its
                                                       # One-Take chapter (voicetakes.py; free)
       "dub": ["en"],                                  # optional: after the main stages, record each listed audio
@@ -1127,11 +1129,14 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     recast_said = recast_lines(project, m["_recast"], recast, stages) if recast is not None else []
     vtakes, vpicks = m.get("_voice_takes") or {}, m.get("_use_voice_take") or {}
     if vtakes or vpicks:
-        # a new caption alone (the narration as it was) leaves the recording, and so the takes, as they are
-        both = sorted((set(vtakes) | set(vpicks)) & {s["index"] for s in new_lines})
+        # a new caption alone (the narration as it was) leaves the recording, and so the takes, as they are; a new
+        # narration with "voice_takes" records takes of the new line and puts the first that fits in, but a take
+        # chosen by number in the same run would be one of the old line's
+        both = sorted(set(vpicks) & {s["index"] for s in new_lines})
         if both:
-            raise ManifestError(f"beat {', '.join(map(str, both))}: give a new line (\"lines\") or voice takes, not "
-                                "both in one run (the line first, then its takes)")
+            raise ManifestError(f"beat {', '.join(map(str, both))}: a new line (\"lines\") cannot go with "
+                                "\"use_voice_take\" in one run, whose takes read the old line: give the new line "
+                                "\"voice_takes\" (the first that fits goes in), then choose one in a later run")
         try:
             V.check(project, vtakes, vpicks, is_scene_voice_fresh)
         except V.VoiceTakeError as e:
@@ -1241,6 +1246,14 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         log(f"[paperwing] story text from {m['story']} ({len(m['_story'])} characters)")
         studio.p["sourceText"] = m["_story"]  # as pasted into Paperwing's Source Story Manuscript
         studio.save()
+    early = {b: m["_lines"][b] for b in vtakes if b in (m.get("_lines") or {})}
+    if early:  # a new line with voice takes: the line first, so that the takes read it
+        with studio.lock:
+            now = set_lines(studio.p, early, mode)
+            studio.save()
+        if now:
+            log(f"[paperwing] new line for beat {', '.join(str(s['index']) for s in now)}: recorded alone "
+                "(\"voice_takes\"), the first take that fits goes into its chapter; the clip is made again")
     if vtakes or vpicks:  # before Auto Produce, which would otherwise record every line again for a stale one
         try:
             V.apply(studio, vtakes, vpicks, is_scene_voice_fresh, log)

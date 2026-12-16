@@ -499,8 +499,12 @@ the requests and an upstream change ports line by line.
   narration, as Paperwing's button leaves it. The run checks first that no other beat's line is out of date, and a
   listed beat whose line the manifest's new guide changed gets its first new take that fits until one is chosen. On
   Kuafu's film, putting a beat's own slice back changed nothing but the 10 ms fades (largest sample difference
-  94/32768). A beat cannot get a new narration (`"lines"`) and takes in one run (the line first, then its takes);
-  a new caption alone, with the narration as it was, can go with them.
+  94/32768). A new narration (`"lines"`) can go with the same beat's `"voice_takes"`: the run sets the line before
+  the takes, so they read it, and the first that fits goes into the chapter (only that line is recorded; Paperwing's
+  rule makes the beat's clip again, as for any new line), where Auto Produce would record the whole narration again
+  (美猴王 beat 6, whose 灰灰的 became 金灿灿的 when the 石猴 was recast golden). It cannot go with `"use_voice_take"` in
+  the same run: each take keeps the text it read (`"text"`), and a take of an earlier line is refused. A new caption
+  alone, with the narration as it was, can go with either.
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages: the pictures first (`storyboard voices sheets keyframes music`), say, and the clips (`videos`) once they

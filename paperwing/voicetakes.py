@@ -21,8 +21,10 @@ or in another order gives the same film. A beat without a slice (a pickup
 already) just takes the new take as its narration, as Paperwing's button does. The clips stay.
 
 A beat listed in "voice_takes" with no "use_voice_take" whose recorded line is out of date (the manifest's new
-pronunciation guide changes it) gets its first new take, so the film never sends a stale line to Auto Produce
-(which would record the whole narration again); one that is up to date keeps its line until you choose a take."""
+pronunciation guide changes it, or its new "lines" entry: the run sets that line before the takes, so they read it)
+gets its first new take that fits, so the film never sends a stale line to Auto Produce (which would record the whole
+narration again); one that is up to date keeps its line until you choose a take. Each take keeps the text it read,
+and a take of an earlier line is refused."""
 from __future__ import annotations
 
 import base64
@@ -108,7 +110,8 @@ def make(studio, scene: dict, count: int, log) -> list[int]:
             rel = studio.media(res["audioDataUrl"], studio.audio_name(f"voice-{s['id']}-take{k}"))
             dur = measure_audio_duration(res["audioDataUrl"])
             s.setdefault("voiceTakes", []).append({"take": k, "audio": rel, "durationSec": round(dur, 2),
-                                                   "guide": guide, "spokenText": res.get("appliedSpokenText")})
+                                                   "guide": guide, "spokenText": res.get("appliedSpokenText"),
+                                                   "text": scene["narrationText"]})
             studio.save()
         log(f"[voice] beat {s['index']} take {k}: {dur:.2f}s")
         made.append(k)
@@ -304,6 +307,9 @@ def put(studio, scene: dict, k: int, log) -> None:
         if not 1 <= k <= len(takes):
             raise VoiceTakeError(f"beat {s['index']} has no take {k}")
         take = takes[k - 1]
+        if take.get("text") is not None and take["text"] != s.get("narrationText"):
+            raise VoiceTakeError(f"beat {s['index']}: take {k} reads an earlier line ({take['text']}): choose a take "
+                                 "of the beat's line as it is now")
         masters = p.get("masterNarrationTracks") or {}
         span = get_scene_one_take_span(s, masters)
         common = {"recordedNarrationText": s["narrationText"], "recordedPronunciationGuide": take.get("guide") or "",
