@@ -254,6 +254,11 @@ after saving everything: export locally with the command above.
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it
   (Kuafu's beat 12 took two; the refusals are not billed).
+- A `429 : Your project is temporarily rate-limited to prevent exceeding its monthly spending cap` on every keyframe
+  and clip is the Gemini spend cap, not a passing rate limit and not the credit balance (an empty balance gives 402):
+  the project's cap (AI Studio, Spend, "Edit spend cap") or the billing account's monthly tier cap. Each run then ends
+  with "no changes" or "too many requests (rate limited)" on every paid step, unbilled (Dec 16, from ~11:40 UTC).
+  Stop dispatching and ask the owner to raise the cap; a re-run afterwards fills exactly what is missing.
 - Omni keeps a traveling character where the keyframe puts him and walks him in place ("treadmill"), whether he
   faces the viewer or is drawn in profile with room to cross the frame. What works (experiments/kuafu-long, rounds
   4-6): a motion prompt that asks for the shot Omni makes anyway, "the camera tracks sideways along with Kuafu ... the

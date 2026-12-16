@@ -165,7 +165,12 @@ as frame 0. Draw the pose *before* the action, then direct the action:
   changes shape or crosses another person" (verified, 大禹 39); "a single pole with its two prongs at one end only"
   (verified, 大禹 40, where the spade had grown a second head).
 - A prop lying across the place where two hands must meet splits in two, one half for each (大禹 36, twice: the boy
-  grabbed a second fork instead of 禹's hand). Untested: redraw it planted on the far side, the meeting hand empty.
+  grabbed a second fork instead of 禹's hand). Redraw it planted upright on the far side, the meeting hand empty
+  (verified, 大禹 36 round 2: one spade, the boy takes the empty hand and holds it), but name the place the next beat
+  shows, or the redraw changes it ("A fix that breaks a neighbour", below).
+- Both arms raised get a tool each. "The four cheer, holding up their tools" gave the young man a second shovel in
+  his raised free hand, then fused the two into one double-bladed tool (大禹 40 round 2, a blocker the take before
+  did not have). Name each person's one tool and that nobody picks up a second one; don't ask for raised tools.
 
 **A thing melts, vanishes or fades in mid-shot** (the owner's shuttle, 嫦娥 10: laid on the warp, it melted into the
 threads in 0.15 s). Keep a prop gripped, in plain view, never put down, and end on it still in use: "There is only one
@@ -459,7 +464,11 @@ of the rock across water and cliff (大禹 40); "each sinks below the horizon" s
 "three thin white streaks glowing in the orange haze" became arrows falling back toward the archer (后羿 34); "the
 small huts", named twice in a flood, grew a hut out of the water in two takes (大禹 1). Describe what the camera sees
 ("its stones tumble into the water", "they grow smaller"), and don't name what the shot must not grow, even to
-place it: round 2's 大禹 1 names only "fields, trees and water" (untested).
+place it: round 2's 大禹 1 names only "fields, trees and water" (verified: no hut). Negations of a shape do it too:
+"no spoon appears" put a thin stick in the Country Mouse's empty paws (Town Mouse 23), and "his nose never stretches,
+droops or curls", in all six of the calf's beats, got all three in 4, 5 and 7 (the Elephant's Child). Describe the
+thing as it is ("his paws clasped and empty"; "a short, blackish, bulgy nose, like a little boot ending in a round
+knob": untested).
 
 **A sheet's wording contradicts what the character is.** "A sharp curved beak" made 金乌, a crow, an eagle; spread
 wings in a sun disc read as a heraldic eagle. A described complexion became another people: 黑脸膛 drew a
@@ -467,7 +476,17 @@ Polynesian-looking man (say "Han Chinese face" and the colour). A mother goddess
 top. Read every sheet as a picture before the keyframes: species, age, people, era.
 
 **A fix that breaks a neighbour.** Fixing the size or look on some shots of a scene leaves the others contradicting
-it (Ugly Duckling 27 after 24 to 26 were fixed). Look at every shot of the scene before and after.
+it (Ugly Duckling 27 after 24 to 26 were fixed). Look at every shot of the scene before and after. A redraw that
+names the action but not the place repaints the place: 大禹 36's redraw turned the thatched gate in a dry-stone wall,
+which beat 37 still shows, into a wooden-roofed gate in a plaster wall, so the place changed across the dissolve
+while father and son held still. Name the neighbour's setting in the redraw. And a redraw that copies its
+neighbour's camera makes the dissolve jump: Jack 21's new keyframe nearly copied 20's, so Jack spun on the spot and
+the pail jumped hands; 23 and 24 shared a camera, so the table vanished between them. Give it another framing.
+
+**Dug earth goes into the water.** Three takes of 大禹 20 ("lifts out clod after clod ... tipping each onto the dry
+bank") tipped clods into the pool he was draining, or let one vanish as it landed, or floated one across his legs.
+Untested: no lifted earth at all, "he drags the prongs through the soft mud ... so a narrow groove opens ... nothing
+is lifted, thrown or dropped, and nothing goes into the water".
 
 **A character two films share has two designs.** 帝俊 differed between 后羿射日 and 嫦娥奔月, and 天帝 between 愚公移山
 and 牛郎织女. Give the second film's recast the first film's exact description (or `locked_cast` with `sheet_from`
@@ -513,7 +532,10 @@ One action, then the camera, then what must stay, then the ending:
   the count ("there is only ever one sun")
 - how it ends: a held pose, or the next beat's opening pose
 
-Under ~70 words. Don't name a hand; don't ask a traveller to cross the frame; don't ask for two actions.
+Under ~70 words. Don't name a hand; don't ask a traveller to cross the frame; don't ask for two actions. Four
+actions in one shot (Jack 33: open the oven, climb in, the giantess turns, plates) gave two hard cuts inside the shot,
+a second woman and floating plates, in both takes: redraw the pose of the one action that matters (Jack kneeling at
+the open oven's mouth) and ask only for that.
 
 ## 6. What did not help (don't repeat without new evidence)
 
