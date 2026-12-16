@@ -19,17 +19,19 @@ dimensions below are where to start, not where to stop. When you find a kind of 
 
 - **Phase 3, before any clip**: dimensions 1–6 on the cast sheets and keyframes. A wrong design caught here costs a
   sheet and its keyframes; caught after the clips, every beat it appears in is a paid retake.
-- **Phase 7, before the verdict**: all dimensions on the cut.
+- **Phase 7, before the verdict**: all dimensions on the cut, and every frame of it (the dense inspection below).
 - **Before posting a batch**: all dimensions on every film, one inspector per two or three films in parallel, plus
-  one for sound across all of them and one for the cross-film view (shared characters, one studio's look).
+  one for sound across all of them and one for the cross-film view (shared characters, one studio's look); and the
+  dense inspection of every film, one inspector per ~12 beats.
 
 ## Tools
 
 ```bash
 python3 -I $S/castsheet.py <dir> cast.jpg          # every character sheet in one grid: read it first
 python3 -I $S/storysheet.py <dir> <out>            # each beat's line and caption beside its pictures, in order
-python3 -I $S/contact.py <dir> c.png "<beats>"     # keyframe + clip at 2/35/65/97 %
+python3 -I $S/contact.py <dir> c.png "<beats>"     # keyframe + clip at 2/35/65/97 %: a quick look, never a pass
 python -m paperwing review <dir> --free            # sheet frames, cuts, openings
+python3 -I $S/sheets.py <dir> <film.mp4> <out>     # a frame every 1/8 s, and glitch.tsv (the dense inspection)
 ```
 
 Look closely at faces, hands, costumes and backgrounds of the main shots with ffmpeg crops, not only at contact-sheet
@@ -70,7 +72,10 @@ scale: 共工's anime styling was plain at full size.
    Chinese quotation marks (“ ”), never typewriter quotes; a translation reads in time (about 13 characters a second
    or fewer); a word means what the line means (见 here is "meet", not "see").
 7. **Motion faults.** Walking backwards, sideways or in place; melting faces; extra limbs; cloned people; props
-   appearing, vanishing or changing hands; the sheet pasted into a clip; an opening far from the keyframe.
+   appearing, vanishing or changing hands; the sheet pasted into a clip; an opening far from the keyframe. Also
+   (Dec 16): a body facing two ways at once (face to us, hips away) or flipping in one frame; one person turning
+   into another; two people fused at the arms; things melting away, or land, trees and huts growing, in mid-shot; a
+   toy or carving coming alive; a creature at the wrong size; feet sliding while the body walks.
 8. **Sound.** Loudness (−14 LUFS, under −1 dBTP), music dropouts and wrong moods, seams and dead air, names and
    tones (Chinese names by pitch: the narration judge passes wrong tones), clicks at the ends. One beat of another
    mood in a run of beats (a single somber beat in a climax) makes the music drop out and restart: give it its
@@ -85,8 +90,11 @@ scale: 共工's anime styling was plain at full size.
 ## Severity
 
 Ask: would a careful parent, a child, or a viewer from the story's culture notice it, be confused, or find it wrong,
-cheap or embarrassing for the brand? Those are blockers or should-fixes. A flaw only a frame-by-frame inspector would
-find is minor: list it, fix nothing. Never wave a picture through because its prompt asked for it.
+cheap or embarrassing for the brand? **Blocker**: a viewer would notice on a normal watch (everything the owner has
+found). **Should-fix**: noticeable on a careful watch. **Minor**: a quibble, listed and not fixed. When in doubt,
+the higher. Judge severity at normal speed, but find at every frame: the owner's three in 嫦娥奔月 (below) were
+plain at normal speed and invisible in four samples a clip. Never wave a picture through because its prompt asked
+for it.
 
 ## Fixing
 
@@ -95,3 +103,43 @@ find is minor: list it, fix nothing. Never wave a picture through because its pr
   beats and cost them before proposing it.
 - A beat wrong on its own: a `visual` that names positively what is there, then a plain exclusion.
 - Cost: a keyframe ~$0.04, a clip ~$0.07 a second (~$0.70–1.00 a beat), a narration re-record ~$0.10–0.20.
+
+## Watching every frame (the dense inspection)
+
+On Dec 16 the owner found three defects in 嫦娥奔月 in minutes, after every check had passed it: 嫦娥 on the bench
+with her face and chest turned to us while her hips still faced away (beat 13, 2.5–6 s), her shuttle melting into
+the threads in 0.15 s (beat 10), a dancer whose shape morphed (beat 7). We had looked at four frames a clip, judged
+each on its own, and nobody watched the motion: the twisted frame alone reads as a woman smiling beside her husband,
+and the melt fell between two samples. So watch every frame, and reason about it:
+
+1. Know the story first: `python3 -I $S/audit_storyboard.py <dir> --full` and the cast in `project.json`, so you
+   know what each beat must show and what its neighbours show.
+2. `python3 -I $S/sheets.py <dir> <film.mp4> <out> [--beats "3 4 5"]` (about a minute for a 5-minute film): every
+   beat of the render as sheets of a frame every 1/8 s, captions as viewers see them, the keyframe as the first tile;
+   and `glitch.tsv`, up to four moments a beat where part of the picture changes abruptly from one frame to the next.
+3. Read every sheet in order. Follow every person, body, hand, prop and background thing from tile to tile; compare
+   tile 1 with the keyframe and each tile with the one before; take the cut in and the cut out with the beat. Ask of
+   each frame: does this make sense after the frame before, the keyframe, the line and the story?
+4. Open every glitch row, and anything that looked slightly off, at full frame rate:
+   `python3 -I $S/filmzoom.py <film.mp4> <t0> <t1> <out.png> --crop x,y,w,h` (every frame, 2 s at most; on a clip in
+   `media/` too). Rows are pointers: leaves and blinks score, a slow morph does not. Report only what the frames show.
+
+Give the work to read-only subagents, one per ~12 beats (four for a 48-beat film), with the owner's examples, the
+dimensions above and this section. Each writes `findings.md`: a table (beat, film time, beat time, severity, what,
+why it does not make sense, evidence image, fix wording), then "Looked at and judged fine", one line per glitch row.
+Keep a ledger per film: every finding, the decision (retake, redraw, accept), the wording sent, each round's verdict.
+
+Fix the blockers and should-fixes in one run (directing.md section 3 for the wording), then **recheck every remade
+beat** the same way, whole, with its cuts in and out: a new take fixes one thing and breaks another, and a redrawn
+keyframe can break a neighbour that was not redrawn. Of 100 beats remade in six films' first round, 59 passed and
+about one new take in ten was worse than the one it replaced. Each beat gets a verdict: **pass** (the old defect gone,
+nothing new at should-fix or above), **retake again** (say what went wrong this time, so the new wording targets
+it), **put back** an earlier take (free: `task=take`, `retake="17@1k"` for v1's clip and keyframe), or **accept**
+(every fix so far made it worse; say why). Write each beat's fallback before the run. `task=take` reaches only the
+same experiment's versions: the posted film's take goes back after promotion (`-f task=take -f film=pw_<name>
+-f retake="5@5k"`). A manifest with a `"visual"` refuses `stages=keyframes`, so a redrawn picture arrives with its
+clip: look at the new keyframes first. `python3 -I $S/glitch.py <dir> [<beat> ...]` scans the raw clips in `media/`
+the same way, to compare takes before choosing one.
+
+Stop on a beat when it passes, or when one of its takes is better than the posted one and the next fix would only be
+another draw. The same fault twice is the request or the keyframe, not chance: change the wording or the picture.

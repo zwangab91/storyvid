@@ -1,7 +1,8 @@
 # Directing Omni: from a finding to a fix
 
 What took Kuafu's clips from 10/42 passing to a film the judge scored 4/5 on every dimension. Every wording below
-is quoted from `paperwing/runs/pw_kuafu_long_fix.json` (Kuafu beats in brackets) and worked in the film.
+is quoted from `paperwing/runs/pw_kuafu_long_fix.json` (Kuafu beats in brackets) and worked in the film; entries from
+later films name their film and beat, and say when a wording is still untested.
 
 Contents: 1 How a fix gets into the film · 2 Diagnose before you fix · 3 The catalogue · 4 Writing a visual override
 · 5 Writing a motion override · 6 What did not help
@@ -52,6 +53,13 @@ clip that is retaken.
 
 Each entry: the symptom → why it happens → what to write → the Kuafu beat where it worked.
 
+Dec 16: the owner found three faults in 嫦娥 that every sampled check had passed (a body twisted 180°, a shuttle
+melting into the loom, a dancer morphing), so every frame of 14 films was watched, the faults were fixed in a round of
+retakes, and every remade beat was watched again frame by frame (`references/inspection.md`, "Watching every frame").
+**Verified** below means that recheck passed the wording on that beat; **untested** means round 1's wording failed
+and round 2's has not been watched yet. In round 1, 59 of 100 remade beats passed, and about one new take in ten was
+worse than the take it replaced.
+
 **A picture that can't exist at that point of the story.** Every other entry here compares a picture with its own
 prompt. This one compares it with the story, because the prompts themselves can be wrong. Examples, all passed by
 every judge and every frame check before the owner saw them:
@@ -81,6 +89,13 @@ of the film ... long heavy dark-red hair drawn up into a high topknot ... fallin
 river weed, never spiky ... a cross-collared robe of deep indigo silk patterned with curling Chinese wave scrolls ...
 Not anime, not manga and not a video-game warrior: no spiky hair, no big shiny eyes, no plate armour."
 
+**Water drawn as a Japanese woodblock wave** (towering curling crests, claw-fingered foam: 后羿 45 after "rushing ...
+swirls", 大禹 46, 愚公 20; a river of stars as the Great Wave in 牛郎织女 34–36). Ask for calm paper water and name
+what not to draw: "The water stays smooth and calm: no breaking waves, no surf, no foam and no tall splashes" (verified,
+后羿 45); "the sea stays calm, with low paper ripples and no tall curling or breaking waves" (verified, 大禹 46). A
+wave that must break, from a redrawn keyframe: "breaks gently into white foam ... behind it the sea settles into calm,
+flat bands of blue paper ripples; no new wave rises and no tall curl forms" (verified, 愚公 20).
+
 **Travelling: he walks in place ("treadmill").** Omni keeps a character where the keyframe puts him and scrolls
 nothing, whether he faces us or is drawn in profile with room to cross. Don't ask him to cross the frame; ask for the
 shot Omni makes anyway, a tracking shot, or movement along the camera axis:
@@ -94,6 +109,18 @@ shot Omni makes anyway, a tracking shot, or movement along the camera axis:
 The tracking shot is a draw, not a guarantee: in 愚公 v8 the same wording tracked in beat 9 and stayed a treadmill in
 16 and 21 (profile, facing the right way, the land never moved). Away from the camera, seen from behind and shrinking,
 has been the surer of the two; check every travel beat in a strip whichever you choose.
+
+What the size of the walkers decides (Dec 16): walks toward or away from a still camera passed where the keyframe drew
+them small, full-length and a little way off: "The camera stays still. The five walk down the path toward the camera
+and grow larger step by step ... they are still walking toward us at the last frame" (verified, 愚公 15; away from us:
+后羿 17, 大禹 25, 愚公 44; a tracking shot passed in 愚公 16). They failed where it drew them big (愚公 38 at three
+quarters of the frame's height, 40 at nine tenths: marching on the spot) or already out in the open mid-stride (后羿
+36: two seconds of walk, then 4.6 s stepping in place). "Hurry away ... lifting their silk hems" hurried in place for
+2.4 s, drifting toward us, before they receded (Nightingale 34). Overlaying the first and last frames shows a treadmill
+at once. Untested (round 2): "from the very first frame ... walk briskly away ... at a steady pace" (Nightingale 34);
+giants drawn small from high behind, with the camera rising and pulling back (愚公 40); and where the line does not
+need the journey, its action on the spot: "His bare feet stay planted flat on the same spot the whole time: he
+takes no step" (愚公 38).
 
 **Travelling: they walk backwards, or crab sideways.** Two ways a travel beat reads as people walking the wrong way,
 both missed by the film and clip judges (愚公 v7, beats 17, 16, 9 and 21; the owner caught it):
@@ -132,6 +159,26 @@ as frame 0. Draw the pose *before* the action, then direct the action:
 - A prop laid down: "stays in plain view", "does not fall"; a prop that doubles: "there is only one staff". [31, 33, 39]
 - When the action needs both hands, give the prop somewhere to be: "one hand braced on the bank and the other still
   gripping his long wooden staff, planted upright in the ground beside him" [27, visual].
+- A prop lifted in both hands and lowered again jumped to the other hand in one frame (嫦娥 37). Leave it where it
+  is: "The bow stays in the same hand at his side the whole time and never changes hands ... he never lifts it"
+  (verified). A working group: "Each holds only their own one tool, in the same hands the whole time ... no tool
+  changes shape or crosses another person" (verified, 大禹 39); "a single pole with its two prongs at one end only"
+  (verified, 大禹 40, where the spade had grown a second head).
+- A prop lying across the place where two hands must meet splits in two, one half for each (大禹 36, twice: the boy
+  grabbed a second fork instead of 禹's hand). Untested: redraw it planted on the far side, the meeting hand empty.
+
+**A thing melts, vanishes or fades in mid-shot** (the owner's shuttle, 嫦娥 10: laid on the warp, it melted into the
+threads in 0.15 s). Keep a prop gripped, in plain view, never put down, and end on it still in use: "There is only one
+shuttle: it stays a solid wooden shuttle gripped in her fingers and in plain view to the very last frame, and she
+never lays it down on the threads ... She ends still sliding the shuttle slowly through the threads" (verified).
+"Nobody picks up anything new: no branch appears or grows, the pole he holds stays the same bare pole" stopped a pole
+sprouting a branch that then vanished (verified, 大禹 5). Something the line introduces fades in from nothing unless
+the keyframe already shows it: draw it there (verified, Nightingale 12, the bird already perched). Never ask for a
+thing to vanish, fade or disappear: show it going (flying off and growing smaller, behind something) or keep it.
+Untested (round 2): plank doors pushed open swung out, vanished, and other doors faded in, already open inward (愚公
+42, twice), so ask for the inward swing Omni ends on anyway, "until each door stands wide open against the inside wall
+... in plain view to the last frame"; a fan grew in an empty hand under a breeze ribbon although the motion said
+"nothing new appears" (后羿 35), so say which hands hold what and that "every other hand stays empty".
 
 **Extra things appear: a second sun, trees growing, flowers.** Negate them in the motion prompt: "there is only ever
 one sun" [20]; "no trees grow and no flowers bloom, and the far mountain ridge stays still" [35]. Omni also fills a
@@ -143,9 +190,34 @@ re-formed into a whole sun (b39) or stayed lit the whole clip (b37), while a str
 sun burst cleanly (b31, b34). End such a clip on something still moving (embers still falling at the last frame):
 when the action is spent early, Omni cuts back to its opening and the shot sun comes back whole (b31). The picture
 model miscounts a whole sky too (b37's keyframe drew eight suns for six): for the last few, show only the targets in
-a closer view. A line about a crow-sun falling, with the 金乌 sheet sent along, makes Omni hatch a big crow from the
-sun, usually standing on two legs: say the crow stays a flat silhouette inside its sun. Count them yourself in the
-frames: the judges miscount, and the film judge gave this film 4 on all eight with the count broken in three beats.
+a closer view. Crows hatching out of struck suns: the next entry. Count them yourself in the frames: the judges
+miscount, and the film judge gave this film 4 on all eight with the count broken in three beats.
+
+**A crow hatches out of a struck sun (金乌).** With the 金乌 sheet sent with the beat, an arrow striking a sun makes
+Omni hatch a big bird out of it, usually black and two-legged, that flies off or falls burning, feet up (后羿 37 in
+four takes, 39). This file's old advice failed: "its small flat crow silhouette tumbling down among them, wings
+closed ... No crow ever opens its wings or flies" (37), and "no bird appears" (39, whose keyframe drew plain discs of
+fire). A beat that shows only the aftermath hatched nothing (verified, 后羿 32: "the tall white splash falls back into
+the sea ... the few golden feathers drift down and settle on the water ... nothing dives in and nothing rises").
+Untested (round 2): 39's suns "drop out of the sky as a ball of fire behind the far ridges ... each sun stays a plain
+disc of fire"; in 37, where the line itself drops one 金乌 into the sea, exactly one crow "drops straight down like a
+stone, wings folded and legs tucked ... never opens its wings, burns or smokes". Sending a strike beat without the 金乌
+sheet would be surer: a code change and the owner's call. A crow that must stay in its sun: "keeps facing us the whole
+time ... and never turns sideways; its three legs ... stay planted on the sun's lower rim in plain view to the last
+frame" (verified, 后羿 9). Asked to drift with its sun, 后羿 8's crow turned side-on, lost a leg and flew out: the
+posted take went back.
+
+**The land changes in mid-shot.** A second dead tree and new branches popped in (后羿 16); a cliff melted into the sea
+(大禹 46). Keep the camera still, name the landscape as fixed and say what alone moves: "The landscape stays exactly
+as in the first frame: every tree keeps its shape and place, no tree appears, grows or splits, no branch grows ... Only
+heat shimmer, drifting dust and falling leaves move" (verified, 后羿 16); "Both cliff walls ... stay exactly where they
+are and keep their shape: the land never turns into water" (verified, 大禹 46, whose camera had glided forward). Water
+too: "the men's side stays dry and no water ever appears in front of the bank" (verified, 大禹 13). A moving camera
+invites the change: rising behind the climbing 后羿, it cross-faded the stone stairway into another summit in four
+frames (后羿 27). Untested (round 2): "One continuous shot, no cut or dissolve: the camera rises slowly behind him,
+keeping him the same size, and the steps and rocks slide smoothly down the frame without changing shape"; for a
+branch that faded into an empty corner of sky (愚公 14), "The sky above them stays clear and empty: no tree, branch or
+leaves grow into the picture".
 
 **Two moons in the dissolve.** Each clip keeps playing under the next one's 0.9 s dissolve, so two beats that
 both show a moon, a sun or a figure in nearly the same place stack them for a moment: the Nightingale v12's film judge
@@ -161,6 +233,21 @@ small-scale Tribe Elders who each look clearly different (a stooped grandmother 
 with a long white beard, a round-faced grandmother with two grey braids, and a thin grandfather with a wispy
 moustache and a cloth cap)" [3]; the same for the children [4, 7, 40, 41] and the travellers [39].
 
+**A crowd asked to dance or mill about doubles and morphs** (嫦娥 7, the owner's dancer: a woman's shape jittered, a
+man and a woman doubled, a dancer's short hair became a bun, under "dance in a ring ... clapping ... the camera slowly
+pulls back"). Keep the keyframe's pose and give the crowd something done in place: "The villagers stand in a loose ring
+around Houyi, still holding hands as in the first frame; they sway and bob gently in time and lift their joined hands
+... Nobody lets go, walks around the ring or changes places; every villager stays one person with the same face, hair,
+clothes and size the whole time, no two villagers look alike, and those with their backs to us keep their backs to us.
+... The camera stays still." (verified)
+
+**One person turns into another.** In two frames of Nightingale 13 the grey courtier nearest us became a second,
+bigger kitchen maid with her own basket, and walked on as her. The maid was drawn tiny, far ahead and half hidden; her
+sheet goes with the clip, and Omni brought her forward by repainting the nearest figure as her. Untested (round 2):
+draw the character the viewer must follow in front, nearest and largest, and count everyone: "Only these six people
+the whole time: no one changes into someone else, appears or leaves ... she is the only girl and carries the only
+basket."
+
 **A figure of speech drawn literally.** 嗓子干得冒烟 became smoke from his mouth; show the feeling as heat shimmer.
 Big sweat drops: "his skin glistens". [25, 24]
 
@@ -174,9 +261,34 @@ thing: the Wei River was seen from across the water so it no longer repeated the
 **A walk loops or the clip never settles.** End in a held pose: "Kuafu halts at the canyon's edge ... and lifts his
 other hand flat above his brow to shade his eyes" [21]. Clips that end mid-stride cut badly into the next beat.
 
+**The action is spent early, and Omni fills the rest.** 嫦娥 4's handover was done with 3 s left and nothing more
+asked than "holds them both and bows his head": in one frame the quiver jumped onto his back and the bow into a sling
+across his face. Elsewhere a spent clip cuts back to its opening (后羿 31, above) and a hand told to stop and stay
+still drifted off and froze in mid-air (后羿 41). End every motion on something still happening: "She ends still
+sliding the shuttle slowly through the threads" (嫦娥 10), "the leaves keep drifting down to the last frame" (嫦娥 13),
+both verified. A held pose can hold while something else keeps moving (the couple under the falling leaves, 嫦娥 13),
+but not a hand held in mid-air: 后羿 41's drifted though his face kept moving. Untested (round 2): give the last
+seconds the line's own action with the props kept: "hugs both against his chest and slowly bows his head ... still
+hugging them in front of him to the last frame; he never puts them on his back or over his shoulder" (嫦娥 4).
+
 **The clip opens on something else** (free check "does not open on its keyframe", likeness < 0.8). Begin the motion
 from the keyframe's pose: "Starting from his low kneeling pose, Kuafu slowly sinks down to lie on his side ..." [33].
 If it repeats, the keyframe's pose is too far from the action: redraw it.
+
+**The keyframe's fault plays on, whatever the motion says.** Omni animates what frame 0 shows: stones drawn mid-fall
+kept falling to the last frame though the motion said nothing more falls (愚公 19, two takes); a pale clearing drawn
+behind a sun opened into a hollow in the tree as the sun climbed (后羿 6, two takes); a feather drawn lying on the
+water floated for 4 s under "even a feather could not float" (嫦娥 17); a face drawn beaming beamed at the saddest line
+(Thumbelina 41). The same fault in two takes: look at the keyframe first, and redraw it to hold only what may be there
+at frame 0 (empty baskets, a full crown of leaves, the feather half under). Untested (round 2).
+
+**The face plays the wrong feeling, or plays to the camera.** Thumbelina beamed and cheered at "where the sun never
+shines. 'Goodbye, bright sun!'" (41); villagers smiled at the camera instead of looking up at the hero (后羿 36); the
+fisherman smiled at us instead of at the bird (Nightingale 5). Name the feeling and its opposite, and where they look:
+"slowly shakes her head, sad and not smiling, her eyes lowered" (verified, Thumbelina 36); "scowls, never smiling"
+took away a grin at an angry line (verified, Nightingale 28, whose other fault remained). A face drawn wrong stays
+wrong, so put the feeling in the visual too (untested: "her face sad, her mouth turned down and tears on her cheeks,
+not smiling", Thumbelina 41; "they tilt their faces up toward the far peak on the right, not toward us", 后羿 36).
 
 **The cut between two beats jumps** (the film judge's continuity/transition note). End beat N in beat N+1's opening
 pose and light, and keep the camera still: "... his head toward the right of the frame, propped on his elbow, his eyes
@@ -192,10 +304,33 @@ become the hills." [35, visual]
 ("a long winding trail of huge, deep, dry footprints, each as wide and deep as a small empty lake" [15]). The film
 judge scores "match".
 
-**The hero turns to the camera when he should face away.** "keeps his back to us" [29].
+**The hero turns to the camera when he should face away.** "keeps his back to us" [29]. Worse, a figure seen from
+behind turns its head past what a neck allows, or its face and chest toward us while its hips still face away (嫦娥 13,
+the owner's "horror movie"; the Fisherman's Wife 24 and 31). It comes from asking a back-view figure to turn its head
+toward someone ("Hou Yi turns his head toward Chang'e ... she turns her head toward him"). Never ask that; give them
+an action done facing away and lock the whole body: "Both keep facing the moon with their backs to us the whole time:
+their heads, shoulders and bodies never turn toward us, neither of them turns around, and we never see Chang'e's
+face, only the back of her head and her long black hair" (verified, 嫦娥 13, with his arm round her shoulders as the
+action; also 后羿 17, "Everyone keeps their back to us the whole time and nobody turns around or looks back").
+
+**A body flips its facing in one frame** (front to back, or a mirror flip). It comes with a turn, a lift or a flight
+the motion asked for. Remove the turn and say which way the body faces: "his body facing us the whole time ... He
+turns only his head, never his body" (verified, Nightingale 10); "he never lifts it or turns around" (verified, 大禹 34,
+which flipped when asked to lift his spade and turn away); a bird flying off, "we see him from below the whole time,
+his cream breast toward us, and he never turns over" (verified, Thumbelina 37).
 
 **The sheet pasted into the clip, a second head, a hard cut inside the shot.** Usually chance: one new take. If it
 comes back, the motion asks for too much (several characters moving, a long action for 11+ s): ask for one action.
+The sheet comes in other forms too (Dec 16): the sheet itself as frame 0, then a hard cut and its colour swatches down
+the frame's edge to the end (愚公 35, a 13 s beat asking several things); the character standing giant in the sky
+beside the small one the keyframe drew, then a second copy fading in (嫦娥 47); both places a sheet allows for a prop
+("on his head or slung across his back": a second straw hat on 禹's head while his own hung behind, 大禹 32); the
+sheet's pose snapped into on a line (the Lord Chamberlain, peeking round a door, squared up to us with folded arms on
+"Good morning!", Nightingale 49, two takes); the sheet's design beating the text (the crown redrawn as the emperor's
+own cap, Nightingale 45). Twice in a row is the request, not chance. Untested (round 2): one action for the long beat
+(愚公 35); draw the pose Omni goes to anyway and give that character nothing to do (49); frame the object out (45);
+"His head stays bare and his one straw hat hangs on his back the whole time" (32). "One continuous shot, no cut" did
+remove 后羿 39's cut inside the clip (verified for the cut; the beat failed on other counts).
 
 **Omni refuses a clip: "Interpolation duration 12 seconds exceeds maximum duration 10 seconds".** Intermittent and
 unbilled; the run saves the rest. One re-run of the same manifest asks only for the missing clip and has filled it.
@@ -221,7 +356,10 @@ make the counted thing unmistakable rather than redrawing it.
 
 **A line that contradicts a locked costume.** A character locked with `locked_cast` (or recast) keeps its costume in
 every redraw, so a line naming something the sheet lacks, or lacks something the sheet has, cannot be fixed with a
-visual (Thumbelina v17, beat 43: the sash). Change the line (it re-records the narration) or accept the 3.
+visual (Thumbelina v17, beat 43: the sash). Change the line (it re-records the narration) or accept the 3. A feature
+can be hidden instead: the boy's locked sheet has a gap-toothed grin, and a redraw for "the boy's new front tooth had
+grown in" drew the gap large and centred (愚公 22). "Keeps the same small smile with his lips closed" kept it out of 46
+(verified; 27, lips pressed shut, too); round 2 gives 22 "with his lips closed, no teeth showing" (untested).
 
 **A hero recoloured from frame 0 in a small, far shot.** Omni can repaint a figure in another colour when it is
 small (Monkey King 47 since v17: the ash-grey King on the raft painted brown, with a brown pole); no judge flagged it
@@ -239,21 +377,73 @@ flying apart in the sky.
 
 **A mound or crowd sits in the caption band.** 愚公 6: "its top on the halfway line" did not lift the mound out of the
 bottom third. Write the shot instead: "a wide shot from a little above, the family's feet on the halfway line, the
-bottom third of the picture an empty yard".
+bottom third of the picture an empty yard". The image model ignores "well clear of the lowest third" as often as not
+(Dec 16): 嫦娥 32's redraw put her slippers at 89 % of the frame's height again, so the hover the line describes
+happened under the caption; 嫦娥 47's children sat there too, and 愚公 6's "its grassy top just above the picture's
+halfway line" came out at 70 % (readable, passed). Round 2 writes the shot for 嫦娥 32 and 47: "a wide shot of the room
+from a little above ... her embroidered slippers on the halfway line of the picture ... the bottom third of the picture
+is empty wooden floor" (untested).
 
 **Crossing the frame clones the character.** Asking someone to cross the picture to reach someone, or leaving open
 room behind a group, made copies: 愚公 22 (a boy running across), 大禹 45 (a mother and two sons doubled in an open
 room), 牛郎织女 44. Keep them where they stand ("no running; he stays where he is"), put a group against a plain back
-wall with nothing behind them, and count them ("only three people").
+wall with nothing behind them, and count them ("only three people"). Small figures in a wide shot clone without
+crossing anything: a second, identical 禹 dug beside the first for the whole of 大禹 29 (five diggers for the
+keyframe's four). Untested (round 2): name each digger in the visual and count them in the motion, "There are only
+ever four diggers and only one Yu".
+
+**Two people standing close fuse at the arms or tools.** The brothers' inner arms clasped and became one arm with a
+single hand (愚公 37, two takes); two farmers' hoes fenced and crossed whenever one was lifted (后羿 10, two takes).
+Untested (round 2): no arm action at all, "their arms hang at their own sides the whole time and never move toward
+each other"; tools kept low, "no hoe rises above the knee or comes near anyone"; failing that, redraw them well apart.
+Verified neighbour: a grandson cheered "only with his free hand", his pole "steadied by one hand", and his arm no
+longer passed through the pole (愚公 5).
 
 **A child with an adult's sheet grows to the sheet's size.** 美猴王 7 and 8 (Dec 15): the newborn Stone Monkey stood
 up and grew into the sheet's grown monkey within the clip, and every beat that day drawn from the sheet showed the
 adult (9, 10, 11, 14). Keep him sitting where the line allows, anchor his size ("no taller than a third of the
 stone; he never grows"), and give every beat of that age the same young wording, or recast the sheet as the child.
 
+**A small creature at its sheet's size, or at a size Omni picks.** A cast creature is painted at the size its sheet
+suggests, whatever the keyframe draws: the nightingale drawn tiny high in a tree came out on a low branch at the
+fisherman's eye level, three times his head (Nightingale 5). What held is a medium shot where she really is near a
+person, her size anchored to that person: "a little songbird as small as a sparrow: her whole body is shorter than one
+of the girl's small hands and much smaller than the girl's head" (verified, Nightingale 18; 39: "no bigger than
+Death's hand and much smaller than his head"). Something that flies in as a speck lands at the size Omni picks: the
+swallow landed as tall as Thumbelina, just before she hides behind one of his feathers (Thumbelina 42, two takes);
+"the great white flower ... reaches only up to his breast" took 45 from 1.06 to 1.6 times her height (verified, though
+3 was asked). The image model also misses sizes against a body part: "ear tips below her elbow" drew the rabbit's ears
+at Chang'e's shoulder (嫦娥 40). Untested (round 2): the swallow drawn big and close from frame 0 (Thumbelina 42);
+"no higher than the red sash at her waist", something drawn at that height (嫦娥 40); a medium shot for Nightingale 5.
+
 **Action played ahead of its line.** The swallow woke in Thumbelina 31 when 33 says he opened his eyes; a tulip
 opened while she kissed its closed petals. Keep the payoff for its own beat in the motion: "his eyes stay shut, his
 beak closed, to the last frame".
+
+**Someone else acts the line, or the speaker turns to the wrong person.** During the emperor's "Then she shall never
+come back" the Music Master scowled, opened his mouth and flung out his arm, so the wrong man seemed to say it
+(Nightingale 28). Untested (round 2): give the speaker one action toward what he speaks of and still the others in
+words, "the emperor ... turns toward the empty open birdcage beside him and points down at it ... The Music Master
+stands still, his mouth closed, the scroll upright against his chest". Verified neighbours: the dying emperor reached
+toward Death at "Sing, jewelled bird!" until the motion said where he looks and where he never turns, "gazes at the
+silent jewelled bird in front of his face ... he never turns toward Death" (Nightingale 37); a pointing finger ran
+across another man's face until "points one finger away to the left, toward the far doors ... the two never touch"
+(Nightingale 8).
+
+**A toy or carving comes alive.** A jewelled toy bird fanned its tail into a peacock's fan with eyes (Nightingale 25,
+and for 9 s in 29); a harp's carved bird head grew wings and flapped (Jack 48). Omni animates anything shaped like a
+creature as that creature, and any action asked of it ("sings stiffly ... ticking its head", 29) sets it off. Keep it
+a thing: "The jewelled bird is a stiff toy, not yet wound up: it stands perfectly still on its silk lining, its wings
+folded and its slender silver-and-gold tail folded behind it, never spreading or fanning out" (verified, 25). Even
+"perfectly still" lets it turn its head now and then (37, minor). Untested (round 2), where the line has it sing:
+"only its beak moves, and its wings and slender tail stay folded, never fanning out" (29).
+
+**A head shake that never happens.** "Keeps his eyes on the open brass hatch ... and slowly shakes his head" held his
+gaze, and with it his head: it only tilted (Nightingale 32). Ask for the shake alone, with something that swings with
+it, and keep it going: "slowly shakes his head from side to side, again and again, his wide conical hat swinging left
+and right with it, his mouth closed in a sad frown ... he is still shaking his head at the last frame" (verified,
+Nightingale 29). "Slowly shakes her head, sad and not smiling, her eyes lowered" gave one slow sway, enough for a
+gentle refusal (verified, Thumbelina 36). 32 is retaken without the gaze (untested).
 
 **A size phrase met by changing the other figure.** Jack 28: "the giant's head stays as big as Jack" was met by Jack
 growing to 1.3 times his size. Say which figure keeps its size: "Jack stays the same small size as in the first
@@ -264,7 +454,12 @@ his boots in the picture ("his body, hands and head stay above the top edge of t
 waistcoat and jeans; "dark eagles" bald eagles; "warm countries" domes and minarets; "cottages" and "village" alone
 European gables and chimneys in a Chinese film; "stubble" ripe standing grain. Name the period form positively
 ("cross-collar tunic wrapped right over left, tied with a sash"; "mud-walled thatched houses, no chimneys") and
-exclude the modern or foreign one by name.
+exclude the modern or foreign one by name. Motion words do it too (Dec 16): "cracks" drew black branching lines out
+of the rock across water and cliff (大禹 40); "each sinks below the horizon" sank two giants into the ground (愚公 40);
+"three thin white streaks glowing in the orange haze" became arrows falling back toward the archer (后羿 34); "the
+small huts", named twice in a flood, grew a hut out of the water in two takes (大禹 1). Describe what the camera sees
+("its stones tumble into the water", "they grow smaller"), and don't name what the shot must not grow, even to
+place it: round 2's 大禹 1 names only "fields, trees and water" (untested).
 
 **A sheet's wording contradicts what the character is.** "A sharp curved beak" made 金乌, a crow, an eagle; spread
 wings in a sun disc read as a heraldic eagle. A described complexion became another people: 黑脸膛 drew a
