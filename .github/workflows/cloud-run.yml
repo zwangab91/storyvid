@@ -13,6 +13,8 @@
 #                                       # put back beat 9's clip from v1 and beat 13's from v2 (the next run renders)
 #   gh workflow run cloud-run.yml --ref <branch> -f task=archive -f folder=docs/calibration/<name>
 #                                       # run <folder>/archive.sh and keep what it builds as archive/calibration/<name>/
+#   gh workflow run cloud-run.yml -f task=runs -f note="paperwing-run-abcde"   # the job's newest executions, and the
+#                                       # status and last log lines of each one named in note (reads only)
 #
 # A run first checks its inputs and whether the job runs this ref's pipeline (python -m paperwing.cloudrun
 # needs-deploy: the files the image is built from), deploys this ref if not, then starts the job with the run's inputs
@@ -41,6 +43,7 @@ run-name: >-
   inputs.task == 'take' && format('Put back clips in {0}: {1}', inputs.area == 'experiments' && inputs.experiment ||
   inputs.film, inputs.retake) ||
   inputs.task == 'archive' && format('Archive {0}', inputs.folder) ||
+  inputs.task == 'runs' && format('Runs on Cloud Run {0}', inputs.note) ||
   format('Run {0}{1}{2}{3}{4}{5}{6}', inputs.manifest, inputs.dry_run && ' (dry run)' || '',
   inputs.area == 'experiments' && format(' (experiment {0})', inputs.experiment || 'new id') || '',
   inputs.retake && format(' retaking beat {0}', inputs.retake) || '',
@@ -61,9 +64,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`; take: put back the clips beats had in earlier versions (`retake`: beat@version, e.g. '9@1 13@2'; '13@2k' also puts back the keyframe that clip opened on); archive: run `folder`/archive.sh and keep what it builds in the bucket's archive/"
+        description: "run: start a film run (deploying this ref first if the job runs other pipeline code); deploy: deploy only; promote: experiment -> film's next version; mark: the experiment's verdict and note; story: the film's next version with the story text in `story`; take: put back the clips beats had in earlier versions (`retake`: beat@version, e.g. '9@1 13@2'; '13@2k' also puts back the keyframe that clip opened on); archive: run `folder`/archive.sh and keep what it builds in the bucket's archive/; runs: list the job's newest executions, with the status and last log lines of those named in `note` (reads only)"
         type: choice
-        options: [run, deploy, promote, mark, story, take, archive]
+        options: [run, deploy, promote, mark, story, take, archive, runs]
         default: run
       manifest:
         description: "A Paperwing manifest in paperwing/runs/"
@@ -428,6 +431,27 @@ jobs:
             python -m paperwing.store mark "experiments/$EXPERIMENT" "${args[@]}" --by "$BY" | tee out.txt
           fi
           { echo "### $TASK"; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  runs:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'runs' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: The job's newest executions, and the status and logs of those named in note
+        shell: bash
+        run: |
+          python -m paperwing.cloudrun list --limit 20 | tee out.txt
+          for e in $NOTE; do
+            echo "== $e"
+            python -m paperwing.cloudrun status "$e" || true
+            python -m paperwing.cloudrun logs "$e" --tail 40 || true
+          done | tee -a out.txt
+          { echo "### runs"; echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   archive:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'archive' }}

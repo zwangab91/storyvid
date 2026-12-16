@@ -105,6 +105,9 @@ gh workflow run cloud-run.yml --ref <branch> -f manifest=paperwing/runs/pw_kuafu
                                                  #   manifest's "clip_model"; needs the repo secret FAL_KEY and the
                                                  #   fal-api-key secret setup_cloud_run.sh makes; docs/CLOUD_RUN.md)
 gh workflow run cloud-run.yml --ref <branch> -f task=deploy                 # deploy only
+gh workflow run cloud-run.yml --ref <branch> -f task=runs -f note="paperwing-run-abcde"   # the job's newest
+                                                 #   executions, and the status and last log lines of each one named
+                                                 #   (reads only: where a session has no Google credentials)
 gh workflow run cloud-run.yml -f task=mark -f experiment=<id> -f verdict=pass -f note="..." -f marked_by=claude
                                                  # record a verdict: always marked_by=claude for Claude's own
 gh workflow run cloud-run.yml -f task=promote -f experiment=<id> -f film=pw_<name>   # only when the owner says so
