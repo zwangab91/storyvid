@@ -99,7 +99,10 @@ water on stones: a round without the splashes clause gave big white splashes at 
 with both feet in the middle of the dry top of a flat stone ... His feet touch only stone, never the water, and the
 dark water stays smooth with no splashes and no spray, only small rings spreading round the stones" (verified, 嫦娥
 17 round 5, after four rounds of sandals on the water). A feather drawn floating on water that "sinks at once" floats
-on: draw no feather and name none.
+on: draw no feather and name none. A wave rearing behind a figure (女娲 13: the Great Wave behind 共工) went once the
+visual drew "a wide dark-blue sea that lies low behind him in flat bands of paper ripples" (verified, 女娲 13 round 3).
+Where water meets fire, "a long, low surge ... no higher than his knees" still rose into a waist-high curling crest
+(the same take: partly held).
 
 **Travelling: he walks in place ("treadmill").** Omni keeps a character where the keyframe puts him and scrolls
 nothing, whether he faces us or is drawn in profile with room to cross. Don't ask him to cross the frame; ask for the
@@ -131,7 +134,9 @@ quarters of the frame's height, 40 at nine tenths: marching on the spot) or alre
 36: two seconds of walk, then 4.6 s stepping in place). "Hurry away ... lifting their silk hems" hurried in place for
 2.4 s, drifting toward us, before they receded (Nightingale 34). Overlaying the first and last frames shows a treadmill
 at once. Where the line does not need the journey, give it its action on the spot: "His bare feet stay planted flat
-on the same spot the whole time: he takes no step" (verified, 愚公 38 round 2, heaving at the mountain). "From
+on the same spot the whole time: he takes no step" (verified, 愚公 38 round 2, heaving at the mountain). A small,
+distant figure stepping in place and fading: "his feet stay planted on the same spot the whole time: he takes no
+step, and he stays solid and in plain view to the last frame" (verified, 女娲 14 round 3). "From
 the very first frame ... walk briskly away ... at a steady pace" (verified, Nightingale 34 round 2: backs to us,
 shrinking steadily from frame 0). Giants drawn
 small from high behind, with the camera rising and pulling back, still walked in place, drawn big again and pushed
@@ -178,6 +183,10 @@ in the air ... After the third jump he stands on the ground" (verified, 嫦娥 3
   picture is drawn, not animated). Kuafu's staff was held, planted, laid down and strapped to his back across beats
   21–24; redrawing them all with it in his right hand fixed the run. [21, 23, 24]
 - A prop laid down: "stays in plain view", "does not fall"; a prop that doubles: "there is only one staff". [31, 33, 39]
+  A staff that faded out mid-fight came back for good once the visual drew it, for each god, as "one plain gnarled
+  wooden staff upright in his left hand" and the motion kept "each holds his one wooden staff upright in the same hand the whole time and never swings it ...
+  each staff stays gripped in plain view to the very last frame" (verified, 女娲 13
+  round 3).
 - When the action needs both hands, give the prop somewhere to be: "one hand braced on the bank and the other still
   gripping his long wooden staff, planted upright in the ground beside him" [27, visual].
 - A prop lifted in both hands and lowered again jumped to the other hand in one frame (嫦娥 37). Leave it where it
@@ -279,7 +288,10 @@ round 2), but the camera still pushed in, and where the motion had him arrive an
 redrew him at that moment without the bow on his back. Both takes broke at the arrival: keep the action going to the
 last frame ("he is still climbing at the last frame") and name the prop on his back (round 3, untested); for a
 branch that faded into an empty corner of sky (愚公 14), "The sky above them stays clear and empty: no tree, branch or
-leaves grow into the picture" (verified, 愚公 14 round 2).
+leaves grow into the picture" (verified, 愚公 14 round 2). A broken column grew a second stump beside the first in
+two takes drawn off-centre (女娲 16). Redraw it in the exact middle with nothing else that could be copied, "To its
+left and right are only open sea and clouds: no other rock, island or column anywhere", and say "the lower half is
+the only stump ... the open sea to its left stays empty water" (verified, 女娲 16 round 3: one stump to the cut).
 
 **Two moons in the dissolve.** Each clip keeps playing under the next one's 0.9 s dissolve, so two beats that
 both show a moon, a sun or a figure in nearly the same place stack them for a moment: the Nightingale v12's film judge
@@ -304,7 +316,10 @@ pulls back"). Keep the keyframe's pose and give the crowd something done in plac
 around Houyi, still holding hands as in the first frame; they sway and bob gently in time and lift their joined hands
 ... Nobody lets go, walks around the ring or changes places; every villager stays one person with the same face, hair,
 clothes and size the whole time, no two villagers look alike, and those with their backs to us keep their backs to us.
-... The camera stays still." (verified)
+... The camera stays still." (verified) A ring of children, where heads budded in at the edges: "There are only
+ever these six children in the ring, the same six from the first frame to the last: they stand in place in their
+ring, still holding hands ... nobody lets go, walks around the ring or changes places, and the grass around the ring
+stays empty" (verified, 女娲 8 round 3: six in every quarter second of a 10 s clip).
 
 **One person turns into another.** In two frames of Nightingale 13 the grey courtier nearest us became a second,
 bigger kitchen maid with her own basket, and walked on as her. The maid was drawn tiny, far ahead and half hidden; her
