@@ -216,6 +216,11 @@ in the air ... After the third jump he stands on the ground" (verified, 嫦娥 3
 threads in 0.15 s). Keep a prop gripped, in plain view, never put down, and end on it still in use: "There is only one
 shuttle: it stays a solid wooden shuttle gripped in her fingers and in plain view to the very last frame, and she
 never lays it down on the threads ... She ends still sliding the shuttle slowly through the threads" (verified).
+A stone laid in a basket melted and popped back into her hand, and a copy faded into her fingers (女娲 29, three
+takes); lifting it instead held: "slowly lifts the one red stone she holds up toward the light ... never letting go
+of it and never putting it down: at the last frame it is still in her fingers above the basket; her other hand stays
+empty at her side; there is only one stone in her hand; the stones in the basket and on the ground stay exactly where
+they are" (verified, 女娲 29 round 4). Give the hand an action that keeps the prop, not one that puts it down.
 "Nobody picks up anything new: no branch appears or grows, the pole he holds stays the same bare pole" stopped a pole
 sprouting a branch that then vanished (verified, 大禹 5). Something the line introduces fades in from nothing unless
 the keyframe already shows it: draw it there (verified, Nightingale 12, the bird already perched). Never ask for a
@@ -244,6 +249,13 @@ when the action is spent early, Omni cuts back to its opening and the shot sun c
 model miscounts a whole sky too (b37's keyframe drew eight suns for six): for the last few, show only the targets in
 a closer view. Crows hatching out of struck suns: the next entry. Count them yourself in the frames: the judges
 miscount, and the film judge gave this film 4 on all eight with the count broken in three beats.
+Small birds in a sky multiply and merge: three eagles drawn far apart fused into a two-headed bird, and two hawks drawn
+in opposite corners grew a third and then fused (女娲 20, three takes). One large bird held: the visual "one single
+large dark-brown hawk with its wings spread wide ... it is the only bird in the picture, and the rest of the sky is
+thick drifting red-grey smoke", and the motion "the one hawk circles slowly near the top left of the sky ... there is
+only ever one bird in the sky and only ever two tigers, from the first frame to the last" (verified, 女娲 20 round 4:
+one hawk in every frame, checked at 24 fps through its bank). Its line still says eagles, plural: when one bird
+replaces several the line names, list the mismatch for the owner.
 
 **A repeated action comes out with the wrong count.** Asked for three shots, 后羿 34 shot four in two takes and faked
 one in another: its keyframe drew an arrow already nocked, Omni shot it in the first second, and three more
