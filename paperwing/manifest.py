@@ -94,6 +94,9 @@ Cloud Run uses (paperwing/job.py).
       "mood": {"38": "heroic-warm"},                  # optional, with "film": beats' music mood (heroic-warm,
                                                       # somber-tense, joyful-finale), as set in Paperwing's storyboard
                                                       # stage; free: the next render plays that cue under the beat
+      "cast": {"37": [], "39": ["hou-yi"]},           # optional, with "film": which characters beats show (their
+                                                      # characterIds, the sheets their keyframe and clip are sent),
+                                                      # as ticked in Paperwing's storyboard stage; retake to use it
       "recast": {"golden-harp": "An ornate…"},        # optional, on a film already made: characters' new
                                                       # descriptions; a changed one's sheet alone is drawn again
       "review": true                                  # optional: check the film when the run ends (paperwing/review.py;
@@ -193,6 +196,13 @@ beats in the retake. For a direction the clip model keeps failing (an action it 
 keyframe, as an owner edits it and presses that keyframe's Generate: a beat whose visual prompt changed loses its
 keyframe and its clip, and Auto Produce draws and animates it again (once: on the next run the prompt is the film's).
 For a picture that has to change (a group drawn as copies of one character sheet).
+
+"cast" (with "film") gives beats a new list of the characters they show, {"<beat>": [character ids]}, as an owner
+ticks them in Paperwing's storyboard stage: a beat's characterIds pick the sheets sent with its keyframe and its clip
+(an empty list: none, and the keyframe style-only, the storyboard's rule). Set at the start of each run; like "motion"
+it changes no picture or clip by itself, so retake those beats (or give them a "visual") to use it. For a character
+whose sheet Omni keeps pasting into a beat that should not show it whole (后羿's 金乌, the crow in each sun, hatched
+out of the struck suns in five takes of beats 37 and 39).
 
 "recast" (on a film already made: a "film" manifest, or a pilot or custom one run again on its folder) gives
 characters a new description, {"<character id>": text}, as an owner types it into Paperwing's style bible stage
@@ -373,6 +383,45 @@ def moods_from(m: dict) -> dict[int, str]:
             raise ManifestError(f'"mood": beat {k} needs one of {", ".join(MUSIC_MOODS)}')
         out[int(k)] = v
     return out
+
+
+def cast_from(m: dict) -> dict[int, list[str]]:
+    """The manifest's "cast": {"37": [], "39": ["hou-yi"]} -> {37: [], 39: ["hou-yi"]}; refuses anything else (the
+    ids are checked against the film's characters when the run sets them, set_cast)."""
+    if not m.get("film"):
+        raise ManifestError('"cast" goes with "film": it edits the beats of a film that has been made')
+    raw = m["cast"]
+    if not isinstance(raw, dict) or not raw:
+        raise ManifestError('"cast" must map beat numbers to lists of character ids, e.g. {"37": [], "39": ["hou-yi"]}')
+    out = {}
+    for k, v in raw.items():
+        if not (isinstance(k, str) and k.isascii() and k.isdigit() and int(k) >= 1):
+            raise ManifestError(f'"cast": {k!r} is not a beat number')
+        if not (isinstance(v, list) and all(isinstance(x, str) and x.strip() for x in v)):
+            raise ManifestError(f'"cast": beat {k} needs a list of character ids (an empty list for none)')
+        out[int(k)] = list(dict.fromkeys(x.strip() for x in v))
+    return out
+
+
+def set_cast(project: dict, cast: dict, mode: str) -> list[dict]:
+    """Give the beats in `cast` their characterIds, in place, as an owner ticks a scene's characters in Paperwing's
+    storyboard stage, with the storyboard's referenceMode rule ("full" with characters, "style-only" without) -> the
+    scenes that changed. Nothing is made again by itself: a retake of the beat sends its clip the new sheets, a new
+    "visual" its keyframe."""
+    scenes = _beats(project, cast, "cast", mode)
+    ids = {c.get("id") for c in project.get("characters") or [] if isinstance(c, dict)}
+    unknown = sorted({x for v in cast.values() for x in v if x not in ids})
+    if unknown:
+        raise ManifestError(f'"cast": {project.get("title")} has no character {", ".join(unknown)} '
+                            f'(its characters: {", ".join(sorted(i for i in ids if i))})')
+    changed = []
+    for b in sorted(cast):
+        s, want = scenes[b], cast[b]
+        mode_want = "full" if want else "style-only"
+        if s.get("characterIds") != want or s.get("referenceMode") != mode_want:
+            s["characterIds"], s["referenceMode"] = list(want), mode_want
+            changed.append(s)
+    return changed
 
 
 def set_moods(project: dict, moods: dict, mode: str) -> list[dict]:
@@ -898,6 +947,8 @@ def load(path: str) -> dict:
             m["_" + key] = prompts_from(m, key)
     if "mood" in m:
         m["_mood"] = moods_from(m)
+    if "cast" in m:
+        m["_cast"] = cast_from(m)
     if m.get("archive"):
         m["_archive"] = os.path.normpath(os.path.join(m["_dir"], m["archive"]))
         if not os.path.isfile(os.path.join(m["_archive"], "project_manifest.json")):
@@ -1110,6 +1161,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         set_motion(project, m["_motion"], mode)
     if "_mood" in m:
         set_moods(project, m["_mood"], mode)
+    if "_cast" in m:
+        set_cast(project, m["_cast"], mode)
     if "_visual" in m:
         if stages and not {"keyframes", "videos"} <= set(stages):
             raise ManifestError(f'"visual" needs the stages keyframes and videos (this run\'s stages: {" ".join(stages)})')
@@ -1263,7 +1316,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         with studio.lock:
             if apply_render_options(studio.p, m, log):
                 studio.save()
-    if "_lines" in m or "_motion" in m or "_visual" in m or "_recast" in m or "_mood" in m:
+    if "_lines" in m or "_motion" in m or "_visual" in m or "_recast" in m or "_mood" in m or "_cast" in m:
         with studio.lock:  # as typed into Paperwing's storyboard stage (and its style bible stage: "recast")
             was = json.dumps(studio.p, sort_keys=True)
             changed = set_lines(studio.p, m["_lines"], mode) if "_lines" in m else []
@@ -1272,6 +1325,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             if mooded:
                 log(f"[paperwing] new music mood for beat {', '.join(str(s['index']) for s in mooded)}: free, the "
                     "next render plays it")
+            cast = set_cast(studio.p, m["_cast"], mode) if "_cast" in m else []
+            if cast:
+                log(f"[paperwing] new cast for beat {', '.join(str(s['index']) for s in cast)}: retake them (or give "
+                    "them a new picture) to send their clips the new sheets")
             drawn = set_visual(studio.p, m["_visual"], mode) if "_visual" in m else []
             if "_recast" in m:  # logged above (recast_lines)
                 set_recast(studio.p, m["_recast"])

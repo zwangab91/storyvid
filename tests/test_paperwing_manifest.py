@@ -307,6 +307,42 @@ def test_a_film_manifest_can_give_beats_new_motion_used_by_their_retakes(tmp_pat
         M.run(manifest(tmp_path, "far", film=True, motion={"99": words}), out, log=quiet)
 
 
+def test_a_film_manifest_can_give_beats_a_new_cast_used_by_their_retakes(tmp_path, gem):
+    """"cast" sets beats' characterIds as ticked in Paperwing's storyboard stage (an empty list: style-only, the
+    storyboard's rule). Nothing is made again by itself; the beat's retake sends its clip only the new cast's sheets."""
+    out = str(tmp_path / "out")
+    M.run(manifest(tmp_path, pilot="pilot-kuafu"), out, log=quiet)
+    before, n = project(out), len(gem.calls)
+    b = next(s for s in before["scenes"] if s.get("characterIds"))
+    k = b["index"]
+    images = lambda call: sum(1 for x in call[2]["input"] if x.get("type") == "image")
+    mf = manifest(tmp_path, "cast", film=True, cast={str(k): []})
+    said = []
+    M.run(mf, out, log=said.append)
+    after = next(s for s in project(out)["scenes"] if s["index"] == k)
+    assert len(gem.calls) == n and any(f"new cast for beat {k}" in x for x in said)
+    assert after["characterIds"] == [] and after["referenceMode"] == "style-only"
+    assert after["videoClipUrl"] == b["videoClipUrl"]  # kept until it is retaken
+    M.run(mf, out, retake=(k,), log=quiet)
+    made = clip_calls(gem.calls[n:])
+    assert len(made) == 1 and images(made[0]) == 1  # the keyframe alone: no sheet
+    M.run(manifest(tmp_path, "back", film=True, cast={str(k): b["characterIds"]}), out, retake=(k,), log=quiet)
+    again = clip_calls(gem.calls[n:])
+    assert len(again) == 2 and images(again[1]) == 1 + len(b["characterIds"][:4])
+    assert next(s for s in project(out)["scenes"] if s["index"] == k)["referenceMode"] == "full"
+    for bad, why in (({"pilot": "pilot-kuafu", "cast": {"2": []}}, "goes with"),
+                     ({"film": True, "cast": {"2": "kuafu"}}, "list of character ids"),
+                     ({"film": True, "cast": {"2": [""]}}, "list of character ids"),
+                     ({"film": True, "cast": {"x": []}}, "not a beat number"),
+                     ({"film": True, "cast": {}}, "must map")):
+        with pytest.raises(M.ManifestError, match=why):
+            M.load(manifest(tmp_path, "bad", **bad))
+    with pytest.raises(M.ManifestError, match="no character nobody"):
+        M.run(manifest(tmp_path, "who", film=True, cast={"2": ["nobody"]}), out, log=quiet)
+    with pytest.raises(M.ManifestError, match="no beat 99"):
+        M.run(manifest(tmp_path, "far", film=True, cast={"99": []}), out, log=quiet)
+
+
 def test_a_film_manifest_can_give_a_beat_a_new_picture(tmp_path, gem):
     """"visual" sets a beat's visual prompt as an owner edits it and presses the keyframe's Generate: that beat's
     keyframe is drawn again from it and animated again, once; nothing else is made again."""

@@ -249,7 +249,12 @@ group Paperwing's keyframes draw as copies of one character sheet: Kuafu's elder
 (`{"38": "heroic-warm"}`, one of `heroic-warm`, `somber-tense`, `joyful-finale`) sets beats' music mood, which of
 the film's Lyria cues plays under them, as an owner picks it in the storyboard stage (`set_moods`): free when the film
 already has that cue, and the next render plays it (Jack's beat 38: its somber-tense cue faded to about -62 dB under
-the line, so the music seemed to stop; heroic-warm carries on from beat 37's). Its `"recast"`
+the line, so the music seemed to stop; heroic-warm carries on from beat 37's). Its `"cast"` (`{"37": [],
+"39": ["hou-yi"]}`) sets which characters beats show, their `characterIds`, as an owner ticks them in the storyboard
+stage (`set_cast`, with the storyboard's rule: `referenceMode` "full" with characters, "style-only" without): those
+pick the sheets sent with the beat's keyframe and clip. Like `"motion"` it makes nothing again by itself; the beat's
+retake sends Paperwing's own clip request with the new cast's sheets (后羿's beats 37 and 39: five takes hatched the
+金乌 sheet's crow out of the struck suns, the crow the keyframe already draws flat inside each sun). Its `"recast"`
 (`{"golden-harp": "An ornate standing harp…"}`) gives a character a new description and draws only that sheet again
 (a deviation: "Deliberate deviations" below).
 
