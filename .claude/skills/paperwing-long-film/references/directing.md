@@ -523,7 +523,10 @@ folded", "no bird appears", "each falling sun stays a plain disc"). Every take w
 sheet's. When a beat should show a character only as part of something else, don't send its sheet: the manifest's
 `"cast"` ({"37": [], "39": ["hou-yi"]}) sets the beat's characters as the storyboard stage does, and a retake sends
 the clip only those sheets. Then name no creature at all: "one flat golden disc with nothing leaving it ... no bird,
-crow or wing appears anywhere" (untested, round 4).
+crow or wing appears anywhere" (verified, 后羿 37 and 39 round 4: no bird in either take, the first of six). The
+cast removes the creature, not the other faults: 39 then shot the sun the keyframe's arrow points at instead of the
+one named, re-made it, and "nothing flies back toward him" brought a fireball down at his feet. Shoot first what the
+drawn arrow aims at, and say where the pieces fall ("flutter down far away behind the distant ridges").
 
 **A size phrase met by changing the other figure.** Jack 28: "the giant's head stays as big as Jack" was met by Jack
 growing to 1.3 times his size. Say which figure keeps its size: "Jack stays the same small size as in the first
