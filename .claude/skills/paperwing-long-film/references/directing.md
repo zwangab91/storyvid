@@ -220,10 +220,16 @@ never lays it down on the threads ... She ends still sliding the shuttle slowly 
 sprouting a branch that then vanished (verified, 大禹 5). Something the line introduces fades in from nothing unless
 the keyframe already shows it: draw it there (verified, Nightingale 12, the bird already perched). Never ask for a
 thing to vanish, fade or disappear: show it going (flying off and growing smaller, behind something) or keep it.
-Untested (round 2): plank doors pushed open swung out, vanished, and other doors faded in, already open inward (愚公
-42, twice), so ask for the inward swing Omni ends on anyway, "until each door stands wide open against the inside wall
-... in plain view to the last frame"; a fan grew in an empty hand under a breeze ribbon although the motion said
-"nothing new appears" (后羿 35), so say which hands hold what and that "every other hand stays empty" (verified,
+Plank doors pushed open swung out, vanished, and other doors faded in, already open inward (愚公 42, three takes,
+including one asking for the inward swing). What held was drawing the end state and asking for no door movement at
+all: the keyframe redrawn with both doors already wide open inward, flat against the inside walls, and "The two doors
+stay wide open, flat against the inside walls at each side and in plain view the whole time, and never move; there
+are only these two doors" (verified, 愚公 42 round 3: best of four takes). A mother's baby melted out of her arms
+three times in one clip (Monkey King 33); "stays sitting exactly as in the first frame with both arms wrapped round
+her one small baby, rocking it gently; she never stands, lifts her arms or lets go, and the baby stays hugged to her
+chest in plain view to the last frame" kept it (verified, Monkey King 33 round 3, which also kept nine monkeys from
+cloning, each placed by name, with "each stays one monkey, and none appears, leaves or changes places"). A fan grew in
+an empty hand under a breeze ribbon although the motion said "nothing new appears" (后羿 35), so say which hands hold what and that "every other hand stays empty" (verified,
 后羿 35 round 2: the empty hand at the brow stayed empty).
 
 **Extra things appear: a second sun, trees growing, flowers.** Negate them in the motion prompt: "there is only ever
