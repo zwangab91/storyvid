@@ -397,6 +397,13 @@ own cap, Nightingale 45). Twice in a row is the request, not chance. One action 
 picture (verified, 愚公 35 round 2). Untested (round 2): draw the pose Omni goes to anyway and give that character nothing to do (49); frame the object out (45);
 "His head stays bare and his one straw hat hangs on his back the whole time" (32). "One continuous shot, no cut" did
 remove 后羿 39's cut inside the clip (verified for the cut; the beat failed on other counts).
+When the same keyframe pastes a different sheet in each take (the Ugly Duckling 27: the cat's sheet as a giant cat
+in the old woman's chair, then the duckling's bust as a bodiless second head stacked on him, already in frame 0),
+send the clip no sheets at all: `"cast": {"27": []}`, the same keyframe, and one action ("the hen and the cat scold
+him; everyone else stays as drawn ... each with one head"). The keyframe alone held all four characters on model
+(verified, the Ugly Duckling 27 round 3: no extra head, it opens on its keyframe, nobody drifts off-model). It suits
+a short beat whose keyframe already draws everyone and in which nobody moves far; a long beat with a character who
+turns or travels still needs that character's sheet.
 
 **Omni refuses a clip: "Interpolation duration 12 seconds exceeds maximum duration 10 seconds".** Intermittent and
 unbilled; the run saves the rest. One re-run of the same manifest asks only for the missing clip and has filled it.
