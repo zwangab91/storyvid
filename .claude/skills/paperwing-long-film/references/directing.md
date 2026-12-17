@@ -140,7 +140,14 @@ step, and he stays solid and in plain view to the last frame" (verified, 女娲 
 the very first frame ... walk briskly away ... at a steady pace" (verified, Nightingale 34 round 2: backs to us,
 shrinking steadily from frame 0). Giants drawn
 small from high behind, with the camera rising and pulling back, still walked in place, drawn big again and pushed
-in (愚公 40 round 2); round 3 redraws them smaller still.
+in (愚公 40 round 2); rounds 3 and 4 are under "A small creature at its sheet's size" (sheets repaint them big; no
+sheets walk them on the spot).
+A climb is a travel beat too: Jack climbing down the beanstalk stayed on the spot for a whole clip (Jack 44 round 3).
+The vertical tracking shot moved him: "One continuous shot: the camera moves slowly down the beanstalk together with
+Jack, keeping him the same size in the middle of the frame, and the braided stalk and its leaves slide smoothly up
+past him without changing shape. Jack climbs down hand over hand and foot after foot the whole time ... Jack is still
+climbing down at the last frame" (verified, Jack 44 round 4: the stalk slid up past him in two moves, his hands and
+knees reaching for vines, the giant's boots following at the top edge).
 
 **Travelling: they walk backwards, or crab sideways.** Two ways a travel beat reads as people walking the wrong way,
 both missed by the film and clip judges (愚公 v7, beats 17, 16, 9 and 21; the owner caught it):
@@ -551,6 +558,10 @@ size phrase dropped, her back-view details listed: ears, crossed apron straps, t
 0.07 of the frame tall, for a near one 0.39 tall in one frame inside the dissolve, then ran her up the street two
 doors tall. Round 3, with "exactly as small as in the first frame", had kept her small. Keep a phrase saying she
 stays that size, and name only details that can be seen at that size: Omni draws her big enough to show them.
+A tiny figure who must vanish behind something: sent no sheets, the falling giant stayed tiny (Jack 47 round 3), and
+"drops behind the crest of the big hill, the whole of him hidden by it at once; he stays tiny and never grows
+larger. A moment later a small puff of brown dust, small with distance, rises far away from behind the crest" put
+the landing behind the hill on its word (verified, Jack 47 round 4; round 3's dust burst up in front of the hill).
 Two far-off travellers carried both ways: with their sheets, the giants drawn at a fifth of the frame were repainted
 at the sheets' size from frame 0 but then really walked away, shrinking to about half (愚公 40 round 3, kept: still
 half the frame when the line says they can no longer be seen). With no sheets and "from the first frame they are as
