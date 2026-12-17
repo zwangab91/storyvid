@@ -173,7 +173,7 @@ as frame 0. Draw the pose *before* the action, then direct the action:
 - A hand-hold for the whole clip: "takes Yu's empty hand ... and keeps hold of it to the end" let go twice, once under
   the very line that names the hold, and ended apart, so the next beat's "let go" was spent (大禹 36 round 3). Name the
   hands and the grip to the last frame: "from then to the last frame his two hands stay closed around Yu's hand and
-  never open or let go" (untested, round 4).
+  never open or let go" (verified, 大禹 36 round 4: held in both his hands, checked every 1/8 s, to the last frame).
 - Both arms raised get a tool each. "The four cheer, holding up their tools" gave the young man a second shovel in
   his raised free hand, then fused the two into one double-bladed tool (大禹 40 round 2, a blocker the take before
   did not have). Name each person's one tool and that nobody picks up a second one; don't ask for raised tools.
