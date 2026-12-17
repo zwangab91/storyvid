@@ -235,8 +235,12 @@ one in another: its keyframe drew an arrow already nocked, Omni shot it in the f
 draw-and-shoot cycles of about 2 s fit in the 8 s left. Each reload right after that first shot broke too (an arrow
 popping in, a dry release, an arrow flying back out of the sky onto the bow). Draw the pose before the first cycle
 (the string empty, the hand at the quiver) so that the counted cycles fill the clip, and end on the last one still
-happening ("the third arrow ... is still flying up out of the frame at the last frame"). Count the cycles yourself in
-the frames (round 3, untested).
+happening ("the third arrow ... is still flying up out of the frame at the last frame"). What finally held, after
+four failed takes, spells out each release and when the hand may move: "pulls the string back to his cheek with that
+same hand and holds it there; then his fingers open, and only then does the whole arrow leave the bow ... Only after the
+arrow has flown does his drawing hand drop ... Exactly three arrows fly, each only when his fingers let go of the
+string" (verified once, 后羿 34 round 7: three arrows, no phantom, no arrow hanging in the air). Count the cycles
+yourself in the frames.
 
 **A crow hatches out of a struck sun (金乌).** With the 金乌 sheet sent with the beat, an arrow striking a sun makes
 Omni hatch a big bird out of it, usually black and two-legged, that flies off or falls burning, feet up (后羿 37 in
@@ -251,7 +255,12 @@ arrow aims at, and say the count first (round 3, untested). In 37, where the lin
 "drops straight down like a stone, wings folded and legs tucked ... no bigger than in its sun" hatched a crow the
 size of a sun at the strike, with the arrow frozen in the sky behind it: asking for the crow at all brings the
 sheet's bird. Round 3 sinks the whole struck sun "like a setting sun, a bright golden disc with its small flat crow
-silhouette inside" (untested). Sending a strike beat without the 金乌
+silhouette inside" (untested). A falling sun that re-formed from its own smoke (39, round 6: three, two, three,
+two, one) stopped when the fall left nothing behind and the aim had a direction: "drops slowly straight down and sinks
+whole behind the far blue-green ridges like a setting sun, leaving no flame and no smoke behind it; where it was, the
+sky stays plain clear orange to the last frame ... swings his aim to the right until the arrow points straight at the
+middle sun ... still sinking toward the far ridges at the last frame ... Three suns, then two, then one" (verified,
+后羿 39 round 7: the count right in every frame, no bird, no smoke). Sending a strike beat without the 金乌
 sheet would be surer: a code change and the owner's call. A crow that must stay in its sun: "keeps facing us the whole
 time ... and never turns sideways; its three legs ... stay planted on the sun's lower rim in plain view to the last
 frame" (verified, 后羿 9). Asked to drift with its sun, 后羿 8's crow turned side-on, lost a leg and flew out: the
