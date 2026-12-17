@@ -513,6 +513,12 @@ wall with nothing behind them, and count them ("only three people"). Small figur
 crossing anything: a second, identical 禹 dug beside the first for the whole of 大禹 29 (five diggers for the
 keyframe's four). Untested (round 2): name each digger in the visual and count them in the motion, "There are only
 ever four diggers and only one Yu".
+An escape out of a door doubles everyone in it: Jack running out with the harp gave two Jacks, a cut inside the
+clip, a second giant at the door and the waking giant a log for a club (Jack 43, two takes). Draw the runner already
+in the far doorway and keep everyone where they are: "One continuous shot with no cut, the camera still ... his
+hands stay empty, he stays seated facing left ... his feet stay planted on the same spot the whole time: he takes no
+step, and he stays solid and in plain view to the last frame. There is only one Jack and one giant" (verified, Jack
+43 round 3: one of each to the last frame, no cut, no club, the harp on the same side throughout).
 
 **Two people standing close fuse at the arms or tools.** The brothers' inner arms clasped and became one arm with a
 single hand (愚公 37, two takes); two farmers' hoes fenced and crossed whenever one was lifted (后羿 10, two takes).
@@ -540,6 +546,18 @@ at Chang'e's shoulder (嫦娥 40). Drawn already standing beside her in frame 0,
 Thumbelina 42 round 3: 1.62 times her height, though 3 was asked): the image model sets the size, so check the
 keyframe's size before paying for the clip. Untested:
 "no higher than the red sash at her waist", something drawn at that height (嫦娥 40); a medium shot for Nightingale 5.
+A tiny far-off figure sent no sheet needs its size said too. Town Mouse 44 round 4 (`"cast": {"44": []}`, the
+size phrase dropped, her back-view details listed: ears, crossed apron straps, tail) swapped the keyframe's mouse,
+0.07 of the frame tall, for a near one 0.39 tall in one frame inside the dissolve, then ran her up the street two
+doors tall. Round 3, with "exactly as small as in the first frame", had kept her small. Keep a phrase saying she
+stays that size, and name only details that can be seen at that size: Omni draws her big enough to show them.
+Two far-off travellers carried both ways: with their sheets, the giants drawn at a fifth of the frame were repainted
+at the sheets' size from frame 0 but then really walked away, shrinking to about half (愚公 40 round 3, kept: still
+half the frame when the line says they can no longer be seen). With no sheets and "from the first frame they are as
+small as in this picture", the clip opened on the keyframe at its size with both giants on model, but walked them on
+the spot and pushed in (round 4; the wording changed too, so the cause is not isolated). Five takes never reached
+"out of sight". Untested: let the beat end on the empty far hills, the giants gone behind them, instead of asking
+for a shrink.
 
 **Action played ahead of its line.** The swallow woke in Thumbelina 31 when 33 says he opened his eyes; a tulip
 opened while she kissed its closed petals. Keep the payoff for its own beat in the motion: "his eyes stay shut, his
