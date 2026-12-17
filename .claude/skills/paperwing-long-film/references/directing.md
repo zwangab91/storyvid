@@ -326,6 +326,9 @@ both verified. A held pose can hold while something else keeps moving (the coupl
 but not a hand held in mid-air: 后羿 41's drifted though his face kept moving. Untested (round 2): give the last
 seconds the line's own action with the props kept: "hugs both against his chest and slowly bows his head ... still
 hugging them in front of him to the last frame; he never puts them on his back or over his shoulder" (嫦娥 4).
+A clip that walks back to its opening pose (Thumbelina 23: welcomed in, she stepped back to the doorstep) held once
+the end of the action was drawn as frame 0, the mouse's paw already on her shoulder in the doorway, with "the pose holds
+to the last frame" (verified, Thumbelina 23 round 3).
 
 **The clip opens on something else** (free check "does not open on its keyframe", likeness < 0.8). Begin the motion
 from the keyframe's pose: "Starting from his low kneeling pose, Kuafu slowly sinks down to lie on his side ..." [33].
@@ -338,7 +341,9 @@ leaves, it passed in round 2); a feather drawn lying on the
 water floated for 4 s under "even a feather could not float" (嫦娥 17); a face drawn beaming beamed at the saddest line
 (Thumbelina 41). The same fault in two takes: look at the keyframe first, and redraw it to hold only what may be there
 at frame 0 (empty baskets, a full crown of leaves, the feather half under). Verified on 愚公 19: empty baskets held
-out over the drop, a clean ledge and the splash drawn out at sea, and nothing fell in round 2.
+out over the drop, a clean ledge and the splash drawn out at sea, and nothing fell in round 2. Verified again on Thumbelina 13 (round 3): after two takes in which Omni only nicked a whole
+stem, the stem drawn already bitten in two (a stub under the pad, a ragged lower piece, a gap of water between) never
+joined, and the gap widened to the last frame.
 
 **The face plays the wrong feeling, or plays to the camera.** Thumbelina beamed and cheered at "where the sun never
 shines. 'Goodbye, bright sun!'" (41); villagers smiled at the camera instead of looking up at the hero (后羿 36); the
@@ -489,7 +494,9 @@ Death's hand and much smaller than his head"). Something that flies in as a spec
 swallow landed as tall as Thumbelina, just before she hides behind one of his feathers (Thumbelina 42, two takes);
 "the great white flower ... reaches only up to his breast" took 45 from 1.06 to 1.6 times her height (verified, though
 3 was asked). The image model also misses sizes against a body part: "ear tips below her elbow" drew the rabbit's ears
-at Chang'e's shoulder (嫦娥 40). Untested (round 2): the swallow drawn big and close from frame 0 (Thumbelina 42);
+at Chang'e's shoulder (嫦娥 40). Drawn already standing beside her in frame 0, the swallow kept the keyframe's size to the last frame (verified,
+Thumbelina 42 round 3: 1.62 times her height, though 3 was asked): the image model sets the size, so check the
+keyframe's size before paying for the clip. Untested:
 "no higher than the red sash at her waist", something drawn at that height (嫦娥 40); a medium shot for Nightingale 5.
 
 **Action played ahead of its line.** The swallow woke in Thumbelina 31 when 33 says he opened his eyes; a tulip
