@@ -152,6 +152,12 @@ as frame 0. Draw the pose *before* the action, then direct the action:
   right, lands on the far bank and runs straight on toward the right without stopping or turning; the camera follows
   him across, the blazing sun stays ahead of him ..." [12]
 
+**A jump that hangs in the air.** "Leaps up toward her" kept 后羿 in the air for about 2 s, lingering at the top like
+slow motion (嫦娥 34, the posted take and round 2), so he seemed to fly after her. Ask for short jumps and say how
+they end: "three short quick jumps one after another on the same spot: each time he springs up with one arm
+stretched high and lands back on his feet at once, his sandals off the ground only for a moment, and he never stays up
+in the air ... After the third jump he stands on the ground" (verified, 嫦娥 34 round 3: three jumps of 0.55 s each).
+
 **A prop changes hands, floats, doubles or vanishes.** The commonest continuity break (Kuafu's staff). Three rules:
 - Say "**the staff stays in the same hand**" or "it never changes hands". **Naming a hand** ("in his right hand") in a
   motion prompt **makes Omni swap hands** when the keyframe drew it in the other one. [10, 12, 14, 23]
@@ -259,7 +265,10 @@ beats.
 sheet, so four elders come out as one elder four times. Name each member's distinct features in the visual: "four
 small-scale Tribe Elders who each look clearly different (a stooped grandmother with a silvery bun, a bald grandfather
 with a long white beard, a round-faced grandmother with two grey braids, and a thin grandfather with a wispy
-moustache and a cloth cap)" [3]; the same for the children [4, 7, 40, 41] and the travellers [39].
+moustache and a cloth cap)" [3]; the same for the children [4, 7, 40, 41] and the travellers [39]. Count them in the
+motion too, and keep the space beside them empty, or a sixth one fades in there: "There are only ever these five
+children, the same five from the first frame to the last, and the paved yard to their left stays empty" (verified,
+嫦娥 47 round 3, after a sixth child faded in beside the five in round 2).
 
 **A crowd asked to dance or mill about doubles and morphs** (嫦娥 7, the owner's dancer: a woman's shape jittered, a
 man and a woman doubled, a dancer's short hair became a bun, under "dance in a ring ... clapping ... the camera slowly
