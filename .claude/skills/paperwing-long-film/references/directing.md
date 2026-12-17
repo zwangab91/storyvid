@@ -483,7 +483,9 @@ a thing: "The jewelled bird is a stiff toy, not yet wound up: it stands perfectl
 folded and its slender silver-and-gold tail folded behind it, never spreading or fanning out" (verified, 25). Even
 "perfectly still" lets it turn its head now and then (37, minor). Where the line has it sing:
 "only its beak moves, and its wings and slender tail stay folded, never fanning out" (verified, Nightingale 29 round
-2: folded in every frame).
+2: folded in every frame). Keep the toy's line in every later rewrite of the beat, even one about someone else: when
+round 3 of Nightingale 49 cut "the one jewelled bird ... stays silent and still on its cushion" to "the crown, sword,
+banner and jewelled bird stay where they are", the same keyframe's toy flapped and split into two birds.
 
 **A head shake that never happens.** "Keeps his eyes on the open brass hatch ... and slowly shakes his head" held his
 gaze, and with it his head: it only tilted (Nightingale 32). Ask for the shake alone, with something that swings with
@@ -499,14 +501,25 @@ face turning left, then right, then left" (both untested).
 arm in one frame, and the raised sleeve came out crimson with a gold dragon, from his sheet's imperial robe, while the
 rest of him stayed in his ivory sleeping robe (Nightingale 49). A limb that moves far, fast, is redrawn from the sheet.
 Keep the gesture small and name the clothes: "laughs warmly and nods ... one hand staying on his heart; his robe stays
-plain pale ivory, both sleeves too" (untested, round 3).
+plain pale ivory, both sleeves too" (verified, Nightingale 49 round 3: hand on his heart, both sleeves ivory in every
+frame).
 
 **Google refuses the clip: "guardrails related to third-party content".** Omni refused 后羿 34 and 41 (Dec 17) with
 `400 : Input blocked ... guardrails related to third-party content`: both keyframes were frontal, heroic close-ups of
 a young archer in a topknot, the look of a studio-animation hero, while 27, from behind, passed in the same run. The
 refusal is not billed and is not chance. Redraw the shot so the face is not its subject: a three-quarter back view,
-the figure smaller, "he never turns toward the camera" in the motion (untested). Treat it as a warning about the
-look as well: a published film must not resemble a studio's character.
+the figure smaller, "he never turns toward the camera" in the motion (verified, 后羿 34 and 41 round 3: both clips
+made, his face never toward us). Treat it as a warning about the look as well: a published film must not resemble a
+studio's character.
+
+**A sheet's creature hatched out of the picture.** 后羿's 金乌 is the crow inside each sun, which the keyframes draw as
+a small flat silhouette. In five takes of beats 37 and 39 a struck sun hatched the 金乌 sheet's bird, a big black crow
+that flapped, rode the sun down or crashed at the archer's feet, whatever the wording ("drops like a stone, wings
+folded", "no bird appears", "each falling sun stays a plain disc"). Every take whose motion named the crow brought the
+sheet's. When a beat should show a character only as part of something else, don't send its sheet: the manifest's
+`"cast"` ({"37": [], "39": ["hou-yi"]}) sets the beat's characters as the storyboard stage does, and a retake sends
+the clip only those sheets. Then name no creature at all: "one flat golden disc with nothing leaving it ... no bird,
+crow or wing appears anywhere" (untested, round 4).
 
 **A size phrase met by changing the other figure.** Jack 28: "the giant's head stays as big as Jack" was met by Jack
 growing to 1.3 times his size. Say which figure keeps its size: "Jack stays the same small size as in the first
@@ -584,7 +597,9 @@ different framing (a close two-shot after a wide one) and name in it what the li
 The same holds for one redrawn keyframe after an old one: it copies the place and whoever is in it. The Nightingale's
 13 (the court on its way to the wood) copied 12's tree, branch and the singing nightingale, whom the court must not
 find until 16. When the scene moves on, name the new place and its framing ("deep inside the wood ... a narrow path
-coming straight toward us between two rows of tall trunks, no big tree in the foreground").
+coming straight toward us between two rows of tall trunks, no big tree in the foreground") and leave out anyone who
+is not there yet ("no bird anywhere in the picture: the branches hold only leaves"; verified, Nightingale 13 round 3:
+no bird in any frame, the six people kept).
 
 ## 5. Writing a motion override
 
