@@ -118,8 +118,9 @@ quarters of the frame's height, 40 at nine tenths: marching on the spot) or alre
 36: two seconds of walk, then 4.6 s stepping in place). "Hurry away ... lifting their silk hems" hurried in place for
 2.4 s, drifting toward us, before they receded (Nightingale 34). Overlaying the first and last frames shows a treadmill
 at once. Where the line does not need the journey, give it its action on the spot: "His bare feet stay planted flat
-on the same spot the whole time: he takes no step" (verified, 愚公 38 round 2, heaving at the mountain). Untested
-(round 2): "from the very first frame ... walk briskly away ... at a steady pace" (Nightingale 34). Giants drawn
+on the same spot the whole time: he takes no step" (verified, 愚公 38 round 2, heaving at the mountain). "From
+the very first frame ... walk briskly away ... at a steady pace" (verified, Nightingale 34 round 2: backs to us,
+shrinking steadily from frame 0). Giants drawn
 small from high behind, with the camera rising and pulling back, still walked in place, drawn big again and pushed
 in (愚公 40 round 2); round 3 redraws them smaller still.
 
@@ -458,8 +459,8 @@ beak closed, to the last frame".
 
 **Someone else acts the line, or the speaker turns to the wrong person.** During the emperor's "Then she shall never
 come back" the Music Master scowled, opened his mouth and flung out his arm, so the wrong man seemed to say it
-(Nightingale 28). Untested (round 2): give the speaker one action toward what he speaks of and still the others in
-words, "the emperor ... turns toward the empty open birdcage beside him and points down at it ... The Music Master
+(Nightingale 28). Give the speaker one action toward what he speaks of and still the others in words (verified,
+Nightingale 28 round 2: the Music Master's mouth stayed closed in every frame), "the emperor ... turns toward the empty open birdcage beside him and points down at it ... The Music Master
 stands still, his mouth closed, the scroll upright against his chest". Verified neighbours: the dying emperor reached
 toward Death at "Sing, jewelled bird!" until the motion said where he looks and where he never turns, "gazes at the
 silent jewelled bird in front of his face ... he never turns toward Death" (Nightingale 37); a pointing finger ran
@@ -471,15 +472,32 @@ and for 9 s in 29); a harp's carved bird head grew wings and flapped (Jack 48). 
 creature as that creature, and any action asked of it ("sings stiffly ... ticking its head", 29) sets it off. Keep it
 a thing: "The jewelled bird is a stiff toy, not yet wound up: it stands perfectly still on its silk lining, its wings
 folded and its slender silver-and-gold tail folded behind it, never spreading or fanning out" (verified, 25). Even
-"perfectly still" lets it turn its head now and then (37, minor). Untested (round 2), where the line has it sing:
-"only its beak moves, and its wings and slender tail stay folded, never fanning out" (29).
+"perfectly still" lets it turn its head now and then (37, minor). Where the line has it sing:
+"only its beak moves, and its wings and slender tail stay folded, never fanning out" (verified, Nightingale 29 round
+2: folded in every frame).
 
 **A head shake that never happens.** "Keeps his eyes on the open brass hatch ... and slowly shakes his head" held his
 gaze, and with it his head: it only tilted (Nightingale 32). Ask for the shake alone, with something that swings with
 it, and keep it going: "slowly shakes his head from side to side, again and again, his wide conical hat swinging left
-and right with it, his mouth closed in a sad frown ... he is still shaking his head at the last frame" (verified,
-Nightingale 29). "Slowly shakes her head, sad and not smiling, her eyes lowered" gave one slow sway, enough for a
-gentle refusal (verified, Thumbelina 36). 32 is retaken without the gaze (untested).
+and right with it, his mouth closed in a sad frown ... he is still shaking his head at the last frame" (Nightingale 29, round 1; the same words gave one slow lean and a hold in round 2, so a shake is a draw).
+"Slowly shakes her head, sad and not smiling, her eyes lowered" gave one slow sway, enough for a gentle refusal
+(verified, Thumbelina 36). The pose decides more than the words: a figure drawn bent low over a bench, looking down,
+never shook in three takes, with or without the gaze, and lifted his head up and down instead (Nightingale 32). Draw
+him upright, facing us, and ask only for the shake; round 3 of 29 also starts it "from the very first frame ... his
+face turning left, then right, then left" (both untested).
+
+**A big gesture pulls in the sheet's costume.** "Raises one wide sleeve in a cheerful greeting" raised the emperor's
+arm in one frame, and the raised sleeve came out crimson with a gold dragon, from his sheet's imperial robe, while the
+rest of him stayed in his ivory sleeping robe (Nightingale 49). A limb that moves far, fast, is redrawn from the sheet.
+Keep the gesture small and name the clothes: "laughs warmly and nods ... one hand staying on his heart; his robe stays
+plain pale ivory, both sleeves too" (untested, round 3).
+
+**Google refuses the clip: "guardrails related to third-party content".** Omni refused 后羿 34 and 41 (Dec 17) with
+`400 : Input blocked ... guardrails related to third-party content`: both keyframes were frontal, heroic close-ups of
+a young archer in a topknot, the look of a studio-animation hero, while 27, from behind, passed in the same run. The
+refusal is not billed and is not chance. Redraw the shot so the face is not its subject: a three-quarter back view,
+the figure smaller, "he never turns toward the camera" in the motion (untested). Treat it as a warning about the
+look as well: a published film must not resemble a studio's character.
 
 **A size phrase met by changing the other figure.** Jack 28: "the giant's head stays as big as Jack" was met by Jack
 growing to 1.3 times his size. Say which figure keeps its size: "Jack stays the same small size as in the first
@@ -554,6 +572,10 @@ Redrawing two neighbouring beats in one run: the later keyframe is drawn with th
 reference, so it can come out a near copy of the new picture before it (牛郎织女 round 6: 43 copied the redrawn 42,
 lost the ball of thread its line names, and its clip opened zoomed in, likeness 0.58). Give the second one a clearly
 different framing (a close two-shot after a wide one) and name in it what the line needs that the first does not show.
+The same holds for one redrawn keyframe after an old one: it copies the place and whoever is in it. The Nightingale's
+13 (the court on its way to the wood) copied 12's tree, branch and the singing nightingale, whom the court must not
+find until 16. When the scene moves on, name the new place and its framing ("deep inside the wood ... a narrow path
+coming straight toward us between two rows of tall trunks, no big tree in the foreground").
 
 ## 5. Writing a motion override
 
