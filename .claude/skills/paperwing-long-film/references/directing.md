@@ -354,7 +354,11 @@ action; also 后羿 17, "Everyone keeps their back to us the whole time and nobo
 A walk away that opens on standing turns too: 大禹 32's "Yu walks away from us down the moonlit lane" stood him
 still for 2 s first, then turned him to the camera as a different man (bald crown, another face) before he walked.
 Start the walk at frame 0 and lock the back view the same way: "From the very first frame Yu walks away from us ...
-He keeps his back to us the whole time ... we never see his face" (untested, round 4).
+He keeps his back to us the whole time ... we never see his face" (verified, 大禹 32 round 4: no turn, one man, one
+hat, though he took slow short steps near the spot for 3 s). Don't then push the pace: round 5's "walks briskly away
+... with long, purposeful strides: every step carries him clearly farther ... about half his first size" walked him
+backwards toward the camera for 0.6 s (growing 1.4×) before he slowed to round 4's pace, so round 4's take went back.
+Asking a figure drawn big in the keyframe to shrink to a set size fights the picture; a slow walk away is acceptable.
 
 **A body flips its facing in one frame** (front to back, or a mirror flip). It comes with a turn, a lift or a flight
 the motion asked for. Remove the turn and say which way the body faces: "his body facing us the whole time ... He
