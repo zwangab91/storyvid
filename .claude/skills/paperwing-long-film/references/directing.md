@@ -113,7 +113,15 @@ shot Omni makes anyway, a tracking shot, or movement along the camera axis:
 
 The tracking shot is a draw, not a guarantee: in 愚公 v8 the same wording tracked in beat 9 and stayed a treadmill in
 16 and 21 (profile, facing the right way, the land never moved). Away from the camera, seen from behind and shrinking,
-has been the surer of the two; check every travel beat in a strip whichever you choose.
+has been the surer of the two; check every travel beat in a strip whichever you choose. But the walk away depends on a
+small figure, and the image model would not draw one: 牛郎织女 10 asked three times for a man and his ox small in the
+middle distance ("no taller than a fifth of the picture's height, their feet on the halfway line") and got them 43 %,
+then 31–34 % tall with their feet at the bottom, and all three takes walked in place. Redrawn in profile facing the
+sun they walk toward, "The camera tracks sideways along with them as the old ox and Niulang walk home at a steady pace
+toward the setting sun on the left: the rice fields, willows and far hills glide past behind them toward the right.
+Both keep facing left, the way they walk, the whole time" tracked at once (verified, 牛郎织女 10 round 4: the path at
+their feet moved 640 px under hooves planted on it). When a walk away fails twice, switch to the tracking shot rather
+than redrawing smaller again.
 
 What the size of the walkers decides (Dec 16): walks toward or away from a still camera passed where the keyframe drew
 them small, full-length and a little way off: "The camera stays still. The five walk down the path toward the camera
@@ -188,6 +196,12 @@ in the air ... After the third jump he stands on the ground" (verified, 嫦娥 3
 - Both arms raised get a tool each. "The four cheer, holding up their tools" gave the young man a second shovel in
   his raised free hand, then fused the two into one double-bladed tool (大禹 40 round 2, a blocker the take before
   did not have). Name each person's one tool and that nobody picks up a second one; don't ask for raised tools.
+- A free hand grows the prop its other hand holds. A girl learning to thread a needle grew a second needle in her
+  free hand in four takes running, whatever the words said about that hand ("rests on the ball", "stays closed around
+  the ball ... never opens, lifts or leaves her lap"), and with "holds the needle up ... beaming" both arms went up, a
+  needle in each (牛郎织女 23). Take the free hand away in the picture: a close two-shot where the mother's other hand
+  rests over the girl's hand on the ball, the needle kept low, "nothing is raised" (verified, 牛郎织女 23 round 4: one
+  needle and four hands in every frame; a faint thread-end stroke remained, read as threading).
 
 **A thing melts, vanishes or fades in mid-shot** (the owner's shuttle, 嫦娥 10: laid on the warp, it melted into the
 threads in 0.15 s). Keep a prop gripped, in plain view, never put down, and end on it still in use: "There is only one
