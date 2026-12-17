@@ -94,7 +94,12 @@ swirls", 大禹 46, 愚公 20; a river of stars as the Great Wave in 牛郎织�
 what not to draw: "The water stays smooth and calm: no breaking waves, no surf, no foam and no tall splashes" (verified,
 后羿 45); "the sea stays calm, with low paper ripples and no tall curling or breaking waves" (verified, 大禹 46). A
 wave that must break, from a redrawn keyframe: "breaks gently into white foam ... behind it the sea settles into calm,
-flat bands of blue paper ripples; no new wave rises and no tall curl forms" (verified, 愚公 20).
+flat bands of blue paper ripples; no new wave rises and no tall curl forms" (verified, 愚公 20). Someone crossing
+water on stones: a round without the splashes clause gave big white splashes at every landing; "each time landing
+with both feet in the middle of the dry top of a flat stone ... His feet touch only stone, never the water, and the
+dark water stays smooth with no splashes and no spray, only small rings spreading round the stones" (verified, 嫦娥
+17 round 5, after four rounds of sandals on the water). A feather drawn floating on water that "sinks at once" floats
+on: draw no feather and name none.
 
 **Travelling: he walks in place ("treadmill").** Omni keeps a character where the keyframe puts him and scrolls
 nothing, whether he faces us or is drawn in profile with room to cross. Don't ask him to cross the frame; ask for the
@@ -489,7 +494,9 @@ folded and its slender silver-and-gold tail folded behind it, never spreading or
 "only its beak moves, and its wings and slender tail stay folded, never fanning out" (verified, Nightingale 29 round
 2: folded in every frame). Keep the toy's line in every later rewrite of the beat, even one about someone else: when
 round 3 of Nightingale 49 cut "the one jewelled bird ... stays silent and still on its cushion" to "the crown, sword,
-banner and jewelled bird stay where they are", the same keyframe's toy flapped and split into two birds.
+banner and jewelled bird stay where they are", the same keyframe's toy flapped and split into two birds. Round 4 put
+it back: "The one jewelled bird is a stiff toy, not yet wound up: it stands perfectly still on its cushion, its wings
+folded, the only bird in the room" (verified, Nightingale 49: one still toy in every frame).
 
 **A head shake that never happens.** "Keeps his eyes on the open brass hatch ... and slowly shakes his head" held his
 gaze, and with it his head: it only tilted (Nightingale 32). Ask for the shake alone, with something that swings with
@@ -499,7 +506,12 @@ and right with it, his mouth closed in a sad frown ... he is still shaking his h
 (verified, Thumbelina 36). The pose decides more than the words: a figure drawn bent low over a bench, looking down,
 never shook in three takes, with or without the gaze, and lifted his head up and down instead (Nightingale 32). Draw
 him upright, facing us, and ask only for the shake; round 3 of 29 also starts it "from the very first frame ... his
-face turning left, then right, then left" (both untested).
+face turning left, then right, then left" (that take never turned his face, and grinned). What finally shook, on
+the redrawn keyframe (the fisherman upright, waist up, turned to the left): "slowly shakes his head no, again and
+again, his face turning a little to the left, then a little to the right, his white beard and conical hat swinging
+with it; his shoulders stay still. His lips stay pressed shut, sad and never smiling. He is still shaking his head at
+the last frame" (verified, Nightingale 29 round 4: one slow, visible swing, no grin; "pressed shut ... never smiling"
+stopped the grin the round before's "sad frown" let through).
 
 **A big gesture pulls in the sheet's costume.** "Raises one wide sleeve in a cheerful greeting" raised the emperor's
 arm in one frame, and the raised sleeve came out crimson with a gold dragon, from his sheet's imperial robe, while the
