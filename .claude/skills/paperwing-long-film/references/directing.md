@@ -644,6 +644,8 @@ growing to 1.3 times his size. Say which figure keeps its size: "Jack stays the 
 frame". And a giant whose boots alone fill the frame shrank to a kneeling giant 1.5 times Jack (Jack 37): keep only
 his boots in the picture ("his body, hands and head stay above the top edge of the frame").
 
+**A stretch between two figures grows only as far as they move apart.** The Elephant's Child 28 (Dec 17), the nose pulled between the Crocodile's jaws and the calf: round 4 slid the calf back through the mud, and the nose grew 3.4x on "longer, and longer, and longer" (kept), but it grew exactly as far as he slid (0.21 of the frame width) and ignored "as long as his front leg", so beat 29, which opens on 28's layout, starts with a nose a third as long. Round 5 kept him sitting where he was: the cut matched, but the nose grew only 1.19x and the line showed nothing, whatever length the words asked for. Decide the stretch by where the figures stand at the last frame, and draw the next beat's keyframe with that layout and that length (here: 29 redrawn with the long nose; untested).
+
 **A fix's own words invite the error.** "Plain grey jacket" drew a modern jacket over a T-shirt; "hemp tunics" a
 waistcoat and jeans; "dark eagles" bald eagles; "warm countries" domes and minarets; "cottages" and "village" alone
 European gables and chimneys in a Chinese film; "stubble" ripe standing grain. Name the period form positively
