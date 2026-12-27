@@ -39,6 +39,10 @@ Cloud Run uses (paperwing/job.py).
                                                       # Chinese one below); saved with the film as its "titleOrder";
                                                       # false takes it off (absent: as the film has it; Paperwing leads
                                                       # with the Chinese title)
+      "captions": "zh",                               # optional: the film's captions, Paperwing's Screening Room
+                                                      # choice (native: the narration's line; bilingual, Paperwing's
+                                                      # default; en; zh; off); saved with the film as its
+                                                      # "captionMode" (absent: as the film has it)
       "voice_takes": {"32": 5},                       # optional, a "film" run: record beat 32's line again 5 times
                                                       # (Paperwing's Generate Voice request each), keeping every take;
                                                       # with a new line in "lines", takes of the new line, the first
@@ -52,7 +56,9 @@ Cloud Run uses (paperwing/job.py).
                                                       # give the dub its own script: "lines" {"1": "Long ago, ..."}
                                                       # (in place of the captions it would read) and
                                                       # "pronunciation" (that language's guide); a changed line or
-                                                      # guide records the dub again
+                                                      # guide records the dub again; "captions" (as above) sets that
+                                                      # language's film's captions alone, e.g. "zh" for a Chinese
+                                                      # dub's film with Chinese text only (free)
       "parallel": 4,                                  # optional: the most paid steps in flight at once (1-8; absent,
                                                       # 0 or 1: one at a time, as Paperwing). PAPERWING_PARALLEL
                                                       # overrides it
@@ -287,7 +293,7 @@ from . import house_look as H
 from .choices import CLIP_WORDS, MAX_TAKES, Choices, ManifestError, clip_model_from, clip_words, \
     clips_from, clips_text, image_model_from, takes_from  # noqa: F401 (the manifest's model settings: choices.py)
 from . import review as R
-from .cinema import SEAM_PAUSE_RANGE, resolve_seam_pause
+from .cinema import CAPTION_MODES, SEAM_PAUSE_RANGE, resolve_seam_pause
 from . import voicetakes as V
 
 
@@ -881,6 +887,8 @@ def load(path: str) -> dict:
         loudness_from(m)
     if "title_order" in m:
         title_order_from(m)
+    if "captions" in m:
+        captions_from(m["captions"], '"captions"')
     try:
         m["_voice_takes"], m["_use_voice_take"] = V.parse(m)
     except V.VoiceTakeError as e:
@@ -996,7 +1004,7 @@ def base_locale(m: dict, project: dict | None = None) -> str:
     return pilot_project(m["pilot"])["language"] if m.get("pilot") else m["custom"].get("language", "en")
 
 
-DUB_KEYS = ("locale", "voice", "lines", "pronunciation")
+DUB_KEYS = ("locale", "voice", "lines", "pronunciation", "captions")
 
 
 def dubs(m: dict, project: dict | None = None) -> list[dict]:
@@ -1026,6 +1034,8 @@ def dubs(m: dict, project: dict | None = None) -> list[dict]:
             if not isinstance(d["pronunciation"], str):
                 raise ManifestError(f'"dub" {loc}: "pronunciation" must be a text (that language\'s guide)')
             entry["pronunciation"] = d["pronunciation"].strip()
+        if "captions" in d:
+            entry["captions"] = captions_from(d["captions"], f'"dub" {loc}: "captions"')
         out.append(entry)
     return out
 
@@ -1312,7 +1322,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             V.apply(studio, vtakes, vpicks, is_scene_voice_fresh, log)
         except V.VoiceTakeError as e:
             raise ManifestError(str(e)) from None
-    if "seam_pause" in m or "music_loop" in m or "loudness" in m or "title_order" in m:
+    if "seam_pause" in m or "music_loop" in m or "loudness" in m or "title_order" in m or "captions" in m:
         with studio.lock:
             if apply_render_options(studio.p, m, log):
                 studio.save()
@@ -1377,7 +1387,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
                 + ", ".join(f"{b} ({sec:g} s)" for b, sec in held) + "; the film holds its last frame there")
         if m.get("export", True) and done:
             _export(studio, d["locale"], f"master_{d['locale']}.webm", f"master_{d['locale']}.mp4", log, failed,
-                    m.get("peak_limit"))
+                    m.get("peak_limit"), d.get("captions"))
     if dubbed:
         log(f"[paperwing] dub {', '.join(dubbed)}: spent ${ledger.total - before:.2f} this run in all")
     if checking in ("on", "free") and done and not stopped:
@@ -1667,11 +1677,32 @@ def apply_title_order(project: dict, m: dict, log) -> bool:
     return True
 
 
+def captions_from(v, what: str) -> str:
+    """A manifest's caption choice, one of Paperwing's (StageScreeningRoom's Captions: native, bilingual, en, zh,
+    off)."""
+    if v not in CAPTION_MODES:
+        raise ManifestError(f"{what} must be one of {', '.join(CAPTION_MODES)}")
+    return v
+
+
+def apply_captions(project: dict, m: dict, log) -> bool:
+    """Set the film's "captionMode" from the manifest's "captions", as an owner picks Captions in Paperwing's Screening
+    Room (not a deviation: Paperwing's own setting) -> whether it changed. Absent: the film keeps what it has."""
+    if "captions" not in m:
+        return False
+    want = captions_from(m["captions"], '"captions"')
+    if project.get("captionMode") == want:
+        return False
+    project["captionMode"] = want
+    log(f"[paperwing] captions: {want}, as the Screening Room's Captions choice (free, the next render shows them)")
+    return True
+
+
 def apply_render_options(project: dict, m: dict, log) -> bool:
-    """The manifest's render options saved with the film (seam pause, music loop, loudness, title order) -> whether
-    any changed."""
+    """The manifest's render options saved with the film (seam pause, music loop, loudness, title order, captions)
+    -> whether any changed."""
     return (apply_seam_pause(project, m, log) | apply_music_loop(project, m, log) | apply_loudness(project, m, log)
-            | apply_title_order(project, m, log))
+            | apply_title_order(project, m, log) | apply_captions(project, m, log))
 
 
 def _limit(peak_limit) -> dict:
@@ -1680,9 +1711,10 @@ def _limit(peak_limit) -> dict:
 
 
 def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed: list | None = None,
-            peak_limit: float | None = None):
+            peak_limit: float | None = None, captions: str | None = None):
     """Export Story Film for one audio locale (StageScreeningRoom names a locale's film master_<locale>), leaving the
-    project in the locale it was in. A failure is logged and added to `failed`, not raised, so the run carries on and
+    project in the locale it was in. `captions` (a dub's "captions") is this film's Captions choice, as an owner sets
+    it in the Screening Room before exporting that language's film; the project keeps its own. A failure is logged and added to `failed`, not raised, so the run carries on and
     saves everything; manifest.run reports it at the end (report_failed_exports) and the run command then fails."""
     from . import cinema
     base = get_project_audio_locale(studio.p)
@@ -1693,7 +1725,7 @@ def _export(studio: Studio, locale: str | None, webm: str, mp4: str, log, failed
                 log(f"[paperwing] {locale}: not every beat is recorded; no master_{locale} film")
                 return
         cinema.export_story_film(studio.out, os.path.join(studio.out, webm), os.path.join(studio.out, mp4), log,
-                                 **_limit(peak_limit))
+                                 **_limit(peak_limit), **({"caption_mode": captions} if captions else {}))
     except Exception as e:
         log(f"[paperwing] export failed: {e}")
         if failed is not None:

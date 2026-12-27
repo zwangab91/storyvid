@@ -224,6 +224,9 @@ is how Kuafu's English (`paperwing/runs/kuafu_long_zh.en_narration.txt`, `pw_kua
   figures are averages, and a line can run about a second over them, so leave the 0.8 s margin. Then run the
   independent reading (section 6) on the lines, each with its caption and its cap, and give the owner both texts
   side by side (section 8).
+- **A film in that language alone** (for a platform whose audience reads only it, such as RedNote): give the dub
+  entry `"captions": "zh"` (or `"en"`), and its `master_<locale>` film shows only the dub's lines and that language's
+  title. The film's own film keeps its bilingual captions.
 - **After the run.** The run's log names any beat whose dub outlasts its clip. Check those beats and the names by ear
   (the `paperwing-voice-fix` skill). The long-film skill's `gaps.py` measures the cuts.
 

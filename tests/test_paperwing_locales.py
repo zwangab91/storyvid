@@ -313,3 +313,55 @@ def test_a_manifest_run_of_some_stages_makes_pictures_first_and_clips_second(tmp
     assert all(s.get("videoClipUrl") for s in p["scenes"]) and r["dubbed"] == ["zh"]
     assert exported == ["the-tortoise-and-the-hare.webm", "master_zh.webm"]
     assert len(fake.calls) > n
+
+
+def test_a_dubs_captions_set_that_languages_film_alone_and_the_film_keeps_its_own(tmp_path, monkeypatch):
+    """A dub entry's "captions" (e.g. "zh": a Chinese dub's film with Chinese text only) is that film's Captions choice,
+    as an owner sets it in the Screening Room before exporting it; the main film and the saved project keep theirs.
+    A manifest's own "captions" is saved with the film as its "captionMode"."""
+    fake = FakeGemini()
+    monkeypatch.setattr(M, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    exported = []
+
+    def export(project_dir, webm, mp4, log, **kw):
+        with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
+            p = json.load(f)
+        exported.append((os.path.basename(webm), p["language"], kw.get("caption_mode"), p.get("captionMode")))
+    monkeypatch.setattr(cinema, "export_story_film", export)
+    (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
+    first = tmp_path / "pw_test.json"
+    first.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "minutes": 60,
+                                 "custom": {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑",
+                                            "language": "en", "source": "story.txt"}}))
+    out = tmp_path / "out"
+    M.run(str(first), str(out), log=lambda *a: None)
+    dub = tmp_path / "dub.json"
+    dub.write_text(json.dumps({"kind": "paperwing", "film": True, "budget_usd": 5, "minutes": 30,
+                               "dub": [{"locale": "zh", "lines": {"1": "从前，有只兔子笑话乌龟。"}, "captions": "zh"}]},
+                              ensure_ascii=False))
+    exported.clear()
+    M.run(str(dub), str(out), log=lambda *a: None)
+    assert exported == [("the-tortoise-and-the-hare.webm", "en", None, "bilingual"),
+                        ("master_zh.webm", "zh", "zh", "bilingual")]
+    p = json.load(open(out / "project.json", encoding="utf-8"))
+    assert p["captionMode"] == "bilingual" and p["language"] == "en"
+    # the Chinese-only film's lines and cards: the dub's own line alone, the Chinese title alone
+    zh = L.switch_project_audio_locale(p, "zh")
+    assert cinema.get_scene_caption_lines(zh["scenes"][0], "zh", "zh") == ["从前，有只兔子笑话乌龟。"]
+    assert cinema._titles("zh", p["title"], p["nativeTitle"], "zh", "narration") == ("龟兔赛跑", None)
+    # a film's own captions: saved as its "captionMode", as the Screening Room's choice
+    own = tmp_path / "own.json"
+    own.write_text(json.dumps({"kind": "paperwing", "film": True, "budget_usd": 5, "minutes": 30, "captions": "en"}))
+    logs, exported[:] = [], []
+    M.run(str(own), str(out), log=logs.append)
+    assert json.load(open(out / "project.json", encoding="utf-8"))["captionMode"] == "en"
+    assert exported[0][3] == "en" and any("captions: en" in line for line in logs)
+    for bad, why in (({"kind": "paperwing", "film": True, "captions": "chinese"}, '"captions" must be one of'),
+                     ({"kind": "paperwing", "film": True, "dub": [{"locale": "zh", "captions": "cn"}]},
+                      'zh: "captions" must be one of')):
+        mf = tmp_path / "bad.json"
+        mf.write_text(json.dumps({"budget_usd": 5, "minutes": 30, **bad}))
+        with pytest.raises(M.ManifestError, match=why):
+            M.run(str(mf), str(out), dry_run=True, log=lambda *a: None)
+    with pytest.raises(ValueError, match="captions must be one of"):
+        cinema.Film({"scenes": [{}]}, str(out), caption_mode="cn")

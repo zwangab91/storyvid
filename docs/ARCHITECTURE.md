@@ -215,6 +215,14 @@ language: its narration, its kicker, and its line first in bilingual captions. P
   the take, a dubbed line written for its beat keeps the scene near its clip; the run names any beat whose dub outlasts
   its clip by more than half a second (`manifest.dub_holds`, the review's hold measure), where the film holds the
   clip's last frame. `paperwing/runs/pw_kuafu_dub_en.json` is Kuafu's English narration, written for the ear.
+  An entry's `"captions"` is that language's film's Captions choice alone (Paperwing's Screening Room setting, one of
+  `native`, `bilingual`, `en`, `zh`, `off`), as an owner sets it before exporting that film and sets it back: a Chinese
+  dub with `"captions": "zh"` gives `master_zh` Chinese text only (its line alone under the picture, the Chinese title
+  alone on the title and end cards, the kicker 纸 翼 拼 贴 绘 本, 完 at the end), while the film's own film and its
+  saved `captionMode` stay as they are (`cinema.export_story_film(caption_mode=...)`; free, no request changes).
+- A manifest's `"captions"` (the same choices) sets the film's own `captionMode`, as an owner picks Captions in the
+  Screening Room, and is saved with the film (absent: as the film has it); `export --captions` sets it for one render.
+  Not a deviation: Paperwing's own setting, which its films leave at `bilingual`.
 - Port conveniences, not Paperwing behaviour: the CLI and manifest leave the project in the language its picture was
   made in (they switch back after a dub or export, and a manifest run that stopped mid-dub switches back before the
   main stages), so Auto Produce never sees the dub's lines as changed narration and re-renders clips.

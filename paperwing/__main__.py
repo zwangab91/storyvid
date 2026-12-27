@@ -172,7 +172,7 @@ def cmd_export(a):
     from .cinema import export_story_film
     extra = {k: v for k, v in (("peak_limit", a.peak_limit), ("seam_pause", a.seam_pause),
                                ("music_loop", a.music_loop), ("loudness", a.loudness),
-                               ("title_order", a.title_order)) if v is not None}
+                               ("title_order", a.title_order), ("caption_mode", a.captions)) if v is not None}
     if not a.locale:
         export_story_film(a.out, a.webm, a.mp4, _log, **extra)
         return
@@ -292,6 +292,9 @@ def main(argv=None):
                    help="for this export, which title leads the title and end cards: narration (the title in the "
                         "narration's language, the other below it) or off (default: the film's own \"titleOrder\"; a "
                         "deviation: Paperwing leads with the Chinese title, also on an English film)")
+    e.add_argument("--captions", choices=("native", "bilingual", "en", "zh", "off"),
+                   help="for this export, the Screening Room's Captions choice: native (the narration's line), "
+                        "bilingual, en, zh or off (default: the film's own \"captionMode\")")
     d = sub.add_parser("dub", help="record a second narration (audio locale) over the same picture")
     d.add_argument("out")
     d.add_argument("--locale", choices=LOCALES, required=True)

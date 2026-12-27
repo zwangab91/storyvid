@@ -248,6 +248,11 @@ def seamless_loop(cue: np.ndarray, n: int, sr: int = SAMPLE_RATE, crossfade_sec:
     return out
 
 
+# Paperwing's caption choices (StageScreeningRoom's CAPTION_OPTIONS, types/studio.ts CaptionMode): the active
+# language's line alone ("native"), both lines ("bilingual", Paperwing's default), English or Chinese alone, or none.
+CAPTION_MODES = ("native", "bilingual", "en", "zh", "off")
+
+
 def get_scene_caption_lines(scene: dict, caption_mode: str, language: str) -> list[str]:
     if caption_mode == "off":
         return []
@@ -639,7 +644,11 @@ def decode_audio(path: str, sr: int = SAMPLE_RATE) -> np.ndarray | None:
 
 class Film:
     def __init__(self, project: dict, root: str, log=print, peak_limit: float | None = None, seam_pause=None,
-                 music_loop=None, loudness=None, title_order=None):
+                 music_loop=None, loudness=None, title_order=None, caption_mode=None):
+        if caption_mode is not None:  # export --captions, or a dub's "captions": the Screening Room's choice for once
+            if caption_mode not in CAPTION_MODES:
+                raise ValueError(f"captions must be one of {', '.join(CAPTION_MODES)}")
+            project = {**project, "captionMode": caption_mode}
         self.p, self.root, self.log = project, root, log
         # a deviation, off unless the project's "titleOrder" (or `title_order`, export --title-order) asks for it
         self.title_order = resolve_title_order(project, title_order)
@@ -1037,16 +1046,19 @@ def _write_wav_f32(path: str, data: np.ndarray, sr: int):
 
 def export_story_film(project_dir: str, out_webm: str | None = None, out_mp4: str | None = None, log=print,
                       peak_limit: float | None = None, seam_pause=None, music_loop=None, loudness=None,
-                      title_order=None) -> str:
+                      title_order=None, caption_mode=None) -> str:
     """Export Story Film. `seam_pause` (export --seam-pause) overrides the project's "seamPause" for this export,
-    `music_loop` (export --music-loop) its "musicLoop" and `title_order` (export --title-order) its "titleOrder"."""
+    `music_loop` (export --music-loop) its "musicLoop", `title_order` (export --title-order) its "titleOrder" and
+    `caption_mode` (export --captions, a dub's "captions") its "captionMode", the Screening Room's Captions choice."""
     with open(os.path.join(project_dir, "project.json"), encoding="utf-8") as f:
         project = json.load(f)
     out_webm = out_webm or os.path.join(project_dir, f"{project['slug']}.webm")
     if peak_limit is not None:
         log(f"[export] peaks limited to {peak_limit:g} dBFS (a deviation: Paperwing's mix has no limiter)")
     film = Film(project, project_dir, log, peak_limit=peak_limit, seam_pause=seam_pause, music_loop=music_loop,
-                loudness=loudness, title_order=title_order)
+                loudness=loudness, title_order=title_order, caption_mode=caption_mode)
+    if caption_mode is not None:
+        log(f"[export] captions: {caption_mode} (the Screening Room's Captions choice, for this film)")
     if film.title_order:
         log("[export] title and end cards lead with the narration's title (a deviation: Paperwing leads with the "
             "Chinese title whatever the narration's language)")
