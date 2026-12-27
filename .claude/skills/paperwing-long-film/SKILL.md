@@ -1,6 +1,6 @@
 ---
 name: paperwing-long-film
-description: Make a studio-grade, ~5-minute Paperwing picture-book film from a public-domain story, end to end. Covers writing the manuscript from the original sources, the build (storyboard, cast sheets, keyframes, Omni clips, narration, music), review-driven rounds of retakes and re-direction, cut fixes, and the final verdict. It is the process that took Kuafu (夸父逐日) from a 2.6-minute short to a 5:17 film that the judge scored 4/5 on every dimension. Use it whenever the owner asks for a new long film, a longer or better version of an existing film, "do what we did for Kuafu" for another story, producing several films in a batch, or raising any Paperwing film to studio grade, even if they don't say "skill" or "5 minutes".
+description: Make a studio-grade, ~5-minute Paperwing picture-book film from a public-domain story, end to end. Covers writing the manuscript from the original sources, the build (storyboard, cast sheets, keyframes, Omni clips, narration, music), review-driven rounds of retakes and re-direction, cut fixes, and the final verdict. It is the process that took Kuafu (夸父逐日) from a 2.6-minute short to a 5:17 film that the judge scored 4/5 on every dimension. Use it whenever the owner asks for a new long film, a longer or better version of an existing film, "do what we did for Kuafu" for another story, producing several films in a batch, raising any Paperwing film to studio grade, or fixing what the owner found when they watched a finished film (fix rounds, docs/films/ ledgers), even if they don't say "skill" or "5 minutes".
 ---
 
 # A public-domain story → a studio-grade 5-minute Paperwing film
@@ -335,10 +335,19 @@ The film judge's `continuity` and `transition` issues are about joins, and they 
 - **Inspect the batch before it goes out** (`references/inspection.md`): every film on every dimension, one inspector
   per two or three films, one for sound across all of them, one for the cross-film view (shared characters, one
   studio's look). Give the inspectors the whole list of dimensions and tell them to find kinds of problems it lacks.
-- **Keep a ledger**: per film, its rounds, what changed, the clips passing, the film judge scores, and spend from
-  `spend.json`. Report the batch total from the ledger, not from estimates.
+- **Keep a ledger**, `docs/films/<film>.md`: per film, its rounds, what changed, the clips passing, the film judge
+  scores, and spend from `spend.json`; after it is finished, what each fix round tried and what is still open. Report the batch total from the ledger, not from estimates.
 - **Feed the catalogue**: when a new fix works (or a rule fails) on another story, add it to
   `references/directing.md` with the beat and the wording, so the next film starts from it.
+
+## Fix rounds on a finished film
+
+When the owner has watched a film and names what is wrong, or a batch is about to be posted, follow
+`references/fix-rounds.md`: read the film's ledger (`docs/films/<film>.md`) first, sheet every frame, look (yourself
+for the owner's beats; inspector subagents with `references/briefs/inspect.md` for a whole film), write the round
+(`references/briefs/fix.md`), run it through `scripts/queue.sh`, recheck every remade beat
+(`references/briefs/recheck.md`), then verify with `takes.py`, mark and promote with `finish.sh`, and update the
+ledger. All 14 films went through it on Dec 16–17 ($355.50, 3–6 rounds a film).
 
 ## Quick reference
 
@@ -363,6 +372,14 @@ python3 -I $S/gaps.py <dir> [--seam-pause natural]  # the pause between two line
 # a misread name or tone in the narration: the paperwing-voice-fix skill (/paperwing-voice-fix)
 python3 -I $S/besttakes.py <rec>/<N>... [--since b,b:V] [--why]   # best take per beat across versions
 python -m paperwing review <dir> --free | --strips <out>          # free checks / close-ups of findings
+bash $S/pull_render.sh <area>/<id> <dir> "<beats>"|all           # pull with the render, what changed, sheets
+python3 -I $S/sheets.py <dir> <film.mp4> <out>      # every frame at 8/s + glitch.tsv (the dense inspection)
+python3 -I $S/filmzoom.py <film.mp4> <t0> <t1> <png> [--crop x,y,w,h]   # every frame between two times
+python3 -I $S/clipsheet.py <dir> <beat> <png> [--fps 2]                # a beat's own clip, keyframe first
+python3 -I $S/glitch.py <dir> [<beat> ...]          # sudden changes inside raw clips
+bash $S/queue.sh <queue file>                       # paid fix runs for many films, two in flight (background)
+python3 -I $S/takes.py <ref@N> <ref@M> ...          # which take every beat holds, version by version
+bash $S/finish.sh <film> <experiment> "<note>" ["<takes>"]   # mark pass, promote (owner's word), put back takes
 ```
 
 The equivalent without the helper: `gh api -X POST repos/<owner>/<repo>/actions/workflows/cloud-run.yml/dispatches

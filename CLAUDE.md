@@ -18,6 +18,11 @@ classic studio page and the `/studio/` app.)
 before clips, review-driven rounds of direction, cut fixes, the verdict. Its `references/directing.md` is the
 catalogue of what Omni does badly and the wording that fixes it; add to it when a fix works on a new story.
 
+**Fixing a finished film** (the owner watched it and names what is wrong, or a batch is about to be posted): the same
+skill's `references/fix-rounds.md`, with its inspector, fixer and recheck briefs and `queue.sh`, `takes.py` and
+`finish.sh`. Each film's ledger, `docs/films/<film>.md`, says what every round tried on each beat, how it ended and what
+is still open: read it before touching the film, and add the round to it when you finish.
+
 **Misread words in a film's narration** (a name, a Mandarin tone, an English word): follow the project skill
 `.claude/skills/paperwing-voice-fix/` (`/paperwing-voice-fix`), the process that fixed Kuafu's 夸父, 邓林 and 树荫
 (pw_kuafu_r3 v13): takes of only those lines, chosen by pitch or by the owner's ear, spliced into their One-Take

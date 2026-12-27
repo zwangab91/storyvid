@@ -124,8 +124,8 @@ and the melt fell between two samples. So watch every frame, and reason about it
    `python3 -I $S/filmzoom.py <film.mp4> <t0> <t1> <out.png> --crop x,y,w,h` (every frame, 2 s at most; on a clip in
    `media/` too). Rows are pointers: leaves and blinks score, a slow morph does not. Report only what the frames show.
 
-Give the work to read-only subagents, one per ~12 beats (four for a 48-beat film), with the owner's examples, the
-dimensions above and this section. Each writes `findings.md`: a table (beat, film time, beat time, severity, what,
+Give the work to read-only subagents, one per ~12 beats (four for a 48-beat film), each with `briefs/inspect.md` (the
+owner's examples, the dimensions and this method, as the 14 films' inspectors had them). Each writes `findings.md`: a table (beat, film time, beat time, severity, what,
 why it does not make sense, evidence image, fix wording), then "Looked at and judged fine", one line per glitch row.
 Keep a ledger per film: every finding, the decision (retake, redraw, accept), the wording sent, each round's verdict.
 
