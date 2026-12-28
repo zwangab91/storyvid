@@ -358,5 +358,50 @@ def apply(studio, takes: dict[int, int], picks: dict[int, int], is_fresh, log) -
             log(f"[voice] beat {beat}: the film keeps its line; choose a take with \"use_voice_take\"")
 
 
+HOLD_SEC = 0.5  # a dub's narration may outlast its beat's clip by this much (manifest.dub_holds)
+
+
+def apply_dub(studio, takes: dict[int, int], picks: dict[int, int], hold, log) -> None:
+    """A dub's takes (its "voice_takes" and "use_voice_take"; Studio.dub, in the dub's locale): make them, then put in
+    the ones chosen. A beat given takes and no choice whose line is out of date, or whose narration outlasts its clip
+    by more than HOLD_SEC (`hold(project, scene)`: seconds), gets the first new take with which it no longer does
+    (else the one that outlasts it least); one that fits keeps its line until you choose a take."""
+    from .studio import is_scene_voice_fresh
+    check(studio.p, takes, picks, lambda p, s: True)  # the whole dub, recorded again when lines are stale, comes first
+    for beat in sorted(set(takes) | set(picks)):
+        s = studio.p["scenes"][beat - 1]
+        made = make(studio, s, takes[beat], log) if beat in takes else []
+        s = studio.p["scenes"][beat - 1]
+        if beat in picks:
+            put(studio, s, picks[beat], log)
+            continue
+        if not made:
+            continue
+        stale = not is_scene_voice_fresh(studio.p, s)
+        if not stale and (hold is None or hold(studio.p, s) <= HOLD_SEC):
+            log(f"[voice] beat {beat}: the dub keeps its line; choose a take with \"use_voice_take\"")
+            continue
+        best = None  # with no `hold` to measure by: the first take that fits, as for the film's own line
+        for k in made:
+            try:
+                put(studio, studio.scene(s["id"]), k, log)
+            except VoiceTakeError:
+                continue
+            h = round(hold(studio.p, studio.scene(s["id"])), 2) if hold else 0.0
+            if best is None or h < best[1]:
+                best = (k, h)
+            if h <= HOLD_SEC:
+                break
+        if best is None:
+            raise VoiceTakeError(f"beat {beat}: none of its new takes fits (each is over the "
+                                 f"{MAX_SINGLE_SHOT_VOICE_SEC}s Paperwing allows one shot)")
+        if studio.scene(s["id"]).get("voiceTake") != best[0]:
+            put(studio, studio.scene(s["id"]), best[0], log)
+        log(f"[voice] beat {beat}: take {best[0]} goes into the dub, "
+            + (f"its narration now within its clip ({best[1]:+.2f}s)" if best[1] <= HOLD_SEC else
+               f"the take that outlasts its clip least ({best[1]:+.2f}s)")
+            + (" (its line was out of date)" if stale else "") + "; choose another with \"use_voice_take\"")
+
+
 def usd(takes: dict[int, int], each: float) -> float:
     return round(sum(takes.values()) * each, 2)

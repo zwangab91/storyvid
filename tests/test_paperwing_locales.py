@@ -256,6 +256,110 @@ def test_a_film_manifest_dubs_a_finished_film_with_its_own_lines_and_guide(tmp_p
         M.load(str(first))
 
 
+def test_a_dubs_voice_takes_go_into_that_languages_chapter_and_fit_the_beat_that_outlasts_its_clip(tmp_path):
+    """Studio.dub with takes: a beat's line in the dub's language recorded alone (its language and voice), kept as
+    that language's own; a beat whose narration outlasts its clip gets the take that fits it best, spliced into the
+    dub's One-Take chapter. The film's own narration, chapters and picture are untouched; a chosen take, free."""
+    st, fake = voiced_custom(tmp_path)
+    assert st.dub("zh", voice="Puck") is True
+    for s in st.p["scenes"]:
+        s["videoDurationSec"] = 30.0
+    st.save()
+    def own(p):  # the film's own narration and picture (a switch stamps updatedAt)
+        return {k: v for k, v in p.items() if k not in ("audioLocales", "updatedAt")}
+    en = copy.deepcopy(own(st.p))
+    zh0 = copy.deepcopy(st.p["audioLocales"]["zh"])
+    sid = st.p["scenes"][1]["id"]
+    tid = zh0["scenes"][sid]["oneTakeTrackId"]
+    assert tid in zh0["masterNarrationTracks"]
+    logs = []
+    st.log = logs.append
+    n = len(fake.calls)
+    assert st.dub("zh", takes={2: 2}, hold=M.dub_hold) is False  # the line fits: takes only, the dub keeps it
+    tts = [c for c in fake.calls[n:] if "tts" in c[0]]
+    assert len(tts) == len(fake.calls[n:]) == 2
+    assert all("乌龟只是笑了笑。" in json.dumps(c[2], ensure_ascii=False) for c in tts)
+    assert all(c[2]["generationConfig"]["speechConfig"]["voiceConfig"]["prebuiltVoiceConfig"]["voiceName"] == "Puck"
+               for c in tts)
+    zh = st.p["audioLocales"]["zh"]
+    assert [t["take"] for t in zh["scenes"][sid]["voiceTakes"]] == [1, 2] and "voiceTake" not in zh["scenes"][sid]
+    assert all(t["audio"].endswith("-zh.wav") for t in zh["scenes"][sid]["voiceTakes"])
+    assert zh["masterNarrationTracks"] == zh0["masterNarrationTracks"] and any("keeps its line" in x for x in logs)
+    assert own(st.p) == en
+    # its clip made short: the take that outlasts it least goes into the dub's chapter
+    st.p["scenes"][1]["videoDurationSec"] = en["scenes"][1]["videoDurationSec"] = 1.0
+    st.save()
+    n = len(fake.calls)
+    st.dub("zh", takes={2: 1}, hold=M.dub_hold)
+    assert len(fake.calls) - n == 1
+    zh = st.p["audioLocales"]["zh"]
+    assert zh["scenes"][sid]["voiceTake"] in (1, 2, 3) and any("outlasts its clip least" in x for x in logs)
+    assert zh["masterNarrationTracks"][tid] != zh0["masterNarrationTracks"][tid]
+    assert zh["masterNarrationTracks"][tid].endswith("-zh.wav")
+    assert zh["voiceTakeChapters"][tid]["master"] == zh0["masterNarrationTracks"][tid]
+    assert own(st.p) == en
+    held = dict(M.dub_holds(st.p, "zh"))
+    assert 2 in held and held[2] == M.dub_hold(L.switch_project_audio_locale(st.p, "zh"),
+                                               L.switch_project_audio_locale(st.p, "zh")["scenes"][1])
+    # a take chosen: free, and back to the recording with none
+    k = zh["scenes"][sid]["voiceTake"] % 3 + 1
+    n = len(fake.calls)
+    st.dub("zh", picks={2: k}, hold=M.dub_hold)
+    assert len(fake.calls) == n and st.p["audioLocales"]["zh"]["scenes"][sid]["voiceTake"] == k
+    # the dub recorded again (forced): new chapters, no take chosen for the old ones
+    st.dub("zh", force=True)
+    assert "voiceTake" not in st.p["audioLocales"]["zh"]["scenes"][sid]
+    assert not st.p["audioLocales"]["zh"].get("voiceTakeChapters") and not st.p.get("voiceTakeChapters")
+
+
+def test_a_dub_entrys_voice_takes_are_planned_priced_and_never_record_the_whole_dub_again(tmp_path, monkeypatch):
+    """A "film" manifest's dub entry with "voice_takes": the estimate is the takes alone; a new line for a beat with
+    takes records only that line; "use_voice_take" is free; bad entries are refused before anything is paid."""
+    fake = FakeGemini()
+    monkeypatch.setattr(M, "Client", lambda **kw: Client(session=fake, **{**kw, "api_key": "test"}))
+    monkeypatch.setattr(cinema, "export_story_film", lambda *a, **kw: None)
+    (tmp_path / "story.txt").write_text(STORY, encoding="utf-8")
+    first = tmp_path / "pw_test.json"
+    first.write_text(json.dumps({"kind": "paperwing", "budget_usd": 30, "minutes": 60,
+                                 "custom": {"title": "The Tortoise and the Hare", "nativeTitle": "龟兔赛跑",
+                                            "language": "en", "source": "story.txt"}}))
+    out = tmp_path / "out"
+    M.run(str(first), str(out), log=lambda *a: None)
+
+    def film(name, **dub):
+        mf = tmp_path / f"{name}.json"
+        mf.write_text(json.dumps({"kind": "paperwing", "film": True, "budget_usd": 5, "minutes": 30,
+                                  "dub": [{"locale": "zh", "voice": "Kore", **dub}]}, ensure_ascii=False))
+        return str(mf)
+    M.run(film("dub"), str(out), log=lambda *a: None)
+    made = json.load(open(out / "project.json", encoding="utf-8"))
+    sid = made["scenes"][0]["id"]
+    logs = []
+    plan = M.run(film("takes", voice_takes={"1": 2}), str(out), dry_run=True, log=logs.append)
+    assert plan["estimated_usd"] == round(2 * M.VOICE_TAKE_USD, 2) and any("zh dub: 2 voice takes of beat 1" in x
+                                                                           for x in logs)
+    line = "兔子跑了，乌龟慢慢爬。"
+    assert M.run(film("fit", lines={"1": line}, voice_takes={"1": 2}), str(out), dry_run=True,
+                 log=lambda *a: None)["estimated_usd"] == round(2 * M.VOICE_TAKE_USD, 2)
+    n = len(fake.calls)
+    r = M.run(film("fit", lines={"1": line}, voice_takes={"1": 2}), str(out), log=lambda *a: None)
+    tts = [c for c in fake.calls[n:] if "tts" in c[0]]
+    assert r["dubbed"] == ["zh"] and len(tts) == 2 and all(line in json.dumps(c, ensure_ascii=False) for c in tts)
+    p = json.load(open(out / "project.json", encoding="utf-8"))
+    z = p["audioLocales"]["zh"]["scenes"][sid]
+    assert z["narrationText"] == z["recordedNarrationText"] == line and z["voiceTake"] == 1  # the stale line's fix
+    assert p["scenes"] == made["scenes"] and not any(s.get("voiceTakes") for s in p["scenes"])
+    n = len(fake.calls)
+    M.run(film("use", lines={"1": line}, use_voice_take={"1": 2}), str(out), log=lambda *a: None)
+    assert len(fake.calls) == n
+    assert json.load(open(out / "project.json", encoding="utf-8"))["audioLocales"]["zh"]["scenes"][sid][
+        "voiceTake"] == 2
+    for bad, why in (({"voice_takes": {"99": 1}}, "beats 1 to"), ({"use_voice_take": {"1": 9}}, "no take 9"),
+                     ({"voice_takes": {"1": 0}}, "whole number")):
+        with pytest.raises(M.ManifestError, match=why):
+            M.run(film("bad", lines={"1": line}, **bad), str(out), dry_run=True, log=lambda *a: None)
+
+
 def test_the_run_names_the_beats_whose_dub_outlasts_its_clip():
     p = voiced_pilot()
     for s in p["scenes"]:

@@ -518,6 +518,22 @@ the requests and an upstream change ports line by line.
   (美猴王 beat 6, whose 灰灰的 became 金灿灿的 when the 石猴 was recast golden). It cannot go with `"use_voice_take"` in
   the same run: each take keeps the text it read (`"text"`), and a take of an earlier line is refused. A new caption
   alone, with the narration as it was, can go with either.
+  A `"dub"` entry takes the same two keys for that language's lines (`voicetakes.apply_dub`, run by `Studio.dub` in
+  the dub's locale): `{"locale": "zh", "voice": "Kore", "lines": {...}, "voice_takes": {"26": 4}}`. Each take is
+  Paperwing's Generate Voice request in that language and voice, with the dub's guide, and goes into the dub's own
+  One-Take chapter; the takes, the chosen take and the chapters' recordings are that language's, saved in its
+  `audioLocales` bundle with its narration (`locales.SCENE_FIELDS` ends with `voiceTakes` and `voiceTake`, and the
+  bundle keeps its `voiceTakeChapters`), so the film's own narration, its takes and its picture never change. Why: a
+  dub's lines are fitted to clips that already exist, and every whole recording is a new draw of every line's pace
+  (Kore read the Mandarin dubs' quoted dialogue at up to 0.45 s a character against her 0.35 average), so trimming
+  lines and recording the whole dub again moved the overruns around instead of ending them (Duckling's third recording
+  still outran one clip by 0.9 s). A beat with `"voice_takes"` is left out of the dub's recorded check
+  (`is_locale_recorded(alone=...)`), so its new line never records the whole dub again; a beat given takes and no
+  choice whose line is out of date, or whose narration outlasts its clip by more than half a second
+  (`manifest.dub_hold`), gets the first new take with which it no longer does, else the one that outlasts it least;
+  one that fits keeps its line until `"use_voice_take"` chooses (free). The dry run adds the takes' price; a
+  recording of the whole dub (forced, or another beat's line changed) drops any chosen take, since its chapters are
+  new. Choose by ear or pitch as for the film's own lines: the run chooses by length only.
 - `--retries` (off by default), and the locale switching back after a CLI or manifest dub, as above.
 - `PAPERWING_STAGES` (the workflow's `stages` input; unset by default): a manifest run of only some of Auto Produce's
   stages: the pictures first (`storyboard voices sheets keyframes music`), say, and the clips (`videos`) once they

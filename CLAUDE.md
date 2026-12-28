@@ -254,7 +254,9 @@ after saving everything: export locally with the command above.
   beats `"voice_takes": {"32": 6}` (six takes of that line, ~$0.02 each), pick by pitch (the
   `paperwing-voice-fix` skill's `scripts/pick.py`: tone 1 level, 2 rising, 3 dipping, 4 falling) and run again with
   `"use_voice_take": {"32": 4}` instead (free): the take goes into its One-Take chapter in place of the line
-  (ARCHITECTURE.md, Deviations).
+  (ARCHITECTURE.md, Deviations). A `"dub"` entry takes the same keys for that language's lines: the way to fit a dubbed
+  line that outruns its clip once trimming has brought it close (a whole re-record re-draws every line's pace; a beat
+  with takes and a hold gets the take that fits it).
 - Since Dec 2026 Omni occasionally refuses a clip with `400 : Interpolation duration 12 seconds exceeds maximum
   duration 10 seconds`, though it accepts the same kind of request at 11–14 s for other beats. It is intermittent: the
   run saves the other clips, and one re-run of the manifest (which asks only for the missing clip) has filled it

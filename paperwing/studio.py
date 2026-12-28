@@ -1447,12 +1447,17 @@ class Studio:
         self.log(f"[dub] {loc} locked ({len(segs)}/{len(p['scenes'])} beats); visuals untouched")
 
     def dub(self, locale: str, voice: str | None = None, force: bool = False, restore: bool = True,
-            lines: dict | None = None, pronunciation: str | None = None) -> bool:
+            lines: dict | None = None, pronunciation: str | None = None, takes: dict | None = None,
+            picks: dict | None = None, hold=None) -> bool:
         """Port-only convenience: switch to `locale`, record its One-Take dub unless every beat already has a take of
         its line (or `force`), and (with `restore`) switch back, so the project stays in the locale its picture was
         made in and Auto Produce finds nothing to redo. `lines` ({beat number: line}) and `pronunciation` (the
         locale's guide) give the dub its own script in place of the other language's captions (set_locale_script):
-        a line or guide that differs from the recorded take's records the dub again. -> True if a dub was recorded."""
+        a line or guide that differs from the recorded take's records the dub again. `takes` and `picks` ({beat:
+        count}, {beat: take}: the dub's "voice_takes" and "use_voice_take") then record those beats' lines alone in
+        this locale and put takes into its chapters (voicetakes.apply_dub; `hold(project, scene)`, the seconds a
+        beat's narration outlasts its clip, chooses among them); a beat recorded alone never records the whole dub
+        again. -> True if a dub was recorded."""
         base = get_project_audio_locale(self.p)
         self.switch_audio_locale(locale)
         try:
@@ -1461,11 +1466,25 @@ class Studio:
             if lines or pronunciation is not None:
                 self.p = set_locale_script(self.p, lines, pronunciation)
                 self.save()
-            if not force and is_locale_recorded(self.p, guide=pronunciation is not None):
+            recorded = False
+            if force or not is_locale_recorded(self.p, guide=pronunciation is not None, alone=set(takes or ())):
+                self.record_one_take_dub()
+                recorded = True
+                with self.lock:  # new chapters: a take chosen for the old ones no longer applies
+                    for s in self.p["scenes"]:
+                        s.pop("voiceTake", None)
+                    self.p.pop("voiceTakeChapters", None)
+                    self.p = snapshot_current_audio_locale(self.p)
+                    self.save()
+            elif not takes and not picks:
                 self.log(f"[dub] {locale}: every beat already recorded")
-                return False
-            self.record_one_take_dub()
-            return True
+            if takes or picks:
+                from . import voicetakes as V
+                V.apply_dub(self, takes or {}, picks or {}, hold, self.log)
+                with self.lock:
+                    self.p = snapshot_current_audio_locale(self.p)
+                    self.save()
+            return recorded
         finally:
             if restore and base != locale:
                 self.switch_audio_locale(base)

@@ -14,12 +14,16 @@ import time
 LOCALES = ("en", "zh")
 DEFAULT_VOICE = {"en": "Zephyr", "zh": "Kore"}
 
-# LocaleSceneAudio: the per-scene fields a locale owns
+# LocaleSceneAudio: the per-scene fields a locale owns, then the port's own voice takes (voicetakes.py: a line
+# recorded again alone, and the take the film plays), which are a locale's too, so a dub's takes never meet the
+# picture's language's
 SCENE_FIELDS = ("narrationText", "translationText", "narrationAudio", "narrationDurationSec", "recordedNarrationText",
                 "recordedPronunciationGuide", "oneTakeTrackId", "oneTakeStartSec", "oneTakeEndSec", "pauseAfterSec",
-                "pronunciationNotes")
+                "pronunciationNotes", "voiceTakes", "voiceTake")
 # cleared when a locale is entered for the first time
 AUDIO_FIELDS = SCENE_FIELDS[2:]
+# the project's own record of each One-Take chapter as recorded, kept once a take goes into it (voicetakes.py)
+TAKE_CHAPTERS = "voiceTakeChapters"
 
 
 def _now_ms() -> int:
@@ -63,9 +67,11 @@ def get_project_audio_locale(project: dict) -> str:
 def build_locale_bundle_from_active(project: dict) -> dict:
     scenes = {s["id"]: _defined({k: s.get(k) for k in SCENE_FIELDS}) for s in project["scenes"]}
     masters = project.get("masterNarrationTracks")
+    chapters = project.get(TAKE_CHAPTERS)
     return _defined({"language": get_project_audio_locale(project), "voiceName": project.get("voiceName"),
                      "pronunciationGuide": project.get("pronunciationGuide"),
                      "masterNarrationTracks": dict(masters) if masters else None,
+                     TAKE_CHAPTERS: dict(chapters) if chapters else None,
                      "scenes": scenes, "updatedAt": _now_ms()})
 
 
@@ -131,20 +137,22 @@ def switch_project_audio_locale(project: dict, target: str, default_voice_for_ne
            "pronunciationGuide": (existing or {}).get("pronunciationGuide")
            if (existing or {}).get("pronunciationGuide") is not None else "",
            "scenes": scenes, "updatedAt": _now_ms()}
-    masters = (existing or {}).get("masterNarrationTracks")
-    if masters:
-        nxt["masterNarrationTracks"] = dict(masters)
-    else:
-        nxt.pop("masterNarrationTracks", None)
+    for key in ("masterNarrationTracks", TAKE_CHAPTERS):
+        held = (existing or {}).get(key)
+        if held:
+            nxt[key] = dict(held)
+        else:
+            nxt.pop(key, None)
     return snapshot_current_audio_locale(nxt)
 
 
-def is_locale_recorded(project: dict, guide: bool = False) -> bool:
+def is_locale_recorded(project: dict, guide: bool = False, alone=()) -> bool:
     """Port-only: every beat of the active locale with a line has a take of that line (what a manifest's "dub" checks
     before paying for one); with `guide`, a take recorded under the locale's current pronunciation guide too (a dub
-    that gives its own guide, set_locale_script)."""
+    that gives its own guide, set_locale_script). Beats numbered in `alone` are left out: the dub records their
+    lines alone (its "voice_takes", voicetakes.apply_dub)."""
     from .moods import normalize_pronunciation_guide
-    active = [s for s in project["scenes"] if (s.get("narrationText") or "").strip()]
+    active = [s for s in project["scenes"] if (s.get("narrationText") or "").strip() and s.get("index") not in alone]
     return bool(active) and all(
         s.get("narrationAudio") and s.get("recordedNarrationText") == s["narrationText"]
         and (not guide or s.get("recordedPronunciationGuide") == normalize_pronunciation_guide(

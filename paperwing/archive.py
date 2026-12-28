@@ -17,7 +17,7 @@ import os
 import shutil
 import time
 
-from .locales import AUDIO_FIELDS, LOCALES, get_project_audio_locale, sanitize_archive_segment, \
+from .locales import AUDIO_FIELDS, LOCALES, TAKE_CHAPTERS, get_project_audio_locale, sanitize_archive_segment, \
     switch_project_audio_locale
 from .studio import media_stem
 
@@ -337,6 +337,7 @@ def drop_assets(project: dict, remake=()) -> dict:
             bundle = (project.get("audioLocales") or {}).get(get_project_audio_locale(project))
             if bundle:
                 bundle.pop("masterNarrationTracks", None)
+                bundle.pop(TAKE_CHAPTERS, None)
                 for saved in (bundle.get("scenes") or {}).values():
                     for k in AUDIO_FIELDS:
                         saved.pop(k, None)

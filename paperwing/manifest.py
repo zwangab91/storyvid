@@ -282,7 +282,8 @@ import time
 from .estimate import CLIP_SEC, CLIP_USD_PER_SEC, CUE_USD, DUB_CHAPTER_USD, IMAGE_USD, REVIEW_CLIP_USD, \
     STORYBOARD_USD, VOICE_SESSION_USD, VOICE_TAKE_USD, _dub_recorded, estimate, needs_storyboard, new_beats  # noqa: F401 (named here too)
 from .genai import Client, Ledger, StopRun
-from .locales import LOCALES, get_project_audio_locale, is_locale_recorded, switch_project_audio_locale
+from .locales import LOCALES, get_project_audio_locale, is_locale_recorded, set_locale_script, \
+    switch_project_audio_locale
 from .pipeline import PAPERWING, PAPERWING_VERSIONS
 from . import pipeline as P
 from .moods import normalize_pronunciation_guide
@@ -1004,7 +1005,7 @@ def base_locale(m: dict, project: dict | None = None) -> str:
     return pilot_project(m["pilot"])["language"] if m.get("pilot") else m["custom"].get("language", "en")
 
 
-DUB_KEYS = ("locale", "voice", "lines", "pronunciation", "captions")
+DUB_KEYS = ("locale", "voice", "lines", "pronunciation", "captions", "voice_takes", "use_voice_take")
 
 
 def dubs(m: dict, project: dict | None = None) -> list[dict]:
@@ -1036,6 +1037,12 @@ def dubs(m: dict, project: dict | None = None) -> list[dict]:
             entry["pronunciation"] = d["pronunciation"].strip()
         if "captions" in d:
             entry["captions"] = captions_from(d["captions"], f'"dub" {loc}: "captions"')
+        if "voice_takes" in d or "use_voice_take" in d:  # that language's lines recorded alone (voicetakes.apply_dub)
+            try:
+                takes, picks = V.parse(d)
+            except V.VoiceTakeError as e:
+                raise ManifestError(f'"dub" {loc}: {e}') from None
+            entry.update({"takes": takes, "picks": picks})
         out.append(entry)
     return out
 
@@ -1150,6 +1157,13 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     base = base_locale(m, project)
     if m.get("film") and m["_dub"]:
         m["_dub"] = dubs(m, project)  # the film's own language and beats
+    for d in m["_dub"]:
+        if d.get("takes") or d.get("picks"):  # before anything is paid: the beats and takes named exist
+            try:
+                V.check(set_locale_script(switch_project_audio_locale(project, d["locale"]), d.get("lines"),
+                                          d.get("pronunciation")), d["takes"], d["picks"], lambda p, s: True)
+            except V.VoiceTakeError as e:
+                raise ManifestError(f'"dub" {d["locale"]}: {e}') from None
     if "pronunciation" in m and get_project_audio_locale(project) == base:  # in memory: the estimate counts the re-voice
         project["pronunciationGuide"] = m["pronunciation"]
     if "_story" in m:  # in memory: a storyboard the estimate plans reads it
@@ -1223,6 +1237,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     choices.add_takes(est, project)
     if vtakes:
         est["usd"] = round(est["usd"] + V.usd(vtakes, VOICE_TAKE_USD), 2)
+    dub_takes = {d["locale"]: d["takes"] for d in m["_dub"] if d.get("takes")}
+    for t in dub_takes.values():
+        est["usd"] = round(est["usd"] + V.usd(t, VOICE_TAKE_USD), 2)
     review_usd = 0.0
     if checking == "on":  # every beat will have a clip to watch when the run ends
         review_usd = R.planned_usd(est["beats"])
@@ -1248,6 +1265,10 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; {', '.join(f'{n} voice takes of beat {b}' for b, n in sorted(vtakes.items()))} "
            f"(~${V.usd(vtakes, VOICE_TAKE_USD):.2f})" if vtakes else "")
         + (f"; putting in {', '.join(f'take {k} of beat {b}' for b, k in sorted(vpicks.items()))}" if vpicks else "")
+        + "".join(f"; {loc} dub: {', '.join(f'{n} voice takes of beat {b}' for b, n in sorted(t.items()))} "
+                  f"(~${V.usd(t, VOICE_TAKE_USD):.2f})" for loc, t in dub_takes.items())
+        + "".join(f"; {d['locale']} dub: putting in {', '.join(f'take {k} of beat {b}' for b, k in sorted(d['picks'].items()))}"
+                  for d in m["_dub"] if d.get("picks"))
         + choices.describe(est)
         + ((f"; the Director asked for {beats_text(beats)}" if est["storyboard"] else
             f"; beats: {beats_text(beats)} is for a new storyboard, and this run keeps the film's") if beats else "")
@@ -1375,11 +1396,14 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     dubbed = []
     for d in m["_dub"] if not stopped and (not stages or "videos" in stages) else []:
         try:  # AudioLocaleSwitcher: the dub's One-Take only (TTS + alignment); the picture stays as it is
-            studio.dub(d["locale"], voice=d["voice"], lines=d.get("lines"), pronunciation=d.get("pronunciation"))
+            studio.dub(d["locale"], voice=d["voice"], lines=d.get("lines"), pronunciation=d.get("pronunciation"),
+                       takes=d.get("takes"), picks=d.get("picks"), hold=dub_hold)
         except StopRun as e:
             stopped = str(e)
             log(f"[paperwing] stopped during the {d['locale']} dub: {e}. Run the manifest again to continue.")
             break
+        except V.VoiceTakeError as e:  # the dub as recorded is kept, and rendered
+            log(f"[paperwing] {d['locale']} dub: voice takes: {e}")
         dubbed.append(d["locale"])
         held = dub_holds(studio.p, d["locale"])
         if held:
@@ -1403,18 +1427,19 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             "dubbed": dubbed, "export_failed": [f"{name}: {err}" for name, err in failed]}
 
 
+def dub_hold(project: dict, scene: dict) -> float:
+    """Seconds the beat's narration, in the project's active locale, outlasts its clip (0 with no clip)."""
+    clip = scene.get("videoDurationSec")
+    if not (scene.get("videoClipUrl") and clip):
+        return 0.0
+    return round(R.visible_seconds(project, scene) - float(clip), 2)
+
+
 def dub_holds(project: dict, locale: str) -> list[tuple[int, float]]:
     """[(beat, seconds)] for each beat whose clip the dub's narration outlasts by more than half a second: the film
     shows its last frame that long (the review's "hold", review.visible_seconds, in that language's timing)."""
     p = switch_project_audio_locale(project, locale)  # a copy: the project stays as it is
-    out = []
-    for s in p["scenes"]:
-        clip = s.get("videoDurationSec")
-        if s.get("videoClipUrl") and clip:
-            hold = round(R.visible_seconds(p, s) - float(clip), 2)
-            if hold > 0.5:
-                out.append((s.get("index"), hold))
-    return out
+    return [(s.get("index"), h) for s in p["scenes"] for h in [dub_hold(p, s)] if h > V.HOLD_SEC]
 
 
 def _export_only(m: dict, out_dir: str, fresh: bool, dry_run: bool, log, retake) -> dict:
