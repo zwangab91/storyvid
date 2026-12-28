@@ -284,7 +284,8 @@ def wrap_canvas_text(ctx: Ctx, text: str, max_width: float) -> list[str]:
             cur = test
     if cur.strip():
         lines.append(cur.strip())
-    return keep_punctuation_attached(lines)
+    lines = keep_punctuation_attached(lines)
+    return balance_last_line(ctx, lines, max_width) if not has_spaces else lines
 
 
 # A deviation (always on): Paperwing's wrapCanvasText breaks Chinese text before any character, so a caption line could
@@ -305,6 +306,46 @@ def keep_punctuation_attached(lines: list[str]) -> list[str]:
         while len(out[i - 1]) > 1 and out[i - 1][-1] in NO_LINE_END and out[i]:
             out[i - 1], out[i] = out[i - 1][:-1], out[i - 1][-1] + out[i]
     return [ln for ln in out if ln.strip()]
+
+
+# A deviation (always on): the width-based wrap fills each line, so a Chinese caption can end on a line of one or two
+# characters (后羿 beat 50 "个。", 渔夫 beat 26 "了。”", beat 15 "有了。”"; 夸父's and 嫦娥's captions had none). When
+# the last line would hold fewer than MIN_LAST_LINE Han characters, the last two lines are split again: at a
+# sentence's end if one falls near the middle, else at a comma or colon, else where they are most even. English
+# captions are untouched.
+MIN_LAST_LINE = 3
+_HAN = re.compile(r"[\u4e00-\u9fff]")
+_SENTENCE_END = set("。！？…")
+_PAUSE = set("，、；：")
+
+
+def _break_strength(a: str) -> int:
+    """2 after a sentence's end (its closing quote included), 1 after a comma or colon, else 0."""
+    last = a[-2] if len(a) > 1 and a[-1] in "”’）" else a[-1]
+    return 2 if last in _SENTENCE_END else 1 if last in _PAUSE else 0
+
+
+def balance_last_line(ctx: Ctx, lines: list[str], max_width: float) -> list[str]:
+    """The caption's lines with its last two split again when the last would hold fewer than MIN_LAST_LINE Han
+    characters. Of the splits that keep both within max_width (with no closing mark at a line's start and no opening
+    mark at its end), one after a sentence's end, then one after a comma or colon, is preferred when the shorter line
+    still holds a third of the text; among equals, the most even. -> the lines (unchanged when no split fits)."""
+    if len(lines) < 2 or len(_HAN.findall(lines[-1])) >= MIN_LAST_LINE:
+        return lines
+    text = lines[-2] + lines[-1]
+    fits = []
+    for k in range(1, len(text)):
+        a, b = text[:k], text[k:]
+        if b[0] in NO_LINE_START or a[-1] in NO_LINE_END or len(_HAN.findall(b)) < MIN_LAST_LINE:
+            continue
+        wa, wb = ctx.measure_text(a), ctx.measure_text(b)
+        if wa <= max_width and wb <= max_width:
+            strength = _break_strength(a) if min(wa, wb) >= (wa + wb) / 3 else 0
+            fits.append((-strength, abs(wa - wb), k))
+    if not fits:
+        return lines
+    k = min(fits)[2]
+    return lines[:-2] + [text[:k], text[k:]]
 
 
 def _tone_fill(scene: dict) -> str:

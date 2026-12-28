@@ -462,6 +462,12 @@ the requests and an upstream change ports line by line.
   the second line of beat 31). `cinema.keep_punctuation_attached`, after the same width-based wrap, keeps a closing
   mark at the end of the line before and moves an opening mark down with the word it opens, as Chinese typesetting
   does; the line may run one mark wider than the wrap's width. English captions break at spaces and are not touched.
+  The same wrap fills each line, so a Chinese caption could end on a line of one or two characters (后羿 beat 50 "个。",
+  渔夫's Mandarin dub beat 26 "了。”"). When the last line would hold fewer than three Han characters,
+  `cinema.balance_last_line` splits the last two lines again: after a sentence's end if one falls near the middle
+  (the shorter line still a third of the text), else after a comma or colon, else where the two are most even, both
+  within the wrap's width and with the same punctuation rules. Of the 15 Chinese and Mandarin-dubbed RedNote films it
+  changed five captions in four of them; 夸父's had none.
 - `"music_loop": "seamless"` (a manifest's, saved with the film as its `"musicLoop"`; `false` takes it off; or
   `export --music-loop seamless|off` for one render; off by default): mood cues that loop without a seam. Paperwing
   plays each cue as a looping buffer on the film's clock (`cinemaEngine.ts`: an `AudioBufferSourceNode` with

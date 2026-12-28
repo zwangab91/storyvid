@@ -201,6 +201,33 @@ def test_a_caption_line_never_starts_with_a_closing_mark():
     assert keep_punctuation_attached(["一行"]) == ["一行"]
 
 
+def test_a_chinese_captions_last_line_never_holds_one_or_two_characters():
+    """A filled Chinese caption could end on a line like "了。”" (渔夫 beat 26); its last two lines are split again,
+    at a sentence's end near the middle if there is one, else a comma, else evenly. English is untouched."""
+    from paperwing.cinema import balance_last_line, wrap_canvas_text
+
+    class Mono:  # every character 28 px wide
+        def measure_text(self, t):
+            return 28 * len(t)
+
+    ctx = Mono()
+    w = 28 * 24
+    # 渔夫 beat 15: the question and its answer stay together, the flounder's reply goes down whole
+    text = "比目鱼问：“她想要什么？”渔夫小声说：“一座小房子。”比目鱼说：“回家去吧，她已经有了。”"
+    assert wrap_canvas_text(ctx, text, 28 * (len(text) - 4)) == ["比目鱼问：“她想要什么？”渔夫小声说：“一座小房子。”",
+                                                                 "比目鱼说：“回家去吧，她已经有了。”"]  # not "有了。”"
+    # no sentence end near the middle: a comma
+    lines = balance_last_line(ctx, ["只有老伴不放心她包着蓝头巾，指指门口的小土堆你连这", "个。"], w)
+    assert lines == ["只有老伴不放心她包着蓝头巾，", "指指门口的小土堆你连这个。"]
+    # no mark at all: the most even split that fits
+    assert balance_last_line(ctx, ["一" * 24, "二三"], w) == ["一" * 13, "一" * 11 + "二三"]
+    # three characters or more, one line, or English: untouched
+    assert balance_last_line(ctx, ["一" * 24, "二三四"], w) == ["一" * 24, "二三四"]
+    assert balance_last_line(ctx, ["一行"], w) == ["一行"]
+    english = "The old man said, we will dig, and our children will dig after us, and theirs after them."
+    assert wrap_canvas_text(ctx, english, 28 * (len(english) - 6))[-1] == "them."
+
+
 def test_the_opt_in_loudness_target_brings_the_film_to_it(tmp_path):
     """"loudnessTarget" scales the mix to the target before the peak limiter, measured as the review measures it."""
     from paperwing.cinema import Film, measure_loudness, resolve_loudness
