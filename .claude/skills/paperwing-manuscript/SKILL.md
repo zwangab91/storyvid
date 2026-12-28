@@ -229,6 +229,14 @@ is how Kuafu's English (`paperwing/runs/kuafu_long_zh.en_narration.txt`, `pw_kua
   title. The film's own film keeps its bilingual captions.
 - **After the run.** The run's log names any beat whose dub outlasts its clip. Check those beats and the names by ear
   (the `paperwing-voice-fix` skill). The long-film skill's `gaps.py` measures the cuts.
+- **A line that still outruns its clip.** Every recording of the whole dub is a new draw of every line's pace, and
+  quoted dialogue runs slowest, with a pause at every quote (most of the seven Mandarin dubs' last overruns were
+  dialogue lines). So trim and record again only while many lines run over (the seven dubs took two or three
+  recordings, about $0.25 each, to bring their overruns down to one or none). For the last one or two, shorten the
+  line (fewer quote breaks count more than fewer characters) and give it `"voice_takes"` in the dub entry (`{"26":
+  5}`, ~$0.02 a take): only that line is recorded, alone, and the take that fits its clip goes into the dub's chapter,
+  never the whole dub again (ARCHITECTURE.md, Deviations). Then check that take by ear or pitch, and choose another
+  with `"use_voice_take"` (free) if it misreads a word.
 
 ## Gotchas
 
