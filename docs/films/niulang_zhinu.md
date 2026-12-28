@@ -91,3 +91,9 @@ Film times are film seconds; the narration was not re-recorded in these rounds, 
   for a misread one use the paperwing-voice-fix skill (`voice_takes` for that beat, pick by pitch: 喜 dipping tone 3,
   鹊 falling tone 4, then `use_voice_take`), not a new pronunciation guide (that re-records the whole narration).
 - 札札 (read as 闸闸 by the manifest's guide) in beats 3, 24 and 45.
+
+## RedNote version (Chinese only)
+- `experiments/niulang-zhinu-zh-only` v2 (2026-12-27), verdict pass (Claude): the film re-rendered with Chinese
+  captions and its Chinese title only (`paperwing/runs/pw_niulang_zhinu_zh_only.json`, `"captions": "zh"`), 6:36, $0.
+  Its picture and narration are the film's own.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

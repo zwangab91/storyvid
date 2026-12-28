@@ -105,3 +105,11 @@ the commit of each round).
   (113.13–122.50) was flagged by pitch (齐 not rising); the manifest splices take 6 of beat 15, and take 2 of beat 2
   for 汤谷, both picked in those rounds; the sources don't record a check after them.
 - 水涨 is not in this film.
+
+## RedNote version (Chinese only)
+- `experiments/houyi-zh-only` v4 (2026-12-27), verdict pass (Claude): the film re-rendered with Chinese captions and
+  its Chinese title only (`paperwing/runs/pw_houyi_zh_only.json`, `"captions": "zh"`), 6:46, $0. Its picture and
+  narration are the film's own.
+- Re-rendered on 2026-12-28, $0, with Chinese captions that never end on a line of one or two characters (its last
+  caption, beat 50, had left 个。 alone on a line).
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

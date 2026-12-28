@@ -47,3 +47,16 @@ Kuafu (夸父逐日, `films/pw_kuafu_r3`) came before these ledgers: its rounds 
 
 A film's current version and spend are in the bucket (`python -m paperwing.store --studio ... history
 films/pw_<film>`, and its `spend.json`); when they move past the ledger's State line, the ledger is out of date.
+
+## RedNote versions (Chinese only)
+
+Each film also has a version for RedNote (小红书) with Chinese narration, Chinese captions and the Chinese title only
+(Dec 27–28), recorded in the ledger's last section. They are experiments, never promoted: promoting one would replace
+the bilingual film.
+
+- The 7 Chinese films, and Kuafu (`experiments/kuafu-zh-only` v2, 5:26), are the film re-rendered with
+  `"captions": "zh"` (`paperwing/runs/pw_<film>_zh_only.json`), $0.
+- The 7 English films are Mandarin dubs (voice Kore) with their own lines written for each beat's clip
+  (`paperwing/runs/pw_<film>_dub_zh.json`), $0.51–0.82 each. The manuscript skill's section 12 says how they were
+  fitted, and why the last overrunning line of a dub is recorded alone (`"voice_takes"`) rather than the whole dub
+  again.

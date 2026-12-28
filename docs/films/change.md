@@ -92,3 +92,9 @@ wording is the one that made its passing take.
   Kūnlún Shān (18), 弱水 Ruòshuǐ (17), 只差 zhǐ chà (35), 空着 kòngzhe (44). Also 西王母 (20–23).
 - From the long-film rounds' notes (the narration is unchanged since): beat 43 (313.32–324.42) has both 后羿 and 后悔
   (她后悔了): check that 后羿 is not heard as 后悔 or the reverse. Owner's ear.
+
+## RedNote version (Chinese only)
+- `experiments/change-zh-only` v2 (2026-12-27), verdict pass (Claude): the film re-rendered with Chinese captions and
+  its Chinese title only (`paperwing/runs/pw_change_zh_only.json`, `"captions": "zh"`), 6:19, $0. Its picture and
+  narration are the film's own.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

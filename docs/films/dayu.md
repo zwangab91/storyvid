@@ -90,3 +90,9 @@ the failed wording. Rewrite those entries before retaking them.
   recordings (cháng is the dictionary reading here), and 漫 in beat 1 heard as mò; take 2 of beat 1 fixes 漫 but is
   creakier, a free switch with `"use_voice_take": {"1": 2}` (not in the manifest). Also 露 (beat 2, which already uses
   voice take 3) and 启已 in beat 45 (tone sandhi): owner's ear.
+
+## RedNote version (Chinese only)
+- `experiments/dayu-zh-only` v2 (2026-12-27), verdict pass (Claude): the film re-rendered with Chinese captions and
+  its Chinese title only (`paperwing/runs/pw_dayu_zh_only.json`, `"captions": "zh"`), 6:38, $0. Its picture and
+  narration are the film's own.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

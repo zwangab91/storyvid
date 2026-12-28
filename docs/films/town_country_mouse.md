@@ -102,3 +102,13 @@ Beat 44's manifest wording is NOT the take on screen (Still open).
 
 ## Listen
 No names or words were flagged in this film's narration; it has no pronunciation guide and no voice takes.
+
+## RedNote version (Chinese only)
+- `experiments/town-country-mouse-zh-dub` v4 (2026-12-28), verdict pass (Claude): a Mandarin dub (voice Kore) with
+  Chinese captions and the Chinese title only (`paperwing/runs/pw_town_country_mouse_dub_zh.json`), 6:12, +$0.78 over
+  the film (spend.json total $123.62). The picture is the film's own; each scene lasts its slice of the dub's
+  One-Take.
+- Its lines were written for the ear to each beat's clip and trimmed between recordings of the whole dub; at this
+  version no beat's narration outlasts its clip by more than 0.5 s (the longest: beat 4, 0.43 s).
+- Listen: 吱 (beats 8, 36; guide 吱一声 = 知一声) for the owner's ear; 只不过 as zhǐ (30) and 瞟 as piǎo (24) by pitch.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

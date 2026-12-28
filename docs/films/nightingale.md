@@ -110,3 +110,12 @@ R1–R4 are rounds 1–4. "Passed vN" is the nightingale-dense-r1 version whose 
 ## Listen
 - None recorded. The narration is English, the manifest has no pronunciation guide, and the sources I read note no
   misread words.
+
+## RedNote version (Chinese only)
+- `experiments/nightingale-zh-dub` v3 (2026-12-28), verdict pass (Claude): a Mandarin dub (voice Kore) with Chinese
+  captions and the Chinese title only (`paperwing/runs/pw_nightingale_dub_zh.json`), 6:12, +$0.56 over the film
+  (spend.json total $153.69). The picture is the film's own; each scene lasts its slice of the dub's One-Take.
+- Its lines were written for the ear to each beat's clip and trimmed between recordings of the whole dub; at this
+  version no beat's narration outlasts its clip by more than 0.5 s (the longest: beat 50, 0.47 s).
+- Listen: 乐师 (guide 乐师 = 月师, for yuè): probably yuè by its formants; the owner's ear decides.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

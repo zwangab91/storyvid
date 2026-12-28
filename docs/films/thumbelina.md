@@ -90,3 +90,11 @@ sets beat N's characters (`[]` sends no sheets); like `motion` it remakes nothin
 
 ## Listen
 - No word in this film was flagged for listening. The narration was not touched in these rounds.
+
+## RedNote version (Chinese only)
+- `experiments/thumbelina-zh-dub` v3 (2026-12-28), verdict pass (Claude): a Mandarin dub (voice Kore) with Chinese
+  captions and the Chinese title only (`paperwing/runs/pw_thumbelina_dub_zh.json`), 6:07, +$0.51 over the film
+  (spend.json total $118.02). The picture is the film's own; each scene lasts its slice of the dub's One-Take.
+- Its lines were written for the ear to each beat's clip and trimmed between recordings of the whole dub; at this
+  version no beat's narration outlasts its clip by more than 0.5 s (the longest: beat 34, 0.18 s).
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

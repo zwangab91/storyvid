@@ -101,3 +101,11 @@ artist's name, in any visual.
 太行 (guide 太杭: tài háng) in beats 1, 6, 38; 王屋 in 1, 6; 智叟 in 24, 26, 31; 夸娥 (guide 夸鹅: kuā é) in 36. The guide
 does not settle a reading; check by ear. Beat 7 plays a chosen voice take (use_voice_take 7: 1, set on Dec 13 in an
 earlier round; the misread word is not in today's notes).
+
+## RedNote version (Chinese only)
+- `experiments/yugong-zh-only` v4 (2026-12-27), verdict pass (Claude): the film re-rendered with Chinese captions and
+  its Chinese title only (`paperwing/runs/pw_yugong_zh_only.json`, `"captions": "zh"`), 6:22, $0. Its picture and
+  narration are the film's own.
+- Re-rendered on 2026-12-28, $0, with Chinese captions that never end on a line of one or two characters (beat 6 had
+  left 王屋？” alone on a line).
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

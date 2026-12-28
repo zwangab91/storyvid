@@ -98,3 +98,14 @@ failed wording: rewrite those entries before retaking.
 
 ## Listen
 No names or words were flagged to check by ear in these rounds (the narration was not re-recorded).
+
+## RedNote version (Chinese only)
+- `experiments/jack-beanstalk-zh-dub` v5 (2026-12-28), verdict pass (Claude): a Mandarin dub (voice Kore) with Chinese
+  captions and the Chinese title only (`paperwing/runs/pw_jack_beanstalk_dub_zh.json`), 5:58, +$0.80 over the film
+  (spend.json total $152.57). The picture is the film's own; each scene lasts its slice of the dub's One-Take.
+- Its lines were written for the ear to each beat's clip and trimmed between recordings of the whole dub; at this
+  version no beat's narration outlasts its clip by more than 0.5 s (the longest: beat 11, 0.33 s). Beat 33's line was
+  shortened and recorded alone: take 2 of 6, spliced into its chapter.
+- Listen: the giant's chant 菲、斐、佛、芬 (26, 34, 40), 磨 (26) and 抡 (46) for the owner's ear; pitch tells little in a
+  chant.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

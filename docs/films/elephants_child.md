@@ -104,3 +104,14 @@ the beat is not in the retake list.
 ## Listen
 'satiable (beats 3, 10, 48), Kolokolo (11, 12, 17, 44), Limpopo (12, 16, 30, 46), Bi-Coloured-Python-Rock-Snake (18,
 29). The manifest has no pronunciation guide and no voice takes.
+
+## RedNote version (Chinese only)
+- `experiments/elephants-child-zh-dub` v6 (2026-12-28), verdict pass (Claude): a Mandarin dub (voice Kore) with
+  Chinese captions and the Chinese title only (`paperwing/runs/pw_elephants_child_dub_zh.json`), 6:08, +$0.82 over the
+  film (spend.json total $126.29). The picture is the film's own; each scene lasts its slice of the dub's One-Take.
+- Its lines were written for the ear to each beat's clip and trimmed between recordings of the whole dub; at this
+  version no beat's narration outlasts its clip by more than 0.5 s (the longest: beat 25, 0.01 s). Beat 24's line (the
+  crocodile's) was shortened and recorded alone: take 1 of 6, spliced into its chapter. Its captions never end on a
+  line of one or two characters (beat 42 was re-rendered for it).
+- Listen: 好奇 as hào (3, 10, 48), 一模一样 (48), 嘘 and 长 for the owner's ear.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

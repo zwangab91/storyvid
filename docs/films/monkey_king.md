@@ -121,3 +121,9 @@ aside); drop it if they are not wanted.
   are not recorded as checked by ear; these rounds recorded no narration.
 - Chosen earlier by pitch: beat 4 take 1 (辟 pì), 12 take 6 (和 hé), 22 take 7 (源头). 42's 通背猿猴 has a
   pronunciation-guide entry (通背 = 通贝).
+
+## RedNote version (Chinese only)
+- `experiments/monkey-king-zh-only` v2 (2026-12-27), verdict pass (Claude): the film re-rendered with Chinese captions
+  and its Chinese title only (`paperwing/runs/pw_monkey_king_zh_only.json`, `"captions": "zh"`), 6:39, $0. Its picture
+  and narration are the film's own.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

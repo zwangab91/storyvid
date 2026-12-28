@@ -101,3 +101,13 @@ the posted film and every round's render.
 
 ## Listen
 No names or words were flagged to check by ear (English narration, not re-recorded in these rounds).
+
+## RedNote version (Chinese only)
+- `experiments/ugly-duckling-zh-dub` v5 (2026-12-28), verdict pass (Claude): a Mandarin dub (voice Kore) with Chinese
+  captions and the Chinese title only (`paperwing/runs/pw_ugly_duckling_dub_zh.json`), 5:48, +$0.78 over the film
+  (spend.json total $133.29). The picture is the film's own; each scene lasts its slice of the dub's One-Take.
+- Its lines were written for the ear to each beat's clip and trimmed between recordings of the whole dub; at this
+  version no beat's narration outlasts its clip by more than 0.5 s (the longest: beat 18, 0.45 s). Beat 26's line (the
+  hen's and the cat's questions) was shortened and recorded alone: take 1 of 5, spliced into its chapter.
+- Listen: 云雀 (40) consistent with yún què by pitch; 牛蒡 (2) and 哗啦 (21) for the owner's ear.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

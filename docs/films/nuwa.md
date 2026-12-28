@@ -127,3 +127,9 @@ R1–R4 are rounds 1–4. "Passed vN" is the nuwa-dense-r1 version whose take is
   2bb61ed kept only 31's). Nothing I read says whether beat 4 reads 女娲 right. Listen to it.
 - The guide also sets 共工 = 贡工, 巨鳌 = 巨遨, 冀州 (Jì Zhōu), 祝融 (Zhù Róng), 不周山 (Bù Zhōu Shān) and 五色石 (wǔ sè
   shí). Each recording is a fresh draw, and no ear check of these names is recorded.
+
+## RedNote version (Chinese only)
+- `experiments/nuwa-zh-only` v2 (2026-12-27), verdict pass (Claude): the film re-rendered with Chinese captions and
+  its Chinese title only (`paperwing/runs/pw_nuwa_zh_only.json`, `"captions": "zh"`), 7:03, $0. Its picture and
+  narration are the film's own.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.

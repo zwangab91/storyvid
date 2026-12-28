@@ -88,3 +88,13 @@ like `motion` it remakes nothing unless N is in the retake list.
 ## Listen
 - "good Ilsabill" in the flounder rhyme, said twice: beat 14 (83.19-93.43) and beat 41 (311.92-323.67). No
   pronunciation guide is set in the manifest; nobody has checked it by ear in these rounds.
+
+## RedNote version (Chinese only)
+- `experiments/fisherman-wife-zh-dub` v6 (2026-12-28), verdict pass (Claude): a Mandarin dub (voice Kore) with Chinese
+  captions and the Chinese title only (`paperwing/runs/pw_fisherman_wife_dub_zh.json`), 6:02, +$0.81 over the film
+  (spend.json total $125.72). The picture is the film's own; each scene lasts its slice of the dub's One-Take.
+- Its lines were written for the ear to each beat's clip and trimmed between recordings of the whole dub; at this
+  version no beat's narration outlasts its clip by more than 0.5 s (the longest: beat 12, 0.18 s). Re-rendered on
+  2026-12-28, $0, with Chinese captions that never end on a line of one or two characters (beats 15 and 26).
+- Listen: 伊尔莎比尔 (beats 14, 41; guide 伊尔莎比尔 = 伊尔沙比尔) for the owner's ear; 墙缝 as fèng (2, 47) by pitch.
+- Never promote it: it would replace the bilingual film. The RedNote posting kit and handoff use its newest render.
