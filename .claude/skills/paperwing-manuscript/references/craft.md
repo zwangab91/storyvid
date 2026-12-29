@@ -42,6 +42,9 @@ way, the staff becoming 邓林, which spreads for thousands of li. Write the lis
 
 ## 3. Decide what is ours
 
+This is for a source of a few lines, like Kuafu's. Where the book tells the whole story (a chapter of 西游记, a tale of
+Grimm's or Andersen's), follow it: ours is then only what it leaves blank (SKILL.md section 2, the owner's rule).
+
 The classics give events, not a story: about forty characters of them became 1,065. Everything added was chosen to
 give the camera something to show and the audience someone to care about, and every addition is recorded as ours:
 

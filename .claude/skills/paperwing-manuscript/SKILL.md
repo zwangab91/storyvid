@@ -59,6 +59,13 @@ versions. Nothing paid without a budgeted manifest and the owner's go-ahead.
 Read the oldest public-domain versions whole and list the facts the film keeps (`craft.md` section 2). Record where
 each came from; step 9 needs it.
 
+**The source book is the ground truth (the owner's rule, 2026-12-29).** The film tells what the book tells: its events,
+their order and causes, who does what, and **its ending**, even where the version people remember differs (a TV series,
+Disney, a picture-book abridgement). List those differences in the notes for the owner, each with the book's own words,
+and check a surprising one in the original language. Ours is only what the book leaves blank: details to look at, a
+line of speech, joins between scenes. A cruel moment stays in the story, told gently and never shown (`voice.md`
+section 7); a scene cut for length changes nothing that remains. Anything else goes to the owner first.
+
 ## 3. Before drafting: the spirit, the ending, the register
 
 Write these three down in your working notes first. This is the step that separates a masterpiece from a summary.
@@ -255,7 +262,8 @@ is how Kuafu's English (`paperwing/runs/kuafu_long_zh.en_narration.txt`, `pw_kua
 
 ## Checklist
 
-- [ ] Free to use; sources read whole; kept facts listed
+- [ ] Free to use; sources read whole; kept facts listed; no event or ending changed from the book; differences from the
+      popular version listed for the owner
 - [ ] Spirit sentence, ending, register and plants table written before drafting
 - [ ] Draft: ending first; ear, plain words, restraint; camera rules; length measured
 - [ ] Hinge test, plants table and adjective pass done
