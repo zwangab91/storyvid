@@ -16,17 +16,17 @@ Contents: 1 The seven parts · 2 What Part 1 fixed · 3 The Monkey King, stage b
 |---|---|---|---|---|---|
 | 1 | 美猴王出世 (posted) | ch. 1, first half | Stones never grow old, but those we love do | the stone on the summit | his raft still sailing, the troop waiting by the split stone |
 | 2 | 石猴拜师 | ch. 1, second half; ch. 2 up to his landing at home | A nobody born of a stone is given a name and a gift by a teacher he may never thank aloud | the raft at sea | home, empty-handed: a skill, a secret and a name; a demon is taking the cave |
-| 3 | 龙宫借宝 | ch. 2, the end; ch. 3, first half | What is truly yours knows your hand | the troop crying | the staff, small as a needle, asleep in his ear; the Dragon King rising to complain to Heaven |
+| 3 | 龙宫借宝 | ch. 2, the end; ch. 3, first half | What is truly yours knows your hand | the troop crying | small again under the moon, the staff a needle in his ear; a lamp under the sea, where four dragon kings write to Heaven |
 | 4 | 齐天大圣 | ch. 3, second half; ch. 4 | He strikes his name out of the book of death and writes one as high as heaven; heaven lets him have it because it is empty | the nap under the pine | the great empty title, and the smell of peaches from next door |
-| 5 | 大闹天宫（上） | ch. 5 | Everybody is asked to the feast except him, so he helps himself, and the sky closes over him | the idle Great Sage | asleep under the net of heaven |
-| 6 | 大闹天宫（下） | ch. 6; ch. 7 up to the ring of thunder generals | Nothing in heaven can hold him, and the higher he fights the more alone he is | the net at dawn | the highest place in heaven, nobody beside him, a light coming from the west |
+| 5 | 大闹天宫（上） | ch. 5 | Everybody is asked to the feast except him, so he helps himself, and the sky closes over him | the idle Great Sage | asleep under the net of heaven; at dawn a cloud is coming |
+| 6 | 大闹天宫（下） | ch. 6; ch. 7 up to the ring of thunder generals | Nothing in heaven can hold him, and the higher he fights the more alone he is | the net at dawn | the highest place in heaven, nobody beside him; dawn, from the west |
 | 7 | 五行山 | ch. 7, the rest | He could leap to the end of the sky and not out of one open hand; what is left him is a hand held out from the stone, and a promise | the ring of generals falls silent | the hand outside the stone, open, waiting |
 
 **The line through all seven**: he comes out of a stone in Part 1 and is under a stone in Part 7. In Part 1 he weeps
 because 石头不会老，可是我们会老. By Part 7 he too can no longer grow old, and he learns how long that is.
 
 **The names are the staircase**: 石猴 → 美猴王 (Part 1) → 孙悟空 (Part 2) → 弼马温 → 齐天大圣 (Part 4) → and at the end
-only a monkey's head and hand (Part 7).
+a monkey's head and hand, and a child who asks his name (Part 7).
 
 ## 2. What Part 1 fixed
 
@@ -55,6 +55,7 @@ Where Part 1 itself departs from the novel (settled; later parts live with it):
 
 | Part 1 | The novel | What later parts do |
 |---|---|---|
+| 三五百年 pass before he leaves | The same (「何期有三五百載」), though ch. 3 gives him 342 years in all | Part 4 keeps the book's 三百四十二岁; the loose count is the novel's own |
 | Never names 阎王; growing old is 再也不能在一起了 | 「暗中有閻王老子管著，一旦身亡，可不枉生世界之中」 | Part 4 introduces 阎王 and his book from nothing, in one sentence |
 | Nobody says who gave the name 美猴王 | He takes it himself: 「將「石」字兒隱了，遂稱「美猴王」」 | nothing |
 | The troop builds the raft | He tells them to: 「替我折些枯松，編作栰子」 | nothing |
@@ -142,11 +143,12 @@ taller than he is. Hidden it is 「繡花針兒」 in his ear. Its writing is to
 
 - 话说 opens every part. The first one or two sentences tell a newcomer who he is.
 - 还是老样子 for the split stone (1, 2, 7).
-- 石头不会老，可是我们会老 (1), answered in 4 (the book of life and death) and 7 (石头不会老，他也不会老了).
+- 石头不会老，可是我们会老 (1), answered in 4 (the book of life and death: 当年他漂过大海，为的就是这个) and 7 (石头不会老，他也
+  不会老).
 - He says things two or three times, as the book has him do: 不学，不学！(2) 轻，轻，轻！(3) 好！好！好！(2, 4) 不好，不好！(5).
 - 老孙 is how he says "I" once he has a name (3 on).
-- 变！ before a change made of his hair. 小！小！小！ and 大！大！大！ to the staff.
-- 一个筋斗，十万八千里 (2, 3 or 4, and the wager in 7).
+- 变！ before a change (3 to 6). 小！小！小！ to the staff, 长！ for himself (3); 要大就大，要小就小 (4).
+- 一个筋斗，十万八千里 (2, and the wager in 7).
 - To the troop he calls 孩儿们 or 小的们；they call him 大王, and 大圣 from the flag on.
 - The word 齐天大圣 is always said in full the first time in a part.
 
@@ -158,16 +160,17 @@ taller than he is. Hidden it is 「繡花針兒」 in his ear. Its writing is to
 | 1: he weeps that they will grow old and part | 4: he strikes every monkey's name from the book; 5: he steals wine so that each may have a cup; 7: he has all the time there is, and is alone |
 | 1: the waterfall runs down to the sea | 3: the water under the iron bridge leads to the Dragon Palace |
 | 1: two beams of golden light from his eyes that fade | 6: the furnace leaves him with 火眼金睛 |
-| 2: a teacher he may not name | 7: asked who he is, he names the mountain and not the teacher |
+| 2: a teacher he may not name; a name that carries his thanks | 7: a child asks who gave him his name: 不能说 |
 | 2: 从哪里来，回哪里去 | 7: back in a stone |
 | 3: 你量我小，要大却也不难; 够得着天边的月亮 | 3: the giant's hand beside the moon |
-| 3: the needle in his ear | 5, 6: out it comes; 7: it stays there unused |
+| 3: the needle in his ear | 4, 6: out it comes; 7: it stays there, unseen |
 | 4: the mansion beside the peach garden | 5 |
 | 4: an empty title | 5: 可请我吗？ |
 | 5: asleep under a peach leaf | 5: asleep under the net of heaven |
 | 5: the peaches, the wine and the golden pills | 6: neither blade nor fire can hurt him |
-| 5: nobody asked him to the feast | 7: Heaven feasts again without him |
-| 6: hands that hold three staffs at once | 7: one empty hand |
+| 5: the star gods he calls brothers | 5: they put on armour; 6: they shut their doors |
+| 5: nobody asked him to the feast | 5: 请的是谁？每一只猴子; 7: Heaven feasts again without him |
+| 6: hands that hold three staffs at once | 7: one empty hand, open like the Buddha's |
 
 ## 8. Which scene is in which part
 
@@ -196,3 +199,56 @@ taller than he is. Hidden it is 「繡花針兒」 in his ear. Its writing is to
 him is the clumsy blade that sends him to the Dragon King (「奈我這口刀著實榔槺，不遂我意」), and the fight shows a small,
 empty-handed hero who needs a weapon. Part 2 is about a teacher and a name; it ends when he lands at home and hears the
 troop crying.
+
+**Where each part takes up the last.** 1→2: the raft still drifting, the raft landing. 2→3: 有个妖魔，要抢我们的水帘洞, told again in two
+lines. 3→4: the letter of complaint, delivered in ¶6. 4→5: the scent over the wall, the garden. 5→6: the siege; the cloud
+at dawn is 惠岸's in the book, sent by 观音, whom Part 6 opens with. 6→7: the light from the west.
+
+**No two parts end by the same means**: a name (2), a lamp under the sea (3), a scent (4), a sleeper (5), a light from the
+wrong side (6), a hand (7).
+
+## 9. Not what people remember
+
+What viewers may expect is from general knowledge; no film or game was looked at for these files. Each part's file has its
+own list. The ones that matter across the series:
+
+- He is under four feet tall, about a seven-year-old's height, and never grows except by magic.
+- His robe is red and stolen; the ochre-yellow one comes in Part 4 from a one-horned demon.
+- No golden headband, no tiger skin: both belong to the pilgrimage.
+- The crown has phoenix wings, not pheasant plumes.
+- The staff was a gauge for the depth of the waters, and it was given to him.
+- 弼马温 was a job he liked.
+- 齐天大圣 was somebody else's idea, and Heaven granted it empty.
+- 哪吒 is a small boy; 二郎神 has two eyes; the mirror is 李天王's.
+- 火眼金睛 are eyes sore from smoke.
+- He runs from 二郎神 because his monkeys are scattered, not because he is beaten.
+- He never enters the throne hall when he fights; he is held outside the doors.
+- The Buddha's hand is the size of a lotus leaf, and the mountain comes down gently.
+
+## 10. For the pictures
+
+- **His sheets**, in the order they are needed: B red robe (2, 3); D crown and mail over the red robe (3, 4); F yellow robe,
+  and yellow robe over the mail (4, 5); red undershirt (5); H no crown, smoke-black mail, red-rimmed eyes (6, 7); I head
+  and hand in the rock (7). The face, the gold of the fur and the tail are Part 1's in every one.
+- **Two actors of one shape**: the hair-double beside him (4), the many Great Sages (5), two Erlangs (6). Say in the picture's
+  words which is the real one, and where he stands.
+- **Small beside big**: a two-inch man under a leaf (5), a needle on a palm (3), a monkey on a hand (7). Draw the big thing
+  first and give the small one's size against it.
+- **Giants** (3, 6): the earth below must be seen, or he is just a monkey.
+- **Writing is told, never drawn readable**: the staff's inscription, the city gate and the Book (4), the flag (4), the
+  pillar and the finger (7), the slip (7).
+- **The staff stays in one hand** inside a shot. When it is a needle, both hands are empty.
+- **The troop** is never one monkey copied. Keep the gibbon with the cream ruff in view: he has been there since Part 1.
+- **The star gods** wear the same faces and the same small gold star as friends and as soldiers (5).
+- **Sea and cloud** in layered paper; no foam claws in the manner of the Japanese wave prints.
+- **Times of day**: 2 ends in daylight, 3 at night, 4 in late afternoon, 5 before dawn, 6 at dawn, 7 at sunset.
+
+## 11. For the owner
+
+1. **Gold or grey.** Part 1's text file still says 灰灰的小猴子; the film says gold. Parts 2 to 7 name no colour. Should the
+   text file be brought in line?
+2. **The lost crown** (6, 7) is ours; the book is silent.
+3. **The last scene of Part 7** borrows from chapters 8 and 14.
+4. **哪吒** (4, 5) differs from the boy in our own 哪吒 film (`docs/stories/nezha.md`), which follows another book.
+5. **Left out as too cruel or too crude**: the two messengers beaten to a pulp (4), the hooks through his collarbones (6).
+   Kept: the blow that ends 混世魔王 (3), the monkey pee (7).

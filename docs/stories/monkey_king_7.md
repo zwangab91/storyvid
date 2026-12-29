@@ -140,7 +140,7 @@ headband; a monk in white (唐僧 does not appear, and nothing in the film names
 | 12 | 如来说："不要紧。" | F36 |
 | 12 | 他拿出一张帖子，上面六个金字，叫人贴在山顶的大石头上。 | F36, F37 |
 | 12 | 那座山，就生了根。 | F37 |
-| 13 | 如来又叫来一位土地公公，看着大圣："他饿了，给他吃铁丸子；渴了，给他喝铜汁。等日子满了，自然有人来救他。" | F38, F39, F40 |
+| 13 | 如来又叫来一位土地公公，守着大圣："他饿了，给他吃铁丸子；渴了，给他喝铜汁。等日子满了，自然有人来救他。" | F38, F39, F40 |
 | 14 | 一年，又一年；一百年，又一百年。 | F41 |
 | 14 | 大圣头上长了青苔，耳朵里长了藤，鼻子边都是泥，只有两只眼睛，还是骨碌碌地转。 | F42, F43 |
 | 14 | 石头不会老，他也不会老。 | F13; ours: the answer to Part 1's 石头不会老，可是我们会老 |
@@ -164,8 +164,8 @@ headband; a monk in white (唐僧 does not appear, and nothing in the film names
 - The clouds and stars he passes.
 - **这一回，还是没有请他。** The feast is the book's (安天大會).
 - **石头不会老，他也不会老**: the answer to Part 1. His long life is the book's.
-- The troop still by the split stone (Part 1's last picture). The book leaves them at this point; in ch. 28 it tells of
-  hard years on the mountain, which this film doesn't touch.
+- The troop still by the split stone (Part 1's last picture). Chapters 7, 8 and 14 say nothing of them in these years, and
+  later chapters were not read for this, so check there before the series goes on.
 - **The talk with the child.** The book has a very old man remember that as a boy he saw him and was not afraid, and
   Wukong remind him that he gathered greens from his face. What they said then is ours: his name, that he can't say who
   gave it (Part 2), and that he waits without knowing for whom.
@@ -186,8 +186,7 @@ headband; a monk in white (唐僧 does not appear, and nothing in the film names
 - **He writes on the finger, and pees at the thumb.** Both are the book's.
 - **He gets his head out**, and only then is the slip put on the mountain.
 - **He is fed**: iron and copper, out of 慈悲心.
-- **He is not alone under a bare rock with a peach tree and a cowherd** as in the series; the book has the earth god, and
-  children who came for wood and greens.
+- **Who keeps him company**: an earth god for a gaoler, and children who came for firewood and greens. Nobody he knows.
 - **No headband yet.** It comes with the pilgrimage.
 
 ## For the owner

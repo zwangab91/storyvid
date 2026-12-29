@@ -198,7 +198,7 @@ Great Sage; hooks through his shoulders.
 ## Not what people remember
 
 - **火眼金睛 are sore eyes.** The book: 弄做個老害病眼. In these chapters they see through nothing.
-- **二郎神 has no third eye here, and his dog no name.** 哮天犬 is from later stories.
+- **二郎神 has no third eye here, and his dog no name.** The name 哮天犬 is not in these chapters.
 - **The mirror is 李天王's**, not Erlang's.
 - **Erlang does not beat him.** They are even until the monkeys scatter; then a ring from above and a dog's bite.
 - **He runs because of his monkeys**: 忽見本營中妖猴驚散，自覺心慌.

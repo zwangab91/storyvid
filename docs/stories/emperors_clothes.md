@@ -53,6 +53,7 @@ All read whole on 2026-12-29.
 | F30 | The Emperor sees nothing; is he stupid? is he not fit to be Emperor? | “Hvad for noget!” tænkte Keiseren, “jeg seer ingen Ting! det er jo forfærdeligt! er jeg dum? duer jeg ikke til at være Keiser? | da.txt, 19th paragraph |
 | F31 | He says it is very beautiful and has his highest approval, nods at the empty loom, and will not say that he sees nothing | “O det er meget smukt!” sagde Keiseren, “det har mit allerhøieste Bifald!” og han nikkede tilfreds og betragtede den tomme Væv; han vilde ikke sige, at han ingen Ting kunde see. | da.txt, 19th paragraph |
 | F32 | His followers look and look, get no more out of it, say the same as the Emperor, and advise him to wear the clothes at the coming great procession | Hele Følget, han havde med sig, saae og saae, men fik ikke mere ud af det, end alle de Andre, men de sagde ligesom Keiseren, “o det er meget smukt!” og de raadede ham at tage disse nye, prægtige Klæder paa første Gang, ved den store Procession, som forestod. | da.txt, 19th paragraph |
+| F33 | The Emperor gives each swindler a knight's cross for his buttonhole, and a title | Keiseren gav hver af Bedragerne et Ridderkors til at hænge i Knaphullet og Titel af Vævejunkere. | da.txt, 19th paragraph |
 | F34 | The night before the procession they sit up with more than sixteen candles, and people can see how busy they are | Hele Natten før den Formiddag Processionen skulde være, sad Bedragerne oppe og havde over sexten Lys tændte. Folk kunde see, de havde travlt med at faae Keiserens nye Klæder færdige. | da.txt, 20th paragraph |
 | F35 | They pretend to take the cloth off the loom, cut in the air with big scissors, sew with a needle without thread, and say the clothes are ready | De lode, som de toge Tøiet af Væven, de klippede i Luften med store Saxe, de syede med Syenaal uden Traad og sagde tilsidst: “see nu er Klæderne færdige!” | da.txt, 20th paragraph |
 | F36 | The procession is in the forenoon | den Formiddag Processionen skulde være | da.txt, 20th paragraph |
@@ -71,6 +72,7 @@ All read whole on 2026-12-29.
 | F50 | "But he has nothing on," shout all the people at last | “Men han har jo ikke noget paa,” raabte tilsidst hele Folket. | da.txt, 31st paragraph |
 | F51 | It creeps through the Emperor (his flesh creeps), for it seems to him that they are right, but he thinks: now I must see the procession through | Det krøb i Keiseren, thi han syntes, de havde Ret, men han tænkte som saa: “nu maa jeg holde Processionen ud”. | da.txt, 31st paragraph |
 | F52 | And the chamberlains walked and carried the train that was not there at all | Og Kammerherrerne gik og bar paa Slæbet, som der slet ikke var. | da.txt, 31st paragraph, the last sentence |
+| F53 | In Andersen's own later wording he then holds himself more proudly than ever | Og saa holdt han sig endnu stoltere, og Kammerherrerne gik og bar paa Slæbet, som der slet ikke var. | da_1850_last_sentence.txt (his rewriting for the edition of 1850, kept in 1854, 1855 and 1862) |
 
 ## Characters
 
@@ -120,38 +122,34 @@ None of them may look like a figure from a studio film, television version or st
 | ¶ | sentence | from |
 |---|---|---|
 | 1 | Many years ago there lived an Emperor who was so fond of new clothes that he spent all his money on them. | F1 |
-| 2 | He did not care about his soldiers, or the theatre, except to show off a new coat. | F2 |
+| 2 | He did not care about his soldiers, or the theatre, except to show off his new clothes. | F2 |
 | 2 | He had a coat for every hour of the day. | F3 |
 | 2 | When the bell struck ten, on went the blue one. | F3; ours: the bell, the hour and the colour, planted for ¶17 and ¶24 |
 | 2 | When it struck eleven, on went the red. | F3; ours: the same |
-| 2 | "The Emperor," people always said, "is in his dressing room." | F4 |
+| 2 | Of other kings people say, "He is with his council." Of this one they always said, "He is in his dressing room." | F4 |
 | 3 | One day two swindlers came to the city. | F5 |
 | 3 | They said they could weave the loveliest cloth in the world. | F6 |
-| 3 | "But anyone who is not fit for his job," they said, spreading their empty hands, "or who is unforgivably stupid, cannot see it at all." | F7; ours: their claim in direct speech, and the empty hands |
+| 3 | They spread their empty hands. "But there is one strange thing about it. A man who is not fit for his job cannot see it at all. And a man who is unforgivably stupid cannot see it either." | F7; ours: their claim in direct speech, and the empty hands |
 | 4 | "In clothes like that, I could tell the clever from the stupid!" thought the Emperor. | F8 |
 | 4 | And he gave them a great deal of money. | F9 |
-| 5 | They set up two looms, big wooden frames for weaving cloth, and pretended to work. | F10; ours: what a loom is, for the youngest |
+| 5 | They set up two looms, and pretended to weave. | F10 |
 | 5 | There was nothing on the looms at all. | F10 |
-| 5 | The finest silk and the purest gold went into their own bag. | F11 |
+| 5 | They asked for the finest silk and the most splendid gold, and put it all into their own bag. | F11 |
 | 6 | The Emperor wished to know how they were getting on. | F13 |
-| 6 | But a stupid man could not see the cloth. | F13 |
-| 6 | Not that he was afraid for himself. | F14 |
-| 6 | He only thought he would send somebody else first. | F14 |
+| 6 | But a stupid man could not see the cloth, and that gave him a queer feeling. Of course, he had nothing to fear for himself. Still, he thought he would send somebody else first. | F13; F14 |
 | 7 | The whole city knew about the cloth, and everyone longed to see how stupid his neighbour was. | F15 |
-| 8 | So the Emperor sent his honest old minister to look. | F16 |
-| 8 | "Heaven help us!" thought the old man, and his eyes opened wide. "I can't see a thing!" | F17 |
-| 8 | But he did not say so. | F17 |
+| 8 | "I will send my honest old minister," thought the Emperor. "He has good sense, and nobody does his job better." So the old man went to look, and his eyes opened wide. "Heaven help us!" he thought. "I can't see a thing!" But he did not say so. | F16; F17 |
 | 9 | "Do come closer," said the swindlers, pointing to the empty loom. | F18 |
 | 9 | "Isn't it a beautiful pattern?" | F18 |
 | 9 | The poor old man stared and stared, but saw nothing, for there was nothing there. | F19 |
 | 9 | "Can I be stupid?" he thought. "Nobody must know!" | F19 |
 | 10 | "Oh, it is charming!" he said, peering through his spectacles. "Quite the loveliest thing!" | F21 |
-| 10 | They told him every colour by name, and he counted them on his fingers all the way back to the Emperor. | F22; ours: counting on his fingers, on the way back |
+| 10 | They told him every colour by name, and he counted them on his fingers all the way back, and told the Emperor the same. | F22; ours: counting on his fingers, on the way back |
 | 11 | Next came another old official. | F24, F28 |
 | 11 | He looked at the loom from the front. | F24; ours: front and back |
 | 11 | He looked at it from the back. | F24; ours: the same |
 | 11 | Through the middle he saw the swindlers, smiling. | F24; ours: the smiling faces seen through the empty frame |
-| 11 | "I'm not stupid," he thought, "so it must be my job that I am not fit for. How odd!" | F25 |
+| 11 | "I'm not stupid," he thought, "so it must be my job I'm not fit for. How odd!" | F25 |
 | 11 | And he told the Emperor, "Quite the loveliest thing!" | F21, F26 |
 | 12 | Soon the whole city was talking of nothing else, and the Emperor went to see for himself, with all his gentlemen. | F27, F28 |
 | 12 | The swindlers were weaving with all their might, without a thread. | F28 |
@@ -160,29 +158,24 @@ None of them may look like a figure from a studio film, television version or st
 | 14 | But he did not say so. | F31 |
 | 14 | "Oh, it is very beautiful," he said, and nodded at the empty loom. | F31 |
 | 15 | "Oh, it is very beautiful!" said all his gentlemen, who saw no more than he did. | F32 |
-| 15 | He must have it made into clothes, they said, for the great procession. | F32 |
-| 16 | All the night before, more than sixteen candles burned, and people could see how busy the swindlers were. | F34 |
+| 15 | He must wear it, they said, in the great procession. And the Emperor gave each swindler a medal for his buttonhole. | F32; F33 |
+| 16 | All the night before the procession, more than sixteen candles burned, and people could see how busy the swindlers were. | F34 |
 | 16 | They cut the air with great scissors. | F35 |
 | 16 | They sewed with needles that had no thread. | F35 |
-| 17 | In the morning, as the bell struck ten, the Emperor came in his blue coat. | F36, F37; ours: the bell, the hour and the blue coat (the book: in the forenoon) |
-| 17 | Each swindler held up one empty hand. | F37 |
-| 17 | "Here are the trousers! Here is the coat! Here is the cloak! You would think you had nothing on, Your Majesty, but that is just the beauty of it." | F37, F38 |
-| 18 | Off came the blue coat, and all the rest, down to his crown, his long white undershirt and his linen drawers. | F41; ours: the crown, the undershirt and the drawers stay on, for a family film |
+| 17 | In the morning the bell struck ten, on went the blue coat, and the Emperor came. Each swindler held up one empty hand, as if something hung from it. | F36, F37; ours: the bell, the hour and the blue coat (the book: in the forenoon); F37 |
+| 17 | "Here are the trousers! Here is the coat! Here is the cloak! It is all as light as a spider's web, Your Majesty! You would think you had nothing on, but that is just the beauty of it." | F37, F38 |
+| 18 | Off came the blue coat, and everything else but his crown and his long white underclothes. | F41; ours: which clothes, and the crown and the underclothes staying on, for a family film |
 | 18 | In front of the great mirror, piece by piece, the swindlers dressed him in nothing. | F40, F41 |
-| 18 | "What a perfect fit!" said all his gentlemen, and he turned round and round, as if he saw it too. | F41, F42, F44 |
-| 19 | Two chamberlains felt along the floor for the train, the long tail of the coat, and walked after him, holding up the air. | F45, F46; ours: that they are two |
-| 20 | So the Emperor walked in the procession, under his splendid canopy, in his underclothes. | F46; ours: in his underclothes |
+| 18 | "What a perfect fit!" said all his gentlemen, and he turned round and round, as if he saw it. | F41, F42, F44 |
+| 19 | Two chamberlains felt along the floor for his train, the long tail of the coat, and walked after him, holding up the air. | F45, F46; ours: that they are two |
+| 20 | The bell struck eleven. It was time for the red coat. But the Emperor was walking in the great procession, under his splendid canopy, in his new clothes. | F3, F36, F46; ours: the bell, the hour and the red coat left hanging |
 | 20 | "How marvellous the Emperor's new clothes are!" said everyone in the street and at the windows. "What a train!" | F46 |
-| 20 | Nobody could see a thing, and nobody said so. | F47 |
-| 21 | "But he hasn't got anything on," said a little child. | F48 |
-| 22 | "Goodness, listen to the little innocent!" said the father. | F49 |
-| 22 | And one whispered to another what the child had said. | F49 |
-| 23 | "But he hasn't got anything on!" shouted all the people at last. | F50 |
-| 24 | A shiver crept up the Emperor, for he thought they were right. | F51 |
-| 24 | The bell struck eleven. | F36; ours: the bell and the hour (the book: in the forenoon) |
-| 24 | It was time for the red coat. | F3; ours: the payoff of the red coat |
-| 25 | But he thought, "Now I must see the procession through," and on he walked. | F51 |
-| 25 | And the chamberlains walked behind him, and carried the train that was not there at all. | F52 |
+| 20 | Nobody could see a thing, and nobody said so. None of his clothes had ever been such a success. | F47 |
+| 21 | "But he hasn't got any clothes on," said a little child. | F48 |
+| 22 | "Good heavens, hear the voice of the innocent!" said the father. And one neighbour whispered to the next what the child had said. | F49 |
+| 23 | "But he hasn't got any clothes on!" shouted all the people at last. | F50 |
+| 24 | The Emperor shivered, for he thought they were right. | F51 |
+| 25 | But he said to himself, "Now I must go on to the end." And he held himself more proudly than ever, and the chamberlains walked behind him, and carried the train that was not there at all. | F51; F53, F52 |
 
 ## Ours
 

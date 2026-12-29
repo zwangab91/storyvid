@@ -82,7 +82,7 @@ Part 3 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 孙悟空 | looks under thirty: 年不過三旬 (F12) | under four feet: 身不滿四尺 (F12); 孤拐面，凹臉尖嘴 (ch. 2); golden fur and a long tail, as in Part 1's film | ¶1–¶14: bare head, 穿一領紅色衣，勒一條黃絛，足下踏一對烏靴 (ch. 2). From the end of ¶15: over the red robe the phoenix-winged gold crown, golden chain-mail, cloud-walking shoes (F53). ¶20 silent: asleep in his red robe, armour laid by | the troop's king, 老孙 |
+| 孙悟空 | looks under thirty: 年不過三旬 (F12) | under four feet: 身不滿四尺 (F12); 孤拐面，凹臉尖嘴 (ch. 2); golden fur and a long tail, as in Part 1's film | ¶1–¶14: bare head, 穿一領紅色衣，勒一條黃絛，足下踏一對烏靴 (ch. 2). From the end of ¶15: over the red robe the phoenix-winged gold crown, golden chain-mail, cloud-walking shoes (F53). ¶20 silent: the same, small again, sitting on the sill of the cave with his feet hanging | the troop's king, 老孙 |
 | 混世魔王 | silent: a man's middle age | 腰廣十圍，身高三丈 (F10), ten times Wukong's height; 磊落兇模樣 (ch. 2). silent: dark face, tangled black beard | black helmet, black silk robe, black iron mail, flowered boots (花褶靴, ch. 2); a plank-wide steel sword (板大的鋼刀) | the thief from the north |
 | The hair-monkeys | silent: like half-grown monkeys | silent: golden, a hand high to knee high, all copies of Wukong, no clothes | none | his own hairs |
 | The stolen little ones | young: 子姪 (F5) | browns only, tearful (F19) | none | the troop's children |
@@ -136,7 +136,7 @@ like a lamp once he owns it.
 | 7 | 猴子们拍手大叫："大王是老孙，我们就是二孙、三孙、小孙……一家孙，一窝孙！" | F24 |
 | 8 | 老孙教小孙们练武，竹竿当枪，木片当刀。 | F25; ours: 老孙 and 小孙们, carrying on the joke |
 | 8 | 他又刮起大风，从傲来国搬回一大堆真刀真枪。 | F26, F27 |
-| 8 | 人人都有了，只有悟空不满意：那把大刀又笨又重，不顺手。 | F28, F29 |
+| 8 | 人人都有了，只有悟空不满意：那把大刀又大又笨，不顺手。 | F28, F29 |
 | 9 | 通背猿猴说："大王，这铁板桥下的水，通到东海龙宫。何不问问老龙王？" | F30, F31 |
 | 10 | 扑通！悟空钻进水里，走到海底。 | F32 |
 | 10 | "我是花果山的孙悟空，你家大王的邻居！" | F33 |
@@ -171,11 +171,11 @@ like a lamp once he owns it.
 | 18 | 天黑了，他走出洞外，把腰一弯，叫一声："长！" | F60; ours: that it is evening |
 | 19 | 悟空长到了万丈高，头像大山，眼睛像闪电。 | F61 |
 | 19 | 他一伸手，手边就是天边的月亮。 | F13; ours: his boast to the demon comes true in the picture |
-| 20 | 夜深了，悟空变回原来那么小，枕着胳膊睡着了。 | F62; ours: the night and his sleep |
+| 20 | 夜深了，悟空变回原来那么小，坐在洞口看月亮。 | F62; ours: the night, and that he sits looking at the moon |
 | 20 | 耳朵里，藏着那根绣花针。 | F62 |
 | 20 | 它在海底等了几千年，今晚，总算到家了。 | F39, F58; ours: that it had waited, and is home |
-| 21 | 可是海底下，四个龙王都没有睡。 | ours: the night's other half, so that the two pictures answer |
-| 21 | 他们正在写告状信，要送上天去。 | F63 |
+| 21 | 可是海底下，还亮着灯。 | ours: the night's other light |
+| 21 | 四个龙王正在写告状信，要送上天去。 | F63 |
 
 ## Ours
 
@@ -184,8 +184,9 @@ like a lamp once he owns it.
 - 老孙 and 小孙们 in the drill, carrying the family joke on.
 - Evening and night for the giant, so that **he can hold out his hand beside the moon** he boasted of in the morning. The
   book has the boast (F13) and the giant (F61) a chapter apart and does not join them; nothing in it says what hour it is.
-- His sleep with the needle in his ear, and the thought that the staff has come home. The book: 物各有主, 可可的今歲放光.
-- The dragon kings awake the same night. The book has them planning the complaint as he leaves.
+- That he sits small under the moon he has just had beside his hand, and the thought that the staff has come home. The
+  book: 物各有主, 可可的今歲放光. (He is not asleep here: Part 5 ends on his sleep.)
+- The dragon kings writing by lamplight the same night. The book has them planning the complaint as he leaves.
 
 ## Left out
 
@@ -218,7 +219,8 @@ like a lamp once he owns it.
 **Spirit**: what is truly yours knows your hand: the thing nobody could lift had been waiting at the bottom of the sea
 for someone whose size nobody could guess. At the end: delight, with a small cloud rising.
 
-**Ending**: the needle asleep in his ear, home; then four who don't sleep. **Pull**: the letter to Heaven.
+**Ending**: small again under the same moon, the needle home in his ear; then a lamp under the sea. **Pull**: the letter to
+Heaven.
 
 **Register**: Part 1's storyteller at his merriest; quick turns, sound words, numbers told with relish.
 

@@ -119,8 +119,9 @@ thirty, brown curls, straw yellow and white; 12 the youngest, dove grey; 13 dark
 three who are heard giving gifts must not come out as a red, a green and a blue one: that trio is a studio's.
 
 **How to count them in pictures.** Count the plates, not the women: twelve golden plates in two rows of six, seen from
-above. The gifts are given one woman at a time, alone at the cradle (1, 2, 3). "Only the twelfth was left" is a
-picture of the twelfth alone beside the cradle. The whole table is shown at most once, small, or cut by the frame.
+above. The gifts are given one woman at a time, alone at the cradle (1, 2, 3). "The twelfth still had her gift to give"
+(¶7) is a picture of the twelfth alone beside the cradle. The whole table is shown at most once, small, or cut by the
+frame.
 
 ## Places and things
 
@@ -154,26 +155,24 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
 | 3 | The King was so happy that he gave a great feast, and invited the wise women, who knew magic, so that they would be kind to the child. | F4, F5 |
 | 4 | But there were thirteen wise women, and the King had only twelve golden plates. | F6 |
 | 4 | So one had to stay at home. | F6 |
-| 5 | After the feast, the wise women gave the child their magic gifts: the first goodness, the second beauty, the third riches, and so on, to the eleventh. | F7, F8, F9 |
-| 6 | Only the twelfth was left when in came the thirteenth. No one had asked her, and she came to take her revenge. She greeted no one. | F9, F13, F6, F10 |
+| 5 | After the feast, the wise women gave the child their magic gifts: the first gave goodness, the second beauty, the third riches, and so on. | F7, F8, F9 |
+| 6 | Eleven had given their gifts when in came the thirteenth. No one had asked her, and she came to take her revenge. She greeted no one. | F9, F6, F10 |
 | 6 | She looked at no one. | F10 |
 | 6 | "In her fifteenth year," she cried, "the King's daughter shall prick herself with a spindle and fall down dead!" | F10, F11 |
 | 6 | And without another word, she turned and walked out. | F12 |
-| 7 | But the twelfth had not given her gift yet. | F13 |
-| 7 | She could not undo the curse, only soften it. | F13 |
+| 7 | Everyone was horrified. But the twelfth still had her gift to give. She could not undo the curse, only soften it. | F13 |
 | 7 | "It shall not be death," she said, "but a deep sleep, a hundred years long." | F14 |
-| 8 | In those days thread was spun on a spindle, a stick with a sharp point. To keep his dear child safe, the King ordered every spindle in the kingdom burned. | F15; ours: what a spindle is |
-| 9 | The gifts all came true. The years went by, and the princess grew up beautiful, kind and clever, and whoever saw her had to love her. | F16 |
-| 10 | On the very day she turned fifteen, the King and Queen were out. | F17 |
-| 10 | She wandered from room to room until she came to an old tower. | F18 |
-| 11 | She climbed the winding stair to a little door, and turned the rusty key. | F19, F20 |
+| 8 | A spindle is a sharp stick for spinning thread. To keep his dear child safe, the King ordered every spindle in the kingdom to be burned. | F15; ours: what a spindle is |
+| 9 | The gifts all came true. The years went by, and the princess grew up beautiful, kind and clever, and everyone who saw her loved her. | F16 |
+| 10 | On the very day she turned fifteen, the King and Queen were away, and she was left on her own. She wandered from room to room until she came to an old tower. | F17; F18 |
+| 11 | She climbed the winding stair to a little door, and turned a rusty key. | F19, F20 |
 | 11 | In a tiny room sat an old woman, spinning flax with a spindle. | F21 |
 | 12 | "What is that, jumping about so merrily?" asked the girl, for she had never seen a spindle. | F23; ours: that she had never seen one, which follows from F15 |
-| 12 | She took it, and tried to spin. | F23 |
+| 12 | She reached for it, to spin too. | F23 |
 | 13 | She had hardly touched it when the curse came true. | F24 |
-| 13 | She pricked her finger, sank down on the bed that stood there, and slept. | F24, F25 |
-| 14 | And the sleep spread through the whole castle. | F26 |
-| 14 | The King and Queen, just come home, fell asleep in the hall, and all the court with them. | F26 |
+| 13 | She pricked her finger, sank down on the old woman's bed, and slept. | F24, F25; ours: that the bed is the old woman's (the book: the bed that stood there) |
+| 14 | And the sleep spread, through the whole castle. | F26 |
+| 14 | The King and Queen, just come home, fell asleep in the hall, and all the court. | F26 |
 | 14 | The horses slept in the stable, the hounds in the yard, the doves on the roof, the flies on the wall. | F27 |
 | 15 | Even the fire on the hearth grew still, and slept. | F28 |
 | 15 | The roast stopped sizzling. | F28 |
@@ -187,17 +186,16 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
 | 18 | "I will go and see her." | F38 |
 | 19 | Now the hundred years were just over, and the day had come for her to wake. | F40 |
 | 19 | When the prince came to the hedge, it was nothing but roses. | F41; ours: roses for the book's "große schöne Blumen", from her name |
-| 19 | He did not lift a hand. | F41; ours: said outright, for "thaten sich von selbst auseinander"; it answers the thorns' hands |
-| 19 | They parted by themselves, and closed again behind him. | F41 |
+| 19 | He did not even touch them. They parted by themselves, and closed again behind him. | F41; ours: "He did not even touch them", for "thaten sich von selbst auseinander"; it answers the thorns' hands |
 | 20 | In the yard lay the spotted hounds. | F42 |
 | 20 | On the roof sat the doves, their heads under their wings. | F42 |
-| 20 | The cook still held out his hand, and the maid still sat before the black hen she was to pluck. | F43 |
+| 20 | The cook still held out his hand, and a maid sat before the black hen she was to pluck for supper. | F43; ours: "for supper" |
 | 21 | He went on, past the King and Queen and the whole sleeping court. | F44 |
 | 21 | It was so quiet he could hear his own breath. | F45 |
 | 22 | At last he opened the little door in the tower. | F46 |
 | 22 | There lay Briar Rose, so beautiful that he could not look away. | F47 |
 | 22 | He bent down and gave her a kiss. | F47 |
-| 22 | And she opened her eyes, and looked at him kindly. | F48 |
+| 22 | And she opened her eyes, and smiled at him. | F48; ours: the smile, for "blickte ihn ganz freundlich an" |
 | 23 | They went down together. | F49 |
 | 23 | And the King awoke, and the Queen, and all the court, and looked at one another, wide-eyed. And there, before the King and Queen, stood the child they had wished for. | F49; F1, F49; ours: said from the parents' side; she has come down with the prince when they wake |
 | 24 | The horses stood up and shook themselves. | F50 |
@@ -205,22 +203,24 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
 | 24 | The doves drew out their heads, and flew off over the fields. | F51 |
 | 24 | The flies crept on. | F51 |
 | 25 | The fire leapt up. | F52 |
-| 25 | The roast sizzled again. The cook gave the boy his box on the ear, a hundred years late, and the boy yelled. And the maid finished plucking the hen. | F52; F53; ours: "a hundred years late", the storyteller's joke on F29 and F40 |
-| 26 | Then the wind got up, and every leaf stirred, and above the roses the flag flew again. | ours: the wind, the leaves and the flag of F30 and F31 wake too; the book stops at the hen |
+| 25 | The roast sizzled again. The cook gave the boy a box on the ear, a hundred years late, and the boy yelled. And the maid plucked the hen. | F52; F53; ours: "a hundred years late", the storyteller's joke on F29 and F40 |
+| 26 | Then the wind got up, and every leaf stirred, and on the roof the flag flew again. | ours: the wind, the leaves and the flag of F30 and F31 wake too; the book stops at the hen |
 | 27 | Briar Rose and the prince were married with great splendour, and lived happily to the end of their days. | F54 |
-| 28 | To this day, when winter ends, a briar hedge is nothing but thorns. Then its day comes, and it is nothing but roses. | ours: the closing picture, any wild rose hedge today; its words are those of F31, F40 and F41 |
+| 28 | Even now, when winter ends, a briar hedge is nothing but thorns. Then its day comes, and it is nothing but roses. | ours: the closing picture, any wild rose hedge today; its words are those of F31, F40 and F41 |
 
 ## Ours
 
-1. **The last two sentences** (¶28): "To this day, when winter ends, a briar hedge is nothing but thorns. Then its day
+1. **The last two sentences** (¶28): "Even now, when winter ends, a briar hedge is nothing but thorns. Then its day
    comes, and it is nothing but roses." After the book's own last line; they add no event. They repeat in today's world
-   what the book says of the hedge (F40, F41). Struck out, the film still ends on the book's "to the end of their days".
+   what the book says of the hedge (F31, F40, F41). "When winter ends" is on purpose: wild roses keep red hips into the
+   cold months, and how long they hang was not confirmed. Struck out, the film still ends on the book's "to the end of
+   their days".
 2. **The wind, the leaves and the flag wake** (¶26). In the book the wind lies down last (F30) and the flag is the last
    thing the hedge hides (F31), but its waking list stops at the hen. Ours closes both.
 3. **"And there, before the King and Queen, stood the child they had wished for"** (¶23), and the cradle, empty in ¶1
    and filled in ¶3: the parents' wish, seen at the start and at the end.
 4. **"For she had never seen a spindle"** (¶12): what the King's order (F15) must mean for her question (F23).
-5. **"He did not lift a hand"** (¶19): the book's "von selbst", said from his side.
+5. **"He did not even touch them"** (¶19): the book's "von selbst", said from his side.
 6. **"A hundred years late"** (¶25): the cook's box on the ear.
 7. **The hedge is briar and its flowers are roses** (¶16, ¶19). The book says thorns and "große schöne Blumen"; her
    name, Dornröschen, says the rest. That it did not flower for a hundred years is ours too; the book is silent.
@@ -228,6 +228,9 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
    draw her at its edge, wrapped in a long linen cloth.
 9. **The old man tells of the princes who died** (¶18). In the book the prince knows that from his grandfather (F37); the
    old man tells of the hedge, the castle and the sleepers (F35, F36).
+10. **Three small words**: the bed is "the old woman's" (¶13; the book: "das Bett … das da stand", the bed that stood
+    there), the hen is "for supper" (¶20), and Briar Rose "smiled at him" (¶22; the book: she looks at him "ganz
+    freundlich").
 
 The looks, ages, clothes and colours marked "silent" in the two tables above are ours as well.
 
@@ -240,9 +243,8 @@ The looks, ages, clothes and colours marked "silent" in the two tables above are
 | The other guests | Verwandte, Freunde und Bekannte | they are in the picture of the feast; only the wise women matter |
 | The feast's splendour | Das Fest ward mit aller Pracht gefeiert | kept once, for the wedding |
 | "Everything one could wish for" | und so mit allem, was auf der Welt zu wünschen ist | "and so on" stands for it; the count is easier to hold |
-| Everyone's fright; the thirteenth's loud voice | Alle waren erschrocken; mit lauter Stimme | faces in the picture; "she cried" |
+| The thirteenth's loud voice | mit lauter Stimme | "she cried" |
 | "Modest" | sittsam | "beautiful, kind and clever" keeps three of the four |
-| That she is quite alone in the castle | ganz allein im Schloß | the cook, the boy and the maid are in the castle when the sleep comes; "the King and Queen were out" is what lets her wander |
 | The greeting | „Guten Tag, du altes Mütterchen,“ … „Ich spinne,“ sagte die Alte und nickte mit dem Kopf | length only. The first lines to put back if the owner wants a longer film |
 | That the young men could not get loose | konnten sich nicht wieder los machen | "were caught" says it |
 | The horses in the prince's walk | Im Schloßhof sah er die Pferde | they fell asleep "im Stall" (F27) and lie in the yard here (F42): the book's own slip. Told once asleep and once waking |
@@ -314,14 +316,14 @@ lists in the same order, a little dry humour (the cook). No moral, no psychology
 | planted | paid off |
 |---|---|
 | ¶1 the wish, the empty cradle | ¶3 the cradle filled; ¶23 "the child they had wished for" |
-| ¶4 twelve plates, thirteen women | ¶5–6 the count: eleven, the twelfth left, the thirteenth in the door |
+| ¶4 twelve plates, thirteen women | ¶6 the count: eleven have given, the thirteenth in the door; ¶7 the twelfth still has her gift |
 | ¶6 the curse | ¶7 softened; ¶13 come true |
 | ¶8 every spindle burned | ¶12 she has never seen one |
 | ¶7 a hundred years | ¶19 just over; ¶25 "a hundred years late" |
 | ¶14–15 King, Queen, court; horses, hounds, doves, flies; fire, roast, cook; wind, leaves | ¶23–26 the same, in the same order, with the hen of ¶20 |
 | ¶15 the cook lets the boy go, his hand still held out | ¶20 still out; ¶25 it lands |
 | ¶16 nothing but thorns; the flag hidden | ¶19 nothing but roses; ¶26 the flag; ¶28 both |
-| ¶17 the thorns held "as if they had hands" | ¶19 "He did not lift a hand" |
+| ¶17 the thorns held "as if they had hands" | ¶19 "He did not even touch them" |
 
 The verbs go down in the sleep (sank down, lay down) and up in the waking (stood up, jumped up, leapt up, got up).
 
@@ -341,4 +343,4 @@ The verbs go down in the sleep (sank down, lay down) and up in the waking (stood
   foot and no red hips left on it, then in June. Two pictures, the same place and the same view.
 - *Pronunciation*: nothing hard; "Briar" is BRY-er.
 - *Chinese captions*: wise women 女智者, briar and Briar Rose 野蔷薇, so that name and hedge are the same word; 全是刺 …
-  全是花 carries "nothing but thorns … nothing but roses".
+  全是蔷薇花 carries "nothing but thorns … nothing but roses".

@@ -226,7 +226,7 @@ Part 5 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 ## For the owner
 
-- 435 seconds, the longest after Part 6. If it must be shorter, the Barefoot Immortal (¶8, ~18 s) comes out cleanly.
+- 437 seconds, the longest of the seven. If it must be shorter, the Barefoot Immortal (¶8, ~20 s) comes out cleanly.
 
 ## Working notes
 

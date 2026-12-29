@@ -136,7 +136,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | 9 | 这天喝酒，悟空问："我这弼马温，是几品官？" | F26 |
 | 9 | "没有品。" | F26 |
 | 9 | "没品，想必是大到顶了？" | F27 |
-| 9 | "不大，不大，最低最小，只管给玉帝看马。" | F27, F28 |
+| 9 | "不大，不大，最低最小，只管给玉帝养马。" | F27, F28 |
 | 10 | 哗啦一声，悟空推翻了桌子："老孙在花果山称王称祖，怎么哄我来养马？不做了！" | F29, F30 |
 | 10 | 他一路打出了南天门。 | F30 |
 | 11 | 猴子们迎上来："恭喜大王，去了十几年！" | F31 |
@@ -195,8 +195,9 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 ## For the owner
 
-- 哪吒 appears here from this novel. The batch's own 哪吒 film follows another book. One face for both, or say that they
-  differ?
+- 哪吒 appears here from this novel, as a small boy in armour with six arms. The batch's own film (`docs/stories/nezha.md`)
+  follows 《封神演义》, where he is a tall youth with eight. Its writer and this file agree: two designs, and say so in the
+  description. The Dragon King of the East can share one design.
 - He strikes with a trick, from behind. It is the book's, and the film tells it straight.
 
 ## Working notes
