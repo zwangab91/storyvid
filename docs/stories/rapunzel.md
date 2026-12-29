@@ -9,8 +9,9 @@ All read whole on 2026-12-29. The quotations below are in the German of the firs
 
 - **The authority: Brüder Grimm, "Rapunzel", KHM 12, 7th edition ("Ausgabe letzter Hand"), Göttingen 1857**, pp. 65–69.
   de.wikisource.org, page "Rapunzel (1857)" (`de_1857.txt`). The film follows this text wherever the others differ.
-- Margaret Hunt's English translation, *Grimm's Household Tales*, 1884, no. 12, Project Gutenberg #5314 (`en_hunt.txt`):
-  a help in reading, never the authority. "Dame Gothel" and "enchantress" are her words for *Frau Gothel* and *Zauberin*.
+- Margaret Hunt's English translation, *Grimm's Household Tales*, no. 12, Project Gutenberg #5314 (`en_hunt.txt`;
+  usually dated 1884, but the Gutenberg file gives no year): a help in reading, never the authority. "Dame Gothel" and
+  "enchantress" are her words for *Frau Gothel* and *Zauberin*.
 - The first edition, 1812, no. 12, with its notes, de.wikisource.org, page "Rapunzel (1812)" (`de_1812.txt`): read only
   to know what the film must not take from it (see "Not what people remember").
 - The brothers' own note on no. 12, third volume of 1856, p. 22, de.wikisource.org, page "Kinder- und Haus-Märchen
@@ -18,8 +19,9 @@ All read whole on 2026-12-29. The quotations below are in the German of the firs
 - For the plant: Adelung's dictionary, vol. 3 (1798), pp. 938–939; *Damen Conversations Lexikon* (1834–38), "Rapunzel
   (Botanik)"; Pierer's *Universal-Lexikon*, vol. 13 (1861), p. 825; Meyers, vol. 16 (1908), p. 606; all on zeno.org
   (`plant_rapunzel_dictionaries.txt`).
-- For *Wüstenei*, *Elle* and *Gothel*: Adelung, vol. 4 (1801), p. 1637, and vol. 3 (1798), p. 671; Pierer, vol. 19 (1865),
-  p. 442, and vol. 5 (1858), p. 648; all on zeno.org (`words_dictionaries.txt`).
+- For *Wüstenei* and *Elle*: Adelung, vol. 4 (1801), p. 1637; Pierer, vol. 19 (1865), p. 442, and vol. 5 (1858), p. 648;
+  all on zeno.org (`words_dictionaries.txt`).
+- For *Gothel*: the *Deutsches Wörterbuch* the brothers began, "götel, f.", vol. IV,I,V, col. 995 (dwds.de).
 
 ## Facts
 
@@ -34,9 +36,9 @@ All read whole on 2026-12-29. The quotations below are in the German of the firs
 | F7 | The man, who loves her, thinks: before you let your wife die, fetch her some, cost what it may | Der Mann, der sie lieb hatte, dachte „eh du deine Frau sterben lässest, holst du ihr von den Rapunzeln, es mag kosten was es will.“ | p. 65 |
 | F8 | At dusk he climbs over the wall, cuts or digs out a handful of rapunzel in great haste (stach) and brings it to his wife | In der Abenddämmerung stieg er also über die Mauer in den Garten der Zauberin, stach in aller Eile eine Hand voll Rapunzeln und brachte sie seiner Frau. | p. 65 |
 | F9 | She makes a salad of it at once and eats it up greedily | Sie machte sich sogleich Salat daraus und aß sie in voller Begierde auf. | p. 65 |
-| F10 | It tasted so good, so good, that the next day she longs for it three times as much | Sie hatten ihr aber so gut, so gut geschmeckt, daß sie den andern Tag noch dreimal … so viel Lust bekam. | pp. 65–66 |
+| F10 | It tasted so good, so good, that the next day she longs for it three times as much; if she is to have rest, the man must go again | Sie hatten ihr aber so gut, so gut geschmeckt, daß sie den andern Tag noch dreimal … so viel Lust bekam. Sollte sie Ruhe haben, so mußte der Mann noch einmal in den Garten steigen. | pp. 65–66 |
 | F11 | At dusk he goes again; when he has climbed down the wall he sees the enchantress standing before him | Er machte sich also in der Abenddämmerung wieder hinab, als er aber die Mauer herabgeklettert war, erschrack er gewaltig, denn er sah die Zauberin vor sich stehen. | p. 66 |
-| F12 | Her words, with an angry look: how dare you climb into my garden and steal my rapunzel like a thief | „Wie kannst du es wagen,“ sprach sie mit zornigem Blick, „in meinen Garten zu steigen und wie ein Dieb mir meine Rapunzeln zu stehlen? | p. 66 |
+| F12 | Her words, with an angry look: how dare you climb into my garden and steal my rapunzel like a thief; you shall be sorry for it | „Wie kannst du es wagen,“ sprach sie mit zornigem Blick, „in meinen Garten zu steigen und wie ein Dieb mir meine Rapunzeln zu stehlen? das soll dir schlecht bekommen.“ | p. 66 |
 | F13 | He begs for mercy: he did it only out of need; his wife saw the rapunzel from the window and would die without it | „laßt Gnade für Recht ergehen, ich habe mich nur aus Noth dazu entschlossen: meine Frau hat eure Rapunzeln aus dem Fenster erblickt, und empfindet ein so großes Gelüsten, daß sie sterben würde, wenn sie nicht davon zu essen bekäme.“ | p. 66 |
 | F14 | Her anger eases: he may take as much as he likes, on one condition, the child his wife will bear; it shall be well, and she will care for it like a mother | Da ließ die Zauberin in ihrem Zorne nach und sprach zu ihm „verhält es sich so, wie du sagst, so will ich dir gestatten Rapunzeln mitzunehmen so viel du willst, allein ich mache eine Bedingung: du mußt mir das Kind geben, das deine Frau zur Welt bringen wird. Es soll ihm gut gehen, und ich will für es sorgen wie eine Mutter.“ | p. 66 |
 | F15 | In his fear the man promises everything | Der Mann sagte in der Angst alles zu | p. 66 |
@@ -45,7 +47,7 @@ All read whole on 2026-12-29. The quotations below are in the German of the firs
 | F18 | When she is twelve the enchantress shuts her in a tower in a forest, with no stairs and no door, only a little window at the very top | Als es zwölf Jahre alt war, schloß es die Zauberin in einen Thurm, der in einem Walde lag, und weder Treppe noch Thüre hatte, nur ganz oben war ein kleines Fensterchen. | p. 66 |
 | F19 | To come in, the enchantress stands below and calls the rhyme | Wenn die Zauberin hinein wollte, so stellte sie sich unten hin, und rief „Rapunzel, Rapunzel, laß mir dein Haar herunter.“ | p. 66 |
 | F20 | Rapunzel's hair is long and splendid, fine as spun gold | Rapunzel hatte lange prächtige Haare, fein wie gesponnen Gold. | p. 66 |
-| F21 | At the call she undoes her braids (more than one), winds them round a hook at the window, and the hair falls twenty ells down, and the enchantress climbs up it | so band sie ihre Zöpfe los, wickelte sie oben um einen Fensterhaken, und dann fielen die Haare zwanzig Ellen tief herunter, und die Zauberin stieg daran hinauf | p. 66 |
+| F21 | At the call she unfastens her braids (more than one; what falls is braided, F27), winds them round a hook at the window, and the hair falls twenty ells down, and the enchantress climbs up it | so band sie ihre Zöpfe los, wickelte sie oben um einen Fensterhaken, und dann fielen die Haare zwanzig Ellen tief herunter, und die Zauberin stieg daran hinauf | p. 66 |
 | F22 | A few years later the king's son rides through the forest past the tower, hears singing so lovely that he stops still and listens | Nach ein paar Jahren trug es sich zu, daß der Sohn des Königs durch den Wald ritt und an dem Thurm vorüber kam. Da hörte er einen Gesang, der war so lieblich, daß er still hielt und horchte. | p. 67 |
 | F23 | It is Rapunzel, alone, passing the time by letting her sweet voice ring out | Das war Rapunzel, die in ihrer Einsamkeit sich die Zeit damit vertrieb, ihre süße Stimme erschallen zu lassen. | p. 67 |
 | F24 | He wants to climb up to her and looks for a door; there is none | Der Königssohn wollte zu ihr hinauf steigen und suchte nach einer Thüre des Thurms, aber es war keine zu finden. | p. 67 |
@@ -68,32 +70,33 @@ All read whole on 2026-12-29. The quotations below are in the German of the firs
 | F41 | Rapunzel is lost to you; you will never see her again | Für dich ist Rapunzel verloren, du wirst sie nie wieder erblicken.“ | p. 68 |
 | F42 | He is beside himself with grief and in despair leaps down from the tower; he comes away with his life, but the thorns he falls into pierce his eyes | Der Königssohn gerieth außer sich vor Schmerz, und in der Verzweiflung sprang er den Thurm herab: das Leben brachte er davon, aber die … Dornen, in die er fiel, zerstachen ihm die Augen. | pp. 68–69 |
 | F43 | Blind, he wanders in the forest, eats nothing but roots and berries, and does nothing but weep for the loss of his dearest wife | Da irrte er blind im Walde umher, aß nichts als Wurzeln und Beeren, und that nichts als jammern und weinen über den Verlust seiner liebsten Frau. | p. 69 |
-| F44 | So he wanders some years, and comes at last to the wild land where Rapunzel lives in want with the twins she has borne, a boy and a girl | So wanderte er einige Jahre im Elend umher und gerieth endlich in die Wüstenei, wo Rapunzel mit den Zwillingen, die sie geboren hatte, einem Knaben und Mädchen, kümmerlich lebte. | p. 69 |
+| F44 | So he wanders some years, and comes at last to the wild land where Rapunzel lives in want with the twins she has borne, a boy and a girl (where she bore them it does not say) | So wanderte er einige Jahre im Elend umher und gerieth endlich in die Wüstenei, wo Rapunzel mit den Zwillingen, die sie geboren hatte, einem Knaben und Mädchen, kümmerlich lebte. | p. 69 |
 | F45 | He hears a voice that seems so familiar to him; he goes toward it | Er vernahm eine Stimme, und sie däuchte ihn so bekannt: da gieng er darauf zu | p. 69 |
 | F46 | As he comes near, Rapunzel knows him, falls on his neck and weeps | wie er heran kam, erkannte ihn Rapunzel und fiel ihm um den Hals und weinte | p. 69 |
 | F47 | Two of her tears wet his eyes; they grow clear again and he can see as before | Zwei von ihren Thränen aber benetzten seine Augen, da wurden sie wieder klar, und er konnte damit sehen wie sonst. | p. 69 |
-| F48 | He leads her to his kingdom, where he is received with joy, and they live long, happy and content | Er führte sie in sein Reich, wo er mit Freude empfangen ward, und sie lebten noch lange glücklich und vergnügt. | p. 69 |
+| F48 | He leads her (or them: "sie" can be both) to his kingdom, where he is received with joy, and they live long, happy and content | Er führte sie in sein Reich, wo er mit Freude empfangen ward, und sie lebten noch lange glücklich und vergnügt. | p. 69 |
 | F49 | What the plant is (1): *Rapunzel* is a name of several plants whose leaves and roots are commonly eaten as a salad | ein Nahme verschiedener Pflanzen, deren Blätter und Wurzeln gemeiniglich als ein Salat gegessen werden | Adelung, vol. 3 (1798), p. 938 |
-| F50 | What the plant is (2): in the kitchen, plain *Rapunzel* is field salad, whose green leaves are dressed as a salad | Sie wird gemeinglich nur schlechthin Rapunzel genannt, besonders in den Küchen, wo ihr Kraut als ein Salat zugerichtet wird. | Adelung, vol. 3 (1798), pp. 938–939 |
-| F51 | What the plant is (3): its young shoots give the well-known and well-loved winter salad; it is grown in kitchen gardens | deren junge Sprossen den allgemein … bekannten und beliebten Wintersalat liefern, weshalb sie auch in Gemüsgärten gebaut und aus Samen gezogen wird | Damen Conversations Lexikon (1834–38), "Rapunzel (Botanik)" |
+| F50 | What the plant is (2): the one called plain *Rapunzel* in the kitchen, whose green leaves are dressed as a salad, is to Adelung a *Phyteuma*, also called field salad; lamb's lettuce (Lämmersalat, Ackersalat) is another, his no. 3 | Phyteuma L. Kreuzwurz, Feldsalat, Mäuseöhrchen. Sie wird gemeinglich nur schlechthin Rapunzel genannt, besonders in den Küchen, wo ihr Kraut als ein Salat zugerichtet wird. | Adelung, vol. 3 (1798), pp. 938–939 |
+| F51 | What the plant is (3): in a dictionary of the 1830s *Rapunzel* is Ackersalat, lamb's lettuce; its young shoots give the well-known and well-loved winter salad, and it is grown in kitchen gardens | oder Rapünzchen, auch Ackersalat genannt … deren junge Sprossen den allgemein … bekannten und beliebten Wintersalat liefern, weshalb sie auch in Gemüsgärten gebaut und aus Samen gezogen wird | Damen Conversations Lexikon (1834–38), "Rapunzel (Botanik)" |
 | F52 | A *Wüstenei* is uncultivated land gone wild (though it could be farmed), not a sand desert | eine unangebaute, verwilderte (aber nicht des Anbaues unfähige) Gegend | Pierer, vol. 19 (1865), p. 442 |
 | F53 | An ell (Berlin or Prussian) is 0.667 m, so twenty ells are about 13 m; most German ells lay between 0.55 and 0.83 m | die Berliner E. ist = 0,667 Metres | Pierer, vol. 5 (1858), p. 648 |
 
 ## Characters
 
-Nobody in the book is described beyond a word or two, so most looks are proposals, marked `silent`. All are European
-country folk of the old fairy-tale past (about 1600 to 1750 in cut), drawn in the Paperwing house look. **None may look
-like the studio film's figures**; the "never" at the end of each look says how.
+Nobody in the book is described beyond a word or two, so most looks are proposals, marked `silent`. The book gives no
+year: European country folk of about 1600 to 1750 in cut are our choice, and the garments have not been checked
+against a German source. All are drawn in the Paperwing house look. **None may look like the studio film's figures**;
+the "never" at the end of each look says how.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| The woman | grown, long childless (F1); silent: about thirty | blaß und elend, pale and wretched, as the longing grows (F5); silent: soft oval face, light-brown hair pinned under a white cap; well and rosy again after the salad | silent: a dull-blue wool skirt and laced bodice over a cream linen shift, a plain white apron, a white linen cap | the man's wife, "liebe Frau" (F6); the baby's mother (F14); she never appears again after F16 |
+| The woman | grown, long childless (F1); silent: about thirty | blaß und elend, pale and wretched, as the longing grows (F5); silent: soft oval face, light-brown hair pinned under a white cap; still pale after the salad, for the next day she longs for it three times as much (F10) and would die without it (F13) | silent: a dull-blue wool skirt and laced bodice over a cream linen shift, a plain white apron, a white linen cap | the man's wife, "liebe Frau" (F6); the baby's mother (F14); she never appears again after F16 |
 | The man | grown; silent: about thirty-five | loves his wife (F7); easily frightened by the enchantress (F11, F15); silent: thin kind face, short brown beard, brown hair to his ears | silent: a grey-brown wool jacket, cream linen shirt, brown breeches, grey stockings, worn leather shoes, a flat russet cap | the woman's husband; the one who gives the promise (F15) |
-| The enchantress (Rapunzel calls her Dame Gothel) | old: die Alte, die alte Frau Gothel (F31, F33) | "zornigem Blick" (F12), "bösen und giftigen Blicken" (F39); an enchantress (Zauberin) with great power, feared by all the world (F3), never called a witch in the 1857 text; silent: tall, very upright and thin, a long pale stern face with a straight nose, grey hair wholly covered; frightening by her stillness and her eyes, not by ugliness. **Never** a full head of dark curls, never a glamorous or youthful woman, never green skin, a hooked nose or a pointed hat | silent: a long, straight, high-necked gown of dark plum-brown wool, a short black shoulder cape, a plain white linen wimple that hides all her hair, plain iron scissors hanging at her belt from the first picture to the last. **Never** a red gown or a hooded cloak | takes the child, promises to care for it "wie eine Mutter" (F14); *Gothel* is the country word for a godmother (compare God, Göte, Goden, Gödel in Adelung, vol. 3, p. 671), so "Dame Gothel" is what the girl calls her, not a family name |
+| The enchantress (Rapunzel calls her Dame Gothel) | old: die Alte, die alte Frau Gothel (F31, F33) | "zornigem Blick" (F12), "bösen und giftigen Blicken" (F39); an enchantress (Zauberin) with great power, feared by all the world (F3), never called a witch in the 1857 text; silent: tall, very upright and thin, a long pale stern face with a straight nose, grey hair wholly covered; frightening by her stillness and her eyes, not by ugliness. **Never** a full head of dark curls, never a glamorous or youthful woman, never green skin, a hooked nose or a pointed hat | silent: a long, straight, high-necked gown of dark plum-brown wool, a short black shoulder cape, a plain white linen cap with a white kerchief pinned close over it, hiding all her hair, plain iron scissors hanging at her belt from the first picture to the last. **Never** a red gown or a hooded cloak | takes the child, promises to care for it "wie eine Mutter" (F14); the book does not explain the name *Gothel*; *götel* is a dialect word for a godmother, and also for a goddaughter (Deutsches Wörterbuch) |
 | Rapunzel as a baby | newborn (F16) | silent: a small bundle, a round rosy face, a wisp of gold hair | silent: swaddled in cream linen with a leaf-green band | the couple's child, given away before birth (F14) |
-| Rapunzel | twelve when she is shut in the tower (F18); a few years older when the king's son hears her (F22); some years older again at the end (F44) | "das schönste Kind unter der Sonne" (F17); "lange prächtige Haare, fein wie gesponnen Gold" (F20), always in braids until it is cut (F21, F27, F36); a sweet voice (F23); silent: round open face, small dark-brown eyes, rosy cheeks; from the first singing scene on a grown young woman, not a child. **Her hair follows the ledger below, picture by picture.** **Never** very large green eyes, never hair that glows or trails across the floor, never flowers in the braids, never a small animal beside her | silent: a plain long dress of leaf green (the green of the plant she is named after) over a cream linen shift with sleeves to the wrist, low brown leather shoes; the same dress at twelve in a child's size, and in the wild land faded and patched with brown. **Never** purple, lilac or pink, never a laced bodice front | taken by the enchantress (F16); the king's son's wife ("seiner liebsten Frau", F43); mother of the twins (F44) |
+| Rapunzel | twelve when she is shut in the tower (F18); a few years older when the king's son hears her (F22); some years older again at the end (F44) | "das schönste Kind unter der Sonne" (F17); "lange prächtige Haare, fein wie gesponnen Gold" (F20), always in braids until it is cut (F21, F27, F36); a sweet voice (F23); silent: round open face, small dark-brown eyes, rosy cheeks; from the first singing scene on a grown young woman, not a child (ours: "ein paar Jahre" after twelve, F22, would make her about fourteen or fifteen). **Her hair follows the ledger below, picture by picture.** **Never** very large green eyes, never hair that glows or trails across the floor, never flowers in the braids, never a small animal beside her | silent: a plain long dress of leaf green (the green of the plant she is named after) over a cream linen shift with sleeves to the wrist, low brown leather shoes; the same dress at twelve in a child's size, and in the wild land faded and patched with brown. **Never** purple, lilac or pink, never a laced bodice front | taken by the enchantress (F16); the king's son's wife ("seiner liebsten Frau", F43); mother of the twins (F44) |
 | The king's son | young: "jung und schön" (F31) | silent: tall, slim, clean-shaven, a gentle open face, straight dark-brown hair cut at his jaw. Blind from the thorns on (F42, F43): **his eyes are always closed, with no wound, blood or bandage**, until the tears; then open, dark brown. **Never** a small beard, never a rogue's grin, a satchel or a frying pan; he is a prince, not a thief | silent: a rust-red wool doublet with a plain white collar, a short grey-brown riding cloak, dark-grey hose, soft brown boots; no crown, no sword. In the wandering the same clothes, faded and torn, the cloak gone | "der Sohn des Königs" (F22); Rapunzel's husband (F31, F43); father of the twins |
-| The twins | born in the wild land; silent: about three or four when he comes ("einige Jahre", F44) | a boy and a girl (F44); silent: the boy with his father's straight dark hair, the girl with short curly gold hair; clearly different, never two copies | silent: little shifts sewn from undyed sacking and pieces of the leaf-green dress, barefoot | Rapunzel's and the king's son's children (F44) |
+| The twins | borne by Rapunzel (F44); silent: where (the 1812 edition says in the wild land, the 1857 text does not); about three or four when he comes ("einige Jahre", F44) | a boy and a girl (F44); silent: the boy with his father's straight dark hair, the girl with short curly gold hair; clearly different, never two copies | silent: little shifts sewn from undyed sacking and pieces of the leaf-green dress, barefoot | Rapunzel's and the king's son's children (F44) |
 | The people of the king's kingdom | silent: all ages | he is received "mit Freude" (F48); silent: five or six people, each different | silent: country and town folk's good clothes in blue, russet, cream and ochre | the king's son's people (F48) |
 
 ## Places and things
@@ -102,16 +105,16 @@ like the studio film's figures**; the "never" at the end of each look says how.
 |---|---|---|
 | The couple's house | a little window at the back, "in ihrem Hinterhaus ein kleines Fenster" (F2) | silent: a narrow half-timbered house of cream plaster and brown beams, a steep tiled roof; one small square upstairs window at the back with a cradle under it (ours) |
 | The enchantress's garden | splendid, full of the finest flowers and herbs (F2); a high wall all round (F3); directly behind the house (F6) | silent: neat square beds with box edges; the grey stone wall twice a man's height, no gate in view |
-| Rapunzel, the plant | a bed of it, "so frisch und grün" (F4); eaten as salad (F9). The dictionaries give the name to several salad plants (F49); in the kitchen it is field salad, "Feldsalat", lamb's lettuce (F50, F51). Hunt's "rampion" is another of them, a bellflower eaten for its root | low, round rosettes of small, smooth, spoon-shaped bright-green leaves, close to the soil, in rows; never a big head of lettuce, never a flower. In the text it is "salad leaves so fresh and green". One **handful** in his hand (F8), a wooden bowl of it on the table |
-| The tower | in a forest, no stairs, no door, only a little window at the very top (F18); the window about twenty ells (13 m) up (F21, F53) | silent: a plain round tower of pale grey stone standing alone in a grassy clearing among tall dark firs, as high as the treetops, a small pointed slate roof; one small arched window; thorn bushes (wild roses without flowers) against its foot on one side (F42), the open grass on the side under the window's hook. The same tower in every picture |
+| Rapunzel, the plant | a bed of it, "so frisch und grün" (F4); eaten as salad (F9). Which plant it is, the book does not say, and the dictionaries give the name to several (F49, F50, F51); Hunt's "rampion" is a bellflower eaten for its root | our choice: lamb's lettuce (F51); low, round rosettes of small, smooth, spoon-shaped bright-green leaves, close to the soil, in rows; never a big head of lettuce, never a flower. In the text it is "salad leaves so fresh and green". One **handful** in his hand (F8), a wooden bowl of it on the table |
+| The tower | in a forest, no stairs, no door, only a little window at the very top (F18); the window about twenty ells (13 m) up (F21, F53) | silent: a plain round tower of pale grey stone standing alone in a grassy clearing among tall dark firs, as high as the treetops, a small pointed slate roof; one small arched window; thorn bushes (wild roses without flowers) against its foot, close beside the patch of grass under the window and within a leap of it: there is one window, and he falls from it into them (F42). The same tower in every picture |
 | The iron hook | "oben um einen Fensterhaken" (F21), "oben am Fensterhaken" (F38) | one big black iron hook in the stone just beside the window, on the outside, always on the same side |
 | The hair | see the ledger below | two braids, each as thick as a wrist, the colour of ripe straw in sun |
-| The climb | they climb up the hair (F21, F27, F28) | **drawn simply**: seen from outside and a little way off; the two braids hang side by side from the iron hook straight down the wall to the grass, like a double rope; the climber halfway up, facing the wall, both hands on the braids and both feet flat against the stones; Rapunzel only a small head and two hands at the window beside the hook. The hook takes the weight, never her head. In motion the camera rises with the climber and the stones slide down past (directing.md, Jack 44) |
-| The silk ladder | woven of skeins of silk, one brought each evening (F32) | silent: silk of one colour, pale blue, so that it is never taken for hair; a narrow rope ladder with braided rungs, a little longer each time it is seen, in her lap in the evenings, and never in sight when the enchantress is there; it is never finished |
+| The climb | they climb up the hair (F21, F27, F28) | **drawn simply**: seen from outside and a little way off; the two braids hang side by side from the iron hook straight down the wall to the grass, like a double rope; the climber halfway up, facing the wall, both hands on the braids and both feet flat against the stones; Rapunzel only a small head and two hands at the window beside the hook. The hook takes the weight, never her head, but she also helps to pull (F34): her hands are on the braids. In motion the camera rises with the climber and the stones slide down past (directing.md, Jack 44) |
+| The silk ladder | woven of skeins of silk, one brought each evening (F32) | silent: silk of one colour, pale blue, so that it is never taken for hair; a narrow rope ladder with braided rungs, a little longer each time it is seen (ours), in her lap in the evenings, and at last hanging nearly to the ground; never in sight when the enchantress is there; it is never finished |
 | The scissors | "eine Scheere" (F36) | plain black iron scissors, always at the enchantress's belt except in the cutting picture |
 | The wild land | "eine Wüstenei" (F37): uncultivated ground gone wild (F52), where she lives in grief and want | silent: a wide, treeless heath of stones, thin grey grass and low thorn, under a big sky; a small shelter of stones and turf. **Never** a sand desert, dunes, palms, cactus or camels |
 | The forest in his wandering | roots and berries (F43) | silent: tall trunks, moss, bramble; one winter picture with snow, one summer picture with berries |
-| The king's kingdom | "sein Reich" (F48) | silent: a small stone castle on a green hill with its gates standing open; the last picture is its garden: open beds running out into a meadow, no wall |
+| The king's kingdom | "sein Reich" (F48) | silent: a small stone castle on a green hill with its gates standing open; the last picture is an open door in it at evening, Rapunzel singing there, the treetops beyond |
 | The horse | "auf dein Pferd" (F32), he rode by (F22) | silent: one brown horse with a plain saddle, seen only when he first hears the song; not under the tower in the evenings, and he goes home with his family on foot |
 
 ### The hair, scene by scene (the ledger)
@@ -164,103 +167,116 @@ like the studio film's figures**; the "never" at the end of each look says how.
 | 14 | "Rapunzel, Rapunzel, Let down your hair!" | F28 |
 | 15 | Down came the golden braids, and up he climbed. | F20, F28 |
 | 16 | Rapunzel was frightened, for she had never seen a man. | F29 |
-| 16 | But he spoke to her kindly. "Your song gave my heart no rest." | F30; F30; ours: said aloud, where the book reports it |
+| 16 | But he spoke to her kindly. "Your song gave my heart no rest." | F30; ours: said aloud, where the book reports it |
 | 17 | Then Rapunzel was not afraid any more. And when he asked if she would be his wife, she thought, "He will love me more than the old woman does," and she said yes, and laid her hand in his. | F31 |
 | 18 | "I will gladly go with you," she said. "Bring a skein of silk each time, and I will weave a ladder to climb down." So he came every evening, and every evening the ladder grew a little longer, until it reached nearly to the ground. | F32, F33; ours: the ladder seen growing, nearly to the ground |
 | 19 | The old woman came by day, and Rapunzel called her Dame Gothel. And once, without thinking, she said, "Dame Gothel, why are you so much heavier to pull up than the young king's son?" | F33, F34; ours: "without thinking" |
 | 20 | "You wicked child!" cried the enchantress. | F35 |
-| 20 | "I thought I had shut you away from all the world, and you have deceived me!" She seized her scissors, and snip, snap, the golden braids lay on the floor. | F35; F20, F36 |
+| 20 | "I thought I had shut you away from all the world, and you have deceived me!" She seized her scissors, and snip, snap, the golden braids lay on the floor. | F20, F35, F36 |
 | 21 | Without pity she took Rapunzel, her hair loose about her shoulders, to a wild and empty land, and left her there, poor and alone. | F37, F44, F52; ours: the hair left loose to her shoulders, where the braids were cut |
-| 22 | That same evening she fastened the golden braids to the hook, and waited. The king's son called, and down they came, and up he climbed. | F38; F38, F39; ours: "and waited" |
+| 22 | That same evening she fastened the golden braids to the hook, and waited. The king's son called, and down they came, and up he climbed. | F38, F39; ours: "and waited" |
 | 22 | But there stood the enchantress. | F39 |
-| 22 | "The pretty bird is gone from the nest," she mocked, "and sings no more. Rapunzel is lost to you. You will never see her again." | F40; F41 |
+| 22 | "The pretty bird is gone from the nest," she mocked, "and sings no more. Rapunzel is lost to you. You will never see her again." | F40, F41 |
 | 23 | Wild with grief, he sprang from the tower, down into the thorns. He did not die, but they took the sight from his eyes. | F42 |
-| 24 | For years he wandered blind through the forest, in snow and sun, eating roots and berries and weeping for his dear wife. And in the wild land Rapunzel lived, poor as she was, with the twins she had borne, a boy and a girl, and sang to them. At last he came there. He heard singing. He stood still and listened. | F43, F44, F45; ours: snow and sun, the years as seasons; she sings to the twins, and he stops and listens as he did under the tower (the book says only a voice) |
-| 26 | The voice seemed so familiar. He went towards it, his hands held out before him. | F45; F45; ours: his hands held out, a blind man's walk |
+| 24–25 | For years he wandered blind through the forest, in snow and sun, eating roots and berries and weeping for his dear wife. And in the wild land Rapunzel lived, poor as she was, with the twins she had borne, a boy and a girl, and sang to them. At last he came there. He heard singing. He stood still and listened. | F43, F44, F45; ours: snow and sun, the years as seasons; she sings to the twins, and he stops and listens as he did under the tower (the book says only a voice) |
+| 26 | The voice seemed so familiar. He went towards it, his hands held out before him. | F45; ours: his hands held out, a blind man's walk |
 | 26 | And Rapunzel knew him, and threw her arms round his neck and wept. | F46 |
 | 27 | Two of her tears fell on his eyes, and his eyes grew clear again. | F47 |
-| 27 | He saw Rapunzel, and he saw his little boy and his little girl. | F44, F47; ours: whom he sees first |
-| 28 | She laid her hand in his, and he led them home to his kingdom, and the people met him with joy. In the evenings she sang at the open door, and her song went out over the trees, as far as it liked. And they lived happily for a long, long time. | F48; ours: her hand in his again, as when she said yes (F31); her song in the evenings, at an open door |
+| 27 | He saw Rapunzel, and he saw his little boy and his little girl. | F44, F47; ours: that he sees the children, and "his" (the book: the twins she had borne; he can see as before) |
+| 28–29 | She laid her hand in his, and he led them home to his kingdom, and the people met him with joy. In the evenings she sang at the open door, and her song went out over the trees, as far as it liked. And they lived happily for a long, long time. | F48; ours: her hand in his again, as when she said yes (F31); her song in the evenings, at an open door |
 
 ## Ours
 
 For the owner to approve or strike out, the largest first.
 
-1. **The last picture**: a bed of rapunzel in their garden with no wall round it, a handful for anyone who longs for
-   some, and her evening song going out over the trees "as far as it liked". The book ends at "glücklich und vergnügt"
-   (F48). Nothing in the ending changes; this shows it, by turning round the wall, the longing and the stolen handful the
-   story began with. (Without it the film ends on ¶28, which is the book's own last sentence.)
-2. **She is singing when he finds her.** The book says he heard "eine Stimme" that seemed familiar (F45) and does not say
-   what the voice was doing. He knew her voice from her singing (F22, F25), so she sings.
-3. **The call is heard first with the king's son.** The book explains the rhyme and the hair twice: once in general (F19,
-   F21), then when he watches from behind the tree (F26, F27). The film tells it only there, so we find out with him how
-   anyone gets into a tower with no door. No event moves.
+1. **Her song in the evenings** (¶29): "In the evenings she sang at the open door, and her song went out over the
+   trees, as far as it liked." The book has nothing between his welcome home and "glücklich und vergnügt" (F48). The
+   song rests on her voice (F23) and answers the tower with no door; the book's own last words still come after it and
+   end the film.
+2. **She is singing when he finds her**, to the twins. The book says he heard "eine Stimme" that seemed familiar (F45)
+   and does not say what the voice was doing. He had it from her singing (F22, F25) and their evenings together (F33),
+   so she sings.
+3. **The call is heard first with the king's son.** The book explains the rhyme and the hair twice: once in general
+   (F19, F21), then when he watches from behind the tree (F26, F27). The film tells it only there, so we find out with
+   him how anyone gets into a tower with no door. No event moves.
 4. **Where the hair is**: two braids, wound round her head whenever they are not let down; after the cut, loose to her
    shoulders to the end of the film (the ledger above). The book has her undo braids (F21) and says nothing of what was
    left.
 5. **The empty cradle** by the little window, for the parents' loss.
-6. **The ladder grows a little longer** every evening. The book says only that she will weave it (F32), and never that it
-   was finished.
+6. **The ladder grows a little longer** every evening, "until it reached nearly to the ground". The book says only
+   that she will weave it (F32), and never how far it got.
 7. **Her hand laid in his again** when he leads her home, as when she said yes (F31); and the first things he sees are
    Rapunzel and his two children.
-8. Small ones: "salad leaves" to say what rapunzel is; the iron of the hook, the grass; "Your song gave my heart no
-   rest" said aloud where the book reports it; "in snow and sun" for the years; his hands held out before him.
+8. **She is grown when the king's son comes** ("There she grew up, alone"), and drawn so. In the book she is shut in at
+   twelve (F18) and he comes "nach ein paar Jahren" (F22), which would make her about fourteen or fifteen.
+9. Small ones: "salad leaves" to say what rapunzel is, and "after the leaves" for her name; the thorns at the tower's
+   foot named early (¶8), where the book names them only when he falls; the coils, the iron of the hook, the ground;
+   "Your song gave my heart no rest" said aloud where the book reports it; "without thinking"; "and waited"; "in snow
+   and sun" for the years; his hands held out before him; that he sees his children.
 
 ## Left out
 
 Nothing that remains changes because of these; each was cut for length unless it says otherwise.
 
 - The garden's other flowers and herbs, and that the enchantress "große Macht hatte" (F2, F3): shown in the picture.
-- The husband's question "was fehlt dir, liebe Frau?" (F6), and that his wife saw the plant from the window, said a second
-  time to the enchantress (F13).
-- That the second climb is again at dusk (F11): the picture shows it. That the enchantress's anger eases before she makes
-  her offer (F14): heard in "Then take all you like". "Es soll ihm gut gehen" (F14), covered by "like a mother".
+- That the wife knew she could get none of it (F5); the husband's question "was fehlt dir, liebe Frau?" (F6), and that
+  his wife saw the plant from the window, said a second time to the enchantress (F13).
+- That the second climb is again at dusk (F11): the picture shows it. That the enchantress's anger eases before she
+  makes her offer (F14): heard in "Then take all you like". "Es soll ihm gut gehen" (F14), covered by "like a mother".
 - The first, general telling of the call (F19, F21): see Ours, 3.
-- That he rides home after the first song (F25); that he is "jung und schön" (F31): seen.
+- That "a few years" pass in the tower (F22): "There she grew up" says more (Ours, 8). That he rides home after the
+  first song (F25); that he is "jung und schön" (F31): seen. That he had to see her himself (F30).
 - The name in "die alte Frau Gothel" (F31): the film says "the old woman" there and keeps "Dame Gothel" for the moment
   Rapunzel speaks to her (F34).
-- "Ich will gerne mit dir gehen, aber ich weiß nicht wie ich herab kommen kann" and "du nimmst mich auf dein Pferd" (F32):
-  the ladder "to climb down" says it.
-- "Der ist in einem Augenblick bei mir" (F34), and "du hast mich doch betrogen" (F35).
+- "Aber ich weiß nicht wie ich herab kommen kann" and "du nimmst mich auf dein Pferd" (F32): "I will gladly go with you"
+  and the ladder "to climb down" say it.
+- That the enchantress noticed nothing until then, and "der ist in einem Augenblick bei mir" (F34).
 - Which hand held the braids and which the scissors (F36): the picture's; the left hand holds, the right cuts.
+- The enchantress's angry, poisonous look (F39): the picture's, with "she mocked" for "höhnisch" (F40).
 - "Aha, du willst die Frau Liebste holen" and **the cat**: "die Katze hat ihn geholt und wird dir auch noch die Augen
   auskratzen". Left out for the children and for the camera, which would draw a cat and a clawed face. The bird, the
   silenced song and "you will never see her again" stay, and they are what the ending answers.
-- That his eyes are pierced ("zerstachen ihm die Augen", F42): told as "the thorns below took the sight from his eyes",
-  and never shown.
-- That Rapunzel bore the twins in the wild land (F44): the film says she lived there with her twins.
+- That his eyes are pierced ("zerstachen ihm die Augen", F42): told as "they took the sight from his eyes", and never
+  shown.
 
 ## Not what people remember
 
-- **She is no lost princess, and nobody steals her.** Her parents are "ein Mann und eine Frau" (F1) with a back window onto
-  a neighbour's garden, and her father promises her away in his fear for a salad: "Der Mann sagte in der Angst alles zu"
-  (F15). The parents are never heard of again; the book has no reunion.
-- **The hair has no magic.** It is "lang" and "prächtig", "fein wie gesponnen Gold" (F20), and is used as a rope. It does
-  not heal, glow or keep anyone young. What heals is two tears (F47).
+- **She is no lost princess, and nobody steals her.** Her parents are "ein Mann und eine Frau" (F1) with a back window
+  onto a neighbour's garden, and her father promises her away in his fear for a salad: "Der Mann sagte in der Angst
+  alles zu" (F15). The parents are never heard of again; the book has no reunion.
+- **The hair has no magic.** It is "lang" and "prächtig", "fein wie gesponnen Gold" (F20), and is used as a rope. It
+  does not heal, glow or keep anyone young. What heals is two tears (F47).
 - **The young man is a king's son**, "der Sohn des Königs" (F22), not a thief. There are no floating lanterns, no animal
   friends, no tavern, no crown in a bag: all of that is one studio's film and none of it may appear.
 - **She is shut in the tower at twelve**, not as a baby (F18), and until then the book says nothing bad of her life.
-- **The enchantress is not called a witch, and she is not punished.** The text calls her "Zauberin" (1857; "Fee" in 1812),
-  "die Alte" and "Frau Gothel". After her last words to the king's son (F41) the book does not mention her again: she
-  neither dies, nor falls, nor grows old, nor is forgiven. The film invents nothing.
+- **The enchantress is not called a witch, and she is not punished.** The text calls her "Zauberin" (1857; "Fee" in
+  1812), "die Alte" and "Frau Gothel". After her last words to the king's son (F41) the book does not mention her
+  again: she neither dies, nor falls, nor grows old, nor is forgiven. The film invents nothing.
 - **He leaps, he is not pushed**: "in der Verzweiflung sprang er den Thurm herab" (F42).
-- **Rapunzel gives herself away with a question about weight** (F34). In the first edition of 1812 it was that her clothes
-  had grown too tight: "meine Kleiderchen werden mir so eng und wollen nicht mehr passen". The brothers changed it, and
-  the film follows the last edition.
-- **Her head does not carry the climber**: the braids go round a hook at the window first (F21).
+- **Rapunzel gives herself away with a question about weight** (F34). In the first edition of 1812 it was that her
+  clothes had grown too tight: "meine Kleiderchen werden mir so eng und wollen nicht mehr passen". The brothers
+  changed it, and the film follows the last edition.
+- **Her head does not carry the climber**: the braids go round a hook at the window first (F21), though she also helps
+  to pull (F34).
 - **The silk ladder** (F32), the years of blindness (F43, F44) and the twins (F44) are in the book and often dropped.
 - **Rapunzel is a plant people eat as salad** (F4, F9, F49–F51), and the girl is
   named after it (F16). It is not a big head of lettuce, though the Chinese title says 莴苣.
 
 ## For the owner
 
-1. **"He leapt from the tower"** (¶23). The book says he leaps in despair (F42), and the film says so, in one short
-   sentence with no picture of it. If you think it too hard for small children, "Wild with grief, he fell from the tower"
-   is the gentlest change, but it changes what the book says he did.
-2. **What becomes of the enchantress.** Children will ask. The book does not say, so neither does the film.
-3. **The last picture** (Ours, 1) is the largest thing we add.
-4. **How Rapunzel left the tower.** The book says only that the enchantress "brought" her to the wild land (F37); the film
-   cuts straight there and does not explain it.
+1. **A last picture we left out.** The film could show, just before her evening song: "In their garden she planted a
+   bed of rapunzel, with no wall round it, and anyone who longed for some could pick a handful." /
+   在他们的花园里，她种下了一畦莴苣，四周没有墙，谁想吃，都可以来摘一把。 It turns round the wall and the stolen handful of the beginning, but it is
+   wholly ours: the book has no such garden, and nothing in it says that the wall was wrong.
+2. **Her song in the last paragraph is ours** (Ours, 1). The film still ends on the book's own last words; without the
+   song it goes straight from the welcome home to them.
+3. **She sings when he finds her** (Ours, 2). The book says only that he heard a voice.
+4. **She is drawn grown up when the king's son comes** (Ours, 8). By the book's count she would be about fourteen or
+   fifteen.
+5. **"He sprang from the tower"** (¶23). The book says he leaps in despair (F42); the film says so in one short
+   sentence and does not show the leap.
+6. **What becomes of the enchantress, and how she brought Rapunzel down from the tower.** Children will ask. The book
+   does not say (F37), so neither does the film.
 
 ## Working notes
 
@@ -269,11 +285,10 @@ voice: Rapunzel's song brings love to her window, and when everything else has b
 that he finds his way back by. The feeling at the end is relief after long sorrow: everything that was shut stands
 open.*
 
-**The ending.** Its last picture is a garden with no wall, at evening, people picking a handful of green leaves, and
-Rapunzel singing. Its last line: "her song went out over the trees, as far as it liked." It turns: the wall (no wall),
-the longing and the theft (anyone who longs may pick), the handful snatched in fear (a handful given), the song that
-could leave the tower when she could not (she is as free as it is), and the evenings, when every wrong thing in the
-story happened (both thefts, the trap, the leap). The meaning is never stated.
+**The ending.** Its last picture is an open door at evening, Rapunzel singing in it, and the trees her song goes out
+over. Its last line is the book's: "And they lived happily for a long, long time." It turns: the tower with no door
+(an open door), the song that could leave the tower when she could not (she is as free as it is), and the evenings,
+when the thefts, the trap and the leap happened. The meaning is never stated.
 
 **The register.** Grimm: a storyteller at the hearth, plain household words, short main clauses, threes, a rhyme that
 comes back. No psychology: they love, fear, long and weep, and the text says so once. No irony about the enchantress.
@@ -282,46 +297,48 @@ comes back. No psychology: they love, fear, long and weep, and the text says so 
 
 | planted | paid off |
 |---|---|
-| ¶2 a garden with a high wall, nobody dared go in | ¶29 a garden with no wall, anyone could |
-| ¶3 "she longed to eat some"; ¶4 "snatched up a handful" | ¶29 "anyone who longed for some could pick a handful" |
 | ¶3, ¶7 the little window of the house | ¶8 the little window of the tower |
-| ¶2 "all the world was afraid of her" | ¶20 "shut you away from all the world" |
+| ¶2 "all the world was afraid of her" | ¶8 "shut her away from all the world"; ¶20 "I thought I had shut you away from all the world" |
+| ¶8 a tower with no door | ¶29 she sings at the open door |
+| ¶8 thorns at its foot | ¶23 down into the thorns |
 | ¶6 "like a mother" | ¶17 "more than the old woman does"; ¶21 "without pity" |
 | ¶9 the song goes out over the trees; he stops and listens | ¶25 he hears singing, stands still and listens; ¶29 "as far as it liked" |
-| ¶11, ¶14 the rhyme, "down … and up" | ¶22 the same words as a trap |
+| ¶11, ¶14 the rhyme; ¶12, ¶15 down came the braids, up climbed the caller | ¶22 the same, as a trap |
 | ¶17 she laid her hand in his | ¶28 she laid her hand in his |
 | ¶22 "sings no more", "you will never see her again" | ¶25 "He heard singing"; ¶27 "He saw Rapunzel" |
 
-**The hinge test** (first words): Once upon a time · Behind their house · From a little window · Her husband loved her · It
-was so good · How dare you · As soon as the baby was born · Rapunzel grew · There she grew up, alone · He could find no
-door · (the rhyme) · Rapunzel's hair · I will try my luck · (the rhyme) · Down came the golden braids · Rapunzel was
-frightened · He asked if she would be his wife · Bring a skein of silk · The old woman came by day · You wicked child ·
-Without pity · That same evening · Wild with grief · For years · At last · He knew that voice · Two of her tears · She laid
-her hand in his · In their garden.
+**The hinge test** (first words): Once upon a time · Behind their house · From a little window · Her husband loved her
+· It was so good · How dare you · As soon as the baby was born · Rapunzel grew · There she grew up, alone · He could
+find no door · (the rhyme) · Rapunzel's hair · I will try my luck · (the rhyme) · Down came the golden braids ·
+Rapunzel was frightened · Then Rapunzel was not afraid any more · I will gladly go with you · The old woman came by
+day · You wicked child · Without pity · That same evening · Wild with grief · For years · At last he came there · The
+voice seemed so familiar · Two of her tears · She laid her hand in his · In the evenings.
 
-**Light and time of day.** ¶1–3 day · ¶4 dusk · ¶5–6 dusk of the next day · ¶7 morning · ¶8 day · ¶9–12 day · ¶13–18 evening ·
-¶19–21 day · ¶22–23 evening, nearly dark · ¶24 snow, then sun · ¶25–27 a bright morning · ¶28 day · ¶29 a golden evening.
+**Light and time of day.** ¶1–3 day · ¶4 dusk · ¶5–6 dusk of the next day · ¶7 morning · ¶8 day · ¶9–12 day · ¶13–18
+evening · ¶19–21 day · ¶22–23 evening, nearly dark · ¶24 snow, then sun · ¶25–27 a bright morning · ¶28 day · ¶29 a
+golden evening.
 
 **For the storyboard and the clips** (from directing.md):
 
-- *The climb* is a travel beat: the camera rises with the climber and the stones slide down past him; he is still climbing
-  at the last frame. Never cross-cut to a second climber. The two climbs are framed differently: the enchantress seen from
-  the king's son's place behind the tree, the king's son from below at dusk.
-- *The hair*: name its state in every visual that has Rapunzel in it, in the ledger's words. The sheet shows it wound up;
-  every beat from ¶21 on needs "her golden hair loose, cut to her shoulders, no braids".
-- *The cut*: draw the moment after. The braids already on the floor, the scissors open in the enchantress's hand, Rapunzel
-  with a hand at her shoulder. No blade near her face.
-- *The leap*: don't draw it. Draw the empty window with the braids swinging and the dark thorn bushes below, or him sitting
-  among the bushes with his eyes closed. No wound, no blood.
+- *The climb* is a travel beat: the camera rises with the climber and the stones slide down past him; he is still
+  climbing at the last frame. Never cross-cut to a second climber. The two climbs are framed differently: the
+  enchantress seen from the king's son's place behind the tree, the king's son from below at dusk.
+- *The hair*: name its state in every visual that has Rapunzel in it, in the ledger's words. The sheet shows it wound
+  up; every beat from ¶21 on needs "her golden hair loose, cut to her shoulders, no braids".
+- *The cut*: draw the moment after. The braids already on the floor, the scissors open in the enchantress's hand,
+  Rapunzel with a hand at her shoulder. No blade near her face.
+- *The leap*: don't draw it. Draw the empty window with the braids swinging and the dark thorn bushes below, or him
+  sitting among the bushes with his eyes closed. No wound, no blood.
 - *Blindness* is closed eyes and hands held out, from the thorns to the tears. No bandage, no stick.
 - *The tears*: a close two-shot, already in the embrace; his eyes closed at the first frame and open at the last.
 - *The bird and the nest* are the enchantress's words: draw her speaking, no bird, no nest.
 - *The wild land* is a stony heath, not a desert of sand.
 - *The rhyme* is spoken from below: the caller at the foot of the tower, small, looking up.
 
-**The captions.** The plant and the girl share a name in the book, so both are 莴苣 (the girl 莴苣姑娘, as in the title;
-莴苣 in the rhyme and at the naming). *Zauberin* is 女魔法师, not 女巫 (a witch). Twenty ells, about 13.3 m, is exactly 四丈.
-Dame Gothel is 戈特尔太太. The king's son is 国王的儿子 when he first rides by and 王子 after that.
+**The captions.** The plant and the girl share a name in the book, so both are 莴苣 (the girl 莴苣姑娘, as in the title; 莴苣
+in the rhyme and at the naming). *Zauberin* is 女魔法师, not 女巫 (a witch). Twenty ells is about 四丈 (13.3 m by the Berlin
+ell, F53; the book does not say which ell). Dame Gothel is 戈特尔太太. The king's son is 国王的儿子 when he first rides by and
+王子 after that.
 
 **Names for the voice.** Rapunzel (ruh-PUN-zul), Gothel (GO-tel). Listen to both in the first recording; "ells" must not
 be heard as "elves".

@@ -140,7 +140,7 @@ source.
 | 4 | So on she went, hungry, her small feet red and blue with cold. She had matches to sell, a heap of them in her old apron and one bundle in her hand. | F8, F9, F10, F11 |
 | 5 | All day long, no one had bought a match. | F10 |
 | 5 | No one had given her a penny. | F10 |
-| 5 | A gentleman in a tall hat, a lady with a fur muff and a maid with a basket hurried past and went in, out of the cold. | ours: three passers-by with a face each, for the book's "no one" and "they"; they go indoors, she stays out |
+| 5 | A gentleman in a tall hat, a lady with a fur muff and a maid with a basket hurried past and went in, out of the cold. | ours: three passers-by with a face each, for the book's "no one" (F10); they go indoors, she stays out |
 | 5 | No one stopped. | F10; ours: the short refrain, answered by "Now people stopped" |
 | 6 | Snowflakes fell on her long yellow hair, which curled so prettily at her neck, but she was not thinking of that. | F12 |
 | 6 | Light shone from every window, and the street smelled of roast goose. | F13 |
@@ -165,7 +165,7 @@ source.
 | 11 | On a table with a shining white cloth stood a steaming roast goose, stuffed with apples and prunes. | F27 |
 | 11 | And, best of all, the goose hopped down from its dish. | F28 |
 | 11 | With a knife and fork in its back, it waddled across the floor, straight to the poor little girl. | F28 |
-| 11 | She held out her hand. | ours: a gesture, the second of her three reaches (feet, one hand, both hands) |
+| 11 | She held out her hand. | ours: a gesture, the second of her reaches (feet, one hand, both hands, both arms) |
 | 12 | And the match went out. | F29 |
 | 12 | Under her fingers was only the thick, cold wall. | F29; ours: her fingers touch the wall (the book: she sees it) |
 | 13 | She lit a third. Now she was sitting under the loveliest Christmas tree, finer than the one she had seen through a rich merchant's glass door. | F30, F31 |
@@ -197,20 +197,22 @@ source.
 
 ## Ours
 
-- **Three passers-by** in the evening: a gentleman in a tall hat, a lady with a fur muff, a maid with a basket. They hurry
-  past and go in, "out of the cold", and "no one stopped". The book has only "no one". This is the largest thing we add.
-- **"Now people stopped"** in the morning. The book has only "people said". They are not named, and nobody is reproached.
+- **Three passers-by** in the evening: a gentleman in a tall hat, a lady with a fur muff, a maid with a basket. They
+  hurry past and go in, "out of the cold", and "no one stopped". The book has only "no one". This is the largest thing
+  we add.
+- **"Now people stopped"** in the morning. The book has only "people said". They are not named, and nobody is
+  reproached.
 - **"Went in, out of the cold"**, said first of the three, last of her. The book's own last verb is "gone in" (gaaet
   ind, F50); "out of the cold", and saying it twice, are ours.
-- **"But they were for selling, not for burning"**: why she hardly dares to strike one. The book gives the wish ("Turde hun
-  bare", F19) and, just before, her fear of going home with nothing sold (F16).
-- **The reaching**: her feet to the stove (the book), one hand to the goose (ours; her fingers then touch the wall), both
-  hands to the tree (the book), both arms to Grandmother (ours), who lifts her up.
-- **"This time the light did not go out."** "The match went out" is the refrain, broken once by "But the candles did not"
-  and answered here. The book says only that it was brighter than day (F42) and that they flew.
+- **"But they were for selling, not for burning"**: why she hardly dares to strike one. The book gives the wish
+  ("Turde hun bare", F19) and, just before, her fear of going home with nothing sold (F16).
+- **The reaching**: her feet to the stove (the book), one hand to the goose (ours; her fingers then touch the wall),
+  both hands to the tree (the book), both arms to Grandmother (ours), who lifts her up.
+- **"This time the light did not go out."** "The match went out" is the refrain, broken once by "But the candles did
+  not" and answered here. The book says only that it was brighter than day (F42) and that they flew.
 - **The snow has stopped** before the stars are seen. The book has snow at dusk and clear stars later.
-- Small ones: "over the rooftops"; the New Year's sun, for the book's New Year's morning; the boy's joke said aloud, where
-  the book reports it.
+- Small ones: "over the rooftops"; the New Year's sun, for the book's New Year's morning; the boy's joke said aloud,
+  where the book reports it.
 
 No event, cause, person or ending is changed, and no spoken line is added: every spoken line is
 Andersen's, translated (the boy's is reported in the book, F7, and spoken in the film).
@@ -219,8 +221,8 @@ Andersen's, translated (the boy's is reported in the book, F7, and spoken in the
 
 Small details only, all for length; no event is missing.
 
-- That one of the two houses stands a little farther out into the street, and that she crouches there ("krøb sammen", F14).
-  Both are for the pictures.
+- That one of the two houses stands a little farther out into the street, and that she crouches there ("krøb sammen",
+  F14). Both are for the pictures.
 - The stove's brass drum (F22): in an English line it would be heard, and drawn, as a musical drum.
 - The fine china (F27); that the Christmas tree was bigger, not only finer, than the merchant's, and that she had seen
   his this last Christmas (F31).
@@ -245,8 +247,8 @@ The book's side is quoted; what "people remember" is general knowledge, not chec
 - **She has a father and he would beat her** (F16). Retellings often make her an orphan or leave this out.
 - **The goose has a knife and fork in its back** and walks to her (F28).
 - **Grandmother is her mother's mother** (Mormoer). The usual Chinese versions say 奶奶; the captions say 外婆.
-- **The falling star is read by the girl herself** (F36). The book doesn't say whose star it is, or whether she knows, and
-  the film doesn't either.
+- **The falling star is read by the girl herself** (F36). The book doesn't say whose star it is, or whether she knows,
+  and the film doesn't either.
 - **The book names no town and no country.** The Danish town is our reading. Nothing here comes from a film version, and
   none was looked at.
 
@@ -254,11 +256,10 @@ The book's side is quoted; what "people remember" is general knowledge, not chec
 
 1. **外婆 or 奶奶.** The captions say 外婆. The Danish does not leave it open: "Mormoer" is her mother's mother. 奶奶 (the
    father's mother) is what the usual Chinese versions say, and what many children will expect.
-2. **The three passers-by in the evening are ours** (¶5): the gentleman, the lady and the maid who hurry past her and go in.
-   The book has only "no one". They can be cut to "No one stopped" without touching anything else, but the last sentence
-   answers them.
-3. **"Out of the cold" in the last sentence is ours**, set inside Andersen's own: he says that she and her grandmother went
-   in to the joy of the New Year.
+2. **The three passers-by in the evening are ours** (¶5): the gentleman, the lady and the maid who hurry past her and
+   go in. The book has only "no one". If you strike them out, "No one stopped" stays and says enough.
+3. **"Out of the cold" in the last sentence is ours**, set inside Andersen's own: he says that she and her grandmother
+   went in to the joy of the New Year.
 
 Nothing is softened: her father's beating and her death are told as the book has them, in one plain sentence each.
 
@@ -295,9 +296,10 @@ Nothing is softened: her father's beating and her death are told as the book has
   | ¶15 when a star falls, a soul goes up to God | ¶19–20 they fly; they were with God |
   | ¶8 one bundle, one match pulled from it | ¶18 the rest; ¶22 one bundle almost burnt away |
 
-- **For the storyboard**: she has slippers only in the beats where she loses them. She sits in the same corner from ¶7 to
-  ¶19 and in ¶21–22, the wall on the same side. Keep the bundle in one hand or her lap and a lit match in the other;
-  the matches in the apron stay unburnt. Show the street after each match as its own picture, not as a thing fading: snow, the
-  cold wall, and the lit windows, for light shines from every one (F13). She holds the apron gathered in one hand (F9). The
-  goose beats are the only comic ones. Snow falls until ¶13 and lies still after ¶14. No moon.
+- **For the storyboard**: she has slippers only in the beats where she loses them. She sits in the same corner from ¶7
+  to ¶19 and in ¶21–22, the wall on the same side. Keep the bundle in one hand or her lap and a lit match in the
+  other; the matches in the apron stay unburnt. Show the street after each match as its own picture, not as a thing
+  fading: snow, the cold wall, and the lit windows, for light shines from every one (F13). While she walks (¶2–6) she
+  holds the apron gathered in one hand (F9). The goose beats are the only comic ones. Snow falls until ¶13 and lies
+  still after ¶14. No moon.
 - **Sound check**: "Scritch!" (Andersen's "ritsch!"). No names, so no pronunciation guide.
