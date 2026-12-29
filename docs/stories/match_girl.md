@@ -10,15 +10,20 @@ Film text: `paperwing/runs/match_girl_long_en.txt`, captions `paperwing/runs/mat
   - Danish Wikisource, page "Den lille Pige med Svovlstikkerne" (`da.txt`);
   - the Royal Danish Library's archived copy of the Danish Language and Literature Society's edition, tale 40
     (wayback-01.kb.dk, `hcaev040.htm`; `da_dsl.txt`). The two agree word for word, but for "en lille Skilling"
-    (Wikisource) and "en Skilling" (DSL).
+    (Wikisource) and "en Skilling" (this copy). The printed critical edition (Erik Dal, vol. II, p. 153) has "en lille
+    Skilling" too, so the slip is the archived copy's.
+- **The picture printed with it in 1845**, by J. Th. Lundbye, cut in wood by H. C. Henneberg (Dal's critical edition,
+  vol. VII; the Andersen Centre's timeline for 1845 names Lundbye too). **We have not seen it.** It is said to show a
+  little girl with matches in her hand. Find it and look at it before her sheet is drawn; where it differs from the
+  words, the words rule (bare head, bare feet, F3).
 - **H. P. Paull's English translation**, "The Little Match-Seller" (1872), Project Gutenberg #27200 (`en_paull.txt`). A
   help only. Where it differs, the film follows the Danish: her cheeks are red (Paull: pale), the knife and fork are in
   the goose's back (breast), the stove has brass knobs and a brass drum (brass feet and an ornament), and in heaven
   there is no fear (pain).
-- **Five other tales by Andersen, for the period only** (`da_period.txt`, the same Royal Library copy; only the
-  quoted passages read, 2026-12-29), never for events: "Sneemanden" (1861) for the stove, "Grantræet" (1845) for the Christmas tree, "Den
+- **Five other tales by Andersen, for the period only** (`da_period.txt`, the same Royal Library copy, read
+  2026-12-29), never for events: "Sneemanden" (1861) for the stove, "Grantræet" (1845) for the Christmas tree, "Den
   gamle Gadeløgte" (1847) for the street lamp, "Tolv med Posten" (1861) for a New Year's Eve in a Danish town,
-  "Bedstemoder" (1845) for a grandmother.
+  "Bedstemoder" (first printed 1845; the copy's heading gives 1863) for a grandmother.
 - Lex, the Danish national encyclopedia (lex.dk, "svovlstikker", "tændstikker", read 2026-12-29): matches of this kind
   were sticks coated with sulphur, with a phosphorus head, struck on any surface; made in Denmark from the 1830s.
 
@@ -79,19 +84,21 @@ Film text: `paperwing/runs/match_girl_long_en.txt`, captions `paperwing/runs/mat
 | F60 | Period: a stove is coal-black, with a long neck and a brass drum; it stands on four iron legs and the fire shows below | kulsort er den! har en lang Hals med Messing-Tromle … Ilden lyste ud forneden … Kakkelovnen stod paa sine fire Jernbeen | da_period.txt, Sneemanden |
 | F61 | Period: a Christmas tree has small nets cut from coloured paper, gilded apples and walnuts, red, blue and white candles, and a gold tinsel star at the top | de smaa Næt, udklippede af kouleurt Papir … forgyldte Æbler og Valdnødder hang … over hundrede røde, blaae og hvide Smaalys … en stor Stjerne af Flitter-Guld | da_period.txt, Grantræet |
 | F62 | Period: a street lamp sits on a post and burns train oil | den sad paa Pælen og lyste der i Gaden … en sand Tranbesparelse | da_period.txt, Den gamle Gadeløgte |
-| F63 | Period: on a Danish town's New Year's Eve it is starry and still, and the clock strikes twelve while the houses are awake | Det var knagende Frost, stjerneklart Veir, blikstille … det var Nytaarsaften; nu slog Klokken tolv | da_period.txt, Tolv med Posten |
-| F64 | Period: Andersen's own old grandmother has white hair and eyes "like two stars", "so mild, so blessed" (the words he uses of Mormoer) | et ganske hvidt Haar, men hendes Øine de skinne ligesom to Stjerne … de ere saa milde, saa velsignede | da_period.txt, Bedstemoder |
+| F63 | Period: on a Danish town's New Year's Eve it is starry and still, and the clock strikes twelve while people sit up in the houses | Det var knagende Frost, stjerneklart Veir, blikstille … det var Nytaarsaften; nu slog Klokken tolv … inde i Husene, hvor Folk holdt Nytaarsaften | da_period.txt, Tolv med Posten |
+| F64 | Period: the old grandmother in Andersen's tale "Bedstemoder" has many wrinkles, white hair and eyes "like two stars", "so mild, so blessed" (the words he uses of Mormoer); when she lies dead, all the wrinkles are gone and she smiles | hun har saa mange Rynker og et ganske hvidt Haar, men hendes Øine de skinne ligesom to Stjerne … de ere saa milde, saa velsignede … alle Rynkerne vare borte, hun laae med Smiil om Munden | da_period.txt, Bedstemoder |
 
 ## Characters
 
-Every person is Danish, in a Danish town, about 1845. `silent` marks what the book does not say.
+The book names no town, no country and no year. Our choice: a Danish town about 1845, where and when it was written, and
+everyone in it Danish. `silent` marks what the book does not say; no garment marked `silent` has been checked against a
+source.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| **The little girl** (she has no name) | "lille" (F3); silent: about seven, small and thin for her age | Long yellow hair that curls at the neck (F12), bare head (F3), small bare feet red and blue with cold (F8), small numb hands (F18), looking cowed (F11): head a little bent, shoulders drawn up. In the morning, red cheeks and a smile (F46). silent: round face, grey-blue eyes | An old apron (F9). silent: the apron is off-white linen, washed thin; under it a faded grey-blue dress of striped homespun wool and linen, long-sleeved, to the middle of the shin, with two brown patches. No shawl, no cloak, no headscarf, no bonnet, no stockings: the book has her bareheaded and barefoot, and most picture books give her a scarf | Her father would beat her (F16); her mother last wore the slippers (F4); her grandmother was the only one good to her (F37) |
-| **Old Grandmother** (Mormoer, her mother's mother) | "gamle" (F38) | Clear, shining, mild and blessed (F38); never before so beautiful, so tall (F43): she stands well over any grown person's height and lifts the girl on one arm. silent: white hair and very kind bright eyes, as in Andersen's own "Bedstemoder" (F64); a soft old face with few lines; warm pale-gold light all round her | silent: a plain Danish countrywoman's Sunday dress of the time, long dark-blue wool, a white linen kerchief crossed on her breast, a white apron, a small white linen cap. Solid, not see-through. No wings, no halo, no crown, no wand: she is not an angel or a fairy | Dead before the story begins (F37); the girl's own grandmother |
-| **The boy with the slipper** | "en Dreng" (F6); silent: about ten | silent: snub-nosed, brown-haired, running and laughing, not cruel | silent: a flat cloth cap, a short brown wool jacket, patched grey trousers, wooden clogs | A stranger in the street |
-| **The gentleman in the tall hat** (ours) | silent: about fifty | silent: stout, grey side-whiskers, red nose | silent: black tall hat, long dark-green greatcoat, black boots | One of the passers-by the book calls "no one" (F10) and "they" (F49). The same three hurry past in the evening and stand still in the morning |
+| **The little girl** (she has no name) | "lille" (F3); silent: about seven, small and thin for her age | Long yellow hair that curls at the neck (F12), bare head (F3), small bare feet red and blue with cold (F8), small hands almost dead with cold (F18), looking cowed (F11): head a little bent, shoulders drawn up. In the morning, red cheeks and a smile (F46). silent: round face, grey-blue eyes | An old apron, in which she holds the matches (F9). silent: that she wears it, its hem gathered up in one hand, the bundle in the other; it is off-white linen, washed thin; under it a faded grey-blue dress of striped homespun wool and linen, long-sleeved, to the middle of the shin, with two brown patches. No shawl, no cloak, no headscarf, no bonnet, no stockings: the book has her bareheaded and barefoot (F3), whatever other pictures of her show | Her father would beat her (F16); her mother last wore the slippers (F4); her grandmother was the only one good to her (F37) |
+| **Old Grandmother** (Mormoer, her mother's mother) | "gamle" (F38) | Clear, shining, mild and blessed (F38); never before so beautiful, so tall (F43); she lifts the girl on her arm (F43). silent: well over any grown person's height; white hair and very kind bright eyes, like the grandmother in Andersen's tale "Bedstemoder" (F64); a soft old face with few lines (that grandmother has many wrinkles alive and none when she is dead); warm pale-gold light all round her | silent: a plain Danish countrywoman's Sunday dress of the time, long dark-blue wool, a white linen kerchief crossed on her breast, a white apron, a small white linen cap. Solid, not see-through. No wings, no halo, no crown, no wand: she is not an angel or a fairy | Dead before the story begins (F37); the girl's own grandmother |
+| **The boy with the slipper** | "en Dreng" (F6); silent: about ten | silent: snub-nosed, brown-haired, running and laughing | silent: a flat cloth cap, a short brown wool jacket, patched grey trousers, wooden clogs | A stranger in the street |
+| **The gentleman in the tall hat** (ours) | silent: about fifty | silent: stout, grey side-whiskers, red nose | silent: black tall hat, long dark-green greatcoat, black boots | One of three passers-by, for the book's "no one" (F10). They are seen in the evening only (¶5). In the morning the film says "people", as the book does (F49): a handful of townspeople, not these three picked out |
 | **The lady with the muff** (ours) | silent: about thirty | silent: slim, brown hair parted in the middle under her bonnet | silent: plum-red bonnet tied under the chin, long plum-red cloak, a brown fur muff | the same |
 | **The maid with the basket** (ours) | silent: about eighteen | silent: round-faced, freckled, fair plaits pinned up | silent: white cap, blue checked shawl crossed over a brown dress, white apron, black shoes, a covered basket on one arm | the same |
 | **Two coachmen** | silent | silent: dark figures, muffled to the ears; never seen close | silent: caped coats, tall hats | They drive the two carriages (F5) |
@@ -110,7 +117,7 @@ Every person is Danish, in a Danish town, about 1845. `silent` marks what the bo
 | The slippers | Very large, her mother's (F4). silent: worn brown leather, flat and backless, twice as long as her foot |
 | The two carriages | They tear past (F5). silent: closed black town carriages, two dark horses each, lanterns at the front |
 | The matches | A heap in the old apron, one bundle in her hand (F9); she takes every match from the bundle (F19, F41); the bundle nearly burnt at the end (F48). silent: thin split sticks of pale wood as long as her finger, the ends dipped in yellow sulphur, about twenty to a bundle, tied with string. Never a matchbox: she strikes them on the wall (F19) |
-| The first light: the stove | Great, of iron, with shining brass knobs and a brass drum (F22), the fire burning (F23). silent: coal-black, on four iron legs, a long neck with a polished brass drum (a wide smooth brass cylinder, not a musical drum), the fire glowing red at the bottom (F60). The film's light here is red-gold and low |
+| The first light: the stove | Great, of iron, with shining brass knobs and a brass drum (F22), the fire burning (F23). silent: coal-black, on four iron legs, a long neck with a brass drum on it, the fire glowing red at the bottom (F60). The drum is a part of the stovepipe that the smoke goes through, not a musical drum; its shape is not in the book (Dal's note to "Sneemanden" calls it "en kasse", a box). The film's light here is red-gold and low |
 | The second light: the room behind the wall | A table, a shining white cloth, fine china, the goose (F26, F27). silent: white china with a thin blue pattern, two silver candlesticks, polished floorboards; nobody sits there. The light is clean and white |
 | The third light: the Christmas tree | Bigger and finer than the merchant's, a thousand candles, green branches, many-coloured pictures (F31, F32). silent: a tall fir with red, blue and white candles, gilded apples and walnuts, little nets of coloured paper, a gold tinsel star (F61); the pictures are small bright prints of birds, flowers, soldiers and ships, with no writing. The light is a thousand small points |
 | The merchant's glass door | She saw his tree through it this last Christmas (F31). silent: a tall door with small panes, the tree small and bright behind it |
@@ -130,7 +137,7 @@ Every person is Danish, in a Danish town, about 1845. `silent` marks what the bo
 | 3 | One was nowhere to be found. | F6 |
 | 3 | A boy ran off with the other. | F6 |
 | 3 | "It will do for a cradle," he called, "when I have children!" | F7; ours: said aloud, where the book reports it |
-| 4 | So on she went, hungry, her small feet red and blue with cold. She had matches to sell, a heap of them in her old apron and one bundle in her hand. | F8, F9, F11 |
+| 4 | So on she went, hungry, her small feet red and blue with cold. She had matches to sell, a heap of them in her old apron and one bundle in her hand. | F8, F9, F10, F11 |
 | 5 | All day long, no one had bought a match. | F10 |
 | 5 | No one had given her a penny. | F10 |
 | 5 | A gentleman in a tall hat, a lady with a fur muff and a maid with a basket hurried past and went in, out of the cold. | ours: three passers-by with a face each, for the book's "no one" and "they"; they go indoors, she stays out |
@@ -144,11 +151,11 @@ Every person is Danish, in a Danish town, about 1845. `silent` marks what the bo
 | 7 | She had sold nothing, and her father would beat her. | F16 |
 | 7 | And home was cold, too. | F17 |
 | 7 | The wind whistled in through the roof, past the straw and rags in the cracks. | F17 |
-| 8 | Her little hands were almost dead with cold. Oh, how much good one small match could do! But they were for selling, not for burning. If only she dared to strike one, and warm her fingers! | F18; F19; ours: "for selling, not for burning", why she would not dare |
+| 8 | Her little hands were almost dead with cold. Oh, how much good one small match could do! But they were for selling, not for burning. If only she dared to strike one, and warm her fingers! | F18, F19; ours: "for selling, not for burning", the reason she would not dare |
 | 8 | She pulled one from the bundle and struck it on the wall. | F19, F20 |
 | 9 | Scritch! | F20 |
 | 9 | How it sputtered, how it burned! | F20 |
-| 9 | It was a strange light, warm and clear as a little candle, when she held her hand around it. It seemed to her that she was sitting by a great iron stove with shining brass knobs. | F21; F22 |
+| 9 | It was a strange light, warm and clear as a little candle, when she held her hand around it. It seemed to her that she was sitting by a great iron stove with shining brass knobs. | F21, F22 |
 | 9 | The fire burned so bright, and warmed her so well! | F23 |
 | 9 | She stretched out her feet to warm them, too. | F24 |
 | 10 | And the flame went out. | F24 |
@@ -161,7 +168,7 @@ Every person is Danish, in a Danish town, about 1845. `silent` marks what the bo
 | 11 | She held out her hand. | ours: a gesture, the second of her three reaches (feet, one hand, both hands) |
 | 12 | And the match went out. | F29 |
 | 12 | Under her fingers was only the thick, cold wall. | F29; ours: her fingers touch the wall (the book: she sees it) |
-| 13 | She lit a third. Now she was sitting under the loveliest Christmas tree, finer than the one she had seen through a rich merchant's glass door. | F30; F30, F31 |
+| 13 | She lit a third. Now she was sitting under the loveliest Christmas tree, finer than the one she had seen through a rich merchant's glass door. | F30, F31 |
 | 13 | A thousand candles burned on the green branches, and bright-coloured pictures, like the ones in shop windows, looked down at her. | F32 |
 | 13 | She stretched up both her hands. | F33 |
 | 14 | And the match went out. | F33 |
@@ -171,7 +178,7 @@ Every person is Danish, in a Danish town, about 1845. `silent` marks what the bo
 | 15 | One star fell, and drew a long streak of fire across the sky. | F35 |
 | 15 | "Now someone is dying," said the little girl. | F36 |
 | 15 | Her old grandmother, who was dead now, the only one who had ever been good to her, had told her that when a star falls, a soul goes up to God. | F37 |
-| 16 | She struck one more match. | F38; ours: "on the wall" left unsaid here |
+| 16 | She struck one more match. | F38 |
 | 16 | The light spread all around her, and in it stood her old grandmother, so bright, so gentle, so kind. | F38 |
 | 17 | "Grandmother!" she cried. | F39 |
 | 17 | "Oh, take me with you! I know you will be gone when the match goes out, gone like the warm stove, and the roast goose, and the beautiful Christmas tree!" | F39, F40 |
@@ -181,25 +188,29 @@ Every person is Danish, in a Danish town, about 1845. `silent` marks what the bo
 | 19 | The little girl held up her arms, and this time the light did not go out. Grandmother lifted her up, and they flew, in brightness and joy, so high, so high. | F42, F43, F44; ours: her arms held up, and the light that stays, where the three matches went out |
 | 20 | And there was no cold, no hunger and no fear. | F45 |
 | 20 | They were with God. | F45 |
-| 21 | But in the corner between the houses, in the cold morning, sat the little girl, with red cheeks and a smile on her lips. | F46 |
+| 21 | But in the corner between the houses, in the cold morning, sat the little girl, with red cheeks and a smile on her lips. | F14, F46 |
 | 21 | She had died of the cold, on the last evening of the old year. | F47 |
 | 22 | The New Year's sun rose over her and her matches, one bundle almost burnt away. | F48; ours: the sun, for the book's "New Year's morning rose" |
-| 22 | Now people stopped. "She was trying to warm herself," they said. | F49; ours: "now people stopped", for the book's "people said" |
+| 22 | Now people stopped. "She was trying to warm herself," they said. | F49; ours: that they stop (the book: "people said") |
 | 23 | No one knew what beautiful things she had seen. | F50 |
-| 23 | No one knew how bright it was when she and her old grandmother went in together, out of the cold, into the joy of the New Year. | F50; ours: "out of the cold", said of the passers-by in paragraph 5 (F45: there was no cold) |
+| 23 | No one knew how bright it was when she and her old grandmother went in together, out of the cold, into the joy of the New Year. | F50; ours: "out of the cold", said of the passers-by in paragraph 5 |
 
 ## Ours
 
-- **Three passers-by**: a gentleman in a tall hat, a lady with a fur muff, a maid with a basket. In the evening they
-  hurry in "out of the cold" and no one stops; in the morning the same three stop. The book has only "no one" and
-  "they said".
+- **Three passers-by** in the evening: a gentleman in a tall hat, a lady with a fur muff, a maid with a basket. They hurry
+  past and go in, "out of the cold", and "no one stopped". The book has only "no one". This is the largest thing we add.
+- **"Now people stopped"** in the morning. The book has only "people said". They are not named, and nobody is reproached.
 - **"Went in, out of the cold"**, said first of the three, last of her. The book's own last verb is "gone in" (gaaet
-  ind); ours is saying it twice.
+  ind, F50); "out of the cold", and saying it twice, are ours.
+- **"But they were for selling, not for burning"**: why she hardly dares to strike one. The book gives the wish ("Turde hun
+  bare", F19) and, just before, her fear of going home with nothing sold (F16).
 - **The reaching**: her feet to the stove (the book), one hand to the goose (ours; her fingers then touch the wall), both
-  hands to the tree (the book). "This time the little girl did not have to reach" (ours): Grandmother lifts her up.
-- **The clock strikes twelve** far below as they fly.
-- **The snow has stopped** before the stars are seen.
-- "The match went out" as a refrain, broken once by "But the candles did not", and never said of the fourth light.
+  hands to the tree (the book), both arms to Grandmother (ours), who lifts her up.
+- **"This time the light did not go out."** "The match went out" is the refrain, broken once by "But the candles did not"
+  and answered here. The book says only that it was brighter than day (F42) and that they flew.
+- **The snow has stopped** before the stars are seen. The book has snow at dusk and clear stars later.
+- Small ones: "over the rooftops"; the New Year's sun, for the book's New Year's morning; the boy's joke said aloud, where
+  the book reports it.
 
 No event, cause, person or ending is changed, and no spoken line is added: every spoken line is
 Andersen's, translated (the boy's is reported in the book, F7, and spoken in the film).
@@ -208,13 +219,16 @@ Andersen's, translated (the boy's is reported in the book, F7, and spoken in the
 
 Small details only, all for length; no event is missing.
 
-- That one of the two houses stands a little farther out into the street (F14), and the flame "like a little candle"
-  (F21). Both stay in the tables above for the pictures.
+- That one of the two houses stands a little farther out into the street, and that she crouches there ("krøb sammen", F14).
+  Both are for the pictures.
 - The stove's brass drum (F22): in an English line it would be heard, and drawn, as a musical drum.
-- The fine china (F27); the shop windows the tree's pictures are likened to, and that the merchant's tree was this last
-  Christmas's (F31, F32).
+- The fine china (F27); that the Christmas tree was bigger, not only finer, than the merchant's, and that she had seen
+  his this last Christmas (F31).
 - "Looking so cowed, poor little thing" (F11) and that the slippers were last worn by her mother: told as "her mother's
   slippers", without saying whether the mother is alive, as the book doesn't either.
+- "Not one coin", said a second time as the reason she dares not go home (F16): "She had sold nothing" says it.
+- That she strikes the last matches on the wall too (F38): the picture shows it.
+- The narrator's two asides, "but what help was that!" of the slippers and "no, what was that!" at the stove.
 - The word "body" ("det lille Liig", F48): the film says "sat the little girl" and "She had died of the cold".
 
 ## Not what people remember
@@ -225,26 +239,35 @@ The book's side is quoted; what "people remember" is general knowledge, not chec
   gamle Aar" (F47). The film says "She had died of the cold".
 - **It is New Year's Eve, not Christmas Eve** (F2). The Christmas tree is one of the things she sees.
 - **Her cheeks are red, not pale**: "med røde Kinder" (F46). Paull's old English has "pale cheeks".
-- **She has no headscarf or shawl.** Most pictures give her one; the book has "bart Hoved" and her hair in the snow
+- **She has no headscarf or shawl.** Pictures of her often do; the book has "bart Hoved" and her hair in the snow
   (F3, F12).
 - **No matchboxes.** Loose matches in an apron and one bundle, struck on the wall (F9, F19).
 - **She has a father and he would beat her** (F16). Retellings often make her an orphan or leave this out.
 - **The goose has a knife and fork in its back** and walks to her (F28).
 - **Grandmother is her mother's mother** (Mormoer). The usual Chinese versions say 奶奶; the captions say 外婆.
-- **The falling star is read by the girl herself**, who does not know it is hers (F36). The film doesn't explain it.
-- It is a Danish town. Nothing here comes from a film version, and none was looked at.
+- **The falling star is read by the girl herself** (F36). The book doesn't say whose star it is, or whether she knows, and
+  the film doesn't either.
+- **The book names no town and no country.** The Danish town is our reading. Nothing here comes from a film version, and
+  none was looked at.
 
 ## For the owner
 
-- **外婆 or 奶奶** in the Chinese captions. 外婆 is what the book says; 奶奶 is what most Chinese children know.
-- Nothing else. The father's line and her death are told as the book has them, in one plain sentence each.
+1. **外婆 or 奶奶.** The captions say 外婆. The Danish does not leave it open: "Mormoer" is her mother's mother. 奶奶 (the
+   father's mother) is what the usual Chinese versions say, and what many children will expect.
+2. **The three passers-by in the evening are ours** (¶5): the gentleman, the lady and the maid who hurry past her and go in.
+   The book has only "no one". They can be cut to "No one stopped" without touching anything else, but the last sentence
+   answers them.
+3. **"Out of the cold" in the last sentence is ours**, set inside Andersen's own: he says that she and her grandmother went
+   in to the joy of the New Year.
+
+Nothing is softened: her father's beating and her death are told as the book has them, in one plain sentence each.
 
 ## Working notes
 
 - **Spirit**: a child whom everyone leaves outside in the cold is let in at last, by the light of a few matches, to
   warmth, plenty, beauty and love, and only we who hear the story know it. The feeling at the end is sorrow, with a
   light in it.
-- **Ending**: the people of the evening stand where she sat and see only a burnt bundle. Then what they don't know, in two
+- **Ending**: people stop where she sits and see only a burnt bundle. Then what they don't know, in two
   sentences that begin "No one knew". Last words: the New Year, against the first paragraph's last evening of the year.
   Last picture: the light, not the corner.
 - **Register**: Andersen, plain and close, the narrator speaking to himself ("Yes, she was thinking of that"); short
@@ -253,10 +276,10 @@ The book's side is quoted; what "people remember" is general knowledge, not chec
 
   | light | colour | sense | what she does | the join back |
   |---|---|---|---|---|
-  | the stove | red-gold, low and close | warmth | stretches out her feet | sudden dark, a burnt stump in her hand |
+  | the stove | red-gold, low and close | warmth | stretches out her feet | the stove is gone; the street again, a burnt stump in her hand |
   | the goose | white, seen through the wall | smell and a joke; the only funny one | holds out one hand | her fingers on the cold wall |
   | the tree | a thousand points, high up | wonder, stillness | stretches up both hands | no dark: the candles rise and are the stars |
-  | Grandmother | gold on every side, then brighter than day | love; the only one who touches her | is lifted | none: they fly, and the next picture is morning |
+  | Grandmother | gold on every side, then brighter than day | love; the only one who touches her | holds up her arms and is lifted | none: they fly, and the next picture is morning |
 
 - **Plants and payoffs**
 
@@ -264,15 +287,17 @@ The book's side is quoted; what "people remember" is general knowledge, not chec
   |---|---|
   | ¶1 dreadfully cold, the last evening of the year | ¶20 no cold; ¶23 out of the cold, the New Year |
   | ¶5 no one had bought, no one had given, no one stopped | ¶22 now people stopped; ¶23 no one knew, no one knew |
-  | ¶5 went in, out of the cold (they) | ¶23 went in, out of the cold (she) |
+  | ¶5 went in, out of the cold (they) | ¶23 went in together, out of the cold (she and her grandmother) |
   | ¶6 lit windows, ¶13 the glass door: she looks in from outside | ¶23 she goes in |
-  | ¶9, ¶11, ¶13 she reaches | ¶19 she does not have to reach |
-  | ¶10, ¶12, ¶14 the match went out | ¶18 all the rest of the bundle at once |
+  | ¶8 "If only she dared to strike one, and warm her fingers!" | ¶22 "She was trying to warm herself" |
+  | ¶9, ¶11, ¶13 she reaches | ¶19 she holds up her arms and is lifted |
+  | ¶10, ¶12, ¶14 it went out | ¶18 all the rest of the bundle at once; ¶19 "this time the light did not go out" |
   | ¶15 when a star falls, a soul goes up to God | ¶19–20 they fly; they were with God |
   | ¶8 one bundle, one match pulled from it | ¶18 the rest; ¶22 one bundle almost burnt away |
 
 - **For the storyboard**: she has slippers only in the beats where she loses them. She sits in the same corner from ¶7 to
   ¶19 and in ¶21–22, the wall on the same side. Keep the bundle in one hand or her lap and a lit match in the other;
-  the matches in the apron stay unburnt. Show each dark after a match as its own picture, not as a thing fading. The
+  the matches in the apron stay unburnt. Show the street after each match as its own picture, not as a thing fading: snow, the
+  cold wall, and the lit windows, for light shines from every one (F13). She holds the apron gathered in one hand (F9). The
   goose beats are the only comic ones. Snow falls until ¶13 and lies still after ¶14. No moon.
 - **Sound check**: "Scritch!" (Andersen's "ritsch!"). No names, so no pronunciation guide.

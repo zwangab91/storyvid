@@ -212,8 +212,8 @@ frame.
 
 1. **The last two sentences** (¶28): "Even now, when winter ends, a briar hedge is nothing but thorns. Then its day
    comes, and it is nothing but roses." After the book's own last line; they add no event. They repeat in today's world
-   what the book says of the hedge (F31, F40, F41). "When winter ends" is on purpose: wild roses keep red hips into the
-   cold months, and how long they hang was not confirmed. Struck out, the film still ends on the book's "to the end of
+   what the book says of the hedge (F31, F40, F41). "When winter ends" is on purpose: a wild rose still has red hips in
+   autumn, and how long they hang was not confirmed. Struck out, the film still ends on the book's "to the end of
    their days".
 2. **The wind, the leaves and the flag wake** (¶26). In the book the wind lies down last (F30) and the flag is the last
    thing the hedge hides (F31), but its waking list stops at the hen. Ours closes both.

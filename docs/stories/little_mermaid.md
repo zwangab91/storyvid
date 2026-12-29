@@ -176,91 +176,60 @@ cannon and bayonets, lemon trees and palms: F19, F29, F105). House look: `europe
 | ¶ | sentence | from |
 |---|---|---|
 | 1 | Far out at sea, the water is as blue as a cornflower, and deeper than any anchor can reach. | F1 |
-| 1 | Down there lived the Sea King's six daughters, in tunics of woven sea-grass. | F2, F6; ours: the tunics |
-| 1 | The youngest had long pale hair, and the loveliest voice in the sea. | F6, F42, F100; ours: the hair's colour (the book gives none) |
-| 1 | In her garden, round as the sun, she grew only flowers as red as the sun. | F8 |
+| 1 | Down there lived the Sea King's six daughters. | F2, F6 |
+| 1 | The youngest had long pale hair, and no one in the sea sang so sweetly. | F6, F42, F100; ours: the hair's colour (the book gives none) |
+| 1 | In her garden she grew only flowers as red as the sun. | F8 |
 | 2 | "Up above, the flowers have a scent," said their grandmother. | F10, F11; ours: told in the book, here in her own voice |
 | 2 | "When you are fifteen, you may rise and see." | F12 |
 | 2 | One by one the others rose, and the youngest stood alone at her open window, looking up. | F13, F14, F15; ours: her nights at the window and her sisters' leaving made one moment |
-| 2 | She would have wept, but a mermaid has no tears, and so she suffers more. | F15 |
+| 2 | She would have wept, but a mermaid has no tears. | F15 |
 | 3 | At last she was fifteen. | F16 |
 | 3 | Light as a bubble, she rose. | F18 |
 | 3 | There lay a ship, bright with lanterns for a young prince's birthday. | F19, F20, F21 |
-| 3 | Rockets flew up, and fell around her like stars. | F22 |
+| 3 | He came out on deck, and the fireworks fell around her like stars. She could not take her eyes off him. | F21, F22; ours: his coming on deck and her long look made one moment |
 | 4 | That night a storm broke the ship apart, and the prince sank. | F23 |
 | 4 | For a moment she was glad: he was coming down to her! | F24 |
-| 4 | Then she remembered that people cannot live in the water. | F24 |
-| 4 | She held his head above the waves till morning. | F25, F26 |
-| 5 | She kissed his forehead, and laid him on white sand in the warm sun. | F27, F28 |
-| 5 | Then she hid behind the rocks, with sea-foam on her hair. | F30 |
-| 5 | A young girl found him. | F31 |
-| 5 | He woke, and smiled at all who came. | F31, F32 |
-| 5 | But not at her. | F32 |
-| 5 | He did not know that she had saved him. | F32 |
-| 6 | "Do people live for ever?" she asked her grandmother. | F35 |
+| 4 | Then she remembered that people cannot live in the water, and she held his head above the waves till morning. | F24; F25, F26 |
+| 5 | She kissed his forehead, laid him on the white sand, and hid behind the rocks. A young girl found him. He woke, and smiled at all who came, but not out to sea. He did not know that a mermaid had saved him. | F27, F28, F30; F31; F31, F32; F32; F32 |
+| 6 | And more and more she came to love people. "Do they live for ever?" she asked her grandmother. | F34 |
 | 6 | "No. But they have a soul that does. | F36, F38 |
 | 6 | It rises through the clear air to the shining stars. | F38 |
-| 6 | We live three hundred years, and then we are only foam on the sea." | F37 |
-| 7 | "I would give them all," she said, "to be human for one day, and have a soul." | F39 |
-| 7 | "Only a man who loved you more than his father and mother, and married you, could give you a soul," said her grandmother. | F40 |
-| 7 | "But that can never be." | F41 |
-| 8 | "I will dare everything," she said, "for him, and for a soul." | F43 |
+| 6 | We have none. We live three hundred years, and then we are only foam on the sea." | F37 |
+| 7 | "I would give all my three hundred years," said the little mermaid, "to be human for one day, and then rise to the stars." | F39 |
+| 7 | "Only a man who loved you above all, and married you, could give you a soul," said her grandmother. "And that can never be." | F40; F41 |
+| 8 | "I will dare everything," she thought, "to win him, and a soul." | F43 |
 | 8 | And through a forest of grasping branches she swam to the sea witch. | F43, F44, F45 |
-| 9 | "I know what you want, and it is foolish," said the witch. | F47 |
-| 9 | "My drink will give you legs, but every step will be like treading on knives. | F48, F49 |
-| 9 | You can never be a mermaid again. | F50 |
-| 9 | And if the prince marries another, the next morning your heart will break, and you will be foam on the sea." | F51 |
+| 9 | "I know what you want," said the witch. "You shall have it, for it will bring you misery. My drink will give you legs, but every step will be like treading on knives. | F47; F48, F49 |
+| 9 | And if the prince marries another, the next morning your heart will break, and you will be foam on the sea." | F50; F51 |
 | 10 | "I will do it," said the little mermaid, pale as death. | F52 |
-| 10 | "Then pay me with your voice." | F53 |
-| 10 | "But what will I have left?" | F54 |
-| 10 | "Your light step," said the witch, "and your speaking eyes. | F54 |
-| 10 | Put out your little tongue." | F55 |
-| 10 | And she took it. | F56; ours: "took" for the book's "cut off", so that it is clear but not shown |
-| 10 | Now she could neither sing nor speak. | F56 |
-| 11 | She took one flower from each sister's garden, and rose. | F58 |
-| 12 | On the prince's marble steps she drank, and it was as if a sword went through her. | F59, F60 |
-| 12 | At sunrise her tail was gone, and there stood the prince. | F61, F62 |
-| 12 | She wrapped herself in her long hair. | F62 |
-| 12 | "Who are you?" he asked. | F63 |
-| 12 | She looked at him with her sad blue eyes. | F63 |
+| 10 | "Then pay me with your voice," said the witch. "Put out your little tongue." And she took it. From that moment she could neither sing nor speak. | F53; F54; F55; F56; ours: "took" for the book's "cut off", so that it is clear but not shown; F56 |
+| 11 | She took one flower from each sister's garden, and swam up into the moonlight. On the prince's marble steps she drank, and it was as if a sword went through her. | F58; F59, F60 |
+| 12 | At sunrise her tail was gone, and there stood the prince. "Who are you?" he asked. She looked at him with her sad blue eyes. | F61, F62; F62; F63 |
 | 13 | In his palace she danced as no one had ever danced, and every step was like treading on knives. | F64, F66 |
-| 13 | He loved her as one loves a dear child, and never thought of making her his queen. | F67 |
-| 14 | Then they sailed away to meet a king's daughter, and she was the young girl from the shore. | F70, F71, F73 |
-| 14 | "It is you!" he cried. | F73 |
-| 14 | "You saved my life!" | F68, F73 |
-| 14 | The little mermaid could not tell him. | F56, F69 |
-| 14 | She kissed his hand, and felt her heart breaking. | F74 |
-| 15 | The bells rang for the wedding. | F75 |
-| 15 | That night, on the quiet ship, she stood waiting for the sun that would be her death. | F76, F77 |
-| 15 | Up came her sisters, and their long hair was gone. | F78 |
-| 15 | "The witch gave us this knife for it," they said. | F79 |
-| 15 | "Strike it into the prince's heart before sunrise, and you can come home. | F80 |
-| 15 | He must die, or you must." | F81 |
-| 16 | She drew back the purple curtain. | F76, F82 |
-| 16 | There he slept, his bride's head on his breast. | F82 |
-| 16 | She kissed his forehead. | F82 |
+| 13 | He loved her as one loves a dear child, and never thought of making her his queen. "You are like the girl who saved my life," he told her. "I can love only her." And she could not tell him. | F67; F68; F68; F56, F69 |
+| 14 | Then he was sent to meet a king's daughter, and they sailed away together. And there stood the young girl from the shore. "It is you!" he cried. The little mermaid kissed his hand, and felt her heart breaking. | F70; F71, F73; F73; F74 |
+| 15 | The wedding bells rang. That night she stood on the quiet ship, waiting for the sun that would be her death. Up came her sisters. Their long hair was gone. "We gave it to the witch for this knife," they said. | F75; F76, F77; F78; F78; F79 |
+| 15 | "Strike it into the prince's heart before sunrise, and you can come home." | F80; F81 |
+| 16 | She drew back the purple curtain of his tent. There he slept, his bride's head on his breast. The little mermaid kissed his forehead. | F76, F82; F82 |
 | 16 | She looked at the red sky, and at the knife. | F83 |
 | 16 | In his dream he spoke his bride's name. | F83 |
 | 16 | The knife trembled in her hand. | F84 |
 | 16 | Then she threw it far out into the waves. | F84 |
-| 17 | She looked at him once more. | F85 |
-| 17 | Then she leapt into the sea, and felt her body melt into foam. | F85 |
-| 18 | The sun rose, soft and warm on the cold foam, and she did not feel that she was dying. | F86 |
+| 17 | She leapt into the sea, and felt her body melt into foam. | F85 |
+| 18 | The sun rose, soft and warm on the cold foam, yet it did not feel like dying. | F86 |
 | 18 | Above her floated a hundred lovely beings, and the red clouds shone through them. | F87 |
-| 18 | And she had a body like theirs, rising out of the foam, higher and higher. | F89 |
-| 19 | "Where am I going?" she asked, and she had a voice again. | F90 |
+| 18 | And she had a body like theirs, rising out of the foam. | F89 |
+| 19 | "Who am I coming to?" she asked, and she had a voice again. | F90 |
 | 19 | "To the daughters of the air," they said. | F91 |
-| 19 | "We were given no souls either, but we can make our own, by doing good. | F91 |
+| 19 | "We were given no souls either. We make our own, by three hundred years of doing good. | F91 |
 | 19 | We fan the hot lands cool, and carry the scent of flowers. | F92 |
-| 19 | You have tried with your whole heart, and suffered, and risen to us. | F93 |
-| 19 | In three hundred years you can make a soul of your own." | F93 |
+| 19 | You have tried with your whole heart, and suffered, and risen to us. Now you can make yours." | F93 |
 | 20 | She lifted her arms to the sun, and for the first time she felt tears. | F94 |
 | 20 | Unseen, she kissed the bride's forehead, smiled at the prince, and floated up to a rose-red cloud. | F95 |
-| 21 | "It may be sooner," whispered one. | F96 |
+| 21 | "It may not take so long," whispered one. | F96 |
 | 21 | "We fly into houses where children live. | F97 |
-| 21 | When we find a good child, we smile, and a year is taken away." | F98 |
-| 22 | The child never knows. | F99 |
-| 22 | But three hundred years is a long time, and the little mermaid may be flying still. | F93; ours: "still", the story carried into the listener's own time (told in 1837, three hundred years are not over) |
+| 21 | When we find a good child, we smile, and a year is taken away. But for a naughty one we must weep, and every tear adds a day." | F98 |
+| 22 | The child never knows. The little mermaid may be flying still. | F99; ours: said by the daughters in the book, here by the teller; F93; ours: "still", the story carried into the listener's own time |
 | 22 | Now and then a little breeze comes in at the open window, and it smells of flowers. | F92, F97; ours: the last picture, the coolness and the scent they carry, felt in a child's room |
 
 ## Ours
