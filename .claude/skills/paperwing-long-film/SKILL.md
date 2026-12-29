@@ -34,6 +34,10 @@ rounds between the first full cut ($35) and the inspection ($28 more).
    slip that looks like chance: one more take. The same fault again: change the prompt or the keyframe, never send the
    same words. After the third, stop paying for that scene and pivot: another shot, the action split or simplified, or
    the best take so far. A fourth clip needs the owner's yes.
+5. **Hard caps: $80 a new film, $130 for each 大闹天宫 part** (approved 2026-12-29). Every paid call for the film counts:
+   voice, pictures, clips, edits, music, reviews, and experiments that were not kept (a side branch's spending is not
+   in the main line's `spend.json`: add it). No manifest's `budget_usd` goes above what the cap leaves. At the cap,
+   stop, show the owner what is left to fix, and ask; only the owner raises it.
 
 ## The phases
 
@@ -64,8 +68,9 @@ Settle these before writing anything:
 2. **Language**: Chinese myths in `zh`, European tales in `en` (captions carry the translation either way).
 3. **Length**: 5:00–5:30 by default. The review's target is 5–10 min, and the storyboard tops out at 60 beats
    (about 7 minutes).
-4. **Budget ceiling** for the whole film. If the owner set one ("at most $200"), work inside it. If not, propose one
-   in Phase 2, from the dry-run estimate plus about $40 for rounds, and wait for a yes before anything paid.
+4. **Budget ceiling** for the whole film: the hard cap in Cost control, unless the owner names another for this film.
+   In Phase 2, show the dry-run estimate and what the cap then leaves for fix rounds, and wait for a yes before
+   anything paid.
 5. **Ids**: a short lowercase `<name>` with underscores (e.g. `ugly_duckling`); the film `pw_<name>`; the iteration
    experiment `<name>-long` with hyphens (`ugly-duckling-long`, as `kuafu-long`).
 6. **Existing film?** `python -m paperwing.store --studio $STUDIO exists films/pw_<name>` prints its latest version

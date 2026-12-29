@@ -157,7 +157,8 @@ after saving everything: export locally with the command above.
 ## Rules
 
 - **Spending.** No clip is paid for until the owner has approved that film's character sheets, storyboard and keyframes,
-  and a scene gets at most three paid clips before we pivot (the long-film skill, Cost control). Every paid call goes
+  and a scene gets at most three paid clips before we pivot (the long-film skill, Cost control). Hard caps on a new film's
+  whole spending: $80, and $130 for each 大闹天宫 part; at the cap, stop and ask the owner. Every paid call goes
   through a manifest with a budget. Dry-run first and tell the owner the estimate
   before dispatching. Report each film's actual cost from its `spend.json` when it finishes. Never retry a paid step in
   a loop; a re-run of the manifest is the retry.
