@@ -121,18 +121,18 @@ The king's son is never in a picture with the child. The first time he is seen, 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | Snow White, the child | seven (F11) | white skin, red cheeks, hair as black as ebony (F5); black eyes (F74). silent: a round child's face, long hair in two plaits tied with plain thread, no bow; ordinary size for seven, about as tall as the dwarfs. **Not**: short bobbed hair with a red bow, painted red lips, a teenager's or a woman's body | silent: a madder-red wool kirtle, laced up the front with a plain brown cord, over a white linen shift with straight sleeves; a small white apron in the little house; plain leather shoes. The red, the white and her black hair are the book's three colours. **Not**: a blue bodice, a yellow skirt, puffed sleeves with slashes, a stand-up white collar, a cape | the king's daughter; the queen's stepchild; later the dwarfs' housekeeper and their dear child (F29, F70) |
-| Snow White, grown | about twenty (ours, see above) | the same: white, red-cheeked, long black hair, black eyes (F56, F74); loose hair down to her waist; now a head and a half taller than the dwarfs. **Not**: as above | silent: in the glass and when she wakes, a plain long white linen gown, the one the dwarfs laid her in as a child, far too long then, right now; as the young queen, a deep red gown edged with white fur and a thin gold circlet | the king's son's wife, "the young queen" (F65) |
+| Snow White, grown | about twenty (ours, see above) | the same: white, red-cheeked, long black hair, black eyes (F56, F74); loose hair down to her waist; now about two heads taller than the dwarfs. **Not**: as above | silent: in the glass and when she wakes, a plain long white linen gown, the one the dwarfs laid her in as a child, far too long then, right now; as the young queen, a deep red gown edged with white fur and a thin gold circlet | the king's son's wife, "the young queen" (F65) |
 | Snow White's mother | silent: about twenty-five | silent: a gentle, pale, tired face; light brown hair, so that nobody takes her for the grown Snow White in ¶32 | silent: a blue wool gown and a white linen veil; white linen in her lap, a needle | the first queen; she dies when Snow White is born (F6) |
-| The queen | silent: about thirty-five in ¶3; the same face to the end | beautiful and proud (F8). silent: tall and slender, golden plaits wound round her head, narrow green eyes, a small mouth; when she envies, yellow and green shadow falls on her face (F13), never a monster's face. **Not**: a black hood or cowl, a purple dress, a black cape, a high white collar, a tall spiked crown, thin arched black eyebrows | silent: a yellow and green silk gown (the book's colours of envy) with long narrow sleeves, a low gold crown; her finest, more gold, in ¶29 | the king's second wife (F7); Snow White's stepmother (F30) |
+| The queen | silent: about thirty in ¶3; in ¶29, after the long years, about forty-five, still beautiful, the first silver in her gold plaits | beautiful and proud (F8). silent: tall and slender, golden plaits wound round her head, narrow green eyes, a small mouth; when she envies, yellow and green shadow falls on her face (F13), never a monster's face. **Not**: a black hood or cowl, a purple dress, a black cape, a high white collar, a tall spiked crown, thin arched black eyebrows | silent: a yellow and green silk gown (the book's colours of envy) with long narrow sleeves, a low gold crown; her finest, more gold, in ¶29 | the king's second wife (F7); Snow White's stepmother (F30) |
 | The queen as an old pedlar woman | looks about seventy | painted face, quite unrecognisable (F32). silent: grey hair under the kerchief, brown painted wrinkles, a bent back; only the narrow green eyes are the queen's, so that the child watching knows her. **Not**: a black hooded cloak, a hooked nose with a wart, claws, one tooth, a cackling witch's face | dressed like an old pedlar (F32). silent: a patched brown cloak, a grey kerchief, a flat wooden tray on a strap round her neck, hung with laces | the queen, first visit |
 | The queen as another old woman | looks about seventy | the shape of another old woman (F37). silent: white hair, stout, red painted cheeks, the same green eyes | silent: a blue-grey shawl over a dark blue dress, a broad straw hat, a covered basket on her arm | the queen, second visit |
-| The queen as a farmer's wife | looks about fifty | painted face (F44). silent: sunburnt, broad and friendly, the same green eyes. **Not** an old witch | dressed as a farmer's wife (F44). silent: a white headscarf, a brown bodice, a wide russet skirt and a cream apron, a basket of apples | the queen, third visit |
+| The queen as a farmer's wife | looks about sixty (the book calls her the farmer's wife, "die Bäurin", and also "die Alte", the old woman) | painted face (F44). silent: sunburnt, broad and friendly, the same green eyes. **Not** a witch: no black cloak, no hooked nose | dressed as a farmer's wife (F44). silent: a white headscarf, a brown bodice, a wide russet skirt and a cream apron, a basket of apples | the queen, third visit |
 | The king | silent | silent: best left out of the pictures, or far off and from behind; the book never mentions him again after he marries | silent: a dark red robe | Snow White's father (F7) |
 | The huntsman | silent: about forty-five | silent: a broad, weathered man, short brown beard, troubled eyes | silent: a brown leather jerkin, grey hose, a grey cloak, a plain cap; a hunting knife (F15). **Not** green, which is the queen's colour, and no feathered hat | the queen's servant; he spares the child (F16) |
 | The wild beasts | – | silent: a wolf, a red deer, a wild boar and a fox, real animals of a German forest, running past her in fright of their own. **Not** smiling, not helping her, not leading her to the house | – | they do her no harm (F18) |
 | The seven dwarfs | see the table below | small men; the seventh is just the child's size, since his bed fits her (F23) | see the table below | the masters of the little house (F24); her friends and guardians (F29, F30) |
 | The owl, the raven, the dove | – | silent: three wild birds, life-sized, one at a time (F69); picture only, in ¶25 | – | they weep for Snow White (F69): they sit still beside the glass with bowed heads, no tears |
-| The king's son | silent: about twenty-two | silent: a kind, open face, short chestnut hair, no beard. **Not** a hero posing on a white horse | silent: an ochre travelling cloak over a dark brown doublet, riding boots, mud on them; at the wedding, ochre and gold. **Not** a blue tunic with a red cape or a feathered cap | a king's son from another land (F57); Snow White's husband (F62, F63) |
+| The king's son | silent: about twenty-two | silent: a kind, open face, short chestnut hair, no beard. **Not** a hero posing on a white horse | silent: an ochre travelling cloak over a dark brown doublet, riding boots, mud on them; at the wedding, ochre and gold. **Not** a blue tunic with a red cape or a feathered cap | a king's son who comes into the forest (F57); Snow White's husband (F62, F63) |
 | His four servants | silent: twenty to fifty | silent: four different men: a grey-bearded one, a bald one, a red-haired youth, a stout dark one | silent: plain wool coats, each another colour (grey, rust, blue-grey, brown), hose, leather shoes | they carry the coffin (F60) |
 
 ### The seven dwarfs, one by one
@@ -143,7 +143,7 @@ do. Common to all: grown men with adult faces and natural heads and hands, small
 125 cm: a child of seven); a miner's plain knee-length smock with a leather apron (F75) and rawhide boots (F77), each
 man's smock in his own one colour. **None** has a long floppy pointed cap, a round red nose, a baby's face, big ears,
 clothes too big for him, a belt with a huge buckle, spectacles or a name; they are never seven of a kind in a row, and
-they never sing or dance.
+they never sing or dance. They look the same after the long years as before (ours).
 
 Always the same order from left to right, first to seventh, so that a count is easy to check.
 
@@ -200,7 +200,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 
 | ¶ | sentence | from |
 |---|---|---|
-| 1 | Once upon a time, in the middle of winter, snow fell like feathers, and a queen sat sewing at a window of black ebony. | F1, F2 |
+| 1 | Once upon a time, in the middle of winter, snow fell like feathers, and a queen sat sewing at a window framed in black ebony. | F1, F2 |
 | 1 | She pricked her finger, and three drops of blood fell in the snow. | F3 |
 | 1 | "If only I had a child as white as snow, as red as blood, with hair as black as ebony!" | F4, F5 (the wish says only black; that it means the hair comes from the daughter) |
 | 2 | So Snow White was born, and when the child was born, the queen died. | F5, F6 |
@@ -218,11 +218,11 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 9 | She was so lovely that he took pity on her. | F16 |
 | 9 | "Run, then, you poor child!" | F16 |
 | 9 | For proof he brought the queen a young boar's lungs and liver. | F17 |
-| 10 | Snow White ran over sharp stones and through thorns, and the wild beasts sprang past her and did her no harm. | F18 |
+| 10 | Snow White ran over sharp stones and through thorns, and the wild beasts sprang past and did her no harm. | F18 |
 | 10 | At evening she came to a little house. | F19 |
 | 11 | Inside stood seven little plates, seven little cups and seven little beds. | F20, F21 |
 | 11 | She ate only a little from every plate, and fell asleep. | F22, F23 |
-| 12 | When it was dark, seven dwarfs came home from digging ore, and lit their seven little lights. | F24 |
+| 12 | When it was dark, seven dwarfs came home from digging ore and lit seven little lights. | F24 |
 | 12 | "Who sat on my chair?" said the first. | F25 |
 | 12 | "Who cut with my knife?" said the sixth. | F26 |
 | 12 | And in the seventh's bed lay Snow White. | F27 |
@@ -268,6 +268,135 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 29 | The wicked queen was asked to their wedding. | F64 |
 | 29 | "The young queen is a thousand times fairer than you," said her looking-glass, and she had no rest until she went to see. | F65, F66 |
 | 29 | There stood Snow White, and the queen could not move for fear. | F67 |
-| 30 | The snow fell past the bright windows, and behind them she had to dance in red-hot iron shoes until she fell down dead. | F68; ours: the snow and the bright windows, so that nothing is seen |
+| 30 | The snow fell past the bright windows, and behind them the wicked queen had to dance in red-hot iron shoes until she fell down dead. | F68; ours: the snow and the bright windows, so that nothing is seen |
 | 31 | After that, no one asked the looking-glass anything. | ours: what follows from her end |
 | 32 | The snow fell like feathers, and the young queen sat at a window, as white as snow, as red as blood, with hair as black as ebony, just as her mother had wished, once upon a time, in the middle of winter. | F1, F2, F4, F5 (the opening's words), F65; ours: the closing picture, one snowy day after the wedding |
+
+## Ours
+
+The additions that matter, for the owner to approve or strike out. None changes an event, its cause or the ending.
+
+1. **She grows up in the glass** (¶24–25): the coffin is "long enough to grow in", and in the long, long time under the
+   snow the child of seven becomes a young woman, "as sleeping children do". The book is silent: it has a child die, a
+   "long, long time" pass and a young queen marry (F56, F65). It never says she grew, nor that she did not. Other
+   choices are under "For the owner".
+2. **Snow falling on the glass** as the years, and snow at the wedding: the book gives no season after the first line.
+3. **The last picture** (¶32): some winter day after the wedding, the young queen at a window in the snow, told in the
+   story's opening words, as the child her mother wished for. It follows the book's own last event, which stays whole.
+4. **"After that, no one asked the looking-glass anything"** (¶31): what follows from the queen's end.
+5. **The red-hot shoes seen from outside** (¶30): the snow and the bright windows are ours; what happens behind them is the
+   book's.
+6. **The sixth dwarf cuts the laces** with the knife he missed on the first night (the book says "they" cut them).
+7. **The seven dwarfs' looks**, one by one, and everything else marked `silent` in the tables.
+8. Wording: the looking-glass's rhymes are our own English (the question is close to Hunt's of 1884); "long enough to
+   grow in", "past mountain and hill".
+
+## Left out
+
+Length decided most of these; nothing that remains depends on them.
+
+- **What the queen did with the lungs and liver.** In the book the cook has to boil them in salt, "und das boshafte Weib
+  aß sie auf und meinte sie hätte Sneewittchens Lunge und Leber gegessen": the wicked woman ate them up and thought she
+  had eaten Snow White's. Left out because the film is for children of five to nine and the picture it leaves behind is
+  worse than anything else in the tale. That the huntsman brought a young boar's lungs and liver as the proof is told;
+  the queen's order says only "bring me proof". Nothing changes: she believes that the child is dead.
+- **The huntsman's second thought**: "Die wilden Thiere werden dich bald gefressen haben", the wild beasts will soon have
+  eaten you, he thinks, and is relieved that he need not kill her himself. He should not be drawn as a hero: he draws
+  the knife, pities her, and leaves her alone in the forest.
+- That the glass always tells the truth; "as lovely as the clear day"; envy growing in the queen's heart "wie ein Unkraut",
+  like a weed (it would be drawn as a plant in her chest); the hatred named.
+- Snow White's promise to run into the wild forest and never come home; her fear, looking at every leaf.
+- The spoons, knives and forks; the drop of wine from every cup; the beds too long and too short (told only as the
+  seventh's bed); her prayer.
+- Five of the dwarfs' seven questions (the second, third, fourth, fifth and seventh), their words about the dented beds,
+  and the seventh sleeping one hour in each of the others' beds.
+- Snow White telling them her story; the list of housework; "you shall want for nothing" and her "with all my heart"; the
+  dwarfs' days digging for ore and gold.
+- Two of the queen's seven questions to the glass (after the laces and after the comb) and the glass's answer after the
+  apple; her taunts ("Nun bist du die schönste gewesen"; "Du Ausbund von Schönheit"); her witchcraft over the comb; "this
+  time the dwarfs cannot wake you again".
+- Water and wine to wash her; the bier.
+- **The golden letters** on the coffin, her name and that she was a king's daughter: writing can't be drawn. The king's
+  son therefore isn't told who she is; in the book it is not his reason for asking either.
+- **The owl, the raven and the dove** who weep for her: not in the words, for length, but meant for the pictures of ¶25
+  (F69).
+- The king's son asking for a night's lodging and promising to honour her; his telling her all that had happened; his
+  father's castle.
+- The queen's curse, her wish not to go to the wedding, and the coals and tongs with which the shoes were brought.
+
+## Not what people remember
+
+| people remember | the book |
+|---|---|
+| A kiss wakes her | There is no kiss. The servants stumble over a bush and the jolt shakes the bite of apple out of her throat: "von dem Schüttern fuhr der giftige Apfelgrütz … aus dem Hals" (F60) |
+| The queen comes once, with the apple | Three times: laces, comb, apple (F32–F48) |
+| The dwarfs have names and characters | They have neither; they are only the first to the seventh (F24–F27) |
+| Songs, at work or anywhere | Nobody sings |
+| A red apple | White with a red cheek, and only the red is poisoned (F43, F47) |
+| The huntsman is to bring her heart, in a box | Her lungs and liver (F14). The heart is in Hunt's English translation too |
+| Forest animals befriend her and lead her to the house | The wild beasts spring past her and do her no harm (F18); she finds the house herself. The owl, the raven and the dove come only to mourn her |
+| She cleans up the dwarfs' filthy house | It is dainty and clean when she comes: "so zierlich und reinlich, daß es nicht zu sagen ist" (F71) |
+| She is a girl of about fourteen or older | She is seven (F11) |
+| A prince who met her before | He sees her for the first time in the glass coffin (F57) |
+| "Magic mirror on the wall", with a face in it | "Spieglein, Spieglein an der Wand": a little looking-glass that speaks (F9); no face or spirit is mentioned |
+| A witch in a black hood with the apple | A farmer's wife (F44), the third of three disguises |
+| The queen falls from a cliff | She has to dance in red-hot iron shoes at the wedding until she falls down dead (F68). The book doesn't say who had them heated, and neither does the film |
+
+## For the owner
+
+1. **Where she grows up.** The film's choice (Ours 1) keeps her seven for all three visits, as the book's word "Kind"
+   does, and lets the long time in the glass bring her to womanhood, so that nobody in the film loves or marries a child.
+   The other way is to let years pass in the little house before the glass speaks again; then the visits need an older
+   girl, and the book's "die wird bald wissen", she will *soon* know, no longer fits. The writer advises the first.
+2. **The lungs and liver.** Told as the proof, their eating left out. If you want the book whole, this goes after ¶9:
+   "The cook had to salt and boil them, and the wicked queen ate them up, and thought they were Snow White's." If you
+   want less, ¶9's last sentence can be "For proof he brought the queen something of a young boar's."
+3. **Length.** About 418 s, a film of about 6 minutes, over the 400 s named for it. Two cuts bring it to about 400 s
+   without touching the visits: the two questions in ¶12 (16 words; then ¶17 reads "In the evening the dwarfs cut the
+   laces"), and in ¶26 "Then a king's son saw her, and could not live without seeing her, and the dwarfs took pity on
+   him" (15 words fewer). The writer would keep both.
+4. **The seven dwarfs: a cheap test first.** Before the rest of the pictures, draw the seven one by one and then the
+   one group picture (¶23). If the group can't be drawn with seven different men, it can become the fourth and the fifth
+   weeping beside her with the other five as shapes in the dusk, and the film still works: no other picture needs all
+   seven.
+
+## Working notes
+
+**Spirit.** Envy looks only at itself and never has any rest, and it destroys the one who carries it; the child it hunts
+lives, because at each turn someone takes pity. The feeling at the end: relief, and quiet, like snow after a fright: a
+mother's wish has come true after all.
+
+**How the text carries it.** Two threads in the book's own words. *Rest* (Ruhe): she is content (¶5); no rest by day or
+night (¶8); rest, as far as an envious heart can (¶22); no rest until she went to see (¶29); and at last a glass that
+nobody asks (¶31). *Pity* (Mitleiden): the huntsman takes pity on her (¶9), and she lives; the dwarfs take pity on the
+king's son (¶26), and so she wakes.
+
+**The ending.** Last event: the book's (the shoes), in one sentence, seen from outside. Then the silent glass. Then the last
+picture, the first one again, changed: snow, a queen at a window, and the three colours, no longer wished for but there.
+The last words are the first words. The meaning is said once, by the book's own line, in ¶22.
+
+**Register.** Grimm: plain, quick, dry, nothing explained; formulas and threes. "Over the seven mountains", "In the
+evening the dwarfs", "white as snow, red as blood, black as ebony" and the glass's rhymes are the music.
+
+| planted | paid off |
+|---|---|
+| ¶1 snow like feathers, a queen at a window | ¶32 the same, with the young queen |
+| ¶1 the wish: snow, blood, ebony | ¶22 mocked by the queen; ¶32 come true, "just as her mother had wished" |
+| ¶3–5 the question to the glass; "content" | ¶31 no one asks it anything |
+| ¶7 "a thousand times fairer than you" | ¶29 the same words about the young queen |
+| ¶8 no rest by day or night | ¶22, ¶29 |
+| ¶9 the huntsman takes pity | ¶26 the dwarfs take pity |
+| ¶12 the sixth dwarf's knife | ¶17 it cuts the laces |
+| ¶13 let no one in | ¶16 she opens; ¶18 "I may not", and opens; ¶21 "I may not", and the door stays shut, but the hand goes out |
+| ¶17, ¶19 "In the evening" and she is saved | ¶23 "In the evening", and nothing helps |
+| ¶20 "even if it costs me my own life" | ¶30 it does |
+| ¶24 long enough to grow in | ¶25 she grows |
+
+**For the storyboard.** The rule for ¶30: only the castle's bright windows from outside, at night, in the snow. ¶9: the knife
+is held low and never pointed at the child; the basket is covered. ¶21: the door is shut and she leans out of the
+window. ¶24–27: the same coffin, the same rock, the same length in every picture. ¶25 may show the owl, the raven and the dove,
+one in each season. The three journeys over the seven mountains need three different framings. Nobody in ¶32 but her.
+Separate sheets for the child and the grown Snow White, and for the queen and each of her three disguises; the first, the
+sixth and the seventh dwarf need sheets of their own before the other four do.
+
+**Pronunciation.** No rare names. Listen to "ebony", "pedlar" and "laces".

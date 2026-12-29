@@ -128,20 +128,16 @@ the book has a rich man who rides to a trade fair, shoes with buckles, white sto
 | ¶ | sentence | from |
 |---|---|---|
 | 1 | Once, a rich man's wife fell ill, and called her only daughter to her bed. | F1 |
-| 1 | "Dear child, stay good and say your prayers, and God will help you. | F2 |
+| 1 | "Dear child, stay good and say your prayers, and God will always help you. | F2 |
 | 1 | I will look down on you from heaven, and I will be near you." | F2 |
 | 1 | Then she closed her eyes and died. | F3 |
-| 2 | Every day the girl went to her mother's grave and wept. | F4 |
-| 2 | Winter came, and the snow laid a white cloth over the grave. | F5 |
+| 2 | Every day the girl went to her mother's grave and wept, and she stayed good. Winter came, and the snow laid a white cloth over the grave. | F4; F5 |
 | 2 | And when the spring sun had drawn it off again, her father took another wife. | F5 |
 | 3 | She brought two daughters, with pretty faces and ugly hearts. | F6 |
 | 3 | They took the girl's fine dresses, and gave her a grey smock and wooden shoes. | F7 |
 | 3 | All day she worked in the kitchen, and at night she lay by the hearth, in the cinders. | F8, F10 |
 | 3 | So they called her Cinderella. | F11 |
-| 4 | One day her father rode to the fair. | F12, F14 |
-| 4 | His stepdaughters asked for dresses and pearls. | F12 |
-| 4 | "And you, Cinderella?" | F13 |
-| 4 | "Father, the first twig that brushes your hat on the way home." | F13 |
+| 4 | One day, before her father rode to the fair, his stepdaughters asked for dresses and pearls. "And you, Cinderella?" "Father, break off for me the first twig that brushes your hat on the way home." | F12, F14; F12; F13 |
 | 5 | He brought her a hazel twig. | F14 |
 | 5 | She planted it on her mother's grave and watered it with her tears, and it grew into a tree. | F15, F16 |
 | 5 | When she prayed there, a little white bird came, and threw down whatever she wished for. | F17 |
@@ -156,38 +152,33 @@ the book has a rich man who rides to a trade fair, shoes with buckles, white sto
 | 9 | "No," said her stepmother. | F25 |
 | 9 | "You have no clothes. | F25, F26 |
 | 9 | We would be ashamed of you." | F26 |
-| 9 | And off they went without her. | F27 |
+| 9 | And off she went with her two proud daughters. | F27 |
 | 10 | Alone, Cinderella went to her mother's grave. | F28 |
 | 11 | "Shake and shiver, little tree, throw gold and silver over me!" | F29 |
-| 12 | And the bird threw down a dress of gold and silver, and slippers sewn with silk. | F30 |
+| 12 | And the bird threw down a dress of gold and silver, and slippers worked with silk and silver. | F30 |
 | 13 | At the feast her stepsisters took her for a foreign princess. | F31 |
 | 13 | The King's son took her hand and danced with no one else. | F32 |
-| 13 | When another man asked her, he said, "She dances with me." | F32 |
-| 14 | At evening he followed, to see whose daughter she was, but she sprang into her father's dovecote. | F33, F34, F35 |
-| 14 | "Could it be Cinderella?" thought her father, and broke it open with an axe. | F35 |
-| 14 | It was empty. | F35 |
-| 14 | She had jumped out behind, and lay in her grey smock in the ashes. | F36, F37 |
+| 13 | When another man asked her, the King's son said, "She dances with me." | F32 |
+| 14 | At evening he followed, to see whose daughter she was, but she sprang into her father's dovecote. He waited there until her father came. "Could it be Cinderella?" thought her father, and broke it open with an axe. There was no one inside. She had jumped out behind and given her dress back to the bird, and there she lay, in her grey smock, in the ashes. | F34, F35, F36, F37 |
 | 15 | The next evening, in a finer dress, she fled up the pear tree, quick as a squirrel. | F38, F39 |
-| 15 | Her father cut it down, and it was empty too. | F40 |
+| 15 | Her father cut it down, and there was no one in it either. | F40 |
 | 16 | On the third day her dress shone brightest, and her slippers were all of gold. | F41 |
 | 16 | "She dances with me," said the King's son. | F42 |
-| 16 | But now he had the stairs spread with pitch, and when she ran from him, her left slipper stuck fast. | F43 |
+| 16 | But this time he had the stairs smeared with sticky black pitch, and when she ran from him, her left slipper stuck fast. | F43 |
 | 17 | Next morning he brought it to her father. | F45 |
 | 17 | "She whose foot it fits shall be my wife." | F45 |
-| 17 | The elder sister's big toe would not go in. | F47 |
+| 17 | The elder sister took it to her room, but her big toe would not go in. | F47 |
 | 17 | "Cut it off," said her mother. | F47 |
 | 17 | "When you are queen, you need not walk." | F47 |
-| 17 | So she did, and he took her on his horse. | F48 |
-| 18 | But in the hazel tree by the road sat the two white doves: | F49, F61; ours: "by the road", since they have to ride past it |
+| 17 | So she did, and hid the pain, and he took her on his horse. | F48 |
+| 18 | But the road went past the grave, and in the hazel tree sat the two white doves: | F49, F61; ours: "by the road", since they have to ride past it |
 | 19 | "Roo-coo-coo, roo-coo-coo, there is blood in the shoe! At home sits the bride who is true." | F50; ours: the English of the doves' coo |
-| 20 | He looked down, and took the false bride home. | F51 |
-| 20 | The other sister cut a piece off her heel, and again the doves called, "There is blood in the shoe!" | F52, F53 |
+| 20 | He looked at her foot, and took the false bride home. Then the other sister, on her mother's word, cut a piece off her heel. He rode off with her too, and again the doves called, "There is blood in the shoe!" So he brought her back. | F51, F52, F53 |
 | 21 | "Have you no other daughter?" he asked. | F54 |
-| 21 | "No," said her father. | F55 |
-| 21 | "Only my dead wife's puny little Cinderella. | F55 |
-| 21 | She can't be the bride." | F55 |
+| 21 | "No," said Cinderella's father. | F55 |
+| 21 | "Only my dead wife's puny little Cinderella." | F55 |
 | 21 | "She is much too dirty," said the stepmother. | F56 |
-| 21 | But he insisted. | F57 |
+| 21 | "Call her," said the King's son. | F57 |
 | 22 | Cinderella washed her hands and face, and bowed before him. | F58 |
 | 22 | She drew her foot out of the wooden shoe, and put on the golden slipper. | F59 |
 | 22 | It fitted. | F59 |
@@ -196,10 +187,8 @@ the book has a rich man who rides to a trade fair, shoes with buckles, white sto
 | 23 | He took her on his horse, and from the hazel tree the doves called: | F61 |
 | 24 | "Roo-coo-coo, roo-coo-coo, no blood in the shoe! He takes home the bride who is true." | F62; ours: the English of the doves' coo |
 | 25 | Then they flew down to her shoulders, one on the right and one on the left, and there they stayed. | F63 |
-| 26 | On the wedding day the false sisters walked beside her, one on the right and one on the left, to share her good fortune. | F64 |
-| 26 | And the doves pecked at their eyes, and for their wickedness they were blind as long as they lived. | F65, F66 |
-| 27 | Winter laid its white cloth over the grave, the spring sun drew it off again, and the hazel tree turned green. | ours: a year on, in the words of the book's own winter and spring (F5) and its tree (F16) |
-| 27 | Cinderella sat beneath it, and did not weep. | ours: the answer to her weeping there every day (F4, F17) |
+| 26 | On the wedding day Cinderella went to church with the King's son. The false sisters walked at her right and her left, to share her good fortune. But the doves flew at their eyes, and for their wickedness and falseness they were blind as long as they lived. | F63, F64, F65, F66; ours: "flew at", for the book's "pecked out" |
+| 27 | Winter came again, and the snow laid its white cloth over the grave. The spring sun drew it off, and the hazel tree turned green. Cinderella sat beneath it, a white dove on each shoulder, and did not weep. | ours: a year on, in the words of the book's own winter and spring (F5) and its tree (F16); ours: the answer to her weeping there every day (F4, F17) |
 | 27 | "I will be near you," her mother had said. | F2; ours: the promise remembered here |
 | 27 | And she was. | ours: the meaning, said once |
 

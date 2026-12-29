@@ -164,14 +164,14 @@ in the book), nobody in powdered wigs, nobody modern.
 | 12 | "Is there a giant at the door?" asked the king. | F35 |
 | 12 | "No, Father. | F36 |
 | 12 | A horrid frog. | F36 |
-| 12 | He fetched my ball from the well, but only if I promised he could be my companion." | F38 |
+| 12 | He fetched my ball from the well, and he made me promise he could be my companion." | F38 |
 | 13 | Then came a second knock: | F40 |
-| 14 | "Princess, youngest princess, open the door, I say! Don't you know what you promised me by the cool well yesterday?" | F41; ours: "I say", for the rhyme |
+| 14 | "Princess, youngest princess, open the door, I say! Don't you know what you said to me by the cool well yesterday?" | F41; ours: "I say", for the rhyme |
 | 15 | "What you have promised," said the king, "you must keep. | F42 |
 | 15 | Go and let him in." | F42 |
 | 16 | In hopped the frog, close at her heels. | F43 |
 | 16 | "Lift me up beside you!" | F44 |
-| 16 | She would not, until the king ordered her to. Up on the table he ate heartily from her golden plate, and she could hardly swallow a bite. | F44, F45, F46, F48 |
+| 16 | She hung back, until the king ordered it. Up on the table he ate heartily from her golden plate, and she could hardly swallow a bite. | F44, F45, F46, F48 |
 | 17 | "Now I am tired," said the frog. | F49 |
 | 17 | "Carry me up to your silken bed." | F49 |
 | 17 | The princess began to cry. That cold frog, in her clean little bed! | F50 |
@@ -183,7 +183,7 @@ in the book), nobody in powdered wigs, nobody modern.
 | 20 | She snatched him up and threw him with all her might against the wall. | F54 |
 | 20 | "Now you will have your rest, you horrid frog!" | F55 |
 | 21 | And there, at the foot of the wall, stood no frog, but a king's son in a green coat, with beautiful, friendly eyes. | F56; ours: that he is standing, and his green coat (it tells a child who he is) |
-| 22 | "A wicked witch put a spell on me," he told her by candlelight, "and no one but you could have freed me from the well." This time she did not forget her promise. He became her dear companion and, as her father wished, her husband. | F57, F58, F57a; ours: the candle, and "this time" |
+| 22 | "A wicked witch put a spell on me," he told her by candlelight, "and no one but you could have freed me from the well." And this time she did not forget her promise. As her father wished, he became her dear companion and her husband. | F57, F58, F57a; ours: the candle, and "this time" |
 | 23 | In the morning the sun woke them, and a carriage came driving up with eight white horses, white ostrich feathers on their heads. And up at the back, three iron bands around his chest, stood the prince's servant, Faithful Henry. | F60, F61, F62, F63 |
 | 24 | When his master was turned into a frog, Henry had three iron bands laid around his heart, to keep it from bursting with sorrow. | F63 |
 | 24 | Now he had come to take his master home. He helped them both in and climbed up behind again, full of joy. | F64, F65 |

@@ -125,69 +125,53 @@ modern Indian film costume either.
 
 | ¶ | sentence | from |
 |---|---|---|
-| 1 | 两千多年前，在印度的恒河边，佛陀给弟子们讲了一个故事。 | F1; ours: the time (the usual dating of the Buddha) and the place of the telling, which the sutra does not give |
-| 2 | 很久很久以前，河边住着一头鹿。 | F1, F3 |
-| 2 | 它的毛有九种颜色，它的角白得像雪。 | F2 |
-| 2 | 除了它的朋友乌鸦，谁也不知道它在这里。 | F4, F12; ours: the secret said at the start, taken from its asking the man not to tell |
-| 3 | 一天，急流里漂来一个人，一会儿冒出头，一会儿沉下去。 | F5 |
+| 1 | 两千多年前，在印度，佛陀给弟子们讲了一个故事。 | F1; ours: the date and the country, said for the listener |
+| 2 | 比那还要早，很久很久以前，恒河边住着一头鹿。它的毛有九种颜色，头上的角白得像雪。每天傍晚，它都到水边喝水。除了它的朋友乌鸦，谁也不知道它在这里。 | F1, F3; F2; F4, F12; ours: the secret said at the start, taken from its asking the man not to tell |
+| 3 | 一天，水里漂来一个人，一会儿冒出头，一会儿沉下去。 | F5 |
 | 3 | 他抱住一截木头，朝天喊："山神哪！树神哪！救救我！" | F5, F6 |
 | 4 | 山神没有来，树神也没有来。 | ours: a storyteller's line, so that the one who comes is a deer; it prepares the king's 说不定是天神 (F26) |
 | 4 | 九色鹿竖起耳朵，听见了。 | F7; ours: the ears |
-| 4 | 它跳进急流："别怕！骑到我背上，抓住我的角。" | F8, F9 |
-| 4 | 鹿驮着人游上岸，累得站不稳了。 | F9, F10; ours: unsteady legs, for 大疲極 |
-| 5 | 那个人绕着九色鹿，走了一圈，两圈，三圈，跪下来说："让我做仆人，天天给您割草吧！" | F11, F38 |
+| 4 | 它跳进水里："别怕！骑到我背上，抓住我头上的角。"九色鹿驮着他游到岸边，爬上岸，累得站也站不稳。 | F8, F9; F9, F10; ours: unsteady legs, for 大疲極 |
+| 5 | 那个人恭恭敬敬地绕着九色鹿走，一圈，两圈，三圈，然后跪下来说："让我做您的仆人，给您割草打水吧！" | F11, F38 |
 | 6 | 九色鹿说："不用。 | F12 |
 | 6 | 要报答我，就别说出我在这里。 | F12 |
 | 6 | 人们想要我的皮和角，会来杀我的。" | F12 |
-| 7 | "我一辈子也不说！"那个人说完，走了。 | F13, F14, F30 |
-| 8 | 一天夜里，王后梦见一头鹿站在月光下。 | F15; ours: the moonlight |
-| 8 | 它的毛有九种颜色，它的角白得像雪。 | F15 |
-| 9 | 天亮了，王后躺着装病，对国王说："我要梦里那头鹿，皮做衣裳，角做拂尘的柄。 | F15, F16 |
+| 7 | "我发誓，绝不说出去！"那个人说完，走了。 | F13, F14, F30 |
+| 8 | 过了些日子，王后夜里梦见一头鹿站在月光下。它的毛有九种颜色，头上的角白得像雪。 | F15; ours: the moonlight; F15 |
+| 9 | 天亮了，王后躺着装病，对国王说："我要梦里那头鹿，皮做衣裳，角做拂尘的把儿。 | F15, F16 |
 | 9 | 得不到，我就活不成了！" | F16 |
 | 10 | 国王说："我是一国之王，有什么得不到的？" | F17 |
-| 11 | 使者捧着金碗银碗，走遍全国喊："谁能找到九色鹿，国土分他一半！ | F18; ours: heralds who carry the two bowls about, so that they can be seen |
-| 11 | 再赏金碗装满银粒，银碗装满金粒！" | F18 |
+| 11 | 使者捧着一只金碗、一只银碗，走遍全国，高声喊："谁能捉到九色鹿，国土分他一半！金碗里盛满银米粒，银碗里盛满金米粒，也都赏给他！" | F18; ours: heralds who carry the two bowls about, so that they can be seen; F18 |
 | 12 | 人群里站着那个被救上岸的人。 | F19; ours: the crowd |
 | 12 | 他盯着两只碗，心想："说出来，我就发财了。 | F19; ours: his staring at the bowls |
 | 12 | 一头鹿，是死是活，有什么关系？" | F19 |
-| 13 | 他去见国王："我能找到它。" | F20; ours: he goes by himself (in the sutra he tells the recruiter, who brings him to the king) |
-| 13 | 话刚出口，他的脸上就长出了疮，一块，又一块。 | F20; ours: one, then another |
-| 14 | 第二天，国王坐上车，带着大象和弓箭手出发。 | F21, F25, F26, F39; ours: the next day, and the elephants (the sutra says only a great force) |
-| 14 | 那个人低着头，走在车边指方向。 | F28; ours: his bowed head and his showing the way |
-| 15 | 中午，九色鹿在树下睡得正熟。 | F22; ours: noon |
-| 15 | 乌鸦在树顶上看见了，急忙叫："朋友，快起来！国王来捉你了！" | F4, F22 |
-| 16 | 九色鹿没有醒。 | F22 |
-| 16 | "朋友，快起来！兵马到了！" | F23 |
+| 13 | 他去见国王："我能捉到它。"话刚出口，他脸上就长满了疮。 | F20; ours: he goes by himself (in the sutra he tells the recruiter, who brings him to the king); F20; ours: one, then another |
+| 14 | 第二天，国王坐上车，带着大象、战马和弓箭手出发。那个人走在车边，给他们带路。 | F21, F25, F26, F39; ours: the next day, and the elephants (the sutra says only a great force); F28; ours: his bowed head and his showing the way |
+| 15 | 中午，九色鹿累了，在树下睡得正熟。乌鸦在树顶上，看见了，急忙叫："朋友，快起来！国王来捉你了！" | F22; ours: noon; F4, F22 |
+| 16 | 九色鹿没有醒。乌鸦又叫："朋友，快起来！兵马到了！" | F22; F23 |
 | 17 | 还是没有醒。 | F23 |
 | 17 | 乌鸦飞下来，落在它头上，啄它的耳朵："朋友，快起来！你被围住了！" | F24 |
 | 18 | 九色鹿惊醒了。 | F25 |
 | 18 | 兵马围了一圈，又一圈，又一圈。 | F24 |
-| 18 | 它没有躲，朝国王的车走了过去。 | F25 |
+| 18 | 它四下一看，没有路可逃了，就朝国王的车走了过去。 | F25 |
 | 19 | 弓箭手拉开了弓。 | F26 |
 | 19 | 国王举起手："别射！这头鹿不寻常，说不定是天神！" | F26; ours: the raised hand |
-| 20 | 九色鹿跪下来："大王，我救过您国家的一个人。 | F27; ours: it kneels just before these words, not just after |
-| 20 | 是谁告诉您，我在这里？" | F27 |
+| 20 | 九色鹿说："大王，先别杀我！我救过您的一个百姓。"它跪下来问："是谁告诉您，我在这里？" | F27; ours: it kneels just before these words, not just after; F27 |
 | 20 | 国王一指："车边那个，脸上长疮的人。" | F28 |
 | 21 | 九色鹿抬头看着那个人，眼泪止不住地流下来。 | F29 |
 | 22 | "那天，他抱着木头喊救命，我拼了命，把他驮上岸。 | F5, F6, F30 |
-| 22 | 他答应过不说的。 | F30 |
+| 22 | 他发过誓不说的。 | F30 |
 | 22 | 人要是忘了恩情，还不如水里那截木头。" | F30 |
-| 23 | 国王满脸羞愧，对那个人说："它救了你，你怎么反倒要害它？" | F31 |
-| 23 | 一连说了三遍。 | F31 |
-| 23 | 那个人捂着脸，说不出话。 | ours: his shame, shown on the face that has the sores; the sutra gives him no answer |
-| 24 | 国王下令："从今往后，谁敢伤这头鹿，全家都要受重罚！" | F32; ours: "severely punished" for "put to death", and "harm" for "drive away" |
-| 24 | 他空着手，回王宫去了。 | F33; ours: the empty hands, answering 有什么得不到的 (F17) |
+| 23 | 国王满脸羞愧："我的百姓，怎么这样没有情义！"他问那个人："它救了你，你怎么反倒要杀它？"一连问了三遍。那个人一句话也答不出来。 | F31; ours: his shame, shown on the face that has the sores; the sutra gives him no answer |
+| 24 | 国王放走了九色鹿，下令："从今往后，谁敢追赶这头鹿，全家都要受重罚！"他空着手，回王宫去了。 | F32; ours: "severely punished" for "put to death", and "harm" for "drive away"; F33; ours: the empty hands, answering 有什么得不到的 (F17) |
 | 25 | 从此，人人都知道九色鹿在哪里，可是再也没有人来害它。 | F32, F34; ours: that everyone knows where it is, which follows from the proclamation |
-| 26 | 几千头鹿从四面八方赶来，围在它身边，一圈，又一圈，又一圈。 | F34; ours: the rings, for 依附 (come close and stay) |
-| 26 | 风调雨顺，家家的碗里，都盛满了新米饭。 | F35, F43; ours: the bowls of rice, answering the bowls of silver and gold |
+| 26 | 几千头鹿从四面八方赶来，围在它身边，一圈，又一圈，又一圈。它们从不踩人们的庄稼。风调雨顺，家家的碗里，都盛满了新米饭。 | F34; ours: the rings, for 依附 (come close and stay); F35, F43; ours: the bowls of rice, answering the bowls of silver and gold |
 | 27 | 每天傍晚，九色鹿还是走到水边，竖起耳朵，听一听有没有人呼喊。 | F3, F36; ours: the evening and the listening, a picture of 不捨於慈 |
 | 27 | 乌鸦站在它的角上。 | F4; ours: where it sits |
-| 28 | 佛陀讲完了，对身边的阿难说："那只乌鸦，是从前的你。 | F37; ours: Ananda beside him and spoken to (the sutra tells all the disciples) |
+| 28 | 佛陀讲完了，对弟子阿难说："那只乌鸦，是从前的你。 | F37; ours: Ananda beside him and spoken to (the sutra tells all the disciples) |
 | 28 | 那头九色鹿，是从前的我。 | F37 |
-| 29 | "那时候，我虽然是一头鹿，却从来没丢下过慈悲的心。 | F36 |
-| 29 | 不管是人是鹿，我都想带他们到岸上去。" | F36 |
-| 30 | 恒河静静地流着。 | ours: the closing picture, back at the river of the first line |
-| 30 | 水边，一头小鹿低头喝水，一点儿也不怕。 | F34; ours: the little deer, answering 别怕 (F8) |
+| 29 | "那时候，我虽然是一头鹿，慈悲的心，却一天也没有丢掉过。不管是人是兽，我都要把他们带到岸上去。" | F36 |
+| 30 | 今天，恒河还在静静地流着。水边，一头小鹿低头喝水，一点儿也不怕。 | ours: the closing picture, back at the river of the first line; F34; ours: the little deer, answering 别怕 (F8) |
 
 ## Ours
 

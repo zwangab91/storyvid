@@ -195,15 +195,15 @@ cannon and bayonets, lemon trees and palms: F19, F29, F105). House look: `europe
 | 5 | Then she hid behind the rocks, with sea-foam on her hair. | F30 |
 | 5 | A young girl found him. | F31 |
 | 5 | He woke, and smiled at all who came. | F31, F32 |
-| 5 | But he did not smile out at her. | F32 |
+| 5 | But not at her. | F32 |
 | 5 | He did not know that she had saved him. | F32 |
 | 6 | "Do people live for ever?" she asked her grandmother. | F35 |
 | 6 | "No. But they have a soul that does. | F36, F38 |
 | 6 | It rises through the clear air to the shining stars. | F38 |
 | 6 | We live three hundred years, and then we are only foam on the sea." | F37 |
 | 7 | "I would give them all," she said, "to be human for one day, and have a soul." | F39 |
-| 7 | "Only a man who loved you more than his father and mother, and married you, could give you a soul," said her grandmother, "and still keep his own. | F40 |
-| 7 | But that can never be." | F41 |
+| 7 | "Only a man who loved you more than his father and mother, and married you, could give you a soul," said her grandmother. | F40 |
+| 7 | "But that can never be." | F41 |
 | 8 | "I will dare everything," she said, "for him, and for a soul." | F43 |
 | 8 | And through a forest of grasping branches she swam to the sea witch. | F43, F44, F45 |
 | 9 | "I know what you want, and it is foolish," said the witch. | F47 |
@@ -282,7 +282,7 @@ about the flowers, which the book reports and the film lets her say.
 
 ## Left out
 
-The book is about ten times the film's length. In its order, with nothing moved and no cause changed:
+The book is more than eight times the film's length (about 8,000 Danish words to 940). In its order, with nothing moved and no cause changed:
 
 - **The sea and the castle**: the church towers piled up to the surface, the living plants, the castle's coral, amber
   and pearl roof (drawn, not told); the grandmother's pride and her oysters; the sisters' own gardens.
@@ -296,7 +296,8 @@ The book is about ten times the film's length. In its order, with nothing moved 
   the planks that could have crushed her.
 - **The long year after**: her silence, her going back to the bay, telling a sister, the friend who knows the prince,
   the sisters showing her his palace, her nights below his balcony, the fishermen's praise of him.
-- **In the talk about souls**: the green reed that cannot grow again, "we are much happier than they are", the priest
+- **In the talk about souls**: that the soul passes over from the husband while he still keeps his own (F40); the green
+  reed that cannot grow again, "we are much happier than they are", the priest
   (told as "married you"), the tail that people find ugly and the "two clumsy props" they call legs.
 - **The court ball** and her singing there (her voice is told in the first paragraph instead).
 - **The way to the witch**: the whirlpools, the hot mud, the drowned men's bones and the strangled little mermaid in
@@ -326,8 +327,8 @@ The book is about ten times the film's length. In its order, with nothing moved 
 
 ## Not what people remember
 
-- **She does not end as foam, and she does not marry the prince.** Both famous endings are wrong. She becomes foam
-  (F85), and then: "Den lille Havfrue følte ikke til Døden" (F86). She rises to the daughters of the air.
+- **She does not end as foam, and she does not marry the prince.** Both endings that people tell stop short of
+  Andersen's or change it. She becomes foam (F85), and then: "Den lille Havfrue følte ikke til Døden" (F86). She rises to the daughters of the air.
 - **She wants a soul as much as the prince.** "Alt vil jeg vove for at vinde ham og en udødelig Sjæl!" (F43). In the
   films she wants the prince and the world on land.
 - **No three days and no kiss.** The witch sets no time and asks for a marriage; the danger is his wedding to someone
@@ -345,9 +346,11 @@ The book is about ten times the film's length. In its order, with nothing moved 
 
 ## For the owner
 
-- Nothing has to be decided before the storyboard. Two choices to strike out if you disagree: the **naughty child** of
+- Nothing has to be decided before the storyboard. Two choices to change if you disagree: the **naughty child** of
   Andersen's last sentence is left out (it is the part that scolds), and **God** is not named (Andersen has "God's sun"
   and "God's kingdom"; the film keeps the soul, the clear air and the stars).
+- The text runs about 438 s, a little over the 430 s allowed. To get under it, cut the rockets (¶3, last sentence,
+  9 words) and "with sea-foam on her hair" (¶5, 5 words).
 - If the film may be longer, put back first her last dance on the wedding ship, then the prince's story of the girl
   who saved him.
 
