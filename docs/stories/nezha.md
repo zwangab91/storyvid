@@ -11,7 +11,8 @@ All from Chinese Wikisource (zh.wikisource.org), read on 2026-12-29.
 1. **《封神演义》 (陈仲琳, Ming, 16th century), 第十二回, 第十三回, 第十四回** (Wikisource 封神演義/卷012 to 卷014). Read whole,
    twice. The authority for everything up to the golden pagoda.
 2. **The same novel, later chapters**: 第十五回, 三十四回, 三十六回, 六十四回, 六十五回, 七十六回, 九十八回, 一百回. The passages on 哪吒 and
-   李靖 read, not the whole chapters. 第七十六回 gives the last scene, 第三十四回 his clothes after the lotus. To find out how father and son
+   李靖 read, not the whole chapters (the fact-checker read 第六十五回 and 第七十六回 whole). 第七十六回 gives the last scene,
+   第三十四回 his clothes after the lotus. To find out how father and son
    get on after the pagoda, chapters 15 to 100 were downloaded and searched for every place where the two names, or the
    word 父親, come close together. They were searched, not read through.
 3. **《西游记》 (1592), 第四回 and 第八十三回**: only to see where the same boy would clash with the Monkey King series.
@@ -19,7 +20,9 @@ All from Chinese Wikisource (zh.wikisource.org), read on 2026-12-29.
 
 The source folder holds them as `fengshen_12-14.txt`, `fengshen_15_98.txt`, `fengshen_later_34_36_64_65_76_100.txt` and
 `xiyouji_4_83.txt`.
-No film, series or modern retelling was consulted.
+Four more chapters are named below for a look or a size (第三十一回, 四十五回, 五十二回, and 三十八回 for the 鞭). The fact-checker
+read those passages on Wikisource; they are not in the source folder, so `facts.py` does not check them.
+No film, series or modern retelling was consulted for the text.
 
 ## Facts
 
@@ -42,11 +45,11 @@ No film, series or modern retelling was consulted.
 | F15 | He does not know that the river opens on the Eastern Sea | 不知這河是九灣河，是東海口上 | 第十二回 |
 | F16 | The water turns red; the sash shakes the rivers, and the Crystal Palace rattles | 把水俱映紅了。擺一擺，江河晃動，搖一搖，乾坤動撼。那哪吒洗澡，不覺那水晶宮已愰的亂響 | 第十二回 |
 | F17 | The yaksha: a face blue as indigo, hair red as cinnabar, a huge mouth with fangs, a great axe | 面如藍靛，發似硃砂，巨口獠牙，手持大斧 | 第十二回 |
-| F18 | He shouts at the boy, and the boy is rude back | 夜叉分水，大叫曰：「那孩子將甚麼作怪東西，把河水映紅，宮殿搖動？」…你那畜生，是個甚麼東西，也說話？ | 第十二回 |
+| F18 | He shouts to know what is shaking the palace; the boy calls him a beast, and that makes him furious | 夜叉分水，大叫曰：「那孩子將甚麼作怪東西，把河水映紅，宮殿搖動？」…你那畜生，是個甚麼東西，也說話？」夜叉大怒 | 第十二回 |
 | F19 | The yaksha strikes first; the ring, thrown up, falls on his head and kills him | 望哪吒頂上一斧劈來…把右手套的乾坤圈望空中一舉…正落在夜叉頭上…即死於岸上 | 第十二回 |
 | F20 | 哪吒 laughs that his ring is dirty | 哪吒笑曰：「把我的乾坤圈都污了。」 | 第十二回 |
 | F21 | The Dragon King's third son rides out through the waves on a water beast with a halberd | 只見龍王三太子敖丙出來…上了逼水獸，提畫杆戟，逕出水晶宮來。分開水勢，浪如山倒 | 第十二回 |
-| F22 | He asks who killed the yaksha; the boy says that it doesn't matter | 他來罵我，我打死了他，也無妨 | 第十二回 |
+| F22 | The boy says that he did it, and that it doesn't matter | 哪吒曰：「是我。」…他來罵我，我打死了他，也無妨 | 第十二回 |
 | F23 | The prince strikes first; the sash pulls him down, the ring strikes, and he lies there as a dragon | 又一戟刺來。哪吒急了，把七尺混天綾望空一展…將三太子裹下逼水獸來…把三太子的元身打出，是一條龍，在地上挺直。哪吒曰：「打出這小龍的本像來了 | 第十二回 |
 | F24 | He takes the dragon's sinew to make a cord for his father's armour | 把他的筋抽去，做一條龍筋絛與俺父親束甲 | 第十二回 |
 | F25 | The Dragon King is 李靖's old friend | 吾與你也有一拜之交…有故人敖光拜訪 | 第十二回 |
@@ -56,7 +59,7 @@ No film, series or modern retelling was consulted.
 | F29 | He goes to the back garden and finds the boy in the 海棠轩 | 李靖逕進後園來叫…李靖逕走到海棠軒來 | 第十二回 |
 | F30 | 哪吒 is making the cord there: dragon sinew is the most precious | 孩兒想龍筋最貴氣，因此上抽了他的筋來，在此打一條龍筋絛，與父親束甲 | 第十二回 |
 | F31 | 李靖's mouth falls open and he can't speak | 只嚇得張口如痴，結舌不語 | 第十二回 |
-| F32 | 哪吒 begs the Dragon King's pardon and hands the sinew back untouched | 伯父，小侄不知，一時失錯，望伯父恕罪。元筋交付明白，分毫未動 | 第十二回 |
+| F32 | 哪吒 says that he didn't know, a moment's mistake, begs pardon and hands the sinew back untouched | 伯父，小侄不知，一時失錯，望伯父恕罪。元筋交付明白，分毫未動 | 第十二回 |
 | F33 | The sight of it wounds the Dragon King; he will go to the Jade Emperor tomorrow | 敖光見物傷情…我明日奏上玉帝 | 第十二回 |
 | F34 | His father and mother weep | 李靖頓足放聲大哭…夫人亦淚如雨下 | 第十二回 |
 | F35 | He kneels: one who does a thing answers for it | 哪吒見父母哭泣，立身不安，雙膝跪下…常言道：『一人做事一人當。』豈敢連累父母 | 第十二回 |
@@ -70,7 +73,7 @@ No film, series or modern retelling was consulted.
 | F43 | The four dragon kings are at the commander's house | 只見帥府前人聲擾攘…四海龍王敖光、敖順、敖明、敖吉正看間 | 第十三回 |
 | F44 | He says that he did it, he will pay for it, and his parents are not to be dragged in | 『一人行事一人當』，我打死敖丙、李艮，我當償命，豈有子連累父母之理 | 第十三回 |
 | F45 | He gives his body back to his parents, and dies | 還於父母，不累雙親…一命歸泉 | 第十三回 |
-| F46 | The dragon kings let his parents go | 四海龍王便放了李靖夫婦 | 第十三回 |
+| F46 | The dragon kings let his parents go, and only then does he die | 四海龍王便放了李靖夫婦。哪吒便右手提劍 | 第十三回 |
 | F47 | His mother buries him | 殷夫人見哪吒屍骸，用棺木盛了埋葬 | 第十三回 |
 | F48 | His spirit drifts on the wind to his master | 哪吒飄飄蕩蕩，隨風而至，逕到乾元山來 | 第十三回 |
 | F49 | His master: ask your mother in a dream for a temple on 翠屏山; three years of incense, and you can stand in the world again | 托一夢與你母親，離關四十里，有一翠屏山，山上有一空地，令你母親造一座哪吒行宮，你受香煙三載，又可立於人間 | 第十四回 |
@@ -87,7 +90,7 @@ No film, series or modern retelling was consulted.
 | F60 | He goes to his master, who says that 李靖 is in the wrong | 不若還往乾元山走一遭…這就是李靖的不是 | 第十四回 |
 | F61 | Two lotus flowers and three lotus leaves; the petals laid out, the stems folded into bones, a golden pill in the middle | 把五蓮池中蓮花摘二枝，荷葉摘三個來…將花勒下瓣兒，鋪成三才，又將荷葉梗兒折成三百骨節…將一粒金丹放於居中 | 第十四回 |
 | F62 | The master shouts at him to become a man | 喝聲：「哪吒不成人形，更待何時 | 第十四回 |
-| F63 | Someone leaps up: face like powder, lips like cinnabar, bright eyes, one 丈 six 尺 tall | 跳起一個人來，面如傅粉，唇似塗硃，眼運精光，身長一丈六尺，此乃哪吒蓮花化身 | 第十四回 |
+| F63 | Someone leaps up: face like powder, lips like cinnabar, bright eyes, one 丈 six 尺 tall; he bows to the ground before his master | 跳起一個人來，面如傅粉，唇似塗硃，眼運精光，身長一丈六尺，此乃哪吒蓮花化身，見師父拜倒在地 | 第十四回 |
 | F64 | The master gives him the fire-tipped spear, the wind-and-fire wheels, and a leopard-skin bag with the ring, the sash and a gold brick | 真人傳哪吒火尖鎗…賜你腳踏風火二輪…付豹皮囊，囊中放乾坤圈、混天綾、金磚一塊 | 第十四回 |
 | F65 | He shouts for 李靖 by name | 大呼曰：「李靖早來見我！…口稱老爺姓諱 | 第十四回 |
 | F66 | 李靖 rides out with his halberd on a dappled horse, and sees him greatly changed | 忙提畫戟，上了青驄，出得府來…比前大不相同 | 第十四回 |
@@ -99,7 +102,7 @@ No film, series or modern retelling was consulted.
 | F72 | Not a bit of him is burned | 渾身上下，莫莫有燒壞些兒 | 第十四回 |
 | F73 | Told to say the word, he refuses; threatened with the pagoda again, he cries it out | 還要你口稱『父親』。」哪吒不肯答應…再取金塔燒你…連忙高叫：「父親，孩兒知罪了 | 第十四回 |
 | F74 | His mouth says it, his heart does not | 口內雖叫，心上實是不服 | 第十四回 |
-| F75 | The Taoist gives 李靖 the pagoda, and tells father and son to be at peace | 我秘受你這一座金塔…你父子從此和睦 | 第十四回 |
+| F75 | The Taoist gives 李靖 the pagoda, tells father and son to be at peace, and never to speak of the past again | 我秘受你這一座金塔…你父子從此和睦…再不必言其前事 | 第十四回 |
 | F76 | 李靖 is the Pagoda-Bearing Heavenly King of later days | 後來父子四人，肉身成聖，托塔天王乃李靖也 | 第十四回 |
 | F77 | 哪吒 goes back to his master's mountain | 哪吒見是如此，只得回乾元山去了 | 第十四回 |
 | F78 | Later, father and son serve in one army | 哪吒、楊戩在左；韋護、雷震子在右；黃天化在後；金木二吒、李靖父子三人掠陣 | 第六十五回 |
@@ -118,32 +121,46 @@ No film, series or modern retelling was consulted.
 | F91 | He is eighty when King Wen calls him, before the war: so the last scene is at least eight years later | 執意八十歲方被文王聘請歸國 | 第九十八回 |
 | F92 | The Dragon King sends the yaksha to see what is shaking the palace | 傳與巡海夜叉李艮，看海口是何物作怪 | 第十二回 |
 | F93 | The prince asks who killed the yaksha | 是甚人打死我巡海夜叉李艮 | 第十二回 |
-| F94 | He tears some forty or fifty scales off the Dragon King | 抓下四、五十片鱗甲 | 第十二回 |
-| F95 | He tells his mother that his spirit has nowhere to rest | 魂魄無棲 | 第十四回 |
+| F95 | He tells his mother that his spirit has nowhere to rest, and hopes to be reborn in heaven | 如今我魂魄無棲…使我受些香煙，好去托生天界 | 第十四回 |
 | F96 | He shouts that this time 李靖 will not be spared | 李靖休想今番饒你 | 第十四回 |
 | F97 | In the fire he cries out for his life | 把哪吒燒的大叫：「饒命 | 第十四回 |
 | F98 | The pagoda is given to burn him with, if he does not submit | 你便將此塔祭起燒他 | 第十四回 |
+| F99 | At his master's he practises with the spear | 金霞童兒至桃園，見哪吒使鎗 | 第三十四回 |
+| F100 | 李靖 has the golden pagoda with him in that army | 李靖難使金塔 | 第七十六回 |
+| F101 | 李靖 is astonished; what he asks about is the magic | 李靖大驚，問曰：「你如何得此大術 | 第七十六回 |
+| F102 | His mother loves him; when he comes in her dream she weeps aloud | 殷夫人終是愛子之心…夫人醒來，卻是一夢。夫人大哭 | 第十三回 and 第十四回 |
+| F103 | But on the first evening she calls him the root of the family's ruin | 誰知你是滅門絕戶之禍根也 | 第十二回 |
+| F104 | He mocks the prince and says that he will skin his father | 連你那老泥鰍都拿出來，把皮也剝了他的 | 第十二回 |
+| F105 | An arrow he shoots in play kills 石矶's pupil | 被這一箭正中咽喉，翻身倒地而死 | 第十三回 |
+| F106 | He hunts his father to kill him | 不殺你決不空回…也取你首級來 | 第十四回 |
+| F107 | He bathes naked | 哪吒正赤身站立 | 第十二回 |
+| F108 | He can show or hide the three heads and eight arms as he likes | 這法隱隱現現，但憑你自己心意 | 第七十六回 |
+| F109 | His spirit threatens to give his mother no peace | 我便吵你個六宅不安 | 第十四回 |
+| F110 | The Dragon King comes with an angry face | 李靖見敖光一臉怒色 | 第十二回 |
+| F111 | He is coming back to the army from his master's, healed of a wound | 你如今養的傷痕全愈，你可先下山 | 第七十六回 |
 
 ## Characters
 
-尺: by the short rulers of the story's own time (Shang, roughly 17 to 20 cm; from general knowledge, not checked
-here) six 尺 is a child of seven, about 1.1 m, and one 丈 six 尺 is about 3 m. Sizes below follow that.
+尺: how long it is meant to be is **not confirmed**. The novel gives its own scale: a dwarf is about four 尺 (土行孙,
+第五十二回), a tall young warrior nine (第三十一回). So 哪吒 at seven, six 尺, is about two thirds of a tall man, and after
+the lotus, sixteen, nearly twice one. If 李靖, a big man, is taken as nine 尺 and 1.8 m, that makes about 1.2 m and about
+3 m; the sizes below follow it.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | 哪吒, newborn (¶2–3) | newborn, but he runs at once (F8) | 面如傅粉 (F5): a very fair round face; silent: a tuft of black hair on the crown, bright eyes, bare feet | only 混天绫 wound round his belly like a cloth, and the gold bracelet 乾坤圈 on his **right** wrist (F6) | third son of 李靖 and 殷夫人 |
-| 哪吒 at seven (¶4–18) | 七歲 (F12) | about 1.1 m (F12), an ordinary seven-year-old, well below his father's chest; the same fair round face (F5). silent: black hair hanging loose to the jaw with a fringe, one small tuft on the crown tied with a hemp cord (垂髫, the hair of a small child) | 解開衣帶 (he unties his sash) is all the book says. silent: a child's cross-collared short jacket of undyed hemp, moss-green trousers tied at the shin, straw sandals. In the river he keeps the trousers on. The bracelet on his right wrist; the red sash round his waist, in his hand when he washes | the same. He looks **up** at his father |
+| 哪吒 at seven (¶4–18) | 七歲 (F12) | 六尺 (F12), about 1.2 m; the same fair round face (F5). silent: an ordinary build, his head at about his father's chest; black hair hanging loose to the jaw with a fringe, one small tuft on the crown tied with a hemp cord (垂髫, the hair of a small child) | silent: a child's cross-collared short jacket of undyed hemp, moss-green trousers tied at the shin, straw sandals. **In the river the book is not silent**: 脫了衣裳, 赤身站立 (F14, F107), he is naked. We keep his trousers on, a departure for a children's film. The bracelet on his right wrist; the red sash round his waist, in his hand when he washes | the same. He looks **up** at his father |
 | 哪吒's spirit (¶20, 23) | seven | the boy of seven, silent: pale as moonlight paper, in whole and plain view, feet just off the ground, nothing wounded | the hemp clothes, no ring, no sash | seen by his mother in a dream |
 | 哪吒 of the lotus (¶25–32) | silent: he looks a youth of about fifteen; the book calls him 道童, a Taoist boy (F83) | 面如傅粉，唇似塗硃，眼運精光 (F63): the same fair face, red lips, shining eyes; 身長一丈六尺 (F63): about 3 m, taller than his father on horseback once he stands on the wheels | 頂上揪巾光燦爛，水合袍束虎龍紋 (F82): a gleaming cloth tied over a single topknot, a loose cross-collared Taoist robe, a belt with a tiger-and-dragon pattern. silent on colour: pale lotus-leaf green with a white collar, gold cloth. The spear in one hand, a wheel under each foot, the leopard-skin bag at his hip with the ring and the sash in it (F64) | he looks **down** at his father |
-| 哪吒 with three heads (¶33–37) | the youth, years later | 三首八臂, 面如藍靛，發似朱砂 (F80): three heads, eight arms, indigo face, cinnabar hair, the colours of the yaksha he killed at seven (F17) | silent: the same robe and cloth as before, so that he can be recognised. In the book his hands hold ring, sash, two spears and more: draw two spears, ring and sash, the other four hands open | as he calls out, the middle face is the boy's own, eager, not fierce |
-| 李靖 | 居官二十五載 (F84); silent: about 48, and grey in the beard in ¶33–37 | 大漢 (F85), a big man, about 1.8 m. silent: square face, black beard to the chest | at home: silent: dark blue cross-collared robe with the 玉帶 (F86); armed: plain bronze-and-leather scale armour, a sword (F5), a halberd and the 六陈鞭 (F57, F66). At the end 戴扇雲盔，穿道服 (F85): a cloud-shaped helmet and a Taoist robe | husband, father, commander; the Dragon King's old friend (F25) |
-| 殷夫人 | silent: about 42 | silent: gentle oval face, black hair in a low bun with a bone pin | silent: warm russet cross-collared robe with a long skirt and a wide sash; undyed white hemp when she mourns | 哪吒's mother; she has two grown sons away from home |
+| 哪吒 with three heads (¶33–37) | the youth, years later; he takes this shape by choice (F108) | 三首八臂, 面如藍靛，發似朱砂 (F80): three heads, eight arms, indigo face, cinnabar hair, the colours of the yaksha he killed at seven (F17) | silent: the same robe and cloth as before, so that he can be recognised. In the book his hands hold ring, sash, two spears and more: draw two spears, ring and sash, the other four hands open | 李靖 finds him 甚是凶惡, very fierce. silent: as he calls out, the middle face is the boy's own, eager |
+| 李靖 | 居官二十五載 (F84); silent: about 48, and grey in the beard in ¶33–37 | 大漢 (F85), a big man, about 1.8 m. silent: square face, black beard to the chest | at home: silent: dark blue cross-collared robe with the 玉帶 (F86); armed: plain bronze-and-leather scale armour, a sword (F5), a halberd and the 六陈鞭 (F57, F66). At the end 戴扇雲盔，穿道服 (F85): a cloud-shaped helmet and a Taoist robe, the golden pagoda on his palm (¶34), which he lowers (¶37, ours) | husband, father, commander; the Dragon King's old friend (F25) |
+| 殷夫人 | silent: about 42 | silent: gentle oval face, black hair in a low bun with a bone pin | silent: warm russet cross-collared robe with a long skirt and a wide sash; undyed white hemp when she mourns (¶19–21) | 哪吒's mother; she loves him (F102). In ¶17 she has just been let go, and reaches for him in tears. She has two grown sons away from home |
 | 太乙真人 | silent: ageless, looks fifty | silent: lean and upright, long black beard, a wooden pin in a high topknot | 大袖寬袍，絲絛麻履 (F87): wide-sleeved loose robe, silent on colour: grey-blue; a silk cord, hemp shoes | 哪吒's master |
-| 夜叉 | silent: grown | 面如藍靛，發似硃砂，巨口獠牙 (F17) | silent: a wrap of dark green river weed and hide, bare arms; 大斧, one great axe | the Dragon King's patrol of the seas |
+| 夜叉 | silent: grown | 面如藍靛，發似硃砂，巨口獠牙 (F17) | silent: a wrap of dark green river weed and hide, bare arms; 大斧, one great axe | the Dragon King's patrol of the seas, sent to see what is wrong (F92) |
 | 三太子 | silent: a young man | as a man: 持戟驍雄 in the book, fierce. As a dragon: 小龍 (F23). silent: slender jade-green dragon, eyes closed, no wound | 全裝服色 in the book, full dress. silent: jade-green scale armour | the Dragon King's third son |
 | 东海龙王 | silent: old | at the house a 秀士, a scholar in human form (F26). silent: a long grey beard, wet hems. At heaven's gate and with his brothers: silent: a dragon's head with two horns and long whiskers on an old man's body, as in the Monkey King series | the house: plain sea-green scholar's robe and cloth cap. The gate: 朝服叮噹 (F88), court robe with ringing jade | an old friend of 李靖; father of the 三太子 |
 | the other three dragon kings | silent: old | silent: dragon-headed like him, one red, one white, one black, so that the four are never copies | court robes in their own colours | the kings of the other seas (F43) |
-| the old Taoist, 燃灯道人 | silent: very old | leaning on a pine by a rock (F68). silent: bald crown, white hair at the sides, long white eyebrows, small and calm | silent: undyed robe with very wide sleeves, hemp shoes. Not to be mistaken for 太乙真人 | he makes 哪吒 say the word, and gives 李靖 the pagoda |
+| the Taoist, 燃灯道人 | silent in 第十四回, and the film gives no age. silent: old | leaning on a pine by a rock (F68); elsewhere the book calls his looks strange, 相貌稀奇，形容古怪 (第四十五回). silent: bald crown, white hair at the sides, long white eyebrows, small and calm | silent: undyed robe with very wide sleeves, hemp shoes. Not to be mistaken for 太乙真人 | he makes 哪吒 say the word, and gives 李靖 the pagoda |
 | the people at the temple | old and young (F54) | every one different | village hemp in earth colours | – |
 | the soldiers | silent: grown men | four, all different | plain leather and bronze scale armour, spears held upright | 李靖's side |
 
@@ -162,19 +179,19 @@ Also no Ming or Qing court hats, no anime or game armour.
 | the river | 九湾河 (F15): green water, willows on both banks, boulders at the edge. When the sash is in it, all the water is red (F16): clear red light, never blood |
 | 水晶宫 | silent: a palace of pale blue crystal on the sea floor, swaying |
 | 肉球 | 圓轉如輪 (F4): a smooth rosy ball about as big as a melon, glowing; it opens in two clean halves like a bud, with nothing inside but light and the child |
-| 乾坤圈 | 金鐲 (F6): a plain gold **bracelet** on his right wrist, as big as his fist |
-| 混天绫 | 紅綾, 七尺 (F6, F14): one plain red silk band, about 1.3 m |
+| 乾坤圈 | 金鐲 (F6): a plain gold **bracelet** on his right wrist. silent: as big as his fist |
+| 混天绫 | 紅綾, 七尺 (F6, F14): one plain red silk band, a little longer than he is tall |
 | 龙筋 | silent: a long, pale, shining cord, clean, never bloody |
 | 逼水兽 | the 三太子's mount (F21). silent: a scaled dark-blue beast with a horse's body and a lion's mane |
-| heaven's gate | 南天门 shut at dawn (F37). The book's gate has green glazed tiles, four pillars with red-bearded dragons, two jade bridges |
-| 翠屏山 temple | 八字粉牆，硃戶銅環，碧瓦雕簷，檜柏 (F53): white wall, red doors with bronze rings, green tiles, a few cypresses. No writing on the board over the door |
+| heaven's gate (¶14; the text no longer names it) | 南天门 shut at dawn (F37). The book's gate has green glazed tiles, four pillars with red-bearded dragons, two jade bridges |
+| 翠屏山 temple | 八字粉牆，硃戶銅環，碧瓦雕簷，檜柏 (F53): white wall, red doors with bronze rings, green tiles, a few cypresses. The book's board says 哪吒行宮; we leave the board blank, for the picture's sake |
 | the statue | 形相如生 (F56): the seven-year-old, life-size, painted clay with gold. It must be clearly a statue |
-| 六陈鞭 | a 鞭 of this kind is a hard metal rod with joints. **Not a leather whip** |
+| 六陈鞭 | the book gives only its name. A 鞭 of this kind is a stiff rod with joints (the book's 打神鞭 has twenty-one, 第三十八回). That it is metal is not confirmed; the caption says "battle rod". **Not a leather whip** |
 | lotus | two flowers, three leaves (F61); petals laid out flat, stems folded like bones, one gold pill |
 | 火尖枪 | a long spear with a flame-shaped tip (F64) |
 | 风火轮 | two small wheels, one under each foot, wind and fire round the rims (F64) |
-| 金塔 | 玲瓏塔, 金塔 (F70, F75): a small openwork golden pagoda that grows to cover him and is small again in 李靖's palm |
-| the city gate | the captured pass 汜水关 in the book, by day |
+| 金塔 | 玲瓏塔, 金塔 (F70, F75): a small openwork golden pagoda that grows to cover him and is small again in 李靖's palm. In ¶34 it is on his palm; in ¶37 his hand sinks slowly |
+| the city gate | the captured pass 汜水关 in the book. silent: by day |
 
 ## Lines
 
@@ -205,8 +222,8 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 8 | 三太子举戟就刺。 | F23 |
 | 8 | 哪吒红绫一展，卷住了他，金圈又落了下来。 | F23 |
 | 8 | 地上躺着的，是一条小龙，再也不动了。 | F23 |
-| 9 | 傍晚，东海龙王气冲冲地来了。 | F25, F26, F27; ours: at dusk (the book: the same day) |
-| 9 | 他是李靖的老朋友："你的儿子打死了我的三太子，还抽走了他的龙筋！" | F25, F27 |
+| 9 | 傍晚，东海龙王气冲冲地来了。 | F25, F26, F110; ours: at dusk (the book: the same day) |
+| 9 | 他是李靖的老朋友："你的儿子打死了我的三太子，还抽走了他的龙筋！" | F24, F25, F27 |
 | 10 | 李靖跑到后园。 | F29 |
 | 10 | 哪吒正低着头，搓一条亮闪闪的带子。 | F30; ours: his bent head, the shine |
 | 10 | 他仰起脸说："父亲，龙筋最贵重，给您束铠甲。" | F30; ours: he looks up |
@@ -214,16 +231,16 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 12 | 哪吒捧着龙筋去见龙王："伯父，我不知道，一时错了。 | F32 |
 | 12 | 龙筋没有动，还给您。" | F32 |
 | 13 | 龙筋送回来了，三太子回不来了。 | F33; ours: the storyteller's sum of what can and can't be given back |
-| 14 | 第二天，龙王上天告状，又被哪吒从背后打倒了。 | F33, F37, F94 |
+| 14 | 第二天，龙王上天告状，又被哪吒从背后打倒了。 | F33, F37 |
 | 15 | 四海龙王一起来了，捉住了李靖和夫人。 | F39, F40, F43 |
 | 15 | 哪吒放声大哭。 | F41 |
 | 16 | 他赶到龙王面前，大声说："一人做事一人当！ | F35, F44 |
 | 16 | 放了我的爹娘。 | F44 |
 | 16 | 我的身子是他们给的，今天，我还给他们。" | F45; ours: a child's words for 還於父母 |
 | 17 | 龙王们放了李靖和夫人。 | F46 |
-| 17 | 母亲哭着喊："娘不要你还！" | F34; ours: her words (the book tells of her tears earlier) |
-| 17 | 可是来不及了。 | F45 |
-| 17 | 哪吒闭上眼睛，死了。 | F45; ours: the gentle wording |
+| 17 | 母亲哭着喊："娘不要你还！" | F34, F102; ours: her cry (the book is silent about her at this moment) |
+| 17 | 可是来不及了。 | F45, F46; ours: it answers her cry |
+| 17 | 哪吒闭上眼睛，死了。 | F45; ours: he closes his eyes (the book tells the manner of it) |
 | 18 | 他才七岁。 | F12; ours: the storyteller's pause |
 | 19 | 母亲把哪吒安葬了。 | F47 |
 | 20 | 夜里，她一闭上眼，哪吒就站在面前："我没有地方安身。 | F50, F95 |
@@ -253,69 +270,122 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 31 | 火灭了，他一点儿也没烧坏。 | F72 |
 | 31 | 可是嘴里叫了，心里还是不服。 | F74 |
 | 32 | 道人把金塔给了李靖："他再不服，就拿塔罩他。" | F75, F98 |
-| 32 | 哪吒踏上风火轮，回师父那里学本领去了。 | F77, F79; ours: 学本领 (the book: he goes back to the mountain) |
-| 33 | 很多年后，父子俩到了同一支军队里，并肩打仗，却谁也不提从前。 | F78, F89, F90, F91; ours: 很多年 (at least eight), and that neither speaks of the past |
+| 32 | 哪吒踏上风火轮，回师父那里学本领去了。 | F77, F99; ours: that he goes back to learn (the book has him practising there later) |
+| 33 | 很多年后，父子俩到了同一支军队里，并肩打仗，却谁也不提从前。 | F75, F78, F89, F90, F91; ours: 很多年 (at least eight), and that neither speaks of the past (the Taoist tells them not to; the book never says whether they do) |
 | 33 | 一天，城门外来了一个三头八臂的人，蓝脸红发，脚踏两团火。 | F80 |
 | 33 | 士兵们不认得他，慌忙跑去报信。 | F80 |
-| 34 | 李靖托着金塔走出去，仰起脸问："来的是什么人？" | F81, F75; ours: the pagoda in his hand, and that he looks up |
+| 34 | 李靖托着金塔走出去，仰起脸问："来的是什么人？" | F81, F100; ours: the pagoda in his hand, and that he looks up |
 | 35 | 那人一见是他，连忙叫道："父亲！ | F81 |
 | 35 | 是我，哪吒！" | F81 |
 | 36 | 这一回，没有人问他认不认父亲。 | F81, F71; ours: the storyteller points it out |
-| 37 | 李靖大吃一惊，手里的金塔，慢慢放了下来。 | F81; ours: that he lowers the pagoda |
+| 37 | 李靖大吃一惊，手里的金塔，慢慢放了下来。 | F101; ours: that he lowers the pagoda (in the book he is astonished at the magic, and nothing is said of the pagoda) |
 | 37 | 不是妖，也不是怪，明明是个好孩子。 | F3, F8; ours: the answer to ¶1, in the words of ¶3 |
 
 ## Ours
 
-- **He puts the ring and the sash down himself** (¶16). In the book he is empty-handed because his master is keeping both
-  after the 石矶 fight, which is cut. Same result, another reason. In the book the bag he gets after the lotus holds them
-  again (F64).
-- **龙筋还回来了，三太子回不来了** (¶13): the storyteller's sum, the hinge of the film.
-- **他才七岁** (¶18), and the gentle words for the death: he closes his eyes and does not wake.
-- **He looks up at his father** (¶10), **his father looks up at him** (¶27, ¶34): one gesture, turned round. The heights
-  are the book's (F12, F63).
-- **头一回 / 这一回，他自己站住了** (¶25): his two births side by side.
-- **他不叫父亲了** (¶26), **没有人逼他** (¶36): the storyteller points at what the book's dialogue shows.
-- **The last line** (¶37): it answers 李靖's 不是妖，就是怪, and uses the book's own word for the newborn, 孩子 (F8).
-- Small ones: 李靖 lays the sword down; dusk; tears in the Dragon King's eyes (the book: his heart aches); the old
-  Taoist stepping in front of 李靖; the two demands in the pagoda told as one; 很多年 (at least eight, F89 to F91).
+20 of the 83 sentences have something of ours; the other 63 rest wholly on the book. No event of the book is
+changed or moved. What we add is mostly at the death and in the last scene: a cry, a gesture, and what they mean. For the owner to approve or
+strike out, the largest first:
+
+1. **李靖 lowers the pagoda** (¶34, ¶37). The book has him in that army with the pagoda (F100) and has him go out, ask, and
+   be astonished (F81, F101). That he carries it out to the gate, and that his hand sinks when he hears 父亲, is ours. It
+   makes him gentler than the book does: there he only asks 你如何得此大術, how did you come by this great magic, and goes in
+   to report. It is the answer to ¶32, where he is given the pagoda to punish his son with.
+2. **娘不要你还！ 可是来不及了** (¶17). The book has her weep on the first evening (F34) and after his death (F102), and is
+   silent about her at the moment itself. The cry is ours, so that somebody who loves him refuses what he gives.
+3. **不是妖，也不是怪，明明是个好孩子** (¶37). The words are the book's, but from the night he was born (F3, F8), not from this
+   scene. Here they are the storyteller's.
+4. **这一回，没有人问他认不认父亲** (¶36). True to the letter: 李靖 asks only who is there (F81). That it matters is ours; the book
+   makes nothing of the word.
+5. **却谁也不提从前** (¶33). The Taoist orders it: 再不必言其前事 (F75). That they keep to it, on both sides, is ours; the book
+   never shows them speaking of it.
+6. **龙筋送回来了，三太子回不来了** (¶13): the storyteller's sum, the hinge of the film.
+7. **Looking up**: he at his father (¶10), his father at him (¶27, ¶34). The heights are the book's (F12, F63).
+8. **他才七岁** (¶18), **他不叫父亲了** (¶26): the storyteller points at what the book shows.
+9. **师父说** (¶20): in the book his master tells only him of the three years. **学本领去了** (¶32): in the book he goes back to
+   the mountain, and later we find him practising there.
+10. Small ones: 李靖 lays the sword down; dusk; the bent head and the shine of the cord; a child's words for 還於父母; he
+    closes his eyes; the two demands in the pagoda told as one; 很多年 (at least eight, F89 to F91).
+11. The looks marked "silent" in the tables, and his trousers in the river, which are against the book.
+
+Gone since the first version: he lays down the ring and the sash himself; 他自己站住了; 没有人逼他; 是他的孩子; the tears in the
+Dragon King's eyes.
 
 ## Left out
+
+Where a cut makes a person better or worse than the book does, it is said in bold.
+
+**At the river and at home**
 
 - The dream before the birth; 灵珠子 (F7), the hour of his birth and the 1,700 deaths foretold; his destined place as
   姜子牙's vanguard. Without it nothing excuses or explains him: he is only a child. His claim to be 灵珠子 before the dragon
   kings goes with it.
 - The servant who goes with him to the river; his two elder brothers, 金吒 and 木吒.
-- The words with the 三太子 before the fight, where he says that killing the yaksha 也無妨. **This cut makes him look a
-  little better than the book does.**
-- At heaven's gate: the charm that hides him, a foot on the Dragon King's back, the scales torn off, the little green
-  snake in his sleeve (F36 to F38). **So does this one**; the line 祸，闯得更大了 stands for it.
-- **石矶** whole: the bow, the arrow that kills her pupil, the fight, her end. Nothing that stays depends on it but the
-  ring and sash (Ours, first point).
-- **His master's whispered advice** on how to save his parents (第十三回, 附耳曰). In the film the choice is his alone: a
-  trusted grown-up must not seem to recommend it to a child.
+- Half of his talk with the 三太子: he laughs at him and says that he will skin his father (F104). His foot on the prince's
+  neck. **Kinder than the book.** What stays is 是我。他来骂我，打死了也没什么.
+- 李靖 not believing it (F28), and the Dragon King's heartache (F27, F33). **The Dragon King is harder than in the book**,
+  which has both his grief and his anger.
+- His mother calling him the root of the family's ruin (F103). **She is kinder than in the book**, and more so with the
+  cry in ¶17.
+
+**Heaven's gate**
+
+- Told in one clause, 又被哪吒从背后打倒了. Not told: that his master sent him there (F36) with a charm that hid him; the foot
+  on the Dragon King's back; ten or twenty blows; forty or fifty scales torn off, with blood; the little green snake in
+  his sleeve (F37, F38). **Kinder than the book by far.** But without his master's order the blow is also his alone.
+- That the four kings come with the Jade Emperor's leave (F40).
+
+**石矶, a third death**
+
+- The whole episode: he tries the great bow in the gate tower, and the arrow kills 石矶's pupil (F105); he strikes down a second
+  pupil; his master burns her in his stead. **Kinder than the book: there he has killed three, here two.** It is also why he
+  has neither ring nor sash when he faces the kings: his master is keeping them (F42). The film does not say so.
+
+**The death and the temple**
+
+- His master's whispered advice on how to save his parents (第十三回, 附耳曰). In the film the choice is his alone: a trusted
+  grown-up must not seem to recommend it to a child.
 - The manner of his death. The Dragon King's praise 也有孝名: the film never praises what he does.
-- 李靖's scolding of his wife for weeping (F51) and his fear of enemies at court; the spirit's threat to give his mother
-  no peace; that his master sent him to ask for the temple (F49).
+- 李靖 scolding his wife for weeping (F51), and his fear of enemies at court. That his spirit drifts to his master, who
+  sends him to ask for the temple (F48, F49). The spirit's threat to give his mother no peace (F109). **Kinder than the
+  book.**
 - 李靖 forbidding the pilgrims to come; his master telling 李靖 that he was narrow-hearted.
-- The first half of the chase: 木吒's fight, 李靖's despair, 文殊 and the post that catches 哪吒, the beating.
-  Not needed, and 李靖's despair must not come back in the storyboard.
-- On the ridge: the Taoist making father and son fight; 哪吒 forced to kneel; the order that 李靖 may burn him in the pagoda
-  if he disobeys.
-- 燃灯道人's name; that 太乙真人 had asked him there. 姜子牙, who sends 李靖 out to the gate; the three fire dates (F79).
+
+**The hunt and the pagoda**
+
+- **That he means to kill his father**: 不殺你決不空回, 也取你首級來 (F106). The film has the first half of the same shout, 今天休想我饶你
+  (F96). **Kinder than the book**: a listener hears anger, not a killing.
+- 木吒's fight, 李靖's despair, 文殊 and the post that catches 哪吒, the beating. Not needed, and 李靖's despair must not come back
+  in the storyboard.
+- On the ridge: the Taoist making father and son fight; 哪吒's thrust at the Taoist and the white lotus that catches the
+  spear (F69). **Without the thrust the Taoist seems harsher and 哪吒 kinder**: in the book the pagoda answers an attack. 哪吒
+  forced to kneel.
+- That the pagoda is given to **burn** him with (F98); the film says 拿塔罩他, after the fire has been shown.
+- 燃灯道人's name; that 太乙真人 had asked him there. 李靖's later title, 托塔天王 (F76).
+
+**The last scene**
+
+- Why he comes from outside: he has been away, wounded, and is healed (F111). Why he looks like that: the three fire dates
+  (F79), and that he can show or hide it as he likes (F108).
+- 姜子牙, who sends 李靖 out; that 李靖 is astonished at the magic and asks about it (F101); the report, and everyone's
+  congratulations.
 
 ## Not what people remember
 
 - **He is not defending anyone.** No dragon eats children, sends drought or drowns the town. It begins with a bath, on a
   hot day. The Dragon King is a rain god and 李靖's old friend, and it is his palace that is shaken first.
 - **There is no flood at 陈塘关**, and no crowd of townspeople.
-- **The yaksha and the prince strike first**, but 哪吒 is rude and laughs.
+- **The yaksha and the prince strike first, but 哪吒 insults first**: 你那畜生 (F18). He laughs at the one death and shrugs at the
+  other (F20, F22).
 - **The sinew was a present**: a belt cord for his father's armour.
-- **He beats the Dragon King at heaven's gate**, and that brings the four kings.
-- **He gives his life to get his parents back**, not as a reproach to his father. The anger comes later, when his father
-  burns the temple.
+- **He says he is sorry by saying that he didn't know** (F32). The prince had told him his name.
+- **He strikes the Dragon King from behind** on his way to complain, and that brings the four kings.
+- **He gives his life to get his parents back**, not as a reproach to his father. They are let go first (F46). The anger
+  comes later, when his father burns the temple.
 - **His father smashes the statue and burns the temple**, and 哪吒 hunts him with a spear. His master says that 李靖 is in
   the wrong.
-- **It ends in a forced peace**: the pagoda, the word "father", and a heart that is not convinced (F74).
+- **It ends in a forced peace**: the pagoda, the word "father", and a heart that is not convinced (F74). The book shows no
+  other reconciliation; its later scene (F81) is a few lines long and passes at once to the magic.
 - **The 乾坤圈 is a bracelet**, on his right wrist. After the lotus he wears a Taoist robe, not lotus petals.
 - **The spear and the wheels come only after the lotus.** Three heads and eight arms come much later, with a blue face
   and red hair.
@@ -323,21 +393,21 @@ Also no Ming or Qing court hats, no anime or game armour.
 
 ## For the owner
 
-1. **Where it ends** (the real choice). The three places it can stop:
-   - A. The lotus, ¶25: "这一回，他自己站住了。" Bright and short (about 320 s), but it hides that he then hunts his father.
-   - B. The pagoda, ¶32: honest and cold. The last thing a child hears is that he was made to say a word he didn't mean.
-   - C. **As written**: the pagoda told honestly, then the novel's one later scene between the two (第七十六回).
-     I think C is right. It is the book's, not ours. The soldiers see a monster, the father asks who it is, and 哪吒 says
-     "father" at once, with nobody making him. It pays off the first line of the film. It does not say that all was
-     mended.
-     Its weak point: the book gives the scene in passing, and makes nothing of the word. The weight is ours.
-2. **没有人逼他** is only fair if 李靖's hands are empty in ¶33 to ¶37: in the book he has the pagoda to punish him with. Draw
-   him without it there.
-3. **The hardest scene** (¶16 to ¶18) is three short paragraphs. Suggested pictures: the empty-handed boy before the four
-   kings; then the ring and the sash lying on the stone in the evening light; then the mother. No blade, no wound, no
-   body. Is it right for your audience?
-4. **Heaven's gate**: a longer version with the little green snake in his sleeve is funny and true to the book, and costs
-   about 12 s. Say if you want it.
+1. **The last picture, and it is ours**: 李靖 lowers the pagoda (¶37). The scene is the novel's (第七十六回); there 哪吒 says "father"
+   at once, and 李靖 is only astonished at the magic. The lowered hand answers ¶32 without a word, and it makes him
+   gentler than the book does. To strike it: "李靖走出去，仰起脸问" in ¶34 and "李靖大吃一惊。不是妖，也不是怪，明明是个好孩子。" in ¶37.
+   The film could also stop earlier: at the lotus (¶25), bright, but it hides that he then hunts his father; or at the
+   pagoda (¶32), honest and cold, a word he was made to say. I would keep the ending as it is.
+2. **娘不要你还！** (¶17), also ours. A child who hears "today I give it back to them" hears at once that his mother does not
+   want it. To strike it: "龙王们放了李靖和夫人。哪吒闭上眼睛，死了。"
+3. **How gentle the film makes him** (Left out, in bold). The two that weigh most:
+   - He means to **kill** his father. The film says 今天休想我饶你; the book goes on: 不杀你，我决不回去.
+   - Heaven's gate is one clause. The torn scales and the little green snake in his sleeve are true to the book, funny and
+     cruel, and cost about 12 s.
+4. **The hardest scene** (¶16 to ¶18). Suggested pictures: the boy, small, before the four kings; the mother reaching;
+   then only the evening river. No blade, no wound, no body. Not a sword in the rain, which is how the 1979 film is
+   remembered. The book has his ring and sash at his master's then, and the film doesn't mention them: draw him without
+   them, and don't show him laying them down.
 5. **The Monkey King series** (《西游记》 第四回) has a different 哪吒: a small boy with milk teeth, in armour, three heads and **six**
    arms, and a wheel of fire held as a weapon; here he is tall, in a robe, on two wheels, with a spear, and has
    **eight** arms. 李靖 is a heavenly king in armour there. The Dragon King of the East is 敖广 there and 敖光 here (this film
@@ -345,38 +415,44 @@ Also no Ming or Qing court hats, no anime or game armour.
    makes him the lotus body and gives the pagoda. Two books: I would give the two boys different designs and say so in
    the description. The Dragon King can share one design.
 6. **Sheets**: he needs four (newborn, seven, lotus youth, three heads), and 李靖 two (black beard, grey beard).
+7. **Length**: about 464 s read aloud, 6.7 minutes. See Working notes.
 
 ## Working notes
 
 **Spirit**: a boy with more strength than sense finds that some things can't be given back, and gives back all he has;
-and long after, with nobody making him, he calls his father "father": neither demon nor monster, but somebody's child.
-The feeling to leave: an ache for a seven-year-old, then the quiet of being recognised.
+and long after, with nobody asking him to, he calls his father "father", and his father puts the pagoda down: neither
+demon nor monster, but a good child. The feeling to leave: an ache for a seven-year-old, then the quiet of being
+recognised.
 
-**Ending**: C above. The last line says no more than 孩子.
+**Ending**: the novel's last scene between the two, the pagoda lowered, and the words of the night he was born.
 
 **Register**: the storyteller of a 神魔小说, 话说: quick and funny at the river, plain and slow in the middle, short
 sentences where it hurts, no comment.
 
 | Planted | Paid |
 |---|---|
-| ¶1 不是妖，就是怪 | ¶37 不是妖，也不是怪，是他的孩子 |
-| ¶3 his father picks him up | ¶25 he stands on his own |
+| ¶1 不是妖，就是怪 | ¶37 不是妖，也不是怪 |
+| ¶3 明明是个好孩子 | ¶37 明明是个好孩子 |
 | ¶6 蓝脸红发, the yaksha | ¶33 蓝脸红发, himself |
 | ¶10 he looks up, with a present | ¶27 and ¶34 his father looks up |
 | ¶10 父亲, freely | ¶26 no longer; ¶30 forced; ¶35 freely |
-| ¶12 还给您, the sinew | ¶16 还给他们; ¶23 骨肉我都还了 |
-| ¶7, ¶8 再也没有起来, 再也不动了 | ¶17 再也没有醒来 |
-| ¶2 the red sash and gold ring | ¶16 he puts them down |
+| ¶12 还给您, the sinew | ¶16 还给他们; ¶17 娘不要你还; ¶23 骨肉我都还了 |
+| ¶27 今天休想我饶你 | ¶28 饶命 |
+| ¶29 你认不认父亲 | ¶36 没有人问他认不认父亲 |
+| ¶32 the pagoda, to hold him down | ¶34 in his father's hand; ¶37 lowered |
+| ¶7, ¶8 再也没有起来, 再也不动了 | ¶17 死了 |
 
-**Length**: 1,357 characters, about 439 s by `storylen.py`, a little over the 430 s allowed. If it must be shorter, take
+**Length**: 1,434 characters, about 464 s by `storylen.py` (58 beats), over the 430 s allowed. If it must be shorter, take
 ¶4's 五月里天热, ¶21's second sentence and ¶31's first.
 
 **For the storyboard**: the river turns red because of the sash, and must look like silk and light, not blood. The
 three deaths happen in one plain gesture or between pictures. The spirit is whole and calm. The fire in the pagoda is
-a warm glow, and he comes out untouched.
+short, and he comes out untouched. In the last scene no embrace and no tears: the lowered hand is enough.
 
 **By ear**: 哪吒 Nézhā (not nǎ, not nà); 乾坤圈 qiánkūn quān; 混天绫 hùntiān líng; 夜叉 yèchā; 戟 jǐ; 一人做事一人当 dāng; 供着 gòng;
-还 huán in every 还给, 还回来了, 都还了, but hái in 还没有, 还抽走了, 还骗人, 哪吒，还不起来, 还是, 为什么还要; 焦土 jiāotǔ; 荷叶梗 gěng.
+并肩 bìngjiān; 还 huán in 还给您, 还给他们, 不要你还, 都还了, but hái in 还没有, 还抽走了, 还骗人, 哪吒，还不起来, 还是, 为什么还要; 焦土
+jiāotǔ; 荷叶梗 gěng.
 
-**Not checked**: chapters 15 to 100 were searched, not read; the length of an old 尺 is from general knowledge; the look
-of the film versions to avoid is from general knowledge; nothing was read aloud by a voice, only by eye.
+**Not checked**: chapters 15 to 100 were searched, not read (the fact-checker's own search lacked 第四十, 四十一, 四十三, 五十一,
+六十二, 七十四 and 七十九回); the length of an old 尺; the look of the film versions to avoid, and how the 1979 film stages his
+death, are from general knowledge; nothing was read aloud by a voice, only by eye.

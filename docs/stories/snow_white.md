@@ -97,6 +97,7 @@ time, so that everything comes from one place and period.
 | F77 | A miner's boots (for the pictures) | miners should make themselves sufficiently high boots of rawhide | Agricola, Hoover 1912, Book VI |
 | F78 | Ore is carried in buckets, baskets and wheelbarrows (for the pictures) | in buckets, or baskets, or hide buckets; they are drawn out of tunnels in wheelbarrows | Agricola, Hoover 1912, Book VI |
 | F79 | They carry oil lamps (for the pictures) | apportions a certain weight of oil for their lamps | Agricola, Hoover 1912, Book IV |
+| F80 | The second: who has eaten from my little plate? | Der zweite „wer hat von meinem Tellerchen gegessen?“ | 1857, p. 266 |
 
 ## Characters
 
@@ -210,49 +211,68 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 5 | "You, Lady Queen," said the glass, and she was content. | F10 |
 | 6 | But when Snow White was seven years old, it said: | F11 |
 | 7 | "Lady Queen, you are fairest here, it is true, But Snow White is a thousand times fairer than you." | F12 |
-| 8 | The queen turned yellow and green with envy, and had no rest by day or night. | F13 |
+| 8 | The queen turned yellow and green with envy, and had no rest. | F13 |
 | 8 | "Take the child into the forest," she told a huntsman. | F14 |
-| 8 | "Kill her, and bring me her lungs and liver as proof." | F14 (the book names the proof: lungs and liver) |
-| 9 | He drew his knife, and Snow White wept. | F15 |
+| 8 | "Kill her, and bring me proof." | F14; ours: the proof named only when it comes (the book names it here: lungs and liver) |
+| 9 | Deep in the forest he drew his knife, and Snow White wept. | F15 |
 | 9 | "Dear huntsman, let me live!" | F15 |
-| 9 | She was so lovely that he took pity on her. | F16 |
+| 9 | She was so lovely that he took pity. | F16 |
 | 9 | "Run, then, you poor child!" | F16 |
-| 9 | He brought the queen a young boar's instead, and she never knew. | F17 |
+| 9 | He brought the queen a young boar's lungs and liver, and she believed him. | F17 |
 | 10 | Snow White ran over sharp stones and through thorns. At evening she came to a little house. | F18; F19 |
-| 11 | Inside stood seven little plates, seven little cups and seven little beds. | F20, F21 |
+| 11 | Inside stood seven little plates and seven little beds. | F20, F21 |
 | 11 | She ate only a little from every plate, and fell asleep. | F22, F23 |
 | 12 | When it was dark, seven dwarfs came home from the mines and lit seven little lights. | F24 |
 | 12 | "Who sat on my chair?" said the first. | F25 |
-| 12 | "Who cut with my knife?" said the sixth. | F26 |
-| 12 | And in the seventh dwarf's bed lay Snow White. "What a lovely child!" they said, and could not bear to wake her. | F27; F28 |
-| 13 | In the morning she told them everything. "If you will keep house for us, you may stay," they said. "But let no one in." | F29, F30; F30 |
-| 14 | And the looking-glass said: | F31 |
+| 12 | "Who ate from my plate?" said the second. | F80 |
+| 12 | The seventh looked in his bed, and there lay Snow White. | F27 |
+| 12 | "What a lovely child!" he whispered, and could not bear to wake her. | F28; ours: that one says it, in a whisper (the book: all seven cry out, and let her sleep) |
+| 13 | In the morning she told them everything. | F29 |
+| 13 | "Stay, and keep house for us," they said. | F30 |
+| 13 | "But let no one in." | F30 |
+| 14 | The queen asked her looking-glass again, and it said: | F31 |
 | 15 | "Lady Queen, you are fair; but past mountain and hill, Where the seven dwarfs live, Snow White is fairer still." | F31; ours: "and hill", for the rhyme |
 | 16 | So the queen painted her face, and went over the seven mountains as an old pedlar. | F32 |
-| 16 | "Fine laces for your bodice, in every colour!" "She looks honest," thought Snow White, and opened the door. | F33; F34 |
+| 16 | "Fine laces for your bodice!" she called. | F33 |
+| 16 | "She looks honest," thought Snow White, and opened the door. | F34 |
 | 16 | The old woman laced her so tight that she could not breathe, and she fell down as if dead. | F35 |
-| 17 | In the evening the dwarfs cut the laces, and she breathed again. But the looking-glass told the queen, and over the seven mountains came another old woman, with a poisoned comb. "I may not let anyone in," said Snow White. "But you may look!" said the old woman. The comb was so pretty that the child opened the door, and it was hardly in her hair when she fell. | F36; ours: that it is the sixth, with the knife he missed in ¶12 (the book says "they"); F37; F38; F39, F40 |
+| 17 | In the evening the dwarfs cut the laces, and she breathed again. | F36 |
+| 18 | But the looking-glass told the queen, and over the seven mountains came another old woman, with a poisoned comb. | F37 |
+| 18 | "I may not let anyone in," said Snow White. | F38 |
+| 18 | "But you may look!" said the old woman. | F38 |
+| 18 | The comb was so pretty that the child opened the door, and it was hardly in her hair when she fell. | F39, F40 |
 | 19 | In the evening the dwarfs drew out the comb, and she awoke. | F41 |
 | 20 | "Snow White shall die," cried the queen, "even if it costs me my own life!" | F42 |
 | 20 | And she made a poisoned apple, white with a red cheek. | F43 |
-| 21 | Over the seven mountains came a farmer's wife, and held the apple up to the window. "I may not take anything," said Snow White. "Are you afraid of poison?" said the woman. "Look, I will cut it in two: the red half for you, the white for me." She ate the white, and Snow White could not resist the red. But only the red was poisoned. One bite, and Snow White fell down dead. | F44; F45; F46; F47; F48 |
+| 21 | Over the seven mountains came a farmer's wife, and held the apple up to the window. | F44 |
+| 21 | "I may not take anything," said Snow White. | F45 |
+| 21 | "Are you afraid of poison?" said the woman. | F46 |
+| 21 | "Look, I will cut it in two: the red half for you, the white for me." | F46 |
+| 21 | She bit into her half, and Snow White could not resist the other. | F47, F48 |
+| 21 | But only the red was poisoned. | F47 |
+| 21 | One bite, and she fell down dead. | F48 |
 | 22 | "White as snow, red as blood, black as ebony!" laughed the queen. | F49 |
 | 22 | And her envious heart had rest, as far as an envious heart can. | F50 |
 | 23 | In the evening the dwarfs loosened her laces and combed her hair, but nothing helped. | F51 |
-| 23 | All seven wept for three days. | F52 |
-| 24 | But her cheeks were still red, as if she were only asleep, and they could not lay her in the black earth. They laid her on the mountain in a coffin of clear glass, and one of them always kept watch. Winter after winter, the snow fell on the glass and melted. And in that long, long time the child, still white as snow and red as blood, became a young woman. | F53; F54, F55; ours: "long enough to grow in"; F56; ours: the snow, to show the years; F56 (she looks as if she were asleep), F65 (afterwards she is the young queen); ours: that she grows up in the glass |
+| 23 | They wept for three days. | F52 |
+| 24 | But her cheeks were still red, as if she were only asleep, and they could not lay her in the black earth. | F53 |
+| 24 | They laid her on the mountain in a coffin of clear glass, and one of them always kept watch. | F54, F55 |
+| 25 | Winter after winter, the snow fell on the glass and melted. | F56; ours: the snow, to show the years |
+| 25 | And in that long, long time the child became a young woman. | F56, F65; ours: that she grows up in the glass (the book: she lies a long, long time, and is a bride soon after) |
 | 26 | Then a king's son saw her, and asked for the coffin. | F57, F58 |
 | 26 | "Not for all the gold in the world," said the dwarfs. | F58 |
 | 26 | But he could not live without seeing her, and they took pity, and gave it to him. | F59 |
 | 27 | His servants, carrying the coffin, stumbled over a bush, and the bite of apple flew out of her throat. | F60 |
-| 27 | Snow White opened her eyes, lifted the lid and sat up, alive again. "Where am I?" | F61 |
-| 28 | "With me," said the king's son. And Snow White was fond of him, and went home with him. | F62; F63 |
+| 27 | Snow White opened her eyes, lifted the lid and sat up. | F61 |
+| 27 | "Where am I?" | F61 |
+| 28 | "With me," said the king's son. | F62 |
+| 28 | "Come home with me, and be my wife." | F62 |
+| 28 | And Snow White was fond of him, and went. | F63 |
 | 29 | The wicked queen was asked to their wedding. | F64 |
 | 29 | "The young queen is a thousand times fairer than you," said her looking-glass, and she had no rest until she went to see. | F65, F66 |
 | 29 | There stood Snow White, and the queen could not move for fear. | F67 |
-| 30 | Behind the bright windows, the wicked queen had to dance in red-hot iron shoes until she fell down dead. | F68; ours: the snow and the bright windows, so that nothing is seen |
-| 31 | She never asked her looking-glass again. | ours: what follows from her end |
-| 32 | When winter came again, the snow fell like feathers, and the young queen sat at a window, as white as snow, as red as blood, with hair as black as ebony. Just as her mother had wished, once upon a time, in the middle of winter. | F1, F2, F4, F5 (the opening's words), F65; ours: the closing picture, one snowy day after the wedding |
+| 30 | And there, behind the bright palace windows, the wicked queen had to dance in red-hot iron shoes until she fell down dead. | F68; ours: the bright windows, so that nothing is seen |
+| 31 | When winter came again, the snow fell like feathers, and the young queen sat at a window, as white as snow, as red as blood, with hair as black as ebony. Just as her mother had wished, once upon a time, in the middle of winter. | F1, F2, F4, F5 (the opening's words), F65; ours: the closing picture, one snowy day after the wedding |
 
 ## Ours
 

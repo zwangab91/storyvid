@@ -152,44 +152,49 @@ frame.
 | 2 | One day, a frog crept out of the pool where the Queen was bathing. | F2; ours: the pool, for the book's "im Bade saß" |
 | 2 | "Within a year," it said, "you will have a daughter." | F3 |
 | 3 | And within the year a little girl lay in the cradle. | F4; ours: the same cradle, now filled |
-| 3 | The King was so happy that he gave a great feast, and invited the wise women, who knew magic, so that they would be kind to the child. | F4, F5 |
+| 3 | The King was so happy that he gave a great feast. | F4 |
+| 3 | He invited the wise women, who knew magic, so that they would be kind to the child. | F5, F7 |
 | 4 | But there were thirteen wise women, and the King had only twelve golden plates. | F6 |
 | 4 | So one had to stay at home. | F6 |
 | 5 | After the feast, the wise women gave the child their magic gifts: the first gave goodness, the second beauty, the third riches, and so on. | F7, F8, F9 |
-| 6 | Eleven had given their gifts when in came the thirteenth. No one had asked her, and she came to take her revenge. She greeted no one. | F9, F6, F10 |
+| 6 | Eleven had given their gifts when in came the thirteenth. | F9 |
+| 6 | No one had invited her, and she came for revenge. | F6, F10 |
+| 6 | She greeted no one. | F10 |
 | 6 | She looked at no one. | F10 |
 | 6 | "In her fifteenth year," she cried, "the King's daughter shall prick herself with a spindle and fall down dead!" | F10, F11 |
 | 6 | And without another word, she turned and walked out. | F12 |
 | 7 | Everyone was horrified. But the twelfth still had her gift to give. She could not undo the curse, only soften it. | F13 |
 | 7 | "It shall not be death," she said, "but a deep sleep, a hundred years long." | F14 |
 | 8 | A spindle is a sharp stick for spinning thread. To keep his dear child safe, the King ordered every spindle in the kingdom to be burned. | F15; ours: what a spindle is |
-| 9 | The gifts all came true. The years went by, and the princess grew up beautiful, kind and clever, and everyone who saw her loved her. | F16 |
+| 9 | The years went by, and the princess grew up beautiful, kind and clever, and everyone who saw her loved her. | F16 |
 | 10 | On the very day she turned fifteen, the King and Queen were away, and she was left on her own. She wandered from room to room until she came to an old tower. | F17; F18 |
 | 11 | She climbed the winding stair to a little door, and turned a rusty key. | F19, F20 |
 | 11 | In a tiny room sat an old woman, spinning flax with a spindle. | F21 |
 | 12 | "What is that, jumping about so merrily?" asked the girl, for she had never seen a spindle. | F23; ours: that she had never seen one, which follows from F15 |
-| 12 | She reached for it, to spin too. | F23 |
+| 12 | She reached for it, to try it herself. | F23 |
 | 13 | She had hardly touched it when the curse came true. | F24 |
 | 13 | She pricked her finger, sank down on the old woman's bed, and slept. | F24, F25; ours: that the bed is the old woman's (the book: the bed that stood there) |
-| 14 | And the sleep spread, through the whole castle. | F26 |
-| 14 | The King and Queen, just come home, fell asleep in the hall, and all the court. | F26 |
+| 14 | And the sleep spread through the whole castle. | F26 |
+| 14 | The King and Queen, just come home, fell asleep in the hall, and all the court with them. | F26 |
 | 14 | The horses slept in the stable, the hounds in the yard, the doves on the roof, the flies on the wall. | F27 |
 | 15 | Even the fire on the hearth grew still, and slept. | F28 |
 | 15 | The roast stopped sizzling. | F28 |
-| 15 | The cook, about to pull the kitchen boy's hair for some mistake, let him go and slept, his hand still held out. | F29, F43 |
+| 15 | The cook, reaching out to pull the kitchen boy's hair for some mistake, slept with his hand held out. | F29, F43 |
 | 15 | Then the wind lay down, and in the trees not a leaf stirred. | F30 |
 | 16 | Round the castle grew a briar hedge, nothing but thorns, higher every year, until it hid even the flag on the roof. | F31; ours: briar as the kind of thorn, from her name (F32), and that it bore no flower in those years |
 | 17 | People called the sleeping princess Briar Rose. | F32 |
 | 17 | Now and then princes came, and tried to force their way through. | F33 |
 | 17 | But the thorns held together as if they had hands, and the young men were caught and died. | F34 |
-| 18 | After long, long years, another prince heard an old man tell of Briar Rose, and of the princes who had died in the thorns. "I am not afraid," he said. | F35, F36, F37, F38; ours: that the old man tells of the deaths (the book: the prince knows of them from his grandfather) |
+| 18 | After long, long years, another prince heard an old man tell of Briar Rose. | F35, F36 |
+| 18 | From his grandfather he knew of the princes who had died in the thorns. | F37 |
+| 18 | "I am not afraid," he said. | F38 |
 | 18 | "I will go and see her." | F38 |
 | 19 | Now the hundred years were just over, and the day had come for her to wake. | F40 |
 | 19 | When the prince came to the hedge, it was nothing but roses. | F41; ours: roses for the book's "große schöne Blumen", from her name |
 | 19 | He did not even touch them. They parted by themselves, and closed again behind him. | F41; ours: "He did not even touch them", for "thaten sich von selbst auseinander"; it answers the thorns' hands |
-| 20 | In the yard lay the spotted hounds. | F42 |
+| 20 | He crossed the yard, where the spotted hounds lay asleep. | F42 |
 | 20 | On the roof sat the doves, their heads under their wings. | F42 |
-| 20 | The cook still held out his hand, and a maid sat before the black hen she was to pluck for supper. | F43; ours: "for supper" |
+| 20 | In the kitchen the cook still held out his hand, and a maid sat with a black hen for the pot, a feather still in her fingers. | F43; ours: "for the pot", and the feather already in her fingers |
 | 21 | He went on, past the King and Queen and the whole sleeping court. | F44 |
 | 21 | It was so quiet he could hear his own breath. | F45 |
 | 22 | At last he opened the little door in the tower. | F46 |
@@ -197,14 +202,17 @@ frame.
 | 22 | He bent down and gave her a kiss. | F47 |
 | 22 | And she opened her eyes, and smiled at him. | F48; ours: the smile, for "blickte ihn ganz freundlich an" |
 | 23 | They went down together. | F49 |
-| 23 | And the King awoke, and the Queen, and all the court, and looked at one another, wide-eyed. And there, before the King and Queen, stood the child they had wished for. | F49; F1, F49; ours: said from the parents' side; she has come down with the prince when they wake |
+| 23 | And the King awoke, and the Queen, and all the court, and looked at one another, wide-eyed. | F49 |
+| 23 | And there, before the King and Queen, stood the child they had wished for. | F1, F49; ours: said from the parents' side; she has come down with the prince when they wake |
 | 24 | The horses stood up and shook themselves. | F50 |
 | 24 | The hounds jumped up and wagged their tails. | F50 |
 | 24 | The doves drew out their heads, and flew off over the fields. | F51 |
 | 24 | The flies crept on. | F51 |
 | 25 | The fire leapt up. | F52 |
-| 25 | The roast sizzled again. The cook gave the boy a box on the ear, a hundred years late, and the boy yelled. And the maid plucked the hen. | F52; F53; ours: "a hundred years late", the storyteller's joke on F29 and F40 |
-| 26 | Then the wind got up, and every leaf stirred, and on the roof the flag flew again. | ours: the wind, the leaves and the flag of F30 and F31 wake too; the book stops at the hen |
+| 25 | The roast sizzled again. | F52 |
+| 25 | The cook's hand came down at last, a hundred years late, on the boy's ear, and the boy yelled. | F53; ours: "a hundred years late", the storyteller's joke on F29 and F40 |
+| 25 | And the maid went on plucking. | F53 |
+| 26 | Then the wind got up, and every leaf stirred, and over the roses the flag flew again. | ours: the wind, the leaves and the flag of F30 and F31 wake too; the book stops at the hen |
 | 27 | Briar Rose and the prince were married with great splendour, and lived happily to the end of their days. | F54 |
 | 28 | Even now, when winter ends, a briar hedge is nothing but thorns. Then its day comes, and it is nothing but roses. | ours: the closing picture, any wild rose hedge today; its words are those of F31, F40 and F41 |
 

@@ -4,9 +4,10 @@ Part 2 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 ## Sources
 
-- 吴承恩《西游记》 (世德堂本 1592), 第一回 靈根育孕源流出 心性修持大道生 (from the raft to the end) and 第二回 悟徹菩提真妙理 斷魔歸本合元神
+- 《西游记》, by tradition 吴承恩's, first printed in 1592, 第一回 靈根育孕源流出 心性修持大道生 (from the raft to the end) and 第二回 悟徹菩提真妙理 斷魔歸本合元神
   (up to his landing at home). Chinese Wikisource, 西遊記/第001回 and 西遊記/第002回, read whole on 2026-12-29, with
-  chapters 3–7 for what follows. The film follows this text alone.
+  chapters 3–7 for what follows. The film follows this text alone. Wikisource's text follows no single old edition (its
+  own talk page says so); no old edition was compared.
 - Part 1 of the series, `paperwing/runs/monkey_king_long_zh.txt`, and the posted film (`docs/films/monkey_king.md`), for
   what a viewer already knows.
 - For the clothes only, read 2026-12-29 on Chinese Wikisource: 《明史》卷67 (commoners' dress) and 《禮記正義》卷45 (喪大記, on
@@ -54,11 +55,12 @@ Part 2 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F30 | Seven years told by peaches | 見一山好桃樹，我在那裡吃了七次飽桃矣 | 西遊記 第二回 |
 | F31 | The lecture makes him dance | 喜得他抓耳撓腮，眉花眼笑，忍不住手之舞之，足之蹈之 | 西遊記 第二回 |
 | F81 | The Master catches sight of him | 忽被祖師看見 | 西遊記 第二回 |
+| F85 | The Master asks him what he wants to learn | 你今要從我學些甚麼道？ | 西遊記 第二回 |
 | F32 | The way of 術 (fortune-telling) refused | 請仙、扶鸞、問卜、揲蓍，能知趨吉避凶之理。」悟空道：「似這般可得長生麼？」祖師道：「不能，不能。」悟空道：「不學，不學。」 | 西遊記 第二回 |
 | F33 | The way of 動 (exercises) refused: a moon in the water | 似這等也得長生麼？」祖師道：「此欲長生，亦如水中撈月 … 悟空道：「也不學，不學。」 | 西遊記 第二回 |
 | F34 | The Master jumps down with his ruler | 咄的一聲，跳下高臺，手持戒尺，指定悟空道：「你這猢猻，這般不學，那般不學，卻待怎麼？ | 西遊記 第二回 |
 | F35 | Three raps, hands behind his back, the door shut | 將悟空頭上打了三下。倒背著手，走入裡面，將中門關了 | 西遊記 第二回 |
-| F36 | The others blame him; he only smiles, and keeps the answer to himself | 皆怨悟空 … 悟空一些兒也不惱，只是滿臉陪笑 … 暗暗在心，所以不與眾人爭競，只是忍耐無言 | 西遊記 第二回 |
+| F36 | The others blame him; he is not a bit annoyed, only smiles, and keeps the answer to himself | 皆怨悟空 … 悟空一些兒也不惱，只是滿臉陪笑 … 暗暗在心，所以不與眾人爭競，只是忍耐無言 | 西遊記 第二回 |
 | F37 | What the riddle means | 祖師打他三下者，教他三更時分存心；倒背著手走入裡面，將中門關上者，教他從後門進步 | 西遊記 第二回 |
 | F38 | Moon and dew at the third watch | 月明清露冷 … 正直三更候 | 西遊記 第二回 |
 | F39 | The back door is half open | 只見那門兒半開半掩 | 西遊記 第二回 |
@@ -67,6 +69,7 @@ Part 2 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F42 | He alone is taught the secret of long life | 此間更無六耳，止只弟子一人 … 當傳與你長生之妙道也 | 西遊記 第二回 |
 | F82 | What he was given: long life without death (his own words, once home) | 傳了我與天同壽的真功果，不死長生的大法門 | 西遊記 第二回 |
 | F72 | He will live as long as heaven (his own words to the kings of the dead) | 我老孫修仙了道，與天齊壽 | 西遊記 第三回 |
+| F86 | He keeps it to himself and practises, midnight to noon | 暗暗維持，子前午後，自己調息 | 西遊記 第二回 |
 | F43 | Three more years go by before the changes are taught | 卻早過了三年 | 西遊記 第二回 |
 | F44 | Seventy-two changes | 將七十二般變化都學成了 | 西遊記 第二回 |
 | F45 | His first flight: a mealtime, under three li | 踏雲霞去勾有頓飯之時，返復不上三里遠近 | 西遊記 第二回 |
@@ -74,9 +77,9 @@ Part 2 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F48 | The somersault cloud, chosen to suit his way of leaping | 我今只就你這個勢，傳你個觔斗雲罷 | 西遊記 第二回 |
 | F49 | How far it goes | 一觔斗就有十萬八千里路哩 | 西遊記 第二回 |
 | F50 | One summer day the pupils ask to see | 春歸夏至 … 趁此良時，你試演演，讓我等看看 | 西遊記 第二回 |
-| F51 | He becomes a pine tree | 搖身一變，就變做一棵松樹 | 西遊記 第二回 |
+| F51 | They ask for a pine tree, and he becomes one | 就變棵松樹罷 … 搖身一變，就變做一棵松樹 | 西遊記 第二回 |
 | F52 | The laughter disturbs the Master | 大眾見了鼓掌，呵呵大笑，都道：「好猴兒，好猴兒！」不覺的嚷鬧，驚動了祖師 | 西遊記 第二回 |
-| F73 | The Master hurries out with his staff | 祖師急拽杖出門來問道 | 西遊記 第二回 |
+| F73 | The Master hurries out, trailing his staff, and shouts in anger | 祖師急拽杖出門來問道 … 祖師怒喝道 | 西遊記 第二回 |
 | F53 | Skill is not for show | 這個工夫，可好在人前賣弄 | 西遊記 第二回 |
 | F54 | Why he must go | 別人見你有，必然求你 … 若不傳他，必然加害 … 我也不罪你，但只是你去罷 | 西遊記 第二回 |
 | F74 | Go, to keep your life | 你快回去，全你性命 | 西遊記 第二回 |
@@ -93,6 +96,7 @@ Part 2 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F63 | The troop leaps out | 那崖下石坎邊，花草中，樹木裡，若大若小之猴，跳出千千萬萬，把個美猴王圍在當中，叩頭 | 西遊記 第二回 |
 | F64 | Gone so long | 大王，你好寬心，怎麼一去許久？把我們俱閃在這裡，望你誠如饑渴 | 西遊記 第二回 |
 | F65 | A demon wants the cave | 近來被一妖魔在此欺虐，強要占我們水簾洞府 | 西遊記 第二回 |
+| F84 | He has carried off things and many young ones | 被那廝搶了我們家火，捉了許多子姪 | 西遊記 第二回 |
 | F78 | The demon lives due north, and comes as cloud | 那廝自稱混世魔王，住居在直北下 … 他來時雲，去時霧 | 西遊記 第二回 |
 | F66 | No weapon in his hands (the demon's guards say it, the same day) | 他也沒甚麼器械 … 赤手空拳 | 西遊記 第二回 |
 
@@ -109,7 +113,7 @@ Words in Chinese are the book's. `silent:` is our proposal.
 | The boy immortal 仙童 | a boy who never ages: 山中永壽童 (ch. 1). silent: draw ten or so | 丰姿英偉，像貌清奇 (ch. 1) | 髽髻雙絲綰，寬袍兩袖風 (ch. 1): two side knots tied with silk, a wide-sleeved robe | Subodhi's page |
 | Subodhi 菩提祖师 | old: 老師父, 一老祖 (ch. 2); as old as heaven: 與天同壽 (ch. 1) | spotless and stately: 沒垢姿, 莊嚴體 (ch. 1). silent: thin, straight-backed, a white beard to his chest, white hair in a plain topknot with a wooden pin; stern eyes | silent: an undyed cream robe with wide sleeves, cloth shoes. In his hand: the whisk while he teaches (¶8), the ruler (¶10), the staff (¶14); see Places and things | the teacher he may never name |
 | The other pupils 师兄 | silent: grown young men | thirty stand below the terrace (F21); thirty or forty study there: 三四十人 (ch. 1). silent: each different (one plump, one tall and thin, one with heavy brows) | silent: plain grey-blue robes, hair in topknots, cloth shoes | older pupils |
-| The troop 猴子们 | big and small: 若大若小 (F63) | silent: as in Part 1, browns only, never golden | none | his family |
+| The troop 猴子们 | big and small: 若大若小 (F63). In ¶17 a few old ones who can't leap any more (ours) | silent: as in Part 1, browns only, never golden; the old ones grey about the muzzle, sitting where the others jump | none | his family |
 
 **Never**: a golden headband, a tiger-skin skirt, opera face paint; the staff he carries later. **Subodhi's hair is our
 choice.** The book does not describe it, and its verse gives him the Buddha's titles (大覺金仙, 西方妙相祖菩提, 大法師) while he
@@ -171,8 +175,8 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 | 7 | 从此，悟空天天跟着师兄们学礼貌，学写字，扫地、挑水、砍柴。 | F71, F29 |
 | 7 | 后山的桃子熟了七回，他吃饱了七回。 | F30 |
 | 8 | 这天，祖师讲道，悟空听得抓耳挠腮，手舞足蹈。 | F31 |
-| 8 | 祖师问："你想学什么？ | F81, F32 |
-| 8 | 教你算命，好吗？" | F81, F32 |
+| 8 | 祖师问："你想学什么？ | F81, F85 |
+| 8 | 教你算命，好吗？" | F32 |
 | 8 | "能长生不老吗？" | F32 |
 | 8 | "不能。" | F32 |
 | 8 | "不学，不学！" | F32 |
@@ -186,7 +190,7 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 | 11 | 三更天，月光照着露水，后门果然半开着。 | F38, F39 |
 | 11 | 悟空跪在床前，等祖师醒来。 | F40 |
 | 11 | 祖师把长生的口诀，悄悄说给他一个人听。 | F41, F42; ours: that he says it softly |
-| 11 | 他照着练，从此跟那块仙石一样，不会老了。 | F82, F72; ours: the stone, answering Part 1 |
+| 11 | 他照着练，从此跟那块仙石一样，不会老了。 | F86, F82, F72; ours: the stone, answering Part 1 |
 | 12 | 又过了三年，祖师教他七十二般变化。 | F43, F44 |
 | 12 | 悟空自己学飞，飞了一顿饭的工夫，来回不到三里。 | F45 |
 | 12 | 祖师笑了："这不叫腾云，叫爬云！" | F46 |
@@ -209,9 +213,9 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 | 17 | 那块裂开的仙石，还是老样子。 | F1; ours: Part 1's stone and its refrain, seen from the air |
 | 17 | 悟空也是。 | F72; ours: the storyteller sets him beside the stone |
 | 17 | "孩儿们，我回来了！" | F62 |
-| 17 | 千千万万只猴子跳了出来，围着他又拜又哭，有几只老的，已经跳不动了。 | F63, F64; ours: the old monkeys, who are why he went |
-| 17 | "大王，怎么去了这么久！ | F67 |
-| 17 | 有个妖魔来抢水帘洞，抓走了好多小猴！" | F65 |
+| 17 | 千千万万只猴子跳了出来，围着他又拜又哭，有几只老的，已经跳不动了。 | F63, F67; ours: the old ones who can't leap any more (Part 1's fear come true) |
+| 17 | "大王，怎么去了这么久！ | F64 |
+| 17 | 有个妖魔来抢水帘洞，抓走了好多小猴！" | F65, F84 |
 | 18 | 悟空没带回刀，也没带回枪，只带回一身本事，和一个名字。 | F66, F44, F28; ours: the sum of what he brings home |
 | 18 | 名字是谁给的，他半个字也没说，只朝着西边的大海，深深一拜。 | F57, F9; ours: that his silence is told here, and the bow |
 | 19 | 他两手空空，握紧了拳头。 | F66; ours: the gesture |
@@ -219,29 +223,34 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 
 ## Ours
 
-The two that matter most:
+Of the 77 sentences, 64 are wholly from the book and 13 have something of ours in them, none an event that changes the
+story. The three that matter most:
 
 - **¶18, the bow to the western sea, and saying there that he keeps silent.** The book has neither at his landing: he
   hears about the demon, is furious (心中大怒) and goes. The silence is what he promised the Master: 決不敢提起師父一字. The
   bow is wholly ours: a thanks without a word, toward the place he came from. It takes nothing from the Master's
   coldness, and he has already thanked him to his face (悟空謝了). What he hides is whose pupil he is, not that he had a
   teacher: the same day he tells the troop 幸遇一老祖.
-- **¶11, "from then on, like that stone, he would never grow old."** The long life is the book's (F82, F72). The stone is
-  ours; it answers Part 1's 石头不会老，可是我们会老. So is 从此: in the book he learns the words that night and practises them
-  for three years (子前午後，自己調息), and even then the Master warns him that it is not for ever (see Left out).
+- **¶17, "a few of the old ones could not leap any more"**, and 悟空也是 before it. The book says neither. In it the troop
+  comes leaping out, big and small, and its only old monkeys are the four wise ones of ch. 3 (四個老猴). Ours is
+  Part 1's fear come true (我们会老得跳不动), so that a viewer remembers why he went; nothing in the book speaks against it, and
+  no person or event is changed. It is paid in Part 4 ¶5, where such monkeys stop growing old.
+- **¶11, "from then on, like that stone, he would never grow old."** The long life and the practice are the book's (F82,
+  F72, F86). The stone is ours; it answers Part 1's 石头不会老，可是我们会老. In the book the Master still warns him, three years
+  on, that it is not for ever (see Left out).
 
 The rest:
 
-- The recap, in the storyteller's 话说.
 - ¶2: that the red robe he wears at the end (ch. 2) is the one he took on the shore, where ch. 1 says only 衣裳. A safe
   guess: he says he has worn these clothes since that country (著此衣，穿此履).
+- ¶19: the closed empty fists, and the black cloud over the north (the demon lives there and comes as cloud, F78).
+- ¶18: the sum of what he brings home.
+- ¶17: the split stone seen from the air, still the same.
+- ¶16: 拜了又拜, Part 1's phrase.
+- ¶11: that the Master speaks softly. ¶10: his hand on his head.
+- ¶1: the recap, in the storyteller's 话说.
 - ¶7: the seven years as one pair of clauses. The count and the peaches are the book's; there he says it himself, when
   the Master asks how long he has been here.
-- ¶10: his hand on his head.
-- ¶11: that the Master speaks softly.
-- ¶16: 拜了又拜, Part 1's phrase.
-- ¶17: the split stone seen from the air, still the same.
-- ¶18, ¶19: the sum of what he brings home, the closed empty fists, the black cloud over the north.
 - Every look marked `silent` in the two tables above.
 
 ## Left out
@@ -251,12 +260,16 @@ What a viewer who knows only the film will not know:
 - **His long life has a condition.** After the three years the Master tells him he will keep his youth (駐顏益壽), but that
   every five hundred years a calamity comes, thunder, then fire, then wind (三災利害), and 躲不過，就此絕命. The 72 changes are
   taught to escape them. The film says only that he will not grow old, and that he is taught the changes.
-- **The Master is angry**: 怒喝道, first at all of them for the noise. At the end he threatens to skin him and shut his
-  soul away for ever if he tells (剝皮剉骨 … 萬劫不得翻身). The film keeps the ban and drops the threat. It also drops
-  我也不罪你, "I don't blame you".
-- **He enjoys showing off**: 抖擻精神，賣弄手段. The others name the pine tree; he had asked them for something to turn into.
+- **The Master is both harsher and kinder than here.** Harsher: he scolds all of them for the noise, and at the end he
+  threatens to skin him and shut his soul away for ever if he tells (剝皮剉骨 … 萬劫不得翻身); the film keeps the ban and drops
+  the threat. Kinder: at midnight he is delighted that the monkey has read his riddle (十分歡喜, F41), and when he sends
+  him off he says 我也不罪你, "I don't blame you". Without these two he seems a little colder than the book's teacher.
+- **The other pupils blame him** for the Master's anger (皆怨悟空), and that is what he is "not a bit annoyed" at (F36). In
+  the film it reads as the three raps.
+- **He enjoys showing off**: 抖擻精神，賣弄手段, and he himself asks them to name a thing to turn into (請出個題目). In the film
+  the others ask first, which makes him look a little less vain than he is.
 - **What he promises to say**: 只說是我自家會的便罷, that he taught himself.
-- **The demon has already done harm**: 搶了我們家火，捉了許多子姪. Part 3 tells it.
+- **The demon has also carried off their pots and bowls** (搶了我們家火). Part 3 tells it; the stolen children are in ¶17.
 - **He was away twenty years**: 離家有二十年矣. The film gives the ten-odd years there, the seven and the three. Part 3 says
   出门二十年.
 - **Why the family name is 孙**: 猻 without its animal part; and 悟 is the word given to every pupil of the tenth
@@ -267,6 +280,7 @@ Smaller:
 - Two of the four ways he refuses: 流 (scriptures and prayers, 壁裡安柱) and 靜 (sitting still, 窯頭土坯). What 動 contains
   (採陰補陽 and the like) is not for children: the film says 练功.
 - The woodcutter's bow in return, his old mother, for whose sake he cannot study, and his refusal to walk along.
+- That the sweeping and the wood-gathering filled his spare time only (閑時, F29); the film gives one list.
 - The Master's 趕出去 when he hears how far the monkey has come; his scolding at midnight before he is glad; Wukong
   waking the others at dawn as if he had slept.
 - Wukong begging for the cloud, and the Master's 世上無難事，只怕有心人, which was in the first draft and was cut for length.
@@ -282,7 +296,7 @@ What viewers may expect is from general knowledge; no film or series was looked 
 
 - **He puts on stolen clothes**: 將那跑不動的拿住一個，剝了他的衣裳.
 - **The seven years are lessons, not only chores.** Every day he learned manners, scripture and writing (每日如此); the
-  sweeping and wood-gathering filled his spare time (閑時). He dates the years by peaches: 吃了七次飽桃.
+  sweeping and wood-gathering filled his spare time (閑時, not said in the film). He dates the years by peaches: 吃了七次飽桃.
 - **The Master sends him away for good, and denies any bond**: 那裡甚麼恩義 … 不牽帶我. He gives a kind reason, 全你性命, and
   a cold one, and both are in the film (¶14, ¶15).
 - **A pine tree** is the only change he shows at the cave.
@@ -292,10 +306,13 @@ What viewers may expect is from general knowledge; no film or series was looked 
 
 - **The bow (¶18)** is the one act in this part that the book does not have. It can go without touching anything else:
   "名字是谁给的，他半个字也没说。"
-- **不会老了 (¶11)** leaves out the three calamities. No later part tells of them.
+- **不会老了 (¶11)** leaves out the three calamities (三災利害: thunder, fire and wind, one every five hundred years). No
+  part tells of them, so the series lets him, and later his monkeys, simply never grow old.
+- **The old monkeys (¶17)** are ours, put there for Part 4 ¶5. If you want nothing but the book, the sentence can end at
+  又拜又哭.
 - The pun 姓 / 性 is the book's own joke and works only by ear; the English caption explains it in half a sentence.
 - He takes a frightened man's clothes and the film does not scold him for it. The book does not either.
-- **Length**: 1,247 characters, about 403 s by `storylen.py`, over the 380 s aimed at.
+- **Length**: 1,277 characters, about 413 s by `storylen.py`, over the 380 s aimed at.
 
 ## Working notes
 
@@ -304,14 +321,15 @@ bows. At the end: pride with an ache in it.
 
 **Ending**: home, the stone unchanged, the troop crying; what he brings back is his skill and a name; one bow to the
 western sea; empty fists, a black cloud. The opening's want, never to grow old, is granted in ¶11 and seen again in the
-stone of ¶17. **Pull**: a demon wants the cave, and he has no weapon.
+stone of ¶17 (悟空也是). **Pull**: a demon has carried off the little ones, and he has no weapon.
 
 **Register**: Part 1's storyteller; brisk, dry, warm; dialogue in short turns.
 
 | Planted | Paid |
 |---|---|
 | ¶1 born of a stone; ¶5 我没有父母 | ¶6 我有姓啦; ¶18 一个名字 |
-| ¶1 他不愿意变老 (Part 1: 石头不会老，可是我们会老) | ¶11 不会老了; ¶17 the stone, 还是老样子 |
+| ¶1 他不愿意变老 (Part 1: 石头不会老，可是我们会老) | ¶11 不会老了; ¶17 the stone, 还是老样子, 悟空也是 |
+| Part 1: 我们会老得跳不动; ¶17 有几只老的，已经跳不动了 | Part 4 ¶5: the troop's names struck out |
 | ¶4 he eats pine nuts | ¶6 像个吃松果的猢狲; ¶13 a pine tree |
 | ¶2 a raft for many days, ¶3 a second sea | ¶16 less than one 时辰; ¶18 the bow to the western sea |
 | ¶15 半个字也不许 | ¶18 半个字也没说; Part 7, 不能说 |
@@ -320,10 +338,10 @@ stone of ¶17. **Pull**: a demon wants the cave, and he has no weapon.
 | ¶17 有个妖魔 | ¶19 the black cloud in the north; Part 3 |
 
 **Hinge test**: 话说 · 好多天后 · 八九年后 · 洞门关着 · 菩提祖师 · 祖师叫他 · 从此 · 这天 · 教你练功 · 这也不学 · 三更天 · 又过了三年 ·
-夏天 · 祖师听见笑声 · 悟空掉下泪来 · 悟空拜了又拜 · 云底下 · 悟空没带回刀 · 他握紧了空拳头.
+夏天 · 祖师听见笑声 · 悟空掉下泪来 · 悟空拜了又拜 · 云底下 · 悟空没带回刀 · 他两手空空.
 
 **By ear**: 悟空 wùkōng; 猢狲 húsūn; 孙; 祖师; 教你 and 教他 jiāo; 三更 sāngēng (not gèng); 倒背着手 dào bèi; 筋斗 jīndǒu; 斜月
-xiéyuè; 拄 zhǔ; 时辰 shíchen; 一只木筏 zhī but 只朝着 zhǐ; 姓 / 性 both xìng.
+xiéyuè; 拖着 tuōzhe; 喝道 hèdào (not hē); 时辰 shíchen; 一只木筏 zhī but 只朝着 zhǐ; 姓 / 性 both xìng.
 
-**For the voice**: ¶14 is angry (怒喝道), though the words don't say so. The riddle in ¶10 is a thought: he never says it
+**For the voice**: ¶14 is shouted (喝道; the book 怒喝道). The riddle in ¶10 is a thought: he never says it
 to the others (暗暗在心).

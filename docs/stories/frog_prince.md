@@ -137,8 +137,8 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | ¶ | sentence | from |
 |---|---|---|
 | 1 | In the old days, when wishing still helped, there lived a king whose youngest daughter was so beautiful that the sun itself, which has seen so much, marvelled whenever it shone on her face. | F1, F2, F3 |
-| 2 | Near the castle, in a great dark forest, was a cool well. | F4, F5, F6 |
-| 2 | On hot days the princess sat on the grass at its edge, under an old linden tree, with her favourite plaything, a golden ball. She threw it high and caught it again. | F5, F6, F7, F8; ours: the grass at the edge (the book has grass beside the well) |
+| 2 | Near the castle, in a great dark forest, a cool well lay level with the grass. | F4, F5, F6; ours: level with the grass, so that the ball can roll in |
+| 2 | On hot days the princess sat at its edge, under an old linden tree, with her favourite plaything, a golden ball. She threw it high and caught it again. | F5, F6, F7, F8 |
 | 3 | One day the ball missed her hand and rolled over the grass, straight into the water. | F9, F10; ours: over the grass |
 | 3 | Down, down it sank, deeper than anyone could see. | F11, F12 |
 | 4 | She cried, louder and louder. | F13 |
@@ -154,16 +154,18 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 7 | "I promise," said the princess. | F23 |
 | 7 | But she thought, "What nonsense! | F24 |
 | 7 | A frog sits in the water and croaks. He can't be anyone's companion!" | F24 |
-| 8 | Down went the frog, and up he came with the golden ball in his mouth, and tossed it onto the grass. | F25 |
-| 8 | She snatched it up, and ran. | F26 |
+| 8 | Down went the frog, and up he came with the golden ball, and tossed it onto the grass. | F25 |
+| 8 | She snatched it up in delight, and ran. | F26 |
 | 9 | "Wait! Take me with you!" called the frog. | F27 |
 | 9 | "I can't run like you!" | F27 |
 | 9 | She did not listen, and soon she had forgotten him. | F28 |
 | 9 | The poor frog had to climb back into his well. | F28, F29 |
 | 10 | But there was one who had not forgotten him. | F63, F72; ours: said here, where she forgets; the book tells of Henry's grief only at the end |
-| 10 | In another kingdom, as evening fell, a servant named Henry stood beside an empty carriage, three iron bands around his chest. | F59, F61, F62, F63; ours: this look at him, the evening, the empty carriage, the bands seen on his chest |
-| 11 | The next day the princess sat at dinner with the king and his court. Splish, splash, splish, splash: something came creeping up the marble stairs, and knocked. She opened the door, and there sat the frog. | F30, F31, F32, F33 |
-| 11 | She slammed it shut, her heart pounding. | F34, F35 |
+| 10 | In another kingdom, a servant named Henry polished an empty carriage, as he did every evening, three iron bands around his chest. | F59, F61, F62, F63; ours: this look at him, the polishing, every evening, the empty carriage, the bands seen on his chest |
+| 11 | The next day the princess sat at dinner with the king and his court. | F30 |
+| 11 | Splish, splash, splish, splash: something came creeping up the marble stairs, and knocked. | F31, F32 |
+| 11 | She opened the door, and there sat the frog. | F33 |
+| 11 | She slammed the door, her heart pounding. | F34, F35 |
 | 12 | "Is there a giant at the door?" asked the king. | F35 |
 | 12 | "No, Father. | F36 |
 | 12 | A horrid frog. | F36 |
@@ -174,10 +176,12 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 15 | Go and let him in." | F42 |
 | 16 | In hopped the frog, close at her heels. | F43 |
 | 16 | "Lift me up beside you!" | F44 |
-| 16 | She hung back, until the king ordered it. Up on the table he ate heartily from her golden plate, and she could hardly swallow a bite. | F44, F45, F46, F48 |
+| 16 | She hung back, until the king ordered it. | F45 |
+| 16 | Then the frog hopped onto the table and ate heartily from her golden plate, and she could hardly swallow a bite. | F46, F48 |
 | 17 | "Now I am tired," said the frog. | F49 |
 | 17 | "Carry me up to your silken bed." | F49 |
-| 17 | The princess began to cry. That cold frog, in her clean little bed! | F50 |
+| 17 | The princess began to cry. | F50 |
+| 17 | She did not even dare to touch that cold frog. | F50 |
 | 18 | The king grew angry. | F51 |
 | 18 | "Never look down on someone who helped you when you were in need." | F51 |
 | 19 | So she picked the frog up with two fingers, carried him upstairs and put him in a corner. | F52 |
@@ -186,10 +190,14 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 20 | She snatched him up and threw him with all her might against the wall. | F54 |
 | 20 | "Now you will have your rest, you horrid frog!" | F55 |
 | 21 | But when he fell, he was a frog no longer. There stood a king's son in a green coat, with beautiful, friendly eyes. | F56; ours: that he is standing, and his green coat (it tells a child who he is) |
-| 22 | "A wicked witch turned me into a frog," he told her by candlelight, "and no one but you could set me free." This time she did not forget her promise. She gave him her hand, and, as her father wished, he became her dear companion and her husband. | F58, F63, F57a, F57; ours: the candle, "this time", that she gives him her hand, and that he tells her before he becomes her husband (in the book just after) |
-| 23 | In the morning the sun woke them, and a carriage came driving up with eight white horses, with white ostrich feathers on their heads. Up at the back stood the prince's servant, Faithful Henry, with the three iron bands around his chest. | F60, F61, F62, F63; ours: the bands seen around his chest (the book: um sein Herz, around his heart) |
-| 24 | He had worn them since the day his master became a frog, to keep his heart from bursting with sorrow. | F63 |
-| 24 | Now he had come to take his master home. He helped them both in and climbed up behind, full of joy. | F64, F65 |
+| 22 | "A wicked witch turned me into a frog," he told her by candlelight, "and no one but you could set me free." | F58; ours: the candle, and that he tells her before he becomes her husband (in the book just after) |
+| 22 | This time she did not forget her promise. | F57a; ours: "this time" |
+| 22 | She gave him her hand, and, as her father wished, he became her dear companion and husband. | F57; ours: that she gives him her hand |
+| 23 | In the morning the sun woke the castle, and a carriage came driving up, drawn by eight white horses with ostrich feathers on their heads. | F60, F61; ours: the castle, for "them" |
+| 23 | Up at the back stood the prince's servant, Faithful Henry, with the three iron bands around his chest. | F62, F63; ours: the bands seen around his chest (the book: um sein Herz, around his heart) |
+| 24 | A smith had closed them round him the day his master became a frog, to keep his heart from bursting with sorrow. | F63; ours: the smith (the book: he had them laid there) |
+| 24 | Now he had come to take his master home. | F64 |
+| 24 | He helped them both in and climbed up behind, full of joy. | F65 |
 | 25 | They had not gone far when, crack! | F66 |
 | 25 | The prince turned round. | F67 |
 | 25 | "Henry, the carriage is breaking!" | F67 |

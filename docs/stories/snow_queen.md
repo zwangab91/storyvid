@@ -121,6 +121,8 @@ Manuscript `paperwing/runs/snow_queen_long_en.txt`, captions `paperwing/runs/sno
 | F100 | Now the Snow Queen might come home | Sneedronningen maatte gjerne komme hjem | 7th story |
 | F101 | The river brought the boat in to land | Floden drev Baaden lige ind imod Land | 3rd story |
 | F102 | Every flower stood dreaming its own story, but none of them knew anything of Kay | Men hver Blomst stod i Solen og drømte sit eget Eventyr eller Historie, af dem fik lille Gerda saa mange, mange, men Ingen vidste noget om Kay. | 3rd story |
+| F103 | Kay soon mimics and mocks everyone in the street | Han kunde snart tale og gaae efter alle Mennesker i hele Gaden | 2nd story |
+| F104 | He teased even little Gerda, who loved him with all her soul | derfor var det, han drillede selv den lille Gerda, som med hele sin Sjæl holdt af ham | 2nd story |
 
 ## Characters
 
@@ -182,14 +184,15 @@ ours), red shoes (F37), red berries (F56), roses again.
 | 2 | A grain in your eye, and you saw only what was wrong. | F6 |
 | 2 | A grain in your heart, and your heart became a lump of ice. | F7 |
 | 3 | Under the roofs of a big town lived two children, Kay and Gerda, who loved each other like brother and sister. | F8, F9, F10, F13 |
-| 3 | The roses between their windows met in an arch, and there they sat on two little stools. | F11, F12 |
-| 4 | "The white bees are swarming," said Grandmother, when the snow flew. | F14 |
-| 4 | "At night their queen looks in at the windows." | F15 |
+| 3 | The roses between their windows met in an arch, and there they sat on two little chairs. | F11, F12; ours: chairs for the book's stools, the same two they sit down on at the end (F76) |
+| 4 | When the snow flew, Grandmother said, "The white bees are swarming. | F14 |
+| 4 | At night their queen looks in at the windows." | F15 |
 | 4 | "Can the Snow Queen come in here?" asked Gerda. | F16 |
 | 4 | "Let her come!" said Kay. | F16 |
 | 4 | "I'll put her on the stove, and she'll melt." | F16 |
 | 5 | Then summer came, and under the roses they sang: | F17, F19 |
-| 6 | "Roses in the valleys grow; There the Christ-child we shall know." The church clock struck five. | F18; ours: English verse for the Danish couplet, 'know' for 'speak with' to make the rhyme (the Chinese caption keeps 'speak with'); F20 |
+| 6 | "Roses in the valleys grow; There the Christ-child we shall know." | F18; ours: English verse for the Danish couplet, 'know' for 'speak with' to make the rhyme (the Chinese caption keeps 'speak with'); F20 |
+| 7 | The church clock struck five. | F20 |
 | 7 | "Ow!" cried Kay. | F21 |
 | 7 | "Something pricked my heart, and something flew into my eye!" | F21 |
 | 7 | It was glass from the troll's mirror. | F22 |
@@ -197,14 +200,14 @@ ours), red shoes (F37), red berries (F56), roses again.
 | 7 | "It makes you ugly. | F23 |
 | 7 | And that rose is worm-eaten!" | F24 |
 | 7 | He tore it off. | F24 |
+| 7 | He mocked everyone now, even Gerda. | F103, F104 |
 | 8 | When winter came, a great white sleigh drove round the square. | F25 |
 | 8 | Kay hitched his little sledge behind, and off they raced into the whirling snow. | F26, F27 |
 | 8 | Frightened, he wanted to say the Lord's Prayer, but he could only remember his times tables. | F28, F97 |
 | 9 | Then the sleigh stopped, and the driver stood up, tall and shining white. | F29 |
 | 9 | It was the Snow Queen. | F29 |
-| 9 | Her kiss was colder than ice, and went right to his heart. | F30 |
+| 9 | Her kiss on his forehead was colder than ice, and went right to his heart. | F30 |
 | 9 | A second kiss, and he forgot Gerda and Grandmother. | F31 |
-| 9 | And away they flew, over sea and land. | F32 |
 | 10 | At home they said the river had taken him, and Gerda wept all winter. | F33, F34 |
 | 10 | "Kay is dead and gone," she said in spring. | F35 |
 | 10 | "I don't believe it," said the sunshine. | F35 |
@@ -212,20 +215,26 @@ ours), red shoes (F37), red berries (F56), roses again.
 | 10 | And in the end, neither did Gerda. | F36 |
 | 11 | She went to the river in the red shoes she loved best. | F37 |
 | 11 | "Did you take my playmate? | F38 |
-| 11 | Give him back, and you shall have them." | F38 |
-| 11 | She climbed into a boat to throw them, but the boat was not tied, and it carried her far away into the wide world. She asked every flower, but none of them knew of Kay. Autumn came, and on bare feet she walked through the falling leaves. | F39, F40, F101; F102; F41 |
+| 11 | Give him back, and you shall have my shoes." | F38 |
+| 11 | She climbed into a boat and threw them far out, but the boat was not tied, and it carried her away into the wide world. | F39, F40 |
+| 12 | Autumn came, and still she walked, on bare feet, through the falling leaves. | F41 |
 | 12 | In a dark forest, robbers seized her. | F42 |
-| 12 | "She shall play with me!" cried the robber girl. | F43 |
+| 12 | "She shall play with me!" cried the robbers' little girl. | F43 |
 | 12 | She listened gravely to Gerda's story, and slept with one arm round her and a knife in her other hand. | F44, F45 |
 | 13 | Above them two wood pigeons cooed, "We have seen Kay, in the Snow Queen's sleigh. She must be bound for Lapland." | F46, F47 |
 | 13 | In the morning the robber girl tied Gerda on her reindeer's back, and cut his rope. | F49 |
 | 13 | "Run home to Lapland!" | F48, F49; ours: "home", said by her |
-| 14 | Night and day he ran, under the northern lights, to Lapland and beyond, to a wise woman's house. | F51, F52, F90 |
+| 14 | Night and day he ran, under the northern lights, to a wise woman's house. | F51, F52, F90 |
 | 14 | "Give Gerda the strength of twelve men," he begged. | F52 |
-| 14 | "I can give her no greater power than she has," she whispered. | F53, F54 |
-| 14 | "See how people and animals must all help her, and how far she has come on bare feet. That power is in her heart, for she is an innocent child. Take her to the red berries. Then she must go on alone." At the red berries the reindeer kissed her, weeping, and turned back. There she stood, without shoes, without mittens, in the terrible cold. | F54; F55, F98; F53, F56; F56; F57 |
+| 14 | "I can give her no greater power than she has," the woman whispered. | F53, F54 |
+| 14 | "See how people and animals all help her, and how far she has come on bare feet. | F54 |
+| 14 | That power is in her heart, for she is an innocent child. | F55, F98 |
+| 14 | Take her to the bush with red berries. | F56 |
+| 14 | Then she must go on alone." | F56 |
+| 15 | At the bush the reindeer kissed her, weeping, and turned back, and she stood barefoot in the terrible cold. | F56, F57 |
 | 16 | Living snowflakes came at her: white hedgehogs, knots of snakes, fat little bears. | F58 |
-| 16 | Gerda said the Lord's Prayer, and her breath became bright little angels, with helmets and spears. They broke the snowflakes to pieces, and patted her bare feet, and on she went. | F59; F60, F99 |
+| 16 | Gerda said the Lord's Prayer, and her breath became bright little angels, with helmets and spears. | F59 |
+| 16 | They broke the snowflakes to pieces, and on she went. | F60 |
 | 17 | The Snow Queen's palace had a hundred halls, empty and shining. | F61 |
 | 17 | There sat Kay, blue with cold, laying pieces of ice together. | F62, F63 |
 | 17 | "Make the word Eternity," said the Snow Queen, "and you shall be free, and have the whole world and a pair of new skates." Then she flew away. He tried and tried, but he could not. | F64; F65; F63, F64 |
@@ -234,22 +243,26 @@ ours), red shoes (F37), red berries (F56), roses again.
 | 18 | Sweet little Kay! | F66 |
 | 18 | I have found you!" | F66 |
 | 18 | But he sat still, stiff and cold. | F66 |
-| 19 | She wept, and her hot tears fell on his breast, and went into his heart, and melted the ice, and ate away the glass. And she sang, "Roses in the valleys grow..." | F67; F18, F68 |
+| 19 | She wept, and her hot tears fell on his breast, and melted the ice in his heart, and the glass with it. | F67 |
+| 19 | And she sang, "Roses in the valleys grow..." | F18, F68 |
 | 20 | Then Kay wept too, and the glass rolled out of his eye. | F69 |
 | 20 | "Gerda! | F69 |
 | 20 | Sweet little Gerda! | F69 |
 | 20 | Where have you been so long? | F69 |
 | 20 | And where have I been?" | F69 |
-| 20 | The ice danced for joy, and lay down, and spelled Eternity. The Snow Queen might come home now: Kay was free. Gerda kissed his cheeks, and they bloomed. | F71; F72, F100; F70 |
-| 21 | Hand in hand they went out into the sun. | F73 |
-| 21 | By the red berries the reindeer was waiting. | F73 |
+| 20 | The ice danced for joy, and lay down, and spelled Eternity. | F71 |
+| 20 | Let the Snow Queen come home now! | F100 |
+| 20 | Kay was free. | F72 |
+| 21 | They went out hand in hand into the sun. | F73 |
+| 21 | The reindeer was waiting, to carry them home. | F73 |
 | 21 | The woods turned green, and they heard the bells of their own town. | F74 |
 | 22 | Up the stairs they went, to Grandmother's door. | F75 |
 | 22 | Nothing had changed. | F75 |
 | 22 | But Kay had to bend his head to come in, and they saw they were grown up. | F75; ours: he bends his head under the low garret door, so that the change can be seen |
 | 23 | Roses bloomed in at the window. | F76 |
-| 23 | Kay and Gerda sat down on their two little chairs, and Grandmother read from the Bible in God's bright sunshine: "Unless you become like children, you shall not enter the kingdom of God." | F76; F77 |
-| 24 | And all at once they understood the old hymn: "Roses in the valleys grow; There the Christ-child we shall know." | F78; F18; ours: the same English verse |
+| 23 | Kay and Gerda sat down on their two little chairs, and Grandmother read from the Bible in God's bright sunshine: "Unless you become like children, you shall not enter the kingdom of God." | F76, F77 |
+| 24 | And all at once they understood the old hymn: | F78; F18; ours: the same English verse |
+| 25 | "Roses in the valleys grow; There the Christ-child we shall know." | F78; F18; ours: the same English verse |
 | 26 | There they sat, grown up and yet children, children at heart. | F79 |
 | 26 | And it was summer, warm and blessed summer. | F79 |
 
