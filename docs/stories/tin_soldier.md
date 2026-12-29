@@ -145,57 +145,48 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 | ¶ | sentence | from |
 |---|---|---|
 | 1 | Once there were twenty-five tin soldiers, all brothers, for they were made from one old tin spoon. | F1, F2 |
-| 1 | In red and blue, no taller than your finger, they looked straight ahead, their muskets at their shoulders. | F3, F4; ours: "no taller than your finger", the scale (the maid holds him between two fingers, F58) |
+| 1 | They wore red and blue uniforms, stood no taller than your finger, and looked straight ahead, their muskets at their shoulders. | F3, F4; ours: "no taller than your finger", the scale (the maid holds him between two fingers, F58) |
 | 1 | "Tin soldiers!" cried a little boy, lifting the lid of their box. | F5; ours: that the same boy lifts the lid (the book: the lid was taken off) |
 | 1 | It was his birthday. | F6 |
 | 2 | They were all alike, except one. | F7 |
 | 2 | He had only one leg, for he was made last, and there was not enough tin for two. | F8 |
-| 2 | But he stood as firmly on it as the others on two. | F9 |
+| 2 | But on his one leg he stood as firm and steadfast as the others on two. | F9 |
 | 3 | On the table stood a paper castle, and in its doorway a little dancer, cut out of paper too. | F11, F12, F15 |
 | 3 | On her blue ribbon shone a spangle as big as her face. | F13, F14 |
 | 3 | She held one leg up so high that the tin soldier could not see it, and thought she had only one, like him. | F16 |
-| 4 | "That is the wife for me," he thought. | F17 |
+| 4 | "That would be a wife for me," he thought. | F17 |
 | 4 | "But she lives in a castle. | F18 |
-| 4 | I have only a box, with twenty-five of us in it." | F18 |
-| 4 | And he lay down behind a snuffbox to watch her. | F19 |
-| 5 | When the house was asleep, the toys held a dance. | F20, F21 |
-| 5 | Only two never stirred: the little dancer, on the tip of her toe, and the tin soldier, just as steadfast, who never took his eyes off her. | F22, F23, F24 |
-| 6 | The clock struck twelve, and snap! up sprang a small dark troll from the snuffbox. | F25 |
+| 4 | I have only a box, with twenty-five of us in it. Still, I must get to know her." And from behind a snuffbox he watched her. | F18; F19 |
+| 5 | At night, when everyone had gone to bed, the toys paid visits, made war and held a ball. The other tin soldiers rattled in their box, but they could not get the lid off. Only two never stirred: the little dancer, on the tip of her toe, and the tin soldier, just as steadfast on his one leg. He never took his eyes off her. | F20, F21; F22, F23, F24 |
+| 6 | The clock struck twelve, and snap! off sprang the lid of the snuffbox. There was no snuff in it, but a little black troll. It was a trick box. | F25 |
 | 6 | "Tin soldier, keep your eyes to yourself!" | F26 |
 | 6 | The tin soldier pretended not to hear. | F27 |
 | 6 | "Just wait till tomorrow!" said the troll. | F28 |
 | 7 | In the morning the children stood him on the windowsill. | F29; ours: that the children do it (the book: he was put in the window when the children were up) |
-| 7 | Was it the troll, or only the draught? | F30 |
-| 7 | The window flew open, and he fell three floors down. | F30 |
-| 7 | He landed on his cap, his bayonet stuck between the cobblestones, his one leg in the air. | F31 |
-| 8 | The maid and the little boy hurried down, and almost stepped on him. | F32 |
+| 7 | All at once the window flew open. Was it the troll, or only the draught? Down he fell, three floors, and landed on his cap, his bayonet stuck between the cobblestones, his one leg in the air. | F30; F31 |
+| 8 | The maid and the little boy hurried down to look. They almost stepped on him, and never saw him. | F32 |
 | 8 | He had only to call, "Here I am!" | F33 |
 | 8 | But he was in uniform, and did not think it proper to shout. | F34 |
 | 9 | Then came the rain, and after the rain, two street boys. | F35 |
-| 9 | They folded a newspaper into a boat, stood him in it, and ran clapping beside him as he sailed down the gutter. | F36, F37 |
+| 9 | They folded a newspaper into a boat and stood him in it. Away he sailed down the gutter, and they ran beside him, clapping. | F36, F37 |
 | 10 | What waves there were in that gutter! | F38 |
 | 10 | The boat rocked and spun, and the tin soldier trembled. | F39 |
 | 10 | But he looked straight ahead, his musket at his shoulder. | F40 |
 | 11 | Then the boat shot under a long plank, and it was as dark as in his box. | F41 |
-| 11 | "If only the little dancer were here beside me," he thought, "it could be twice as dark." | F42 |
+| 11 | "If only the little dancer were here in the boat," he thought, "I would not mind if it were twice as dark." | F42 |
 | 12 | Out came a great water rat. | F43 |
 | 12 | "Show me your passport!" | F44 |
 | 12 | The tin soldier said nothing, and held his musket tighter. | F45 |
-| 12 | The boat rushed on. | F46 |
-| 12 | "Stop him!" cried the rat, gnashing his teeth. | F46, F47 |
-| 12 | "He hasn't paid the toll!" | F47 |
-| 13 | Where the plank ended, the gutter plunged into a canal, as dangerous to him as a waterfall is to us. | F48 |
+| 12 | The boat rushed on, and the rat after it, gnashing his teeth. "Stop him!" he cried to the sticks and straws. "He hasn't paid! He hasn't shown his passport!" | F46; F46, F47; F47 |
+| 13 | Where the plank ended, the gutter plunged into a canal, a drop as dangerous to him as a great waterfall is to us. | F48 |
 | 13 | He never blinked. | F49 |
-| 13 | The boat spun three times, four times, filled to the brim, and the water closed over his head. | F50, F51 |
+| 13 | The boat spun three or four times, filled to the brim, and the water closed over his head. | F50, F51 |
 | 14 | He thought of the little dancer, whom he would never see again. | F52 |
 | 14 | Then the paper came apart, and a great fish swallowed him. | F53 |
 | 15 | It was darker in there than under the plank, and very narrow. | F54 |
 | 15 | But the tin soldier lay steadfast, his musket at his shoulder. | F55 |
-| 16 | At last the fish lay still. | F56 |
-| 16 | Bright light broke in, and a voice cried, "Tin soldier!" | F56 |
-| 16 | The fish had been sold at the market, and the maid had cut it open. | F57 |
-| 17 | She carried him between two fingers into the parlour. | F58 |
-| 17 | How strange the world can be! | F59 |
+| 16 | The fish darted and twisted, and at last lay still. Bright light broke in, and a voice cried, "Tin soldier!" The fish had been caught and sold at the market, and now, in the kitchen, the maid had cut it open. | F56; F57 |
+| 17 | She carried him between two fingers into the parlour, and they stood him on the table. How strange the world can be! | F58; F59 |
 | 17 | It was the very same room, the same children, and there was the little dancer, still on one leg. | F60, F61 |
 | 17 | She was steadfast too. | F61 |
 | 18 | The tin soldier nearly wept tears of tin, but that would not have been proper. | F62 |
@@ -212,9 +203,7 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 | 21 | She blazed up, and was gone. | F70 |
 | 21 | And the tin soldier melted to a little lump. | F71 |
 | 22 | Next morning, when the maid took out the ashes, she found him: a little tin heart. | F72; ours: the time of day (the book: the next day) |
-| 22 | Of the dancer there was only the spangle, burnt as black as coal. | F73 |
-| 23 | There had not been enough tin for two legs. | F8; ours: said again here, as the opening's words |
-| 23 | But there was enough for a whole heart. | F72; ours: the closing thought, the spoon's last tin answered by the heart |
+| 22 | Of the dancer, though, there was only the spangle, burnt as black as coal. | F73 |
 
 ## Ours
 

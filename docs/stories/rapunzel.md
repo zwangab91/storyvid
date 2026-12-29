@@ -132,7 +132,7 @@ like the studio film's figures**; the "never" at the end of each look says how.
 
 | ¶ | sentence | from |
 |---|---|---|
-| 1 | Once upon a time a man and his wife had wished and wished for a child, and at last God gave them hope. | F1 |
+| 1 | Once upon a time a man and his wife had wished and wished for a child, and at last the wife had hope: God was sending them one. | F1 |
 | 2 | Behind their house lay a splendid garden with a high wall, and nobody dared go in. | F2, F3, F6 |
 | 2 | It belonged to an enchantress, and all the world was afraid of her. | F3 |
 | 3 | From a little window the woman saw a bed of rapunzel, salad leaves so fresh and green that she longed to eat some. | F2, F4, F9, F50; ours: "salad leaves", said at once so that a child knows what rapunzel is |
@@ -140,65 +140,47 @@ like the studio film's figures**; the "never" at the end of each look says how.
 | 3 | "If I can't have any," she said, "I shall die." | F6 |
 | 4 | Her husband loved her. | F7 |
 | 4 | "Cost what it may," he thought, "she shall have some." | F7 |
-| 4 | At dusk he climbed the wall and snatched up a handful, and she made a salad and ate every leaf. | F8, F9 |
+| 4 | At dusk he climbed the wall and in great haste dug up a handful, and she made a salad and ate every leaf. | F8, F9 |
 | 5 | It was so good, so very good, that the next day she longed for it three times as much. | F10 |
 | 5 | But when he climbed over the wall again, there stood the enchantress. | F11 |
-| 6 | "How dare you steal my rapunzel like a thief?" | F12 |
-| 6 | "Have mercy!" said the man. | F13 |
+| 6 | "How dare you," she cried, "steal my rapunzel like a thief? You shall be sorry for it!" "Have mercy!" said the man. | F12, F13 |
 | 6 | "Without it my wife would die." | F13 |
 | 6 | "Then take all you like," said the enchantress, "but give me the child she will have. | F14 |
 | 6 | I will care for it like a mother." | F14 |
 | 6 | In his fear, he promised. | F15 |
-| 7 | As soon as the baby was born, the enchantress came, named the girl Rapunzel, and took her away. | F16 |
+| 7 | As soon as the baby was born, the enchantress came, named the girl Rapunzel, after the leaves, and took her away. | F16; ours: "after the leaves", said for the listener |
 | 7 | And the cradle by the little window stood empty. | ours: the parents' loss as one quiet picture; the book says nothing of them after F16 |
 | 8 | Rapunzel grew to be the loveliest child under the sun. | F17 |
-| 8 | But when she was twelve, the enchantress shut her in a tower in the forest. | F18 |
-| 8 | It had no stairs and no door, only a little window at the top. | F18 |
+| 8 | But when she was twelve, the enchantress shut her away from all the world, in a tower in the forest. Thorns grew at its foot, and it had no stairs and no door, only a little window at the top. | F18, F35, F42; ours: the thorns named here, ready for the king's son's fall |
 | 9 | There she grew up, alone. | F22, F23; ours: "grew up", for the book's few years, so that she is a grown young woman when the king's son comes |
 | 9 | To pass the time she sang, and her sweet voice went out over the trees. | F23; ours: "over the trees", the picture the last line comes back to |
 | 9 | One day the king's son rode by. | F22 |
 | 9 | He stopped his horse and listened. | F22 |
 | 10 | He could find no door, but every day he came to listen, until, from behind a tree, he heard the old enchantress call: | F24, F25, F26, F33 |
 | 11 | "Rapunzel, Rapunzel, Let down your hair!" | F19, F26 |
-| 12 | Rapunzel's hair was like spun gold, two long braids wound round and round her head. | F20, F21; ours: two braids (the book says only braids), and wound round her head when they are not let down |
-| 12 | She looped them over an iron hook, and down they fell, twenty ells, to the grass. | F21, F27; ours: iron, the grass |
+| 12 | Rapunzel's hair was like spun gold, two long braids, pinned up in coils. She let them loose, wound them round an iron hook, and down they fell, twenty ells, to the ground. | F20, F21, F27; ours: two braids (the book says only braids), the coils, iron, the ground |
 | 12 | And up climbed the enchantress. | F21, F27 |
 | 13 | "I will try my luck on that ladder," thought the king's son, and the next evening he called: | F27, F28 |
 | 14 | "Rapunzel, Rapunzel, Let down your hair!" | F28 |
 | 15 | Down came the golden braids, and up he climbed. | F20, F28 |
 | 16 | Rapunzel was frightened, for she had never seen a man. | F29 |
-| 16 | But he spoke to her like a friend. | F30 |
-| 16 | "Your song gave my heart no rest." | F30; ours: said aloud, where the book reports it |
-| 17 | He asked if she would be his wife. | F31 |
-| 17 | "He will love me more than the old woman does," thought Rapunzel, and she said yes, and laid her hand in his. | F31 |
-| 18 | "Bring a skein of silk each time," she said, "and I will weave a ladder to climb down." | F32 |
-| 18 | So he came every evening, and every evening the ladder grew a little longer. | F32, F33; ours: the ladder seen growing |
-| 19 | The old woman came by day. | F33 |
-| 19 | And once Rapunzel said, "Dame Gothel, why are you so much heavier to pull up than the young king's son?" | F34 |
+| 16 | But he spoke to her kindly. "Your song gave my heart no rest." | F30; F30; ours: said aloud, where the book reports it |
+| 17 | Then Rapunzel was not afraid any more. And when he asked if she would be his wife, she thought, "He will love me more than the old woman does," and she said yes, and laid her hand in his. | F31 |
+| 18 | "I will gladly go with you," she said. "Bring a skein of silk each time, and I will weave a ladder to climb down." So he came every evening, and every evening the ladder grew a little longer, until it reached nearly to the ground. | F32, F33; ours: the ladder seen growing, nearly to the ground |
+| 19 | The old woman came by day, and Rapunzel called her Dame Gothel. And once, without thinking, she said, "Dame Gothel, why are you so much heavier to pull up than the young king's son?" | F33, F34; ours: "without thinking" |
 | 20 | "You wicked child!" cried the enchantress. | F35 |
-| 20 | "I thought I had shut you away from all the world!" | F35 |
-| 20 | She seized her scissors, and snip, snap, the golden braids lay on the floor. | F20, F36 |
-| 21 | Without pity she took Rapunzel, her hair loose about her shoulders, to a wild and empty land, to live in sorrow and want. | F37, F44, F52; ours: the hair left loose to her shoulders, where the braids were cut |
-| 22 | That same evening she hung the golden braids from the hook. | F38 |
-| 22 | The king's son called, and down they came, and up he climbed. | F38, F39 |
+| 20 | "I thought I had shut you away from all the world, and you have deceived me!" She seized her scissors, and snip, snap, the golden braids lay on the floor. | F35; F20, F36 |
+| 21 | Without pity she took Rapunzel, her hair loose about her shoulders, to a wild and empty land, and left her there, poor and alone. | F37, F44, F52; ours: the hair left loose to her shoulders, where the braids were cut |
+| 22 | That same evening she fastened the golden braids to the hook, and waited. The king's son called, and down they came, and up he climbed. | F38; F38, F39; ours: "and waited" |
 | 22 | But there stood the enchantress. | F39 |
-| 22 | "The pretty bird is gone from the nest," she cried, "and sings no more. | F40 |
-| 22 | You will never see her again." | F41 |
-| 23 | Wild with grief, he leapt from the tower. | F42 |
-| 23 | He did not die, but the thorns below took the sight from his eyes. | F42 |
-| 24 | For years he wandered blind through the forest, in snow and sun, eating roots and berries and weeping for his dear wife. | F43, F44; ours: snow and sun, the years as seasons |
-| 25 | At last he came to that wild land where Rapunzel lived with her twins, a boy and a girl. | F44 |
-| 25 | He heard singing. | F45; ours: singing, where the book says only a voice |
-| 25 | He stood still and listened. | F45; ours: he stops and listens, as he did under the tower (F22) |
-| 26 | He knew that voice. | F45 |
-| 26 | He went toward it, his hands held out before him. | F45; ours: his hands held out, a blind man's walk |
+| 22 | "The pretty bird is gone from the nest," she mocked, "and sings no more. Rapunzel is lost to you. You will never see her again." | F40; F41 |
+| 23 | Wild with grief, he sprang from the tower, down into the thorns. He did not die, but they took the sight from his eyes. | F42 |
+| 24 | For years he wandered blind through the forest, in snow and sun, eating roots and berries and weeping for his dear wife. And in the wild land Rapunzel lived, poor as she was, with the twins she had borne, a boy and a girl, and sang to them. At last he came there. He heard singing. He stood still and listened. | F43, F44, F45; ours: snow and sun, the years as seasons; she sings to the twins, and he stops and listens as he did under the tower (the book says only a voice) |
+| 26 | The voice seemed so familiar. He went towards it, his hands held out before him. | F45; F45; ours: his hands held out, a blind man's walk |
 | 26 | And Rapunzel knew him, and threw her arms round his neck and wept. | F46 |
-| 27 | Two of her tears fell on his eyes, and they grew clear again. | F47 |
+| 27 | Two of her tears fell on his eyes, and his eyes grew clear again. | F47 |
 | 27 | He saw Rapunzel, and he saw his little boy and his little girl. | F44, F47; ours: whom he sees first |
-| 28 | She laid her hand in his, and he led them home to his kingdom. | F48; ours: her hand in his again, as when she said yes (F31) |
-| 28 | The people met them with joy, and they lived happily for a long, long time. | F48 |
-| 29 | In their garden she planted a bed of rapunzel, with no wall round it, and anyone who longed for some could pick a handful. | ours: the closing picture, the enchantress's garden turned round: the same plant, no wall, a handful for whoever longs for it |
-| 29 | And in the evenings she sang, and her song went out over the trees, as far as it liked. | ours: the closing picture; her voice (F23), with nothing to keep it in |
+| 28 | She laid her hand in his, and he led them home to his kingdom, and the people met him with joy. In the evenings she sang at the open door, and her song went out over the trees, as far as it liked. And they lived happily for a long, long time. | F48; ours: her hand in his again, as when she said yes (F31); her song in the evenings, at an open door |
 
 ## Ours
 

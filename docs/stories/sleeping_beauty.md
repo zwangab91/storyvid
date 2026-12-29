@@ -79,15 +79,21 @@ Perrault's tale, where the English title "Sleeping Beauty" comes from, is a diff
 
 ## Characters
 
-Everyone lives in the German lands of the old fairy-tale past, drawn as the late Middle Ages (about 1400): linen,
-wool and leather, no zips, no lace collars, no crinolines, no wigs. Nobody looks like the studio films: see each row.
+Everyone lives in the German lands of the old fairy-tale past. The book gives no century; ours is the late Middle Ages
+(about 1400): linen, wool and leather, no zips, no lace collars, no crinolines, no wigs. Nobody looks like the studio
+films: see each row.
+
+What could be confirmed, and only for England (Calthrop, *English Costume*, Gutenberg #33020): the King's and Queen's
+long belted gowns, wide sleeves, plain gold circlet and netted hair about 1400, and the prince's slashed sleeves,
+feathered hat and soft boots about 1500. For Germany nothing was confirmed; the kitchen boy's breeches, the old man's
+smock and felt hat, the brick hearth and the red-tiled roof were not confirmed at all. They are our choice.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | The King | silent: about 35 at the feast, 50 on the day of the sleep, and 50 still when he wakes | silent: broad and warm-faced, short brown beard, grey in it by the second age; not small, round or comic | silent: a long belted wool gown of walnut brown with a fur edge, a plain narrow gold circlet; at the second age the same gown | the Queen's husband, the girl's father (F1, F4) |
-| The Queen | silent: about 30 at the start, 45 on the day of the sleep and when she wakes | silent: tall, soft oval face, dark-blond hair pinned up under a white linen veil | silent: a high-waisted long wool gown of deep teal with wide sleeves, a thin gold circlet over the veil; at the pool a long white linen shift under the gown, its hem lifted to the knee, only her feet in the water | the King's wife, the girl's mother (F1, F4) |
+| The Queen | silent: about 30 at the start, 45 on the day of the sleep and when she wakes | silent: tall, soft oval face, dark-blond hair pinned up under a white linen veil | silent: a high-waisted long wool gown of deep teal with wide sleeves, a thin gold circlet over the veil; at the pool she is bathing (F2: "im Bade saß"): shown at its edge, wrapped from shoulders to feet in a long white linen cloth | the King's wife, the girl's mother (F1, F4) |
 | The frog | silent | silent: a small common frog, green-brown, the size of the Queen's palm, wet and shining. No crown, no clothes: it is no prince | none | it speaks to the Queen once and is not seen again (F2, F3) |
-| The King's daughter, later called Briar Rose | a newborn at the feast (F4); fifteen that very day when she is pricked (F17); fifteen still when she wakes (silent: nothing in the castle has aged) | "so schön" (F4, F47); "schön, sittsam, freundlich und verständig" (F16). Silent: chestnut-brown hair in two long braids, brown eyes, freckles, a lively, curious face. Never golden curls, never a black headband | silent: as a baby, white linen swaddling tied with one ribbon of rose-hip red; at fifteen a plain ankle-length wool kirtle of rose-hip red over a white linen shift, narrow laced sleeves, soft leather shoes; the same dress asleep and awake; at the wedding the same red in finer cloth, with a wreath of wild roses. Never a pink or blue ball gown, never bare shoulders | the King and Queen's only child (F1, F4) |
+| The King's daughter, later called Briar Rose | a newborn at the feast (F4); fifteen that very day when she is pricked (F17); fifteen still when she wakes (silent: nothing in the castle has aged) | "so schön" (F4, F47); "schön, sittsam, freundlich und verständig" (F16). Silent: chestnut-brown hair in two long braids, brown eyes, freckles, a lively, curious face. Never golden curls, never a black headband | silent: as a baby, white linen swaddling tied with one ribbon of rose-hip red; at fifteen a plain ankle-length wool kirtle of rose-hip red over a white linen shift, narrow laced sleeves, soft leather shoes; the same dress asleep and awake; at the wedding the same red in finer cloth, with a wreath of wild roses. Never a pink or blue ball gown, never bare shoulders | the King and Queen's long-wished-for child (F1, F4). silent: the only one |
 | The wise women, all thirteen | silent: every age from twenty-five to eighty | "weise Frauen" (F5): women with magic gifts ("Wundergaben", F7), not fairies. No wings, no wands, no pointed hats, no sparkles, all human height | silent: long wool gowns and mantles of country cloth in thirteen different colours; see the list under this table | "ihrer dreizehn in seinem Reiche" (F6); twelve are the King's guests, one is not asked |
 | The twelfth wise woman | silent: the youngest, about twenty-five | "trat … hervor, die ihren Wunsch noch übrig hatte" (F13). Silent: small and slight, round freckled face, straw-pale hair in one braid over her shoulder; always the last in the line, so that a child can pick her out | silent: a dove-grey gown and a plain white linen headcloth, no jewel | she softens the thirteenth's spell and cannot undo it (F13, F14) |
 | The thirteenth wise woman | silent: about sixty | "ohne jemand zu grüßen oder nur anzusehen", "mit lauter Stimme" (F10). Silent: tall and straight, iron-grey hair pulled back, a square, angry human face, her eyes past everyone. A wise woman like the others, not a monster: no horns, no green or purple skin or light, no staff, no raven, no flames, no dragon, no crooked nose | silent: a dark ochre-brown travelling cloak, dusty at the hem from the road, over a plain brown gown; her hands empty | one of the thirteen; not invited (F6, F10). The book never gives her a name and never sees her again after F12 |
@@ -121,7 +127,7 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
 | what | the book | how to draw it |
 |---|---|---|
 | The castle | "Schloß", with a hall (F26), a kitchen (F43), a yard and a stable (F27, F42), a roof with a flag (F31), an old tower (F18) and trees before it (F30) | silent: a modest stone castle of about 1400: thick grey walls, a steep red-tiled roof, one round old tower of rougher, darker stone. No forest of white spires and blue cones |
-| The pool | "im Bade", "aus dem Wasser ans Land" (F2) | silent: a small stone-edged pool in the castle garden, in summer; the Queen at its edge, dressed or wrapped in a cloth |
+| The pool | "im Bade", "aus dem Wasser ans Land" (F2) | silent: that it is a pool; a small stone-edged one in the castle garden, in summer; the Queen at its edge, wrapped in a long linen cloth |
 | The cradle | silent (the word is ours) | one carved wooden cradle on rockers: empty in ¶1, the girl in it in ¶3, the same one at the feast |
 | The golden plates | "zwölf goldene Teller" (F6) | twelve, plain gold, all alike, on a white cloth, in two rows of six |
 | The spindle | "Spindel" (F11, F21), a thing "das so lustig herumspringt" (F23) | a hand spindle: a smooth wooden stick a hand and a half long, pointed at the end, with a round wooden whorl, hanging and turning on its thread. **No spinning wheel anywhere in the film**: the book has none |
@@ -130,7 +136,7 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
 | The winding stair, the little door, the key | "die enge Wendeltreppe", "eine kleine Thüre", "ein verrosteter Schlüssel" (F19, F20) | worn stone steps turning upward; a low plank door; one big iron key red with rust, already in the lock |
 | The tiny room | "in einem kleinen Stübchen", with a bed (F21, F25) | round stone walls, one small window, one narrow wooden bed with white linen, a stool. From F25 on show only the bed and the window: the book says nothing more of the old woman, so she must neither vanish in a shot nor sit there afterwards |
 | The hall | "der Saal", with the throne raised ("oben bei dem Throne", F44) | the hall of the feast, the sleep and the waking (silent: and of the wedding): one room, long tables, two wooden thrones on one step |
-| The kitchen | hearth, roast, wall with flies (F27, F28, F43) | silent: a brick hearth, one roast on a spit, a white wall. Asleep, the flames stand quite still, low and folded like cut paper; awake, they leap |
+| The kitchen | hearth, roast, wall with flies (F27, F28, F43) | silent: a brick hearth, one roast on a spit (the German names no spit), a white wall. Asleep, the flames stand quite still, low and folded like cut paper; awake, they leap |
 | The black hen | "vor dem schwarzen Huhn, das sollte gerupft werden" (F43) | a black hen lying on the board before the maid; when she plucks, only black feathers flying |
 | The hedge | "Dornenhecke"; round the castle and higher than its flag (F31); on the day "lauter große schöne Blumen" (F41) | wild briar: long arching stems, hooked thorns, dark green, not one flower for a hundred years. A ring round the castle, taller than the roof when seen from outside, with open sky above the yard inside. On the day: covered in big, five-petalled wild roses, pink and white. The hedge of ¶28 is another, ordinary one |
 | The flag | "die Fahne auf dem Dach" (F31) | one plain rose-hip-red flag on the roof ridge, no arms and no letters; it hangs limp in the sleep |
@@ -149,7 +155,7 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
 | 4 | But there were thirteen wise women, and the King had only twelve golden plates. | F6 |
 | 4 | So one had to stay at home. | F6 |
 | 5 | After the feast, the wise women gave the child their magic gifts: the first goodness, the second beauty, the third riches, and so on, to the eleventh. | F7, F8, F9 |
-| 6 | Only the twelfth was left when in came the thirteenth. No one had asked her, and she came to take her revenge. She greeted no one. | F9, F10, F13; F10 |
+| 6 | Only the twelfth was left when in came the thirteenth. No one had asked her, and she came to take her revenge. She greeted no one. | F9, F13, F6, F10 |
 | 6 | She looked at no one. | F10 |
 | 6 | "In her fifteenth year," she cried, "the King's daughter shall prick herself with a spindle and fall down dead!" | F10, F11 |
 | 6 | And without another word, she turned and walked out. | F12 |
@@ -177,8 +183,8 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
 | 17 | People called the sleeping princess Briar Rose. | F32 |
 | 17 | Now and then princes came, and tried to force their way through. | F33 |
 | 17 | But the thorns held together as if they had hands, and the young men were caught and died. | F34 |
-| 18 | After long, long years, another prince heard an old man tell of Briar Rose, and of the princes who had died in the thorns. "I am not afraid," he said. | F35, F36, F37, F38 |
-| 18 | "I will go and see her." | F38; F39 |
+| 18 | After long, long years, another prince heard an old man tell of Briar Rose, and of the princes who had died in the thorns. "I am not afraid," he said. | F35, F36, F37, F38; ours: that the old man tells of the deaths (the book: the prince knows of them from his grandfather) |
+| 18 | "I will go and see her." | F38 |
 | 19 | Now the hundred years were just over, and the day had come for her to wake. | F40 |
 | 19 | When the prince came to the hedge, it was nothing but roses. | F41; ours: roses for the book's "große schöne Blumen", from her name |
 | 19 | He did not lift a hand. | F41; ours: said outright, for "thaten sich von selbst auseinander"; it answers the thorns' hands |
@@ -202,7 +208,7 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
 | 25 | The roast sizzled again. The cook gave the boy his box on the ear, a hundred years late, and the boy yelled. And the maid finished plucking the hen. | F52; F53; ours: "a hundred years late", the storyteller's joke on F29 and F40 |
 | 26 | Then the wind got up, and every leaf stirred, and above the roses the flag flew again. | ours: the wind, the leaves and the flag of F30 and F31 wake too; the book stops at the hen |
 | 27 | Briar Rose and the prince were married with great splendour, and lived happily to the end of their days. | F54 |
-| 28 | To this day, when winter ends, a briar hedge is nothing but thorns. Then its day comes, and it is nothing but roses. | ours: the closing picture, any wild rose hedge today; ours: the closing picture; its words are those of F40 and F41 |
+| 28 | To this day, when winter ends, a briar hedge is nothing but thorns. Then its day comes, and it is nothing but roses. | ours: the closing picture, any wild rose hedge today; its words are those of F31, F40 and F41 |
 
 ## Ours
 
@@ -211,15 +217,17 @@ picture of the twelfth alone beside the cradle. The whole table is shown at most
    what the book says of the hedge (F40, F41). Struck out, the film still ends on the book's "to the end of their days".
 2. **The wind, the leaves and the flag wake** (¶26). In the book the wind lies down last (F30) and the flag is the last
    thing the hedge hides (F31), but its waking list stops at the hen. Ours closes both.
-3. **"And there stood the child they had wished for"** (¶23), and the cradle, empty in ¶1 and filled in ¶3: the parents'
-   wish, seen at the start and at the end.
+3. **"And there, before the King and Queen, stood the child they had wished for"** (¶23), and the cradle, empty in ¶1
+   and filled in ¶3: the parents' wish, seen at the start and at the end.
 4. **"For she had never seen a spindle"** (¶12): what the King's order (F15) must mean for her question (F23).
 5. **"He did not lift a hand"** (¶19): the book's "von selbst", said from his side.
 6. **"A hundred years late"** (¶25): the cook's box on the ear.
 7. **The hedge is briar and its flowers are roses** (¶16, ¶19). The book says thorns and "große schöne Blumen"; her
    name, Dornröschen, says the rest. That it did not flower for a hundred years is ours too; the book is silent.
-8. **What a spindle is** (¶8), for children who have never seen one. The Queen's bath ("im Bade saß") is a pool; draw her
-   at its edge, dressed or wrapped in a cloth.
+8. **What a spindle is** (¶8), for children who have never seen one. The Queen's bath ("im Bade saß") is a pool (¶2);
+   draw her at its edge, wrapped in a long linen cloth.
+9. **The old man tells of the princes who died** (¶18). In the book the prince knows that from his grandfather (F37); the
+   old man tells of the hedge, the castle and the sleepers (F35, F36).
 
 The looks, ages, clothes and colours marked "silent" in the two tables above are ours as well.
 
@@ -228,7 +236,7 @@ The looks, ages, clothes and colours marked "silent" in the two tables above are
 | what | the book's words | why nothing that remains changes |
 |---|---|---|
 | The frog's first words | dein Wunsch wird erfüllt werden | the promise itself answers the wish |
-| Why the King is so glad | das war so schön, daß der König vor Freude sich nicht zu lassen wußte | "for joy" is kept; her beauty comes with the second gift and in ¶9 |
+| Why the King is so glad | das war so schön, daß der König vor Freude sich nicht zu lassen wußte | "so happy" is kept; her beauty comes with the second gift and in ¶9 |
 | The other guests | Verwandte, Freunde und Bekannte | they are in the picture of the feast; only the wise women matter |
 | The feast's splendour | Das Fest ward mit aller Pracht gefeiert | kept once, for the wedding |
 | "Everything one could wish for" | und so mit allem, was auf der Welt zu wünschen ist | "and so on" stands for it; the count is easier to hold |
@@ -239,13 +247,14 @@ The looks, ages, clothes and colours marked "silent" in the two tables above are
 | That the young men could not get loose | konnten sich nicht wieder los machen | "were caught" says it |
 | The horses in the prince's walk | Im Schloßhof sah er die Pferde | they fell asleep "im Stall" (F27) and lie in the yard here (F42): the book's own slip. Told once asleep and once waking |
 | The flies in the prince's walk; the throne | schliefen die Fliegen an der Wand; oben bei dem Throne | the flies are told asleep and waking; the throne is in the picture |
-| The old man's tale in full; what the prince knew from his grandfather | F36, F37 | we have just seen it. The deaths are told once, in ¶17 |
-| The old man's warning, unheeded | F38 | "I am not afraid" answers it |
+| The old man's tale in full (the castle behind the hedge, the hundred years, the court asleep) | F36 | we have just seen it |
+| The grandfather, from whom the prince knows of the deaths | F37 | the old man tells of them instead (Ours, 9); one teller is easier to follow |
+| The old man's warning, unheeded | F39 | "I am not afraid" stands without it |
 | "Unhurt" | unbeschädigt | the roses part by themselves |
 | The doves looking about; the fire cooking the food | sahen umher; kochte das Essen | small, and in the picture |
 
-The young men's deaths stay (¶17: "were caught and died"; ¶18, the old man's tale). The book adds "eines jämmerlichen Todes";
-that word is left out, and nothing of it is ever drawn.
+The young men's deaths stay (¶17: "were caught and died"; ¶18, the old man's tale). The book adds "eines jämmerlichen
+Todes"; that word is left out, and nothing of it is ever drawn.
 
 ## Not what people remember
 
@@ -256,9 +265,9 @@ that word is left out, and nothing of it is ever drawn.
 - **The kiss is not a cure, and no one calls it true love's.** She opens her eyes at its touch (F48), on the day she was
   to wake anyway (F40). The spell never mentions a kiss or a prince (F11, F14). (In Perrault there is no kiss at all:
   the prince kneels, and she wakes "comme la fin de l'enchantement était venue".)
-- **Thirteen wise women, not fairies** (in the 1857 text; the Grimms' first edition of 1812 says "Feen"), and not three, seven or eight. No wings, no wands. The uninvited one is missing
-  a plate, not beauty or power; she has no name, turns into nothing, fights no one, and after her curse she is never
-  seen again. Nobody defeats her.
+- **Thirteen wise women, not fairies** (in the 1857 text; the Grimms' first edition of 1812 says "Feen"), and not three,
+  seven or eight. No wings, no wands. The uninvited one is missing a plate, not beauty or power; she has no name, turns
+  into nothing, fights no one, and after her curse she is never seen again. Nobody defeats her.
 - **A hand spindle, not a spinning wheel.** The King burns "alle Spindeln".
 - **The old woman in the tower is not said to be the thirteenth in disguise.** She is an old woman spinning; the film
   does not hint at more.
@@ -276,13 +285,15 @@ out.
 
 ## For the owner
 
-1. **The last two sentences are ours** (Ours, 1): keep or strike.
-2. **The kiss, and her age.** She is fifteen in the book, and is kissed asleep and married. The text says it as plainly
-   and as briefly as the book. Proposal for the picture: he bends down over her hand or her forehead, seen from the
-   side, with her braids and the roses at the window; next picture, her open eyes. The book does not say where he kisses
-   her. A video model may also refuse a kiss with so young a face.
+1. **The last two sentences (¶28) are ours** (Ours, 1): a briar hedge today, thorns and then roses. Without them the film
+   ends on the book's own last words, "to the end of their days".
+2. **The kiss, and her age.** She is fifteen in the book, and is kissed asleep and then married; the text says so as briefly
+   as the book. We propose to show him bending over her hand or her forehead, seen from the side, and then her open eyes:
+   the book does not say where he kisses her.
 3. **The title.** Grimm's own is Dornröschen, Briar Rose. "Sleeping Beauty" and 睡美人 come from Perrault's tale; both
    are free to use, and more people know them.
+4. **The wind, the leaves and the flag wake too (¶26).** The book sends them to sleep but its waking ends with the hen; this
+   one small event is ours (Ours, 2).
 
 ## Working notes
 
@@ -290,8 +301,8 @@ out.
 comes, the thorns themselves turn to roses, and the whole stopped world, down to the flies on the wall, goes on from
 where it left off. The feeling at the end is a long-held breath let go.
 
-**The ending.** Last picture: a plain briar hedge by a lane, bare and thorny in winter, then covered in wild roses. Last
-line: "And then its day comes, and it is nothing but roses." It answers the hedge ("nothing but thorns", ¶16), the
+**The ending.** Last picture: a plain briar hedge by a lane, bare and thorny as winter ends, then covered in wild roses.
+Last line: "Then its day comes, and it is nothing but roses." It answers the hedge ("nothing but thorns", ¶16), the
 prince's day ("nothing but roses", ¶19) and the King's fire (¶8: he could burn the spindles, not the day). The cost, a
 hundred years, is what turns the thorns into flowers. The meaning is said once, as a thing anyone can go and see.
 
@@ -308,7 +319,7 @@ lists in the same order, a little dry humour (the cook). No moral, no psychology
 | ¶8 every spindle burned | ¶12 she has never seen one |
 | ¶7 a hundred years | ¶19 just over; ¶25 "a hundred years late" |
 | ¶14–15 King, Queen, court; horses, hounds, doves, flies; fire, roast, cook; wind, leaves | ¶23–26 the same, in the same order, with the hen of ¶20 |
-| ¶15 the cook's hand in the air | ¶20 still out; ¶25 it lands |
+| ¶15 the cook lets the boy go, his hand still held out | ¶20 still out; ¶25 it lands |
 | ¶16 nothing but thorns; the flag hidden | ¶19 nothing but roses; ¶26 the flag; ¶28 both |
 | ¶17 the thorns held "as if they had hands" | ¶19 "He did not lift a hand" |
 
@@ -317,8 +328,8 @@ The verbs go down in the sleep (sank down, lay down) and up in the waking (stood
 **For the storyboard**
 
 - *Three passes over the same castle.* Make each look different. The sleep: from outside in, things stopping one after
-  another, late gold light (ours). The prince's walk: his way through, everything dead still, only he moves. The waking: every
-  picture has one clear burst of movement, bright morning (ours).
+  another, late gold light (ours). The prince's walk: his way through, everything dead still, only he moves. The waking:
+  every picture has one clear burst of movement, bright morning (ours).
 - *Sleeping things only breathe.* No blinking, no turning heads, no drifting; the flames stand still.
 - *"As if they had hands"* would be drawn as hands. Draw interlaced briar stems pulled tight; no fingers, no faces.
 - *The young men.* Only the closed hedge at dusk, or one figure far off walking toward it. Nobody in the thorns.
@@ -326,8 +337,8 @@ The verbs go down in the sleep (sank down, lay down) and up in the waking (stood
 - *The cook's slap.* Show the moment after: the boy hopping, holding his ear, the cook's hand coming down to his hip.
 - *The roses part*: stems bending aside to left and right and staying in view. They must not vanish or melt.
 - *The prince walks* away from us through the gap, small, or stands and looks. Few walking shots.
-- *¶28* is another, ordinary hedge, waist high, by a country lane; first in snow, then in June. Two pictures, the same
-  place and the same view.
+- *¶28* is another, ordinary hedge, waist high, by a country lane; first bare as winter ends, a little old snow at its
+  foot and no red hips left on it, then in June. Two pictures, the same place and the same view.
 - *Pronunciation*: nothing hard; "Briar" is BRY-er.
 - *Chinese captions*: wise women 女智者, briar and Briar Rose 野蔷薇, so that name and hedge are the same word; 全是刺 …
   全是花 carries "nothing but thorns … nothing but roses".

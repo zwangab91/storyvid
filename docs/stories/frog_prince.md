@@ -8,12 +8,13 @@ Quotations are in German, copied from the source texts.
 | text | date and edition | page | read |
 |---|---|---|---|
 | Brüder Grimm, *Der Froschkönig oder der eiserne Heinrich* (Kinder- und Hausmärchen, no. 1). **The authority: the film follows it.** | 1857, 7th edition, the last the Grimms saw through the press ("Ausgabe letzter Hand") | de.wikisource.org, "Der Froschkönig oder der eiserne Heinrich (1857)"; page numbers below are that text's own marks [1]–[5] | whole, in German, 2026-12-29 (`de_1857.txt`) |
-| The same tale in the first edition, with the Grimms' own note. A help only: used for what the oldest print says about the wall, the bed and the tale's name | 1812, 1st edition | de.wikisource.org, "Der Froschkönig oder der eiserne Heinrich (1812)" | whole, in German, 2026-12-29 (`de_1812.txt`) |
+| The same tale in the first edition, with the Grimms' own note. A help only: used for what the oldest print says about the wall, the bed and the tale's name, and for one line of the film: that she kept her promise (F57a, ¶22) | 1812, 1st edition | de.wikisource.org, "Der Froschkönig oder der eiserne Heinrich (1812)" | whole, in German, 2026-12-29 (`de_1812.txt`) |
 | *The Frog-King, or Iron Henry*, translated by Margaret Hunt. A help for reading, never quoted as the authority | 1884 | Project Gutenberg #5314 | whole, 2026-12-29 (`en_hunt.txt`) |
 
 Where the two German editions differ, the film follows 1857: the sun and the beautiful daughters, the linden tree, the
 stone that would take pity, the king's second saying, the frog put in a corner and creeping to the bed, the witch, and
-Henry lifting them into the carriage are all of 1857.
+Henry lifting them into the carriage are all of 1857. The one exception is ¶22, "this time she did not forget her
+promise", which rests on 1812 (F57a).
 
 ## Facts
 
@@ -24,7 +25,7 @@ Henry lifting them into the carriage are all of 1857.
 | F3 | The youngest was so beautiful that the sun itself, which has seen so much, marvelled whenever it shone in her face | aber die jüngste war so schön, daß die Sonne selber, die doch so vieles gesehen hat, sich verwunderte so oft sie ihr ins Gesicht schien | 1857, [1] |
 | F4 | Near the king's castle lay a great dark forest | Nahe bei dem Schlosse des Königs lag ein großer dunkler Wald | 1857, [1] |
 | F5 | In the forest, under an old linden tree, was a well | in dem Walde unter einer alten Linde war ein Brunnen | 1857, [1] |
-| F6 | On very hot days she went out and sat on the edge of the cool well | wenn nun der Tag recht heiß war, so ging das Königskind hinaus in den Wald und setzte sich an den Rand des kühlen Brunnens | 1857, [1] |
+| F6 | On very hot days she went out and sat down at the edge of the cool well | wenn nun der Tag recht heiß war, so ging das Königskind hinaus in den Wald und setzte sich an den Rand des kühlen Brunnens | 1857, [1] |
 | F7 | When she was bored she threw a golden ball up high and caught it | wenn sie Langeweile hatte, so nahm sie eine goldene Kugel, warf sie in die Höhe und fieng sie wieder | 1857, [1] |
 | F8 | It was her favourite plaything | das war ihr liebstes Spielwerk | 1857, [1] |
 | F9 | Once the ball did not fall into the little hand she held up, but past it onto the ground | daß die goldene Kugel der Königstochter nicht in ihr Händchen fiel, das sie in die Höhe gehalten hatte, sondern vorbei auf die Erde schlug | 1857, [1] |
@@ -56,7 +57,7 @@ Henry lifting them into the carriage are all of 1857.
 | F35 | The king saw that her heart was beating hard and asked if a giant stood at the door to fetch her | Der König sah wohl daß ihr das Herz gewaltig klopfte und sprach „mein Kind, was fürchtest du dich, steht etwa ein Riese vor der Thür und will dich holen? | 1857, [3] |
 | F36 | No giant, but a horrid frog | es ist kein Riese, sondern ein garstiger Frosch | 1857, [3] |
 | F37 | What does the frog want from you? | Was will der Frosch von dir? | 1857, [3] |
-| F38 | She tells her father the truth: the ball fell in yesterday, the frog fetched it, she promised he should be her companion | als ich gestern im Wald bei dem Brunnen saß und spielte, da fiel meine goldene Kugel ins Wasser. Und weil ich so weinte, hat sie der Frosch wieder heraufgeholt, und weil er es durchaus verlangte, so versprach ich ihm er sollte mein Geselle werden | 1857, [3] |
+| F38 | She tells her father: the ball fell in yesterday, the frog fetched it because she cried so, and because he insisted she promised he should be her companion. (She says nothing of the plate, the bed or running away from him) | als ich gestern im Wald bei dem Brunnen saß und spielte, da fiel meine goldene Kugel ins Wasser. Und weil ich so weinte, hat sie der Frosch wieder heraufgeholt, und weil er es durchaus verlangte, so versprach ich ihm er sollte mein Geselle werden | 1857, [3] |
 | F39 | She never thought he could come out of his water; now he is outside and wants to come in | ich dachte aber nimmermehr daß er aus seinem Wasser heraus könnte. Nun ist er draußen und will zu mir herein | 1857, [3] |
 | F40 | He knocked a second time and called | Indem klopfte es zum zweitenmal und rief | 1857, [3] |
 | F41 | The call: king's daughter, youngest, open for me; don't you know what you said to me yesterday by the cool well water? King's daughter, youngest, open for me | Königstochter, jüngste, … mach mir auf, … weißt du nicht was gestern … du zu mir gesagt … bei dem kühlen Brunnenwasser? … Königstochter, jüngste, … mach mir auf. | 1857, [3] |
@@ -91,21 +92,23 @@ Henry lifting them into the carriage are all of 1857.
 | F69 | Again and once again it cracked on the way, and each time the king's son thought the carriage was breaking | Noch einmal und noch einmal krachte es auf dem Weg, und der Königssohn meinte immer der Wagen bräche | 1857, [5] |
 | F70 | It was only the bands springing from Faithful Henry's heart, because his master was freed and happy | es waren doch nur die Bande, die vom Herzen des treuen Heinrich absprangen, weil sein Herr erlöst und glücklich war | 1857, [5] |
 | F71 | The tale has two names: the Frog King, or Iron Henry | Der Froschkönig oder der eiserne Heinrich. | 1857, title |
-| F72 | The Grimms' note: the tale was known in Germany above all under the name of Iron Henry, after the faithful servant who had his sorrowing heart laid in bands | das man sonst in Deutschland unter dem Namen: von dem eisernen Heinrich besonders gekannt hat, nach dem treuen Bedienten, der sich sein kummervolles Herz in Banden hatte legen lassen | 1812, note, [III] |
+| F72 | The Grimms' note: the tale was formerly (sonst) known in Germany above all under the name of Iron Henry, after the faithful servant who had his sorrowing heart laid in bands | das man sonst in Deutschland unter dem Namen: von dem eisernen Heinrich besonders gekannt hat, nach dem treuen Bedienten, der sich sein kummervolles Herz in Banden hatte legen lassen | 1812, note, [III] |
 
 ## Characters
 
 One look for the whole film: a small German court of the old fairy-tale past, about the seventeenth century (`silent`
-in the book), nobody in powdered wigs, nobody modern.
+in the book), nobody in powdered wigs, nobody modern. Every garment, colour and hairstyle marked `silent` is our choice.
+Only a man's knee-length coat with breeches was confirmed, from 1666 and for England (Encyclopaedia Britannica 1911,
+"Costume"); nothing was confirmed for a small German court.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| The princess, the king's youngest daughter | die jüngste (F3), and she is married at the end (F57). silent: about eighteen, a grown young woman in every picture, never drawn as a small child (the book's Königskind and Händchen are the storyteller's tenderness) | so schön, daß die Sonne selber … sich verwunderte (F3). silent: a soft round face, rosy cheeks, grey eyes, strong quick eyebrows that show her temper, light-brown hair in one long thick braid down her back | meine Kleider, meine Perlen und Edelsteine, auch noch die goldene Krone, die ich trage (F19): she wears a small golden crown even in the forest, and one string of pearls. silent: a long raspberry-red wool gown laced in front over cream linen sleeves, soft leather shoes; at night a plain white linen nightgown to the ankles, crown and pearls off. No cloak and no hood (she is not Red Riding Hood), no green or lily-pad gown, no yellow or sparkling ball gown | the king's youngest daughter; the frog's companion by her promise; the prince's wife at the end (F57) |
+| The princess, the king's youngest daughter | die jüngste (F3), and she is married at the end (F57). silent: about eighteen, a grown young woman in every picture, never drawn as a small child (the book's Königskind and Händchen are the storyteller's tenderness) | so schön, daß die Sonne selber … sich verwunderte (F3). silent: a soft round face, rosy cheeks, grey eyes, strong quick eyebrows that show her temper, light-brown hair in one long thick braid down her back | meine Kleider, meine Perlen und Edelsteine, auch noch die goldene Krone, die ich trage (F19): she wears her golden crown even in the forest; the pearls she only owns. silent: the crown small, one string of pearls round her neck, a long raspberry-red wool gown laced in front over cream linen sleeves, soft leather shoes; at night a plain white linen nightgown to the ankles, crown and pearls off. No cloak and no hood (she is not Red Riding Hood), no green or lily-pad gown, no yellow or sparkling ball gown | the king's youngest daughter; the frog's companion by her promise; the prince's wife at the end (F57) |
 | The frog | silent: full grown | seinen dicken häßlichen Kopf (F15); cold (dem kalten Frosch, F50); she calls him garstig (F36). silent: a fat common pond frog, wide mouth, muddy green with brown blotches and warts, pale belly, always wet, round gold-brown eyes; as big as her two fists, so she can carry him with two fingers (F52) and he can hold the ball in his mouth (F25). He swims, hops and creeps as a frog does and sits like a frog, never upright like a man. No crown, no clothes, no eyelashes, no smile like a cartoon's | none | the prince under the witch's spell (F58) |
 | The prince, a king's son, "the young king" | der junge König (F62). silent: about twenty | mit schönen und freundlichen Augen (F56). silent: a broad open face, warm brown eyes, dark-brown hair to the collar, no beard | silent: a frog-green wool coat to the knee with plain bone buttons, a cream linen shirt, brown breeches, brown boots: the green tells a child who he is. No crown, no sword, no cape, no white-and-gold uniform | the frog that was; her companion and husband (F57); Henry's master (F63) |
 | The king, her father | silent: about fifty-five | silent: large and upright, a square grey beard, heavy grey eyebrows, kind until he is angry (F51) | silent: a deep-blue wool robe with a brown fur collar, a broad plain golden crown | father of the princess and her sisters (F2); his word is law at table |
 | Faithful Henry (Heinrich) | silent: about fifty, a man who has served his master since the prince was a boy | der treue Heinrich (F62). silent: broad and strong, a square, gentle, clean-shaven face, deep tired eyes, short hair grey at the temples, bareheaded | der Diener (F62). silent: a servant's plain slate-grey coat to the knee, pewter buttons, dark breeches, grey stockings, black shoes. Around his chest, over the coat, three flat dark iron bands with rivets, like the hoops of a barrel, one above the other (drei eiserne Bande … um sein Herz, F63). Three in his first scene (¶10) and until the first crack (¶25); then two, then one, then none (¶28). Not armour, not chains, not a machine man | the prince's servant (F62) |
-| The courtiers (at the table in every picture of the meal, F30) | silent: all ages | allen Hofleuten (F30). silent: five at table, each different: a thin old man with a white pointed beard, a stout red-cheeked man with a brown moustache, an old lady with a white lace cap, a tall young woman with a black bun, a freckled young man with ginger hair | silent: dark-green, plum, black with a white collar, ochre and rust-brown court clothes, white linen collars | the king's court; they only sit and watch |
+| The courtiers (at the table in every picture of the meal, F30) | silent: all ages | allen Hofleuten (F30). silent: five at table, each different: a thin old man with a white pointed beard, a stout red-cheeked man with a brown moustache, an old lady with a white lace cap, a tall young woman with a black bun, a freckled young man with ginger hair | silent: dark-green, plum, black with a white collar, ochre and rust-brown court clothes, white linen collars | the king's court (F30). silent: what they do at the meal; ours, they sit, eat and look on |
 | The wicked witch | silent | einer bösen Hexe (F58). Named by the prince, never drawn | none | she put the spell on the prince (F58) |
 | The horses | silent | acht weißen Pferden (F61): eight, all white | weiße Straußfedern auf dem Kopf … goldenen Ketten (F61) | they draw the prince's carriage |
 
@@ -117,14 +120,14 @@ in the book), nobody in powdered wigs, nobody modern.
 | The king's castle | dem Schlosse des Königs (F4); a marble staircase (F31) | a small old German castle: pale plaster walls, steep red-tiled roofs, two round towers, at the edge of the forest |
 | The forest | ein großer dunkler Wald (F4), close to the castle | old oaks and beeches, deep green shade, one patch of sun at the well |
 | The linden tree | einer alten Linde (F5) | one very big old tree, heart-shaped leaves, wide crown over the well |
-| The well | ein Brunnen, cool, with an edge she sits on (F6), so deep that no bottom can be seen (F12) | a round forest well-spring as wide as a cart, dark water almost level with the ground, a low ring of flat mossy stones with the grass right up to it: the ball must be able to roll in (F10) and the frog to toss it onto the grass (F25). No high wall, no roof, no bucket, no rope |
+| The well | ein Brunnen, cool; she sits at its edge, not on a rim (F6); so deep that no bottom can be seen (F12) | a round forest well-spring as wide as a cart, dark water almost level with the ground, a low ring of flat mossy stones with the grass right up to it: the ball must be able to roll in (F10) and the frog to toss it onto the grass (F25). No high wall, no roof, no bucket, no rope |
 | The golden ball | eine goldene Kugel, her favourite plaything (F7, F8) | plain smooth gold, as big as a plum: it fits her palm and the frog's mouth. There is only one |
-| Her golden crown | die goldene Krone, die ich trage (F19) | small and plain, with small points |
+| Her golden crown | die goldene Krone, die ich trage (F19): she has it on at the well | small and plain, with small points |
 | The table, plate and cup | the Tafel (F30), her golden plate (F30, F46); a cup is named only in the bargain (F21) | a long table with a white cloth, pewter for the others, one small golden plate at her place, the only one of gold |
 | The hall door | knocked on, opened, slammed, opened again (F32–F34, F43) | one oak door at the head of the marble stairs; it opens inward |
 | Her room | upstairs (trug ihn hinauf, F52), dein Kämmerlein (F49), a silken bed (F49), a corner (F52), a wall (F54) | a small room, a bed with a rose silk quilt, one candle, one window with the night sky; a plain bare plaster wall |
 | Henry's courtyard | silent in the book as a scene (ours) | the prince's kingdom at dusk: a quiet stone yard, the carriage standing without horses, empty |
-| The carriage | ein Wagen, sent to bring the young king home (F61, F64); Henry stands on the back (F65) | open on top, so that the prince can turn and see Henry (F67); dark-green panels, gold trim, a footboard behind. The book names no driver: keep the box out of the picture, or one plain driver seen from behind |
+| The carriage | ein Wagen, sent to bring the young king home (F61, F64); Henry stands up on the back (F62, F65) | our choice: a light canopy on four posts, no curtains and no closed sides, so that the prince can turn and see Henry (F67); dark-green panels, gold trim, a place to stand behind. (The one German carriage of the time that could be checked, Bremen 1661, had such a canopy: Encyclopaedia Britannica 1911, "Carriage"; one wholly open on top is not confirmed.) The book names no driver: keep the front out of the picture, or one plain driver seen from behind |
 | The horses' harness | golden chains, white ostrich feathers on their heads (F61) | four pairs |
 | The three iron bands | drei eiserne Bande (F63); they spring off one at a time with a crack (F66, F69, F70) | flat black iron, two fingers wide, riveted; each breaks open, falls and lies on the road |
 | The road | auf dem Weg (F69) | a pale country road between fields and lindens, morning sun |
@@ -135,7 +138,7 @@ in the book), nobody in powdered wigs, nobody modern.
 |---|---|---|
 | 1 | In the old days, when wishing still helped, there lived a king whose youngest daughter was so beautiful that the sun itself, which has seen so much, marvelled whenever it shone on her face. | F1, F2, F3 |
 | 2 | Near the castle, in a great dark forest, was a cool well. | F4, F5, F6 |
-| 2 | On hot days the princess sat on the grass at its edge, under an old linden tree, throwing her favourite plaything, a golden ball, high and catching it again. | F5, F6, F7, F8; ours: the grass at the edge (the book has grass beside the well) |
+| 2 | On hot days the princess sat on the grass at its edge, under an old linden tree, with her favourite plaything, a golden ball. She threw it high and caught it again. | F5, F6, F7, F8; ours: the grass at the edge (the book has grass beside the well) |
 | 3 | One day the ball missed her hand and rolled over the grass, straight into the water. | F9, F10; ours: over the grass |
 | 3 | Down, down it sank, deeper than anyone could see. | F11, F12 |
 | 4 | She cried, louder and louder. | F13 |
@@ -152,11 +155,11 @@ in the book), nobody in powdered wigs, nobody modern.
 | 7 | But she thought, "What nonsense! | F24 |
 | 7 | A frog sits in the water and croaks. He can't be anyone's companion!" | F24 |
 | 8 | Down went the frog, and up he came with the golden ball in his mouth, and tossed it onto the grass. | F25 |
-| 8 | She snatched it up in delight, and ran. | F26 |
+| 8 | She snatched it up, and ran. | F26 |
 | 9 | "Wait! Take me with you!" called the frog. | F27 |
-| 9 | "I can't run as you can!" | F27 |
+| 9 | "I can't run like you!" | F27 |
 | 9 | She did not listen, and soon she had forgotten him. | F28 |
-| 9 | The poor frog had to climb back down into his well. | F28, F29 |
+| 9 | The poor frog had to climb back into his well. | F28, F29 |
 | 10 | But there was one who had not forgotten him. | F63, F72; ours: said here, where she forgets; the book tells of Henry's grief only at the end |
 | 10 | In another kingdom, as evening fell, a servant named Henry stood beside an empty carriage, three iron bands around his chest. | F59, F61, F62, F63; ours: this look at him, the evening, the empty carriage, the bands seen on his chest |
 | 11 | The next day the princess sat at dinner with the king and his court. Splish, splash, splish, splash: something came creeping up the marble stairs, and knocked. She opened the door, and there sat the frog. | F30, F31, F32, F33 |
@@ -176,59 +179,70 @@ in the book), nobody in powdered wigs, nobody modern.
 | 17 | "Carry me up to your silken bed." | F49 |
 | 17 | The princess began to cry. That cold frog, in her clean little bed! | F50 |
 | 18 | The king grew angry. | F51 |
-| 18 | "Never scorn the one who helped you when you were in need." | F51 |
+| 18 | "Never look down on someone who helped you when you were in need." | F51 |
 | 19 | So she picked the frog up with two fingers, carried him upstairs and put him in a corner. | F52 |
 | 19 | When she was in bed, he came creeping across the floor. "Lift me up, or I'll tell your father." | F53 |
 | 20 | Then she was furious. | F54 |
 | 20 | She snatched him up and threw him with all her might against the wall. | F54 |
 | 20 | "Now you will have your rest, you horrid frog!" | F55 |
-| 21 | And there, at the foot of the wall, stood no frog, but a king's son in a green coat, with beautiful, friendly eyes. | F56; ours: that he is standing, and his green coat (it tells a child who he is) |
-| 22 | "A wicked witch put a spell on me," he told her by candlelight, "and no one but you could have freed me from the well." And this time she did not forget her promise. As her father wished, he became her dear companion and her husband. | F57, F58, F57a; ours: the candle, and "this time" |
-| 23 | In the morning the sun woke them, and a carriage came driving up with eight white horses, white ostrich feathers on their heads. And up at the back, three iron bands around his chest, stood the prince's servant, Faithful Henry. | F60, F61, F62, F63 |
-| 24 | When his master was turned into a frog, Henry had three iron bands laid around his heart, to keep it from bursting with sorrow. | F63 |
-| 24 | Now he had come to take his master home. He helped them both in and climbed up behind again, full of joy. | F64, F65 |
+| 21 | But when he fell, he was a frog no longer. There stood a king's son in a green coat, with beautiful, friendly eyes. | F56; ours: that he is standing, and his green coat (it tells a child who he is) |
+| 22 | "A wicked witch turned me into a frog," he told her by candlelight, "and no one but you could set me free." This time she did not forget her promise. She gave him her hand, and, as her father wished, he became her dear companion and her husband. | F58, F63, F57a, F57; ours: the candle, "this time", that she gives him her hand, and that he tells her before he becomes her husband (in the book just after) |
+| 23 | In the morning the sun woke them, and a carriage came driving up with eight white horses, with white ostrich feathers on their heads. Up at the back stood the prince's servant, Faithful Henry, with the three iron bands around his chest. | F60, F61, F62, F63; ours: the bands seen around his chest (the book: um sein Herz, around his heart) |
+| 24 | He had worn them since the day his master became a frog, to keep his heart from bursting with sorrow. | F63 |
+| 24 | Now he had come to take his master home. He helped them both in and climbed up behind, full of joy. | F64, F65 |
 | 25 | They had not gone far when, crack! | F66 |
 | 25 | The prince turned round. | F67 |
 | 25 | "Henry, the carriage is breaking!" | F67 |
-| 26 | "No, master, the carriage is safe and sound. | F68 |
+| 26 | "No, master, the carriage is safe and sound. | F68; ours: "safe and sound", for the rhyme (the book: der Wagen nicht) |
 | 26 | It's a band from my heart that fell to the ground. | F68; ours: that it falls to the ground (the book: absprangen, F70) |
 | 26 | I wore it there in grief and woe when you were a frog in the well below." | F68 |
 | 27 | Crack! it went again, and once again, crack! Each time the prince thought it was the carriage. But it was only the iron bands springing from Faithful Henry's heart, because his master was free and happy. | F69; F70 |
-| 28 | Three broken bands lay behind them on the road. | F69, F70; ours: the bands left lying on the road |
-| 28 | They had been strong enough for his sorrow, but not for his joy. | F63, F65, F70; ours: the book's two reasons, sorrow and joy, set side by side |
+| 28 | The princess looked back. Three broken bands lay behind them on the road. They could hold in his sorrow, but not his joy. | F69, F70, F63, F65; ours: her look back, the bands left lying on the road, and that his joy broke them (the book: they sprang off because his master was freed and happy, F70; that Henry was full of joy is F65) |
 | 28 | And the sun itself, which has seen so much, shone on Faithful Henry's face, and marvelled. | F3; ours: the opening's sun comes back, for Henry |
 
 ## Ours
 
 1. **Henry is seen once in the middle (¶10)**, at dusk in the prince's own kingdom, beside an empty carriage, with the
-   three bands around his chest. The book brings him in only at the end, but it says there that he had been grieving
-   since the spell was cast, so he is shown in a state the book gives him, at the moment the princess forgets the frog.
-   Nothing about why he wears the bands is told until the book tells it. The Grimms' own note says the tale was best
-   known in Germany under his name (F72).
-2. **"They had been strong enough for his sorrow, but not for his joy" (¶28).** The bands were laid on so that his
-   heart should not burst with sorrow, and sprang off because his master was free and happy: the
-   sorrow is the book's cause for the bands (F63), and the book says they sprang because his master was free and happy
-   (F70); that Henry's own joy (F65) was too strong for them is ours. It is the only line of comment in the film.
+   three bands around his chest. The book brings him in only at the end, but it says there how he grieved when the
+   spell was cast and had the bands laid on (F63), and he still wears them; so he is shown as he must have been, at the
+   moment the princess forgets the frog. The other kingdom is the book's (F59). That a carriage already stands there is
+   ours: the book sends one only to fetch the freed king (F64). Why he wears the bands is not told until the book tells
+   it. The Grimms' own note says the tale was formerly known in Germany above all under his name (F72).
+2. **"They could hold in his sorrow, but not his joy" (¶28).** The sorrow is the book's
+   cause for the bands (F63), and the book says they sprang off because his master was free and happy (F70), as ¶27
+   tells it. That Henry's own joy (F65) was too strong for them is ours. It is the only line of comment in the film.
 3. **The sun comes back for Henry (¶28).** The book's sun marvels at the princess's face at the start and wakes the pair
    near the end; that it marvels once more, at Henry, is ours.
-4. **The three broken bands lying on the road (¶26, ¶28).** The book says only that they sprang off. So nothing vanishes.
+4. **The three broken bands lying on the road (¶26, ¶28), and the princess looking back at them.** The book says only that
+   they sprang off. So nothing vanishes.
 5. **The prince's green coat (¶21)**, so that a small child sees at once that he was the frog.
 6. **Small things to look at**: the grass right up to the well's edge, the candle, dusk in Henry's courtyard.
-7. **The two rhymes' English.** The knocking rhyme follows the book's call, without its repeated ending. Henry's rhyme
-   keeps the book's sense and gives it English end-rhymes; "safe and sound" and "fell to the ground" are ours.
+   **"This time she did not forget her promise"** (¶22): her keeping it is in the 1812 edition (F57a), "this time" is ours,
+   and so is that she gives him her hand (the book: only "by her father's will"). The prince tells of the witch just
+   before the marriage is told, not just after.
+7. **The two rhymes' English.** The knocking rhyme follows the book's call, without its repeated ending; "I say" is
+   ours. Henry's rhyme keeps the book's sense and gives it English end-rhymes; "safe and sound" and "fell to the ground"
+   are ours.
 
 ## Left out
 
 - The king's other daughters (F2: all beautiful). "Youngest" still tells us she has sisters; they do nothing in the tale.
-- That she played when she was bored (F8).
-- Her clothes and other jewels in the offer (F19); the frog as playmate, at her table and drinking from her cup (F21).
+- That she played when she was bored (F7), and that she could not be comforted (F13).
+- Her clothes and other jewels in the offer (F19); the frog as playmate, at her table and drinking from her cup (F21);
+  that he croaks "with his own kind" (F24).
   Companion, plate and bed stay, because each one comes to pass.
 - The frog's "be quiet and don't cry" (F18), his dive's "little while" (F25), his croaking after her (F28).
 - The words of the first knock (F32: the same call as the second); the king's "my child,
-  what are you afraid of?" (F35) and "what does the frog want from you?" (F37); her "I never thought he could come out
-  of his water" (F39), which ¶7 has already told us.
-- The step from the chair to the table and "push your golden plate nearer" (F45, F46); the silken bed "made ready" (F49).
-- "I am tired, I want to sleep as well as you" (F53); the horses' golden chains (F61: draw them); "tomorrow we will go together to my kingdom" (F59: ¶24 says it).
+  what are you afraid of?" (F35) and "what does the frog want from you?" (F37); her "because I cried so" (F38) and "I never
+  thought he could come out of his water" (F39): ¶4 and ¶7 have already told us.
+- The step from the chair to the table and "push your golden plate nearer" (F45, F46); that one could see she did not
+  like sharing it (F47): "she could hardly swallow a bite" says it; the silken bed "made ready" and "we will go to
+  sleep" (F49).
+- That she was afraid of the frog and did not dare to touch him (F50): she cries, and he is "that cold frog".
+- "I am tired, I want to sleep as well as you" (F53); the horses' golden chains (F61: draw them); "tomorrow we will go
+  together to my kingdom" (F59: ¶24 says it).
+- That nobody could have freed him "from the well" (F58): "set me free" keeps the rest. That Henry had the bands laid on
+  himself (F63): "he had worn them" is all that is said.
 
 None of this changes an event, its order, its cause or the ending.
 
@@ -238,7 +252,8 @@ None of this changes an event, its order, its cause or the ending.
   edition of 1812 has the same: warf sie ihn bratsch! an die Wand. The film keeps the throw; the frog is not shown hurt.
 - **She doesn't free him by being kind.** She is furious (bitterböse, F54), and the book doesn't say why the throw ends
   the spell, only that nobody but she could have freed him (F58). The film doesn't explain it either.
-- **She has to be made to keep her promise**, three times, by her father (F42, F44, F51). The book neither excuses nor punishes her.
+- **She has to be made to keep her promise**, three times, by her father (F42, F44, F51). The book neither excuses nor
+  punishes her.
 - **The story doesn't end with the wedding.** It ends with the servant, Faithful Henry, and three iron bands (F62–F70).
   Its full name is *The Frog King, or Iron Henry* (F71).
 - **The frog wears no crown** and no clothes, and the book gives the prince no crown either. Nobody else is turned into a
@@ -246,23 +261,23 @@ None of this changes an event, its order, its cause or the ending.
 
 ## For the owner
 
-1. **The title.** The book's own is *The Frog King, or Iron Henry*. *The Frog Prince* is what people search for. A title
-   card "The Frog Prince, or Iron Henry" would name the surprise of the ending from the first second. Your choice; the
-   text works with either.
-2. **Henry's one scene in the middle (Ours 1)** is the largest addition. Without it the text still holds together, but
-   he arrives from nowhere at the end.
-
-3. **The last three sentences (¶28) are ours**, after the book's own last words (the bands spring because his master is free
-   and happy): the bands on the road, sorrow and joy, and the opening's sun marvelling at Henry. They change no event. Keep
-   them, or end on the book's sentence.
-4. **"This time she did not forget her promise" (¶22)** joins the angry throw to the marriage. It rests on the Grimms' first
-   edition of 1812 (F57a); the 1857 text goes straight to "by her father's will".
+1. **The title.** The book's own is *The Frog King, or Iron Henry*; *The Frog Prince* is the name people search for. The
+   text works with either, but "Iron Henry" on a title card gives away the ending.
+2. **Henry's one scene in the middle (¶10, Ours 1)** is the largest addition, and the empty carriage beside him is ours
+   too. Without it the text still holds together, but he arrives from nowhere at the end, as in the book.
+3. **The last paragraph (¶28) is ours**: the bands on the road, his joy too strong for them, and the sun marvelling at
+   Henry, where the book's sun marvels only at the princess. Keep them, or end on the book's own last words (¶27:
+   "because his master was free and happy").
+4. **"This time she did not forget her promise. She gave him her hand" (¶22)** makes the marriage her choice too. Her
+   keeping the promise rests on the Grimms' first edition of 1812 (F57a); the 1857 text says only that he became her
+   husband by her father's will.
 
 ## Working notes
 
-**Spirit.** A princess forgets a frog as soon as she has her ball back, and a servant far away never forgets him at all;
-a promise has to be kept even to someone you would rather not touch, and when the forgotten one is free, the most
-faithful heart breaks its iron for joy. At the end: laughter at her temper, then relief, as when something tight lets go.
+**Spirit.** A princess forgets a frog as soon as she has her ball back, and a servant in another kingdom never forgets
+him at all; a promise has to be kept even to someone you would rather not touch, and when the forgotten one is free, the
+most faithful heart breaks its iron for joy. At the end: laughter at her temper, then relief, as when something tight
+lets go.
 
 **The ending.** Last picture: three broken bands on a morning road, the carriage rolling on, sun on Henry's face. Last
 line: the sun marvels again. What it turns: at the start the sun marvels at a beautiful face, at the end at a faithful one;
@@ -281,26 +296,28 @@ frog (¶12), you horrid frog (¶20), her dear companion (¶22). All are the book
 | ¶1 the sun, which has seen so much, marvels at her face | ¶23 the sun wakes them; ¶28 it marvels at Henry's |
 | ¶3 something golden rolls away and she cries | ¶28 something iron is left behind on the road, and he is glad |
 | ¶6 companion, golden plate, bed | ¶16 the plate; ¶19 the bed; ¶22 "her dear companion" |
-| ¶7 "a frog can only sit in the water and croak" | ¶11 splish, splash, up the marble stairs |
-| ¶9 she had soon forgotten him | ¶10 one had not; ¶14 "Have you forgotten what you said?" |
+| ¶7 "A frog sits in the water and croaks. He can't be anyone's companion!" | ¶11 splish, splash, up the marble stairs; ¶22 "her dear companion" |
+| ¶9 she had soon forgotten him | ¶10 one had not; ¶14 "Don't you know what you said to me?"; ¶22 "this time she did not forget her promise" |
 | ¶10 Henry, the empty carriage, three iron bands, unexplained | ¶23 the carriage comes; ¶24 why the bands; ¶25–28 they break |
 | ¶11 her heart pounds | ¶24 Henry's heart, held in iron; ¶27 set free |
 
 **For whoever directs it**
 
-- *The frog into the prince is two pictures and a cut, never a change in shot.* Picture one (¶20): she stands by the bed
-  in her nightgown, her arm flung out, the frog small in the air between her and the bare wall; the clip ends while he is
-  still in the air. No impact, no hurt frog, no glow. Picture two (¶21): the same wall, the same candlelight, the prince
-  standing at its foot in his green coat, whole and calm; no frog in the picture. Send ¶20's clip only the princess's and
-  the frog's sheets, ¶21's only the prince's (and hers, if she is in it).
+- *The frog into the prince is two pictures and a cut, never a change in shot.* Picture one (¶20): she sits up in bed
+  (F53, F54: she lies in bed and fetches him up) in her nightgown, her arm flung out, the frog small in the air between
+  her and the bare wall; the clip ends while he is still in the air. No impact, no hurt frog, no glow. Picture two
+  (¶21): the same wall, the same candlelight, the prince standing at its foot in his green coat, whole and calm; no frog
+  in the picture. Send ¶20's clip only the princess's and the frog's sheets, ¶21's only the prince's (and hers, if she
+  is in it).
 - *The well* must be level with the grass, or the ball can't roll in. No raised wall, roof, rope or bucket.
-- *Sizes*: the ball fits her palm and the frog's mouth (a plum); the frog is as big as her two fists. Anchor both to her hand.
+- *Sizes*: the ball fits her palm and the frog's mouth (a plum); the frog is as big as her two fists. Anchor both to her
+  hand.
 - *The frog's way up the stairs*: a travel shot. Seen from above, coming up toward us step by step, wet marks behind him.
 - *The bands* are counted: three (¶10, ¶23–24), two after the first crack, one, none. Each breaks open and falls on the
   road; none fades. In ¶28 three lie on the road and none is on Henry.
-- *The carriage* is open, seen from the side, Henry on the footboard at its back. Eight horses are hard to count and to
-  walk: show the pairs front-on or from a little above and standing still in ¶23, and in ¶25–28 frame the carriage and
-  Henry, with only the last pair in sight.
+- *The carriage* has a canopy and open sides (Places), seen from the side, Henry standing up on its back, not on the
+  ground. Eight horses are hard to count and to walk: show the pairs front-on or from a little above and standing still
+  in ¶23, and in ¶25–28 frame the carriage and Henry, with only the last pair in sight.
 - *¶22*: they sit and talk by the candle, he in his green coat, she with a wool shawl over her nightgown. No picture of the
   two in bed.
 - *Names*: Henry (nothing hard for the voice). "Linden" is the tree, 椴树 in the captions.
