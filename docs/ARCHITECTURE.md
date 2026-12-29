@@ -501,7 +501,8 @@ the requests and an upstream change ports line by line.
   each edit's text, the clip it was made from and both lengths; the same manifest run again does not pay twice, and a
   failed edit leaves the clip as it was. Google bills the whole edited clip at the price of a new one, plus the clip
   sent in. Paperwing has no edit: it only makes a clip anew. A beat the run retakes, or gives a new line or picture,
-  cannot be edited in the same run.
+  cannot be edited in the same run. Tested on eight clips (`docs/films/monkey_king.md`): good at removing something,
+  no use for motion or timing, and a tenth dearer per second than a new clip.
 - `"voice_takes"` and `"use_voice_take"` (a `"film"` manifest's; off by default; `voicetakes.py`): record one beat's
   line again, several times, and put the chosen take into the film. Paperwing's fix for one misread line is the
   beat's Generate Voice (a pickup: `generate_scene_narration`, one TTS request); a change to the Pronunciation Guide

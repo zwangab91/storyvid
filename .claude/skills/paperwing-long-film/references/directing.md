@@ -736,7 +736,22 @@ actions in one shot (Jack 33: open the oven, climb in, the giantess turns, plate
 a second woman and floating plates, in both takes: redraw the pose of the one action that matters (Jack kneeling at
 the open oven's mouth) and ask only for that.
 
-## 6. What did not help (don't repeat without new evidence)
+## 6. Editing a clip instead of making it again
+
+`"edit_clips": {"21": "Remove the third little monkey that climbs out of the stream near the end; the water below the
+left boulder stays empty."}` in a fix manifest sends the beat's own clip back to Omni to change one thing. It costs
+a tenth more than a new clip ($0.079 a second against $0.071), so it saves money only by needing fewer tries, and it
+counts as one of the scene's three trials. Tested once on each of eight clips (`docs/films/monkey_king.md`, Clip edits test):
+
+- **Use it to take out something that should not be there** when the rest of the clip is good: white puffs (美猴王 16)
+  and an extra monkey that three remakes had not got rid of (21). Both came out clean, every other figure kept.
+- **Recolouring or moving a detail** worked on the thing named and changed something else too: the elder beside the
+  recoloured monkey went brown as well (48), the beams moved to his eyes and then swung down (10). Compare the whole
+  frame, not the fault only.
+- **Not for motion or timing** (0 of 4): a flight path (13), rain that hangs still (17), a jump in a walk (29), a flash
+  in the middle (38). Remake those with a new motion prompt or keyframe.
+
+## 7. What did not help (don't repeat without new evidence)
 
 - **Blind retake rounds** past the first: by round 2 the clips that still failed kept failing the same way.
 - **Two takes per beat** (`"takes": 2`) and the `heroic` clip words: a little livelier, but the staff still changed

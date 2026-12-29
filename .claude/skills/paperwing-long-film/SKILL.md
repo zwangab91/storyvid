@@ -29,10 +29,11 @@ rounds between the first full cut ($35) and the inspection ($28 more).
    The film judge's score steers nothing; the pair judge (`review=pairs`) helps choose between two takes.
 3. **Known fixes go into the first prompts** (`references/directing.md`), and size, age and culture are settled in
    gate 1.
-4. **Three trials a scene.** A trial is one paid clip of the scene, the first included. A slip that looks like chance:
-   one more take. The same fault again: change the prompt or the keyframe, never send the same words. After the third,
-   stop paying for that scene and pivot: another shot, the action split or simplified, or the best take so far. A
-   fourth clip needs the owner's yes.
+4. **Three trials a scene.** A trial is one paid clip of the scene, the first included. An edit of its clip
+   (`"edit_clips"`) costs as much and counts too: for taking out something that should not be there, not for motion. A
+   slip that looks like chance: one more take. The same fault again: change the prompt or the keyframe, never send the
+   same words. After the third, stop paying for that scene and pivot: another shot, the action split or simplified, or
+   the best take so far. A fourth clip needs the owner's yes.
 
 ## The phases
 

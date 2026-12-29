@@ -117,6 +117,26 @@ For the next films: a big moment needs its **before** in the keyframe (the egg c
 the clip opens with it already done. Rain, leaves or wind painted into a keyframe stay hanging there: 16, 17 and 18 all
 have them (untested: a keyframe with a wet, dark sky and no drops, the rain asked for in the motion prompt).
 
+## Clip edits test (2026-12-29; nothing promoted)
+Eight finished clips with one clear fault each, one edit each through Omni's `edit` task (`"edit_clips"`,
+ARCHITECTURE.md, Deviations): `experiments/monkey_king-edit-posted` v1 (the posted cut's clips, from v3) and
+`experiments/monkey_king-edit-final` v1 (the current cut's, from v6). $5.98 for 76 s of clips. Every edited clip was
+laid beside its original in stills.
+
+| beat | asked for | result | remakes the same fault took before |
+|---|---|---|---|
+| 16 (v3) | remove the white puffs and swirls | **Fixed, the rest kept** | 1 |
+| 21 (v6) | remove the third little monkey near the end | **Fixed, the rest kept** | 3, never fixed |
+| 10 (v6) | the beams from his eyes, not his forehead | Fixed, but from 7.2 s the beams swing off the sky onto the stone, and his eyes are white discs | not tried |
+| 48 (v6) | the small golden-looking monkey dark brown | Fixed, but the pale elder in front turned dark brown too | not tried |
+| 13 (v3) | no dragonfly in front of a monkey | Not fixed: one still crosses the swinging monkey's face (4.75-4.92) | 2 |
+| 17 (v6) | the rain keeps falling | Not fixed: thicker drops, hanging just as still | not tried |
+| 29 (v3) | a steady walk, no jump | Not fixed: the jump at 6.8 s went, a bigger one came at 8.04 s | 2 |
+| 38 (v3) | the tree full and the light steady | Not fixed: bare branches (6.12-6.38) and the light change still there | 2 |
+
+What it says: an edit takes something out of a clip, or recolours it; it does not change how things move or when. It
+costs a tenth more than a new clip ($0.079 a second against $0.071 over this film's 225 clips). 21's edited clip is there if the owner ever wants beat 21 mended.
+
 ## Lessons for this film
 - The sheet shows him grown: in newborn beats say "The character sheet shows him grown up; here he is a newborn" (8,
   11, 9 R2). Without it, 9 R1 zoomed to sheet size.
