@@ -204,25 +204,25 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 12 | 天上可乱了。 | ours: the storyteller's turn |
 | 12 | 仙女们一能动，就喊："大桃子没了！" | F48, F77; ours: the cry (in the book they report to the Queen Mother) |
 | 12 | 造酒的喊："仙酒没了！" | F49; ours: the cry |
-| 12 | 太上老君也跑来了："金丹没了！" | F50; ours: that he comes running |
+| 12 | 老君也跑来了："金丹没了！" | F50; ours: that he comes running |
 | 12 | 玉帝大怒，派出十万天兵，十八张天罗地网，把花果山围得水泄不通。 | F52, F53 |
 | 13 | "大圣，祸事了！" | F54 |
 | 13 | 大圣端着酒碗："今朝有酒今朝醉，莫管门前是与非。" | F54, F90; ours: the bowl in his hand |
 | 13 | "大圣，他们在门口骂人！" | F55 |
 | 13 | "别理他们。" | F55 |
 | 13 | "大圣，门打破了！" | F56 |
-| 13 | 大圣这才站起来："妖王们，先上！" | F56, F85; ours: that he gets up only now |
-| 13 | 妖王们被天兵堵在铁板桥头，冲不出去。 | F78 |
+| 13 | 大圣这才站起来，叫山里七十二洞的妖王："你们先上！" | F56, F85; ours: that he gets up only now |
+| 13 | 妖王们被天兵堵在铁板桥头。 | F78 |
 | 13 | "开路！" | F57 |
 | 13 | 大圣来了。 | F57 |
 | 14 | 跟他称兄道弟的星官们骂道："你偷桃，偷酒，偷金丹，还把酒偷回家来喝！" | F58, F4, F52; ours: the reminder that they were his friends (both facts are the book's) |
 | 14 | 大圣笑嘻嘻地说："都有，都有。 | F59 |
-| 14 | 你要怎么样？" | F59 |
-| 15 | 大圣一根金箍棒，挡住了李天王，挡住了哪吒，挡住了四大天王。 | F61 |
+| 14 | 你们要怎么样？" | F59 |
+| 15 | 大圣一根金箍棒，挡住了哪吒，挡住了他爹李天王，挡住了四大天王。 | F61 |
 | 15 | 太阳落山了，他拔一把毫毛，嚼碎了一喷："变！" | F60, F80 |
 | 15 | 满天都是大圣，满天都是金箍棒！ | F61, F62; ours: 满天 (the book: a thousand of him, fighting in mid-air) |
-| 15 | 哪吒被打退了，五个天王也被打退了。 | F62 |
-| 15 | 十万天兵打了一整天，一只猴子也没捉到。 | F60, F69 |
+| 15 | 哪吒退了，五个天王也退了。 | F62 |
+| 15 | 十万天兵打了一天，一只猴子也没捉到。 | F60, F69 |
 | 16 | 猴子们见了他，大哭三声，又大笑三声。 | F63 |
 | 16 | "哭什么？" | F64 |
 | 16 | "妖王们都被抓走了。" | F64 |
@@ -232,7 +232,7 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 16 | 天亮了，看我的。" | F65 |
 | 17 | 夜里，山下一圈一圈，全是天兵的灯火；头顶上一层一层，全是网。 | F66, F53; ours: the lights |
 | 17 | 大圣睡着了，缩成小小的一团，就像那天睡在桃叶底下。 | F86, F20; ours: how he lies, and the echo of the garden |
-| 18 | 后半夜，一朵云，正朝花果山飞来。 | F67, F81; ours: the hour, and whose cloud it is (the book's cloud at dawn is 惠岸's) |
+| 18 | 后半夜，一朵云，朝花果山飞来。 | F67, F81; ours: the hour, and whose cloud it is (the book's cloud at dawn is 惠岸's) |
 | 18 | 云上站着一位神将，六个兄弟架着鹰，牵着狗，跟在后面。 | F81, F87; ours: that they come by night, on a cloud (the book: later that day, on a great wind, with soldiers) |
 | 18 | 那条狗，抬起了鼻子。 | ours: the hound's nose |
 

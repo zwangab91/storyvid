@@ -54,7 +54,7 @@ Part 7 of 7, and for now the last. What must stay the same across the parts is i
 | F35 | "He has got his head out" | 只見個巡視靈官來報道：「那大聖伸出頭來了。」 | 西遊記 第七回 |
 | F36 | "Never mind": the slip with six golden words | 佛祖道：「不妨，不妨。」袖中只取出一張帖子，上有六個金字 | 西遊記 第七回 |
 | F37 | Stuck on the rock at the top; the mountain takes root | 緊緊的貼在一塊四方石上，那座山即生根合縫 | 西遊記 第七回 |
-| F38 | Out of pity he sets an earth god and the 五方揭諦 (five guardian gods) to watch him | 發一個慈悲心，念動真言咒語，將五行山召一尊土地神祗，會同五方揭諦，居住此山監押 | 西遊記 第七回 |
+| F38 | Once he has taken his leave he pities him, and sets an earth god and the 五方揭諦 (five guardian gods) to watch him | 如來即辭了玉帝眾神，與二尊者出天門之外。又發一個慈悲心，念動真言咒語，將五行山召一尊土地神祗，會同五方揭諦，居住此山監押 | 西遊記 第七回 |
 | F39 | Iron pellets and melted copper | 但他饑時，與他鐵丸子吃；渴時，與他溶化的銅汁飲 | 西遊記 第七回 |
 | F40 | The promise, among the orders for the guards; nobody is shown telling Wukong | 待他災愆滿日，自有人救他 | 西遊記 第七回 |
 | F41 | Over five hundred years, when he is freed | 只在這山腳下，已五百餘年了 | 西遊記 第十四回 |
@@ -80,6 +80,7 @@ Part 7 of 7, and for now the last. What must stay the same across the parts is i
 | F61 | What the Buddha says of him, at home, to his own disciples | 那廝乃花果山產的一妖猴，罪惡滔天，不可名狀 | 西遊記 第八回 |
 | F62 | He can speak; his body cannot move | 口能言，身不能動 | 西遊記 第八回 |
 | F63 | Five hundred years on he complains that the Buddha tricked him, and begs 觀音 for a way out | 如來哄了我，把我壓在此山，五百餘年了，不能展掙。萬望菩薩方便一二，救我老孫一救 | 西遊記 第八回 |
+| F64 | The monkeys of the mountain live on without him, about a thousand of them; when he comes back they run up: is the Great Sage home today? | 跳出七八個小猴，一擁上前，圍住叩頭。高叫道：「大聖爺爺，今日來家了？」…群猴道：「老者小者，只有千把。」 | 第二十八回 |
 
 ## Characters
 
@@ -90,13 +91,14 @@ Part 7 of 7, and for now the last. What must stay the same across the parts is i
 | 阿难 (the book's 阿儺) | silent: a young monk | silent: shaved head | silent: a plain brown robe | the disciple who sticks up the slip (F56). 迦葉 came too (F4): if he is drawn, silent: an old monk in grey |
 | The thirty-six thunder generals | as in Part 6 | – | – | they draw back in ¶2 |
 | 玉帝, 王母 and the gods at the feast | as in Parts 4 and 5 | – | – | the hosts |
-| The messenger, 巡視靈官 (F35) | silent: a young officer; **not** 王灵官 of Part 6 | – | silent: light armour | – |
-| 土地公公 | silent: very old, tiny; **not** the one of the peach garden | silent: round face, white beard, a knobbed stick | silent: grey-green robe, straw hat | one of his guards |
-| The other guards 几位天神 | silent: grown men | 五方揭諦, five of them (F38); later also 山神 and 天將 (F57). silent: calm guardian figures, each different | silent: temple armour, long scarves | his guards; they stand off, up on the rocks |
+| The messenger, 巡視靈官 (F35) | silent: a young officer; **not** 王灵官 (ch. 7, left out of Part 6) | – | silent: light armour | – |
+| 土地公公 | silent: very old, tiny; **not** the one of the peach garden | silent: round face, white beard, a knobbed stick | silent: grey-green robe, straw hat | the guard the film gives him (¶13) |
+| The other guards (in the book, not in the text) | silent: grown men | 五方揭諦, five of them (F38); later also 山神 and 天將 (F57). silent: calm guardian figures, each different | silent: temple armour, long scarves | his guards. The text speaks only of the earth god; if a picture shows them, far off, up on the rocks |
 | The child | a small child: 你小時, 我那小時 (F44, F45); silent: six or seven. In the book a boy, 老者 when he is old | silent: hair in two tufts, a gap in the teeth | silent: patched blue tunic, bare feet, a small basket and a little trowel | not afraid of him (F45) |
 
 **Never**: a Buddha as big as the sky (sixteen feet, F15's palm); chains; a headband; a monk in white (唐僧 does not appear,
-and nothing in the film names him); the troop or 花果山 (see Left out). In ¶15 to ¶17 no ox, no flute, no fruit handed to
+and nothing in the film names him); 花果山 green and full, or the split stone, in ¶14 (see Left out: a bare hillside over the
+sea, a few small monkeys seen from behind, looking out). In ¶15 to ¶17 no ox, no flute, no fruit handed to
 him, no sunset: see Not what people remember.
 
 ## Places and things
@@ -108,7 +110,7 @@ him, no sunset: see Not what people remember.
 | The writing | F23, F29 | brush strokes seen from the side, never readable; tiny on the finger |
 | The puddle | F24 | behind the pillar's foot: he stands with his back to us |
 | The mountain | F32, F33, F54 | on the earth, in open country, under an ordinary sky: five peaks joined like the fingers of a hand laid flat, five faint tints: pale gold, green, blue-black, red, yellow. It settles; it does not crash |
-| The slip | F36, F37 | a strip of paper with gold strokes, not readable; on a square rock (一塊四方石) at the top |
+| The slip | F36, F37 | a strip of paper with gold strokes, not readable; on a square rock (一塊四方石) at the top (the text says only 山顶) |
 | The stone box | 石匣; 石崖之下 (ch. 8) | a cleft at the foot of the cliff, just wide enough for a head and an arm |
 | Iron pellets and copper | F39 | a wooden bowl, dark round pellets; a clay cup with a red-gold glow. Not shown poured in |
 | The staff | F17, F58 | ¶5: small, going into his ear; ¶14: a needle among the creepers in his ear |
@@ -119,8 +121,7 @@ him, no sunset: see Not what people remember.
 
 | ¶ | sentence | from |
 |---|---|---|
-| 1 | 话说齐天大圣孙悟空大闹天宫，十万天兵挡不住他，八卦炉烧不坏他。 | F1, F2; ours: the recap for a new viewer, joining Part 6 |
-| 1 | 他一直打到灵霄宝殿门外，变出三个头，六条胳膊。 | F3, F11 |
+| 1 | 话说齐天大圣孙悟空大闹天宫，谁也挡不住他，一直打到灵霄宝殿门外，变出三个头，六条胳膊。 | F1, F2, F3, F11; ours: the recap for a new viewer, joining Part 6 |
 | 2 | 这天早上，天是从西边亮起来的。 | ours: the light that closed Part 6, and the hour |
 | 2 | 玉帝从西天请来了如来佛祖。 | F4, F52 |
 | 2 | 如来说："都停下吧。" | F5 |
@@ -164,17 +165,18 @@ him, no sunset: see Not what people remember.
 | 10 | 这座山，就叫五行山。 | F33 |
 | 11 | 天上又摆起了酒席，桃子端上来了，仙酒也端上来了。 | F34 |
 | 11 | 这一回，还是没有请他。 | ours: the echo of Part 5 |
-| 12 | 酒喝得差不多了，有人跑来报信："那大圣，把头伸出来了！" | F35, F55 |
+| 12 | 忽然，有人来报信："大圣把头伸出来了！" | F35, F55 |
 | 12 | 如来说："不要紧。" | F36 |
 | 12 | 他拿出一张纸条，上面六个金字，叫弟子贴在山顶上。 | F36, F37, F56 |
 | 12 | 那座山，就生了根。 | F37 |
-| 13 | 如来临走，心里不忍，叫来一位土地公公守着大圣："他闯了大祸。 | F38, F57; ours: that he gives the guard the reason (F61: he says as much, and harder, to his own disciples) |
+| 13 | 如来临走，心里不忍，叫来一位土地公公守着大圣："他闯了大祸。 | F38; ours: that he gives the guard the reason (F61: he says as much, and harder, to his own disciples) |
 | 13 | 饿了，给他吃铁丸子；渴了，给他喝铜汁。 | F39 |
 | 13 | 等日子满了，自然有人来救他。" | F40 |
 | 14 | 一年，又一年；一百年，又一百年。 | F41, F59 |
 | 14 | 大圣只有头和一只手，露在石头外面。 | F49, F60; ours: one hand (the book: the hand crawls out) |
 | 14 | 头上长了青苔，耳朵里长了藤，藤里藏着那根小小的金箍棒。 | F42, F58 |
 | 14 | 两只眼睛，还是骨碌碌地转。 | F43 |
+| 14 | 海那边的花果山上，还有猴子在等大王。 | F64; ours: that they wait for him |
 | 14 | 石头不会老，他也不会老。 | F13; ours: the answer to Part 1's 石头不会老，可是我们会老 |
 | 15 | 五行山下，来了个挖野菜的小孩。 | F44 |
 | 15 | 挖着挖着，挖到了大圣的脸上。 | F44 |
@@ -191,35 +193,41 @@ him, no sunset: see Not what people remember.
 
 ## Ours
 
-- The recap; the light in the west and the hour (they join Part 6).
-- **The three heads before the doors** (¶1): in the book he grows them at the doors. To be corrected in the text.
-- That he won't do the sum; that he fears he won't be believed; the clouds and stars he passes; the tiny writing.
-- **A calm Buddha.** In the book he laughs, laughs coldly, and scolds: 尿精猴子, 初世為人的畜生 (ch. 7).
-- **这一回，还是没有请他。** The feast is the book's.
-- **他闯了大祸**, as the reason given to the guards. It answers the teacher's 准会闯祸 in Part 2.
-- **石头不会老，他也不会老**: the answer to Part 1. His long life is the book's.
-- **The whole talk with the child.** The book has a very old man remember that as a child he saw him and was not afraid, and
-  Wukong remind him that he gathered greens from his face. What they said then is ours: the question; that he answers with
+Of the 69 sentences, 47 are wholly from the book and 22 have something of ours in them. The largest first:
+
+- **The whole talk with the child** (¶15, ¶16). The book has a very old man remember that as a child he saw him and was not afraid,
+  and Wukong remind him that he gathered greens from his face. What they said then is ours: the question; that he answers with
   his name and not with 齐天大圣; that he can't say who gave it (his vow to his teacher, F48); that his eyes stop; that he
   does not know whom he waits for; the full basket.
-- **The open, quiet hand** at the end. The book's hand struggles and waves; ours is open, as the Buddha's was.
+- **The open, quiet hand** at the end (¶14, ¶17). The book's hand struggles and waves; ours is one, and open, as the Buddha's was.
+- **A calm Buddha.** In the book he laughs, laughs coldly, and scolds: 尿精猴子, 初世為人的畜生 (ch. 7). His pity at the end is the
+  book's (慈悲心, F38).
+- **这一回，还是没有请他** (¶11). The feast is the book's; the echo of Part 5's is ours.
+- **海那边的花果山上，还有猴子在等大王** (¶14). That they live on and are glad when he comes is the book's, five hundred years later
+  (F64); that they wait is ours.
+- **石头不会老，他也不会老** (¶14): the answer to Part 1. His long life is the book's.
+- **他闯了大祸** (¶13), as the reason given to the guard. It answers the teacher's 准会闯祸 in Part 2.
+- **The light in the west and the morning** (¶2). They join Part 6.
+- Small: the recap; that he won't do the sum; that he fears he won't be believed; the clouds and stars he passes; the staff into
+  his ear just then; the tiny writing.
 
 ## Left out
 
-- **花果山 and the troop.** An earlier draft had them waiting by the split stone, unchanged. Chapter 28 tells something else:
+- **What became of 花果山.** The film says only that there were still monkeys waiting (¶14). Chapter 28 tells the rest:
   after his capture 二郎神 and his brothers burned the mountain (此山被顯聖二郎神率領那梅山七弟兄，放火燒壞了), more than half of the
-  monkeys died (燒殺了大半), and about a thousand of 47,000 are left, hiding (只有千把; 不敢出頭頑耍，只是深潛洞府). The film says nothing
-  of them. If the series goes on, this is what he will find.
+  monkeys died (燒殺了大半), and about a thousand of 47,000 are left, hiding (只有千把; 不敢出頭頑耍，只是深潛洞府). If the
+  series goes on, this is what he will find.
 - The Buddha naming himself; his anger, his threat and his scolding; the poems.
-- "One somersault" in the wager's own words (F14): the text says only 翻得出. The English has "somersault out".
-- 慈悲心, the pity that the book gives as the reason for the guards and the food (F38).
-- The five guardians by name, the mountain god: the text says 几位天神.
+- **All his guards but one.** In the book an earth god and five guardians (五方揭諦, F38) watch him, later also a mountain god and
+  generals of Heaven (F57). The film speaks only of the old earth god, so he looks less feared, and more alone, than in the book.
+- The mud on his brow and nose (F42); the square rock under the slip.
 - The feast's name 安天大会, its guests and gifts; 阿傩's name; the words on the slip.
 - Five hundred years as a number. The child comes before they are over (F59), so the text rightly says only 一百年，又一百年.
 - That he waves and struggles, and complains to 观音 that the Buddha tricked him (F63).
 - All that comes after: 观音's visit and her promise of a pilgrim (ch. 8), and the pilgrim himself (ch. 14).
 
-Nothing that remains changes by it, except the Buddha's manner, which is milder than the book's.
+No event that remains changes by it. The Buddha looks **milder** than the book's, because his anger and his scolding are gone while
+his pity is kept.
 
 ## Not what people remember
 
@@ -229,8 +237,9 @@ Nothing that remains changes by it, except the Buddha's manner, which is milder 
 - **There was a stake on both sides**: if he loses, he goes back down for some more ages. The mountain is more than that, and
   he says so later (F63).
 - **He gets his head out**, and only then is the slip put on the mountain.
-- **He is fed**: iron and copper, out of 慈悲心.
-- **He is well guarded**: an earth god, five guardians, a mountain god, generals of Heaven (F38, F57). Nobody he knows comes (F47).
+- **He is fed**: iron and copper, out of 慈悲心 (¶13, 心里不忍).
+- **He is well guarded**: an earth god, five guardians, a mountain god, generals of Heaven (F38, F57; the film
+  has only the first). Nobody he knows comes (F47).
 - **No headband yet.** It comes with the pilgrimage.
 - **The child is the novel's; the television scene is not.** The 1986 series is described as showing rain, snow, wind and frost
   over him (TheTVDB's summary of its episode 4), and a child on an ox handing him a peach at dusk (an essay on NetEase). The
@@ -241,9 +250,11 @@ Nothing that remains changes by it, except the Buddha's manner, which is milder 
 - **The last scene is part book, part ours.** Chapters 8 and 14 give his looks, the hand, the staff in his ear, the guards, the
   years and a child who dug greens from his face and was not afraid. Every word the two say to each other is ours.
 - **The Buddha is gentler than in the novel**, where he laughs at him and scolds him.
-- **The troop is not mentioned**, because the novel has 花果山 burned by then (ch. 28).
+- **The troop** gets one line (¶14: there were still monkeys waiting). The novel has 花果山 burned by then and about a thousand
+  monkeys left (ch. 28); the film does not say so.
 - The monkey pee stays: it is the book's best joke. It is told, and drawn from behind.
 - If the series goes on, the next film can open on this hand.
+- **Length**: 1,147 characters, about 371 s by `storylen.py`.
 
 ## Working notes
 
@@ -258,18 +269,19 @@ first one. Now he has to wait for someone else. The viewer knows from ¶13 that 
 | Planted | Paid |
 |---|---|
 | ¶4 这么小的手 | ¶10 five mountains |
-| ¶5 the staff into his ear | ¶14 藏着那根小小的金箍棒 |
+| ¶5 the staff into his ear | ¶14 藤里藏着那根小小的金箍棒 |
+| ¶14 只有头和一只手 | ¶16 你把手伸得这么长; ¶17 |
 | ¶6, ¶7 five pillars | ¶9 |
 | ¶13 自然有人来救他 | ¶16 在等谁呀？ 不知道; ¶17 等那个人来 |
 | ¶4 the Buddha's open right hand | ¶17 his own |
-| Part 1: 石头不会老，可是我们会老; Part 2: 他跟那块仙石一样，不会老了 | ¶14 |
+| Part 1: 石头不会老，可是我们会老; Part 2: 从此跟那块仙石一样，不会老了 | ¶14 |
 | Part 2: the name, and the teacher he may not speak of | ¶15, ¶16 |
 | Part 2: 你这一去，准会闯祸 | ¶13 他闯了大祸 |
-| Part 5: 可请我吗？ | ¶11 |
+| Part 5: 可请我吗？ 没有一把是给他留的; Part 6: 要坐玉帝的龙椅 | ¶3 我要天宫; ¶11 还是没有请他 |
 | Part 6: six arms, three staffs | ¶17 one empty hand |
 
 **Hinge test**: 话说 · 这天早上 · 你为什么这样闹 · 如来又问 · 变小，藏进耳朵 · 像风车 · 怕如来不信 · 翻回来 · 火眼金睛 · 有这样的事 · 天上又 · 酒喝得差不多了 ·
-又叫来 · 一年又一年 · 五行山下 · 谁给你起的 · 篮子装满了.
+如来临走 · 一年又一年 · 五行山下 · 谁给你起的 · 篮子装满了.
 
 **By ear**: 五行山 wǔxíng; 劫 jié; 一泡 yì pāo; 撒 sā; 中指 zhōngzhǐ; 指缝 zhǐfèng; 铜汁 tóngzhī; 长了青苔, 长了藤 zhǎng, but 伸得这么长 cháng;
 挖 wā; 还 hái throughout.

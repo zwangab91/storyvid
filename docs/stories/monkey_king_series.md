@@ -17,11 +17,11 @@ Contents: 1 The seven parts · 2 What Part 1 fixed · 3 The Monkey King, stage b
 | Part | Title | Novel | What it means | Opens on | Ends on |
 |---|---|---|---|---|---|
 | 1 | 美猴王出世 (posted) | ch. 1, first half | Stones never grow old, but those we love do | the stone on the summit | his raft still sailing, the troop waiting by the split stone |
-| 2 | 石猴拜师 | ch. 1, second half; ch. 2 up to his landing at home | A nobody born of a stone is given a name and a gift by a teacher whose pupil he may never say he is | the raft at sea | home, with empty fists, a skill and a name; a deep bow toward the western sea; a black cloud in the north |
+| 2 | 石猴拜师 | ch. 1, second half; ch. 2 up to his landing at home | A nobody born of a stone is given a name and a gift by a teacher whose pupil he may never say he is | the raft at sea | home, a few of the old monkeys past leaping; a skill and a name; a deep bow toward the western sea; two empty hands closed into fists; a black cloud in the north |
 | 3 | 龙宫借宝 | ch. 2, the end; ch. 3, first half | What is truly yours knows your hand | the troop crying | small again under the moon, the staff a needle in his ear; a lamp under the sea, where four dragon kings talk over their complaint to Heaven |
-| 4 | 齐天大圣 | ch. 3, second half; ch. 4 | He strikes his name out of the book of death and writes one as high as heaven; heaven lets him have it because it is empty | the nap under the pine | the great empty title, and the smell of peaches from next door |
-| 5 | 大闹天宫（上） | ch. 5 | Everybody is asked to the feast except him, so he helps himself, and the sky closes over him | the idle Great Sage | asleep under the net of heaven; at dawn a cloud comes, on it a god with a hawk and a hound |
-| 6 | 大闹天宫（下） | ch. 6; ch. 7 up to the ring of thunder generals | Nothing in Heaven can hold him, and at the Jade Emperor's door he has all the gods round him and not one of his monkeys | the net at dawn | the doors of the throne hall, ringed by gods; night; then day breaks, from the west |
+| 4 | 齐天大圣 | ch. 3, second half; ch. 4 | He strikes his name out of the book of death and writes one as high as heaven; heaven lets him have it because it is empty | the nap under the pine | two empty wine bottles and an empty title that nobody dares to call empty; the smell of peaches from next door, nearly ripe |
+| 5 | 大闹天宫（上） | ch. 5 | Everybody is asked to the feast except him, and no chair is his, so he helps himself, and the sky closes over him | the idle Great Sage | asleep under the net of heaven; in the small hours a cloud comes, on it a god, and behind him six brothers with a hawk and a hound |
+| 6 | 大闹天宫（下） | ch. 6; ch. 7 up to the ring of thunder generals | Nothing in Heaven can hold him, and at the Jade Emperor's door he has all the gods round him and not one of his monkeys | the siege at daybreak | one door between him and the Jade Emperor, ringed by gods; night; then day breaks, from the west |
 | 7 | 五行山 | ch. 7, the rest | He could leap to the end of the sky and not out of one open hand; what is left him is a hand held out from the stone, and a promise he has not heard | the light from the west; the Buddha stops the fight | the hand outside the stone, open, waiting |
 
 **The line through all seven**: he comes out of a stone in Part 1 and is under a stone in Part 7. In Part 1 he weeps
@@ -82,7 +82,7 @@ face and a thunder-god's beak of a mouth: 「一個毛臉雷公」. He rocks whe
 | D. The staff and the armour | Part 3 from the palace on | the same; he calls himself 天生圣人 to the sea-guard, a 夜叉 | the phoenix-winged crown of purple gold, the golden chain-mail, the cloud-walking shoes of lotus-root silk: 「鳳翅紫金冠」, 「鎖子黃金甲」, 「藕絲步雲履」. In battle: 「身穿金甲亮堂堂，頭戴金冠光映映」. silent: the red robe under the mail | 如意金箍棒. In use as thick as a bowl's mouth; otherwise a needle in his ear | grow ten thousand 丈 tall; walk on the sea floor |
 | E. At home, and in Heaven as 弼马温 | Part 4 | 美猴王; in Heaven 弼马温 (he hates it) | silent: the red robe with the yellow sash, armour off; for his first visit to Heaven 「急整衣冠」, he straightens his robe and cap, silent: the winged crown. No official's costume is given: silent: the red robe, sleeves tied back, in the stables | the needle in his ear | 「天馬」 obey him |
 | F. The Great Sage | Part 4 from the two one-horned demon kings' gift on; Part 5 | 齐天大圣, 大圣 (大王 no more: 「不許再稱大王」) | an ochre-yellow robe: 「赭黃袍一件」. (That it is an emperor's colour is not in the book. 《舊唐書》卷45 forbids 赤黃, red-yellow, to officials and commoners; 赭黃 does not occur there.) For battle the crown, mail and shoes; for a visitor the robe over the mail: 「頂冠貫甲，甲上罩了赭黃袍，足踏雲履」 | the staff | three heads and six arms, with three staffs |
-| F1. In the peach garden | Part 5 | 大圣 | robe and crown off, left in the pavilion: 「只有衣冠在亭」. silent: his old red undershirt, asleep and before the fairies | asleep, nothing; then **the staff, drawn on the fairies**, who kneel: 「耳朵內掣出金箍棒，幌一幌，碗來粗細」 (not told in the text: it must be drawn) | become a man two inches long: 「二寸長的個人兒」 |
+| F1. In the peach garden | Part 5 | 大圣 | robe and crown off, left in the pavilion: 「只有衣冠在亭」. silent: his old red undershirt, asleep and before the fairies | asleep, nothing; then **the staff, drawn on the fairies**, who kneel: 「耳朵內掣出金箍棒，幌一幌，碗來粗細」 (not told in the text: it must be drawn) | become a man two inches long: 「二寸長的個人兒」 (the text: 只有两寸长) |
 | F2. At the empty feast, at Laozi's, and home again | Part 5 | 大圣 | himself: the disguise as 赤脚大仙 is left out. silent: robe and crown on again; at his own feast in the cave the yellow robe over the mail | a wine vat; five gourds; four wine jars | freeze people; make sleep-insects of his hairs; go unseen (not told) |
 | G. The captain under siege | Part 5's battle; Part 6 to his capture | 大圣; the enemy says 弼马温, 泼猴 | crown, golden mail, cloud shoes: 「整黃金甲，登步雲履，按一按紫金冠」 | the staff | a thousand of himself; the chain of changes in Part 6 |
 | H. Out of the furnace | Part 6 from the furnace on; Part 7 until the hand turns over | 大圣 | the golden mail smoked dark (ours, said in Part 6). **In the pictures only**, ours: no crown, the red robe scorched at the hems; cloud shoes. No text says that the crown is lost | the staff, from his ear. In Part 7 he puts it back there before he jumps | nothing can hurt him; eyes red-rimmed and golden, 「火眼金睛」; three heads and six arms at the hall's doors, laid aside when the Buddha comes |
@@ -96,13 +96,15 @@ crown is 「鳳翅紫金冠」; silent: small, a pair of phoenix wings at its si
 **The staff** (Part 3 on): black iron with a gold band at each end: 「兩頭是兩個金箍，中間乃一段烏鐵」. In the sea it is a
 pillar as thick as a grain measure and over two 丈 long: 「約有斗來粗，二丈有餘長」. Outside the palace it is still 「二丈長短，碗口粗細」,
 about five times his height; in battle in chapter 5 「碗來粗細，丈二長短」, about three times. **Ours, for the pictures: a little taller
-than he is**, in every part (section 11). Hidden it is 「繡花針兒」 in his ear. Its writing is told, never drawn.
+than he is**, in every part (section 11). Hidden it is 「繡花針兒」 in his ear. The book has its name
+and weight carved beside the band (「緊挨箍有鐫成的一行字」); Part 3 gives both and no longer says that they are written. If the line is drawn,
+it is too small to read.
 
 ## 4. The other figures
 
 | Who | Parts | The book's words | silent: our proposal | Not like |
 |---|---|---|---|---|
-| The troop (猴子们) | 1–6 (**not 7**) | 「若大若小之猴，跳出千千萬萬」 | as in Part 1's film: browns only, unclothed. Drilling in Part 3 they carry bamboo and wood, then real blades. In Part 6 they have arms and armour and throw them down (「拋戈棄甲，撇劍丟槍」), and two or three thousand are taken (「捉拿靈怪二三千」): odd pieces of armour over bare fur. After that the book has 二郎神 burn the mountain: 「放火燒壞了」, 「燒殺了大半」 (ch. 28); the films do not tell it, and Part 7 does not mention the troop | soldiers in uniform; any golden monkey |
+| The troop (猴子们) | 1–6, and one line in 7 | 「若大若小之猴，跳出千千萬萬」 | as in Part 1's film: browns only, unclothed. **At the end of Part 2 a few old ones can't leap any more** (ours; paid in Part 4, where many stop ageing). Drilling in Part 3 they carry bamboo and wood, then real blades. In Part 6 they have arms and armour and throw them down (「拋戈棄甲，撇劍丟槍」), and two or three thousand are taken (「捉拿靈怪二三千」): odd pieces of armour over bare fur. After that the book has 二郎神 burn the mountain: 「放火燒壞了」, 「燒殺了大半」 (ch. 28); the films do not tell it, and Part 7 says only 还有猴子在等大王 (¶14): a few, small, on a bare hillside, from behind | soldiers in uniform; any golden monkey |
 | The four old monkeys | 3–6 | 「四個老猴，兩個是赤尻馬猴，兩個是通背猿猴」, later 「四健將」 | two red-rumped macaques, grizzled; two long-armed gibbons, one of them **Part 1's own**, russet with a cream ruff. In the book the four speak together; in Part 3 the gibbon speaks for them (ours) | armoured generals |
 | 菩提祖师, the teacher | 2 | old: 「一老祖」; 「大覺金仙沒垢姿」, 「莊嚴體」. He teaches with a whisk, 「慢搖麈尾」; holds 「戒尺」; hurries out trailing his staff, 「急拽杖出門」 | very old, straight-backed, thin, white beard to his chest, white hair in a plain topknot with a wooden pin; an undyed cream robe with wide sleeves | a shaven monk (**our choice**: the book does not describe his hair, and its verse gives him the Buddha's titles); a wizard's hat |
 | 太白金星 | 4 | 「外面有一老人，背著一角文書」 | a small, round-shouldered, smiling old man, long white beard and brows, pale silver-white robe, a plain black gauze cap; the rolled edict tied on his back | 菩提祖师: he is shorter and rounder, and always smiling |
@@ -124,12 +126,13 @@ than he is**, in every part (section 11). Hidden it is 「繡花針兒」 in his
 | 观音 | 6 (named in 5) | 「我將那淨瓶楊柳拋下去」. Her looks are in ch. 8: 「烏雲巧疊盤龍髻」, 「碧玉紐，素羅袍」, 「錦絨裙」, strings of jewels | black hair in a coiled knot, a plain gauze robe, a brocade skirt; a small white porcelain vase with a willow sprig | a white veil: not the book's |
 | 惠岸 (木吒), 观音's pupil, 李天王's second son | **left out** of 5 and 6 | 「束一束繡衣」; 「執一條鐵棍」 | – | – |
 | 二郎神 | 5 (last picture, not named), 6 | 「儀容清俊貌堂堂，兩耳垂肩目有光。頭戴三山飛鳳帽，身穿一領淡鵝黃。縷金靴襯盤龍襪，玉帶團花八寶粧。腰挎彈弓新月樣，手執三尖兩刃槍」; 「鳳目」. As a giant: 「青臉獠牙，朱紅頭髮」 | a man of twenty-five; otherwise the book gives everything: handsome, long-lobed ears, bright eyes, three-peaked phoenix cap, pale gosling-yellow robe, gold-thread boots, jade belt, a small drawn bow that shoots pellets (「取過彈弓，拽滿」), a three-pointed two-edged spear | a third eye: this chapter gives him none; armour; a forked slingshot |
-| His dog | 5 (last picture), 6 | 「二郎爺爺的細犬」 | a lean, long-legged Chinese sighthound, black | a wolf; the name 哮天犬 is not in these chapters |
-| 王灵官 | 6 | 「掣金鞭近前擋住」 | a red-bearded, red-faced warrior guardian, a stiff gold metal rod (that is what 鞭 is here; that it is ridged is ours) | a whip |
+| His six brothers | 5 (last picture), 6 | 「康、張、姚、李四太尉，郭申、直健二將軍」; the text gives no names | six different young men in short hunting coats over light armour; one carries the hawk, one leads the hound, in both parts | copies of one another |
+| His dog, his hawk | 5 (last picture), 6 | 「二郎爺爺的細犬」; 「駕鷹牽犬」 | a lean, long-legged Chinese sighthound, black; a grey hawk. The brothers hold them | a wolf; the name 哮天犬 is not in these chapters |
+| 王灵官 | **left out** of 6 | 「掣金鞭近前擋住」; he fights the Great Sage alone, 「勝敗未分」. Without him the Great Sage looks stronger than the book's | – | – |
 | The thunder generals | 6, 7 | 「三十六員雷將」 | dark temple-mural armour, blue-green ribbons, each a different weapon | – |
 | 如来佛祖 | 7 | 「丈六金身」 (a verse at the feast): sixteen feet, about four times Wukong's height; 「伸開右手，卻似個荷葉大小」. He laughs, laughs coldly (「呵呵冷笑」) and scolds (「如來罵道」) | golden, plain ochre-red robe over one shoulder, half-closed eyes; **ours: calm throughout**, milder than the book's | a Buddha as big as the sky; a palm like a landscape: Wukong stands on it at his own size |
 | 阿难, 迦叶 | 7 | 「阿儺、迦葉二尊者」; 阿儺 sticks up the slip | one young monk, one old, in plain robes. The text has only one 弟子, without a name | – |
-| The guards of the mountain | 7 | 「一尊土地神祗，會同五方揭諦」 (ch. 7); 「有土地、山神、監押大聖的天將」 (ch. 8) | a tiny old earth god in a straw hat; a few calm guardian figures up on the rocks (the text: 几位天神) | the earth god of the peach garden; gaolers with chains |
+| The guards of the mountain | 7 (the text has only the earth god) | 「一尊土地神祗，會同五方揭諦」 (ch. 7); 「有土地、山神、監押大聖的天將」 (ch. 8) | a tiny old earth god in a straw hat; if the others are drawn, calm guardian figures far off, up on the rocks | the earth god of the peach garden; gaolers with chains |
 | The child on the mountain | 7 | an old man of 130 remembers (ch. 14): 「我那小時見你時，你頭上有草，臉上有泥，還不怕你」; he had gathered greens from Wukong's face, 「在我臉上挑菜」 | six or seven, hair in two tufts, patched blue tunic, a small basket, a trowel. **What they say to each other is ours** | a cowherd on an ox, a flute, a peach |
 
 ## 5. Places and things
@@ -151,11 +154,15 @@ than he is**, in every part (section 11). Hidden it is 「繡花針兒」 in his
 
 - 话说 opens every part. The first one or two sentences tell a newcomer who he is.
 - 还是老样子 for the split stone (1, 2).
-- 石头不会老，可是我们会老 (1), answered in 2 (他跟那块仙石一样，不会老了), 4 (当年他漂过大海，去学长生不老；如今，猴子们也有份了) and 7
-  (石头不会老，他也不会老).
+- 石头不会老，可是我们会老 (1), answered in 2 (他照着练，从此跟那块仙石一样，不会老了; 悟空也是), 4 (花果山的猴子，好多也跟那块仙石一样，不会老了 …
+  他怕有一天不能在一起，才漂过大海；如今，不用怕了) and 7 (石头不会老，他也不会老).
 - He says things two or three times, as the book has him do: 不学，不学！(2) 轻，轻，轻！(3) 好！好！好！(2, 4) 不好，不好！(5).
 - 老孙 is how he says "I" once he has a name (3 on).
-- 变！ before a change (3 to 6). 小！小！小！ to the staff, 我长高！ for himself (3).
+- 变！ before a change (3 to 6). 大！大！大！ and 小！小！小！ (3), for himself and the staff together (in the book he says them to the
+  staff).
+- 请的是谁？ (5, to the fairies; and again of his own feast). 头一把椅子, 没有一把是给他留的 (5), 要坐玉帝的龙椅 (6), 还是没有请他 (7).
+- 这一回: the nap that is real (5), what he wants this time (6), the feast without him again (7). Nowhere else.
+- 哄: 怎么哄我来养马, and then 哄住他就是了 (4).
 - 一个筋斗，十万八千里 (2, and the wager in 7).
 - To the troop he calls 孩儿们 or 小的们；they call him 大王, and 大圣 from the flag on.
 - The word 齐天大圣 is always said in full the first time in a part.
@@ -165,16 +172,17 @@ than he is**, in every part (section 11). Hidden it is 「繡花針兒」 in his
 | Planted | Paid |
 |---|---|
 | 1: born of a stone; the stone never ages | 7: under a stone; he does not age either |
-| 1: he weeps that they will grow old and part | 4: he strikes the monkeys' names from the book; 5: he steals wine so that each may have half a cup; 7: he has all the time there is, and is alone |
+| 1: 我们会老得跳不动，再也不能在一起了; 2: a few of the old ones can't leap any more (ours) | 4: he strikes the monkeys' names from the book, and many stop ageing: 如今，不用怕了; 5: he steals wine so that each may have half a cup; 7: he has all the time there is, and is alone |
 | 1: the waterfall runs down to the sea | 3: the water under the iron bridge leads to the Dragon Palace |
 | 1: two beams of golden light from his eyes that fade | 6: the furnace leaves him with 火眼金睛 |
 | 2: a teacher he may not name; 你这一去，准会闯祸 | 7: a child asks who gave him his name: 不能说; 他闯了大祸 |
-| 2: 从哪里来，回哪里去 | 7: back in a stone |
-| 3: 你量我小，要大却也不难; 够得着天边的月亮 | 3: the giant's hand reaches the moon |
+| 2: 从哪里来，就回哪里去 | 7: back in a stone |
+| 3: 你看我小，我要大也不难; 够得着天边的月亮 | 3: the giant's hand reaches the moon |
 | 3: the needle in his ear | 4, 6: out it comes; 7: it stays there, unseen |
-| 4: the mansion beside the peach garden | 5 |
-| 4: an empty title | 5: 可请我吗？ |
-| 5: a god with a hawk and a hound on the cloud at dawn | 6: 二郎神; the hound's bite |
+| 2: 桃子熟了七回，他吃饱了七回; 4: the mansion beside the peach garden, 桃子，快熟了 | 5: 桃子熟了一大半 |
+| 4: an empty title; the star lords who don't dare to say so | 5: 可请我吗？ |
+| 5: 头一把椅子，就该请我坐; the rows of chairs, 没有一把是给他留的 (ours) | 6: 要坐玉帝的龙椅 (ours in these words; in the book he soon says as much to the Buddha); 7: 我要天宫, and 还是没有请他 |
+| 5: a god on a cloud in the small hours, his six brothers with hawk and hound | 6: 二郎神 at daybreak; the hound's bite |
 | 5: asleep under a peach leaf | 5: asleep under the net of heaven |
 | 5: the peaches, the wine and the golden pills | 6: neither blade nor fire can hurt him |
 | 5: the star gods he calls brothers | 5: they stand at his door and scold him; 6: they shut their doors |
@@ -191,9 +199,10 @@ than he is**, in every part (section 11). Hidden it is 「繡花針兒」 in his
 | Chores, the lecture, the three knocks, the secret lesson | ch. 2 | 2 |
 | 72 changes, the somersault cloud, the pine tree, sent away, the flight home | ch. 2 | 2 |
 | The three calamities (thunder, fire and wind, every five hundred years) | ch. 2 | left out: no part tells them |
-| The troop's complaint about 混世魔王 | ch. 2 | 2 (as its last scene) and 3 (as its first) |
+| The troop's complaint about 混世魔王: the cave, the stolen little ones | ch. 2 | 2 (as its last scene) and 3 (as its first; the bowls and basins too) |
 | 混世魔王; the little ones brought home; 一家孙 | ch. 2 | 3 |
-| The drill, the storm over 傲来国 | ch. 3 | 3 (the kings of the 72 caves left out) |
+| The drill, the raid on 傲来国's armoury | ch. 3 | 3 (told as one breath; his reason, his thought of buying, and the kings of the 72 caves left out) |
+| The feasts after the demon's defeat and after the giant | ch. 2, 3 | left out |
 | The Dragon Palace, the staff, the armour, the needle, the giant | ch. 3 | 3 |
 | The seven sworn brothers | ch. 3, 4 | left out |
 | The dream of the underworld, the book | ch. 3 | 4 |
@@ -201,8 +210,8 @@ than he is**, in every part (section 11). Hidden it is 「繡花針兒」 in his
 | 弼马温; the return; the robe; the flag; 巨灵神; 哪吒; 太白金星's second visit; the empty title | ch. 4 | 4 |
 | The peach garden to the first night of the siege | ch. 5 | 5 (the Barefoot Immortal and the disguise left out) |
 | 观音, 二郎神, the changes, the capture | ch. 6 | 6 (惠岸 left out; 二郎神 first seen in the last picture of 5) |
-| The execution ground, the furnace, 王灵官, the thunder generals, the message to the West | ch. 7 | 6 |
-| The wager, the mountain, the feast, the paper seal, the earth god and the other guards | ch. 7 | 7 |
+| The execution ground, the furnace, the thunder generals, the message to the West | ch. 7 | 6 (王灵官 left out) |
+| The wager, the mountain, the feast, the paper seal, the earth god | ch. 7 | 7 (the five guardians left out) |
 | 花果山 burned by 二郎神 after the capture | ch. 28 | left out, not hinted at |
 | Under the mountain: moss and earth on his face, the hand, his name, nobody who comes to see him, a child who is not afraid | ch. 7, 8, 14 | 7 (last scene; the conversation is ours) |
 
@@ -211,9 +220,9 @@ him is the clumsy blade that sends him to the Dragon King (「奈我這口刀著
 empty-handed hero who needs a weapon. Part 2 is about a teacher and a name; it ends when he has landed at home, heard the
 troop crying, and bowed to the western sea.
 
-**Where each part takes up the last.** 1→2: the raft still drifting, the raft landing. 2→3: 有个妖魔，要抢我们的水帘洞, told again in two
-lines. 3→4: the complaint, delivered in ¶6. 4→5: the scent over the wall, the garden. 5→6: the cloud at dawn, with 二郎神,
-the hawk and the hound. **That arrival is ours**: in the book it is 惠岸 who comes at dawn, sent by 观音, and he loses;
+**Where each part takes up the last.** 1→2: the raft still drifting, the raft landing. 2→3: 有个妖魔来抢水帘洞，抓走了好多小猴, told again in
+two lines. 3→4: the complaint, delivered in ¶6. 4→5: the scent over the wall, the garden. 5→6: the cloud in the small hours, with 二郎神,
+his six brothers, the hawk and the hound; 6 opens at daybreak. **That arrival is ours**: in the book it is 惠岸 who comes at dawn, sent by 观音, and he loses;
 二郎神 comes later that day. 6→7: the light from the west (ours).
 
 **No two parts end by the same means**: a bow and a black cloud (2), a lamp under the sea (3), a scent (4), a sleeper and
@@ -237,7 +246,8 @@ own list. The ones that matter across the series:
 - He runs from 二郎神 because his monkeys are scattered, not because he is beaten.
 - He never enters the throne hall when he fights; he is held outside the doors. It is not the top of Heaven: Laozi's palace, where he
   breaks out, is above it.
-- The Buddha's hand is the size of a lotus leaf, and the mountain comes down gently. He is well guarded under it, and fed.
+- The Buddha's hand is the size of a lotus leaf, and the mountain comes down gently. In the book he is well guarded under it (the
+  film keeps only the earth god), and fed.
 - After the capture 花果山 was burned and most of its monkeys died (ch. 28).
 
 ## 10. For the pictures
@@ -247,7 +257,7 @@ own list. The ones that matter across the series:
   and hand in the rock (7). The face, the gold of the fur and the tail are Part 1's in every one.
 - **Two actors of one shape**: the hair-double beside him (4), the many Great Sages (5), two Erlangs (6). Say in the picture's
   words which is the real one, and where he stands.
-- **Small beside big**: a two-inch man under a leaf (5), a needle on a palm (3), a monkey on a hand (7). Draw the big thing
+- **Small beside big**: a two-inch monkey under a leaf (5), a needle on a palm (3), a monkey on a hand (7). Draw the big thing
   first and give the small one's size against it.
 - **Giants** (3, 6): the earth below must be seen, or he is just a monkey.
 - **Writing is told, never drawn readable**: the staff's inscription, the city gate and the Book (4), the flag (4), the
@@ -256,7 +266,7 @@ own list. The ones that matter across the series:
 - **The troop** is never one monkey copied. Keep the gibbon with the cream ruff in view: he has been there since Part 1.
 - **The star gods** wear the same faces and the same small gold star as friends and as soldiers (5).
 - **Sea and cloud** in layered paper; no foam claws in the manner of the Japanese wave prints.
-- **Times of day**: 2 ends in daylight, 3 at night, 4 in late afternoon, 5 before dawn, 6 at dawn, 7 in plain
+- **Times of day**: 2 ends in daylight, 3 at night, 4 in late afternoon, 5 in the small hours (still dark), 6 at dawn, 7 in plain
   daylight (no sunset).
 
 ## 11. For the owner
@@ -271,5 +281,14 @@ own list. The ones that matter across the series:
 5. **Left out as too cruel or too crude**: the two messengers beaten to a pulp (4), the hooks through his collarbones (6).
    Kept: the blow that ends 混世魔王 (3), the monkey pee (7).
 6. **The length of the staff.** The book's is three to five times his height. We draw it a little taller than he is. Is that all right?
-7. **The fate of the troop.** The book burns 花果山 after the capture (ch. 28). The films do not say so, and Part 7 no longer
-   shows the troop waiting. If the series goes on, he will find it.
+7. **The fate of the troop.** The book burns 花果山 after the capture (ch. 28). The films do not say so; Part 7 says
+   only that there were still monkeys waiting for him (¶14). If the series goes on, he will find the rest.
+8. **The three calamities** (三災利害, ch. 2). In the book his long life has a condition: thunder, fire and wind, one every five hundred
+   years, and the 72 changes are taught to escape them. No part says so; from Part 2 on he simply never grows old.
+9. **The feasts at home** (Part 3). The book has one after the demon's defeat and a loud one after the giant. The film has neither, and
+   ends that night on one small figure under the moon.
+10. **The chair** (5, 6, 7) is ours as a thread. The book gives him the wish for the seat of honour, the missing invitation and the claim to
+   Heaven; it does not say that one leads to the other.
+11. **王灵官** is cut from Part 6. The book's only god who holds him alone after the furnace is gone, so he looks stronger than he is there.
+12. **Lengths** by `storylen.py`: Part 2 about 413 s, 3 about 415, 4 about 423, 5 about 460, 6 about 447, 7 about 371. Parts 5 and 6 are over
+   the 430 s you allowed, Parts 2 to 4 over the 380 s aimed at.

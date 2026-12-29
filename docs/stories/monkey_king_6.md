@@ -4,13 +4,12 @@ Part 6 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 ## Sources
 
-- 吴承恩《西游记》, 第六回 觀音赴會問原因 小聖施威降大聖 (whole) and 第七回 八卦爐中逃大聖 五行山下定心猿 (up to the messengers sent
+- 《西游记》, by tradition 吴承恩's, 第六回 觀音赴會問原因 小聖施威降大聖 (whole) and 第七回 八卦爐中逃大聖 五行山下定心猿 (up to the messengers sent
   west). Chinese Wikisource, 西遊記/第006回 and 西遊記/第007回, read whole on 2026-12-29. The film follows this text alone. The
   recap uses 第五回; one shout is from 第四回; 观音's looks are from 第八回.
-- **The edition is not confirmed.** Wikisource does not name it. Its 第九回 is the 陳光蕊 chapter, which, from general
+- **The edition is not confirmed.** Wikisource does not name it, and its talk page says the text follows no single one. Its 第九回 is the 陳光蕊 chapter, which, from general
   knowledge, the first printing (世德堂本, 1592) does not have.
-- Read only to settle a point, never a source for a line: 第十七, 二十八, 三十九, 六十三 and 七十一回 (Wikisource), and 《武經總要》
-  前集卷十三 for what a 鞭 is.
+- Read only to settle a point, never a source for a line: 第十七, 二十八, 三十九, 六十三 and 七十一回 (Wikisource).
 - Parts 1 to 5 of the series, for what a viewer already knows.
 
 ## Facts
@@ -43,7 +42,7 @@ Missing numbers belonged to sentences since cut, or repeated another row.
 | F16 | Staff to needle, himself to sparrow | 就把金箍棒捏做繡花針，藏在耳內。搖身一變，變作個麻雀兒，飛在樹梢頭釘住 | 西遊記 第六回 |
 | F17 | Erlang: a sparrow hawk | 變作個鷂鷹兒，抖開翅，飛將去撲打 | 西遊記 第六回 |
 | F18 | A fish | 入澗中，變作一個魚兒，淬入水內 | 西遊記 第六回 |
-| F19 | A fish hawk waiting on the water | 變作個魚鷹兒，飄蕩在下溜頭波面上，等待片時 | 西遊記 第六回 |
+| F19 | A fish hawk waiting on the water; it pecks at him | 變作個魚鷹兒，飄蕩在下溜頭波面上，等待片時 … 趕上來，刷的啄一嘴 | 西遊記 第六回 |
 | F20 | A water snake into the grass | 變作一條水蛇，游近岸，鑽入草中 | 西遊記 第六回 |
 | F21 | A gray crane with a beak like pincers | 又變了一隻朱繡頂的灰鶴，伸著一個長嘴，與一把尖頭鐵鉗子相似，徑來吃這水蛇 | 西遊記 第六回 |
 | F22 | He rolls down the cliff (in the book, knocked down by a pellet) and becomes an earth god's temple | 那大聖趁著機會，滾下山崖，伏在那裡又變，變一座土地廟兒 | 西遊記 第六回 |
@@ -62,6 +61,7 @@ Missing numbers belonged to sentences since cut, or repeated another row.
 | F69 | Seven against one when the ring falls | 猴王只顧苦戰七聖，卻不知天上墜下這兵器 | 西遊記 第六回 |
 | F79 | Guanyin's porcelain vase with its willow | 我將那淨瓶楊柳拋下去 … 你這瓶是個磁器 | 西遊記 第六回 |
 | F80 | Guanyin's looks | 纓絡垂珠翠，香環結寶明。烏雲巧疊盤龍髻，繡帶輕飄彩鳳翎。碧玉紐，素羅袍，祥光籠罩；錦絨裙，金落索 … 眉如小月，眼似雙星 | 西遊記 第八回 |
+| F87 | Laozi means to lend Erlang a hand | 等我老君助他一功 | 西遊記 第六回 |
 | F33 | Laozi's ring of refined steel, from his left arm, at the South Gate | 捋起衣袖，左膊上取下一個圈子 … 乃錕鋼摶煉的 … 自天門上往下一摜 | 西遊記 第六回 |
 | F34 | It strikes his head | 可可的著猴王頭上一下 | 西遊記 第六回 |
 | F35 | He falls, gets up and runs | 跌了一跤，爬將起來就跑 | 西遊記 第六回 |
@@ -83,10 +83,12 @@ Missing numbers belonged to sentences since cut, or repeated another row.
 | F48 | Laozi grabs at him and is thrown on his head | 老君趕上抓一把，被他一捽，捽了個倒栽蔥 | 西遊記 第七回 |
 | F49 | The staff from his ear | 即去耳中掣出如意棒，迎風幌一幌，碗來粗細 | 西遊記 第七回 |
 | F84 | He makes havoc again, sparing nobody; no aim is given | 不分好歹，卻又大亂天宮 | 西遊記 第七回 |
+| F88 | What he says he wants, to the Buddha, soon after: the Jade Emperor is to move out and leave him Heaven; the Buddha's word for it is the Emperor's high seat | 只教他搬出去，將天宮讓與我 … 要奪玉皇上帝尊位 | 西遊記 第七回 |
+| F89 | His threat from the mountain, long before: the Emperor will not keep his throne | 時間就打上靈霄寶殿，教他龍床定坐不成 | 西遊記 第四回 |
 | F50 | Stars shut their doors, the four kings vanish | 打得那九曜星閉門閉戶，四天王無影無形 | 西遊記 第七回 |
 | F51 | To the doors of the Hall of Divine Mists | 只打到通明殿裡，靈霄殿外 | 西遊記 第七回 |
-| F52 | Wang with his golden rod | 王靈官執殿 … 掣金鞭近前擋住道：「潑猴何往？ | 西遊記 第七回 |
-| F53 | He strikes without a word; an even fight | 這大聖不由分說，舉棒就打；那靈官鞭起相迎 … 勝敗未分 | 西遊記 第七回 |
+| F52 | Wang with his golden rod (not in the film: Left out) | 王靈官執殿 … 掣金鞭近前擋住道：「潑猴何往？ | 西遊記 第七回 |
+| F53 | He strikes without a word; an even fight (not in the film: Left out) | 這大聖不由分說，舉棒就打；那靈官鞭起相迎 … 勝敗未分 | 西遊記 第七回 |
 | F54 | Thirty-six thunder generals | 調三十六員雷將齊來，把大聖圍在垓心 | 西遊記 第七回 |
 | F55 | Their weapons | 刀槍劍戟、鞭簡撾鎚、鉞斧金瓜、旄鐮月鏟來的甚緊 | 西遊記 第七回 |
 | F85 | He shouts "Change!" for the three heads and six arms | 好大聖，喝聲：「變！」也變做三頭六臂 | 西遊記 第四回 |
@@ -112,12 +114,11 @@ Words in 「」 are the book's.
 | The temple's spirits (小鬼) | silent: all ages | 「鬼判」 (F30): a temple's ghost officers and guards. silent: small, grey-green faces, more flustered than frightening | silent: temple clerks' and guards' robes and caps | Erlang's household |
 | 太上老君 | silent: very old | silent: bald high brow, white beard | silent: dark blue robe with the eight trigrams at the hem. The ring sits on his left upper arm, under the sleeve (F33) | the alchemist whose pills were eaten |
 | The furnace boys (童子) | silent: about ten | silent: two hair-knots, soot on their cheeks | silent: plain blue tunics; broad plantain-leaf fans (「芭蕉扇」, ch. 39) | Laozi's boys |
-| 王灵官 | silent: grown | silent: red face, red beard, round eyes, two of them | silent: gold scale armour. 金鞭 is a stiff metal rod, not a whip and not a rope | on guard at the hall (F52) |
 | The thirty-six thunder generals | silent: grown | silent: each a different face and weapon (F55) | silent: dark armour, blue-green ribbons | the last guard |
 | 玉帝 | as in Part 4 | – | – | he sends for the Buddha |
 | The troop | all ages | browns, as in Part 1 | in ¶4 they have weapons and armour and throw them down (F64). silent: odd pieces of armour over bare fur, never uniforms | his family |
 
-**Never**: a third eye on 二郎神 (these chapters give him none); 哮天犬 as the hound's name; a whip for 王灵官; plumes or a headband on
+**Never**: a third eye on 二郎神 (these chapters give him none); 哮天犬 as the hound's name; plumes or a headband on
 the Great Sage; hooks through his shoulders.
 
 ## Places and things
@@ -132,7 +133,8 @@ the Great Sage; hooks through his shoulders.
 | 斩妖台 | F38 | a round stone terrace among clouds, one pillar, ropes; blunted swords on the ground. No blood |
 | Laozi's palace | F82: above the thirty-three heavens | he goes from here **across or down** to the throne hall, never up |
 | The furnace | eight trigrams (「乾、坎、艮、震、巽、離、坤、兌」, ch. 7). No door is named; the noise and the light come at its head (F83) | bronze, taller than a house, eight sides, three legs, a round lid on top; the inside red, smoke streaming one way; in ¶12 the light falls from above |
-| 灵霄宝殿 | F51 | as in Part 4; stairs, red doors with gold studs, shut |
+| 灵霄宝殿 | F51 | as in Part 4; stairs, red doors with gold studs, shut. One door between him and the Emperor (¶16) |
+| 玉帝的龙椅 (¶13) | 龍床 (F89) | only spoken of. He never gets inside, so it is not shown |
 | The last picture | F54, F86: ringed tight by the thirty-six generals, still shouting | he is still three-headed and six-armed (he drops the magic in Part 7); all three faces to the west; behind the roofs a pale gold light. No sun rising |
 
 ## Lines
@@ -166,29 +168,29 @@ the Great Sage; hooks through his shoulders.
 | 7 | 大圣吓了一跳："好狠，好狠！门是我的牙，窗是我的眼！" | F27 |
 | 7 | 小庙猛地一跳，跳进云里去了。 | F28; ours: the clouds |
 | 8 | 李天王举起照妖镜一照，哈哈大笑："二郎，快去！那猴子到你家去了！" | F29; ours: that Li says 二郎 (the book: 真君), the only name the film has taught |
-| 8 | 原来，大圣变成了二郎神的样子，正坐在二郎庙里，看庙的小鬼一个个给他磕头呢。 | F30 |
+| 8 | 原来，大圣变成了二郎神的样子，坐在二郎庙里，看庙的小鬼一个个给他磕头呢。 | F30 |
 | 8 | 小鬼们忽然慌了："又来了一个二郎爷！" | F67; ours: 二郎爷 for the book's 爺爺, for the ear |
 | 8 | 二郎神冲进庙门，大圣变回猴子："别嚷，这庙已经姓孙了！" | F31 |
 | 9 | 两个人一路打回花果山，六个兄弟围了上来。 | F32, F69 |
-| 9 | 南天门上，太上老君要帮二郎神一把，从胳膊上取下一个圈儿，往下一丢，正打中大圣的头。 | F33, F34; ours: his aim said by the storyteller |
-| 9 | 大圣爬起来就跑，二郎神的狗追上来，一口咬住他的腿肚子。 | F35, F36 |
+| 9 | 南天门上，太上老君要帮二郎神一把，从胳膊上取下一个圈儿，往下一丢，正打中大圣的头。 | F87, F33, F34 |
+| 9 | 大圣跌了一跤，爬起来就跑，二郎神的狗追上来，一口咬住他的腿肚子。 | F35, F36 |
 | 9 | 大圣骂道："你不去咬你家主人，却来咬老孙！" | F36 |
 | 9 | 大家一拥而上，把他捆得紧紧的，叫他变不出花样来。 | F37; ours: that tight ropes are what stop his changes (the book: hooks through the collarbones) |
 | 10 | 押到天上的斩妖台，刀砍，砍不动；斧剁，剁不进；火烧，烧不着；雷打，打不伤。 | F38, F39 |
 | 10 | 太上老君说："我的五葫芦金丹，全在他肚子里呢！放进八卦炉去炼，炼出金丹，他也就烧成灰了。" | F40, F41 |
-| 11 | 老君解开绳子，把大圣推进了八卦炉。 | F42 |
+| 11 | 老君解开绳子，把大圣推进了八卦炉。 | F81, F42 |
 | 11 | 童子们扇起扇子，扇得炉子里一片通红。 | F42; ours: the red glow |
 | 11 | 大圣钻到一个有风的角落。 | F43 |
 | 11 | 风一吹，火就过不来。 | F43 |
-| 11 | 可是风搅着烟，把他的两只眼睛熏得红红的。 | F44 |
-| 11 | 扇了七七四十九天。 | F42, F45; ours: that the fanning never stopped |
-| 12 | 老君来开炉取丹了。 | F45 |
+| 11 | 可是风搅着烟，直熏他的眼睛。 | F44 |
+| 11 | 这一扇，就是七七四十九天。 | F42, F45; ours: that the fanning never stopped |
+| 12 | 老君来开炉取丹。 | F45 |
 | 12 | 大圣正揉着眼睛流眼泪，忽然看见一道亮光，纵身就跳！ | F46, F83 |
 | 12 | 咣当一声，他蹬倒了八卦炉。 | F47; ours: the sound (the book: 唿喇一聲) |
 | 12 | 老君伸手去抓，被他一甩，摔了个倒栽葱。 | F48 |
-| 13 | 金甲熏黑了，两只眼睛熏得通红，红里透着金光，从此就叫火眼金睛。 | F44; ours: the blackened mail, and the gold in the red |
+| 13 | 大圣的金甲熏黑了，两只眼睛通红，红里透着金光，从此就叫火眼金睛。 | F44; ours: the blackened mail, and the gold in the red |
 | 13 | 他从耳朵里掏出绣花针，迎风一晃，又是那根金箍棒。 | F49 |
-| 13 | "这一回，老孙不偷桃，不偷酒，要坐玉帝的龙椅！" | ours: his words here (the book gives no aim here, F84; soon after, in ch. 7, he tells the Buddha that the Emperor is to move out and leave Heaven to him) |
+| 13 | "这一回，老孙不偷桃，不偷酒，要坐玉帝的龙椅！" | F88, F89; ours: that he says it here (the book gives no aim at this point, F84), and in these words |
 | 13 | 砰，砰，砰，星官们一扇一扇关上了门。 | F50; ours: the sound, and one door after another |
 | 13 | 四大天王呢？ | F50 |
 | 13 | 跑得没了影。 | F50 |
@@ -206,31 +208,31 @@ the Great Sage; hooks through his shoulders.
 
 ## Ours
 
-In the text:
+Of the 64 sentences, 39 are wholly from the book and 25 have something of ours in them. The largest first, in the text:
 
-- The recap.
-- **Erlang comes at dawn** (¶2), to take up Part 5's cloud. In the book dawn brings 惠岸, and Erlang comes later that day.
-- The hawk and the hound at the cave from the start; the book keeps them in camp until the attack.
-- The clouds at the giants' waists; the little temple jumping into them.
-- **He rolls down the cliff by himself**, to dodge the crane (¶6). In the book Erlang's pellet knocks him down and he uses the
-  fall.
-- 老鹰 for 鷂鷹; 二郎 where 李天王 says 真君; the temple spirits crying out just after Erlang enters, not just before.
-- That tight ropes are what stop his changes (¶9). In the book it is the hooks.
-- The red glow in the furnace, the fanning that never stops, the sounds (咣当, 砰, 呼呼呼).
-- The golden mail blackened by the smoke.
-- **What he is after**: 他不偷桃子，也不偷酒，他要找玉帝算账 (¶13). The book gives no aim here: 「不分好歹，卻又大亂天宮」. In ch. 4 he
-  threatens to fight his way up to the throne hall (「定要打上靈霄寶殿」); in ch. 7 he then asks for Heaven itself.
-- That not one of his monkeys is there (¶16). True in the book, which does not remark on it.
 - **The night, the three faces turning, the daybreak in the west** (¶17, ¶18). The book gives no hour and no sign: the
   Buddha simply arrives, from the west.
+- **"Old Sun will have the Jade Emperor's own chair!"** (¶13). At this point the book gives no aim: 「不分好歹，卻又大亂天宮」. What he
+  wants is the book's all the same: soon after, before the Buddha, he asks for Heaven itself (F88), and from his mountain he had
+  threatened that the Emperor would not keep his throne (F89). Ours is that he says it now, and the chair, which answers the
+  chair he was not given in Part 5 (¶6, ¶8). The book draws no such line from the feast to the throne.
+- That not one of his monkeys is there (¶16). True in the book, which does not remark on it.
+- **Erlang comes at dawn** (¶2), to take up Part 5's cloud. In the book dawn brings 惠岸, and Erlang comes later that day.
+- **He rolls down the cliff by himself**, to dodge the crane (¶6). In the book Erlang's pellet knocks him down and he uses the
+  fall.
+- **Tight ropes are what stop his changes** (¶9). In the book it is the hooks.
+- The hawk and the hound at the cave from the start (¶2); the book keeps them in camp until the attack.
+- The golden mail blackened by the smoke, and the gleam of gold in his red eyes (¶13; the name 金睛 is the book's).
+- Small: the recap; the clouds at the giants' waists and the little temple jumping into them; the fish's flick, the fish hawk's
+  beat of the wings; 老鹰 for 鷂鷹; 二郎 and 二郎爷 where the book has 真君 and 爺爺; the red glow in the furnace, the fanning that never
+  stops; 变！ from ch. 4; the sounds (咣当, 砰, 呼呼呼).
 
 In the pictures only: **no crown after the furnace**; every look marked `silent:` above.
 
 ## Left out
 
 - **惠岸**: his coming at dawn, and his defeat after fifty or sixty rounds. Nobody after him needs him.
-- 二郎's pride (「聽調不聽宣」), his mother and the split mountain; the names of the six brothers; the tusks of the giants (the
-  picture has them).
+- 二郎's pride (「聽調不聽宣」), his mother and the split mountain; the names of the six brothers.
 - **Two steps of the duel.** 大鶿老 and 大海鶴, between the sparrow and the fish. And the last: the snake becomes a bustard
   (「又變做一隻花鴇」), Erlang will not go near so low a bird, turns back into himself and knocks it down with his pellet bow
   (「取過彈弓，拽滿，一彈子把他打個躘踵」). What remains keeps the book's order and partners; only the cause of the roll
@@ -241,8 +243,12 @@ In the pictures only: **no crown after the furnace**; every look marked `silent:
 - **The hooks through his collarbones** (F37). It is the one cruelty of the chapter that the picture could not tell gently.
   The film keeps what they do, that he can't change any more, and gives it to the ropes.
 - The order to cut him to pieces; the search of the mountain by the brothers after his capture; Erlang's reward.
-- The furnace men and guards he knocks down on his way out; 通明殿, which he fights through; the even fight with 王灵官; the
-  names of the two envoys; the poems.
+- **王灵官.** In the book one god stops him before the hall: 王灵官, on duty there with his golden rod (F52), fights him alone to a
+  draw (勝敗未分, F53) until the thirty-six arrive. **Without him the Great Sage looks stronger than the book's**: in the film nobody
+  after the furnace stands up to him alone. He was cut because he came and went in one line. The outcome is the same: he never gets
+  inside.
+- The furnace men and guards he knocks down on his way out; 通明殿, which he fights through; the names of the two envoys; the
+  poems.
 
 ## Not what people remember
 
@@ -258,18 +264,19 @@ In the pictures only: **no crown after the furnace**; every look marked `silent:
 - **Two or three thousand monkeys are taken** (F64), the day after not one was.
 - **The furnace gives him his eyes, not his strength.** The strength was the peaches, the wine and the pills.
 - **The throne hall is not the top of Heaven.** Laozi's palace, where he breaks out, is above it (F82).
-- **He never fights his way into it.** He is stopped outside its doors.
+- **He never fights his way into it.** He is stopped outside its doors, first by a single god, 王灵官 (not in the film).
 
 ## For the owner
 
 - **The night and the dawn in the west** (¶17, ¶18; Part 7 ¶2 repeats it) are ours. A light from the west before the Buddha fits
   the book; a real daybreak there is an invention.
-- **他要找玉帝算账** (¶13) gives him a reason the book does not. His own threat from ch. 4 would do the same work:
-  他要打上灵霄宝殿！
+- **要坐玉帝的龙椅** (¶13) puts into his mouth here what he says to the Buddha a little later in the book. With Part 5's chairs it
+  gives him a hurt as his reason; the book gives only his pride (強者為尊該讓我).
+- **王灵官 is left out** (Left out). If you want him back, he costs one paragraph, about nine seconds.
 - **The crown.** The text no longer says that it is lost. The pictures of Parts 6 and 7 still leave it off after the furnace,
   which is ours; the book is silent.
 - The hooks are left out.
-- Length: about 462 seconds as it stands; you allowed about 430.
+- **Length**: 1,382 characters, about 447 s by `storylen.py`; you allowed about 430.
 
 ## Working notes
 
@@ -287,19 +294,21 @@ gods round him and not one monkey. At the end: exultation, then vertigo.
 | ¶1 一只猴子也没捉到 | ¶4 好多都给捉走了; ¶16 一只也没有 |
 | ¶4 转身就往水帘洞跑 | ¶5 六个兄弟挡住了洞口 |
 | ¶5 the needle in his ear | ¶13 |
+| Part 5: ¶6 头一把椅子, ¶8 没有一把是给他留的 | ¶13 要坐玉帝的龙椅; Part 7, 还是没有请他 |
 | ¶6 the tail that fits nowhere | ¶7 |
 | ¶11 the smoke | ¶12, ¶13 火眼金睛 |
-| Parts 4 and 5: 跟天一样高 | ¶16 |
+| Parts 4 and 5: 跟天一样高 | ¶16 名字跟天一样高 |
 | ¶17 the three faces turn | ¶18 |
 
-**Three writings.** The first gave the havoc five sentences and skipped the doorkeeper. The second was written again from
+**Four writings.** The first gave the havoc five sentences and skipped the doorkeeper. The second was written again from
 chapter 7: the terrace as a refrain, the furnace's corner and smoke, 王灵官, the thirty-six. The third, after the first reading
 and the first fact-check: the giants' face and size, the soldiers and the captured monkeys, the bustard and the pellet bow
 cut, the ropes that stop his changes, the boys and their fans, an aim after the furnace, the door instead of the highest
-place in Heaven, a night before the light.
+place in Heaven, a night before the light. The fourth, after the second reading and the second fact-check: each shape grows out of the
+last one (¶5), the tusks are back, 老君 unties him before the furnace, he says himself what he wants (the chair), 王灵官 is cut.
 
-**Hinge test**: 话说 · 观音菩萨说 · 笑嘻嘻 · 脚底下 · 挡住了洞口 · 灰鹤刚要啄 · 追来一看 · 照妖镜 · 打出庙门 · 押到天上 · 推进了八卦炉 ·
-开炉取丹 · 金甲熏黑了 · 一直打到 · 三十六员 · 跟天一样高 · 吃了一惊 · 天亮了.
+**Hinge test**: 话说 · 观音菩萨说 · 笑嘻嘻 · 脚底下 · 挡住了洞口 · 灰鹤刚要啄 · 追来一看 · 照妖镜 · 一路打回 · 押到天上 · 解开绳子 ·
+开炉取丹 · 金甲熏黑了 · 一直打到 · 三十六员 · 名字跟天一样高 · 派人到西天 · 天亮了.
 
-**By ear**: 两刃 liǎngrèn; 啄 zhuó; 旗杆 qígān; 圈子 quānzi; 腿肚子 tuǐdùzi; 剁 duò; 蹬倒 dēngdǎo, but 倒栽葱 dàozāicōng; 灵霄 língxiāo;
-泼猴 pōhóu; 雷将 léijiàng; 还 hái throughout.
+**By ear**: 两刃 liǎngrèn; 獠牙 liáoyá; 啄 zhuó; 旗杆 qígān; 圈儿 quānr; 扇 shān but 扇子 shànzi; 腿肚子 tuǐdùzi; 剁 duò; 蹬倒 dēngdǎo, but 倒栽葱 dàozāicōng; 灵霄 língxiāo;
+雷将 léijiàng; 还 hái throughout.

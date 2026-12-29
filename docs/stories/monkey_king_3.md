@@ -172,7 +172,7 @@ like a lamp once he owns it.
 | 7 | 猴子们拍手大叫："大王是老孙，我们就是二孙、三孙、小孙……一家孙，一窝孙！" | F24 |
 | 8 | 老孙教小孙们练武，竹竿当枪，木片当刀。 | F25; ours: 老孙 and 小孙们, carrying on the joke |
 | 8 | 这怎么行？ | F82; ours: the storyteller's question (the reason behind it is under Left out) |
-| 8 | 悟空飞到傲来国，吸一口气，呼地一吹，把人家的兵器库搬了个精光！ | F26, F27; ours: the wind and the carrying told as one breath |
+| 8 | 悟空飞到傲来国，吸一口气，呼地一吹，吹得家家关门，把人家的兵器库搬了个精光！ | F26, F27 |
 | 8 | 个个都有了真刀真枪，只有悟空不满意：魔王那把刀又大又笨，不顺手。 | F28, F29 |
 | 9 | 通背猿猴说："这铁板桥下的水，通到东海龙宫。 | F30, F31; ours: one speaks for the four old monkeys |
 | 9 | 何不问问老龙王？" | F31 |
@@ -234,8 +234,8 @@ first:
 - **The lamp under the sea** (¶22). The book has the four kings talking over their complaint as he leaves; the lamp and the hour
   are ours.
 - **The bowls and basins fly home** with the little ones (¶6).
-- **One breath empties the armoury** (¶8). In the book the breath makes a storm that drives the people indoors, and monkeys made of
-  his hairs carry the arms away. The film runs the two together. That he empties it is the book's.
+- **He carries the armoury off himself** (¶8). In the book the breath makes the storm that drives the people indoors, as here, and
+  then monkeys made of his hairs carry the arms away. The hair-monkeys are left out.
 
 Words:
 
