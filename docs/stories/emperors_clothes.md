@@ -140,8 +140,8 @@ None of them may look like a figure from a studio film, television version or st
 | 2 | He had a coat for every hour of the day. | F3 |
 | 2 | When the bell struck ten, on went the blue one. | F3; ours: the bell, the hour and the colour, an example of a coat for every hour |
 | 2 | When it struck eleven, on went the red. | F3; ours: the same |
-| 2 | Of other kings people say, "He is with his council." | F4 |
-| 2 | Of this one they always said, "He is in his dressing room." | F4 |
+| 2 | Of a king people say, "He is with his council." | F4 |
+| 2 | Of this Emperor they always said, "He is in his dressing room." | F4 |
 | 3 | One day two swindlers came to the city. | F5 |
 | 3 | They said they could weave the loveliest cloth in the world. | F6 |
 | 3 | "But there is one strange thing about it," they said. | F7; ours: their claim in direct speech |
@@ -203,7 +203,7 @@ None of them may look like a figure from a studio film, television version or st
 | 20 | Nobody could see a thing, and nobody said so. | F47 |
 | 20 | None of his clothes had ever been such a success. | F47 |
 | 21 | "But he hasn't got any clothes on," said a little child. | F48 |
-| 22 | "Good heavens, listen to the little innocent!" said the father. | F49 |
+| 22 | "Good heavens, listen to this innocent child!" said the father. | F49 |
 | 22 | And one neighbour whispered to the next what the child had said. | F49 |
 | 23 | "But he hasn't got any clothes on!" shouted all the people at last. | F50 |
 | 24 | The Emperor shivered, for he thought they were right. | F51 |
@@ -213,49 +213,63 @@ None of them may look like a figure from a studio film, television version or st
 
 ## Ours
 
-- **The bell and the two coats.** The book gives him a coat for every hour of the day and a procession in the
-  forenoon. The film names two of them: blue at ten, red at eleven. On the morning of the procession the bell strikes
-  ten, the blue coat goes on, and it comes off again for the swindlers. Then, while he walks in the procession and
-  before the child speaks, the bell strikes eleven: "It was time for the red coat." It answers the opening. From the
-  child's words on nothing of ours is told.
-- **His underclothes.** The book says he took off all his clothes. In the film he keeps his crown and "his long white
-  underclothes" (a shirt and drawers), and the narrator says so as he undresses, so that nobody can mistake them for
-  the new clothes.
-- **"But he did not say so"** is Andersen's line about the old minister (F17). The film says it of the Emperor too
-  (F31: "he would not say that he could see nothing") and turns it for the crowd: "nobody said so." Then the child
-  says it.
-- **The second official looks through the loom** and sees the swindlers smiling on the other side: a new picture for the
-  second visit, and proof that the frame is empty.
-- **The old minister counts the colours on his fingers** all the way back. The book has him listen well, to repeat them.
-- **The swindlers in their own voices**: their claim about the cloth, with their empty hands spread, and "Do come
-  closer". The book reports both.
-- **Two chamberlains.** The book gives no number. "The long tail of the coat" explains the train.
+Of the 75 rows of the Lines table, 63 are wholly the book's and 12 hold something of ours; none is ours entirely, and five
+of the 12 are only reported speech said aloud. No event, cause or person is ours. The largest first:
 
-**Not ours, but not in the text of 1837 either:** "And he held himself more proudly than ever" is Andersen's own
-clause of 1850 (F53).
+1. **What he wears in the pictures from ¶18 on: his crown, a long white shirt and white drawers.** In the book he takes
+   off all his clothes (F41), and the narrator now says the same: "Off came all his fine clothes", then "in his new
+   clothes", then "he hasn't got any clothes on". The narration never mentions the crown or the underclothes, so the
+   sheet, the storyboard and every picture prompt have to. Vilhelm Pedersen drew him crowned and in a shirt too (source
+   6); the drawers are ours alone.
+2. **The bell and the two coats** (¶2 only): blue at ten, red at eleven, as an example of the book's "en Kjole for hver
+   Time paa Dagen" (F3). Nothing later depends on them. That he wears the blue one again on the morning of the
+   procession is for the pictures only.
+3. **The second official walks round the loom** (¶11): he looks from the front, from the back, and through the middle sees
+   the swindlers smiling. The book says that he "looked and looked" and that there was nothing but the empty looms (F24).
+4. **The old minister counts the colours on his fingers** all the way back (¶10). The book has him listen well, so that he
+   can repeat them (F22).
+5. **The swindlers speak for themselves**: their claim about the cloth (¶3) and "Do come closer ... Isn't it a beautiful
+   pattern?" (¶9). The book reports both. "But there is one strange thing about it" makes a warning of what the book gives
+   as one more wonder of the cloth ("den forunderlige Egenskab", F7).
+6. **Two chamberlains** (¶19). The book gives no number (F45).
+
+Every face, age and garment marked `silent` in the tables above is ours too.
+
+**Not ours, though not in the text of 1837:** "And he held himself more proudly than ever" (¶25) is Andersen's own sentence
+of 1850 (F53). "But he did not say so", said of the Emperor in ¶14, is the book's as well (F31: "he would not say that he
+could see nothing").
 
 ## Left out
 
-For length, or for the picture where it says so; nothing that remains changes:
+For length, unless another reason is given. No event, cause or order that remains is changed, but some cuts shade people:
 
-- Drives in the woods; the merry city full of strangers.
-- Half of the Emperor's plan: that he could also find out which men were not fit for their office (F8). The film keeps
-  the clever and the stupid.
-- The swindlers calling themselves weavers by name, working on late into the night, and asking a second time for
-  money, silk and gold, which goes into their pockets ("De stak Alt i deres egne Lommer").
-- The minister's second fear, that he is not fit for his office (the
-  second official and the Emperor have it); the weaver's "you say nothing about it".
-- The second official's praise to the swindlers' faces, and his "one must not let it show" (the next sentence shows
-  him lying).
-- The title the Emperor gives the swindlers besides the knight's cross ("Titel af Vævejunkere", F33), which would need
-  explaining.
-- "Magnifique, excellent" from mouth to mouth; that they pretend to take the cloth off the loom, and say "now the
-  clothes are ready" (F35).
-- The Chief Master of Ceremonies, and the Emperor's "I am ready" (F43, F44). The canopy he announces is there in the
-  procession.
-- Why the chamberlains carry air: they dare not let on that they see nothing (F45). And why nobody in the crowd
-  speaks: he would be unfit or very stupid (F47). ¶3 and ¶7 have said it.
-- The other two changes Andersen made for 1850: the train tied on round his waist, and the whisper quoted.
+- **The Emperor is a little vainer and less of a ruler.** Half of his plan is gone: the clothes would also show him which men
+  in his realm were not fit for their office (F8). The film keeps the clever and the stupid. His funny feeling in ¶6 is
+  likewise about stupid people only, not the unfit (F13).
+- **The swindlers are a little less greedy**: they do not ask a second time for money, silk and gold, which goes into their
+  pockets ("De stak Alt i deres egne Lommer").
+- **The chamberlains may look foolish where the book makes them afraid**: they carry air because they dare not let on that
+  they see nothing (F45). The picture should show it in their faces.
+- **The old minister** fears only that he is stupid, not also that he is unfit for his office; the second official and the
+  Emperor have that fear. **The second official** lies to the Emperor only, not first to the swindlers' faces (F26).
+
+What else is not told:
+
+- Drives in the woods; the merry city full of strangers; that the swindlers call themselves weavers; that colours and pattern
+  are uncommonly beautiful; that they work on late into the night.
+- The weaver's "you say nothing about it"; the second official's "one must not let it show" (F25).
+- The Emperor's "it has my highest approval" (F31), and his thought that nothing more dreadful could happen to him; "Magnifique,
+  excellent" from mouth to mouth.
+- The title he gives the swindlers besides the knight's cross ("Titel af Vævejunkere", F33), which would need explaining. The
+  cross itself is told as "a medal".
+- That they pretend to take the cloth off the loom, and say "now the clothes are ready" (F35); that they politely ask him to
+  undress (F40).
+- That the grand gentlemen come with him in the morning (F37). They speak in ¶18, so the picture shows them from ¶17.
+- The Chief Master of Ceremonies, and the Emperor's "I am ready" (F43, F44). The canopy he announces is there in ¶20.
+- The crowd's praise of the train and the fit (F46). Why nobody in the crowd speaks, because he would be unfit or very stupid
+  (F47): ¶3 and ¶7 have said it.
+- "Røst": in the book the father bids them hear the *voice* of the innocent (F49).
+- Andersen's other changes for 1850, among them the train tied on round his waist, and the whisper quoted.
 
 ## Not what people remember
 
@@ -264,6 +278,8 @@ For length, or for the picture where it says so; nothing that remains changes:
   he then held himself more proudly than ever (F53). The last words belong to the chamberlains, who go on carrying the
   train, "som der slet ikke var".
 - **The swindlers are not caught, and the book does not say that they run away.** They are last seen dressing him.
+- **The book never says what he has on in the street.** He "lagde alle sine Klæder", took off all his clothes (F41), and the
+  child says "ikke noget paa", nothing on (F48). Pedersen's picture gives him a crown and a shirt.
 - **Nobody laughs in the book.** The people first whisper, then shout ("raabte tilsidst hele Folket").
 - **The book does not say whether the child is a boy or a girl** ("et lille Barn"), and the first to answer is the
   father.
@@ -274,15 +290,13 @@ For length, or for the picture where it says so; nothing that remains changes:
 
 ## For the owner
 
-1. **The last sentence uses Andersen's own later wording.** "And he held himself more proudly than ever" is not in the
-   text of 1837, which the film follows everywhere else; he added it himself for the edition of 1850 and kept it.
-   Without it the last sentence goes straight from "Now I must go on to the end" to the chamberlains.
-2. **The bell and the red coat are ours** (¶2, ¶17, ¶20): "When the bell struck ten, on went the blue one", and in the
-   procession "The bell struck eleven. It was time for the red coat." They stand before the child speaks, and can be
-   struck out without touching Andersen's ending.
-3. **He keeps his underclothes and his crown on.** In the book he takes off all his clothes. The child's line, "ikke
-   noget paa", nothing on, is therefore told as "he hasn't got any clothes on".
-4. **The time and place are our choice**: a northern European court of about 1780–1800. The book gives none, and Vilhelm
+1. **He is not naked in the pictures, and the narration does not say so.** We hear "Off came all his fine clothes" and "he
+   hasn't got any clothes on"; we see a crown, a long white shirt and white drawers. In the book he takes off all his
+   clothes, and the child says "ikke noget paa", nothing on.
+2. **One sentence near the end is Andersen's own later wording.** "And he held himself more proudly than ever" is not in the
+   text of 1837, which the film follows everywhere else; he added it himself for the edition of 1850 and kept it. Without
+   it, "Now I must see it through to the end" goes straight to the chamberlains, as in 1837.
+3. **The time and place are our choice**: a northern European court of about 1780–1800. The book gives none, and Vilhelm
    Pedersen's old picture dresses the canopy bearers in ruffs, as in a much older time.
 
 ## Working notes
@@ -292,9 +306,9 @@ afraid of being the only one; then a little child, who has no job to lose and no
 there. At the end we laugh, and feel a small pinch: the grown-ups know now, and still they go on carrying the train.
 
 **The ending.** Last picture: the Emperor, chin up, bare shins under a white shirt, the splendid canopy over him, and
-two solemn men behind him with their hands closed on air. Last line: "And he held himself more proudly than ever, and
-the chamberlains walked behind him, and carried the train that was not there at all." It turns the opening round: the
-man with a coat for every hour stands in the street at eleven o'clock without one, and prouder than ever. The test he
+two solemn men behind him with their hands closed on air. Last lines: "And he held himself more proudly than
+ever. And the chamberlains walked behind him, carrying the train that was not there at all." It turns the opening round:
+the man with a coat for every hour walks through the street without one, and prouder than ever. The test he
 meant for others ("I could tell the clever from the stupid") has tested him. No moral is said.
 
 **The register.** Dry comedy: short plain sentences, a narrator who never raises an eyebrow and never explains a joke.
@@ -302,11 +316,11 @@ No sarcasm, no modern slang, no lyrical weather.
 
 | Planted | Paid off |
 |---|---|
-| ¶2 a coat for every hour; ten, blue; eleven, red | ¶17 the bell strikes ten, on goes the blue coat; ¶18 it comes off; ¶20 it strikes eleven: "It was time for the red coat" |
-| ¶2 he cares only to show off his new clothes | ¶20 he shows himself to the whole city in his underclothes |
+| ¶1 all his money for new clothes; ¶2 a coat for every hour | ¶18 "Off came all his fine clothes"; ¶21 "he hasn't got any clothes on" |
+| ¶2 he cares only to show off his new clothes | ¶20 he shows himself to the whole city "in his new clothes" (in the picture: his underclothes) |
 | ¶3 the unfit and the stupid cannot see it; ¶4 "I could tell the clever from the stupid" | ¶14 "Am I stupid? Am I not fit to be Emperor?" |
 | ¶6 "he had nothing to fear for himself" | ¶14 "Am I stupid?" |
-| ¶3 the empty hands spread | ¶17 one empty hand each; ¶19 and ¶25 the chamberlains' empty hands |
+| ¶17 one empty hand each, "as if something hung from it" | ¶19 and ¶25 the chamberlains' empty hands |
 | ¶7 everyone longs to see how stupid his neighbour is | ¶20 nobody in the crowd says that he sees nothing |
 | ¶8 "But he did not say so"; ¶14 the same | ¶20 "nobody said so"; ¶21 the child says so |
 | ¶10 "Quite the loveliest thing!" | ¶11 the second official's very same words |
@@ -319,8 +333,10 @@ row of people admiring bare wood. The night: from the street, through lit window
 
 **For the storyboard.** The cloth is never drawn: no sentence shows it, and every picture prompt that has a loom needs
 "bare wood, no threads, no cloth". "Train" means the tail of a coat (never a railway train), and nothing trails behind
-him. "Drawers" are linen underpants. The shirt is opaque and reaches the thigh; he is never bare-chested. He is
-barefoot from ¶18 on. Name the Emperor's coat in every picture before ¶18: another one at every visit, blue only in ¶2
-and ¶17. The bell has no clock face. The same six gentlemen every time, each different.
+him. **From ¶18 on the text only says that his clothes are off, so every picture prompt has to say what he wears: his gold
+crown, a loose, opaque white shirt to the thigh, white linen drawers (underpants) tied below the knee, bare feet.** Never
+naked, never bare-chested, and never in anything that looks like new clothes: "in his new clothes" (¶20) is the
+narrator's straight face. Name the Emperor's coat in every picture before that: another one at every visit, blue only in
+¶2 and ¶17. The bell (¶2) has no clock face. The same six gentlemen every time, each different.
 
 **Names for the voice.** None.

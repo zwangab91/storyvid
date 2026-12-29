@@ -125,7 +125,8 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 
 ## Places and things
 
-**Scale.** He is about as tall as a finger (our choice; the book gives no size). Everything round him keeps its real size, seen from down where he is.
+**Scale.** He is about as tall as a finger (our choice; the book gives no size). Everything round him keeps its real size,
+seen from down where he is.
 
 | what | the book | for the pictures |
 |---|---|---|
@@ -242,10 +243,10 @@ is added, and the film ends where Andersen does. The largest first:
 4. **Her spangle is shining when he sees her again** (¶17). The book says "shining" once, at the start (F14).
 5. **It is the parlour's door that opens** (¶21; the book: "a door", F69), and **"next morning"** (¶22; the book: the next
    day, F72).
-6. **For the pictures only:** every `silent:` entry in the two tables. The ones that matter: the soldier's face, the cut of
-   his uniform and his missing left leg; the troll's fur, nose and ears; a water vole for the rat; the boy at the stove not shown
-   clearly, because the book doesn't say which boy he is; and the soldier's paint, which can't be made out between the
-   fish and the fire, because nobody can say where it went.
+6. **For the pictures only:** every `silent:` entry in the two tables. The ones that matter: the soldier's face,
+   the cut of his uniform and that the missing leg is the left; the troll's fur, nose and ears; a water vole for the rat;
+   the boy at the stove not shown clearly, because the book doesn't say which boy he is; and the soldier's paint, which
+   can't be made out between the fish and the fire, because nobody can say where it went.
 
 ## Left out
 
@@ -365,5 +366,5 @@ bare grey tin from the first frame, no paint burning off. ¶20–21: keep the da
 door until she flies. ¶21: she burns as one bright flare of light, no figure in flames. The stove is lit in ¶19 and
 its door is already open.
 
-**Sound.** Words to listen for in the recording: draught (as "draft"), bayonet, spangle, parlour, and toll (¶12), which must not
-sound like "troll" (¶11).
+**Sound.** Words to listen for in the recording: draught (as "draft"), bayonet, spangle, parlour, and toll (¶12), which
+must not sound like "troll" (¶11).
