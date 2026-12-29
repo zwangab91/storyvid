@@ -77,6 +77,13 @@ this order:
    detail and does not tell the story.
 4. **Ours last**: joins, gestures, one or two small human moments. Aim for at least half of the lines resting on a
    quoted text. An invented child, a new motive or a new last scene goes to the owner by name.
+5. **The owner's test for each addition** (2026-12-29): is it a natural extension of the old text, or does it feel
+   artificial, rigid or invented? It passes when it answers a question the old line itself opens (why fly west for a stone?)
+   or shows what the line implies (溺而不返 seen from the shore). It fails when it is there to use up a source. What failed
+   in 精卫, 五羊 and 爆竹, after readers had passed it: a famous passage by talkers who only repeat the scene before; two
+   books that contradict each other put side by side; a witness's one remark turned into a scene of its own; a piece of lore
+   nobody asked for; a farming detail that a farmer would laugh at; a name explained like a dictionary. Put this question
+   alone to a fresh reader, cold first and then sentence by sentence, without your own verdicts. The fix is usually a cut.
 
 Left out on purpose: 应龙 killing him (another version, and too dark), and the mountain's name 成都载天 (the voice
 reads it as the city).
