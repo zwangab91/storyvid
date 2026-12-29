@@ -1,0 +1,335 @@
+# Cinderella (灰姑娘): the facts
+
+The film `cinderella_long_en.txt` tells the Brothers Grimm's *Aschenputtel* (KHM 21) as their last edition tells it.
+The quotations are in the German of 1857.
+
+## Sources
+
+| text | edition | where it was read | used for |
+|---|---|---|---|
+| *Aschenputtel* (headed "Aschenbuttel" in the print), Kinder- und Hausmärchen no. 21 | Jacob and Wilhelm Grimm, 7th edition, 1857, vol. 1, pp. 119–126 | German Wikisource, "Aschenputtel (1857)", whole, 2026-12-29 (`de_1857.txt`) | **the authority**: every event, order, number, speech and the ending |
+| *Cinderella*, no. 21 | Margaret Hunt's translation, 1884 | Project Gutenberg #5314, whole, 2026-12-29 (`en_hunt.txt`) | a help in reading; the rhymes and speeches here are our own English from the German |
+
+Where the two differ the German is followed. Hunt's "bedgown" is only *Kittel*, a smock; her "mantle-piece" is
+*im Schornstein*, in the chimney; her "fitted like a glove" is *wie angegossen*, as if cast on the foot.
+Perrault's *Cendrillon* (1697), where the coach, the godmother, midnight and the glass slippers come from, is another
+telling; nothing in the film is taken from it.
+
+## Facts
+
+| id | fact | the book's words | where |
+|---|---|---|---|
+| F1 | A rich man's wife falls ill, feels her end near and calls her only little daughter to her bed | Einem reichen Manne dem wurde seine Frau krank, und als sie fühlte daß ihr Ende heran kam, rief sie ihr einziges Töchterlein zu sich ans Bett | KHM 21 (1857), p. 119 |
+| F2 | The mother's words: stay pious and good, God will always help you, I will look down on you from heaven and be about you | liebes Kind, bleib fromm und gut, so wird dir der liebe Gott immer beistehen, und ich will vom Himmel auf dich herabblicken, und will um dich sein | p. 119 |
+| F3 | She closes her eyes and dies | Darauf that sie die Augen zu und verschied | p. 119 |
+| F4 | Every day the girl goes out to the grave and weeps, and stays pious and good | Das Mädchen gieng jeden Tag hinaus zu dem Grabe der Mutter und weinte, und blieb fromm und gut | p. 119 |
+| F5 | The snow lays a little white cloth on the grave; when the spring sun has drawn it off, the man takes another wife | Als der Winter kam, deckte der Schnee ein weißes Tüchlein auf das Grab, und als die Sonne im Frühjahr es wieder herabgezogen hatte, nahm sich der Mann eine andere Frau | p. 119 |
+| F6 | She brings two daughters, beautiful and fair of face, nasty and black of heart | Die Frau hatte zwei Töchter mit ins Haus gebracht, die schön und weiß von Angesicht waren, aber garstig und schwarz von Herzen | p. 119 |
+| F7 | They take away her fine clothes and give her an old grey smock and wooden shoes | Sie nahmen ihm seine schönen Kleider weg, zogen ihm einen grauen alten Kittel an, und gaben ihm hölzerne Schuhe | p. 119 |
+| F8 | They lead her into the kitchen, where she works hard from morning till evening | führten es in die Küche. Da mußte es von Morgen bis Abend schwere Arbeit thun, früh vor Tag aufstehn, Wasser tragen, Feuer anmachen, kochen und waschen | p. 119 |
+| F9 | The sisters pour peas and lentils into the ashes for her to pick out again | schütteten ihm die Erbsen und Linsen in die Asche, so daß es sitzen und sie wieder auslesen mußte | p. 119 |
+| F10 | She has no bed and must lie beside the hearth in the ashes | Abends, wenn es sich müde gearbeitet hatte, kam es in kein Bett, sondern mußte sich neben den Herd in die Asche legen | p. 119 |
+| F11 | She always looks dusty and dirty, so they call her Aschenputtel | Und weil es darum immer staubig und schmutzig aussah, nannten sie es Aschenputtel | p. 119 |
+| F12 | The father goes to the fair and asks his two stepdaughters what to bring: fine clothes, pearls and jewels | daß der Vater einmal in die Messe ziehen wollte, da fragte er die beiden Stieftöchter was er ihnen mitbringen sollte? „Schöne Kleider“ sagte die eine, „Perlen und Edelsteine“ die zweite | p. 120 |
+| F13 | He asks Cinderella; she asks for the first twig that knocks against his hat on the way home | „Aber du, Aschenputtel,“ sprach er, „was willst du haben?“ „Vater, das erste Reis, das euch auf eurem Heimweg an den Hut stößt, das brecht für mich ab.“ | p. 120 |
+| F14 | Riding back through a green thicket, a hazel twig knocks off his hat; he breaks it off and brings it to her | auf dem Rückweg, als er durch einen grünen Busch ritt, streifte ihn ein Haselreis und stieß ihm den Hut ab. Da brach er das Reis ab und nahm es mit … dem Aschenputtel gab er das Reis von dem Haselbusch | p. 120 |
+| F15 | She plants it on the grave and her tears water it | gieng zu seiner Mutter Grab und pflanzte das Reis darauf, und weinte so sehr, daß die Thränen darauf niederfielen und es begossen | p. 120 |
+| F16 | It grows into a beautiful tree | Es wuchs aber, und ward ein schöner Baum | p. 120 |
+| F17 | Three times a day she goes there, weeps and prays; each time a little white bird comes and throws down what she wishes for | Aschenputtel gieng alle Tage dreimal darunter, weinte und betete, und allemal kam ein weißes Vöglein auf den Baum, und wenn es einen Wunsch aussprach, so warf ihm das Vöglein herab was es sich gewünscht hatte | p. 120 |
+| F18 | The King holds a feast of three days, all the beautiful girls invited, so that his son may choose a bride | daß der König ein Fest anstellte, das drei Tage dauern sollte, und wozu alle schönen Jungfrauen im Lande eingeladen wurden, damit sich sein Sohn eine Braut aussuchen möchte | p. 120 |
+| F19 | Cinderella weeps, for she would have liked to go to the dance, and begs her stepmother to allow it | weinte aber, weil es auch gern zum Tanz mitgegangen wäre, und bat die Stiefmutter sie möchte es ihm erlauben | p. 120 |
+| F20 | The stepmother: I have poured a dish of lentils into the ashes; pick them out in two hours and you shall come | da habe ich dir eine Schüssel Linsen in die Asche geschüttet, wenn du die Linsen in zwei Stunden wieder ausgelesen hast, so sollst du mitgehen | p. 121 |
+| F21 | The girl goes out by the back door to the garden and calls the tame doves, the turtledoves and all the birds under the sky | Das Mädchen gieng durch die Hinterthüre nach dem Garten und rief „ihr zahmen Täubchen, ihr Turteltäubchen, all ihr Vöglein unter dem Himmel, kommt und helft mir lesen | p. 121 |
+| F22 | The rhyme: the good ones into the little pot, the bad ones into the little crop | die guten ins Töpfchen, die schlechten ins Kröpfchen | p. 121 |
+| F23 | Two white doves come in at the kitchen window, then the turtledoves, then all the birds under the sky, and settle round the ashes | Da kamen zum Küchenfenster zwei weiße Täubchen herein, und danach die Turteltäubchen, und endlich schwirrten und schwärmten alle Vöglein unter dem Himmel herein, und ließen sich um die Asche nieder | p. 121 |
+| F24 | Pick, pick, pick, pick; all the good grains go into the dish; done in hardly an hour | fiengen an pik, pik, pik, pik, und da fiengen die übrigen auch an pik, pik, pik, pik, und lasen alle guten Körnlein in die Schüssel. Kaum war eine Stunde herum, so waren sie schon fertig | p. 121 |
+| F25 | The stepmother says no: you have no clothes and cannot dance | nein, Aschenputtel, du hast keine Kleider, und kannst nicht tanzen: du wirst nur ausgelacht | p. 121 |
+| F26 | A second time, two dishes in one hour; the birds do it in half; the answer is no again: we would have to be ashamed of you | es hilft dir alles nichts: du kommst nicht mit, denn du hast keine Kleider und kannst nicht tanzen; wir müßten uns deiner schämen | p. 122 |
+| F27 | The stepmother turns her back and hurries off with her two proud daughters | Darauf kehrte sie ihm den Rücken zu und eilte mit ihren zwei stolzen Töchtern fort | p. 122 |
+| F28 | When no one is home she goes to the grave under the hazel tree and calls | Als nun niemand mehr daheim war, gieng Aschenputtel zu seiner Mutter Grab unter den Haselbaum und rief | p. 122 |
+| F29 | The rhyme: little tree, shake and shiver, throw gold and silver over me | Bäumchen, rüttel dich und schüttel dich wirf Gold und Silber über mich | p. 122 |
+| F30 | The bird throws down a gold and silver dress and slippers embroidered with silk and silver | Da warf ihm der Vogel ein golden und silbern Kleid herunter, und mit Seide und Silber ausgestickte Pantoffeln | p. 122 |
+| F31 | Her sisters and stepmother do not know her and take her for a foreign king's daughter | Seine Schwestern aber und die Stiefmutter kannten es nicht, und meinten es müßte eine fremde Königstochter sein, so schön sah es in dem goldenen Kleide aus | p. 122 |
+| F32 | The King's son takes her by the hand, dances with nobody else, and tells any other man "she is my dancer" | Der Königssohn kam ihm entgegen, nahm es bei der Hand und tanzte mit ihm. Er wollte auch mit sonst niemand tanzen, also daß er ihm die Hand nicht los ließ, und wenn ein anderer kam, es aufzufordern, sprach er „das ist meine Tänzerin.“ | p. 122 |
+| F33 | She dances till evening and wants to go home; he goes with her, to see whose daughter she is | Es tanzte bis es Abend war, da wollte es nach Haus gehen. Der Königssohn aber sprach „ich gehe mit und begleite dich,“ denn er wollte sehen wem das schöne Mädchen angehörte | p. 122 |
+| F34 | She slips away and springs into the dovecote; he waits for the father and tells him | Sie entwischte ihm aber und sprang in das Taubenhaus. Nun wartete der Königssohn bis der Vater kam | p. 122 |
+| F35 | The father thinks "could it be Cinderella", and breaks the dovecote open with an axe; nobody is in it | Der Alte dachte „sollte es Aschenputtel sein,“ und sie mußten ihm Axt und Hacken bringen, damit er das Taubenhaus entzwei schlagen konnte: aber es war niemand darin | pp. 122–123 |
+| F36 | Cinderella lies in her dirty clothes in the ashes, a dim oil lamp burning | lag Aschenputtel in seinen schmutzigen Kleidern in der Asche, und ein trübes Öllämpchen brannte im Schornstein | p. 123 |
+| F37 | She had jumped down from the back of the dovecote, laid the fine clothes on the grave for the bird, and sat down in her grey smock in the ashes | Aschenputtel war geschwind aus dem Taubenhaus hinten herab gesprungen, und war zu dem Haselbäumchen gelaufen: da hatte es die schönen Kleider abgezogen und aufs Grab gelegt, und der Vogel hatte sie wieder weggenommen, und dann hatte es sich in seinem grauen Kittelchen in die Küche zur Asche gesetzt | p. 123 |
+| F38 | The next day the bird throws down a far prouder dress | Da warf der Vogel ein noch viel stolzeres Kleid herab, als am vorigen Tag | p. 123 |
+| F39 | In the evening she runs into the garden behind the house and climbs a big tree of splendid pears, nimble as a squirrel | in den Garten hinter dem Haus. Darin stand ein schöner großer Baum an dem die herrlichsten Birnen hiengen, es kletterte so behend wie ein Eichhörnchen zwischen die Äste | p. 123 |
+| F40 | The father thinks "could it be Cinderella", and cuts the tree down; nobody is in it | Der Vater dachte „sollte es Aschenputtel sein,“ ließ sich die Axt holen und hieb den Baum um, aber es war niemand darauf | p. 123 |
+| F41 | On the third day the most splendid and shining dress, and slippers all of gold | Nun warf ihm der Vogel ein Kleid herab, das war so prächtig und glänzend wie es noch keins gehabt hatte, und die Pantoffeln waren ganz golden | p. 124 |
+| F42 | The King's son dances with her alone again: "she is my dancer" | Der Königssohn tanzte ganz allein mit ihm, und wenn es einer aufforderte, sprach er „das ist meine Tänzerin.“ | p. 124 |
+| F43 | She runs from him in the evening too fast to follow; but by a trick he has had the whole staircase spread with pitch, and her left slipper stays stuck | es entsprang ihm so geschwind daß er nicht folgen konnte. Der Königssohn hatte aber eine List gebraucht, und hatte die ganze Treppe mit Pech bestreichen lassen: da war, als es hinabsprang, der linke Pantoffel des Mädchens hängen geblieben | p. 124 |
+| F44 | The slipper is small, dainty and all of gold | er war klein und zierlich und ganz golden | p. 124 |
+| F45 | Next morning he goes with it to the father: no one shall be my wife but the one whose foot this golden shoe fits | Am nächsten Morgen gieng er damit zu dem Mann, und sagte zu ihm „keine andere soll meine Gemahlin werden als die, an deren Fuß dieser goldene Schuh paßt.“ | p. 124 |
+| F46 | The two sisters are glad, for they have beautiful feet | Da freuten sich die beiden Schwestern, denn sie hatten schöne Füße | p. 124 |
+| F47 | The eldest cannot get her big toe in; her mother hands her a knife: cut the toe off, when you are queen you need not go on foot | Aber sie konnte mit der großen Zehe nicht hineinkommen, und der Schuh war ihr zu klein, da reichte ihr die Mutter ein Messer und sprach „hau die Zehe ab: wann du Königin bist, so brauchst du nicht mehr zu Fuß zu gehen.“ | p. 124 |
+| F48 | She does it, hides the pain, and he takes her on his horse as his bride and rides off | Das Mädchen hieb die Zehe ab, zwängte den Fuß in den Schuh, verbiß den Schmerz und gieng heraus zum Königssohn. Da nahm er sie als seine Braut aufs Pferd, und ritt mit ihr fort | pp. 124–125 |
+| F49 | They have to pass the grave; the two doves sit on the hazel tree and call | Sie mußten aber an dem Grabe vorbei, da saßen die zwei Täubchen auf dem Haselbäumchen, und riefen | p. 125 |
+| F50 | The doves' rhyme: there is blood in the shoe, the shoe is too small, the right bride is still sitting at home | rucke di guck, rucke di guck, Blut ist im Schuck … Der Schuck ist zu klein, die rechte Braut sitzt noch daheim | p. 125 |
+| F51 | He looks down at her foot, sees the blood, turns his horse and takes the false bride home | Da blickte er auf ihren Fuß und sah wie das Blut herausquoll. Er wendete sein Pferd um, brachte die falsche Braut wieder nach Haus | p. 125 |
+| F52 | The other sister's heel is too big; she cuts a piece off it | aber die Ferse war zu groß … Das Mädchen hieb ein Stück von der Ferse ab | p. 125 |
+| F53 | The doves call the same rhyme again | Als sie an dem Haselbäumchen vorbeikamen, saßen die zwei Täubchen darauf und riefen „rucke di guck, rucke di guck, Blut ist im Schuck | p. 125 |
+| F54 | "That is not the right one either. Have you no other daughter?" | „Das ist auch nicht die rechte,“ sprach er, „habt ihr keine andere Tochter?“ | p. 125 |
+| F55 | The father: no, only a little stunted Cinderella left by my dead wife; she cannot possibly be the bride | „Nein,“ sagte der Mann, „nur von meiner verstorbenen Frau ist noch ein kleines verbuttetes Aschenputtel da: das kann unmöglich die Braut sein.“ | p. 125 |
+| F56 | The stepmother: she is much too dirty to be seen | ach nein, das ist viel zu schmutzig, das darf sich nicht sehen lassen | p. 126 |
+| F57 | He insists, and Cinderella has to be called | Er wollte es aber durchaus haben, und Aschenputtel mußte gerufen werden | p. 126 |
+| F58 | She washes her hands and face and bows before the King's son, who hands her the golden shoe | Da wusch es sich erst Hände und Angesicht rein, gieng dann hin und neigte sich vor dem Königssohn, der ihm den goldenen Schuh reichte | p. 126 |
+| F59 | She sits on a stool, draws her foot out of the heavy wooden shoe and puts on the slipper; it fits perfectly | Dann setzte es sich auf einen Schemel, zog den Fuß aus dem schweren Holzschuh und steckte ihn in den Pantoffel, der war wie angegossen | p. 126 |
+| F60 | He looks into her face and knows the girl who danced with him: "That is the right bride!" | der König ihm ins Gesicht sah, so erkannte er das schöne Mädchen, das mit ihm getanzt hatte, und rief „das ist die rechte Braut!“ | p. 126 |
+| F61 | He takes Cinderella on his horse; as they pass the hazel tree the two white doves call | er aber nahm Aschenputtel aufs Pferd und ritt mit ihm fort. Als sie an dem Haselbäumchen vorbei kamen, riefen die zwei weißen Täubchen | p. 126 |
+| F62 | The rhyme turned: no blood in the shoe, the shoe is not too small, he is taking the right bride home | kein Blut im Schuck: der Schuck ist nicht zu klein, die rechte Braut, die führt er heim | p. 126 |
+| F63 | The doves fly down onto her shoulders, one on the right, one on the left, and stay there | kamen sie beide herab geflogen und setzten sich dem Aschenputtel auf die Schultern, eine rechts, die andere links, und blieben da sitzen | p. 126 |
+| F64 | At the wedding the false sisters come to flatter her and share her good fortune; they walk to church one on the right, one on the left | kamen die falschen Schwestern, wollten sich einschmeicheln und Theil an seinem Glück nehmen. Als die Brautleute nun zur Kirche giengen, war die älteste zur rechten, die jüngste zur linken Seite | p. 126 |
+| F65 | The doves peck out one eye of each on the way in, and the other on the way out | da pickten die Tauben einer jeden das eine Auge aus … da pickten die Tauben einer jeden das andere Auge aus | p. 126 |
+| F66 | So for their wickedness and falseness they are punished with blindness all their lives | Und waren sie also für ihre Bosheit und Falschheit mit Blindheit auf ihr Lebtag gestraft | p. 126 |
+
+## Characters
+
+Never the Disney film's designs. The look to aim at is an old German house of a well-to-do family, about 1700 to 1780:
+the book has a rich man who rides to a trade fair, shoes with buckles, white stockings, an open hearth.
+
+| who | age | look | clothes | who they are to the others |
+|---|---|---|---|---|
+| Cinderella | "einziges Töchterlein", an only little daughter (F1), later old enough to be a bride (F18, F60). silent: about thirteen at her mother's bed, about seventeen at the feast; the twig has had years to grow (F16). The same face and hair throughout | "das schöne Mädchen" (F60); in the kitchen "immer staubig und schmutzig" (F11); her father calls her "klein" and "verbuttet", small and stunted (F55). silent: slight, brown-haired, one long plain braid; grey ash on her cheeks and hands in the kitchen, washed clean only from ¶22 on (F58) | At first her own "schöne Kleider" (silent: a plain good blue-green wool dress, white collar). Then "einen grauen alten Kittel" and "hölzerne Schuhe" (F7): silent: a loose, ankle-length, patched grey linen smock tied with a cord, heavy wooden clogs. Day 1 a dress of gold and silver and slippers worked with silk and silver (F30); day 2 "noch viel stolzer" (F38; silent: silver brocade with gold hazel leaves); day 3 the most shining, and slippers all of gold (F41; silent: gold all over). At the slipper test and on the horse the grey smock again, one golden slipper on her left foot (the right wooden shoe is hidden by the smock). silent, at the wedding: the gold dress and a small green wreath. The cut: laced bodice, elbow sleeves, long full skirt. **Never** a blue or white ball gown, a hair band, a high blonde bun, a choker, long gloves, a tiara or glass shoes | The rich man's daughter by his first wife; the others' kitchen maid; in the end the bride of the King's son |
+| Her mother | silent: about thirty-five | silent: pale, gentle, the same brown hair, loose in a braid | silent: white linen nightgown and cap, a big wooden bed with a wool cover | The rich man's first wife (F1); dies in ¶1 (F3); never drawn as a ghost or an angel afterwards |
+| Her father | "Der Alte", the old man (F35). silent: about fifty, grey coming into his hair | silent: a solid, well-fed townsman; not cruel-looking, not weak-looking | He wears a hat (F13, F14). silent: brown wool coat, waistcoat, knee breeches, white stockings, buckled shoes, a broad felt hat for riding | A rich man (F1), **alive to the end**. The book says what he does (marries again F5, brings the twig F14, breaks the dovecote F35, cuts the pear tree F40, denies her F55) and never says that he helps or defends her |
+| The stepmother | silent: about forty-five | silent: a handsome, upright, cold woman, dark hair under a lace cap. **Never** a grey-streaked tower of hair, a green brooch or a cane | silent: plum-red silk house dress, white lace cap, keys at her waist | The father's second wife (F5), mother of the two daughters (F6) |
+| The elder stepsister | "die Älteste" (F64: "die älteste"); silent: about twenty | "schön und weiß von Angesicht" (F6): **pretty**, with pretty feet (F46), never ugly or clownish. silent: tall, black hair in high curls, a long face | silent: mustard-yellow dress, white stockings, buckled shoes | Stepsister of Cinderella; the toe (F47) |
+| The younger stepsister | "die jüngste" (F64); silent: about eighteen | As her sister (F6, F46): **pretty**. silent: shorter, round-faced, red-brown ringlets, dimples | silent: leaf-green dress, white stockings, buckled shoes | Stepsister of Cinderella; the heel (F52). The two must never look like twins |
+| The King's son | silent: about twenty | silent: dark brown shoulder-length hair tied back, an open, serious face | silent: a long wine-red coat with plain gold buttons, cream waistcoat, riding boots. **Never** a white uniform with epaulettes or red trousers | The King's only son in the story (F18); the bridegroom |
+| The King | silent: not drawn, or small and far off at the feast | silent | silent: an old-fashioned crown and robe if seen | Gives the feast (F18) |
+| The little white bird | – | "ein weißes Vöglein" (F17): small, white. silent: a finch's size and shape, a short beak | – | Comes to the hazel tree and throws down wishes and dresses (F17, F30). **Not** one of the doves |
+| The two white doves | – | "zwei weiße Täubchen" (F23), "die zwei weißen Täubchen" (F61); "zahm", tame (F21). silent: about the size of Cinderella's two hands, pink feet; the two are alike | – | They pick the lentils, call from the tree, sit on her shoulders, punish the sisters |
+| The birds under the sky | – | turtledoves and "alle Vöglein unter dem Himmel" (F23). silent: German garden birds: sparrows, tits, robins, finches, blackbirds. No mice and no bird wears clothes | – | Helpers with the lentils |
+| Dancers at the feast | silent: young men and women, all different | silent | silent: coloured silk coats and dresses of the 1700s, candles, a wooden floor | The other man who asks her to dance is one of them (F32) |
+
+## Places and things
+
+| what | the book | for the artist |
+|---|---|---|
+| The grave | "zu dem Grabe der Mutter", outside the house (F4); the road to the palace passes it (F49) | silent: a low grassy mound beside the road, a small plain wooden cross with **no writing** |
+| The hazel tree | "Haselreis", a hazel twig (F14); "ein schöner Baum" (F16); also "Haselbäumchen", a little hazel tree (F49) | silent: a round, many-stemmed hazel about twice Cinderella's height, soft round leaves, nuts in autumn. It grows out of the grave mound. No glow, no face, no sparkles |
+| The snow | "ein weißes Tüchlein", a little white cloth (F5) | Snow lying smooth on the mound, not a real cloth |
+| The kitchen | "die Küche" (F8), the hearth and its ashes (F10), "Küchenfenster" (F23), a small oil lamp in the chimney (F36), a back door to the garden (F21) | silent: a big old open hearth, grey ash spilling over the stone, copper and clay pots, a small-paned window that opens |
+| The lentils | "eine Schüssel Linsen" (F20) | silent: small brown lentils, a clay dish |
+| The dovecote | "Taubenhaus" (F34); she can spring into it and jump down from its back (F37); the father breaks it with an axe (F35) | silent: a small wooden house on short posts behind the family's house, with a door in front and an opening behind |
+| The pear tree | In the garden behind the house, tall and beautiful, "die herrlichsten Birnen" (F39) | Hung with ripe yellow pears, so the feast is in early autumn, leaves still green. Winter and spring in ¶27 follow it |
+| The feast | "ein Fest" of three days in the King's palace; she dances until evening (F18, F33) | silent: a bright hall by daylight, the light turning gold towards evening. **No clock and no midnight** |
+| The stairs | "die ganze Treppe mit Pech bestrichen" (F43) | silent: wide stone palace stairs, a dark shining layer of pitch |
+| The golden slipper | "der linke Pantoffel", the left one, "klein und zierlich und ganz golden" (F43, F44) | silent: a soft low-heeled slipper of gold brocade, dull warm gold. **Never glass, never see-through.** One slipper only from ¶16 on |
+| The horse | "aufs Pferd" (F48, F61) | silent: one brown horse, the same in every ride; the bride sits sideways in front of the rider |
+| The knife and the blood | F47, F51 | **Never drawn**: no knife, no blood, no foot without a shoe or slipper in the two sisters' scenes. The mother's words and the doves tell it |
+
+## Lines
+
+| ¶ | sentence | from |
+|---|---|---|
+| 1 | Once, a rich man's wife fell ill, and called her only daughter to her bed. | F1 |
+| 1 | "Dear child, stay good and say your prayers, and God will help you. | F2 |
+| 1 | I will look down on you from heaven, and I will be near you." | F2 |
+| 1 | Then she closed her eyes and died. | F3 |
+| 2 | Every day the girl went to her mother's grave and wept. | F4 |
+| 2 | Winter came, and the snow laid a white cloth over the grave. | F5 |
+| 2 | And when the spring sun had drawn it off again, her father took another wife. | F5 |
+| 3 | She brought two daughters, with pretty faces and ugly hearts. | F6 |
+| 3 | They took the girl's fine dresses, and gave her a grey smock and wooden shoes. | F7 |
+| 3 | All day she worked in the kitchen, and at night she lay by the hearth, in the cinders. | F8, F10 |
+| 3 | So they called her Cinderella. | F11 |
+| 4 | One day her father rode to the fair. | F12, F14 |
+| 4 | His stepdaughters asked for dresses and pearls. | F12 |
+| 4 | "And you, Cinderella?" | F13 |
+| 4 | "Father, the first twig that brushes your hat on the way home." | F13 |
+| 5 | He brought her a hazel twig. | F14 |
+| 5 | She planted it on her mother's grave and watered it with her tears, and it grew into a tree. | F15, F16 |
+| 5 | When she prayed there, a little white bird came, and threw down whatever she wished for. | F17 |
+| 6 | Now the King held a three-day feast, for his son to choose a bride. | F18 |
+| 6 | Cinderella begged to go. | F19 |
+| 6 | Her stepmother threw a dish of lentils into the ashes. | F20 |
+| 6 | "Pick them out in two hours, and you may come." | F20 |
+| 7 | Cinderella called from the garden: | F21 |
+| 8 | "Come, all you birds, and help me pick! The good ones in the pot, the bad ones, eat the lot!" | F21, F22; ours: the English rhyme ("eat the lot" for "ins Kröpfchen", into the crop) |
+| 9 | In at the kitchen window flew two white doves, then all the birds under the sky. | F23 |
+| 9 | Pick, pick, pick, pick, and it was done. | F24 |
+| 9 | "No," said her stepmother. | F25 |
+| 9 | "You have no clothes. | F25, F26 |
+| 9 | We would be ashamed of you." | F26 |
+| 9 | And off they went without her. | F27 |
+| 10 | Alone, Cinderella went to her mother's grave. | F28 |
+| 11 | "Shake and shiver, little tree, throw gold and silver over me!" | F29 |
+| 12 | And the bird threw down a dress of gold and silver, and slippers sewn with silk. | F30 |
+| 13 | At the feast her stepsisters took her for a foreign princess. | F31 |
+| 13 | The King's son took her hand and danced with no one else. | F32 |
+| 13 | When another man asked her, he said, "She dances with me." | F32 |
+| 14 | At evening he followed, to see whose daughter she was, but she sprang into her father's dovecote. | F33, F34, F35 |
+| 14 | "Could it be Cinderella?" thought her father, and broke it open with an axe. | F35 |
+| 14 | It was empty. | F35 |
+| 14 | She had jumped out behind, and lay in her grey smock in the ashes. | F36, F37 |
+| 15 | The next evening, in a finer dress, she fled up the pear tree, quick as a squirrel. | F38, F39 |
+| 15 | Her father cut it down, and it was empty too. | F40 |
+| 16 | On the third day her dress shone brightest, and her slippers were all of gold. | F41 |
+| 16 | "She dances with me," said the King's son. | F42 |
+| 16 | But now he had the stairs spread with pitch, and when she ran from him, her left slipper stuck fast. | F43 |
+| 17 | Next morning he brought it to her father. | F45 |
+| 17 | "She whose foot it fits shall be my wife." | F45 |
+| 17 | The elder sister's big toe would not go in. | F47 |
+| 17 | "Cut it off," said her mother. | F47 |
+| 17 | "When you are queen, you need not walk." | F47 |
+| 17 | So she did, and he took her on his horse. | F48 |
+| 18 | But in the hazel tree by the road sat the two white doves: | F49, F61; ours: "by the road", since they have to ride past it |
+| 19 | "Roo-coo-coo, roo-coo-coo, there is blood in the shoe! At home sits the bride who is true." | F50; ours: the English of the doves' coo |
+| 20 | He looked down, and took the false bride home. | F51 |
+| 20 | The other sister cut a piece off her heel, and again the doves called, "There is blood in the shoe!" | F52, F53 |
+| 21 | "Have you no other daughter?" he asked. | F54 |
+| 21 | "No," said her father. | F55 |
+| 21 | "Only my dead wife's puny little Cinderella. | F55 |
+| 21 | She can't be the bride." | F55 |
+| 21 | "She is much too dirty," said the stepmother. | F56 |
+| 21 | But he insisted. | F57 |
+| 22 | Cinderella washed her hands and face, and bowed before him. | F58 |
+| 22 | She drew her foot out of the wooden shoe, and put on the golden slipper. | F59 |
+| 22 | It fitted. | F59 |
+| 22 | He looked into her face, and he knew her. | F60 |
+| 22 | "This is the true bride!" | F60 |
+| 23 | He took her on his horse, and from the hazel tree the doves called: | F61 |
+| 24 | "Roo-coo-coo, roo-coo-coo, no blood in the shoe! He takes home the bride who is true." | F62; ours: the English of the doves' coo |
+| 25 | Then they flew down to her shoulders, one on the right and one on the left, and there they stayed. | F63 |
+| 26 | On the wedding day the false sisters walked beside her, one on the right and one on the left, to share her good fortune. | F64 |
+| 26 | And the doves pecked at their eyes, and for their wickedness they were blind as long as they lived. | F65, F66 |
+| 27 | Winter laid its white cloth over the grave, the spring sun drew it off again, and the hazel tree turned green. | ours: a year on, in the words of the book's own winter and spring (F5) and its tree (F16) |
+| 27 | Cinderella sat beneath it, and did not weep. | ours: the answer to her weeping there every day (F4, F17) |
+| 27 | "I will be near you," her mother had said. | F2; ours: the promise remembered here |
+| 27 | And she was. | ours: the meaning, said once |
+
+## Ours
+
+Only the last paragraph adds anything to the story. The rest of ours is wording and the look of things.
+
+1. **The last picture** (¶27): a winter and a spring later, the hazel tree is green and Cinderella sits under it without
+   weeping. The book ends on the sisters' punishment (F66). This comes after it and changes nothing in it; it returns to
+   the book's own snow, sun and tree.
+2. **"I will be near you," her mother had said. And she was.** The book gives the promise (F2), the tree on the grave,
+   the bird and the doves, and never says that they are the mother's care. We say it, once, at the very end.
+3. **The rhymes in English** are ours, made from the German: "eat the lot" for the bad lentils going "ins Kröpfchen",
+   into the crop; "roo-coo-coo" for "rucke di guck"; "true" for "recht", the right bride. In the
+   Chinese captions 看清楚 (look closely) stands for the "guck" (look) that can be heard in the doves' call.
+4. **"She dances with me"** for "das ist meine Tänzerin", she is my dancer.
+5. **"By the road"** (¶18): the book says that they have to ride past the grave (F49).
+6. **The looks** marked "silent" in the tables: ages, hair, colours, the shape of the dresses, the dovecote, the grave
+   and the tree. The feast is in early autumn because the pear tree is full of ripe pears (F39).
+
+## Left out
+
+For length, unless another reason is given. None of it changes what remains.
+
+- **The second lentil task** (F26): two dishes in one hour, done in half. One task is told, and its refusal joins the
+  words of both ("you have no clothes", "we would be ashamed of you"). Her stepmother still breaks her word.
+- The birds finish in one hour of the two (F24); the turtledoves are not named among the birds (F23).
+- The sisters' mockery ("the proud princess"), the peas and lentils they pour into the ashes (F9), her early rising and
+  each of her chores; the sisters ordering her to comb their hair and buckle their shoes, and her tears at it (F19).
+- The father's question to his stepdaughters word for word, the jewels (F12), the thicket and the hat knocked off (F14):
+  the picture can show the twig brushing his hat.
+- Three visits a day to the tree (F17); the tree rhyme is told once of its three times.
+- The stepmother not knowing her at the feast either (F31): only the stepsisters are named.
+- "I will go with you" (F33); the King's son waiting for the father and telling him where the girl went (F34, and again
+  at the pear tree); the pickaxe; the oil lamp (F36); how the bird takes back the clothes laid on the grave (F37). The
+  second evening's return to the ashes is not said again (the picture can show it).
+- The father's thought "could it be Cinderella" the second time (F40): it is said once, at the dovecote.
+- The sisters' joy at their pretty feet (F46). **The knife** (F47): the mother only says "Cut it off". The pain hidden and
+  the foot forced in (F48), the blood seen in the shoe and on the white stocking (F51): told by the doves instead, so
+  that no picture needs to show them. The mother's words are not repeated for the heel (F52).
+- A line of the doves' rhyme, "the shoe is too small" (F50) and "is not too small" (F62), to keep the verse to three
+  short lines.
+- "That is not the right one either" (F54); the stool (F59); the stepmother and sisters turning pale with anger
+  at the end of the test.
+- At the wedding: the flattery (F64, kept in the word "false"), the church, and the two moments, one eye going in and one
+  coming out (F65). The punishment, its reason and its length are told (F66).
+
+## Not what people remember
+
+The version most people know comes from the films and from Perrault's *Cendrillon* (1697; read on 2026-12-29 in the old
+English translation, "Cinderilla", Project Gutenberg #29021, only for this comparison). In the Grimms' book:
+
+- **No fairy godmother, no pumpkin coach, no mice, no coachman.** The dresses come from the tree on the mother's grave:
+  "Da warf ihm der Vogel ein golden und silbern Kleid herunter" (F30). How she gets to the feast the book does not
+  say.
+- **No glass slipper.** On the third day the slippers are "ganz golden", all of gold (F41, F44).
+- **No midnight and no clock.** She dances "bis es Abend war", until evening, and goes because she wants to go home
+  (F33). The feast is by day.
+- **Three days, not one ball**: "ein Fest … das drei Tage dauern sollte" (F18).
+- **She does not lose the slipper by chance.** The King's son sets a trap, "eine List": he has the stairs spread with
+  pitch (F43).
+- **The father is alive** the whole time. He brings the twig, breaks the dovecote, cuts down the pear tree, and tells the
+  King's son that she cannot be the bride (F14, F35, F40, F55).
+- **The stepsisters are beautiful**: "schön und weiß von Angesicht" (F6), with "schöne Füße" (F46).
+- **They cut their feet** to fit the shoe, on their mother's order (F47, F52), and two doves give them away (F50).
+- **The doves blind the sisters** at the wedding (F65, F66). Perrault's Cinderella forgives hers "with all
+  her heart" and marries them to two great lords. The Grimms' Cinderella says nothing; the doves act.
+- The King's son goes to the house himself, not a gentleman of the court, as in Perrault (F45).
+
+## For the owner
+
+1. **The stepsisters' ending is kept** (¶26), in one sentence: "And the doves pecked at their eyes, and for their
+   wickedness they were blind as long as they lived." It is the book's last event, and the source book's ending is the
+   rule. It says "pecked at", not "pecked out", and leaves out the two separate times. Suggested picture: the two doves
+   flying up between the sisters, who hold their hands over their eyes; no beak near a face, no blood. If you would
+   rather not have it in a children's film, the softest cut is that one sentence: "On the wedding day the false sisters
+   walked beside her ... to share her good fortune" can lead straight to "Winter laid its white cloth". But then the
+   film seems to forgive them, which this book does not, and the video's description should say so. We recommend
+   keeping it.
+2. **The toe and the heel** (¶17, ¶20) are said and never shown: no knife is named or drawn, no blood is drawn. The
+   doves' "there is blood in the shoe" is the only mention of blood.
+3. **The last paragraph is ours** (see Ours 1 and 2). Without it the film ends on the punishment, as the book does.
+
+## Working notes
+
+**The spirit.** A dying mother promises to stay near her child, and she does: out of the girl's grief grows a tree, and
+out of the tree comes all she needs, until she is seen for who she is. At the end the audience should feel comforted:
+she was never alone.
+
+**The ending.** The book's last events in the book's order: the doves on her shoulders, the wedding, the false sisters'
+blindness. Then one quiet last picture of ours that answers the opening: snow, spring, the green tree, and Cinderella
+under it, no longer weeping. Last line: the mother's own promise, kept.
+
+- What the opening sets up: "I will be near you"; the snow's white cloth; the weeping at the grave.
+- What the hero's cost becomes: the tears water the twig, and the tree clothes her.
+- The meaning, once: "And she was."
+
+**The register.** Grimm: a homely storyteller, plain words, household things (hearth, smock, lentils, axe), threes,
+rhymes and set phrases, no psychology, no irony. The tale is long and the film is short, so it is told briskly, the way
+Grimm summarises, with room kept for the four rhymes.
+
+**Plants and payoffs.**
+
+| planted | paid off |
+|---|---|
+| ¶1 "I will be near you" | ¶25 the doves stay on her shoulders; ¶27 "And she was" |
+| ¶2 she weeps at the grave every day | ¶5 her tears water the twig; ¶27 she does not weep |
+| ¶2 the snow's white cloth, drawn off by the spring sun | ¶27 the same, and the tree turns green |
+| ¶3 they take her fine dresses | ¶9 "You have no clothes"; ¶12 the bird's dress |
+| ¶3 the wooden shoes | ¶22 she draws her foot out of one |
+| ¶5 the bird throws down what she wishes for | ¶12, ¶15, ¶16 the three dresses |
+| ¶9 the two white doves help her pick good from bad | ¶19, ¶20, ¶24 they tell the false brides from the true one |
+| ¶13 "She dances with me" | ¶16 the same words; ¶22 "he knew her" |
+| ¶14 the father thinks "Could it be Cinderella?" | ¶21 "She can't be the bride" |
+| ¶19 "At home sits the bride who is true" | ¶24 "He takes home the bride who is true" |
+| ¶25 one dove on the right, one on the left | ¶26 one sister on the right, one on the left |
+
+**For the pictures.**
+
+- Cinderella's sheet shows her in the grey smock with ash on her cheeks. The three dresses, the washed face and the
+  wedding dress go in the beats' own picture descriptions.
+- ¶9: draw the birds already settled round the ashes, the two white doves nearest and largest. Small birds in flight
+  multiply and merge.
+- ¶14 and ¶15: the search and the kitchen are separate pictures. Nobody is seen vanishing: the dovecote is opened and is
+  empty, and she lies by the hearth.
+- ¶15: "quick as a squirrel" is the book's simile. She is a girl climbing; no squirrel is needed.
+- ¶16: she runs up the picture or away from us, not on the spot; the slipper is already standing in the pitch in the
+  next picture.
+- ¶17 to ¶23: three rides past the same tree. Give each its own view (from the tree, from behind the rider, close on
+  Cinderella), always one brown horse and one rider with one bride.
+- ¶25 to ¶27: the doves stay on her shoulders, one on each side, except while they fly up in ¶26.
+
+**Words for the voice**: "Roo-coo-coo" (as a dove coos), "puny" (PEW-nee), "dovecote" (DUV-cote).
