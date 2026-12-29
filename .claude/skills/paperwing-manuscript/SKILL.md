@@ -263,6 +263,12 @@ is how Kuafu's English (`paperwing/runs/kuafu_long_zh.en_narration.txt`, `pw_kua
 - **A fresh rebuild researches the story again** (search grounding) and can bring back what we changed on purpose.
   Red Riding Hood's rebuild brought back Grimm's velvet cap and wine. If the change was a deliberate choice (milk
   for a children's film), put it back with `"lines"`.
+- **The research notes are a check to read, not a guarantee.** The site's "Google Search Grounding Notes" are one
+  search call made on the finished manuscript (`_ground_story`). The Director is told to follow them for looks only, so
+  nothing takes an invention out of the plot. Kuafu's notes listed the suffering tribe, the vow to keep the light, the
+  nine days and nights, the hug and the peaches for travellers as not in the old books, and all of them are in the
+  film. After every storyboard, read the notes' list of inaccuracies and additions against `docs/stories/<name>.md`:
+  each item is either already marked ours there, or fixed before the pictures.
 - **Changing lines after the clips exist** remakes those beats' clips, at about $0.75 each, and records the whole
   narration again. That re-reads every name and redoes any voice-fix takes. Fix lines before the clips.
 - **The story judge sees the film only after everything is paid for.** It caught Kuafu's dropped 后土 and the
