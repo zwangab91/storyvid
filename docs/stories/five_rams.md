@@ -115,7 +115,7 @@ F75 speak against the film (Ours 4 and 6).
 | F44 | In the eighth month the tides are greatest; when the wind meets one, waves come over the banks, drown houses, wash crops away and sink boats | 每年八月，潮水最大，秋中復多颶風。當潮水未盡退之間，颶風作，而潮又至，遂至波濤溢岸，淹沒人廬舍，蕩失苗稼，沈溺舟船 | 岭表录异 卷上 |
 | F45 | At midsummer the farmers sow again, the late rice | 夏至磔犬禦蠱毒，農再播種，曰晚禾 | 广东新语 卷9, 广州时序 |
 | F46 | The early rice is cut in 小暑 and 大暑, the late rice set out as each field is cleared, and reaped at a hundred days | 小暑小獲，大暑則大獲，隨獲隨蒔，皆及百日而收 | 广东新语 卷9 |
-| F47 | The great rice of the river mud flowers in the eighth month and hangs its head in the ninth (another rice than F45: it is set out in the third or fourth) | 八月花收，九月垂頭 | 广东新语 卷14, 谷 |
+| F47 | The great rice of the river mud flowers in the eighth month and hangs its head in the ninth (a different rice from the one sown at midsummer: it is set out in the third or fourth) | 八月花收，九月垂頭 | 广东新语 卷14, 谷 |
 | F48 | The mud of the tidal fields is black | 其壤黑，其洴腥 | 广东新语 卷14 |
 | F49 | A slope rice of 番禺 is planted on the hillocks with cotton, tea, beans and sesame | 出番禺者曰斜禾，與吉貝、茶、豆、胡麻雜植丘阜間 | 广东新语 卷14 |
 | F50 | In Guangnan there are pounding halls: a whole log hollowed into a trough | 廣南有舂堂，以渾木刳為槽 | 岭表录异 卷上 |
@@ -212,7 +212,7 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | 5 | 这一天，海上的黑云里，冒出半截彩虹。 | F41 |
 | 5 | 老渔夫喊道："快收船，大风要来了！" | F41 F42; ours: the old man and his words |
 | 6 | 大风从中午刮到半夜。 | F43 F63 |
-| 6 | 江水涌上岸，小船一只只沉下去，荔枝落进水里。 | F44 F65; ours: the litchis, and this flood at midsummer (F44's great tides are the eighth month's) |
+| 6 | 江水涌上岸，小船一只只沉下去，荔枝落进水里。 | F44 F65; ours: the litchis, and this flood at midsummer (the book's great tides are the eighth month's) |
 | 7 | 雨下了三天，大水也不退，家家的锅都空了。 | ours: the three days of rain and flood, and the hunger (Ours 2) |
 | 7 | 阿妹的小陶碗里，只有屋檐滴下的雨水，叮咚，叮咚。 | ours: 阿妹 and her bowl |
 | 8 | 第四天早晨，雨停了，水慢慢退下去，露出一片黑泥。 | F48; ours: the fourth morning, the rain stopping, the water going down |
@@ -222,7 +222,7 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | 9 | 羊是什么颜色，仙人的衣裳就是什么颜色。 | F1 F18 |
 | 9 | 最年轻的仙人还没长胡子，站在正中间，举着稻穗。 | F5 F59; ours: no beard yet |
 | 9 | 一根秆子上，结着六个穗子！ | F2 |
-| 10 | 仙人们下了羊背，让五只羊衔着五谷下山去。 | F21 F2; ours: the join between F2 (they hold the grain) and F21 (the rams carry it), and the walk down |
+| 10 | 仙人们下了羊背，让五只羊衔着五谷下山去。 | F21 F2; ours: the join of two tellings (the immortals hold the grain; the rams carry it), and the walk down |
 | 10 | 青羊昂着头，把麦穗送给老渔夫。 | F2 F8 F13 F55 F56; ours: that his grain is wheat (Ours 4), and who gets it |
 | 10 | 白羊蹲下来，把小米穗放在老婆婆膝上。 | F2 F5 F6; ours: 稷 told as 小米, and who gets it |
 | 11 | 黑羊一蹦老高，把黍子送进树上的小屋。 | F2 F5 F8 F32 F58; ours: 翱翔 told as a leap, and who gets it |

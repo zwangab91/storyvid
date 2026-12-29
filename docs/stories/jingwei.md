@@ -205,7 +205,7 @@ the record: F33, F34, F36 (the western mountains), F41 (the crows behind her day
 | 15 | 扑通！ | ours: the sound of ¶6 again |
 | 15 | 石子沉下去，沉到了海底。 | F9; ours: the stone seen sinking |
 | 15 | 水面上一个小小的圆圈，慢慢散开了。 | ours: how little the sea shows |
-| 16 | 早上，她向东飞，衔着树枝，衔着石子，一声不响；傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9; ours: out in the morning and home at dusk (after the crows of F41; 王建 has her over the sea at dusk, F48), and that she calls only when her beak is free |
+| 16 | 早上，她向东飞，衔着树枝，衔着石子，一声不响；傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9; ours: out in the morning and home at dusk (as crows do; 王建 has her over the sea at dusk), and that she calls only when her beak is free |
 | 16 | 田边，炎帝抬起头，听了很久。 | ours: her father hears the bird, the last we see of him |
 | 16 | 石子磨破了她的嘴，海风吹断了她的羽毛。 | F47 F48; ours: that the wind breaks them |
 | 16 | 飞不动了，她就掉进浪里，再湿淋淋地爬上石头。 | F48; ours: that she climbs out on the rock of her vow |
@@ -213,12 +213,13 @@ the record: F33, F34, F36 (the western mountains), F41 (the crows behind her day
 | 17 | 大禹治水的时候，十年里有九年发大水。 | F27 F53 |
 | 17 | 暴雨把精卫打下来，她又飞上去，嘴里还紧紧衔着那颗石子。 | F9; ours: the bird in the rain, holding on |
 | 18 | 到了商汤做王的时候，八年里有七年大旱。 | F28 |
-| 18 | 江河都干了，石头晒得滚烫，只有东海还有水。 | F28 F32 |
+| 18 | 江河都干了，只有东海还有水。 | F28 F32 |
 | 18 | 精卫站在海边，渴得叫不出声，还是一滴也不喝。 | F10; ours: the oath tested in that drought, and her thirst |
-| 19 | 一只大鳖从东海爬到井边，背像一座小岛。 | F30 F31; ours: the island, for its size |
-| 19 | 井里的小青蛙问："天天有只鸟飞过我的井口，嘴里衔着石子。 | F9 F31; ours: that 庄子's frog has seen her, and asks |
-| 19 | 东海会填满吗？" | ours: the frog's question |
-| 19 | 大鳖说："九年大水，东海没有涨；七年大旱，东海没有落。 | F27 F28 F30 F31 F52 |
+| 19 | 一只大鳖从东海爬到井边。 | F30 F31 |
+| 19 | 井里的小青蛙问："天天有只鸟衔着石子，飞过我的井口。 | F9 F31; ours: that 庄子's frog has seen her, and asks |
+| 19 | 它去做什么？" | ours: the frog's question |
+| 19 | 大鳖说："去填东海。 | F9; ours: that the turtle knows of her |
+| 19 | 九年大水，东海没有涨；七年大旱，东海没有落。 | F27 F28 F30 F31 F52 |
 | 19 | 再过多少年，东海还是东海。" | F29 |
 | 20 | 精卫又飞来了。 | F9; ours: set beside the turtle's words, which are not said to her |
 | 20 | 她的嘴里，衔着一颗石子。 | F9 F16 |
@@ -226,7 +227,7 @@ the record: F33, F34, F36 (the western mountains), F41 (the crows behind her day
 | 21 | 海底露了出来，精卫的石子一颗一颗躺在那里。 | F39; ours: her stones seen on the bare floor, each by itself (she has not filled the sea; it has gone) |
 | 21 | 人们种上桑树，东海变成了一大片田。 | F39; ours: the planting |
 | 21 | 孩子们光着脚，在田里跑来跑去。 | ours: the children, barefoot like 女娃 |
-| 21 | 精卫落在桑树上，歇了一歇。 | ours: that she was there, and her rest |
+| 21 | 精卫落在桑树上，歇了下来。 | ours: that she was there, and her rest |
 | 22 | 过了很多年，海水又慢慢涨了回来。 | F39; ours: that it came back is understood from "three times", and told as an event |
 | 22 | 人们搬走了，桑树只剩下一个树尖。 | ours: the people leaving, and the last mulberry tree |
 | 22 | 精卫从树尖上飞起来，向西飞去。 | F9; ours: that she begins again, seen |
@@ -236,14 +237,14 @@ the record: F33, F34, F36 (the western mountains), F41 (the crows behind her day
 | 23 | 难道，东海又要变成陆地了吗？" | F50 |
 | 24 | 扑通！ | ours: the sound, the third time |
 | 24 | 海面上，一个小小的圆圈，慢慢散开了。 | ours: the ring of ¶15 again |
-| 25 | 直到今天，每到傍晚，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house; 直到今天 is the 今猶 of the next sentence (F16) |
+| 25 | 直到今天，每到傍晚，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house; 直到今天 is the old book's 今猶 |
 | 25 | 精卫叫着自己的名字，向西飞去。 | F7 F9 F16; ours: at dusk (F41) |
 | 26 | 山上的石头还没有衔完，东海还没有填平。 | F49 |
 | 26 | 明天，她还会来。 | F9 F16; ours: tomorrow |
 
 ## Ours
 
-Of the 86 sentences, 27 are wholly ours, 37 are partly ours and 22 rest wholly on a book. Her own story is about eighty characters. The additions that
+Of the 87 sentences, 27 are wholly ours, 37 are partly ours and 23 rest wholly on a book. Her own story is about eighty characters. The additions that
 matter, the largest first, for the owner to approve or strike out:
 
 1. **The sea becomes fields before our eyes, and she is there** (¶21, ¶22). In the book this is only what 麻姑 says she has
@@ -255,7 +256,7 @@ matter, the largest first, for the owner to approve or strike out:
 2. **Books side by side.** No old book puts 禹's flood, 汤's drought, 庄子's turtle or 麻姑 in 精卫's story. The film sets them in
    order: the turtle says that the sea never changes, and then it does. The turtle speaks to its frog and 麻姑 to nobody
    in particular; neither meets 精卫. The stone and the ring after 麻姑's question (¶24) let the child wonder. What is new since version 4: the frog asks
-   about her (天天有只鸟飞过我的井口), and 麻姑 speaks as she flies over the sea.
+   what she is doing (它去做什么？), the turtle knows (去填东海), and 麻姑 speaks as she flies over the sea.
 3. **Her father looks for her** (¶5, ¶8, ¶9). The evening call and 来啦; his torch, the footprints that only go in, his
    call to the sea that nobody answers, the torch that burns on the shore all night. The books are silent on 炎帝 after her
    death. He is seen once more, in ¶16: at the edge of his field he looks up at her call and listens for a long
@@ -338,7 +339,7 @@ The first three make someone gentler, or a scene lighter, than the old text does
 6. **女娃 and 女娲.** The girl's name (nǚ wá) is one tone away from the goddess of our 女娲补天 (nǚ wā). The text says 小娃娃的娃,
    which tells the character, not the old meaning of the name (说文: 圜深目皃，或曰吳楚之閒謂好曰娃, deep round eyes, or a
    beautiful girl). The video description should say she is the Flame Emperor's daughter, not the goddess.
-7. **Length.** storylen gives about 444 s, a film of about 6.4 minutes, against the usual 360–380 s. If it should be shorter,
+7. **Length.** storylen gives about 440 s, a film of about 6.4 minutes, against the usual 360–380 s. If it should be shorter,
    the first to go is the talk at the well (¶19), then the drought (¶18).
 8. **Her reason.** The book gives none: she carries wood and stones to fill the sea. The film says that she resents the sea, which
    did not let her go home (¶11, from 述异记 and 王建). One reader wished for a kinder reason, that a filled sea would be a field

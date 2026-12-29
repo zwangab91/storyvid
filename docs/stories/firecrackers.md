@@ -177,8 +177,8 @@ mirror a picture.
 | 7 | 出门时，奶奶给了他们一小罐盐，一粒就有指头那么大。 | F20; ours: the grandmother, the jar, and that this is the salt he steals |
 | 7 | 奶奶说："山里有个山臊，别惹他。 | F7, F9, F11; ours: the grandmother says it |
 | 7 | 谁惹了他，就一阵冷，一阵热。" | F9; ours: the warning in her mouth |
-| 8 | 爹爹砍了一捆青竹，要挑去换年货。 | F19; ours: the bamboo, so that it lies ready, and what it is worth to them |
-| 8 | 天黑前，他们搭起草棚，在棚前生了一堆火。 | F5, F22; ours: the hut |
+| 8 | 爹爹来砍青竹，要挑去换年货。 | F19; ours: the bamboo, so that it lies ready, and what it is worth to them |
+| 8 | 一天砍不完，天黑前，他们搭起草棚，在棚前生了一堆火。 | F5, F22; ours: the hut, and that the work takes more than a day |
 | 8 | 林子里有个声音："山臊——山臊——"，越来越近。 | F5, F7; ours: that they hear him coming |
 | 9 | 黑影里走出了山臊，提着一串虾和螃蟹。 | F3, F5; ours: the string |
 | 9 | 小女儿躲到爹爹身后。 | ours: her fear |
@@ -220,11 +220,12 @@ mirror a picture.
 | 20 | 奶奶揭开盐罐："你惹他了吧？" | ours: her warning comes back |
 | 20 | 爹爹红了脸。 | ours: his answer |
 | 20 | 小女儿抢着说："他不怕人，他怕竹子响！" | F4, F8, F12; ours: that she says it, and to whom |
-| 20 | 家家听了，都去砍青竹。 | F30; ours: how the news spreads |
+| 20 | 这话一传开，家家都去砍青竹。 | F30; ours: how the news spreads |
 | 21 | 一年的最后一夜，家家都围着火，等鸡叫。 | F26, F29; ours: the fire, and that they wait for the cock |
 | 21 | 山臊最爱往火边凑。 | F5 |
 | 21 | 外面黑黑的，那声音又来了："山臊——山臊——"，越来越近。 | F7, F11, F30; ours: that he is heard near the houses on that night |
-| 22 | 小女儿抱紧一根青竹："奶奶，现在就烧吧？" | F30; ours: that she knows what to do, and has to wait |
+| 22 | 小女儿抱紧一根青竹："奶奶，我不要爹爹再生病。 | F9; ours: her fear for her father |
+| 22 | 现在就烧吧？" | F30; ours: that she knows what to do, and has to wait |
 | 22 | 奶奶搂住她："不急，鸡叫了才是新年。 | F29, F30; ours: the grandmother says it |
 | 22 | 东海扶桑山上，有一只玉鸡。 | F27, F28 |
 | 22 | 玉鸡一叫，金鸡就叫；金鸡一叫，石鸡就叫；石鸡一叫，天下的鸡就都叫了。" | F27 |
@@ -241,10 +242,9 @@ mirror a picture.
 | 26 | 后来，人们用纸卷起火药，做成了鞭炮。 | F35, F36, F42 |
 | 26 | 里面没有竹子了，可它还叫"爆竹"，还记着火堆里的青竹。 | F36, F42; ours: that the name remembers |
 | 27 | 过年的时候，你听：噼——啪！ | ours: the listener's own New Year |
-| 27 | "山臊——山臊——"那个小小的声音越跑越远，跑回很远很远的深山里。 | F7, F11, F12; ours: that he can still be heard today |
+| 27 | "山臊——山臊——"那个小小的声音越跑越远，跑回深山里。 | F7, F11, F12; ours: that he can still be heard today |
 | 27 | 他又蹲在溪水里，翻石头了。 | F3; ours: the stones, lent by the cousins (F16, F17) |
 | 27 | 螃蟹有了，可他还是没有火。 | F3, F5; ours: that he has no fire of his own, as in ¶5 |
-| 27 | 明年，他还会来的。 | F30; ours: that he tries again every year, as the custom comes back every year |
 | 28 | 窗里的灯亮着，一家人都在。 | ours: the last picture |
 | 28 | 最小的那个捂着耳朵，笑了。 | ours: the last picture; the little girl of ¶18 in every family |
 
@@ -265,11 +265,11 @@ The additions, the largest first, for the owner to approve or strike out. None c
    before the New Year (快过年了, ¶7) is ours too: it brings his tale, which has no season in the book, to the custom.
 4. **He comes on New Year's Eve and is gone by morning** (¶21, ¶24). The books burn bamboo at dawn to keep him off, so he
    may be near; none says that he calls outside the houses that night. This is the closest the film comes to the 年兽 story
-   (below).
+   (below). Why they drive him off when nobody has crossed him: the girl fears that her father will be ill again (¶22), ours.
 5. **His want, and the end** (¶5, ¶27): he has crabs and no fire, and at the end 他还是没有火. The book only shows him using
    other people's fires (暮依其火). It leaves the viewer a little sorry for him; the book has no pity for him.
 6. **Every word the family says.** Grandma: 山里有个山臊，别惹他…… (the warning itself is the book's, F9), 你惹他了吧？, 不急，鸡叫了才是新年,
-   and the roosters (the book's words, F27, in her mouth). The girl: 他不怕人，他怕竹子响！, 奶奶，现在就烧吧？ Papa: 他吃了咱们的盐，倒请咱们吃螃蟹. The books give nobody a line.
+   and the roosters (the book's words, F27, in her mouth). The girl: 他不怕人，他怕竹子响！, 奶奶，他一来，爹爹又要病了。现在就烧吧？ Papa: 他吃了咱们的盐，倒请咱们吃螃蟹. The books give nobody a line.
 7. **How he is offended.** The book: 犯之令人寒熱. Ours: Papa takes up his carrying pole over the salt, and then cannot bring
    himself to strike (扁担落不下去了, ¶12). He falls ill all the same: for the chase, not for a blow.
 8. **The fever gone by morning, and the crab left by the fire.** No book says how the fever ends; a viewer will think

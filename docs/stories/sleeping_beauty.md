@@ -176,7 +176,7 @@ frame.
 | 10 | She wandered from room to room until she came to an old tower. | F18 |
 | 11 | She climbed the winding stair to a little door, and turned a rusty key. | F19, F20 |
 | 11 | In a tiny room sat an old woman, spinning flax with a spindle. | F21 |
-| 12 | "What is that, jumping about so merrily?" asked the girl, for she had never seen a spindle. | F23; ours: that she had never seen one, which follows from F15 |
+| 12 | "What is that, jumping about so merrily?" asked the girl, for she had never seen a spindle. | F23; ours: that she had never seen one, which follows from the King's order |
 | 12 | She reached for it, to try it herself. | F23 |
 | 13 | She had hardly touched it when it pricked her finger, and the curse came true. | F24 |
 | 13 | She sank down on the bed that stood there, and slept. | F25 |
@@ -216,12 +216,12 @@ frame.
 | 24 | The flies crept on. | F51 |
 | 25 | The fire leapt up. | F52 |
 | 25 | The roast sizzled again. | F52 |
-| 25 | The cook's hand came down at last, a hundred years late, on the boy's ear, and the boy yelled. | F43, F53; ours: that the hand held out all that time is the one that lands, and "a hundred years late", the storyteller's joke on F29 and F40 |
+| 25 | The cook's hand came down at last, a hundred years late, on the boy's ear, and the boy yelled. | F43, F53; ours: that the hand held out all that time is the one that lands, and "a hundred years late", the storyteller's joke |
 | 25 | And the maid went on plucking. | F53 |
-| 26 | Then the wind got up, and every leaf stirred, and above the roses the flag flew again. | ours: the wind, the leaves and the flag of F30 and F31 wake too; the book stops at the hen |
+| 26 | Then the wind got up, and every leaf stirred, and on the roof the flag flew again. | ours: the wind, the leaves and the flag wake too; the book stops at the hen |
 | 27 | Briar Rose and the prince were married with great splendour, and lived happily to the end of their days. | F54 |
-| 28 | Even now, all winter long, a briar hedge is nothing but thorns. | ours: the closing picture, any wild rose hedge today, in the words of F31 |
-| 28 | Then its day comes, and it is nothing but roses. | ours: the closing picture, in the words of F40 and F41 |
+| 28 | Even now, all winter long, a briar hedge is nothing but thorns. | ours: the closing picture, any wild rose hedge today, in the book's words for the hedge |
+| 28 | Then its day comes, and it is nothing but roses. | ours: the closing picture, in the book's words for the day she wakes |
 
 ## Ours
 

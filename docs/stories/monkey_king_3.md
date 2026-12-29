@@ -215,7 +215,7 @@ like a lamp once he owns it.
 | 21 | "小！小！小！" | F59; ours: that he calls it here, after the giant, and for himself too (in the book to the staff alone, before it) |
 | 21 | 一转眼，悟空又不到四尺高了，金箍棒变成一根绣花针，藏进了耳朵。 | F62, F12, F59 |
 | 21 | 夜深了，他坐在洞口看月亮。 | ours: the night, and that he sits looking at the moon |
-| 21 | 耳朵里那根针，也到家了。 | F62; ours: that the staff, too, has come home (from F58) |
+| 21 | 耳朵里那根针，也到家了。 | F62; ours: that the staff, too, has come home |
 | 22 | 可是海底下，还亮着灯。 | ours: the night's other light |
 | 22 | 四个龙王正商量着写告状信，要送上天去。 | F63 |
 

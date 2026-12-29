@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scripts to approve</title>
+<meta name="claude:search" content="Twenty-one narrated picture-book film scripts waiting for approval: seven Chinese myths and legends, six Monkey King parts, and ten Grimm and Andersen tales, each beside its translation. Sentences that are not in the source book are marked, and every other sentence opens onto the old book's own words. Lists the questions that need an answer before anything is paid for.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+SC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f6,#121715);--panel:light-dark(#ffffff,#1a211e);--ink:light-dark(#18211d,#e7ece8);--soft:light-dark(#55625b,#a0aca5);
+--line:light-dark(#d5ddd7,#2d3732);--link:light-dark(#17605a,#79cabd);--ours:light-dark(#ffe58f,#574508);--part:light-dark(#c08a00,#d3a62b);
+--read:"Literata","Noto Serif SC",Georgia,"Songti SC",serif;--ui:system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui)}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 80px}
+a{color:var(--link);text-underline-offset:3px}h1,h2,h3{font-family:var(--read);font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px)}h2{font-size:24px;margin:44px 0 12px}h3{font-size:18px}
+p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft)}small,.small{font-size:14px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0 0}
+ol.films{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ol.films a{display:grid;grid-template-columns:34px minmax(0,1fr) 84px 190px 92px;gap:4px 14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+ol.films a:hover .zh{color:var(--link)}
+.num{font-variant-numeric:tabular-nums;color:var(--soft)}.zh{font:600 19px/1.3 var(--read)}.en{color:var(--soft);margin-left:8px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);align-self:center}.bar i{background:var(--part)}.bar i+i{background:light-dark(#f2c230,#8d700f)}
+dl.q{margin:0;border-top:1px solid var(--line)}dl.q>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:6px 28px;padding:14px 0;border-bottom:1px solid var(--line)}
+dl.q dt p{margin:4px 0 0}dl.q dd{margin:0}dl.q dd b{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+header.story{padding-bottom:18px}.crumb{display:flex;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.meta{display:flex;flex-wrap:wrap;gap:2px 22px;color:var(--soft);margin:10px 0 14px}
+.tools{position:sticky;top:env(safe-area-inset-top,0);z-index:2;background:var(--bg);border-block:1px solid var(--line);padding:9px 0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:28px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:none;color:inherit;font:inherit;padding:7px 13px;cursor:pointer;min-height:38px}
+.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.key{display:flex;gap:16px;flex-wrap:wrap}.k2{background:var(--ours);padding:0 4px;border-radius:3px}.k1{text-decoration:underline dotted var(--part) 2px;text-underline-offset:5px}
+.par{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:0 24px;padding:15px 0;border-bottom:1px solid var(--line)}
+.par>.num{font-size:14px;padding-top:5px}.txt{font:18px/1.75 var(--read);white-space:pre-line;overflow-wrap:break-word}.txt.zht{font-size:19px;line-height:1.85}
+.cap{color:var(--soft)}.s{cursor:pointer;border-radius:3px}.s:hover{color:var(--link)}.s[aria-expanded=true]{box-shadow:inset 0 -2px var(--link)}
+.note{grid-column:2/-1;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0 4px;font-size:15px}
+.note p{max-width:78ch}.note p:last-child{margin:0}.note q,.note .quote{font-family:var(--read);font-size:16px}.note .quote{display:block;margin:2px 0}
+.one .par{grid-template-columns:34px minmax(0,68ch)}.only-zh .is-en,.only-en .is-zh{display:none}
+footer{display:flex;justify-content:space-between;gap:16px;margin-top:30px;flex-wrap:wrap}
+@media(max-width:760px){main{padding:20px 16px 64px}
+ol.films a{grid-template-columns:26px minmax(0,1fr) auto;gap:2px 10px}.en{display:block;margin:0}ol.films .bar{grid-column:2/-1;order:5;margin:5px 0 2px}ol.films .ask{grid-column:2/-1;order:6}.ask:empty{display:none}
+dl.q>div{grid-template-columns:minmax(0,1fr)}
+.par,.one .par{grid-template-columns:minmax(0,1fr);gap:4px}.par>.num{padding:0}.note{grid-column:1}.cap{margin-top:6px}.tools{gap:8px 14px}}
+@media print{.tools,.crumb,footer{display:none}}
+</style>
+</head>
+<body>
+<main id="app"><noscript>This page needs JavaScript to show the scripts.</noscript></main>
+<script>
+const D=/*DATA*/;
+const app=document.getElementById('app'),F=D.films,cache={};
+const slug=f=>f.id.replace(/_/g,'-');
+const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const it=t=>e(t).replace(/\*([^*]+)\*/g,'<i>$1</i>');
+const mins=f=>f.min.toFixed(1)+' min';
+const ask=(rows)=>'<dl class="q">'+rows.map(r=>'<div><dt>'+(r.q?'<h3>'+e(r.q)+'</h3><p>'+it(r.t)+'</p>':it(r.t))+'</dt><dd><b>Unless you say otherwise</b>'+it(r.d)+'</dd></div>').join('')+'</dl>';
+function home(){
+ document.title='Scripts to approve';
+ app.innerHTML='<h1>21 scripts, ready for you to read</h1><p style="margin-top:14px">Nothing has been paid for. Please read them, answer the three questions below, and tell me in our chat which films I may start: “approve all”, or a list of numbers. To change a line, give me the film and the paragraph number.</p>'+
+ '<nav class="top" aria-label="On this page"><a href="#films">The films</a><a href="#questions">Three questions for all of them</a><a href="#checked">How they were checked</a></nav>'+
+ '<h2 id="films">The films, in the order I would make them</h2><p class="soft">The bar shows how much of each script is not in the old books. Dark yellow is a sentence of the book with something of ours in it, bright yellow is a sentence that is all ours. The original myths of 精卫, 五羊 and 爆竹 are only a few lines long, so most of those scripts had to be added from other old books or by us.</p>'+
+ '<ol class="films">'+F.map(f=>{const n=f.count[0]+f.count[1]+f.count[2],a=f.count[1]/n*100,b=f.count[2]/n*100;
+  return '<li><a href="#'+slug(f)+'"><span class="num">'+f.n+'</span><span><span class="zh" lang="zh">'+e(f.zh)+'</span> <span class="en">'+e(f.en)+(f.date?', for '+e(f.date):'')+'</span></span><span class="num">'+mins(f)+'</span><span class="bar" role="img" aria-label="'+Math.round(a)+'% partly ours, '+Math.round(b)+'% all ours"><i style="width:'+a+'%"></i><i style="width:'+b+'%"></i></span><span class="ask small soft">'+f.ask.length+(f.ask.length>1?' questions':' question')+'</span></a></li>'}).join('')+'</ol>'+
+ '<h2 id="questions">Three questions for all of them</h2>'+ask(D.common)+
+ '<p style="margin-top:14px">Each film has its own small questions at the top of its script. If you don’t answer one, I’ll do what it says there.</p>'+
+ '<h2 id="checked">How they were checked</h2><p>Every sentence that isn’t marked as ours is traced to a passage in the original: Andersen in Danish, Grimm in German, the Chinese stories in the old Chinese texts. Tap a sentence in any script to see the passage. What we added is marked in the script, so you can strike it out.</p><p>A separate reader, who had not written the script, scored each one out of 5 on nine points, and I kept revising until nothing scored below 4. A separate fact-checker compared it with the original. I made the corrections after the last reading, so the final wording of most scripts has been fact-checked but not scored again. The readers and checkers are AI agents, so your own reading still matters most.</p>';
+}
+function note(st,s){
+ let h='';for(const id of s[2]){const f=st.f[id];h+='<p><span class="soft">In the book:</span> '+it(f[0])+'<span class="quote">“'+e(f[1])+'”</span><span class="small soft">'+it(f[2])+'</span></p>'}
+ if(s[1])h+='<p><span class="k2">Ours</span> '+it(s[3])+'</p>';return h}
+let show='both';
+async function story(f){
+ document.title=f.zh+' script';app.innerHTML='<p class="soft">Opening '+e(f.zh)+'</p>';
+ let st;try{st=cache[f.id]||(cache[f.id]=await (await fetch(f.id+'.json')).json())}catch(x){app.innerHTML='<p>This script did not load. <button type="button" id="again">Try again</button></p>';document.getElementById('again').onclick=()=>story(f);return}
+ if(location.hash.slice(1)!==slug(f))return;
+ const n=f.count[0]+f.count[1]+f.count[2],i=F.indexOf(f),p=F[i-1],q=F[i+1],o=f.lang==='zh'?'en':'zh';
+ const step=(x,t)=>x?'<a href="#'+slug(x)+'">'+t+' <span lang="zh">'+e(x.zh)+'</span></a>':'<span></span>';
+ app.innerHTML='<div class="crumb"><a href="#">All 21 scripts</a><span class="soft">Film '+f.n+' of 21'+(f.series?', '+e(f.series):'')+'</span></div><header class="story"><h1><span lang="zh">'+e(f.zh)+'</span></h1><p style="font:20px/1.4 var(--read);margin-top:6px">'+e(f.en)+'</p><div class="meta"><span>'+mins(f)+' long</span><span>From '+it(f.src)+'</span><span>Narrated in '+(f.lang==='zh'?'Chinese':'English')+'</span></div><p>'+it(f.about)+'</p></header>'+
+ '<h2 style="margin-top:14px">Your call</h2>'+ask(f.ask.map(a=>({t:a[0],d:a[1]})))+
+ '<h2>What may surprise people</h2><ul style="margin:0;padding-left:20px;max-width:68ch">'+f.differs.map(x=>'<li>'+it(x)+'</li>').join('')+'</ul>'+
+ '<h2>How the last reader scored it</h2><p>'+D.dims.map((x,i)=>'<span style="white-space:nowrap">'+x+' <b>'+f.scores[i]+'</b></span>').join(', ')+'.</p><p class="soft small">Out of 5. I made small corrections after this reading.</p><h2>The script</h2><p class="soft">'+f.count[0]+' of '+n+' sentences come wholly from the book, '+f.count[1]+' have something of ours in them, and '+(f.count[2]||'none')+(f.count[2]===1?' is':' are')+' all ours. Tap any sentence to see where it comes from.</p>'+
+ '<div class="tools"><span class="seg" role="group" aria-label="Language">'+[['both','Both'],['zh','中文'],['en','English']].map(x=>'<button type="button" data-show="'+x[0]+'">'+x[1]+'</button>').join('')+'</span><span class="key small"><span class="k2">All ours</span><span class="k1">Partly ours</span></span></div><div id="script">'+
+ st.p.map((P,a)=>'<div class="par" data-p="'+a+'"><span class="num">¶'+(a+1)+'</span><div class="txt is-'+f.lang+(f.lang==='zh'?' zht':'')+'" lang="'+f.lang+'">'+P[0].map((s,b)=>'<span class="s'+(s[1]?' k'+s[1]:'')+'" role="button" tabindex="0" aria-expanded="false" data-s="'+b+'">'+e(s[0].replace(/\s+$/,''))+'</span>'+(/\n$/.test(s[0])?'\n':f.lang==='en'?' ':'')).join('')+'</div><div class="txt cap is-'+o+(o==='zh'?' zht':'')+'" lang="'+o+'">'+e(P[1])+'</div></div>').join('')+'</div><footer>'+step(p,'Previous:')+step(q,'Next:')+'</footer>';
+ const sc=document.getElementById('script'),set=v=>{show=v;sc.className=v==='both'?'':'one only-'+v;app.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===v))};set(show);
+ app.querySelector('.tools').onclick=ev=>{const b=ev.target.closest('[data-show]');if(b)set(b.dataset.show)};
+ const open=t=>{const par=t.closest('.par'),was=t.getAttribute('aria-expanded')==='true';sc.querySelectorAll('.note').forEach(x=>x.remove());sc.querySelectorAll('[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));if(was)return;t.setAttribute('aria-expanded','true');const d=document.createElement('div');d.className='note';d.innerHTML=note(st,st.p[par.dataset.p][0][t.dataset.s]);par.append(d)};
+ sc.onclick=ev=>{const t=ev.target.closest('.s');if(t)open(t)};
+ sc.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList.contains('s')){ev.preventDefault();open(ev.target)}};
+ scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),f=F.find(x=>slug(x)===h);if(f)return story(f);if(!app.querySelector('ol.films')){home();if(!h)scrollTo(0,0)}const t=h&&document.getElementById(h);if(t)t.scrollIntoView()}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

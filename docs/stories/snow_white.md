@@ -231,7 +231,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 9 | "Dear huntsman, let me live!" | F15 |
 | 9 | She was so lovely that he took pity. | F16 |
 | 9 | "Run, then, you poor child!" | F16 |
-| 9 | He brought the queen a young boar's lungs and liver as proof, and she believed the child was dead. | F17, F83 |
+| 9 | He brought the queen a young boar's lungs and liver, and she believed the child was dead. | F17, F83 |
 | 10 | Snow White ran over sharp stones and through thorns. | F18 |
 | 10 | At evening she came to a little house. | F19 |
 | 11 | Inside stood seven little plates and seven little beds. | F20, F21 |
@@ -245,7 +245,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 13 | "Keep house for us, and you shall want for nothing," said the first. | F29, F84; ours: "said the first" (the book: they said) |
 | 13 | "But beware of your stepmother. | F30 |
 | 13 | Let no one in." | F30; ours: said that same morning (the book: later, when she is alone all day) |
-| 13 | Each morning they went off to the mountains, and each evening their supper was waiting. | F85 |
+| 13 | Each morning they went to the mountains, and each evening their supper was waiting. | F85 |
 | 14 | The queen asked her looking-glass again, and it said: | F31 |
 | 15 | "Lady Queen, you are fairest here, it is true, But over mountain and dell, Where the seven dwarfs dwell, Snow White is a thousand times fairer than you." | F31; ours: "it is true" and "dell", for the rhyme |
 | 16 | So the queen painted her face, and went over the seven mountains as an old pedlar. | F32 |
@@ -255,7 +255,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 17 | In the evening the first dwarf cut the laces, and she breathed again. | F36; ours: the first alone |
 | 17 | "That pedlar was the queen," he said. | F86; ours: he alone |
 | 17 | "Let no one in!" | F86 |
-| 18 | But the looking-glass told the queen, and over the seven mountains she came as another old woman, with a poisoned comb. | F82, F37 |
+| 18 | But the looking-glass told the queen that Snow White lived, and over the seven mountains she came as another old woman, with a poisoned comb. | F82, F37 |
 | 18 | "I must not let anyone in," said Snow White. | F38 |
 | 18 | "But you may look!" said the old woman. | F38 |
 | 18 | The comb was so pretty that the child opened the door. | F39 |
@@ -267,14 +267,14 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 21 | "I must not take anything," said Snow White. | F45 |
 | 21 | "Are you afraid of poison?" said the woman. | F46 |
 | 21 | "Look, I will cut it in two: the red half for you, the white for me." | F46 |
-| 21 | She bit into the white, and Snow White could resist no longer, and took the red. | F48 |
+| 21 | She bit into her own half, and Snow White could resist no longer, and took the red. | F48 |
 | 21 | Only the red was poisoned. | F47 |
 | 21 | One bite, and she fell down dead. | F48 |
 | 22 | "White as snow, red as blood, black as ebony!" laughed the queen. | F49 |
 | 22 | "You, Lady Queen," said the glass at home, and her envious heart had rest, as far as an envious heart can. | F50, F87 |
 | 23 | In the evening all seven loosened her laces and combed her hair, but nothing helped. | F51 |
 | 23 | They wept for three days. | F52 |
-| 24 | But her cheeks were still red, as if she were only asleep, and they could not lay her in the black earth. | F53, F56 |
+| 24 | But her cheeks were still red, as if she were asleep, and they could not lay her in the black earth. | F53, F56 |
 | 24 | They laid her on the mountain in a coffin of clear glass, and one of them always kept watch. | F54, F55 |
 | 25 | Winter after winter, the snow fell on the glass and melted. | F56; ours: the winters and the snow, to show the years |
 | 25 | And in that long, long time the child became a young woman. | F56, F65; ours: that she grows up in the glass (the book: she lies a long, long time, and is a bride soon after) |
@@ -282,7 +282,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 26 | "Let me have the coffin," he said, "for anything you ask." | F58 |
 | 26 | "Not for all the gold in the world," said the dwarf on watch. | F58, F55; ours: he alone (the book: the dwarfs) |
 | 26 | "Then give it to me, for I cannot live without seeing her." | F59 |
-| 26 | And the dwarfs took pity on him. | F59 |
+| 26 | And the dwarfs took pity on him, and gave it to him. | F59 |
 | 27 | His servants lifted the coffin on their shoulders. | F60 |
 | 27 | They stumbled over a bush, and the jolt shook the bite of apple out of her throat. | F60 |
 | 27 | Snow White opened her eyes, lifted the lid and sat up. | F61 |
@@ -290,7 +290,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 28 | "With me," said the king's son, full of joy. | F62, F88 |
 | 28 | "Come home with me, and be my wife." | F62 |
 | 28 | And Snow White was fond of him, and went. | F63 |
-| 29 | The wicked queen was asked to their wedding, and her looking-glass said: "Lady Queen, you are fairest here, it is true, But the young queen is a thousand times fairer than you." | F64, F65; ours: "it is true", for the rhyme |
+| 29 | The wicked queen was invited to their wedding, and her looking-glass said: "Lady Queen, you are fairest here, it is true, But the young queen is a thousand times fairer than you." | F64, F65; ours: "it is true", for the rhyme |
 | 29 | She had no rest until she went to see. | F66 |
 | 29 | There stood Snow White, and the queen could not move for fear. | F67 |
 | 30 | Iron shoes stood glowing on the coals. | F68 |

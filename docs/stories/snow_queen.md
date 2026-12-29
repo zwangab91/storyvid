@@ -245,7 +245,7 @@ has been checked against a period source.
 | 12 | Far downstream it ran ashore, and she walked on in her bare feet, asking for Kay, until the leaves were falling. | F41; ours: that the boat runs ashore (it stands in for the garden, left out), and her asking told in a word |
 | 12 | In a dark forest, robbers seized her. | F42 |
 | 12 | "She shall play with me!" cried the robbers' little girl. | F43 |
-| 12 | By the fire, where her reindeer stood tied, she listened gravely to Gerda's story. | F44, F121 |
+| 12 | In the corner where her reindeer stood tied, she listened gravely to Gerda's story. | F44, F121 |
 | 12 | Then she slept, with one arm round Gerda and a knife in her other hand. | F45 |
 | 13 | Above them two wood pigeons cooed, "We have seen Kay, in the Snow Queen's sleigh. | F46, F47, F88 |
 | 13 | She must be bound for Lapland." | F47 |
@@ -285,7 +285,8 @@ has been checked against a period source.
 | 20 | Let the Snow Queen come home now! | F100 |
 | 20 | Kay was free. | F72 |
 | 21 | They went out hand in hand into the sun. | F73 |
-| 21 | The reindeer carried them on their way, till the woods turned green, and they heard the bells of their own town. | F111, F112, F74 |
+| 21 | The reindeer was waiting, and carried them to the border. | F72, F111 |
+| 21 | From there they walked, till the woods turned green, and they heard the bells of their own town. | F112, F74 |
 | 22 | Up the stairs they went, to Grandmother's door. | F75 |
 | 22 | The clock said tick, tock, as it always had. | F75, F120 |
 | 22 | But Kay had to bend his head to come in, and they saw they were grown up. | F75; ours: he bends his head under the low garret door, so that the change can be seen |
@@ -298,7 +299,7 @@ has been checked against a period source.
 
 ## Ours
 
-7 of the 95 sentences have something of ours, and none is wholly ours. No event, person or ending is changed, and nobody
+7 of the 96 sentences have something of ours, and none is wholly ours. No event, person or ending is changed, and nobody
 has another's deed. Every spoken line is Andersen's, translated and in places shortened. The largest first:
 
 1. **Kay bends his head at Grandmother's door** (¶22), so that the eye sees what the book says in words: going through the

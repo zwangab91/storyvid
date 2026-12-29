@@ -221,7 +221,7 @@ the prince's black (F21).
 | 5 | A young girl came out of a white temple, and found him. | F29, F31, F71; ours: "temple" already here, for the book's white building, "a church or a cloister"; the prince calls it the holy temple later |
 | 5 | He woke, and smiled at all who came, but not out to sea. | F31, F32 |
 | 5 | He did not know that a mermaid had saved him. | F32 |
-| 6 | Night after night she watched him from the moonlit water, and more and more she came to love people. | F34, F120 |
+| 6 | Night after night she watched him from the moonlit water below his palace, and more and more she came to love people. | F34, F120 |
 | 6 | "Do people live for ever?" she asked her grandmother. | F35 |
 | 6 | "No. | F36 |
 | 6 | But they have a soul, and a soul lives for ever. | F38 |
@@ -230,11 +230,11 @@ the prince's black (F21).
 | 6 | We live three hundred years, and then we are only foam on the sea." | F37 |
 | 7 | "I would give all my three hundred years," said the little mermaid, "to be human for one day, and then rise to the stars." | F38, F39; ours: "the stars", her grandmother's word, for the heavenly world |
 | 7 | "Only a man who loved you above all, and married you, could give you a soul," said her grandmother. | F40 |
-| 7 | "And that can never be. | F41 |
+| 7 | "That can never be. | F41 |
 | 7 | Up there they think a fish's tail is ugly." | F121 |
 | 8 | One creature might help her: the sea witch, whom she had always feared. | F43 |
-| 8 | "I will dare everything," she thought, "to win the prince, and a soul." | F43, F113 |
-| 8 | And she swam to her, through a forest of grasping branches. | F44, F45 |
+| 8 | "I will dare anything," she thought, "to win the prince, and a soul." | F43, F113 |
+| 8 | She swam to her through a forest of grasping branches. | F44, F45 |
 | 9 | "I know what you want," said the witch. | F47 |
 | 9 | "You shall have it, for it will bring you misery. | F47 |
 | 9 | My drink will give you legs, but every step will be like treading on knives, and you can never come home. | F48, F49, F50 |
@@ -251,7 +251,7 @@ the prince's black (F21).
 | 11 | "Who are you?" he asked. | F63; ours: said aloud, where the book reports it |
 | 11 | She could only look at him with her sad blue eyes. | F56, F63 |
 | 12 | In his palace she danced as no one had ever danced, and every step was like treading on knives. | F64, F66 |
-| 12 | At night she cooled her burning feet in the sea, and far out her sisters sang to her, arm in arm. | F123, F124 |
+| 12 | At night she cooled her burning feet in the sea, and her sisters came swimming, arm in arm, and sang to her. | F123, F124 |
 | 12 | The prince loved her as one loves a dear child, and never thought of making her his queen. | F67 |
 | 12 | "You are like the girl who saved my life," he said. | F68 |
 | 12 | "I can love only her, and she belongs to the temple." | F68, F125 |
@@ -275,9 +275,9 @@ the prince's black (F21).
 | 15 | The knife trembled in her hand. | F84 |
 | 15 | Then she threw it far out into the waves. | F84 |
 | 16 | She leapt into the sea, and felt her body melt into foam. | F85 |
-| 17 | The sun rose, soft and warm on the cold foam, yet it did not feel like dying. | F86 |
+| 17 | The sun rose, soft and warm on the cold foam, yet she did not feel herself dying. | F86 |
 | 17 | Above her floated a hundred lovely beings, and the red clouds shone through them. | F87 |
-| 17 | And she had a body like theirs, rising out of the foam. | F89 |
+| 17 | She had a body like theirs, rising out of the foam. | F89 |
 | 18 | "Who are you?" she asked, and she had a voice again. | F90; ours: the prince's question of ¶11, for the book's "To whom am I coming?" |
 | 18 | "We are the daughters of the air," they said. | F91 |
 | 18 | "We have no souls either, but with three hundred years of good deeds we can make our own. | F91, F116 |

@@ -157,7 +157,7 @@ the "never" at the end of each look says how.
 | 7 | In his fear, he promised. | F15 |
 | 8 | As soon as the baby was born, the enchantress came. | F16 |
 | 8 | She named the girl Rapunzel, after the leaves, and took her away. | F16; ours: "after the leaves", said for the listener |
-| 8 | And the cradle by the little window stood empty. | ours: the parents' loss as one quiet picture; the book says nothing of them after F16 |
+| 8 | And the cradle by the little window stood empty. | ours: the parents' loss as one quiet picture; the book says nothing more of them |
 | 9 | Rapunzel grew to be the loveliest child under the sun. | F17 |
 | 9 | But when she was twelve, the enchantress shut her away from all the world, in a tower in the forest. | F18, F35 |
 | 9 | Thorns stood thick at its foot, and it had no stairs and no door, only a little window at the top. | F18, F42; ours: the thorns named here, and thick, ready for the king's son's fall |
@@ -211,7 +211,7 @@ the "never" at the end of each look says how.
 | 30 | He saw Rapunzel, and he saw his little boy and his little girl. | F44, F47; ours: that he sees the children, and "his" (the book: the twins she had borne; he can see as before) |
 | 31 | She laid her hand in his, and he led them home to his kingdom, and the people met them with joy. | F48; ours: her hand in his, as in the tower, and "met them" (the book: he is received with joy) |
 | 32 | They lived happily for a long, long time. | F48 |
-| 32 | And in the evenings Rapunzel sang at the open door, and her song went out over the trees, as far as it liked. | ours: the last picture and the last words, after the book's own ending; her voice is F23 |
+| 32 | And in the evenings Rapunzel sang at the open door, and her song went out over the trees, as far as it liked. | ours: the last picture and the last words, after the book's own ending; her voice is the book's |
 
 ## Ours
 
