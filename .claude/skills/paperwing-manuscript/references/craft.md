@@ -59,6 +59,21 @@ give the camera something to show and the audience someone to care about, and ev
 | Sprouts, then trees, then 邓林 as a peach grove (a later commentators' gloss, not in these texts) | An ending you can show |
 | Travellers resting and eating peaches; children playing; elders telling his story; the sun still rising | The bookend: the people of the opening, now in his grove |
 
+**What Kuafu's text rests on, counted (2026-12-29).** Three passages in two books (《山海经》 twice, 《列子》 once) and one
+later gloss (the peach grove). They give the giant, the chase, the two rivers, the marsh, the death and the forest. His
+people, his motive, the landscapes, the nine days and the travellers are ours: more than half of the text. The owner's
+rule since then is stricter: **a short myth is filled from a wider set of old books first**, and ours only joins it. In
+this order:
+
+1. **Every old telling** of the story and its gloss writers, each a source of its own (Kuafu's 后土 is from one, the
+   thousands of li from another). Say which is the spine; never merge two versions silently.
+2. **Each recorded fact stretched into its own scene** (饮于河渭 became three pictures: the thirst, the Yellow River, the Wei).
+3. **The world around it from other old books**: how those people lived, ate, dressed and marked the year, the sea, the
+   mountain, the animals. Each borrowed detail is a Facts row with its quotation, and Sources says that this book lends
+   detail and does not tell the story.
+4. **Ours last**: joins, gestures, one or two small human moments. Aim for at least half of the lines resting on a
+   quoted text. An invented child, a new motive or a new last scene goes to the owner by name.
+
 Left out on purpose: 应龙 killing him (another version, and too dark), and the mountain's name 成都载天 (the voice
 reads it as the city).
 
