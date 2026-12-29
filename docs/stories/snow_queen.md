@@ -99,7 +99,7 @@ that what is said about the cuts can be checked.
 | F110 | The snowflakes did not fall: the sky was quite clear and shone with northern lights; they ran along the ground, and grew as they came nearer | de faldt ikke ned fra Himlen, den var ganske klar og skinnede af Nordlys; Sneeflokkerne løb lige hen ad Jorden, og jo nærmere de kom, des større bleve de | 6th story |
 | F59 | Gerda said her Lord's Prayer; her breath in the cold became small bright angels with helmets, spears and shields | Da bad den lille Gerda sit Fadervor, og Kulden var saa stærk at hun kunde see sin egen Aande … den formede sig til smaa klare Engle, der voxte meer og mere, naar de rørte ved Jorden; og alle havde de Hjelm paa Hovedet og Spyd og Skjold i Hænderne | 6th story |
 | F60 | They struck the snowflakes into a hundred pieces, and Gerda went on, safe and cheerful | de hug med deres Spyd paa de gruelige Sneeflokker saa de sprang i hundrede Stykker, og den lille Gerda gik ganske sikker og freidig frem | 6th story |
-| F99 | Left out: the angels patted her feet and hands, and she felt the cold less | Englene klappede hende paa Fødderne og paa Hænderne, og saa følte hun mindre, hvor koldt det var | 6th story |
+| F99 | The angels patted her feet and hands, and she felt the cold less | Englene klappede hende paa Fødderne og paa Hænderne, og saa følte hun mindre, hvor koldt det var | 6th story |
 | F61 | The palace: walls of drifting snow, over a hundred halls, so big, so empty, so icy cold and so shining | Slottets Vægge vare af den fygende Snee … der vare over hundrede Sale … de vare saa store, saa tomme, saa isnende kolde og saa skinnende | 7th story |
 | F62 | Kay was blue with cold, nearly black, but did not notice it | Lille Kay var ganske blaa af Kulde, ja næsten sort, men han mærkede det dog ikke | 7th story |
 | F63 | He was laying sharp flat pieces of ice together in every possible way | Han gik og slæbte paa nogle skarpe flade Iisstykker, som han lagde paa alle mulige Maader | 7th story |
@@ -111,7 +111,7 @@ that what is said about the cuts can be checked.
 | F69 | Kay burst into tears, and the grain rolled out of his eye: "Gerda! sweet little Gerda! where have you been so long? And where have I been?" | Da brast Kay i Graad; han græd, saa Speilkornet trillede ud af Øinene, han kjendte hende og jublede: “Gerda! søde lille Gerda! — hvor har Du dog været saa længe? Og hvor har jeg været?” | 7th story |
 | F71 | Even the pieces of ice danced for joy, and when they lay down, they lay in just the letters she had told him to find | selv Iisstykkerne dandsede af Glæde rundtom og da de vare trætte og lagde sig, laae de netop i de Bogstaver, som Sneedronningen havde sagt, han skulde udfinde | 7th story |
 | F72 | So he was his own master; his letter of freedom stood there in shining ice | saa var han sin egen Herre … hans Fribrev stod skrevet der med skinnende Iisstykker | 7th story |
-| F70 | Left out: Gerda kissed his cheeks, and they bloomed; she kissed his eyes, hands and feet, and he was well | Gerda kyssede hans Kinder, og de bleve blomstrende; hun kyssede hans Øine, og de lyste som hendes, hun kyssede hans Hænder og Fødder, og han var sund og rask | 7th story |
+| F70 | Gerda kissed his cheeks, and they bloomed; she kissed his eyes, hands and feet, and he was well | Gerda kyssede hans Kinder, og de bleve blomstrende; hun kyssede hans Øine, og de lyste som hendes, hun kyssede hans Hænder og Fødder, og han var sund og rask | 7th story |
 | F100 | The Snow Queen was welcome to come home now | Sneedronningen maatte gjerne komme hjem | 7th story |
 | F73 | Hand in hand they walked out of the palace, the sun broke through, and at the bush with the red berries the reindeer stood waiting | de toge hinanden i Hænderne og vandrede ud af det store Slot … Solen brød frem; og da de naaede Busken med de røde Bær, stod Rensdyret der og ventede | 7th story |
 | F111 | The way home: the reindeer and a young one carried them only to the Finmark woman and the Lapp woman, then ran beside them to the border of the country, and there they said goodbye | Saa bare de Kay og Gerda først til Finnekonen … saa til Lappekonen … sprang ved Siden og fulgte med, lige til Landets Grændse … der toge de Afsked med Rensdyret | 7th story |
@@ -142,6 +142,10 @@ that what is said about the cuts can be checked.
 | F94 | Each house has a big wooden box with kitchen herbs and one little rose tree; pea vines hang down over the boxes, which stand across the gutter | havde udenfor hver en stor Trækasse, og i den voxte Kjøkkenurter, som de brugte, og et lille Rosentræ; der var eet i hver Kasse … stille Kasserne saaledes tvers over Renden … Ærterankerne hang ned over Kasserne | 2nd story |
 | F95 | Grandmother is Gerda's: "my poor old grandmother"; Kay too is at home in her room | “Min gamle stakkels Bedstemoder!” sukkede Gerda … jeg har hørt dem knirke i Bedstemoders Stue | 3rd and 4th story |
 | F96 | The robber girl keeps Gerda's muff, gives back her fur boots, and gives her a little cushion to sit on and her mother's big mittens, up to the elbow; at the Finmark woman's, boots and mittens come off for the heat, and are left behind | en lille Pude at sidde paa … der har Du dine laadne Støvler, for det bliver koldt, men Muffen beholder jeg … Her har Du min Moders store Bælvanter, de naae Dig lige op til Albuen … tog Bælvanterne og Støvlerne af, for ellers havde hun faaet det for hedt … “O, jeg fik ikke mine Støvler! jeg fik ikke mine Bælvanter!” | 5th and 6th story |
+| F118 | Gerda put her arms round his neck when he was hurt | Den lille Pige tog ham om Halsen | 2nd story |
+| F119 | The Snow Queen is off to whitewash Etna and Vesuvius a little | Det var de ildsprudende Bjerge, Ætna og Vesuv, som man kalder dem. — “Jeg skal hvidte dem lidt! | 7th story |
+| F120 | The clock in Grandmother's room said tick, tock | og Uhret sagde: “dik! dik!” og Viseren dreiede | 7th story |
+| F121 | The robber girl's reindeer stood tied | et Rensdyr, der havde en blank Kobberring om Halsen og var bundet | 5th story |
 
 ## Characters
 
@@ -200,7 +204,7 @@ has been checked against a period source.
 | 1 | Everything good and beautiful shrank in it to almost nothing, and everything bad looked worse. | F2 |
 | 1 | The loveliest countryside looked like boiled spinach. | F3 |
 | 2 | His pupils flew up with it to laugh at the angels. | F4 |
-| 2 | But the mirror grinned so hard that it fell and broke, and millions of pieces flew over the world. | F5, F6 |
+| 2 | But the higher they flew, the harder the mirror grinned, till it shook out of their hands and broke, and millions of pieces flew over the world. | F5, F6 |
 | 2 | A grain in your eye, and you saw only what was wrong. | F6 |
 | 2 | A grain in your heart, and your heart became a lump of ice. | F7 |
 | 3 | Under the roofs of a big town lived two children, Kay and Gerda, who loved each other like brother and sister. | F8, F9, F10, F13 |
@@ -216,15 +220,16 @@ has been checked against a period source.
 | 7 | "Ow!" cried Kay. | F21 |
 | 7 | "Something pricked my heart, and something flew into my eye!" | F21 |
 | 7 | It was glass from the troll's mirror. | F22 |
-| 7 | "Why are you crying?" he asked Gerda. | F23 |
+| 7 | Gerda threw her arms round his neck, and wept. | F23, F118 |
+| 7 | "Why are you crying?" he asked. | F23 |
 | 7 | "It makes you ugly. | F23 |
 | 7 | And that rose is worm-eaten!" | F24 |
 | 7 | He tore it off. | F24 |
 | 7 | He mocked everyone now, even Gerda. | F103, F104 |
 | 8 | When winter came, a great white sleigh drove round the square. | F25 |
 | 8 | Kay hitched his little sledge behind, and off they raced into the whirling snow. | F26, F27 |
-| 8 | Frightened, he wanted to say the Lord's Prayer, but he could only remember his times tables. | F28, F97 |
-| 9 | Then the sleigh stopped, and the driver stood up, tall and shining white. | F29 |
+| 8 | Frightened, he tried to say the Lord's Prayer, but only his times tables came out. | F28, F97; ours: "came out", so that it is heard |
+| 9 | Then the sleigh stopped, and the driver stood up, tall and shining white, in a fur coat and cap all of snow. | F29 |
 | 9 | It was the Snow Queen. | F29 |
 | 9 | Her kiss on his forehead was colder than ice, and went right to his heart. | F30 |
 | 9 | A second kiss, and he forgot Gerda and Grandmother. | F31 |
@@ -237,29 +242,31 @@ has been checked against a period source.
 | 11 | "Did you take my playmate? | F38 |
 | 11 | Give him back, and you shall have my shoes." | F38 |
 | 11 | She climbed into a boat and threw them far out, but the boat was not tied, and it carried her away into the wide world. | F37, F39, F40 |
-| 12 | Autumn came, and on bare feet she walked through the falling leaves. | F41 |
+| 12 | Far downstream it ran ashore, and she walked on in her bare feet, asking for Kay, until the leaves were falling. | F41; ours: that the boat runs ashore (it stands in for the garden, left out), and her asking told in a word |
 | 12 | In a dark forest, robbers seized her. | F42 |
 | 12 | "She shall play with me!" cried the robbers' little girl. | F43 |
-| 12 | She listened gravely to Gerda's story, and slept with one arm round her and a knife in her other hand. | F44, F45 |
+| 12 | By the fire, where her reindeer stood tied, she listened gravely to Gerda's story. | F44, F121 |
+| 12 | Then she slept, with one arm round Gerda and a knife in her other hand. | F45 |
 | 13 | Above them two wood pigeons cooed, "We have seen Kay, in the Snow Queen's sleigh. | F46, F47, F88 |
 | 13 | She must be bound for Lapland." | F47 |
 | 13 | In the morning the robber girl tied Gerda on her reindeer's back, and cut his rope. | F49 |
 | 13 | "Run home to Lapland!" | F48, F49, F50; ours: 'home' in her mouth (it is the reindeer who says he was born there) |
 | 14 | Night and day he ran, under the northern lights, to a wise woman's house. | F51, F52, F90 |
 | 14 | "Give Gerda the strength of twelve men," he begged. | F52 |
-| 14 | "I can give her no greater power than she has," the woman whispered. | F53, F54 |
-| 14 | "See how people and animals all help her, and how far she has come on bare feet. | F54 |
-| 14 | That power is in her heart, for she is an innocent child. | F55, F98 |
+| 14 | The woman drew him aside, so that Gerda should not hear. | F53 |
+| 14 | "I can give her no greater power than she has. | F54 |
+| 14 | See how people and animals all help her, and how far she has come on bare feet! | F54 |
+| 14 | It is in her heart. | F55, F98 |
 | 14 | Take her to the bush with red berries. | F108 |
-| 14 | Then she must go on alone." | F109, F108 |
+| 14 | Only she can get the glass out of Kay." | F109 |
 | 15 | At the bush the reindeer kissed her, weeping, and turned back, and she stood barefoot in the terrible cold. | F56, F57 |
 | 16 | Living snowflakes came at her: white hedgehogs, knots of snakes, fat little bears. | F58 |
 | 16 | Gerda said the Lord's Prayer, and her breath became bright little angels, with helmets and spears. | F59 |
-| 16 | They broke the snowflakes to pieces, and on she went. | F60 |
+| 16 | They broke the snowflakes to pieces, and stroked her feet and hands, and on she went. | F60, F99 |
 | 17 | The Snow Queen's palace had a hundred halls, empty and shining. | F61 |
-| 17 | There sat Kay, blue with cold, laying pieces of ice together. | F62, F63 |
+| 17 | There sat Kay, blue with cold, fitting pieces of ice together like a puzzle. | F62, F63 |
 | 17 | "Make the word Eternity," said the Snow Queen, "and you shall be free, and have the whole world and a pair of new skates." | F64 |
-| 17 | Then she flew away. | F65 |
+| 17 | Then she flew off to the warm lands, to powder the volcanoes with snow. | F65, F119 |
 | 17 | He tried and tried, but he could not. | F63, F64 |
 | 18 | Gerda came in, and threw her arms round his neck. | F66 |
 | 18 | "Kay! | F66 |
@@ -273,25 +280,25 @@ has been checked against a period source.
 | 20 | Sweet little Gerda! | F69 |
 | 20 | Where have you been so long? | F69 |
 | 20 | And where have I been?" | F69 |
+| 20 | She kissed his blue cheeks, and they bloomed. | F70, F62 |
 | 20 | The ice danced for joy, and lay down, and spelled Eternity. | F71, F64 |
 | 20 | Let the Snow Queen come home now! | F100 |
 | 20 | Kay was free. | F72 |
 | 21 | They went out hand in hand into the sun. | F73 |
-| 21 | The reindeer was waiting, to carry them on their way. | F73 |
-| 21 | The woods turned green, and they heard the bells of their own town. | F74 |
+| 21 | The reindeer carried them on their way, till the woods turned green, and they heard the bells of their own town. | F111, F112, F74 |
 | 22 | Up the stairs they went, to Grandmother's door. | F75 |
-| 22 | Nothing had changed. | F75 |
+| 22 | The clock said tick, tock, as it always had. | F75, F120 |
 | 22 | But Kay had to bend his head to come in, and they saw they were grown up. | F75; ours: he bends his head under the low garret door, so that the change can be seen |
 | 23 | Roses bloomed in at the window. | F76 |
 | 23 | Kay and Gerda sat down on their two little chairs, and Grandmother read from the Bible in God's bright sunshine: "Unless you become like children, you shall not enter the kingdom of God." | F76, F77 |
-| 24 | And all at once they understood the old hymn: | F78 |
+| 24 | They looked into each other's eyes, and all at once they understood the old hymn: | F78 |
 | 25 | "Roses in the valleys grow; There the Christ-child we shall know." | F18; ours: the same English verse |
 | 26 | There they sat, grown up and yet children, children at heart. | F79 |
 | 26 | And it was summer, warm and blessed summer. | F79 |
 
 ## Ours
 
-5 of the 92 sentences have something of ours, and none is wholly ours. No event, person or ending is changed, and nobody
+7 of the 95 sentences have something of ours, and none is wholly ours. No event, person or ending is changed, and nobody
 has another's deed. Every spoken line is Andersen's, translated and in places shortened. The largest first:
 
 1. **Kay bends his head at Grandmother's door** (¶22), so that the eye sees what the book says in words: going through the
@@ -302,6 +309,10 @@ has another's deed. Every spoken line is Andersen's, translated and in places sh
    couplet says that there we get to *speak with* the child Jesus (F18); "know" makes the rhyme. The Chinese couplet says a
    third thing, 小耶稣和我们在一起, that he is with us, which rests on the book's next sentence (F105). Both are our own.
 4. **"Run home to Lapland!"** (¶13). The robber girl says "home"; in the book the reindeer says he was born there (F48).
+
+5. **The boat runs ashore** (¶12), in place of the garden where an old woman draws it in with her crook (Left out); and Gerda
+   "asking for Kay" on the road, told in one word.
+6. **"Only his times tables came out"** (¶8): the book says that he could remember nothing else (F28); here he is heard.
 
 Wording a little off the Danish, not counted: people and animals "all help her", where the book has "must serve her" (F54);
 the glass melts with the ice, where the tears "consumed" it (F67); "mocked" of Gerda, where the book has "teased" (F104);
@@ -315,8 +326,8 @@ boots; the wise woman's linen shift; the two grown people's clothes; the word in
 
 The film tells the line from the mirror to the two of them at home. Two of Andersen's seven stories fall almost whole; the
 rest are cut inside. **What the cuts do to the people**: the robber girl is both gentler and less generous than the book's;
-the Snow Queen is vaguer, neither as lovely nor as deadly; Kay goes more willingly; the angels fight but do not comfort;
-Gerda has a harder road, barefoot to the end, and heals Kay with her tears and her song but no longer with her kiss.
+the Snow Queen is vaguer, neither as lovely nor as deadly; Kay goes more willingly;
+Gerda has a harder road, barefoot to the end.
 
 **First story**
 
@@ -373,20 +384,19 @@ Gerda has a harder road, barefoot to the end, and heals Kay with her tears and h
   Finmark, over a hundred miles beyond Lapland (F116). In the film the pigeons guess at Lapland, the robber girl sends the
   reindeer there, and nothing corrects them. The film never says where the wise woman's house or the palace stands.
 - The wise woman's heat, her skin written with strange letters, her knotted winds, the ice on the reindeer's head; that she
-  tells about the glass in Kay, which the film has already shown; that Gerda must not learn of her power (F53).
+  tells about the glass in Kay, which the film has already shown.
 - That the snowflakes run along the ground under a clear sky (F110; for the picture); the angels' shields, that they grow
-  and become a legion, and **that they pat Gerda's feet and hands, so that she feels the cold less** (F99). In the film
-  nothing eases her bare feet.
+  and become a legion.
 
 **Seventh story**
 
 - The cutting winds that lie down at Gerda's evening prayer; the lake's name, the Mirror of Reason, and that Kay finds his
-  ice figures perfect; Etna and Vesuvius, which the Snow Queen goes to whiten (F65).
-- That the two hold each other and laugh and weep for joy, which is why the ice dances; **Gerda's kisses** on his cheeks,
-  eyes, hands and feet, which make him well (F70). In the film her tears, her song and his own tears do it all.
+  ice figures perfect; Etna and Vesuvius by name ("the volcanoes", F119).
+- That the two hold each other and laugh and weep for joy, which is why the ice dances; Gerda's kisses on his
+  eyes, hands and feet, which make him well (F70; the film keeps the one on his cheeks).
 - The way home: the young reindeer with warm milk, the Finmark and Lapp women, their new clothes (F113), the goodbye at the
   border (F111), the robber girl on horseback, the crow's death, the spring they walk through (F112).
-- The clock saying "dik! dik!"; that they sit hand in hand (F76); that they have forgotten the cold splendour like a heavy
+- That they sit hand in hand (F76); that they have forgotten the cold splendour like a heavy
   dream.
 
 ## Not what people remember
@@ -412,10 +422,11 @@ The book's side is quoted in the tables above; what "people remember" is general
 
 ## For the owner
 
-1. **Barefoot from the river on**, and now without the angels' touch, which in the book makes her feel the cold less (F99).
-   The rug on the reindeer softens it; a picture may still show the angels at her feet.
+1. **Barefoot from the river on**, as the wise woman says of her in the book. The rug on the reindeer softens it, and the
+   angels stroke her feet and hands, so that she feels the cold less (F99, ¶16).
 2. **Two stories cut nearly whole**: the garden of the woman who could conjure, and the crow with the prince and princess.
-   Keeping either would add about a minute. The film is about 438 s of reading (939 words, `storylen.py`).
+   Keeping either would add about a minute. The film is about 477 s of reading (1,023 words, `storylen.py`),
+   about 6.9 minutes: one of the three longest of this round.
 3. **The prayer, the angels, the hymn and the Bible verse stay**, in plain words, because the plot turns on them.
 4. **The name Kay**: Danish Kay sounds like "kai" (rhymes with "my"); an English narrator will say "kay". Choose one before
    the recording. The captions say 加伊, after the Danish.

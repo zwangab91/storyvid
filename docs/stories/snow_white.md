@@ -101,6 +101,11 @@ every other garment and piece of furniture is a proposal, not confirmed.
 | F77 | A miner's boots (for the pictures) | miners should make themselves sufficiently high boots of rawhide | Agricola, Hoover 1912, Book VI |
 | F78 | Ore is carried in buckets, baskets and wheelbarrows (for the pictures) | in buckets, or baskets, or hide buckets; they are drawn out of tunnels in wheelbarrows | Agricola, Hoover 1912, Book VI |
 | F79 | They carry oil lamps (for the pictures) | apportions a certain weight of oil for their lamps | Agricola, Hoover 1912, Book IV |
+| F84 | The bargain: if she keeps house for them she may stay, and shall want for nothing | so kannst du bei uns bleiben, und es soll dir an nichts fehlen | 1857, p. 267 |
+| F85 | In the mornings they go into the mountains; in the evenings they come back, and their supper has to be ready | Morgens giengen sie in die Berge | 1857, p. 267 |
+| F86 | After the laces the dwarfs tell her that the old pedlar was the wicked queen: let no one in | die alte Krämerfrau war niemand als die gottlose Königin: hüte dich und laß keinen Menschen herein | 1857, p. 269 |
+| F87 | At home she asks the glass, and at last it answers: you, Lady Queen, are the fairest in the land | Und als sie daheim den Spiegel befragte | 1857, p. 271 |
+| F88 | The king's son answers full of joy, and tells her what has happened | Der Königssohn sagte voll Freude „du bist bei mir,“ und erzählte was sich zugetragen hatte | 1857, p. 272 |
 
 ## Characters
 
@@ -211,7 +216,8 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 1 | Once upon a time, in the middle of winter, snow fell like feathers, and a queen sat sewing at a window framed in black ebony. | F1, F2 |
 | 1 | She pricked her finger, and three drops of blood fell in the snow. | F3 |
 | 1 | "If only I had a child as white as snow, as red as blood, with hair as black as ebony!" | F4, F5; ours: "with hair" in the wish, which says only black; the daughter then has ebony-black hair |
-| 2 | Soon she had just such a child, and when Snow White was born, the queen died. | F5, F6 |
+| 2 | Soon she had just such a little girl, called Snow White. | F5 |
+| 2 | But when the child was born, the queen died. | F6 |
 | 3 | A year later the king had a new queen, beautiful and proud, who could not bear anyone more beautiful. | F7, F8 |
 | 3 | She asked her looking-glass: | F9 |
 | 4 | "Looking-glass, looking-glass, on the wall, Who in this land is the fairest of all?" | F9 |
@@ -225,7 +231,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 9 | "Dear huntsman, let me live!" | F15 |
 | 9 | She was so lovely that he took pity. | F16 |
 | 9 | "Run, then, you poor child!" | F16 |
-| 9 | He brought the queen a young boar's lungs and liver, and she believed him. | F17, F83 |
+| 9 | He brought the queen a young boar's lungs and liver as proof, and she believed the child was dead. | F17, F83 |
 | 10 | Snow White ran over sharp stones and through thorns. | F18 |
 | 10 | At evening she came to a little house. | F19 |
 | 11 | Inside stood seven little plates and seven little beds. | F20, F21 |
@@ -234,58 +240,67 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 12 | "Who sat on my chair?" said the first. | F25 |
 | 12 | "Who ate from my plate?" said the second. | F80 |
 | 12 | The seventh looked in his bed, and there lay Snow White. | F27 |
-| 12 | "What a lovely child!" they said, and could not bear to wake her. | F28 |
+| 12 | "What a lovely child!" he whispered, and they were so glad that they let her sleep. | F28; ours: he alone, and in a whisper (the book: they all cry out) |
 | 13 | In the morning she told them everything. | F81 |
-| 13 | "Stay, and keep house for us," they said. | F29 |
-| 13 | "But let no one in." | F30; ours: said that same morning (the book: later, when she is alone all day) |
+| 13 | "Keep house for us, and you shall want for nothing," said the first. | F29, F84; ours: "said the first" (the book: they said) |
+| 13 | "But beware of your stepmother. | F30 |
+| 13 | Let no one in." | F30; ours: said that same morning (the book: later, when she is alone all day) |
+| 13 | Each morning they went off to the mountains, and each evening their supper was waiting. | F85 |
 | 14 | The queen asked her looking-glass again, and it said: | F31 |
-| 15 | "Lady Queen, you are fair; but past mountain and hill, Where the seven dwarfs live, Snow White is fairer still." | F31; ours: "and hill", for the rhyme |
+| 15 | "Lady Queen, you are fairest here, it is true, But over mountain and dell, Where the seven dwarfs dwell, Snow White is a thousand times fairer than you." | F31; ours: "it is true" and "dell", for the rhyme |
 | 16 | So the queen painted her face, and went over the seven mountains as an old pedlar. | F32 |
 | 16 | "Fine laces for your bodice!" she called. | F33, F35 (a "Schnürriemen" is the lace of a bodice) |
 | 16 | "She looks honest," thought Snow White, and opened the door. | F34 |
 | 16 | The old woman laced her so tight that she could not breathe, and she fell down as if dead. | F35 |
-| 17 | In the evening the dwarfs cut the laces, and she breathed again. | F36 |
-| 18 | But the looking-glass told the queen, and over the seven mountains came another old woman, with a poisoned comb. | F82, F37 |
-| 18 | "I may not let anyone in," said Snow White. | F38 |
+| 17 | In the evening the first dwarf cut the laces, and she breathed again. | F36; ours: the first alone |
+| 17 | "That pedlar was the queen," he said. | F86; ours: he alone |
+| 17 | "Let no one in!" | F86 |
+| 18 | But the looking-glass told the queen, and over the seven mountains she came as another old woman, with a poisoned comb. | F82, F37 |
+| 18 | "I must not let anyone in," said Snow White. | F38 |
 | 18 | "But you may look!" said the old woman. | F38 |
-| 18 | The comb was so pretty that the child opened the door, and it was hardly in her hair when she fell. | F39, F40 |
-| 19 | In the evening the dwarfs drew out the comb, and she awoke. | F41 |
+| 18 | The comb was so pretty that the child opened the door. | F39 |
+| 18 | Hardly was it in her hair when she fell. | F40 |
+| 19 | In the evening the second dwarf drew out the comb, and she awoke. | F41; ours: the second alone |
 | 20 | "Snow White shall die," cried the queen, "even if it costs me my own life!" | F42 |
 | 20 | And she made a poisoned apple, white with a red cheek. | F43 |
 | 21 | Over the seven mountains came a farmer's wife, and held the apple up to the window. | F44, F45; ours: that she holds it up (the book: she offers it as a present) |
-| 21 | "I may not take anything," said Snow White. | F45 |
+| 21 | "I must not take anything," said Snow White. | F45 |
 | 21 | "Are you afraid of poison?" said the woman. | F46 |
 | 21 | "Look, I will cut it in two: the red half for you, the white for me." | F46 |
-| 21 | She bit into her half, and Snow White could not resist the other. | F48 |
-| 21 | But only the red was poisoned. | F47 |
+| 21 | She bit into the white, and Snow White could resist no longer, and took the red. | F48 |
+| 21 | Only the red was poisoned. | F47 |
 | 21 | One bite, and she fell down dead. | F48 |
 | 22 | "White as snow, red as blood, black as ebony!" laughed the queen. | F49 |
-| 22 | And her envious heart had rest, as far as an envious heart can. | F50 |
-| 23 | In the evening the dwarfs loosened her laces and combed her hair, but nothing helped. | F51 |
+| 22 | "You, Lady Queen," said the glass at home, and her envious heart had rest, as far as an envious heart can. | F50, F87 |
+| 23 | In the evening all seven loosened her laces and combed her hair, but nothing helped. | F51 |
 | 23 | They wept for three days. | F52 |
 | 24 | But her cheeks were still red, as if she were only asleep, and they could not lay her in the black earth. | F53, F56 |
 | 24 | They laid her on the mountain in a coffin of clear glass, and one of them always kept watch. | F54, F55 |
 | 25 | Winter after winter, the snow fell on the glass and melted. | F56; ours: the winters and the snow, to show the years |
 | 25 | And in that long, long time the child became a young woman. | F56, F65; ours: that she grows up in the glass (the book: she lies a long, long time, and is a bride soon after) |
-| 26 | Then a king's son saw her, and asked for the coffin. | F57, F58 |
-| 26 | "Not for all the gold in the world," said the dwarfs. | F58 |
-| 26 | But he could not live without seeing her, and they took pity, and gave it to him. | F59 |
-| 27 | His servants, carrying the coffin, stumbled over a bush, and the bite of apple flew out of her throat. | F60 |
+| 26 | Then a king's son came into the forest, and saw her. | F57 |
+| 26 | "Let me have the coffin," he said, "for anything you ask." | F58 |
+| 26 | "Not for all the gold in the world," said the dwarf on watch. | F58, F55; ours: he alone (the book: the dwarfs) |
+| 26 | "Then give it to me, for I cannot live without seeing her." | F59 |
+| 26 | And the dwarfs took pity on him. | F59 |
+| 27 | His servants lifted the coffin on their shoulders. | F60 |
+| 27 | They stumbled over a bush, and the jolt shook the bite of apple out of her throat. | F60 |
 | 27 | Snow White opened her eyes, lifted the lid and sat up. | F61 |
 | 27 | "Where am I?" | F61 |
-| 28 | "With me," said the king's son. | F62 |
+| 28 | "With me," said the king's son, full of joy. | F62, F88 |
 | 28 | "Come home with me, and be my wife." | F62 |
 | 28 | And Snow White was fond of him, and went. | F63 |
-| 29 | The wicked queen was asked to their wedding. | F64 |
-| 29 | "The young queen is a thousand times fairer than you," said her looking-glass, and she had no rest until she went to see. | F65, F66 |
+| 29 | The wicked queen was asked to their wedding, and her looking-glass said: "Lady Queen, you are fairest here, it is true, But the young queen is a thousand times fairer than you." | F64, F65; ours: "it is true", for the rhyme |
+| 29 | She had no rest until she went to see. | F66 |
 | 29 | There stood Snow White, and the queen could not move for fear. | F67 |
-| 30 | And there, behind the bright palace windows, the wicked queen had to dance in red-hot iron shoes until she fell down dead. | F68; ours: the bright windows, so that nothing is seen |
+| 30 | Iron shoes stood glowing on the coals. | F68 |
+| 30 | And behind the bright palace windows, the wicked queen had to put them on, and dance until she fell down dead. | F68; ours: the bright windows, so that nothing is seen |
 | 31 | When winter came again, the snow fell like feathers, and the young queen sat at a window, as white as snow, as red as blood, with hair as black as ebony. | F1, F2, F5 (the opening's words), F65; ours: the closing picture, a winter day after the wedding |
 | 31 | Just as her mother had wished, once upon a time, in the middle of winter. | F4, F5; ours: the closing words |
 
 ## Ours
 
-Of the 74 rows of the Lines table, 62 are wholly the book's and 12 hold something of ours. None is ours entirely: each
+Of the 84 rows of the Lines table, 65 are wholly the book's and 19 hold something of ours. None is ours entirely: each
 rests on a passage of the book too. The largest first:
 
 1. **She grows up in the glass coffin** (¶25): "in that long, long time the child became a young woman". The book has a
@@ -300,11 +315,14 @@ rests on a passage of the book too. The largest first:
 4. **Winter after winter, the snow on the glass** (¶25), to show the years: the book gives no season after the first line.
 5. **The shoes behind the bright palace windows** (¶30): the windows are ours, so that nothing is seen; what happens
    behind them is the book's.
-6. **"But let no one in" on the first morning** (¶13): in the book the dwarfs warn her later, when she is alone every day (F30).
-7. **Small wording**: "with hair as black as ebony" in the wish, which says only black (¶1); "it is true" (¶7) and "and
-   hill" (¶15) for the rhymes; "deep" in the forest (¶9); the farmer's wife "held the apple up to the window", where the
+6. **"Let no one in" on the first morning** (¶13): in the book the dwarfs warn her later, when she is alone every day (F30).
+   And **one dwarf where the book has all seven**: the seventh whispers "What a lovely child!" (¶12), the first offers her the
+   house (¶13), cuts the laces and says who the pedlar was (¶17), the second draws out the comb (¶19), the one on watch answers
+   the king's son (¶26). Only the third time are all seven there, and nothing helps (¶23).
+7. **Small wording**: "with hair as black as ebony" in the wish, which says only black (¶1); "it is true" (¶7, ¶15, ¶29) and "and
+   dell" (¶15) for the rhymes; "deep" in the forest (¶9); the farmer's wife "held the apple up to the window", where the
    book has her offer it (¶21). The question to the glass is Hunt's of 1884, word for word (free to use); the answers are
-   our own English. In ¶15 "you are fair" and "fairer still" stand for "die schönste hier" and "noch tausendmal schöner".
+   our own English.
 8. **The looks**: the seven dwarfs one by one, and everything else marked `silent` in the tables.
 
 ## Left out
@@ -315,7 +333,7 @@ Length decided most of these. Where a cut changes how a person comes out, it say
 - Her order for the child's lungs and liver (Ours 3), and what she did with the boar's: the cook has to boil them in salt,
   "und das boshafte Weib aß sie auf und meinte sie hätte Sneewittchens Lunge und Leber gegessen", the wicked woman ate
   them up and thought she had eaten Snow White's. Left out because the film is for children of five to nine. That she is
-  deceived is told ("she believed him"); that she then sees through it, "merkte daß der Jäger sie betrogen hatte", is not.
+  deceived is told ("she believed the child was dead"); that she then sees through it, "merkte daß der Jäger sie betrogen hatte", is not.
 - The hatred named, and the envy growing in her heart "wie ein Unkraut", like a weed; her taunts ("Nun bist du die schönste
   gewesen"; "Du Ausbund von Schönheit"; "diesmal können dich die Zwerge nicht wieder erwecken"); her witchcraft over the
   comb; the hidden room (for the picture only).
@@ -326,13 +344,12 @@ Length decided most of these. Where a cut changes how a person comes out, it say
   leaves her alone in the forest.
 
 **The dwarfs, a little less careful and less courteous**
-- Their offer is a question with a promise: *if* you will keep our house, you can stay, "und es soll dir an nichts fehlen",
-  you shall want for nothing; and she says yes, "von Herzen gern". The film has only "Stay, and keep house for us".
-- That they name the stepmother in their warning, and warn her twice more, after the laces ("die alte Krämerfrau war niemand
-  als die gottlose Königin") and after the comb. Warned three times in the book, she gives in three
-  times; in the film she is warned once, and so seems less heedless.
+- Their offer is a question: *if* you will keep our house, you can stay; and she says yes, "von Herzen gern". The film keeps
+  the bargain, "Keep house for us, and you shall want for nothing" (F84).
+- Their third warning, after the comb. The first names the stepmother (¶13), the second the pedlar (¶17, F86). Warned three
+  times in the book, she gives in three times; in the film she is warned twice.
 - Five of their seven questions (bread, vegetables, fork, knife, cup); the dents in the beds; the seventh sleeping an hour
-  in each of the others' beds; their days digging for ore and gold; water and wine to wash her; the bier.
+  in each of the others' beds; water and wine to wash her; the bier.
 - Why the coffin is of glass: "daß man es von allen Seiten sehen konnte", so that she could be seen from every side (F54).
 
 **Snow White**
@@ -344,7 +361,7 @@ Length decided most of these. Where a cut changes how a person comes out, it say
   film says that she fell down dead, looked as if asleep, and opened her eyes.
 
 **The king's son, a little less courteous**
-- He asks for a night's lodging, offers whatever they want for the coffin, promises to honour her "wie mein Liebstes", tells
+- He asks for a night's lodging, promises to honour her "wie mein Liebstes", tells
   her all that has happened, and says that he loves her more than anything in the world (F62). The film keeps that he
   cannot live without seeing her, and the proposal.
 
@@ -354,10 +371,9 @@ Length decided most of these. Where a cut changes how a person comes out, it say
 - **The owl, the raven and the dove** who weep for her: for the pictures of ¶25 only (F69).
 - Why the mother wishes: the red looked so beautiful in the white snow. That the glass always tells the truth. "As lovely
   as the clear day".
-- Two of the queen's seven questions to the glass, after the comb and after the apple, with the answers: what brings her
-  the third time is therefore not said, and her heart rests before the glass has told her that it may.
-- The splendour of the wedding; the queen's curse, her fear, and her wish not to go. That the iron shoes stood ready on the
-  coals before she came in ("waren schon", F68), a punishment prepared; the tongs.
+- One of the queen's seven questions to the glass, after the comb, with its answer: what brings her the third time is
+  therefore not said.
+- The splendour of the wedding; the queen's curse, her fear, and her wish not to go; the tongs that bring the shoes.
 
 ## Not what people remember
 
@@ -391,12 +407,11 @@ Length decided most of these. Where a cut changes how a person comes out, it say
    book's order would be: "Kill her, and bring me her lungs and liver as proof." If you want the eating too, this goes at
    the end of ¶9: "The cook had to boil them in salt, and the wicked queen ate them up, and thought they were Snow White's."
 3. **The last picture** (Ours 2): the book stops at the queen's death. The film ends one winter later, on the mother's wish.
-4. **Length.** 912 words, about 425 s, a film of about 6 minutes, over the 400 s named for it. Two cuts still open: the two
-   dwarfs' questions in ¶12 (16 words), and "Not for all the gold in the world," said the dwarfs, in ¶26 (11 words, then
-   "He could not live without seeing her" without its "But"). Together about 13 s. Neither changes the
-   story; each loses one of the book's own lines.
+4. **Length.** 1,020 words, about 476 s, a film of about 6.9 minutes, one of the three longest of this round. It grew because a
+   child lost the thread in the shorter text: who the pedlar was, why the door is shut, what the king's son asks for. The first
+   cuts would be the two dwarfs' questions in ¶12 and "That pedlar was the queen" in ¶17.
 5. **The seven dwarfs: a cheap test first.** Draw the seven one by one before the other pictures. No sentence needs all
-   seven side by side: ¶12 can be seven small flames with shapes behind them, ¶23 two or three bowed heads.
+   seven side by side: ¶12 can be seven small flames with shapes behind them, ¶23 bowed heads round the bed.
 
 ## Working notes
 

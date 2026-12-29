@@ -59,9 +59,13 @@ give the camera something to show and the audience someone to care about, and ev
 | Sprouts, then trees, then 邓林 as a peach grove (a later commentators' gloss, not in these texts) | An ending you can show |
 | Travellers resting and eating peaches; children playing; elders telling his story; the sun still rising | The bookend: the people of the opening, now in his grove |
 
-**What Kuafu's text rests on, counted (2026-12-29).** Three passages in two books (《山海经》 twice, 《列子》 once) and one
-later gloss (the peach grove). They give the giant, the chase, the two rivers, the marsh, the death and the forest. His
-people, his motive, the landscapes, the nine days and the travellers are ours: more than half of the text. The owner's
+**What Kuafu's text rests on, counted (2026-12-29).** Three passages in two books (《山海经》 twice, 《列子》 once), one later
+gloss (the peach grove), and a modern telling the owner gave (夸父追日, 人民日报海外版, 2015-08-14). Of its 47 sentences 21 rest at
+least partly on the old books (the giant, the chase, the two rivers, the marsh, the death, the forest), 10 more only on the
+article (his people, setting out at sunrise, the strides that shake the ground, reaching for the sun), and 16, a third, are ours
+(the cold nights, the starlight, the nine days, the travellers). An earlier count said "more than half ours" because the article
+was missing from `stories.md`: **record every source the owner hands over, modern ones too**, retell only its events, never its
+wording, and count against all of them. The owner's
 rule since then is stricter: **a short myth is filled from a wider set of old books first**, and ours only joins it. In
 this order:
 

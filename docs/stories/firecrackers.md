@@ -174,11 +174,11 @@ mirror a picture.
 | 6 | 书上没写。 | ours: the storyteller says honestly that the book names nobody |
 | 6 | 咱们就说，是砍竹子的爹爹和他的小女儿吧。 | F19; ours: these two people, said openly to be ours; one who cuts in the hills, as in the cousins' books (F17, F18) |
 | 7 | 快过年了。 | F30; ours: that they set out just before the New Year |
-| 7 | 出门时，奶奶给了他们一小罐盐，大粒的有指头大，像撑开的小伞。 | F20, F21; ours: the grandmother, the jar, and that this is the salt he steals |
+| 7 | 出门时，奶奶给了他们一小罐盐，一粒就有指头那么大。 | F20; ours: the grandmother, the jar, and that this is the salt he steals |
 | 7 | 奶奶说："山里有个山臊，别惹他。 | F7, F9, F11; ours: the grandmother says it |
 | 7 | 谁惹了他，就一阵冷，一阵热。" | F9; ours: the warning in her mouth |
-| 8 | 爹爹砍了一捆青竹。 | F19; ours: the bamboo, so that it lies ready |
-| 8 | 天黑了，他们搭起草棚，在棚前生了一堆火。 | F5, F22; ours: the hut |
+| 8 | 爹爹砍了一捆青竹，要挑去换年货。 | F19; ours: the bamboo, so that it lies ready, and what it is worth to them |
+| 8 | 天黑前，他们搭起草棚，在棚前生了一堆火。 | F5, F22; ours: the hut |
 | 8 | 林子里有个声音："山臊——山臊——"，越来越近。 | F5, F7; ours: that they hear him coming |
 | 9 | 黑影里走出了山臊，提着一串虾和螃蟹。 | F3, F5; ours: the string |
 | 9 | 小女儿躲到爹爹身后。 | ours: her fear |
@@ -190,7 +190,8 @@ mirror a picture.
 | 11 | 再来一粒！又来一粒！ | F6; ours: how he empties the jar |
 | 12 | 爹爹回来一看，盐只剩罐子底了。 | F6; ours: how much is left |
 | 12 | 他忘了奶奶的话，抓起扁担就赶。 | F9; ours: how he offends him |
-| 12 | 山臊不跑，仰着头望着他。 | F4; ours: the look |
+| 12 | 山臊不跑，站在他脚边，仰着头望着他。 | F4; ours: the look |
+| 12 | 这么小的一个人儿！ | F2; ours: what Papa sees |
 | 12 | 扁担落不下去了。 | ours: that Papa cannot bring himself to strike him |
 | 13 | 那天夜里，爹爹病了，一阵冷，一阵热。 | F9; ours: that it comes the same night |
 | 13 | 干柴烧完了，火越来越小。 | ours: why bamboo goes into the fire |
@@ -198,7 +199,7 @@ mirror a picture.
 | 13 | 他的影子爬满了草棚。 | ours: the huge shadow of a tiny man |
 | 14 | 小女儿怕山臊。 | ours: her fear |
 | 14 | 可她更怕火灭了，爹爹会冷。 | ours: her reason, the heart of the film |
-| 14 | 她抱起一根青竹，轻轻地放进火里。 | F8; ours: who it was |
+| 14 | 她抱起一根爹爹的青竹，轻轻地放进火里。 | F8; ours: who it was, and that it was meant for the New Year's things |
 | 15 | 青竹不肯着火，竹节上冒出一颗颗水珠，咝咝地响。 | F23 (a Song poem, but what any green bamboo does); ours: the hiss |
 | 15 | 山臊歪着头，凑过去看。 | F4; ours: his curiosity |
 | 16 | 噼——啪！ | F8, F12 |
@@ -215,36 +216,42 @@ mirror a picture.
 | 19 | 天亮了，爹爹不冷了，也不热了。 | F9; ours: the book does not say how the fever ends |
 | 19 | 火堆边还留着一只红螃蟹。 | ours: the crab he dropped |
 | 19 | 爹爹笑了："他吃了咱们的盐，倒请咱们吃螃蟹。" | F6; ours: Papa's joke |
-| 20 | 他们扛着青竹下了山。 | ours: the way home |
+| 20 | 他们扛着剩下的青竹下了山。 | ours: the way home |
 | 20 | 奶奶揭开盐罐："你惹他了吧？" | ours: her warning comes back |
 | 20 | 爹爹红了脸。 | ours: his answer |
-| 20 | 小女儿把山里的事一讲，家家都去砍青竹：新的一年，谁也不想一阵冷，一阵热。 | F9, F30; ours: how the news spreads, and the reason they give |
-| 21 | 一年的最后一夜，一家人围着火，等鸡叫。 | F26, F29; ours: the fire, and that they wait for the cock |
-| 21 | 外面黑黑的，那声音又来了："山臊——山臊——" | F7, F11, F30; ours: that he is heard near the houses on that night |
-| 22 | 奶奶搂住小女儿："别怕，鸡一叫，咱们就烧青竹。 | F29, F30; ours: the grandmother says it, as a comfort |
+| 20 | 小女儿抢着说："他不怕人，他怕竹子响！" | F4, F8, F12; ours: that she says it, and to whom |
+| 20 | 家家听了，都去砍青竹。 | F30; ours: how the news spreads |
+| 21 | 一年的最后一夜，家家都围着火，等鸡叫。 | F26, F29; ours: the fire, and that they wait for the cock |
+| 21 | 山臊最爱往火边凑。 | F5 |
+| 21 | 外面黑黑的，那声音又来了："山臊——山臊——"，越来越近。 | F7, F11, F30; ours: that he is heard near the houses on that night |
+| 22 | 小女儿抱紧一根青竹："奶奶，现在就烧吧？" | F30; ours: that she knows what to do, and has to wait |
+| 22 | 奶奶搂住她："不急，鸡叫了才是新年。 | F29, F30; ours: the grandmother says it |
 | 22 | 东海扶桑山上，有一只玉鸡。 | F27, F28 |
 | 22 | 玉鸡一叫，金鸡就叫；金鸡一叫，石鸡就叫；石鸡一叫，天下的鸡就都叫了。" | F27 |
 | 23 | 喔喔喔！ | F29 |
-| 23 | 全家都跑到院子里。 | F29, F30 |
+| 23 | 全家都跑到院子里，生起一堆火。 | F29, F30 |
 | 23 | 新年第一件事，就是烧青竹。 | F30 |
-| 23 | 爹爹和小女儿把第一根放进火里，赶紧捂住耳朵。 | F30; ours: that the two of them light the first one, the father beside the child |
+| 23 | 小女儿挑了最粗的一根，和爹爹一起放进火里。 | F30; ours: that the two of them lay the first one, the father beside the child |
+| 23 | 这一回，爹爹赶紧捂住了耳朵。 | ours: his gesture, learned from her (¶18) |
 | 24 | 噼——啪！ | F8, F12 |
 | 24 | 这就是爆竹。 | F30, F35 |
 | 24 | 一声，两声，十声，百声，外头那个声音，听不见了。 | F12, F24, F31; ours: a Song poem's count (Suzhou, 12th c.) put into this New Year's morning, and that his voice is gone |
 | 25 | 大家拜年，先给最小的道喜：又长大一岁啦！ | F32, F33 |
+| 26 | 从那以后，年年过年，家家都烧爆竹。 | F30, F31; ours: 从那以后, that this family's New Year was the first |
 | 26 | 后来，人们用纸卷起火药，做成了鞭炮。 | F35, F36, F42 |
 | 26 | 里面没有竹子了，可它还叫"爆竹"，还记着火堆里的青竹。 | F36, F42; ours: that the name remembers |
 | 27 | 过年的时候，你听：噼——啪！ | ours: the listener's own New Year |
 | 27 | "山臊——山臊——"那个小小的声音越跑越远，跑回很远很远的深山里。 | F7, F11, F12; ours: that he can still be heard today |
 | 27 | 他又蹲在溪水里，翻石头了。 | F3; ours: the stones, lent by the cousins (F16, F17) |
 | 27 | 螃蟹有了，可他还是没有火。 | F3, F5; ours: that he has no fire of his own, as in ¶5 |
-| 28 | 灯亮着，一家人都在。 | ours: the last picture |
+| 27 | 明年，他还会来的。 | F30; ours: that he tries again every year, as the custom comes back every year |
+| 28 | 窗里的灯亮着，一家人都在。 | ours: the last picture |
 | 28 | 最小的那个捂着耳朵，笑了。 | ours: the last picture; the little girl of ¶18 in every family |
 
 ## Ours
 
-**Most of this film is ours.** Of its 82 sentences, 63 hold something of ours: 19 of them are ours entirely, 44 build on
-a quoted text. Only 19 rest wholly on the books. In the mountain story (¶6–20) it is 44 of 50. The old book gives
+**Most of this film is ours.** Of its 89 sentences, 69 hold something of ours: 19 of them are ours entirely, 50 build on
+a quoted text. Only 20 rest wholly on the books. In the mountain story (¶6–20) nearly every sentence holds something of ours. The old book gives
 山臊's habits in 95 characters; **the plot is ours**: who meets him, the order of things, the quarrel, the bad night, the
 girl's choice, the village. The narrator says part of this aloud (书上没写。咱们就说……), about the two people only.
 
@@ -253,16 +260,16 @@ The additions, the largest first, for the owner to approve or strike out. None c
 1. **Papa, his little girl and Grandma.** The book says only 人 ("people", "someone").
 2. **The girl's choice: why bamboo goes into the fire.** The book: "someone once put bamboo in the fire". Ours: the dry
    wood is gone, Papa is ill, and she fears the fire going out more than she fears 山臊.
-3. **The village takes it up, and why** (¶20): the girl tells her story, and nobody wants to go cold and hot in the new
-   year. The books say what New Year bamboo is for (以辟山臊惡鬼). **No book says who began it.** That they set out just
+3. **The village takes it up, and why** (¶20): the girl tells what she found out, 他不怕人，他怕竹子响！, and every family goes to cut
+   green bamboo. The books say what New Year bamboo is for (以辟山臊惡鬼). **No book says who began it.** That they set out just
    before the New Year (快过年了, ¶7) is ours too: it brings his tale, which has no season in the book, to the custom.
 4. **He comes on New Year's Eve and is gone by morning** (¶21, ¶24). The books burn bamboo at dawn to keep him off, so he
    may be near; none says that he calls outside the houses that night. This is the closest the film comes to the 年兽 story
    (below).
 5. **His want, and the end** (¶5, ¶27): he has crabs and no fire, and at the end 他还是没有火. The book only shows him using
    other people's fires (暮依其火). It leaves the viewer a little sorry for him; the book has no pity for him.
-6. **Every word the family says.** Grandma: 山里有个山臊，别惹他…… (the warning itself is the book's, F9), 你惹他了吧？, 别怕，鸡一叫，咱们就烧青竹,
-   and the roosters (the book's words, F27, in her mouth). Papa: 他吃了咱们的盐，倒请咱们吃螃蟹. The books give nobody a line.
+6. **Every word the family says.** Grandma: 山里有个山臊，别惹他…… (the warning itself is the book's, F9), 你惹他了吧？, 不急，鸡叫了才是新年,
+   and the roosters (the book's words, F27, in her mouth). The girl: 他不怕人，他怕竹子响！, 奶奶，现在就烧吧？ Papa: 他吃了咱们的盐，倒请咱们吃螃蟹. The books give nobody a line.
 7. **How he is offended.** The book: 犯之令人寒熱. Ours: Papa takes up his carrying pole over the salt, and then cannot bring
    himself to strike (扁担落不下去了, ¶12). He falls ill all the same: for the chase, not for a blow.
 8. **The fever gone by morning, and the crab left by the fire.** No book says how the fever ends; a viewer will think
@@ -270,7 +277,7 @@ The additions, the largest first, for the owner to approve or strike out. None c
 9. **What is lent by his cousins** (other creatures; see Sources): that he **turns over stones** for his crabs (¶4, ¶27),
    from the 山都 and the being of 東昌; and that the man he meets is one who cuts in the hills, from the beings of 東昌 and
    安國縣. Nothing else of theirs is used. The film tells the stones as his own habit.
-10. **Papa and the little girl lay the first stalk on New Year's morning** (¶23). 《荊楚歲時記》 says only that it is done in the
+10. **The little girl picks the thickest stalk and lays it in the fire with Papa** on New Year's morning (¶23). 《荊楚歲時記》 says only that it is done in the
     courtyard. In the one old poem with children in it, a strong servant does it and they stand back (F41).
 11. **A later poem's count set in this New Year's morning** (¶24): "one bang, two, ten, a hundred" is 范成大's, about the 25th of
     the twelfth month in 12th-century Suzhou; bangs from house to house are Shaoxing's New Year's Eve in 1201. In the 6th
@@ -280,7 +287,8 @@ The additions, the largest first, for the owner to approve or strike out. None c
 13. **The order**: the fire on the first evening; the salt at dusk, the fever and the bamboo on the second. The book lists
     habits, not days.
 14. **The jade rooster told on this night**, as a comfort. The chain of roosters is 《神異經》's, rising at cock-crow is
-    《荊楚歲時記》's; joining them is ours. So is the salt he steals being umbrella salt.
+    《荊楚歲時記》's; joining them is ours. That the salt he steals is big-grained, 一粒就有指头那么大 (¶7), is ours too: the
+    book has only salt, and the grains are those of the wells above the gorges (F20).
 15. **Fright and fun**: the voice coming nearer (¶8), the shadow over the hut (¶13), his tilted head, his joy at the salt;
     the name that "remembers" the bamboo (¶26); the child who covers her ears and laughs (¶18, ¶23, ¶28).
 16. **In the pictures only**: his skirt of fern, every face, build and colour.
@@ -332,13 +340,14 @@ The additions, the largest first, for the owner to approve or strike out. None c
 
 ## For the owner
 
-1. **The share that is ours** (63 of 82 sentences; the whole plot). The narrator says 书上没写，咱们就说 about the two people. Should the
+1. **The share that is ours** (69 of 89 sentences; the whole plot). The narrator says 书上没写，咱们就说 about the two people. Should the
    video description also say that the tale of how the custom began is ours? Recommended, since the title promises an origin.
 2. **He comes on New Year's Eve** (¶21, ¶24; Ours 4): keep it for the fright, or strike it to stay further from 年兽?
 3. **The turned stones** (¶4, ¶27) are his cousins' habit, told as his. Keep, or let him only catch crabs, as his own entry says?
 4. **A small child helps her father lay bamboo in a fire so that it bursts** (¶23), in a film for children. Keep, or give the
    stalk to Papa alone, as the old poem gives it to a grown man (F41)?
 5. **One leg or two**: two is proposed (Sources, Legs). To be settled before his sheet is drawn.
+6. **Length**: storylen gives about 433 s, a film of about 6.3 minutes, against the usual 360–380 s.
 
 ## Working notes
 
