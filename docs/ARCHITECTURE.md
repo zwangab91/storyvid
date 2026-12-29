@@ -494,6 +494,14 @@ the requests and an upstream change ports line by line.
   `"narration"` an English film's cards show its English title large and the Chinese one below; a Chinese film's
   cards are as Paperwing's. Only the two cards' text changes, so it is a free re-render. The site's Screening Room
   preview draws Paperwing's own order.
+- `"edit_clips"` (a `"film"` manifest's; off by default; `clipedits.py`): have Omni edit a beat's clip instead of making
+  it again. `"edit_clips": {"16": "Remove the white blob on the monkey's chest."}` sends the beat's MP4 as it is and
+  that text, with "Keep everything else the same." added, to `gemini-omni-1.2-flash`'s `edit` task; no keyframe,
+  character sheet or motion prompt goes with it. The edited clip becomes the beat's, and the scene's `videoEdits` keeps
+  each edit's text, the clip it was made from and both lengths; the same manifest run again does not pay twice, and a
+  failed edit leaves the clip as it was. Google bills the whole edited clip at the price of a new one, plus the clip
+  sent in. Paperwing has no edit: it only makes a clip anew. A beat the run retakes, or gives a new line or picture,
+  cannot be edited in the same run.
 - `"voice_takes"` and `"use_voice_take"` (a `"film"` manifest's; off by default; `voicetakes.py`): record one beat's
   line again, several times, and put the chosen take into the film. Paperwing's fix for one misread line is the
   beat's Generate Voice (a pickup: `generate_scene_narration`, one TTS request); a change to the Pronunciation Guide

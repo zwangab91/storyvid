@@ -49,6 +49,8 @@ Cloud Run uses (paperwing/job.py).
                                                       # that fits put in (only that line is recorded again)
       "use_voice_take": {"32": 3},                    # optional: put take 3 of beat 32 into the film, inside its
                                                       # One-Take chapter (voicetakes.py; free)
+      "edit_clips": {"16": "Remove the white blob."}, # optional, a "film" run: have Omni edit beat 16's clip as it is
+                                                      # instead of making it again (clipedits.py; billed like a clip)
       "dub": ["en"],                                  # optional: after the main stages, record each listed audio
                                                       # locale's One-Take narration over the same picture and export
                                                       # it as master_<locale>.webm/.mp4; an entry may also be
@@ -295,6 +297,7 @@ from .choices import CLIP_WORDS, MAX_TAKES, Choices, ManifestError, clip_model_f
     clips_from, clips_text, image_model_from, takes_from  # noqa: F401 (the manifest's model settings: choices.py)
 from . import review as R
 from .cinema import CAPTION_MODES, SEAM_PAUSE_RANGE, resolve_seam_pause
+from . import clipedits as E
 from . import voicetakes as V
 
 
@@ -894,6 +897,12 @@ def load(path: str) -> dict:
         m["_voice_takes"], m["_use_voice_take"] = V.parse(m)
     except V.VoiceTakeError as e:
         raise ManifestError(str(e)) from None
+    try:
+        m["_edit_clips"] = E.parse(m)
+    except E.ClipEditError as e:
+        raise ManifestError(str(e)) from None
+    if m["_edit_clips"] and not m.get("film"):
+        raise ManifestError('"edit_clips" is for a "film" manifest: the film must have the clips it edits')
     if (m["_voice_takes"] or m["_use_voice_take"]) and not m.get("film"):
         raise ManifestError('"voice_takes" and "use_voice_take" are for a "film" manifest: the film must have its lines')
     if m.get("mode", "smart-complete") not in MODES:
@@ -1223,6 +1232,18 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             sc["recordedNarrationText"] = sc["narrationText"]
             sc["recordedPronunciationGuide"] = normalize_pronunciation_guide(project.get("pronunciationGuide"),
                                                                              sc.get("pronunciationNotes"))
+    edits = m.get("_edit_clips") or {}
+    if edits:
+        if stages and "videos" not in stages:
+            raise ManifestError(f'"edit_clips" needs the stage videos (this run\'s stages: {" ".join(stages)})')
+        again = sorted(set(edits) & (set(retake or []) | set(m.get("_lines") or {}) | set(m.get("_visual") or {})))
+        if again:
+            raise ManifestError(f'"edit_clips": this run makes the clip of beat {", ".join(map(str, again))} again '
+                                "(a retake, a new line or a new picture): edit the new clip in a later run")
+        try:
+            E.check(project, edits)
+        except E.ClipEditError as e:
+            raise ManifestError(str(e)) from None
     look = m.get("_house_look")  # None: the film keeps the house look it has (none: Paperwing's style block)
     had_look = H.described(project.get("styleProfile"))
     if look is not None:  # in memory here: the plan line says what the pictures are drawn with
@@ -1237,6 +1258,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     choices.add_takes(est, project)
     if vtakes:
         est["usd"] = round(est["usd"] + V.usd(vtakes, VOICE_TAKE_USD), 2)
+    edits_usd = E.usd(project, edits) if edits else 0.0
+    est["usd"] = round(est["usd"] + edits_usd, 2)
     dub_takes = {d["locale"]: d["takes"] for d in m["_dub"] if d.get("takes")}
     for t in dub_takes.values():
         est["usd"] = round(est["usd"] + V.usd(t, VOICE_TAKE_USD), 2)
@@ -1262,6 +1285,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; stages: {' '.join(stages)} only" if stages else "")
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
         + (f"; making the film's {' and '.join(remake)} again" if remake else "")
+        + (f"; editing the clip of beat {', '.join(map(str, sorted(edits)))} (~${edits_usd:.2f})" if edits else "")
         + (f"; {', '.join(f'{n} voice takes of beat {b}' for b, n in sorted(vtakes.items()))} "
            f"(~${V.usd(vtakes, VOICE_TAKE_USD):.2f})" if vtakes else "")
         + (f"; putting in {', '.join(f'take {k} of beat {b}' for b, k in sorted(vpicks.items()))}" if vpicks else "")
@@ -1378,6 +1402,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     stopped = None
     wide = {"parallel": width} if width > 1 else {}  # unset: studio.run exactly as it always ran
     try:
+        if edits:  # before Auto Produce, which then makes only what the film still lacks
+            E.apply(studio, edits, log)
         if stages:
             run_studio(studio, stages=stages, mode=mode, **wide)
         else:

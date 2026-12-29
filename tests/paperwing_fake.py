@@ -132,7 +132,8 @@ class FakeGemini:
             return Resp({"error": {"code": self.fail_status, "status": "INTERNAL", "message": f"fake failure ({model})"}},
                         status=self.fail_status)
         if url.endswith("/interactions"):
-            dur = int(body["response_format"]["duration"].rstrip("s"))
+            # an edit of a clip gives no length: it comes back as long as the clip sent (here, always 8 s)
+            dur = int((body["response_format"].get("duration") or "8s").rstrip("s"))
             data = base64.b64encode(mp4(dur)).decode()
             return Resp({"id": f"int-{n_calls}", "status": "completed",
                          "outputs": [{"type": "video", "mime_type": "video/mp4", "data": data}],
