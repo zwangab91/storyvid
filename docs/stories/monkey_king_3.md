@@ -6,7 +6,7 @@ Part 3 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 
 - 《西游记》, by tradition 吴承恩's (first printed in 1592 by 世德堂), 第二回 悟徹菩提真妙理 斷魔歸本合元神 (from his landing at home to the end)
-  and 第三回 四海千山皆拱伏 九幽十類盡除名 (up to the feast after the giant; his complaint to Heaven, for ¶21; one line of 第一回 for
+  and 第三回 四海千山皆拱伏 九幽十類盡除名 (up to the feast after the giant; his complaint to Heaven, for ¶22; one line of 第一回 for
   his birth and one of 第五回 for the length of the staff). Chinese Wikisource, 西遊記/第001回, 第002回, 第003回 and 第005回, read
   whole on 2026-12-29. The film follows this
   text alone.
@@ -51,9 +51,10 @@ In the story's order; the numbers from F64 on were added later.
 | F23 | He tells them his family name | 悟空又笑道：「小的們，又喜我這一門皆有姓氏。」 … 我今姓孫 | 西遊記 第二回 |
 | F24 | A nest of Suns | 鼓掌忻然道：「大王是老孫，我們都是二孫、三孫、細孫、小孫……一家孫、一國孫、一窩孫矣！」 | 西遊記 第二回 |
 | F25 | Drill with bamboo and wood | 逐日操演武藝，教小猴砍竹為標，削木為刀 | 西遊記 第三回 |
-| F26 | A great wind over Aolai | 那廂乃傲來國界 … 便是一陣狂風，飛沙走石 | 西遊記 第三回 |
-| F68 | He thinks of buying, and thinks better of it | 我待下去買他幾件，還不如使個神通覓他幾件倒好 | 西遊記 第三回 |
-| F27 | He empties its armoury | 直尋到兵器館、武庫中 … 盡數搬個罄淨 | 西遊記 第三回 |
+| F26 | He flies to Aolai, draws in a breath and blows: a storm that drives everyone indoors | 那廂乃傲來國界 … 即縱觔斗雲 … 吸一口氣，呼的吹將去，便是一陣狂風，飛沙走石 … 慌得關門閉戶 | 西遊記 第三回 |
+| F68 | He thinks of buying, and thinks better of it (not in the film: Left out) | 我待下去買他幾件，還不如使個神通覓他幾件倒好 | 西遊記 第三回 |
+| F82 | Why he wants real weapons: their game may be taken for a rebellion, and wooden swords could not meet an army | 恐作耍成真 … 興師來相殺，汝等都是竹竿木刀，如何對敵 | 西遊記 第三回 |
+| F27 | He empties its armoury: monkeys made of his hairs carry all of it off | 直尋到兵器館、武庫中 … 變做千百個小猴，都亂搬亂搶 … 盡數搬個罄淨 | 西遊記 第三回 |
 | F28 | Everyone takes a weapon | 眾猴稱謝畢，都去搶刀奪劍，撾斧爭槍 | 西遊記 第三回 |
 | F29 | His own sword (the demon's) is clumsy | 奪了一口大刀 … 奈我這口刀著實榔槺，不遂我意 | 西遊記 第三回 |
 | F30 | Two of the four old monkeys are gibbons | 轉上四個老猴，兩個是赤尻馬猴，兩個是通背猿猴 | 西遊記 第三回 |
@@ -108,7 +109,7 @@ In the story's order; the numbers from F64 on were added later.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 孙悟空 | looks under thirty: 年不過三旬 (F12) | under four feet: 身不滿四尺 (F12); 孤拐面，凹臉尖嘴 (ch. 2). silent: golden fur, as in Part 1's film | ¶1–¶14: bare head, 穿一領紅色衣，勒一條黃絛，足下踏一對烏靴 (ch. 2). From the end of ¶15: the phoenix-winged crown, golden chain-mail and cloud-walking shoes (F53). silent: that the red robe is still under the mail; ¶20, the same clothes, small again, sitting on the sill of the cave | the troop's king, 老孙 |
+| 孙悟空 | looks under thirty: 年不過三旬 (F12) | under four feet: 身不滿四尺 (F12); 孤拐面，凹臉尖嘴 (ch. 2). silent: golden fur, as in Part 1's film | ¶1–¶15: bare head, 穿一領紅色衣，勒一條黃絛，足下踏一對烏靴 (ch. 2). From the end of ¶16: the phoenix-winged crown, golden chain-mail and cloud-walking shoes (F53). silent: that the red robe is still under the mail; ¶21, the same clothes, small again, sitting on the sill of the cave | the troop's king, 老孙 |
 | 混世魔王 | silent: a man's middle age | 腰廣十圍，身高三丈 (F10): about **eight** times Wukong's height (30 尺 against under 4); 磊落兇模樣 (ch. 2). silent: dark face, tangled black beard | 烏金盔，映日光明: a dark-gold helmet that shines in the sun; black silk robe, black iron mail (F11), flowered boots (花褶靴, ch. 2); a plank-wide steel sword (F14) | the thief from the north |
 | The hair-monkeys | silent: like half-grown monkeys | silent: golden, a hand high to knee high, all copies of Wukong | silent: none | his own hairs |
 | The stolen little ones | young: 子姪 (F5) | tearful (F19). silent: browns only | silent: none | the troop's children |
@@ -133,15 +134,15 @@ like a lamp once he owns it.
 |---|---|---|
 | The demon's cave | 陡崖之前，乃是那水臟洞 (ch. 2), on a high steep mountain (F8) | a dark cave mouth at the foot of a sheer cliff, the stone bowls inside; ¶3–¶6 by day |
 | The iron bridge | F31 | Part 1's: a flat bridge of dark iron plates behind the waterfall, water beneath |
-| The armoury of 傲来国 | F27; a walled city, 六街三市 (ch. 3); its people shut themselves in, 慌得關門閉戶; 千百個小猴 made of his hairs carry the arms (ch. 3) | a storeroom with racks standing empty, the sky full of small golden monkeys with spears and swords; nobody hurt |
+| The armoury of 傲来国 | F27; a walled city, 六街三市 (ch. 3); its people shut themselves in, 慌得關門閉戶; 千百個小猴 made of his hairs carry the arms (F27) | a storeroom with racks standing empty, the sky full of small golden monkeys with spears and swords; nobody hurt |
 | The Dragon Palace | 水晶宮 (ch. 3) | a Ming palace of pale glass-green pillars on white sand, weeds and coral outside; no bubbles of air in lines |
 | The fork and the halberd | 九股叉 (F36), 畫桿方天戟 (F38): nine prongs; a painted shaft. The fork comes with an officer and his strongmen, the halberd with **two** commanders (F76, F77) | the halberd longer and heavier than the fork; Wukong turns each with one hand |
 | The pillar | F42, F43: iron, as thick as a grain measure (斗來粗), over two 丈 long: **more than five** of him (over 20 尺 against under 4) | rough black iron standing in the sand; gold light round it only until he touches it |
-| 如意金箍棒 | black iron, a gold band at each end (F46), one line of writing beside the band (F47). Outside the palace two 丈 long, a bowl's mouth thick: still about **five** of him (F79); in battle in Part 5 one 丈 two, about **three** of him (F80) | **ours, for the pictures: a little taller than he is** whenever he holds it at his own size (For the owner); its writing told, never drawn readable |
+| 如意金箍棒 | black iron, a gold band at each end (F46), one line of writing beside the band (F47; the text gives the name and the weight and no longer says that they are carved on it). Outside the palace two 丈 long, a bowl's mouth thick: still about **five** of him (F79); in battle in Part 5 one 丈 two, about **three** of him (F80) | **ours, for the pictures: a little taller than he is** whenever he holds it at his own size (For the owner); if the writing is drawn, too small to read |
 | The bell and the drum | 一面鐵鼓、一口金鐘 (F78) | a drum of dark iron on a stand, a golden bell in a frame, by the hall door |
 | The shoes, the mail, the crown | 藕絲步雲履, 鎖子黃金甲, 鳳翅紫金冠 (F53): shoes of lotus-root silk, golden chain-mail, a crown of purple gold with phoenix wings | the shoes pale grey-blue; the mail to the hip; the crown small, two wings at its sides |
-| The needle | F59 | show it once large, on his open palm; then he puts it in his ear. ¶18: out again and big before he leaves the cave; ¶20: back in his ear (F62) |
-| The giant | 頭如泰山，腰如峻嶺，眼如閃電 (F61); the staff in his hand reaches heaven (F72) | seen from the valley at night: the staff in one hand, the other hand on the moon |
+| The needle | F59 | the film shows it once, in ¶21: large on his open palm, then into his ear (F62). In the book the troop sees it before the giant too (F59, F71) |
+| The giant | 頭如泰山，腰如峻嶺，眼如閃電 (F61); the staff in his hand reaches heaven (F72) | ¶20, seen from the valley at night: the staff in one hand, the other hand on the moon |
 | The moon | 天邊月 (F13) | full |
 | The complaint | F63 | the four over a blank scroll and a brush, under a lamp of glowing pearl; they are still talking it over; no readable writing |
 
@@ -170,8 +171,8 @@ like a lamp once he owns it.
 | 7 | 悟空笑着说："小的们，我有姓了，姓孙！" | F23 |
 | 7 | 猴子们拍手大叫："大王是老孙，我们就是二孙、三孙、小孙……一家孙，一窝孙！" | F24 |
 | 8 | 老孙教小孙们练武，竹竿当枪，木片当刀。 | F25; ours: 老孙 and 小孙们, carrying on the joke |
-| 8 | 这怎么行？ | F26; ours: the storyteller's question |
-| 8 | 悟空飞到傲来国，吸一口气，呼地一吹，把人家的兵器库搬了个精光！ | F26, F27, F68 |
+| 8 | 这怎么行？ | F82; ours: the storyteller's question (the reason behind it is under Left out) |
+| 8 | 悟空飞到傲来国，吸一口气，呼地一吹，把人家的兵器库搬了个精光！ | F26, F27; ours: the wind and the carrying told as one breath |
 | 8 | 个个都有了真刀真枪，只有悟空不满意：魔王那把刀又大又笨，不顺手。 | F28, F29 |
 | 9 | 通背猿猴说："这铁板桥下的水，通到东海龙宫。 | F30, F31; ours: one speaks for the four old monkeys |
 | 9 | 何不问问老龙王？" | F31 |
@@ -211,7 +212,7 @@ like a lamp once he owns it.
 | 19 | 天黑了，悟空握着金箍棒，走出洞外，把腰一弯："大！大！大！" | F71, F60; ours: that it is evening; 大 for the book's one word 長 |
 | 20 | 他一下子有万丈高，脑袋像大山，眼睛像闪电，手里的棒子顶到了天上。 | F61, F72 |
 | 20 | 他伸出另一只手，真的够着了天边的月亮。 | ours: that he really reaches the moon; in the book it is only his boast to the demon (F13) |
-| 21 | "小！小！小！" | F59 |
+| 21 | "小！小！小！" | F59; ours: that he calls it here, after the giant, and for himself too (in the book to the staff alone, before it) |
 | 21 | 一转眼，悟空又不到四尺高了，金箍棒变成一根绣花针，藏进了耳朵。 | F62, F12, F59 |
 | 21 | 夜深了，他坐在洞口看月亮。 | ours: the night, and that he sits looking at the moon |
 | 21 | 耳朵里那根针，也到家了。 | F62; ours: that the staff, too, has come home (from F58) |
@@ -220,28 +221,34 @@ like a lamp once he owns it.
 
 ## Ours
 
-Events and pictures:
+Of the 68 sentences, 50 are wholly from the book and 18 have something of ours in them. Events and pictures, the largest
+first:
 
-- **The giant reaches the moon** (¶19). The largest invention. The book has the boast to the demon (F13) and, a chapter later,
+- **The giant reaches the moon** (¶20). The largest invention. The book has the boast to the demon (F13) and, a chapter later,
   the giant (F61) with the staff in his hand (F72). It never joins them. The staff stays in his one hand; the moon is for the other.
-- **Evening and night** (¶18–¶21). The book gives no hour for the giant. Its one hour in these scenes is 早間: he called on the
-  Dragon King in the morning.
-- **He sits at the mouth of the cave and looks at the moon** (¶20), where the book has a feast (Left out). He is not asleep: Part 5
+- **He sits at the mouth of the cave and looks at the moon** (¶21), where the book has a feast (Left out). He is not asleep: Part 5
   ends on his sleep.
-- **The staff, too, has come home** (¶20). It rests on 物各有主, 可可的今歲放光 (F58).
-- **The lamp under the sea** (¶21). The book has the four kings talking over their complaint as he leaves; the lamp and the hour
+- **Evening and night** (¶19–¶22). The book gives no hour for the giant. Its one hour in these scenes is 早間: he called on the
+  Dragon King in the morning.
+- **The staff, too, has come home** (¶21). It rests on 物各有主, 可可的今歲放光 (F58).
+- **The lamp under the sea** (¶22). The book has the four kings talking over their complaint as he leaves; the lamp and the hour
   are ours.
 - **The bowls and basins fly home** with the little ones (¶6).
+- **One breath empties the armoury** (¶8). In the book the breath makes a storm that drives the people indoors, and monkeys made of
+  his hairs carry the arms away. The film runs the two together. That he empties it is the book's.
 
 Words:
 
-- The recap (¶1).
+- **大！大！大！ and 小！小！小！** (¶19, ¶21). The words are the book's, but there he says them to the staff in the cave, 小 first and 大
+  after; for his own growing he says one word, 長, and for shrinking nothing. The film gives him 大 before the giant and 小 after it,
+  for himself and the staff together.
+- The recap (¶1); 低头一看 (¶3).
 - 世上就没有混世魔王了 (¶5): the storyteller's play on the name, in place of 砍為兩段.
-- 老孙 and 小孙们 in the drill (¶8), carrying the family joke on.
+- 老孙 and 小孙们 in the drill, carrying the family joke on; 这怎么行？ (¶8).
 - The gibbon speaks for the four old monkeys (¶9); the wife speaks without her daughter, and says 在等他, "waiting for him", where
   the book has "due to appear, and to meet this sage" (¶12).
 - 开口就要兵器 (¶11): blunter than the book's polite request.
-- 好宝贝，果然如意！ said aloud (¶14); the hugging and pushing (¶17); 几千年 for 幾千百年 (¶17); 我长高 for 長 (¶18).
+- 好宝贝，果然如意！ said aloud (¶14); the hugging and pushing (¶18).
 
 ## Left out
 
@@ -249,16 +256,19 @@ Nothing that remains changes its cause or its order, except where a line says so
 
 - **With the demon**: that Wukong first sends in a challenge; the killing of all the demon's small fry and the burning of his
   cave (F17 and F67 stay).
-- **At home**: the welcome feast; his account of his travels and of endless life.
-- **Before the raid**: why he wants real weapons (he fears that a king of men or beasts may take their game for a rebellion,
-  恐作耍成真); that the four old monkeys send him to buy or have them made. In the raid: the city frightened indoors, the hair-monkeys
-  who carry the arms.
+- **At home**: the feast for the rescue (安排酒果，接風賀喜, and again at the chapter's end, 大盆小碗的椰子酒); his account of his travels
+  and of endless life.
+- **Before the raid**: why he wants real weapons (he fears that a king of men or beasts may take their game for a rebellion, F82);
+  that the four old monkeys send him to buy or have them made (或買或造), and that he thinks of buying first (F68). In the raid: the
+  city frightened indoors, the hair-monkeys who carry the arms. **These cuts make him look a little more careless than the book
+  does**: there he has a reason and has weighed paying, though he robs the city all the same.
 - The 47,000 monkeys counted; the kings of the 72 caves who come to serve him.
 - **In the palace**: the first weapon (大桿刀; 老孫不會使刀), so the film has two weapons before the staff, not three; his
   offer to pay (一一奉價); that nobody in the sea can lift the iron, so that he must go to it himself (扛不動，擡不動); the daughter's
   share of the talk; the haggling over the clothes (一客不犯二主, 走三家不如坐一家); the brothers' quarrel (敖欽 wants to call out
   troops, 敖廣 warns him of the staff).
-- **On the bridge**: the troop on its knees (大王好華彩耶); the dragonflies and the iron tree; his telling of how the staff shrank.
+- **On the bridge**: the troop on its knees (大王好華彩耶); the dragonflies and the iron tree; his telling of how the staff shrank;
+  the needle shown to the troop, and made big again for them (F59, F71). That the name and the weight are carved on the staff (F47).
 - **With the giant**: the staff's lower end, down to the eighteen hells; the beasts and the 72 kings who kneel in terror.
 - **The feast after the giant** (F73): the 72 kings do homage, with flags, drums, gongs and long drinking. The film goes from the giant
   to one small figure under the moon, so the book's loud close becomes a quiet one (For the owner).
@@ -283,14 +293,15 @@ Nothing that remains changes its cause or its order, except where a line says so
 
 ## For the owner
 
-1. **The raid.** Wukong empties the armoury of a neighbouring country (盡數搬個罄淨). ¶8 now says so plainly, as a joke, and nobody
-   punishes him for it. In ¶17 he says 宝贝都有主人, "every treasure has its owner".
-2. **The threat.** 那就拿你试试这根棒子！ is the book's (F70). It makes him a bully for a moment, and gives the dragons their reason in ¶21.
+1. **The raid.** Wukong empties the armoury of a neighbouring country (盡數搬個罄淨). ¶8 says so plainly, as a joke, and nobody
+   punishes him for it. In ¶18 he says 宝贝都有主人, "every treasure has its owner".
+2. **The threat.** 那就拿你试试这根棒子！ is the book's (F70). It makes him a bully for a moment, and gives the dragons their reason in ¶22.
 3. **The length of the staff.** The book's is two 丈 outside the palace and one 丈 two in battle: five times and three times his
    height. We draw it a little taller than he is, in every part. Is that all right?
-4. **The feast.** The book ends this scene with drums and gongs; the film with one small figure under the moon. One clause before
-   夜深了 would keep both: 洞里敲锣打鼓，喝酒庆贺。
+4. **The feasts.** The book has one after the demon's defeat (¶7) and one, with drums and gongs, after the giant; the film has
+   neither, and ends with one small figure under the moon. One clause before 夜深了 would keep the second: 洞里敲锣打鼓，喝酒庆贺。
 5. **The moon.** That he really reaches it is ours.
+6. **Length**: 1,283 characters, about 415 s by `storylen.py`.
 
 ## Working notes
 
@@ -305,16 +316,16 @@ letter to Heaven.
 | Planted | Paid |
 |---|---|
 | ¶2 石盆石碗, the stolen little ones | ¶6 连盆带碗，都到家了 |
-| ¶3 你不到四尺高 | ¶20 又变回不到四尺高 |
-| ¶4 我要大也不难; 够得着天边的月亮 | ¶19 both |
+| ¶3 你不到四尺高 | ¶21 又不到四尺高了 |
+| ¶4 我要大也不难; 够得着天边的月亮 | ¶20 both |
 | ¶5 the sword he wins | ¶8 不顺手 |
-| ¶6 都到家了; ¶7 the family name | ¶20 也到家了 |
-| ¶9 the water under the bridge (Part 1's waterfall runs to the sea) | ¶10, ¶16 |
-| ¶12 莫不是在等他 | ¶17 宝贝都有主人; ¶20 |
-| ¶15 the threat, the clothes | ¶21 告状信 |
+| ¶6 都到家了; ¶7 the family name | ¶21 也到家了 |
+| ¶9 the water under the bridge (Part 1's waterfall runs to the sea) | ¶10, ¶17 |
+| ¶12 莫不是在等他 | ¶18 宝贝都有主人; ¶21 |
+| ¶15 the threat, ¶16 the clothes | ¶22 告状信 |
 
 **Hinge test**: 话说 · 有个混世魔王 · 翻着筋斗 · 你看我小 · 劈脸就打 · 抖抖身子 · 我有姓了 · 老孙教小孙们 · 通背猿猴说 · 扑通 · 开口就要 · 龙婆 ·
-海底深处 · 拿出来一看 · 耍起棒来 · 水花一分 · 往地上一竖 · 小小小 · 长到了万丈高 · 一转眼 · 可是海底下.
+海底深处 · 拿出来一看 · 耍起棒来 · 龙王慌了 · 水花一分 · 往地上一竖 · 天黑了 · 一下子 · 小小小 · 可是海底下.
 
-**By ear**: 混世 hùnshì; 傲来国 Àolái guó; 夜叉 yèchā; 大禹 Yǔ; 量海 liáng hǎi (¶12); 金箍棒 jīngūbàng; 长 is zhǎng in 我长高 (¶18) and
-长到了 (¶19), but cháng in 两丈多长, 太长 (¶13); 通背猿猴 as in Part 1 (read 通贝猿猴).
+**By ear**: 混世 hùnshì; 傲来国 Àolái guó; 夜叉 yèchā; 大禹 Yǔ; 量海水 liáng hǎishuǐ (¶12); 金箍棒 jīngūbàng; 长 is cháng in
+两丈多长, 太长 (¶13); 通背猿猴 as in Part 1 (read 通贝猿猴).

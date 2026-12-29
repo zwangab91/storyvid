@@ -10,11 +10,11 @@ All read whole on 2026-12-29.
 1. **The Danish text, the authority**: "Keiserens nye Klæder", Danish Wikisource (da.wikisource.org, page "Keiserens
    nye Klæder"), `da.txt`. The page names no edition; its text is that of Erik Dal's critical edition (source 2),
    which follows the first printing of 7 April 1837 and corrects a few words (in ¶15 the gentlemen of the 1837 print
-   say only "smukt", beautiful; "meget", very, is from the manuscript). The film follows it, except that its last
-   sentence is source 2's; what is ours is marked.
+   say only "smukt", beautiful; "meget", very, is from the manuscript). The film follows it, except for one
+   sentence near the end that is from source 2 (¶25); what is ours is marked.
 2. **Andersen's own later wording**: he reworked the tale for the edition of 1850, and the editions of 1854, 1855 and
    1862 keep it. From the variants in *H.C. Andersens Eventyr*, critical edition by Erik Dal, vol. I, pp. 107–111
-   (tekster.kb.dk/text/adl-texts-hcaeventyr01val-root). The film takes one clause from it, "Og saa holdt han sig endnu
+   (tekster.kb.dk/text/adl-texts-hcaeventyr01val-root). The film takes one sentence from it, "Og saa holdt han sig endnu
    stoltere" (F53, `da_1850_last_sentence.txt`).
 3. **Andersen's manuscript, its two endings only**: transcribed by the H.C. Andersen Centre, University of Southern
    Denmark (andersen.sdu.dk/vaerk/kejserens/), `da_manuscript_endings.txt`. The final ending has the same events as
@@ -96,8 +96,8 @@ much older dress.) Unless its cell names a source, no garment marked `silent` ha
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| The Emperor, dressed (until ¶18) | silent: about fifty | silent: stout, round pink face, small dark eyes, proud chin, his own grey-brown hair in one soft roll over each ear, tied behind with a black ribbon; a small plain gold crown. Vain, never cruel | F3: a coat for every hour, so **another coat at every visit**. Silent, the colours: sky blue at ten and poppy red at eleven in ¶2; apricot in ¶4–11; bright yellow in ¶12–15; the blue one again in ¶17 until it comes off in ¶18, and in no other scene. All of one cut: silk to the knee with gold braid, cream waistcoat and knee breeches, white stockings, black buckled shoes | F1, F8: ruler of the empire; everyone's master |
-| The Emperor in his underclothes (¶18 to the end) | the same man | the same face, hair and gold crown; bare shins and bare feet. Never bare-chested, never naked | F41 says he took off all his clothes; the garments he keeps are ours, for a family film: a loose, thick, plain white linen shirt with long full sleeves, down to the thigh (Pedersen draws him in one, crowned), and plain white linen drawers tied with tapes just below the knee. Not see-through, no colour, no lace, no gold: nobody must take it for a costume. Nothing on his shoulders, nothing trailing behind | the same |
+| The Emperor, dressed (¶1 until he undresses in ¶18) | silent: about fifty | silent: stout, round pink face, small dark eyes, proud chin, his own grey-brown hair in one soft roll over each ear, tied behind with a black ribbon; a small plain gold crown. Vain, never cruel | F3: a coat for every hour, so **another coat at every visit**. Silent, the colours. Only ¶2 names two: blue at ten, red at eleven (here sky blue and poppy red). For the pictures only, never said: apricot in ¶4–11; bright yellow in ¶12–15; the blue one again in ¶17, because the procession is in the forenoon (F36), until he undresses in ¶18. All of one cut: silk to the knee with gold braid, cream waistcoat and knee breeches, white stockings, black buckled shoes | F1, F8: ruler of the empire; everyone's master |
+| The Emperor undressed (from "Off came all his fine clothes", ¶18, to the end) | the same man | the same face, hair and gold crown; bare shins and bare feet. Never bare-chested, never naked | **The text never says what he has on; the picture must.** F41 and ¶18: all his clothes come off. What he keeps is ours, for a family film: his gold crown, a loose, thick, plain white linen shirt with long full sleeves, down to the thigh (Pedersen draws him in one, crowned), and plain white linen drawers tied with tapes just below the knee. Not see-through, no colour, no lace, no gold: nobody must take it for a costume. Nothing on his shoulders, nothing trailing behind | the same |
 | The first swindler | silent: about forty | silent: tall and thin, long nose, long face, ginger hair tied at the neck; the talker | silent: threadbare rust-brown coat with patched elbows, brown breeches, grey stockings | F5, F6: a swindler posing as a weaver; the other's partner |
 | The second swindler | silent: about thirty-five | silent: short and round, bald on top with a fringe of black hair, thick black eyebrows, a wide smile | silent: bottle-green waistcoat over rolled white shirtsleeves, black breeches | the same |
 | The old minister | F16, F17: old. Silent: about seventy-five | F16: honest, sensible; F17: good, decent; F21: spectacles. Silent: small and stooped, thin white hair tied behind, round wire spectacles, kind anxious face | silent: long dove-grey court coat, black breeches, white stockings, buckled shoes | F16: he has good sense, and nobody does his office better |
@@ -105,7 +105,7 @@ much older dress.) Unless its cell names a source, no garment marked `silent` ha
 | The chosen gentlemen | silent: from thirty to seventy | F28: chosen, "en heel Skare", a whole crowd; F37: the grandest. Silent: six drawn close, the same six on both days, with more behind them in ¶12–15; all different: a very fat one, a very thin one, a young one with fair curls, an old bald one with a cane, a freckled one with red hair, a small one with a big nose | silent: court coats, each another colour (mustard, moss green, rose, brown, slate, wine) | F32: the Emperor's followers, who say what he says |
 | The chamberlains (F45: more than one; two is ours) | silent: one about fifty, one about twenty-five | F45: they dare not let on that they see nothing. Silent: solemn; one tall and dark-haired, one short and fair, round-cheeked | silent: dark-green court coats; a gold key on the back of the coat, a chamberlain's badge (Encyclopaedia Britannica, 1911, "Chamberlain"); hands always empty | F45: they carry the train; silent: side by side, behind the Emperor |
 | The canopy bearers (F43: "they"; four is ours) | silent: grown men, all different | silent | silent: plain grey coats, white stockings | F43: they carry the canopy; silent: one at each of four poles |
-| The little child | F48: little. About four | silent: round face, straight straw-blond fringe, frank eyes. The book does not say boy or girl, and the film need not | silent, our choice: a plain blue-checked smock to the shins and wooden clogs, so that nobody can tell whether it is a boy or a girl | F49: the father's child |
+| The little child | F48: little. Silent: about four | silent: round face, straight straw-blond fringe, frank eyes. The book does not say boy or girl, and the film need not | silent, our choice: a plain blue-checked smock to the shins and wooden clogs, so that nobody can tell whether it is a boy or a girl | F49: the father's child |
 | The father | silent: about thirty | silent: broad, brown curly hair, sunburnt | silent: a working man in a brown waistcoat, linen shirt and leather apron; the child sits on his shoulders | F49 |
 | The people of the city | silent: all ages | F15: each eager to see how stupid his neighbour is. Every face different: a baker's wife in a white cap, an old man with a pipe, two girls with plaits, a sailor, a tall milliner, a boy with a hoop | silent: town clothes of the period, warm colours; caps, shawls, aprons, no modern dress | F15, F46, F50 |
 | The soldiers | silent | silent | silent: long dark coats, tall hats, drawn up in a row in the background of ¶2 | F2: the Emperor's, and he does not care about them |
@@ -119,15 +119,15 @@ None of them may look like a figure from a studio film, television version or st
 | The cloth and the new clothes | F10, F19, F28: there is nothing there | **Nothing is ever drawn**: no outline, no shimmer, no sparkle, no see-through fabric, no dotted line. Only bare wood, empty hands and air |
 | The two looms | F10: two; empty | silent: two big upright frames of pale bare wood with rollers and a bench each, as tall as a man. No warp, no thread, no cloth: one sees straight through them to the wall |
 | The weavers' hall | F17: a hall. It is not said where; the Emperor and his men go over to it | silent: a tall whitewashed room with a wooden floor, two high windows on the street, and at the far end the big mirror (F40) |
-| The Emperor's dressing room | F4 | silent: rows of coats of every colour on pegs, a round red carpet, a window with the bell tower outside. At eleven (¶20) the red coat hangs there still |
-| The bell tower | silent, ours | a stone tower with one bronze bell in an open arch. No clock face and no figures: our choice, so that no numbers have to be drawn; not checked against a real tower |
+| The Emperor's dressing room | F4 | silent: rows of coats of every colour on pegs, a round red carpet, a window with the bell tower outside. Seen in ¶2 |
+| The bell tower (¶2 only) | silent, ours | a stone tower with one bronze bell in an open arch. No clock face and no figures: our choice, so that no numbers have to be drawn; not checked against a real tower |
 | The city | F5: great, merry, full of strangers | silent: tall narrow painted houses with gables and many windows, cobbles, a square, a harbour behind |
 | Silk and gold | F11: the finest silk, the most splendid gold | silent: skeins of coloured silk, reels of gold thread; they go into the bag, never onto the loom |
 | The swindlers' bag | F11: their own bag | silent: one brown leather bag; it may be fatter at every visit |
 | The candles | F34: more than sixteen | silent: plain wax candles in brass sticks on the sills, table and floor |
 | Scissors and needles | F35: big scissors; a needle without thread | silent: iron shears as long as a forearm, one pair each; one steel needle each, its eye empty |
-| The medals | F33: "et Ridderkors", a knight's cross to hang in the buttonhole, one each | silent: a small gold cross on a red ribbon; both swindlers wear theirs from ¶15 to ¶18, their last scene |
-| The big mirror | F40: big | silent: as tall as a man, plain gilt frame. It shows what is there: a man in his shirt, drawers and crown |
+| The medals | F33: "et Ridderkors", a knight's cross to hang in the buttonhole, one each; the film says "medal" | silent: a small gold cross on a red ribbon; both swindlers wear theirs from ¶15 to ¶18, their last scene |
+| The big mirror | F40: big | silent: as tall as a man, plain gilt frame. It shows what is there: a man in his shirt, drawers and crown, and no new clothes |
 | The canopy | F43, F46: lovely, carried over him | silent: a crimson silk roof with a gold fringe on four gilt poles. The richest cloth in the picture, over the man with no coat |
 | The train | F45, F46, F52: on the coat; not there at all | nothing. Two men, four empty hands closed on air at knee height, and bare cobbles between them and the Emperor's bare heels |
 
@@ -138,14 +138,15 @@ None of them may look like a figure from a studio film, television version or st
 | 1 | Many years ago there lived an Emperor who was so fond of new clothes that he spent all his money on them. | F1 |
 | 2 | He did not care about his soldiers, or the theatre, except to show off his new clothes. | F2 |
 | 2 | He had a coat for every hour of the day. | F3 |
-| 2 | When the bell struck ten, on went the blue one. | F3; ours: the bell, the hour and the colour, one coat shown for each hour |
+| 2 | When the bell struck ten, on went the blue one. | F3; ours: the bell, the hour and the colour, an example of a coat for every hour |
 | 2 | When it struck eleven, on went the red. | F3; ours: the same |
-| 2 | Of other kings people say, "He is with his council." Of this one they always said, "He is in his dressing room." | F4 |
+| 2 | Of other kings people say, "He is with his council." | F4 |
+| 2 | Of this one they always said, "He is in his dressing room." | F4 |
 | 3 | One day two swindlers came to the city. | F5 |
 | 3 | They said they could weave the loveliest cloth in the world. | F6 |
 | 3 | "But there is one strange thing about it," they said. | F7; ours: their claim in direct speech |
-| 3 | "Anyone who is not fit for his job cannot see it. | F7 |
-| 3 | And anyone who is unforgivably stupid cannot see it either." | F7 |
+| 3 | "Anyone who is not fit for his job cannot see it. | F7; ours: the same |
+| 3 | And anyone who is unforgivably stupid cannot see it either." | F7; ours: the same |
 | 4 | "In clothes like that, I could tell the clever from the stupid!" thought the Emperor. | F8 |
 | 4 | And he gave them a great deal of money. | F9 |
 | 5 | They set up two looms, and pretended to weave. | F10 |
@@ -156,7 +157,11 @@ None of them may look like a figure from a studio film, television version or st
 | 6 | Of course, he had nothing to fear for himself. | F14 |
 | 6 | Still, he thought he would send somebody else first. | F14 |
 | 7 | The whole city knew about the cloth, and everyone longed to see how stupid his neighbour was. | F15 |
-| 8 | "I will send my honest old minister," thought the Emperor. "He has good sense, and nobody does his job better." So the old man went to look, and his eyes opened wide. "Heaven help us!" he thought. "I can't see a thing!" But he did not say so. | F16, F17 |
+| 8 | "I will send my honest old minister," thought the Emperor. | F16 |
+| 8 | "He has good sense, and nobody does his job better." | F16 |
+| 8 | So the old man went to look, and his eyes opened wide. | F17 |
+| 8 | "Heaven help us!" he thought. "I can't see a thing!" | F17 |
+| 8 | But he did not say so. | F17 |
 | 9 | "Do come closer," said the swindlers, pointing to the empty loom. | F18; ours: in direct speech |
 | 9 | "Isn't it a beautiful pattern?" | F18; ours: in direct speech |
 | 9 | The poor old man stared and stared. | F19 |
@@ -164,7 +169,7 @@ None of them may look like a figure from a studio film, television version or st
 | 9 | "Nobody must know!" | F19 |
 | 10 | "Oh, it is charming!" he said, peering through his spectacles. "Quite the loveliest thing!" | F21 |
 | 10 | They told him every colour by name, and he counted them on his fingers all the way back, and told the Emperor the same. | F22; ours: counting on his fingers, on the way back |
-| 11 | Then the Emperor sent another old official. | F24 |
+| 11 | Then the Emperor sent another old official. | F24, F28 |
 | 11 | He looked at the loom from the front. | F24; ours: front and back |
 | 11 | He looked at it from the back. | F24; ours: the same |
 | 11 | Through the middle he saw the swindlers, smiling. | F24; ours: the smiling faces seen through the empty frame |
@@ -178,11 +183,12 @@ None of them may look like a figure from a studio film, television version or st
 | 14 | But he did not say so. | F31 |
 | 14 | "Oh, it is very beautiful," he said, and nodded at the empty loom. | F31 |
 | 15 | "Oh, it is very beautiful!" said all his gentlemen, who saw no more than he did. | F32 |
-| 15 | He must wear it, they said, in the great procession. And the Emperor gave each swindler a medal for his buttonhole. | F32, F33 |
+| 15 | He must wear it, they said, in the great procession. | F32 |
+| 15 | And the Emperor gave each swindler a medal for his buttonhole. | F33 |
 | 16 | All through the night before the procession, more than sixteen candles burned, and people could see how busy the swindlers were. | F34 |
 | 16 | They cut the air with great scissors. | F35 |
 | 16 | They sewed with needles that had no thread. | F35 |
-| 17 | In the morning the Emperor came. | F36 |
+| 17 | In the morning the Emperor came. | F36, F37 |
 | 17 | Each swindler held up one empty hand, as if something hung from it. | F37 |
 | 17 | "Here are the trousers! | F37 |
 | 17 | Here is the coat! | F37 |
@@ -191,7 +197,7 @@ None of them may look like a figure from a studio film, television version or st
 | 17 | You would think you had nothing on, but that is just the beauty of it." | F38 |
 | 18 | Off came all his fine clothes, and in front of the great mirror, piece by piece, the swindlers dressed him in nothing. | F40, F41 |
 | 18 | "What a perfect fit!" said all his gentlemen, and he turned round and round, as if he saw it. | F41, F42, F44 |
-| 19 | Two chamberlains felt along the floor for the long train of his coat, and walked after him, holding up the air. | F45, F46; ours: that they are two; that the train is the coat's, said so that a child knows what a train is |
+| 19 | Two chamberlains felt along the floor for the long train of his coat, and walked after him, holding up the air. | F45, F46; ours: that they are two |
 | 20 | Then the Emperor walked out in the great procession, under his splendid canopy, in his new clothes. | F46 |
 | 20 | "How marvellous the Emperor's new clothes are!" said everyone in the street and at the windows. | F46 |
 | 20 | Nobody could see a thing, and nobody said so. | F47 |

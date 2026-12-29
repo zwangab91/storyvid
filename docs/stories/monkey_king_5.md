@@ -4,10 +4,10 @@ Part 5 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 ## Sources
 
-- 吴承恩《西游记》 (first printed 1592), 第五回 亂蟠桃大聖偷丹 反天宮諸神捉怪, whole. Chinese Wikisource, 西遊記/第005回, read whole on
+- 《西游记》, by tradition 吴承恩's (first printed in 1592), 第五回 亂蟠桃大聖偷丹 反天宮諸神捉怪, whole. Chinese Wikisource, 西遊記/第005回, read whole on
   2026-12-29. Wikisource's text follows no single old edition (此作品現狀非基於某一個特定刻本, its talk page), and it was not compared
-  with a facsimile. The empty title comes from 第四回; his night's sleep, the hour of dawn and the figure on the cloud
-  come from 第六回. The film follows this text alone.
+  with a facsimile. The empty title comes from 第四回; his night's sleep and the figures on the cloud (with the
+  cloud at dawn they replace) come from 第六回. The film follows this text alone.
 - Parts 1 to 4 of the series, for what a viewer already knows.
 
 ## Facts
@@ -39,6 +39,7 @@ Numbers missing from the list were rows taken out when the text changed; they ar
 | F22 | The fairies explain | 大聖息怒。我等不是妖怪，乃王母娘娘差來的七衣仙女，摘取仙桃，大開寶閣，做蟠桃勝會 | 西遊記 第五回 |
 | F23 | Who is invited: by the old rule, everybody | 請的是誰？」仙女道：「上會自有舊規，請的是西天佛老、菩薩、聖僧、羅漢，南方南極觀音 … 各宮各殿大小尊神，俱一齊赴蟠桃嘉會 | 西遊記 第五回 |
 | F24 | "Am I invited?" "We haven't heard so" | 大聖笑道：「可請我麼？」仙女道：「不曾聽得說。」 | 西遊記 第五回 |
+| F91 | He was not invited (his own words, once home) | 近因王母娘娘設蟠桃大會，未曾請我 | 西遊記 第五回 |
 | F25 | Stay, stay, stay: they stand with staring eyes | 對眾仙女道：「住！住！住！」這原來是個定身法，把那七衣仙女，一個個睖睖睜睜，白著眼，都站在桃樹之下 | 西遊記 第五回 |
 | F26 | He goes to find out | 待老孫先去打聽個消息，看可請老孫不請 | 西遊記 第五回 |
 | F30 | The tables are laid, no guest has come | 那裡鋪設得齊齊整整，卻還未有仙來 | 西遊記 第五回 |
@@ -78,7 +79,7 @@ Numbers missing from the list were rows taken out when the text changed; they ar
 | F65 | "Eat, sleep well; at daybreak watch me" | 飽食一頓，安心睡覺，養養精神。天明看我使個大神通 | 西遊記 第五回 |
 | F66 | The besiegers close the mountain in for the night, with bells and calls | 各各提鈴喝號，圍困了花果山 | 西遊記 第五回 |
 | F67 | In the book the one who comes by cloud at dawn is Guanyin's pupil 惠岸, sent to look | 你可快下天宮，到花果山，打探軍情如何 … 駕雲離闕，徑至山前 … 此時東方才亮 | 西遊記 第六回 |
-| F68 | No bird flies over; tigers and wolves run | 殺得那空中無鳥過，山內虎狼奔 | 西遊記 第五回 |
+| F68 | No bird flies over; tigers and wolves run (not in the film: Left out) | 殺得那空中無鳥過，山內虎狼奔 | 西遊記 第五回 |
 | F69 | They have caught not one monkey | 更不曾捉著一個猴精 | 西遊記 第五回 |
 | F70 | The garden: rouge blossom, branches bent with fruit | 果壓枝頭垂錦彈；花盈樹上簇胭脂 | 西遊記 第五回 |
 | F71 | At the back only a few green ones are left | 只見那樹上花果稀疏，止有幾個毛蒂青皮的 | 西遊記 第五回 |
@@ -105,7 +106,7 @@ Numbers missing from the list were rows taken out when the text changed; they ar
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | 齐天大圣 孙悟空 | 342 in the book of the dead (ch. 3), and over a hundred years more by the mountain's count (在天這百十年, ch. 5); looks under thirty | under four feet, golden fur, long tail, 尖嘴咨牙 (ch. 4). He is himself in every scene: the disguise is left out | ¶1–¶2: 赭黃袍 (ch. 4), silent: with the small winged crown, no mail. ¶3: 脫了冠服 (F13), silent: his old red undershirt; at its end two inches long in the same shirt. ¶5–¶7: his own size, still in the red shirt (只有衣冠在亭, ch. 5), the staff in his hand (F84). ¶8–¶11 silent: robe and crown fetched and on again (he straightens his clothes at Laozi's door: 即整衣撞進去, ch. 5), no staff. ¶13–¶16: chapter 5 is silent; golden mail, crown and cloud shoes are the next day's words (整黃金甲，登步雲履，按一按紫金冠, ch. 6); silent: at the table the yellow robe over the mail, thrown off when he stands up. ¶17 silent: asleep in the red shirt, the mail beside him | keeper of the garden; the uninvited one |
-| 土地 the garden's Earth God | silent: a very old, tiny man | silent: white beard to his waist, a knobbed stick | silent: brown robe, square cloth cap | keeps the garden's gate |
+| 土地 the garden's Earth God, and the 看园子的 of ¶3 | silent: a very old, tiny man; the gardeners grown men | silent: white beard to his waist, a knobbed stick. The gardeners are four gangs of strong men: 鋤樹力士、運水力士、修桃力士、打掃力士 (ch. 5) | silent: brown robe, square cloth cap; the men in short jackets, with hoes, buckets and brooms | he keeps the garden's gate. Not the mountain's earth god of Part 7: two designs |
 | The seven fairies | silent: young women | silent: each a different hair-knot. In ¶5 and ¶6 all seven are on their knees (F84) | red, blue-green, white, black, purple, yellow, green (F16), silent: long sleeves, thin sashes; one flower basket each | the Queen Mother's maids |
 | The winemakers | four kinds (F88): 仙官, 力士, 道人, 童子 | silent: an officer or two with a beard, brawny men, thin water-carriers, boys; all nodding (F32) | silent: the officers in robe and cap, the strong men bare-armed at the lees, the Taoists in plain grey with buckets and poles, the boys in short jackets by the fire | the feast's workers |
 | 王母娘娘, 玉帝 | as in Part 4 and the series file | – | – | the hosts. The Queen Mother is named in ¶4 and ¶6; ¶12 shows the Jade Emperor |
@@ -117,8 +118,9 @@ Numbers missing from the list were rows taken out when the text changed; they ar
 | 妖王 the cave kings (¶13, ¶16) | silent: grown | beasts: 虎豹狼蟲、獾獐狐狢之類 (ch. 5), also lions and elephants (獅象); at their head 獨角鬼王, one horn | silent: rough clothes, odd pieces of armour | they drink his wine (F90) and are sent out first (F85) |
 | The troop | all ages | browns, as in Part 1 | none | his family, and his guests |
 | 四健将 | old | the two red-rumped macaques and two long-armed gibbons (ch. 3) | none | elders |
-| The 神将 on the cloud, 二郎神 (not named here) | silent: a young man of twenty-five, as in Part 6 | F87: handsome, long-lobed ears, bright eyes; two eyes | F87: 三山飛鳳帽, a pale gosling-yellow robe, gold-thread boots, jade belt, a slingshot bow at his hip, 三尖兩刃槍. **No armour** | the one who will catch him. In the book six brothers and his soldiers come with him (F81) |
-| The hawk, the hound | – | as in Part 6: a grey hawk; 細犬 (ch. 6), silent: lean, black, long-legged | silent: a red collar | his |
+| The 神将 on the cloud (¶18), 二郎神 (not named here) | silent: a young man of twenty-five, as in Part 6 | F87: handsome, long-lobed ears, bright eyes; two eyes | F87: 三山飛鳳帽, a pale gosling-yellow robe, gold-thread boots, jade belt, a slingshot bow at his hip, 三尖兩刃槍. **No armour** | the one who will catch him. In the book his soldiers come with him too (F81) |
+| The six brothers 梅山六兄弟 (¶18) | silent: grown men | as in Part 6: six different faces | as in Part 6 | behind him on the same cloud; one holds the hawk, one the hound |
+| The hawk, the hound (¶18) | – | as in Part 6: a grey hawk; 細犬 (ch. 6), silent: lean, black, long-legged | silent: a red collar | his; the brothers hold them |
 
 **Never**: plumes, a headband, a tiger skin; seven identical fairies; a two-inch Monkey drawn any bigger beside the leaf; a
 third eye or armour on the god of the last picture; a wolf for the hound.
@@ -127,7 +129,7 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 
 | what | the book's words | proposal where silent |
 |---|---|---|
-| The peach garden | F70; 左右樓臺並館舍 (ch. 5); 3,600 trees (F7); a 花亭 | low, spreading old trees with rouge-red blossom and fruit together, boughs bent; the pavilion with a green tiled roof; morning light |
+| The peach garden | F70; 左右樓臺並館舍 (ch. 5); 3,600 trees (F7); a 花亭 | low, spreading old trees with rouge-red blossom and fruit together (the blossom for the picture only), boughs bent; the pavilion with a green tiled roof; morning light |
 | The back trees | F10: 紫紋緗核. In ¶4 not bare: 花果稀疏，止有幾個毛蒂青皮的 (F71) | bigger, darker, the peaches the size of a melon with purple veins; in ¶4 thin blossom and a few small green, downy peaches |
 | The last peach | F18 | half red, half white, on a south branch; he sleeps on that same branch, under a thick leaf at its tip |
 | The Jade Pool | a treasure pavilion he walks into (F89): phoenix screens, round purple stools (墩), painted gold tables, jade bowls | silent: open at the sides over still pale-green water. The text says 椅子; the book's seats are stools. All empty |
@@ -139,7 +141,7 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | The four wine jars | big ones, two under his arms and two in his hands (F46) | silent: plain white porcelain, red paper seals |
 | The nets | eighteen, above and below (F53) | silent: fine grey-gold cords in the sky from peak to peak, one behind another, with small lamps at the knots; flat paper, not wire |
 | The mountain at night | F66 | silent: ring upon ring of tiny lamps below; the cave mouth dark |
-| The cloud at dawn | F67, F81 | silent: one small cloud against the first light |
+| The cloud of ¶18 | F67, F81 | silent: still night, the small hours; one cloud coming in over the dark sea, big enough for seven men, a hawk and a hound. No light in the east yet: Part 6 opens at daybreak (天一亮) |
 
 ## Lines
 
@@ -173,7 +175,7 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 7 | "住！住！住！" | F25 |
 | 7 | 大圣一念咒，七个仙女就定在桃树底下，眼睛睁得圆圆的。 | F25 |
 | 8 | 大圣自己去看。 | F26 |
-| 8 | 瑶池里，酒席摆得整整齐齐，椅子一排一排，全空着，没有一把是给他留的。 | F30, F89, F24; ours: the rows of chairs (the book has stools), and that none is kept for him (F24 said in the hall) |
+| 8 | 瑶池里，酒席摆得整整齐齐，椅子一排一排，全空着，没有一把是给他留的。 | F30, F89, F24, F91; ours: the rows of chairs (the book has stools), and that he sees none is kept for him (in the book he is told, not shown, that he is not invited) |
 | 8 | 一阵酒香飘来，他的口水流下来了。 | F31 |
 | 8 | 他拔几根毫毛，变成瞌睡虫，飞到造酒的人脸上。 | F32, F88 |
 | 8 | 一个个打起呼噜来。 | F32, F45 |
@@ -193,7 +195,7 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 11 | 猴子们端来一碗椰子酒。 | F42 |
 | 11 | 大圣直咧嘴："不好喝！ | F42 |
 | 11 | 天上的酒，你们还没尝过呢。 | F43 |
-| 11 | 等我再去拿几坛，每人半杯，个个都长生不老！" | F44 |
+| 11 | 等我再去拿几坛，每人半杯，个个都长生不老！" | F43, F44 |
 | 11 | 他翻回瑶池，打呼噜的，还在打呼噜。 | F45 |
 | 11 | 夹着两坛，提着两坛，又回来了。 | F46 |
 | 11 | 花果山也开了个仙酒会。 | F47 |
@@ -236,23 +238,27 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 
 ## Ours
 
-- The recap, and the aside 叫一只猴子，去管桃子！
-- The joke of his being sleepy again and again. The book: he sends them out for a nap once, then 又去設法偷桃; the day the
-  fairies come he really is tired and asleep (F82, F20). 这一回，他真的困了 is our turn of it.
-- The look the fairies exchange; 头一把椅子 for the book's 席尊; the rows of empty chairs that answer it.
-- **He goes to the feast as himself.** The disguise is left out (see below), so the picture shows the monkey, not an old man.
-- His arms round the vat; the sound of the pills (咯嘣，咯嘣); 老君不在家 (the book: nobody to be seen).
-- **请的是谁？每一只猴子。** The feast in the cave is the book's; the echo of his question to the fairies is ours.
-- The three cries in Heaven. The losses and their order are the book's; there they are reports, and Laozi is announced, not running.
-- **来帮忙的妖王们.** The book: he has them at his table and orders them out in front of him (F85, F90). "Come to help" is ours, and kinder to him.
-- **The star gods**: the reminder that the friends of ¶1 stand at his door. The book names the same gods in both places
+Of the 88 sentences, 63 are wholly from the book and 25 have something of ours in them. The largest first:
+
+- **The last picture (¶18).** In the book the one who comes by cloud, at dawn, is 惠岸 (F67); he fights, loses, and only then is
+  二郎神 sent for. Erlang comes later that same day, on a great wind, with six brothers, soldiers, hawk and hound (F81). We
+  show him in the small hours, on a cloud, with the six brothers, the hawk and the hound; no soldiers. Part 6 opens at that
+  daybreak. No outcome changes. The hound's nose is ours; its bite in Part 6 pays it.
+- **The chair.** 头一把椅子 (¶6) is the book's 席尊, the seat of honour. The rows of empty chairs in ¶8, 没有一把是给他留的, are ours: in
+  the book he is not invited (F24, F91), but nobody looks for his seat in the hall. It is the first of three: Part 6 ¶13, 要坐玉帝的龙椅;
+  Part 7, 还是没有请他.
+- **请的是谁？每一只猴子。** (¶11) The feast in the cave is the book's; the echo of his question to the fairies is ours.
+- **The star gods** (¶14): the reminder that the friends of ¶1 stand at his door. The book names the same gods in both places
   (九曜, 二十八宿, 四大天王, 普天星相) and does not remark on it.
-- 满天都是大圣.
-- The lamps round the mountain (the book has bells and calls), and the sleeper curled small as under the leaf. He keeps his own size.
-- **The last picture.** In the book the one who comes by cloud at dawn is 惠岸 (F67); he fights, loses, and only then is
-  二郎神 sent for. Erlang comes later that same day, on a great wind, with six brothers, soldiers, hawk and hound (F81).
-  We show Erlang at dawn, on a cloud, alone with the hawk and the hound. Part 6 begins at that dawn. The hound's nose is ours;
-  its bite in Part 6 pays it.
+- **He goes to the feast as himself** (¶8). The disguise is left out (see below), so the picture shows the monkey, not an old man.
+- The joke of his being sleepy again and again (¶3). The book: he sends them out for a nap once, then 又去設法偷桃; the day the
+  fairies come he really is tired and asleep (F82, F20). 这一回，他真的困了 is our turn of it.
+- The three cries in Heaven (¶12). The losses and their order are the book's; there they are reports, and Laozi is announced, not
+  running.
+- The lamps round the mountain (the book has bells and calls), and the sleeper curled small as under the leaf (¶17). He keeps his
+  own size.
+- Small: the recap; 叫一只猴子，去管桃子！; the look the fairies exchange; his arms round the vat; 咯嘣，咯嘣; the bowl in his hand, and
+  that he gets up only when the gate is broken; 满天都是大圣.
 
 ## Left out
 
@@ -264,51 +270,56 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 - The number of the trees (3,600), and what the front and middle fruit do for those who eat it.
 - The search for him: the earth god at the gate, the robe and crown found in the pavilion.
 - **The staff in the garden** (F84): he threatens the fairies with it and they kneel. Not told; it must be drawn.
-- The fairies' 今會不知如何: they don't know about this year. It is why he goes to ask.
+- The fairies' 今會不知如何: they don't know about this year. It is why he goes to ask. Without it their answer sounds more like a no.
 - **The food.** He also takes the delicacies (拿了些百味八珍，佳殽異品); the tables are left in disorder (席面殘亂, ch. 6).
 - His fear of being caught at the vats (F34); that he goes home and back unseen (隱身法).
 - 美不美，乡中水, the old monkeys' proverb about home water; the day in Heaven that is a year below.
-- The fairies' day-long spell and their report as a scene; the inquiry that finds him out.
-- The first fight's end: the Nine Stars are beaten off (筋疲力軟，一個個倒拖器械，敗陣而走). And how the last ends: Nezha and the five
-  kings driven back (F62). The film says only 大圣打赢了.
-- That there are seventy-two cave kings, 独角鬼王 at their head, and that he sent them out first (F85).
-- His remark that the captured were only tigers, wolves and such, not his own kind (我同類者未傷一個，何須煩惱). It is
-  hard on those who fought for him; the film shows only Heaven's side: 一只猴子也没捉到.
-- 惠岸's fight at dawn (ch. 6); see Ours.
+- That the spell on the fairies lasts a whole day (F77; ¶12 has only 一能动); their report as a scene; the inquiry that finds
+  him out.
+- The first fight's end: the Nine Stars are beaten off (筋疲力軟，一個個倒拖器械，敗陣而走). In the big fight, the birds that dare
+  not fly over and the tigers and wolves that run (F68).
+- That there are seventy-two cave kings, 独角鬼王 at their head; that wild beasts are caught with them (有拿住虎豹的，有拿住獅象的).
+- **His remark that the captured were only tigers, wolves and such, not his own kind** (我同類者未傷一個，何須煩惱). It is hard on
+  those who fought for him, and without it he looks a little kinder than the book's. That he sends them out first is told (¶13).
+- Erlang's soldiers, and 惠岸's fight at dawn (ch. 6); see Ours.
 
 ## Not what people remember
 
-- **Nobody insults him over the feast.** The fairies only say 不曾听得说. He asks for the seat of honour himself.
+- **Nobody insults him over the feast.** The fairies only say 不曾听说 (the book: 不曾聽得說). He asks for the seat of honour himself.
 - **He does not smash the feast.** He eats and drinks it before anyone comes.
 - **He sleeps two inches long** under a leaf; the seven fairies find him by letting go of a branch.
 - **He eats the pills drunk**, like fried beans. The road was a mistake; the visit was not, and he knows what they are.
-- **He goes back for more wine for the monkeys**, unseen, a second robbery.
+- **He goes back for more wine for the monkeys**, unseen, a second robbery. The book says 偷; ¶11 says 拿, and the star gods call it
+  stealing in ¶14.
 - **He wins the first day.** The army takes only the cave kings, tigers and wolves; not one monkey.
 - **二郎神 wears a pale yellow robe, not armour**, and has two eyes; his hound has no name (ch. 6).
 
 ## For the owner
 
-- About 453 seconds (1,401 characters), the longest of the seven and over the 430 s you allowed for Parts 5 and 6. The
-  Barefoot Immortal is already cut.
-- **The ending.** Erlang seen at dawn is our arrangement of the book's next morning (Ours, the last picture): it leaves out 惠岸, who
-  comes first in the book, and joins straight on to Part 6.
+- **Length**: 1,423 characters, about 460 s by `storylen.py`, the longest of the seven and over the 430 s you allowed for Parts 5
+  and 6. The Barefoot Immortal is already cut.
+- **The ending.** Erlang on his cloud in the small hours is our arrangement of the book's next day (Ours, the last picture): it
+  leaves out 惠岸, who comes first in the book, and joins straight on to Part 6.
+- **The chairs** (¶8), empty and none for him, are ours. They give the reason for 要坐玉帝的龙椅 in Part 6. The book gives no such
+  reason; it lets him find out that he is not invited, and drink.
 
 ## Working notes
 
 **Spirit**: everybody was asked except him, so he helps himself, and the sky quietly closes over him. At the end: a
 child's sleep in the middle of a net; the laugh still there, the chest a little tight.
 
-**Ending**: asleep, small, as under the peach leaf. **Pull**: the god with the hawk and the hound, at dawn.
+**Ending**: asleep, small, as under the peach leaf. **Pull**: the god with the six brothers, the hawk and
+the hound, in the small hours.
 
 **Register**: Part 1's storyteller at full stretch; everything twice or three times, deadpan.
 
 | Planted | Paid |
 |---|---|
 | ¶1 跟天上的星官称兄道弟 | ¶14 跟他称兄道弟的星官们骂道 |
-| ¶3 大圣又困了 | ¶3 他真的困了; ¶4 只剩一个 |
+| ¶3 大圣又困了 | ¶3 他真的困了 |
 | ¶3 在桃叶底下睡着了 | ¶5 弹醒了; ¶17 |
 | ¶6 请的是谁？可请我吗？ | ¶11 请的是谁？每一只猴子 |
-| ¶6 头一把椅子 | ¶8 椅子一排一排，全空着 |
+| ¶6 头一把椅子，就该请我坐 | ¶8 没有一把是给他留的; Part 6 ¶13, 要坐玉帝的龙椅; Part 7, 还是没有请他 |
 | ¶8 the snorers | ¶11 还在打呼噜 |
 | ¶3, ¶8, ¶9 peaches, wine, pills | ¶12; Part 6, where nothing can hurt him |
 | ¶18 the hound's nose | Part 6, its bite |
@@ -321,7 +332,11 @@ hear it (¶3), so that ¶17 has something to recall; he asks for the first chair
 into Laozi's palace on purpose (¶9); the cave kings are met before they are lost (¶13); the hair is chewed, not blown (¶15);
 he wins (¶16); somebody stands on the cloud (¶18).
 
-**Hinge test**: 话说 · 蟠桃园里 · 一天 · 王母娘娘 · 青衣仙女 · 大圣息怒 · 住住住 · 自己去打听 · 喝着喝着 · 金丹下了肚 · 椰子酒 · 天上可乱了 · 祸事了 ·
-称兄道弟的星官们 · 这一仗 · 铁板桥头 · 夜里 · 天快亮了.
+**The fourth writing**, after the second reader and the second fact-check: no chair is kept for him (¶8); nobody is at Laozi's
+(¶9); he says that he is going back for the wine (¶11); 妖王们，先上！ (¶13); Nezha and the five kings are beaten back (¶15, in place
+of the birds and tigers); the cloud comes in the small hours with the six brothers (¶18), so that daybreak is Part 6's.
 
-**By ear**: 蟠桃 pántáo; 胭脂 yānzhi; 瑶池 Yáochí; 瞌睡 kēshuì; 兜率宫 is not named; 称兄道弟 chēng xiōng dào dì; 水泄不通 xiè; 围 wéi; 咯嘣 gēbēng.
+**Hinge test**: 话说 · 蟠桃园里 · 一天 · 王母娘娘 · 青衣仙女 · 大圣息怒 · 住住住 · 自己去看 · 喝着喝着 · 金丹下了肚 · 椰子酒 · 天上可乱了 · 祸事了 ·
+称兄道弟的星官们 · 一根金箍棒 · 猴子们见了他 · 夜里 · 后半夜.
+
+**By ear**: 蟠桃 pántáo; 看园子的 kān; 瑶池 Yáochí; 瞌睡 kēshuì; 兜率宫 is not named; 称兄道弟 chēng xiōng dào dì; 水泄不通 xiè; 围 wéi; 堵 dǔ; 咯嘣 gēbēng.

@@ -199,12 +199,12 @@ Also no Ming or Qing court hats, no anime or game armour.
 |---|---|---|
 | 1 | 话说陈塘关总兵李靖，夫人怀孕三年零六个月，孩子还没有生下来。 | F1, F2 |
 | 1 | 李靖说："不是妖，就是怪。" | F3 |
-| 2 | 当天半夜，屋里满是红光，一个圆圆的肉球，滴溜溜满地转。 | F4 |
+| 2 | 当天半夜，屋里满是红光，一个肉球滴溜溜满地转。 | F4 |
 | 2 | 李靖一剑劈下去，肉球分开了，跳出一个白白净净的小娃娃。 | F5 |
-| 2 | 他右手的金镯子叫乾坤圈，肚子上的红绫叫混天绫。 | F6, F9 |
+| 2 | 他右手的金圈叫乾坤圈，肚子上的红绫叫混天绫。 | F6, F9 |
 | 3 | 李靖放下剑，把他抱了起来：明明是个好孩子。 | F8; ours: he lays the sword down |
 | 3 | 神仙太乙真人收他做徒弟，取名哪吒。 | F10, F11 |
-| 4 | 哪吒七岁那年，五月里天热，他要到关外去玩。 | F12, F13 |
+| 4 | 哪吒七岁那年夏天，要到关外去玩。 | F12, F13 |
 | 4 | 母亲说："快去快回。" | F13 |
 | 5 | 他坐在河边石头上，拿红绫蘸着水洗澡，河水全映红了。 | F14, F16 |
 | 5 | 他不知道，这条河通着东海。 | F15 |
@@ -215,11 +215,11 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 7 | 夜叉大怒，一斧劈来。 | F18, F19 |
 | 7 | 哪吒把金圈往空中一抛，正打在他头上。 | F19 |
 | 7 | 夜叉倒下去，再也没有起来。 | F19 |
-| 7 | 哪吒笑着说："把我的圈子都弄脏了。" | F20 |
+| 7 | 哪吒笑着说："把我的金圈都弄脏了。" | F20 |
 | 8 | 龙王的三太子骑着水兽冲出浪来："是谁打死了夜叉？" | F21, F93 |
 | 8 | 哪吒说："是我。 | F22 |
 | 8 | 他来骂我，打死了也没什么。" | F22 |
-| 8 | 三太子举戟就刺。 | F23 |
+| 8 | 三太子挺起长戟就刺。 | F23 |
 | 8 | 哪吒红绫一展，卷住了他，金圈又落了下来。 | F23 |
 | 8 | 地上躺着的，是一条小龙，再也不动了。 | F23 |
 | 9 | 傍晚，东海龙王气冲冲地来了。 | F25, F26, F110; ours: at dusk (the book: the same day) |
@@ -229,12 +229,14 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 10 | 他仰起脸说："父亲，龙筋最贵重，给您束铠甲。" | F30; ours: he looks up |
 | 11 | 李靖张着嘴，说不出话来。 | F31 |
 | 12 | 哪吒捧着龙筋去见龙王："伯父，我不知道，一时错了。 | F32 |
-| 12 | 龙筋没有动，还给您。" | F32 |
+| 12 | 龙筋好好的，还给您。" | F32 |
+| 13 | 龙王看见龙筋，伤心极了。 | F33 |
 | 13 | 龙筋送回来了，三太子回不来了。 | F33; ours: the storyteller's sum of what can and can't be given back |
-| 14 | 第二天，龙王上天告状，又被哪吒从背后打倒了。 | F33, F37 |
+| 14 | 第二天，龙王上天告状。 | F33, F37 |
+| 14 | 哪吒不许他告，从背后把他打倒了。 | F37, F38 |
 | 15 | 四海龙王一起来了，捉住了李靖和夫人。 | F39, F40, F43 |
 | 15 | 哪吒放声大哭。 | F41 |
-| 16 | 他赶到龙王面前，大声说："一人做事一人当！ | F35, F44 |
+| 16 | 他赶到龙王面前："一人做事一人当！ | F35, F44 |
 | 16 | 放了我的爹娘。 | F44 |
 | 16 | 我的身子是他们给的，今天，我还给他们。" | F45; ours: a child's words for 還於父母 |
 | 17 | 龙王们放了李靖和夫人。 | F46 |
@@ -242,44 +244,42 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 17 | 可是来不及了。 | F45, F46; ours: it answers her cry |
 | 17 | 哪吒闭上眼睛，死了。 | F45; ours: he closes his eyes (the book tells the manner of it) |
 | 18 | 他才七岁。 | F12; ours: the storyteller's pause |
-| 19 | 母亲把哪吒安葬了。 | F47 |
-| 20 | 夜里，她一闭上眼，哪吒就站在面前："我没有地方安身。 | F50, F95 |
-| 20 | 请在翠屏山给我盖座庙。 | F49 |
-| 20 | 师父说，受三年香火，我就能回来。" | F49; ours: that he tells her of the three years (in the book his master tells only him) |
-| 21 | 母亲瞒着李靖，盖起了庙，供着哪吒的像。 | F52 |
-| 21 | 远远近近的人都来上香。 | F54 |
-| 22 | 才过了半年，李靖路过，冲进庙里骂道："你活着害父母，死了还骗人！" | F55, F56 |
-| 22 | 他一鞭打碎了哪吒的像，又放火烧了庙。 | F57 |
-| 23 | 哪吒的魂儿回来，只剩一片焦土："骨肉我都还了，为什么还要烧我的家？" | F58, F59 |
-| 24 | 他去找师父。 | F60 |
-| 24 | 师父说："这是李靖的不对。" | F60 |
-| 24 | 他把莲花瓣铺在地上，把荷叶梗折成骨头，大喝一声："哪吒，还不起来！" | F61, F62 |
-| 25 | 莲花里跳起一个人来，个子高了一大截。 | F63 |
-| 25 | 他拜倒在师父面前。 | F63 |
-| 26 | 哪吒提着火尖枪，踏着风火轮，呼地冲到陈塘关："李靖！ | F64, F65 |
-| 26 | 出来见我！" | F65 |
-| 26 | 他不叫父亲了。 | F65; ours: pointed out for a child |
-| 27 | 李靖骑在马上，也得仰起脸看他。 | F63, F64, F66; ours: the looking up, answering ¶10 |
-| 27 | 李靖打不过，掉头就跑。 | F67 |
-| 27 | 哪吒紧紧追赶："今天休想我饶你！" | F67, F96 |
-| 28 | 山岗上，一位道人把李靖挡在身后。 | F68 |
-| 28 | 他袖子一扬，一座金塔罩住了哪吒。 | F70 |
-| 28 | 塔里起了火，哪吒大叫："饶命！" | F70, F97 |
-| 29 | 道人问："你认不认父亲？" | F71 |
-| 30 | 哪吒只好喊："父亲！" | F71, F73; ours: the two demands told as one |
-| 31 | 火灭了，他一点儿也没烧坏。 | F72 |
-| 31 | 可是嘴里叫了，心里还是不服。 | F74 |
-| 32 | 道人把金塔给了李靖："他再不服，就拿塔罩他。" | F75, F98 |
-| 32 | 哪吒踏上风火轮，回师父那里学本领去了。 | F77, F99; ours: that he goes back to learn (the book has him practising there later) |
-| 33 | 很多年后，父子俩到了同一支军队里，并肩打仗，却谁也不提从前。 | F75, F78, F89, F90, F91; ours: 很多年 (at least eight), and that neither speaks of the past (the Taoist tells them not to; the book never says whether they do) |
-| 33 | 一天，城门外来了一个三头八臂的人，蓝脸红发，脚踏两团火。 | F80 |
-| 33 | 士兵们不认得他，慌忙跑去报信。 | F80 |
-| 34 | 李靖托着金塔走出去，仰起脸问："来的是什么人？" | F81, F100; ours: the pagoda in his hand, and that he looks up |
-| 35 | 那人一见是他，连忙叫道："父亲！ | F81 |
-| 35 | 是我，哪吒！" | F81 |
-| 36 | 这一回，没有人问他认不认父亲。 | F81, F71; ours: the storyteller points it out |
-| 37 | 李靖大吃一惊，手里的金塔，慢慢放了下来。 | F101; ours: that he lowers the pagoda (in the book he is astonished at the magic, and nothing is said of the pagoda) |
-| 37 | 不是妖，也不是怪，明明是个好孩子。 | F3, F8; ours: the answer to ¶1, in the words of ¶3 |
+| 19 | 夜里，母亲一闭上眼，哪吒就站在面前："我没有地方安身。 | F50, F95 |
+| 19 | 请给我盖座庙。 | F49 |
+| 19 | 师父说，受三年香火，我就能回来。" | F49; ours: that he tells her of the three years (in the book his master tells only him) |
+| 20 | 母亲瞒着李靖，盖起了庙，供着哪吒的像。 | F52 |
+| 20 | 远远近近的人都来上香。 | F54 |
+| 21 | 才过了半年，李靖路过，冲进庙里骂道："你活着害父母，死了还骗人！" | F55, F56 |
+| 21 | 他一鞭打碎了哪吒的像，又放火烧了庙。 | F57 |
+| 22 | 哪吒的魂儿回来，对着一片焦土说："骨肉我都还了，为什么还要烧我的家？" | F58, F59 |
+| 23 | 他去找师父。 | F60 |
+| 23 | 师父说："这是李靖的不对。" | F60 |
+| 23 | 说着，把莲花瓣铺在地上，把荷叶梗折成骨头，大喝一声："哪吒，还不起来！" | F61, F62 |
+| 24 | 莲花里跳起一个人来，个子高了一大截。 | F63 |
+| 25 | 哪吒提着火尖枪，踏着风火轮，呼地冲到陈塘关："李靖！ | F64, F65 |
+| 25 | 出来见我！" | F65 |
+| 25 | 他不叫父亲了。 | F65; ours: pointed out for a child |
+| 26 | 李靖骑在马上，也得仰起脸看他。 | F63, F64, F66; ours: the looking up, answering ¶10 |
+| 26 | 李靖打不过，掉头就跑。 | F67 |
+| 26 | 哪吒紧紧追赶："今天休想我饶你！" | F67, F96 |
+| 27 | 山岗上，一位道人把李靖挡在身后。 | F68 |
+| 27 | 他袖子一扬，一座金塔罩住了哪吒。 | F70 |
+| 27 | 塔里起了火，哪吒大叫："饶命！" | F70, F97 |
+| 28 | 道人问："你认不认父亲？" | F71 |
+| 29 | 哪吒只好喊："父亲！" | F71, F73; ours: the two demands told as one |
+| 30 | 火灭了，他一点儿也没烧坏。 | F72 |
+| 30 | 可是嘴里叫了，心里还是不服。 | F74 |
+| 31 | 道人把金塔给了李靖："他再不服，就拿塔罩他。" | F75, F98 |
+| 31 | 哪吒踏上风火轮，走了。 | F77, F99 |
+| 32 | 很多年后，父子俩到了同一支军队里，一同打仗，却谁也不提从前。 | F75, F78, F89, F90, F91; ours: 很多年 (at least eight), and that neither speaks of the past (the Taoist tells them not to; the book never says whether they do) |
+| 32 | 一天，城门外来了一个三头八臂的人，蓝脸红发，脚踏两团火。 | F80 |
+| 32 | 士兵们不认得他，慌忙跑去报信。 | F80 |
+| 33 | 李靖托着金塔走出去，仰起脸问："来的是什么人？" | F81, F100; ours: the pagoda in his hand, and that he looks up |
+| 34 | 那人一见是他，连忙叫道："父亲！ | F81 |
+| 34 | 是我，哪吒！ | F81 |
+| 34 | 吃了师父三颗枣，就长成这样了！" | F79; ours: that he tells it here, in a child's words (in the book the master's gift is told first) |
+| 35 | 这一回，没有人逼他。 | F81, F71; ours: the storyteller points it out |
+| 36 | 李靖大吃一惊，慢慢放下手里的金塔：不是妖，也不是怪，明明是个好孩子。 | F3, F8, F101; ours: that he lowers the pagoda (in the book he is astonished at the magic, and nothing is said of the pagoda), and the answer to ¶1, in the words of ¶3 |
 
 ## Ours
 

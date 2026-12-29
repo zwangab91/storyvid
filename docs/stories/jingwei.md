@@ -134,7 +134,7 @@ the record: F41 (the crows behind her day in ¶17), F42 (the tide of ¶9), F43�
 | the houses | 易 says that in high antiquity people lived in caves, before there were houses; silent on 炎帝's | small round half-sunken pit houses with steep thatch down to the ground; no tiles, no painted pillars, no palace |
 | the torch | silent (ours) | one bundle of burning reeds on a stick |
 | 发鸠山 | F5 | a green mountain thick with 柘 trees (the text says 大树, great trees: see For the owner) |
-| 柘树 | F5 | 《本草纲目》 卷36: it likes to grow in clumps, with a straight trunk and thick round pointed leaves that silkworms eat (喜叢生。幹疏而直). A low thorny tree with dense dark-green leaves and thin grey branches |
+| 柘树 | F5 | 《本草纲目》, 木之三, puts it among the shrubs (灌木類): it likes to grow in clumps, with a straight trunk and thick round pointed leaves that silkworms eat (喜叢生。幹疏而直). A low thorny tree with dense dark-green leaves and thin grey branches |
 | 西山, the western mountains | F9 names only 西山. The film takes it as the mountains of the same book's 西山经: F33 (77 of them), F34 (one cut foursquare), F36 (one always snowy), F37 (pines above, loose stones below) | rows of brown and grey paper mountains one behind another: one square-topped with sheer sides, one white with snow, a near one with a pine wood and loose pebbles at its foot; clearly unlike 发鸠山 |
 | the twig (¶14) | 木 (F9), 微木, tiny (F15) | one short bare brown pine twig, as long as her head, held crosswise in the white beak |
 | the stone | 石 (F9) | one dark grey pebble, the size of a hazelnut, held in the tip of the beak |
@@ -179,20 +179,20 @@ the record: F41 (the crows behind her day in ¶17), F42 (the tide of ¶9), F43�
 | 9 | "女娃——"炎帝对着大海喊。 | ours: his call |
 | 9 | 这一次，没有人答应。 | ours: the call of ¶5 without its answer (溺而不返, F3) |
 | 9 | 女娃淹死在东海里。 | F3 F4 |
+| 9 | 炎帝的火把，在海边亮了一整夜。 | ours: her father waits all night |
 | 9 | 潮水涨上来，把小脚印一个一个抹平了。 | ours: the tide on the footprints (F42) |
-| 10 | 很远的北方，有一座发鸠山，山上长满了大树。 | F5; ours: 大树 for the book's 柘木, whose name is heard as 这 |
+| 10 | 很远的北方，有一座发鸠山，山上长满了树。 | F5; ours: 树 for the book's 柘木, whose name is heard as 这 |
 | 10 | 一天清早，树枝上多了一只小鸟。 | F5 F6; ours: the early morning |
 | 10 | 它的样子像乌鸦，头上有一圈花纹，嘴巴雪白，两只脚红红的。 | F6; ours: the pattern as a ring |
 | 10 | 它叫着自己的名字："精卫！精卫！" | F7 |
 | 10 | 这只小鸟，就是女娃变的。 | F4 F8 |
 | 11 | 精卫飞到东海边，落在一块大石头上。 | F11; ours: that the place of the oath is a rock |
-| 11 | 她怨这片大海，是它没有让女娃回家。 | F3 F13; ours: the gentle wording of her reason |
+| 11 | 她怨这片大海：是它没有让她回家。 | F3 F13; ours: the gentle wording of her reason |
 | 11 | 她发了誓：东海的水，她一滴也不喝。 | F10 |
 | 12 | 东海再大，她也要把它填平。 | F9 F15 |
 | 12 | 可是，拿什么填呢？ | ours: a storyteller's question |
 | 12 | 海边的石子，本来就是大海的。 | ours: why she does not take the stones of the beach |
 | 13 | 精卫向西飞，飞到西山。 | F9 F14 |
-| 13 | 西山一共七十七座，有一座像刀削出来的，有一座大夏天还盖着雪。 | F33 F34 F36; ours: that her 西山 are the mountains of 西山经 |
 | 13 | 山上的石头，多得数不清。 | F9; ours: that they are past counting |
 | 14 | 她在松林里衔起一根小树枝，飞回东海，张开嘴。 | F9 F15 F37; ours: that the twig is pine |
 | 14 | 小树枝落下去，漂在水上。 | F9; ours: the twig floats |
@@ -200,103 +200,130 @@ the record: F41 (the crows behind her day in ¶17), F42 (the tide of ¶9), F43�
 | 15 | 扑通！ | ours: the sound of ¶6 again |
 | 15 | 石子沉下去，沉到了海底。 | F9; ours: the stone seen sinking |
 | 15 | 水面上一个小小的圆圈，慢慢散开了。 | ours: how little the sea shows |
-| 16 | 大海有多宽？ | ours: a storyteller's question |
-| 16 | 一千里也量不尽。 | F20 |
-| 16 | 精卫的嘴有多大？ | ours: a storyteller's question |
-| 16 | 一次只能衔一颗石子。 | F9 F15; ours: one stone at a time |
-| 17 | 早上，她衔着石子向东飞，一声不响；傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9; ours: out in the morning and home at dusk (after the crows of F41; 王建 has her over the sea at dusk, F48), and that she calls only when her beak is free |
-| 17 | 石子磨破了她的嘴，海风吹断了她的羽毛。 | F47 F48; ours: that the wind breaks them |
-| 17 | 飞不动了，她就掉进浪里。 | F48 |
-| 17 | 第二天早上，她又来了。 | F9; ours: the next morning |
-| 18 | 大禹的时候，十年里有九年发大水。 | F27 |
-| 18 | 大雨把精卫压下来，她又飞上去，嘴里的石子一直没松开。 | F9; ours: the bird in the rain, holding on |
-| 19 | 到了商汤做王的时候，八年里有七年大旱。 | F28 |
-| 19 | 江河都干了，石头晒得滚烫，只有东海还有水。 | F28 F32 |
-| 19 | 精卫飞到海边，还是一滴也不喝。 | F10; ours: the oath tested in that drought |
-| 19 | 人们叫她誓鸟，就是发过誓的鸟。 | F12; ours: the name told here, and explained |
-| 20 | 东海里有一只大鳖，背像一座小岛。 | F30 F31; ours: the island, for its size |
-| 20 | 它告诉井里的小青蛙："九年大水，东海没有涨；七年大旱，东海没有落。 | F27 F28 F30 F52 |
-| 20 | 再过多少年，东海还是东海。" | F29 |
-| 21 | 精卫又飞来了。 | F9; ours: set beside the turtle's words, which are not said to her |
-| 21 | 她的嘴里，衔着一颗石子。 | F9 F16 |
-| 22 | 不知过了多少年，海水真的退下去了。 | F39; ours: told as an event, in the storyteller's own voice (in the book only 麻姑 says it) |
-| 22 | 海底露了出来，人们种上桑树，变成了一大片田。 | F39; ours: the planting |
-| 22 | 孩子们光着脚，在田里跑来跑去。 | ours: the children, barefoot like 女娃 |
-| 22 | 精卫落在桑树上，歇了一歇。 | ours: that she was there, and her rest |
-| 23 | 后来，海水又涨回来了。 | F39; ours: that it came back is understood from "three times", and told as an event |
-| 24 | 有一位仙女名叫麻姑。 | F38 |
-| 24 | 她说："东海变成桑田，我亲眼见过三次。 | F39 |
-| 24 | 前些天我去看，海水又浅了差不多一半。 | F40 (she had been to 蓬莱, not named here) |
-| 24 | 难道，东海又要变成陆地了吗？" | F50 |
-| 25 | 扑通！ | ours: the sound, the third time |
-| 25 | 海面上，一个小小的圆圈，慢慢散开了。 | ours: the ring of ¶15 again |
-| 26 | 傍晚，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house |
-| 26 | 精卫叫着自己的名字，向西飞去。 | F7 F9; ours: at dusk (F41) |
-| 27 | 山上的石头还没有衔完，东海还没有填平。 | F49 |
-| 27 | 明天，她还会来。 | F9 F16; ours: tomorrow |
+| 16 | 早上，她衔着石子向东飞，一声不响；傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9; ours: out in the morning and home at dusk (after the crows of F41; 王建 has her over the sea at dusk, F48), and that she calls only when her beak is free |
+| 16 | 石子磨破了她的嘴，海风吹断了她的羽毛。 | F47 F48; ours: that the wind breaks them |
+| 16 | 飞不动了，她就掉进浪里，再湿淋淋地跳上石头。 | F48; ours: that she climbs out on the rock of her vow |
+| 16 | 第二天早上，她又来了。 | F9; ours: the next morning |
+| 17 | 大禹治水的时候，十年里有九年发大水。 | F27 |
+| 17 | 暴雨把精卫打下来，她又飞上去，嘴里的石子一直没松开。 | F9; ours: the bird in the rain, holding on |
+| 18 | 到了商汤做王的时候，八年里有七年大旱。 | F28 |
+| 18 | 江河都干了，石头晒得滚烫，只有东海还有水。 | F28 F32 |
+| 18 | 精卫飞到海边，还是一滴也不喝。 | F10; ours: the oath tested in that drought |
+| 18 | 人们叫她誓鸟，就是发过誓的鸟。 | F12; ours: the name told here, and explained |
+| 19 | 东海里有一只大鳖，背像一座小岛。 | F30 F31; ours: the island, for its size |
+| 19 | 它爬到井边，告诉井里的小青蛙："九年大水，东海没有涨；七年大旱，东海没有落。 | F27 F28 F30 F52 |
+| 19 | 再过多少年，东海还是东海。" | F29 |
+| 20 | 精卫又飞来了。 | F9; ours: set beside the turtle's words, which are not said to her |
+| 20 | 她的嘴里，衔着一颗石子。 | F9 F16 |
+| 21 | 不知过了多少年，海水退下去了。 | F39; ours: told as an event, in the storyteller's own voice (in the book only 麻姑 says it) |
+| 21 | 海底露了出来，精卫的石子一颗一颗躺在那里。 | F9 F39; ours: her stones seen on the bare floor |
+| 21 | 人们种上桑树，东海变成了一大片田。 | F39; ours: the planting |
+| 21 | 孩子们光着脚，在田里跑来跑去。 | ours: the children, barefoot like 女娃 |
+| 21 | 精卫落在桑树上，歇了一歇。 | ours: that she was there, and her rest |
+| 22 | 过了很多年，人们搬走了，海水又慢慢涨了回来。 | F39; ours: that it came back is understood from "three times", and told as an event; that the people had moved away first |
+| 23 | 有一位仙女名叫麻姑，活了很久很久。 | F38 F39 |
+| 23 | 她说："东海变成桑田，我亲眼见过三次。 | F39 |
+| 23 | 现在，海水又浅了一半。 | F40 (she had been to 蓬莱, not named here) |
+| 23 | 难道，东海又要变成陆地了吗？" | F50 |
+| 24 | 扑通！ | ours: the sound, the third time |
+| 24 | 海面上，一个小小的圆圈，慢慢散开了。 | ours: the ring of ¶15 again |
+| 25 | 直到今天，每到傍晚，家家都在喊孩子回家。 | F16; ours: the father's call of ¶5, in every house |
+| 25 | 精卫叫着自己的名字，向西飞去。 | F7 F9; ours: at dusk (F41) |
+| 26 | 山上的石头还没有衔完，东海还没有填平。 | F49 |
+| 26 | 明天，她还会来。 | F9 F16; ours: tomorrow |
 
 ## Ours
 
-The book's story is about eighty characters. These are the additions that matter, the largest first, for the owner to
-approve or strike out:
+Of the 84 sentences, 25 are wholly ours, 33 are partly ours and 26 rest wholly on a book. Of those 26, 12 come from texts
+about 精卫 and 14 from books that do not mention her there. Her own story is about eighty characters. The additions that
+matter, the largest first, for the owner to approve or strike out:
 
-1. **Three books side by side.** No old book puts the turtle of 庄子 or 麻姑 in 精卫's story. The film sets them in order: the
-   turtle says the sea never changes, 精卫 goes on, 麻姑 says it has been mulberry fields three times and is half as deep
-   as before. The old book does not say that 精卫 had any part in it, and neither do we: 海水为什么浅了？麻姑没有说。 The next
-   picture (a stone, a ring on the water) lets the child wonder.
-2. **Her father looks for her.** The evening call and 来啦; his torch, the footprints that only go in, his call to the
-   sea that nobody answers. The books are silent on 炎帝 after her death. He is not seen again after ¶9.
-3. **How it happened.** She plays with a stone and the waves, runs too far, and does not see a big wave. The book says
-   only 溺. Nobody is shown in the water.
-4. **The oath put to the test.** 述异记 has her swear not to drink that water; 庄子 and 说苑 have the drought of 汤. That she
-   came to the shore in that drought and still did not drink is ours. So is the twig held through the flood.
-5. **The likeness.** Black hair, patterned band, white teeth and cold-red feet become the bird's look. The bird's black
+1. **The sea becomes fields before our eyes, and she is there** (¶22, ¶23). In the book this is only what 麻姑 says she has
+   seen (F39). The film tells it as an event: people plant, children run, 精卫 perches in a mulberry tree and rests, and the
+   sea comes back. No old book puts her there or gives her a rest (山海经: 常, always; 王建 does have her in the trees in the
+   morning, F48). It follows straight on her stone (¶21), and 真的 (really) answers the turtle, so a child may think that
+   she did it. No book says so.
+2. **Books side by side.** No old book puts 禹's flood, 汤's drought, 庄子's turtle or 麻姑 in 精卫's story. The film sets them in
+   order: the turtle says that the sea never changes, and then it does. The turtle speaks to its frog and 麻姑 to nobody
+   in particular; neither meets 精卫. The stone and the ring after 麻姑's question (¶25) let the child wonder.
+3. **Her father looks for her** (¶5, ¶8, ¶9). The evening call and 来啦; his torch, the footprints that only go in, his
+   call to the sea that nobody answers. The books are silent on 炎帝 after her death. He is not seen again after ¶9.
+4. **How it happened** (¶6, ¶7). She plays with a stone and the waves, thinks of nothing but running and laughing, and a
+   big wave rises behind her. The book says only 溺. Nobody is shown in the water.
+5. **The oath put to the test** (¶19), and the stone held through the flood (¶18). 述异记 has her swear not to drink that
+   water; 庄子 and 说苑 have the drought. That she came to the shore in it and still did not drink is ours.
+6. **Father and daughter over the grain** (¶4). The bird and the grain are 拾遗记's. That 女娃 was there, her question and his
+   answer 一粒一粒种，就会有一大片 are ours. The bird's work repeats it, one stone at a time.
+7. **Her day** (¶17, ¶26): out with a stone in the morning, home at dusk, calling. The call and the stones are the book's;
+   the hours are ours.
+8. **家家都在喊孩子回家** (¶26): the father's call, in every house, on the last evening.
+9. **The likeness.** Black hair, patterned band, white teeth and cold-red feet become the bird's look. The bird's black
    feathers are ours too (the book: shaped like a crow).
-6. **The girl looks up at the red bird.** The bird and the grain are 拾遗记's; that 女娃 was there is ours.
-7. **海边的石子，本来就是大海的。** Our answer to a child's question: why fly to the western mountains for a stone?
+10. **海边的石子，本来就是大海的** (¶12). Our answer to a child's question: why fly to the western mountains for a stone?
+    王建's poem has blue-green stones heaped along that shore (海邊石子青磊磊).
 
-Gone since version 1: the little girl of today and her father (the whole last scene), 炎帝 looking up as his daughter
-flies over, the fishers, woodcutters and farmers who give her names, the vow to fill the sea, the 漳 river as her way.
+Gone since version 2: her silence as an answer to the turtle, 海水为什么浅了？麻姑没有说, the place of the oath 今天还在海边, the
+柘 trees by name, 一万七千里, 蓬莱 and 麻姑's hair. Gone since version 1: the little girl of today and her father, 炎帝 looking
+up as his daughter flies over, the fishers, woodcutters and farmers who give her names, the vow to fill the sea, the 漳
+river as her way.
 
 ## Left out
 
-Nothing that remains is changed by these.
+The first three make someone gentler, or a scene lighter, than the old text does. The rest change nothing that remains.
 
+- **What her work costs** (王建《精卫词》): no tree in the mountains has a whole branch left (山中草木無全枝, F47), and if the sea
+  became a dry pool, what would its fish and dragons do (但得海水作枯池，海中魚龍何所為)? Without these lines the film's 精卫 harms
+  nothing, and is kinder than the poem's.
+- **Her last wish** in the same poem: may I die, and my children live on (願我身死子還生, F49). The poem's bird expects to die
+  before the sea is level. The film's comes back tomorrow, and nothing is said of her end.
+- **The grain that kept people from dying** (拾遗记: 食者老而不死, F25). Those who ate it grew old and did not die. In the film it
+  is good millet and no more. Told in full, it would stand beside the drowning of his own daughter.
 - **Her mate and children** (述异记: 精衛無雄，耦海燕而生, she pairs with a sea swallow; the daughters look like her): from a
   later text, and a second story.
-- **怨禽, 志鸟 and 帝女雀**, three of her four other names: 志鸟 sounds almost like 誓鸟, and three names in a row read like a
-  dictionary. The 怨 itself is told (¶11).
+- **冤禽 (the wronged bird; the 四部叢刊 print of 太平御览 writes 宛禽), 志鸟 and 帝女雀**, three of her four other names: 志鸟
+  sounds almost like 誓鸟, and three names in a row read like a dictionary. The 怨 itself is told (¶11).
+- **The place of the oath, still there** (今東海畔精衛誓水處猶存, F11): the "still" is that of a book more than a thousand years old.
 - **漳水**, the river that rises on 发鸠山: it flows to the Yellow River, not to the sea, and has no part in her story.
 - **炎帝's ox head** (帝王世纪: 人身牛首), the grain that rained from the sky (周书: 天雨粟), the seventy poisons in one day, the
   market at noon.
-- **The frog in the well**: in 庄子 the turtle says these words to it. The film gives only what the turtle knows of the sea.
-- **麻姑's bird-like nails**, the feast at 蔡经's house where she speaks, and 王方平's answer that dust will rise in the sea
-  again (海中行復揚塵也).
+- **The turtle's joy** in 庄子: it praises the great joy of the East Sea (F29) after the frog has boasted of its well, and the
+  frog is struck dumb. The film keeps its words on flood, drought and time.
+- **汤's prayer**, which ends the drought in 说苑.
+- **麻姑's bird-like nails**, her looks (F38, drawn and not told), 蓬莱, the feast at 蔡经's house where she speaks, and
+  王方平's answer that dust will rise in the sea again (海中行復揚塵也).
 - **归墟**, the bottomless valley into which all waters fall (列子·汤问): a second reason why the sea never fills.
-- **陶渊明's poem**: a poet reading would put writing in the picture. Its spirit is that of the ending.
+- **陶渊明's and 王建's poems as poems**: a poet reading would put writing in the picture.
 - **The temple on 发鸠山** with three goddesses and a white dove (山海经广注): spun later from her story, about the river.
 
 ## Not what people remember
 
-- **She never finishes.** None of the texts we read says that the sea is filled, or that she gives up. 山海经 says 常, always.
+- **She never finishes.** None of the texts we read says that the sea is filled, or that she gives up. 山海经 says 常, always;
+  王建: 高山未盡海未平.
 - **The oath is not to drink.** Many retellings have her vow to fill the sea. The old oath is only 誓不飲其水; filling it is
   what she does.
-- **No boat, no Dragon King, no mocking sea.** The book says only 溺而不返. In the film the one who says the sea never
-  changes is 庄子's turtle; it does not speak to her.
+- **No boat, no Dragon King, no mocking sea.** The book says only 溺而不返. In the film the one who says that the sea never
+  changes is 庄子's turtle, and it says so to a frog, as in 庄子.
 - **She is not a pretty bright bird.** The book: 其狀如烏, shaped like a crow, with 文首、白喙、赤足.
 - **Why she does it.** 山海经 gives no reason. 述异记 says she resents having drowned (怨溺死故也). The pilot's "so that the sea
-  takes no one else" was ours, though 郭璞's verse comes near it (以填波害).
+  takes no one else" was ours, and no old text says it.
 - **She is found on 发鸠山 and gathers on 西山.** They are easy to merge into one.
 
 ## For the owner
 
-1. **The end of the film rests on 麻姑** (Ours 1) instead of an invented child. If the ring on the water after 麻姑没有说
-   says too much, strike ¶25; the rest stands.
-2. **Her father's search** (Ours 2) is a new event for a person of the myth. It is what the drowning is told by. Without
+1. **The mulberry fields as a scene** (Ours 1). It is the largest step away from the books: 精卫 sees the dry sea and rests.
+   If she should have no part in it, strike 精卫落在桑树上，歇了一歇, and 真的 in 海水真的退下去了.
+2. **The ring on the water after 麻姑's question** (¶25). If it says too much, strike it; the rest stands.
+3. **Her father's search** (Ours 3) is a new event for a person of the myth. It is what the drowning is told by. Without
    it, ¶8 and ¶9 would be two sentences.
-3. **西山.** 山海经 says only 西山 in her story. We take it as the mountains of its own 西山经.
-4. **女娃 and 女娲.** The girl's name (nǚ wá) is one tone away from the goddess of our 女娲补天 (nǚ wā). The captions write
-   "Nü Wa"; the video description should say she is the Flame Emperor's daughter, not the goddess.
+4. **The poem's darker end** (Left out 2): 王建's bird wishes to die and leave the work to her children. We end on 明天，她还会来.
+5. **西山.** 山海经 says only 西山 in her story. We take it as the mountains of its own 西山经.
+6. **大树 for the 柘 trees** (¶10). The book names the 柘, which 《本草纲目》 counts among the shrubs; "great trees" is not
+   what it says. 长满了树 would be true to it, and as easy to hear.
+7. **女娃 and 女娲.** The girl's name (nǚ wá) is one tone away from the goddess of our 女娲补天 (nǚ wā). The text says 小娃娃的娃;
+   the video description should say she is the Flame Emperor's daughter, not the goddess. In the old language 娃 did not
+   mean a little child (说文: 圜深目皃，或曰吳楚之閒謂好曰娃, deep round eyes, or a beautiful girl), so the caption should not say
+   that her name means that.
+8. **Length.** storylen gives about 420 s, a film of about 6.1 minutes, against the usual 360–380 s.
 
 ## Working notes
 
@@ -304,51 +331,58 @@ Nothing that remains is changed by these.
 time, and nothing anyone says about the size of the sea makes her stop; grief turns into a courage so quiet that we want
 to believe it can be done.
 
-**The ending.** Last picture: a small black bird flying west over an evening sea. Last line: 东海还没有填平。明天，她还会来。 It
-looks forward to tomorrow, where Kuafu's looks back; no grove, no elders telling the tale, no children.
+**The ending.** Every family calls its children home; a small black bird flies west over an evening sea. Last line:
+山上的石头还没有衔完，东海还没有填平。明天，她还会来。 It looks forward to tomorrow, where Kuafu's looks back; no grove, no elders
+telling the tale.
 
-**The shape.** The middle changes: flood, drought, the turtle's 东海都不变 (the lowest point), her silence, then 麻姑's
-sea that has changed three times. The sea she fills is not what she was told.
+**The shape.** The middle changes: her worn beak and falls, flood, drought, the turtle's 东海还是东海 (the lowest point), a
+stone, then the sea that does change, and comes back; 麻姑's question; a stone again.
 
-**Register.** Chinese myth: solemn and tender, plain words; two storyteller's smiles (精卫的嘴有多大？ and 她的嘴里，衔着一颗石子).
+**Register.** Chinese myth: solemn and tender, plain words; two storyteller's smiles (精卫的嘴有多大？ and the small frog).
 
 **Plants**
 
 | planted | paid off |
 |---|---|
-| ¶1 a thousand li, a thousand 丈 cannot measure it | ¶16 the same, and the size of her beak; ¶20 the turtle; ¶24 half as deep |
-| ¶4 a small bird, something small in its beak, a field of gold | ¶14–15 the twig, the stone; ¶22 the sea a field |
+| ¶1 a thousand li cannot measure it | ¶16 the same, and the size of her beak; ¶20 the turtle; ¶22 gone; ¶24 half as deep |
+| ¶4 a small bird, something small in its beak, 一粒一粒, a field of gold | ¶14–16 the twig, the stone, one at a time; ¶22 the sea a field |
 | ¶3 black hair, patterned band; ¶6 red feet, white teeth | ¶10 the bird |
-| ¶5 every evening his call, and 来啦 | ¶9 no answer; ¶17 in the evening she calls her own name (nothing is said of the echo) |
+| ¶5 every evening his call, and 来啦; bare feet | ¶9 no answer; ¶17 in the evening she calls her own name; ¶22 barefoot children; ¶26 every house calls |
 | ¶6 扑通 | ¶15 扑通 and the ring; ¶25 扑通 and the ring |
 | ¶9 抹平 | ¶12, ¶27 填平 |
 | ¶11 she will not drink one drop | ¶19 in the drought, still not one drop |
-| ¶17 with a stone she makes no sound | ¶21 the turtle speaks; she makes no sound |
+| ¶13 stones past counting | ¶27 not all carried yet |
 
 **For the pictures**
 
 - *The bird's size*: a crow's, always. Beside the rock or a branch in the near shots. One bird only, in every picture;
   the red bird is in ¶4 alone.
-- *Flights*: (a) taking off from the rock, the twig already in her beak, wings half open; (b) over land: seen from the
-  side and a little above, wings beating, the camera travelling with her while mountains slide past below; (c) leaving
-  (¶13, ¶26): seen from behind, growing smaller toward the western mountains. She never hangs in one place in the air
-  and never turns round in the shot.
-- *Twig and stone*: in her beak from the first frame to the last, except where it falls (¶14, ¶15). There, start with it
-  in the beak low over the water. ¶18, ¶21 and ¶23: it never falls. ¶25: the ring on the water alone, no bird.
+- *Flights*: (a) taking off from the rock, the twig or the stone already in her beak, wings half open; (b) over land: seen
+  from the side and a little above, wings beating, the camera travelling with her while mountains slide past below; (c)
+  leaving (¶13, ¶26): seen from behind, growing smaller toward the western mountains. She never hangs in one place in the
+  air and never turns round in the shot.
+- *Twig and stone*: the twig is in ¶14 only, the stone from ¶15 on. In her beak from the first frame to the last, except
+  where they fall (¶14, ¶15). There, start with it in the beak low over the water. ¶18 and ¶21: it never falls. ¶25: the
+  ring on the water alone, no bird.
+- *Worn* (¶17): a chipped white beak and a few ragged feathers, no blood. She falls into the water once, far off and small.
 - *Calling*: only with an empty beak (¶10, ¶17 evening, ¶26).
 - *Sea and fields* (¶22, ¶23): two separate pictures, the mulberry plain and then the sea at its old level. Never one
-  turning into the other within a shot.
-- *Witnesses*: the turtle (¶20) and 麻姑 (¶22, ¶24) are never in one picture with 精卫. Their words are heard, not written.
+  turning into the other within a shot; no children or planters in the picture where the sea is back.
+- *Witnesses*: the turtle and its frog (¶20) and 麻姑 (¶24) are never in one picture with 精卫. Their words are heard, not
+  written.
 - *Flood* (¶18): slanting rain and tilted wings, no tall curling waves.
-- *¶7–9*: the girl is last seen running, laughing, small on the wide wet sand, the wave still far off. She is not in ¶8
+- *¶7–9*: the girl is last seen running, laughing, small on the wide wet sand, the wave still behind her. She is not in ¶8
   or ¶9. The footprints' toes point to the water.
 
-**Pronunciation.** `柘树 = 这树; 发鸠 = 发究; 商汤 = 伤汤; 大鳖 = 大憋`. By ear: 女娃 (wá, rising), 精卫 (jīng wèi, not 警卫), 誓鸟
-(shì), 量不尽 (liáng), 种进 (zhòng), 麻姑 (má gū), 蓬莱 (péng lái).
+**Pronunciation.** `发鸠 = 发究; 商汤 = 伤汤; 大鳖 = 大憋`. By ear: 女娃 (wá, rising), 精卫 (jīng wèi, not 警卫), 誓鸟 (shì), 量不尽
+(liáng), 一粒一粒种 (zhòng), 没有涨 and 涨回来 (zhǎng), 麻姑 (má gū).
 
 **Readings.** Version 1 was read by an independent reader (spirit 4, sources 4, shape 3, ending 4, transitions 4, voice
 4, music 3, pictures 3, audience 3) and by a fact-checker (two findings that change the story, the vow to fill the sea
-and 炎帝 seeing the bird, and nine smaller ones; the two are gone). Version 2 has not been read by either.
+and 炎帝 seeing the bird, and nine smaller ones; the two are gone). Version 2 was read by a fresh fact-checker: two findings
+that change the story (麻姑's own question cut and 精卫's stone set in its place; the turtle speaking to 精卫) and one odd detail
+not declared (食者老而不死); the two are gone and the third is under Left out. The same checker went over version 3 and
+corrected this file; what is left is under For the owner.
 Not followed: the reader's meeting of father and bird (in no book), its shorter length (the owner wants the full one)
-and its spoken vow to fill the sea (the old oath is only not to drink); the fact-checker's sentences that keep all three
-names, the 漳 river and the comparison of the two evening calls (all cut instead).
+and its spoken vow to fill the sea (the old oath is only not to drink); the first fact-checker's sentences that keep all
+three names, the 漳 river and the comparison of the two evening calls (all cut instead).

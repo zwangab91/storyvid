@@ -112,7 +112,7 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| The tin soldier (the hero) | silent: a young man's face; the tale gives none | **One leg** (F8). He stands as firmly on it as the others on two (F9). silent: a painted cast-tin toy about 6 cm tall (his size in the story: held between two fingers, F58); slim, upright; a round, simple, serious young face, small dark eyes, rosy painted cheeks, no moustache; painted light-brown hair under the cap. **His left leg is missing from the hip: smooth metal there, nothing in its place.** The right leg is straight, with a black boot, in the middle under him. No crutch, no peg leg, no second boot; no base plate (our choice). In the stove he is bare grey tin (F67), and already so when the firelight first shows him: the paint never burns off. Bright paint until the fish. In ¶16–18 (our choice) the pictures don't settle where the colours went, the journey or sorrow, for nobody can say: he is wet, small or against the light, and his paint can't be made out | Red and blue uniform (F4); a cap, Kaskjet (F31); a musket with a bayonet, held in his arm (F3, F31, F40, F55, F68). silent: that it stands upright against his side, never sloped over the shoulder; red coat with a blue collar and one row of brass buttons, blue trousers, white crossed belts, a plain black shako with a small peak. **Our choice, not found in any source**: look for a dated picture of a Danish soldier or toy of the 1830s before the sheet is drawn | Youngest of the brothers, cast last (F2, F8); loves the dancer (F17). Must not look like: the soldier of *Fantasia 2000*, a nutcracker figure with a big jaw, a British guard in a bearskin, or a living boy in uniform |
+| The tin soldier (the hero) | silent: a young man's face; the tale gives none | **One leg** (F8). He stands as firmly on it as the others on two (F9). silent: a painted cast-tin toy about 6 cm tall (our choice: the maid holds him between two fingers, F58); slim, upright; a round, simple, serious young face, small dark eyes, rosy painted cheeks, no moustache; painted light-brown hair under the cap. **His left leg is missing from the hip: smooth metal there, nothing in its place.** The right leg is straight, with a black boot, in the middle under him. No crutch, no peg leg, no second boot; no base plate (our choice). In the stove he is bare grey tin (F67), and already so when the firelight first shows him: the paint never burns off. Bright paint until the fish. In ¶16–18 (our choice) the pictures don't settle where the colours went, the journey or sorrow, for nobody can say: he is wet, small or against the light, and his paint can't be made out | Red and blue uniform (F4); a cap, Kaskjet (F31); a musket with a bayonet, held in his arm (F3, F31, F40, F55, F68). silent: that it stands upright against his side, never sloped over the shoulder; red coat with a blue collar and one row of brass buttons, blue trousers, white crossed belts, a plain black shako with a small peak. **Our choice, not found in any source**: look for a dated picture of a Danish soldier or toy of the 1830s before the sheet is drawn (not seen yet: Vilhelm Pedersen's illustration to this tale, about 1850, on Wikimedia Commons) | Youngest of the brothers, cast last (F2, F8); loves the dancer (F17). Must not look like: the soldier of *Fantasia 2000*, a nutcracker figure with a big jaw, a British guard in a bearskin, or a living boy in uniform |
 | The other twenty-four soldiers | silent: as he is | The living image of each other (F7), two legs each (F9). Shown once or twice, as toys lying in rows in their open box, or a short row standing on the table seen from a little way off | As his (F4) | His brothers, from the same tin spoon (F2) |
 | The little dancer | silent: a young lady, Jomfru (F12) | Cut out of paper (F12); both arms stretched out (F15); stands on the tip of her toe, one leg lifted very high (F23, F16). silent: about the soldier's height; a flat paper figure with a crisp cut edge; round calm face, dark hair in a smooth bun, small dark eyes. From the front the lifted leg goes straight up behind her skirt, so it is hidden from him | A skirt of the sheerest linen, a narrow blue ribbon over the shoulder like a piece of drapery (F13), and in the middle of the ribbon a shining spangle as big as her whole face (F14). silent: white bodice, and the skirt to mid-calf, as dancers' skirts of the 1830s were longer than today's; white paper slippers, no crown, no wings | The one he loves; she never speaks (F63). Must not look like: Disney's ballerina in *Fantasia 2000*; a fairy; a living girl |
 | The troll in the snuffbox | silent: no age | Little and black (F25); he springs up out of the box. silent: a small goblin of Danish folk tales, about as tall as the soldier: coal-dark shaggy fur, a big knobbly nose, long tufted ears, thin arms, yellow eyes; from the waist down he stays in the box | silent: none, only his fur | A toy: the pop-up figure in a trick snuffbox (F25), who scolds the soldier (F26). An animal-like goblin: **never a dark-skinned person or a minstrel figure**, and not a jester or a clown like the one in *Fantasia 2000* |
@@ -125,12 +125,12 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 
 ## Places and things
 
-**Scale.** He is as tall as a finger. Everything round him keeps its real size, seen from down where he is.
+**Scale.** He is about as tall as a finger (our choice; the book gives no size). Everything round him keeps its real size, seen from down where he is.
 
 | what | the book | for the pictures |
 |---|---|---|
 | The box of soldiers | A box with a lid, where all twenty-five lie (F5, F18) | silent: a plain wooden box, two hands wide, no writing on it. Its dark is the first of three: box, plank, fish (F41, F54) |
-| The parlour and its table | Toys stand on the table (F11); it is the same room at the end (F60) | silent: a Danish parlour of the 1830s: scrubbed floor, pale green walls, a wooden table under a tall window with a deep sill, the iron stove against the far wall. **Draw the same room, table and stove in ¶1–7 and ¶17–21.** In ¶17–18 he stands on that table (F58a), facing the castle |
+| The parlour and its table | Toys stand on the table (F11); it is the same room at the end (F60) | silent: a Danish parlour of the 1830s: scrubbed floor, pale green walls, a wooden table under a tall window with a deep sill, the iron stove against the far wall. **Draw the same room, table and stove in ¶1–7 and ¶17–22.** In ¶17–18 he stands on that table (F58a), facing the castle |
 | The paper castle | Paper, with an open door (F11, F12) | silent: painted card, about 30 cm high, pale walls and a blue roof. The dancer stands in its doorway from ¶3 until the wind takes her in ¶21 |
 | The spangle | Shining, as big as her whole face (F14); burnt coal-black (F73) | silent: that it is a round, flat, gold-coloured disc. The same disc, black, in the ashes: it must be easy to know again |
 | The snuffbox | On the table; its lid springs open; no tobacco in it (F19, F25) | silent: an oval box, dark red lacquer, plain lid, a little longer than the soldier, so that it hides him when he lies behind it in ¶4 (F19); in ¶5–6 he stands beside it on his one leg (F24) |
@@ -142,7 +142,7 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 | The plank | A long board over the gutter, dark beneath (F41) | silent: thick wooden boards laid flat over the channel, thin lines of light between them |
 | The canal | Big; the gutter plunges into it (F48) | silent: a stone-walled town canal, the water a good metre below the gutter's mouth: a waterfall for him, a small spout for a person; still water, a moored sailing boat far off |
 | Inside the fish | Darker than under the plank, and narrow (F54) | silent: a close, dark, grey-pink hollow, only his outline and a glint on the bayonet; nothing bloody |
-| The market and the kitchen | Sold at the market, opened in the kitchen with a big knife (F57) | silent: a fish stall by the canal; then a whitewashed kitchen, the fish on a board. Show the light and the maid's glad face, not the cut |
+| The kitchen | The fish is opened there with a big knife (F57). The market (F57) is not named in the film and needs no picture | silent: a whitewashed kitchen, the fish on a board. Show the light and the maid's glad face, not the cut (our choice: the book says only that "someone" cries "Tin soldier!", F56) |
 | The stove | A room stove, Kakkelovn (F64); a fire is burning in it (F66) | silent: a black cast-iron stove on short legs, its small door open and the flames orange behind it, higher than his cap |
 | The tin heart | A little tin heart (F72) | silent: smooth, silver-grey, no bigger than the maid's fingertip, in grey ash in the light of the window |
 
@@ -156,42 +156,62 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 | 1 | It was his birthday. | F6 |
 | 2 | They were all alike, except one. | F7 |
 | 2 | He had only one leg, for he was made last, and there was not enough tin for two. | F8 |
-| 2 | But on his one leg he stood as firm and steadfast as the others on two. | F9 |
+| 2 | But on his one leg he stood as firm and steadfast as the others on two. | F9, F24 |
 | 3 | On the table stood a paper castle, and in its doorway a little dancer, cut out of paper too. | F11, F12, F15 |
 | 3 | On her blue ribbon shone a spangle as big as her face. | F13, F14 |
 | 3 | She held one leg up so high that the tin soldier could not see it, and thought she had only one, like him. | F16 |
 | 4 | "That would be a wife for me," he thought. | F17 |
 | 4 | "But she lives in a castle. | F18 |
-| 4 | I have only a box, with twenty-five of us in it. Still, I must get to know her." And from behind a snuffbox he watched her. | F18, F19 |
-| 5 | At night, when everyone had gone to bed, the toys paid visits, made war and held a ball. Only two never stirred: the little dancer, on the tip of her toe, and the tin soldier, just as steadfast on his one leg. He never took his eyes off her. | F20, F21, F22, F23, F24 |
-| 6 | The clock struck twelve, and snap! off sprang the lid of the snuffbox. There was no snuff in it, but a little black troll. "Tin soldier, keep your eyes to yourself!" | F25, F26 |
+| 4 | I have only a box, with twenty-five of us in it. | F18 |
+| 4 | Still, I must get to know her." | F18 |
+| 4 | And from behind a snuffbox he watched her. | F19 |
+| 5 | At night, when everyone had gone to bed, the toys paid visits, made war and held a ball. | F20, F21 |
+| 5 | Only two never stirred: the little dancer, on the tip of her toe, and the tin soldier, just as steadfast on his one leg. | F22, F23, F24 |
+| 5 | He never took his eyes off her. | F24 |
+| 6 | The clock struck twelve, and snap! off sprang the lid of the snuffbox. | F25 |
+| 6 | There was no snuff in it, but a little black troll. | F25 |
+| 6 | "Tin soldier, keep your eyes to yourself!" | F26 |
 | 6 | The tin soldier pretended not to hear. | F27 |
 | 6 | "Just wait till tomorrow!" said the troll. | F28 |
 | 7 | In the morning the children stood him on the windowsill. | F29; ours: that the children do it (the book: he was put in the window when the children were up) |
-| 7 | All at once the window flew open. Was it the troll, or only the draught? Down he fell, three floors, and landed on his cap, his bayonet stuck between the cobblestones, his one leg in the air. | F30, F31 |
-| 8 | The maid and the little boy hurried down to look. They almost stepped on him, and never saw him. | F32 |
+| 7 | All at once the window flew open. | F30 |
+| 7 | Was it the troll, or only the draught? | F30 |
+| 7 | Down he fell, three floors, and landed on his cap, his bayonet stuck between the cobblestones, his one leg in the air. | F30, F31 |
+| 8 | The maid and the little boy hurried down to look. | F32 |
+| 8 | They almost stepped on him, and never saw him. | F32 |
 | 8 | He had only to call, "Here I am!" | F33 |
 | 8 | But he was in uniform, and did not think it proper to shout. | F34 |
-| 9 | Then came the rain, and after the rain, two street boys. | F35, F35a |
-| 9 | They folded a newspaper into a boat and stood him in it. Away he sailed down the gutter, and they ran beside him, clapping. | F36, F37 |
+| 9 | Then came the rain, and after the rain, two street boys. | F35 |
+| 9 | They folded a newspaper into a boat and stood him in it. | F36 |
+| 9 | Away he sailed down the gutter, and they ran beside him, clapping. | F36, F37 |
 | 10 | What waves there were in that gutter! | F38 |
 | 10 | The boat rocked and spun, and the tin soldier trembled. | F39 |
 | 10 | But he looked straight ahead, his musket in his arm. | F40 |
 | 11 | Then the boat shot under a long plank, and it was as dark as in his box. | F41 |
-| 11 | "This is the troll's doing," he thought. "But if only the little dancer were here in the boat, I would not mind if it were twice as dark." | F42 |
+| 11 | "This is the troll's doing," he thought. | F42 |
+| 11 | "But if only the little dancer were here in the boat, I would not mind if it were twice as dark." | F42 |
 | 12 | Out came a great water rat. | F43 |
 | 12 | "Show me your passport!" | F44 |
 | 12 | The tin soldier said nothing, and held his musket tighter. | F45 |
-| 12 | The boat rushed on, and the rat after it, gnashing his teeth. "Stop him!" he cried to the sticks and straws. "He hasn't paid the toll! He hasn't shown his passport!" | F46, F47 |
-| 13 | Where the plank ended, the gutter plunged into a canal. To him it was a great waterfall. | F48 |
+| 12 | The boat rushed on, and the rat after it, gnashing his teeth. | F46 |
+| 12 | "Stop him!" he cried to the sticks and straws. | F46, F47 |
+| 12 | "He hasn't paid the toll! | F47 |
+| 12 | He hasn't shown his passport!" | F47 |
+| 13 | Where the plank ended, the gutter plunged into a canal. | F48 |
+| 13 | To him it was a great waterfall. | F48 |
 | 13 | He never blinked. | F49 |
 | 13 | The boat spun three or four times, filled to the brim, and the water closed over his head. | F50, F51 |
-| 14 | "Now I shall never see the little dancer again," he thought. Then the paper came apart, and a great fish swallowed him. | F52, F53 |
+| 14 | "Now I shall never see the little dancer again," he thought. | F52; ours: that he says it to himself in words (the book: he thought of her, "whom he should never see again") |
+| 14 | Then the paper came apart, and a great fish swallowed him. | F53 |
 | 15 | It was darker in there than under the plank, and very narrow. | F54 |
 | 15 | But the tin soldier lay steadfast, his musket in his arm. | F55 |
-| 16 | The fish darted and twisted, and at last lay still. Bright light broke in, and a voice cried, "Tin soldier!" The fish had been caught and sold, and in the kitchen the maid had cut it open. | F56, F57 |
-| 17 | She carried him between two fingers into the parlour, and they stood him on the table. How strange the world can be! | F58, F58a, F59 |
-| 17 | It was the very same room, the same children, and there was the little dancer, still on one leg, her spangle shining. She was steadfast too. | F14, F60, F61; ours: that her spangle is shining now, before the fire |
+| 16 | The fish darted and twisted, and at last lay still. | F56 |
+| 16 | Bright light broke in, and a voice cried, "Tin soldier!" | F56 |
+| 16 | The fish had been caught and sold, and in the kitchen the maid had cut it open. | F57 |
+| 17 | She carried him between two fingers into the parlour, and they stood him on the table. | F58, F58a |
+| 17 | How strange the world can be! | F59 |
+| 17 | It was the very same room, the same children, and there was the little dancer, still on one leg, her spangle shining. | F14, F60, F61; ours: that her spangle is shining now, before the fire |
+| 17 | She was steadfast too. | F61 |
 | 18 | The tin soldier nearly wept tears of tin, but that would not have been proper. | F62 |
 | 18 | He looked at her, and she looked at him, and neither said a word. | F63 |
 | 19 | Then one of the little boys threw him straight into the stove, and gave no reason at all. | F64 |
@@ -210,70 +230,87 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 
 ## Ours
 
-Nothing large: no event, no thought and no spoken line is added, and the film ends where Andersen does.
+Of the 77 sentences, 70 rest wholly on the book and 7 have something of ours; none is wholly ours. No event and no cause
+is added, and the film ends where Andersen does. The largest first:
 
-- "And there she was, beside him", for the book's "to the tin soldier" (F69): it answers his wish in the boat, "if
-  only the little dancer were here in the boat" (F42).
-- The same boy lifts the lid of the box; the children themselves stand him on the windowsill. The book uses the passive
-  for both.
-- That it is the parlour's door that opens (the book: "a door"), and that her spangle is shining when he sees her again.
-- "Next morning" for the book's next day.
-- For the pictures only: the boy at the stove is not shown clearly, because the book doesn't say which boy he is; and
-  between the fish and the fire the soldier's paint can't be made out, because nobody can say where it went (both in
-  Characters).
+1. **"Now I shall never see the little dancer again," he thought** (¶14). The book says that he thought of her, "whom he
+   should never see again" (F52). We let him think it in words of his own.
+2. **"And there she was, beside him"** (¶21), for the book's "to the tin soldier" (F69). It answers his wish to have her
+   with him in the boat (F42).
+3. **The same boy lifts the lid of the box** (¶1), and **the children themselves stand him on the windowsill** (¶7). The
+   book uses the passive for both (F5, F29).
+4. **Her spangle is shining when he sees her again** (¶17). The book says "shining" once, at the start (F14).
+5. **It is the parlour's door that opens** (¶21; the book: "a door", F69), and **"next morning"** (¶22; the book: the next
+   day, F72).
+6. **For the pictures only:** every `silent:` entry in the two tables. The ones that matter: the soldier's face, the cut of
+   his uniform and his missing left leg; the troll's fur, nose and ears; a water vole for the rat; the boy at the stove not shown
+   clearly, because the book doesn't say which boy he is; and the soldier's paint, which can't be made out between the
+   fish and the fire, because nobody can say where it went.
 
 ## Left out
 
-All for length (the Danish has about 1,470 words, the film about 875). Nothing that remains has another cause or
-another order.
+All for length (the Danish has about 1,470 words, the film 874). Nothing that remains has another cause or another order,
+but three cuts shade someone a little:
 
-- **At the start:** the boy clapping his hands and setting the soldiers up on the table; that this one "comes to
+- **The troll sounds more like a real goblin than the book's.** "Det var saadant et Kunststykke" (it was a trick box, F25)
+  is not said. The lid, the missing snuff and the picture must show that he is a pop-up toy.
+- **The tin soldier seems more fearless.** In the book he holds himself as stiff as he can, for "nobody shall say of him
+  that he blinked" (F49), and the roar ahead "could well frighten a brave man". The film says only "He never blinked."
+- **He is not called modest.** In the book everyone wants to see the remarkable man who has travelled in a fish, "but the
+  tin soldier was not at all proud".
+
+What is not told:
+
+- **At the start:** the boy clapping his hands (F5) and setting the soldiers up on the table (F6); that this one "comes to
   something remarkable" (F10); the castle's windows, trees, looking-glass lake and wax swans; the dancer's
   outstretched arms and thin linen skirt (they are in the Characters table, for the pictures); "she is rather grand"
   and "that is no place for her"; that he lies down at full length behind the snuffbox (F19), which the picture shows.
 - **At night:** the others being put back in the box and rattling to get out; the nutcracker's somersaults, the slate
-  pencil, the canary who talks in verse; "it was a trick box" (F25: the lid, the missing snuff and the picture say it).
-- **In the street:** the speed of the fall; that they would have found him ("he had only to call" says it); the street
-  boy's "He must go sailing!" (F35a).
-- **In the boat:** "Where am I going now?"; that the rat lives under the plank (F43); the daylight and the roar ahead;
-  the water up to his neck.
+  pencil, the canary who talks in verse.
+- **In the street:** the terrible speed of the fall; that they would have found him ("he had only to call" says it); how
+  hard it rained (F35); the street boy's "He must go sailing!" (F35a).
+- **In the boat:** that his face doesn't change (F40); "Where am I going now?"; that the rat lives under the plank (F43);
+  the stream growing stronger, the daylight and the roar ahead; the water up to his neck.
 - **The two lines of verse** that ring in his ears as he sinks: "Fare, Fare, Krigsmand! / Døden skal Du lide!" They
   come from a children's singing game, "Bro, bro, brille", where the last child through is caught (Danish Wikipedia).
   "Fare" can be the noun "danger" or the verb "go"; Paull has "farewell". If the owner wants them back, after "Now I
   shall never see the little dancer again": *And in his ears rang an old song: "Danger, danger, warrior! Death you
   must endure."* (about 7 s more).
-- **The fish:** the flash like lightning; the market by name; the big knife; that everyone wanted to see the
-  remarkable man who had travelled in a fish, and he was not at all proud.
-- **At the end:** the toys and the castle on the table again; the sylph she flies like (the picture would draw a fairy).
+- **The fish:** the flash like lightning; the market by name; the big knife.
+- **At the end:** the toys and the castle on the table again; that the sight of her "moved the tin soldier" (F62: his tears
+  say it); the sylph she flies like (the picture would draw a fairy).
 
 ## Not what people remember
 
-- **No happy ending.** Disney's version in *Fantasia 2000* lets the soldier beat the jack-in-the-box and live with the
-  dancer. In the book both of them burn (F70, F71), and a tin heart and a black spangle are found (F72,
-  F73).
+- **No happy ending.** In *Fantasia 2000* Disney's soldier protects the dancer from an evil jack-in-the-box, and the story
+  ends happily (English Wikipedia, "Fantasia 2000"). In the book both of them burn (F70, F71), and a tin heart and a black
+  spangle are found (F72, F73).
 - **No rival and no fight.** The troll *is* a pop-up toy, in a trick snuffbox (F25: "det var saadant et Kunststykke"),
-  but he says two things, fights no one and never courts the dancer. The clown and the rivalry are the studio's.
-- **Nobody knows whether the troll did it.** At the window: troll or draught (F30). At the stove the storyteller
-  blames him with "bestemt", surely, and nobody sees him do anything (F65). The film says "It must have been the
-  troll's doing": a guess.
+  but he only speaks, twice, fights no one and never says that he loves the dancer.
+- **Nobody knows whether the troll did it.** At the window: troll or draught (F30). Under the plank it is the soldier who
+  blames him (F42), and at the stove the storyteller, with "bestemt", surely; nobody sees him do anything (F65). The film's
+  "It must have been the troll's doing" is a guess too.
 - **He could have called out.** It is "won't", not "can't": he did not find it proper to shout in uniform (F33, F34).
   Nor is it pride, which is Paull's word. The same reason stops his tears (F62).
-- **He is not quite motionless.** He lies down behind the snuffbox by himself (F19) and tightens his grip on the
-  musket (F45). Otherwise the world moves him.
+- **He is not quite motionless.** In the book he lies down behind the snuffbox by himself (F19; the film: "from behind a
+  snuffbox he watched her") and tightens his grip on the musket (F45). Otherwise the world moves him.
 - **The boy throws him in for no reason** (F64), not because he has only one leg or is broken.
 - **The dancer does not jump to him.** A door opens and the wind takes her (F69).
 - **A spangle, not a tinsel rose** (F14): the rose is Paull's.
 
 ## For the owner
 
-1. **A last line we left out.** An earlier draft closed with "There had not been enough tin for two legs. But there
+1. **A last line we left out.** The first draft closed with "There had not been enough tin for two legs. But there
    was enough for a whole heart." The film now ends as the book does, on her spangle "burnt black as coal", and
    explains nothing. Say so if you want the line back.
 2. **The verse** as he sinks is left out for length and for young children. Say so if it should come back.
-3. **The musket lies in his arm**, as in the Danish ("Geværet i Armen"), and not at his shoulder, as in the old
-   English version.
+3. **The musket lies in his arm**, as in the Danish ("Geværet i Armen"), and in the captions too (怀里抱着枪). The old
+   English version, and one of our two readers, have it at his shoulder.
 4. **Which boy throws him into the stove** the book does not say, and it may be the birthday boy. The picture won't
    show his face, so that the film doesn't say either.
+5. **His uniform.** The book gives only red and blue, a cap and a bayonet. The cut (red coat, blue collar, white belts, a
+   shako) is our guess, and no source has been found for it yet.
+6. **Length.** 874 words, about 408 s read aloud, a film of about 6 minutes: some 30 s over the usual 380 s.
 
 ## Working notes
 
@@ -289,8 +326,8 @@ left of her, black. The meaning is not said.
 were in that gutter!", "How strange the world can be!"), the feeling in small exact things and never named except by
 his own word, love. The joke of "proper" carries the sorrow.
 
-**Refrain.** "He looked straight ahead, his musket in his arm": Andersen's own (F3, F40, F55, F68), in the
-box, the boat, the fish and the stove.
+**Refrain.** "His musket in his arm", in the box, the boat, the fish and the stove: Andersen's own all four times (F3, F40,
+F55, F68). "Looked straight ahead" goes with it in the box and the boat (F3, F40).
 
 | planted | paid off |
 |---|---|
@@ -328,4 +365,5 @@ bare grey tin from the first frame, no paint burning off. ¶20–21: keep the da
 door until she flies. ¶21: she burns as one bright flare of light, no figure in flames. The stove is lit in ¶19 and
 its door is already open.
 
-**Sound.** Words to listen for in the recording: draught (as "draft"), bayonet, spangle, parlour.
+**Sound.** Words to listen for in the recording: draught (as "draft"), bayonet, spangle, parlour, and toll (¶12), which must not
+sound like "troll" (¶11).

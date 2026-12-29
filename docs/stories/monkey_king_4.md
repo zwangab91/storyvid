@@ -6,7 +6,8 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 - 吴承恩《西游记》 (Ming, usually dated 1592), 第三回 四海千山皆拱伏 九幽十類盡除名 (from the nap by the bridge to the end) and
   第四回 官封弼馬心何足 名注齊天意未寧 (whole). Chinese Wikisource, 西遊記/第003回 and 西遊記/第004回, read whole on 2026-12-29. The
-  page names no edition, so none is claimed here. The film follows this text alone.
+  page names no edition, and its talk page says the text follows no single one, so none is claimed here. The film follows
+  this text alone.
 - Passages of the same novel: 第一回 (why he went to sea), 第五回 (whose garden it is; that he never learns what the title is
   worth). 第八十三回 was read only for 哪吒's past (see For the owner); nothing in the film comes from it.
 - Parts 1 to 3 of the series, for what a viewer already knows.
@@ -42,6 +43,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F25 | They grow meek (ears flat, hooves together) and fat; half a month and more | 那些天馬見了他，泯耳攢蹄。倒養得肉肥膘滿。不覺的半月有餘 | 西遊記 第四回 |
 | F26 | Over wine he asks his rank | 猴王忽停杯問曰：「我這弼馬溫是個甚麼官銜？」 … 此官是個幾品？」眾道：「沒有品從。」 | 西遊記 第四回 |
 | F27 | "No rank: the highest, then?" | 沒品，想是大之極也？」眾道：「不大，不大 | 西遊記 第四回 |
+| F75 | At first he didn't know what the post was; he enjoyed himself in the stables until that day | 我初到任時不知，只在御馬監中頑耍。及今日問我同寮，始知是這等卑賤 | 西遊記 第四回 |
 | F28 | Lowest of all, a horse-minder | 這樣官兒最低最小，只可與他看馬 | 西遊記 第四回 |
 | F29 | His anger | 老孫在那花果山稱王稱祖，怎麼哄我來替他養馬 … 不做他，不做他 | 西遊記 第四回 |
 | F30 | He overturns the table and storms out; at the gate nobody dares to stop him | 忽喇的一聲，把公案推倒 … 直打出御馬監，徑至南天門 … 不敢阻當，讓他打出天門去了 | 西遊記 第四回 |
@@ -94,19 +96,19 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 孙悟空, from ¶12 齐天大圣 | three hundred and forty-two (F7); looks under thirty: 年不過三旬 (ch. 2) | under four feet: 身不滿四尺 (ch. 2); 一雙怪眼似明星，兩耳過肩查又硬 … 尖嘴咨牙 (ch. 4). silent: golden fur (Part 1's film), long tail | ¶1–¶5 and ¶8–¶11 silent: the red robe with the yellow sash, black boots, no armour. ¶7: 急整衣冠 (ch. 3), silent: the same robe with the winged gold crown. From ¶12 the ochre-yellow robe (F55). ¶13–¶15: 戴上紫金冠，貫上黃金甲，登上步雲鞋 (ch. 4). ¶17–¶19: 頂冠貫甲，甲上罩了赭黃袍，足踏雲履 (ch. 4) | the troop's king; Heaven's groom; Heaven's great nobody |
+| 孙悟空, from ¶13 齐天大圣 | three hundred and forty-two (F7); looks under thirty: 年不過三旬 (ch. 2) | under four feet: 身不滿四尺 (ch. 2); 一雙怪眼似明星，兩耳過肩查又硬 … 尖嘴咨牙 (ch. 4). silent: golden fur (Part 1's film), long tail | ¶1–¶5 and ¶9–¶12 silent: the red robe with the yellow sash, black boots, no armour. ¶7, ¶8: 急整衣冠 (ch. 3), silent: the same robe with the winged gold crown. From ¶13 the ochre-yellow robe (F55). ¶14–¶16: 戴上紫金冠，貫上黃金甲，登上步雲鞋 (ch. 4). ¶18–¶20: 頂冠貫甲，甲上罩了赭黃袍，足踏雲履 (ch. 4) | the troop's king; Heaven's groom; Heaven's great nobody |
 | The two men of the dream 勾死人 | silent: grown men | silent: pale, thin | silent: dark gaolers' coats, plain caps; a rope and a sheet of paper (F4) | servants of the dead |
 | The ten kings 十代冥王 | silent: elderly | more flustered than fierce (F9) | silent: dark red, blue and black court robes, square caps, long sleeves; each different | judges of the dead |
 | 龙王 敖广 | 老龍王 (ch. 3) | as in Part 3 | as in Part 3 | the first to complain |
 | 太白金星 | 老人 (ch. 3) | 金星笑道 (ch. 4). silent: short, round-shouldered, long white beard and brows | silent: pale silver-white robe, black gauze cap; 背著一角文書 (ch. 3) | Heaven's peacemaker; he fetches Wukong twice |
 | 玉帝 | silent: middle-aged, calm | silent: long black beard; first only a shape behind the curtain (F20) | silent: black and gold robe, flat crown with hanging beads | ruler of Heaven |
 | The gods 仙卿 | silent: all ages | silent: each face different | deep-red gauze robes set with stars, gilded flower-shaped crowns, jade hairpins, pearled shoes, purple sashes and gold seals (F72) | the court |
-| The officers of the stables 监官 (¶9) | silent: all ages | silent: four or five men, one of them broad and strong (a 力士) | silent: plain dark-green and brown short robes, soft black caps: poorer than the court | his fellow officers; they like him (F62) |
+| The officers of the stables 监官 (¶10) | silent: all ages | silent: four or five men, one of them broad and strong (a 力士) | silent: plain dark-green and brown short robes, soft black caps: poorer than the court | his fellow officers; they like him (F62) |
 | 独角鬼王 | silent: a man's prime | two of them (F64), one horn each (獨角). silent: broad, blue-grey skin, one taller than the other | silent: rough brown clothes; one carries the folded robe on both hands | his flatterers; they want to serve him |
-| 天兵 (¶13) | silent: young men | silent: many, small behind the Mighty Spirit | 槍刀劍戟 (ch. 4). silent: dark temple-mural armour | Heaven's army |
+| 天兵 (¶14) | silent: young men | silent: many, small behind the Mighty Spirit | 槍刀劍戟 (ch. 4). silent: dark temple-mural armour | Heaven's army |
 | 巨灵神 | silent | silent: a giant three times a man's height, dark face, round eyes | 結束整齊 (ch. 4). silent: bronze scale armour, bare arms; 宣花斧 (F37) | the vanguard |
 | 哪吒三太子 | a boy: 總角 (F39), 小哥 (ch. 4). silent: seven or eight; the milk teeth are a taunt (F40), no proof of his age | two small hair-knots, a fringe, hair above the shoulder (F39); fine-boned and fair: 骨秀更清妍 (ch. 4) | 甲冑齊整 (F39). silent: a child's red and gold scale armour, boots. No ring, no red sash, no wheels under his feet: those are 《封神演义》's. Here the fire wheel is a weapon in his hand (F41) | 托塔天王三太子 (ch. 4), 李天王's third son |
-| 五斗星君, the star lords (¶18) | silent: grown men of different ages | silent: five, each a different face | silent: the court's dress (F72) with a small gold star at the brow, as in Part 5 | they bring him to his house and drink with him; his "brothers" in Part 5 |
+| 五斗星君, the star lords (¶19) | silent: grown men of different ages | silent: five, each a different face | silent: the court's dress (F72) with a small gold star at the brow, as in Part 5 | they bring him to his house and drink with him; his "brothers" in Part 5 |
 | The troop | all ages | silent: browns, as in Part 1; the gibbon with the cream ruff among them | none; some with spears and swords (ch. 3) | his family |
 | The heavenly horses | – | a thousand (F23), swift and strong: 嘶風逐電精神壯 (ch. 4). silent: of every colour | none | they obey him (F25) |
 
@@ -126,8 +128,8 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | The robe | 赭黃袍 (F33) | plain ochre-yellow silk, wide sleeves, a little too long for him |
 | The flag | F35 | a tall pole at the cave, a big ochre-red flag; seen edge-on or folded by the wind |
 | 哪吒's six weapons | F41; 縛妖索子如飛蟒，降妖大杵似狼頭 (ch. 4) | one to a hand: sword, sabre, a rope that flies like a python, a heavy studded pestle, an embroidered ball, a small wheel of fire |
-| 齐天大圣府 | F49; two offices with a staff: 司俱有仙吏，左右扶持 (ch. 4) | a new red-pillared house, almost empty of furniture (the bareness is ours), a servant or two at the door; a white wall, and over it the tops of peach trees |
-| The two bottles | F50 | white porcelain, with a yellow silk ribbon |
+| 齐天大圣府 | F49; two offices with a staff: 司俱有仙吏，左右扶持 (ch. 4) | a new red-pillared house, almost empty of furniture (the bareness is ours), a servant or two at the door; a white wall, and over it the tops of peach trees; the peaches still half green (nearly ripe, ¶20) |
+| The two bottles | F50 | white porcelain, with a yellow silk ribbon; in ¶19 seen empty, on their sides, between him and the star lords |
 
 ## Lines
 
@@ -147,7 +149,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | 5 | 悟空绊了一跤，醒了。 | F12 |
 | 5 | 是梦吗？ | F12; ours: asked as a question (the book says that it was a dream) |
 | 5 | 可是从那天起，花果山的猴子，好多也跟那块仙石一样，不会老了。 | F13; ours: the stone, answering Parts 1 and 2 |
-| 5 | 当年，他怕有一天不能在一起，才漂过大海；如今，不用怕了。 | F53, F13; ours: setting the two side by side, the tie back to Part 1 |
+| 5 | 当年，他怕有一天不能在一起，才漂过大海；如今，不用怕了。 | F53, F13; ours: Part 1's reason for the voyage, and the looking back (in the book he went for himself) |
 | 6 | 龙王和阎王，都到天上去告状。 | F14, F15 |
 | 6 | 管天的玉帝要派兵，白胡子老头太白金星笑着说："不如给他个官做，把他留在天上。" | F16, F17; ours: the white beard and the smile |
 | 7 | 太白金星来请，悟空正想上天看看，一个筋斗，把老头儿甩在后头，先到了南天门。 | F18, F59, F60 |
@@ -157,7 +159,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | 8 | 神仙们吓坏了："该死了，该死了！" | F21 |
 | 9 | 玉帝说："头一回上天，不懂规矩，饶了他吧。" | F61, F70; ours: 头一回上天 as the Emperor's reason (in the book: he has only just got a human shape) |
 | 9 | 就封他做弼马温。 | F22 |
-| 9 | 悟空以为是大官，高高兴兴守着一千匹天马，睡着的也赶起来吃草。 | F23, F24, F27; ours: 以为是大官 said here (in the book he learns the rank only at the feast) |
+| 9 | 悟空以为是大官，高高兴兴守着一千匹天马，睡着的也赶起来吃草。 | F23, F24, F27, F75; ours: that he takes it for a high post from the first day (in the book he doesn't know, and guesses it is the highest only at the feast) |
 | 9 | 半个月，马儿养得又肥又壮，见了他，都乖乖低下头。 | F25; ours: the bowed heads, for the book's flat ears and gathered hooves |
 | 10 | 这天，马监的官儿们请他喝酒，悟空问："我这弼马温，是几品官？" | F26, F62 |
 | 10 | "没有品。" | F26 |
@@ -196,7 +198,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | 18 | 玉帝封了他，还给他造了一座大圣府，赏了两瓶酒："官大到顶了，可不许胡闹啊。" | F48, F49, F50 |
 | 19 | 悟空心满意足，拉着送他来的星官们，把两个酒瓶都喝空了。 | F51, F68 |
 | 19 | 天上地下最大的名字，是他的了！ | F48; ours: the storyteller's sum |
-| 19 | 星官们看看空瓶子，又看看他，谁也不敢说：那名字，也是空的。 | F47, F71; ours: their look, and so that they know |
+| 19 | 星官们看看空瓶子，又看看他，谁也不敢说：那名字，也是空的。 | F47, F71; ours: their look, that they know, and that they are afraid to say it |
 | 20 | 一阵风吹过墙来，香香的，甜甜的。 | ours: the scent over the wall |
 | 20 | 悟空抽了抽鼻子。 | ours: the gesture |
 | 20 | 墙那边，就是王母娘娘的蟠桃园。 | F49, F52 |
@@ -204,21 +206,28 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 ## Ours
 
-- **The star lords' look in ¶18**, 星官们你看我，我看你，没有人告诉他，那名字是空的. In the book the Evening Star names the title
-  empty in open court, before the ministers; Wukong is told only that it is the highest rank, and he never learns
-  otherwise (F71). That the star lords know, and keep silent before him, is ours.
-- **猴子们也有份了** in ¶5: the book strikes out the names and says that many monkeys no longer aged; it doesn't look back to
-  the voyage. In the book he went to sea for himself (F53).
-- **The scent of peaches over the wall**, and his sniff: the pull to Part 5. The garden next door is the book's (F49).
-- 硬要来 in ¶1: the Dragon King's version of how he lost the staff (F69). In the book's own telling, and in Part 3, the
-  dragons give it to be rid of him, and he threatens them for the armour.
-- 是梦吗, asked. The book answers yes (F12), and the names stay struck out all the same (F13).
-- 头一回上天 as the Jade Emperor's reason for mercy. True (F70), but in the book his reason is 初得人身.
-- The horses bow their heads. The book has their ears laid flat, which looks like anger in a picture.
-- 哪吒偏不走: that he won't be sent home. In the book he reads the flag, scoffs and strikes at once.
-- The threat to storm the throne hall comes after the axe breaks, not before the blow; the robe goes on after the title is
-  named, not before.
-- Small: the dark city, page by page, the Star's white beard, what 齐天 means.
+Of the 68 sentences, 49 are wholly from the book and 19 have something of ours in them. The largest first:
+
+- **The star lords' silence in ¶19**, 谁也不敢说：那名字，也是空的. In the book the Evening Star names the title empty in open court,
+  before the ministers (加他個空銜); Wukong is told only that it is the highest rank, and he never learns otherwise (F71). That the
+  star lords know, look from the empty bottles to him and are afraid to tell him is ours. The text no longer lets the Evening
+  Star say 空名 in ¶17, so the viewer first hears here that the name is empty.
+- **"Long ago he was afraid that one day they could not be together" in ¶5.** That is Part 1's reason, and ours: in the book he
+  goes to sea for himself, to escape the king of the dead (F53), though the troop weeps with him over death (俱以無常為慮). The
+  book strikes out the names and says that many monkeys no longer aged; it doesn't look back to the voyage. 不用怕了 is true for
+  many of them (多有不老者), not for all.
+- **The end of ¶20**: the scent of peaches over the wall, his sniff, and that the peaches are nearly ripe. The garden next door is
+  the book's (F49); in ch. 5 he eats them ripe.
+- 以为是大官 in ¶9: in the book he doesn't know what the post is (F75) and guesses "the highest" at the feast (F27).
+- 头一回上天 as the Jade Emperor's reason for mercy (¶9). True (F70), but in the book his reason is 初得人身.
+- 哪吒偏不走 (¶15): that he won't be sent home. In the book he reads the flag, scoffs and strikes at once.
+- The threat to storm the throne hall comes after the axe breaks, not before the blow (¶14); the robe goes on after the title is
+  named, not before (¶13).
+- 是梦吗, asked (¶5). The book answers yes (F12), and the names stay struck out all the same (F13).
+- The horses bow their heads (¶9). The book has their ears laid flat, which looks like anger in a picture.
+- 哄住他就是了 (¶17): Wukong's own word (怎麼哄我) in the Star's mouth.
+- Small: the recap; the dark city; page by page; the stone; the Star's white beard and smile; what 齐天 means; "the biggest name
+  in heaven or on earth".
 
 ## Left out
 
@@ -233,7 +242,8 @@ What is dropped, and why nothing that stays is changed by it.
 - The guards who bar the gate, his quarrel with the Star there, and his promise to bring his troop to Heaven: he goes in
   either way.
 - 武曲星君, who names the empty post; 未入流 as a term: 最低最小 says it.
-- That the guards at the gate let him go (不敢阻當): the picture must show it, no fight there. The caption says it.
+- That the guards at the gate let him go (不敢阻當): no line and no caption says it, so the picture must: no fight there.
+- That he and 哪吒 fight thirty rounds and are equal (不分勝負, F43): the sky full of weapons shows it.
 - 李天王 by name, and his wish to behead the Mighty Spirit; the honours given to him and to 哪吒 before the battle; the
   cave kings and beasts of the mountain: they decide nothing.
 - The horned demon kings made his captains, and 大王 forbidden from then on: Part 5 calls him 大圣.
@@ -256,39 +266,45 @@ What is dropped, and why nothing that stays is changed by it.
 
 ## For the owner
 
-- **The star lords' silence** (¶18) is the largest invention: it makes them party to the trick. Part 5 has him call the star
-  gods brothers and then has them besiege him, so it fits. To stay with the book, cut 星官们你看我，我看你.
+- **The star lords' silence** (¶19) is the largest invention: it makes them party to the trick. Part 5 has him call the star
+  gods brothers and then has them besiege him, so it fits. To stay with the book, cut the sentence 星官们看看空瓶子 … 也是空的;
+  then no line says that the name is empty.
 - **哪吒 in two films.** Here he is a small boy in armour with six arms; `docs/stories/nezha.md` follows 《封神演义》, where he
   has eight. Two designs, and the description should say that they come from two books. It must **not** say that the 哪吒 of
   《西游记》 has no lotus body or never quarrelled with his father: the same novel tells both in 第八十三回, as things long
   past (割肉還母，剔骨還父 … 碧藕為骨，荷葉為衣 … 後來要殺天王，報那剔骨之仇). This film leaves them out because ch. 4 does. The Dragon
   King of the East can share one design.
 - He strikes with a trick, from behind. It is the book's, and the film tells it straight.
-- **Length**: about 419 s by `storylen.py` (6.1 min), over the 360 to 380 s aimed at.
+- **The troop.** Many of the monkeys stop ageing here (¶5), and in Part 6 many are caught. No part says what becomes of them; the
+  book does, in ch. 28 (the series file, §4).
+- **Length**: 1,307 characters, about 423 s by `storylen.py` (6.1 min), over the 360 to 380 s aimed at.
 
 ## Working notes
 
 **Spirit**: he strikes his monkeys' names out of the book of death and writes himself a name as high as heaven, and heaven
 lets him have it because it is empty. At the end: triumph with a cold draught in it.
 
-**Ending**: the biggest name, and nobody tells him; then the scent over the wall. **Pull**: the peaches next door.
+**Ending**: the biggest name, two empty bottles, and nobody dares to tell him; then the scent over the wall. **Pull**: the peaches
+next door, nearly ripe.
 
 **Register**: Part 1's storyteller, drier; official titles told with a straight face.
 
 | Planted | Paid |
 |---|---|
-| ¶1 the staff got by force; ¶3, ¶4 the ten kings and their book | ¶6 the two complaints |
-| ¶2 老孙早就学会了长生不老 | ¶5 猴子们也有份了 (and Part 1's grief) |
-| ¶6 a post, to keep him in Heaven | ¶9 the lowest of all; ¶16 the highest, and empty |
-| ¶9 想必是大到顶了？ | ¶17 官大到顶了 |
-| ¶11 羞死人 | ¶12 a name as high as heaven |
-| ¶13 封我做齐天大圣，就不打 | ¶16 就让他叫 |
-| ¶14 奶牙 | ¶14 three heads and six arms |
-| ¶18 the star lords | Part 5 |
-| ¶19 the scent | Part 5 |
+| ¶1 the staff he came away with; ¶3, ¶4 the ten kings and their book | ¶6 the two complaints |
+| ¶2 老孙早就学会了长生不老; Part 1's 再也不能在一起了; Part 2 ¶17, the old monkeys who can't leap | ¶5 好多也跟那块仙石一样，不会老了 … 不用怕了 |
+| ¶6 a post, to keep him in Heaven | ¶10 the lowest of all; ¶18 the highest, and empty |
+| ¶9 以为是大官; ¶10 想必是大到顶了？ | ¶10 最低最小; ¶18 官大到顶了 |
+| ¶11 怎么哄我来养马 | ¶17 哄住他就是了 |
+| ¶12 羞死人 | ¶13 a name as high as heaven |
+| ¶14 封我做齐天大圣，就不打 | ¶17 就让他叫 |
+| ¶15 奶牙 | ¶15 three heads and six arms |
+| ¶18 两瓶酒 | ¶19 the empty bottles, the empty name |
+| ¶19 the star lords | Part 5 (his "brothers", then the besiegers); Part 6 (the doors) |
+| ¶20 the scent, 桃子，快熟了 (Part 2 ¶7: 桃子熟了七回) | Part 5 |
 
-**Hinge test**: 话说 · 梦里 · 他从耳朵里 · 一页一页 · 绊了一跤 · 告状 · 太白金星来请 · 玉帝说 · 这天，马监 · 哗啦 · 恭喜大王 · 两个独角鬼王 · 天兵 · 小娃娃 ·
-三十回合 · 玉帝还要 · 老头儿又 · 心满意足 · 一阵风.
+**Hinge test**: 话说 · 梦里 · 他从耳朵里 · 一页一页 · 绊了一跤 · 告状 · 太白金星来请 · 灵霄宝殿里 · 玉帝说 · 这天，马监 · 哗啦 · 恭喜大王 · 两个独角鬼王 ·
+天兵 · 小娃娃 · 满天都是兵器 · 玉帝还要 · 老头儿又 · 心满意足 · 一阵风.
 
-**By ear**: 弼马温 bìmǎwēn; 灵霄 língxiāo; 哪吒 Nézhā; 勾 gōu; 簿 bù; 蟠桃 pántáo; 几品 jǐ pǐn; 该活 gāi huó; 硬要来 yìng yào lái; 脓包 nóngbāo;
+**By ear**: 弼马温 bìmǎwēn; 灵霄 língxiāo; 哪吒 Nézhā; 勾 gōu; 簿 bù; 蟠桃 pántáo; 几品 jǐ pǐn; 该活 gāi huó; 哄 hǒng; 空瓶子 kōng píngzi; 脓包 nóngbāo;
 斧柄 fǔbǐng.
