@@ -14,6 +14,26 @@ Cloud Run, dry runs and the owner's go-ahead, experiments vs films, verdicts as 
 the owner's word, never deleting from the bucket, public-domain stories only, Omni's default clip request, and keeping
 Eric Carle's name out of anything public.
 
+## Cost control (the owner's rules, 2026-12-29)
+
+They come before anything below that says otherwise. Why: the first 14 films averaged $134, 85 % of what they cost up
+to their inspection went to Omni clips ($0.66 each; a picture is $0.055), and half of the $134 went to the judge-led
+rounds between the first full cut ($35) and the inspection ($28 more).
+
+1. **No clip before the owner has approved the character sheets, the storyboard and every keyframe**, in writing, for
+   that film. The pictures run (Phase 3) has no `videos` stage and a `budget_usd` that cannot pay for the clips. Show
+   the owner each beat's line, picture and planned motion together; redraw until they say yes. Before showing them, ask
+   of each keyframe: is this the moment **before** the action, and does it agree with the line? (美猴王 v6: the egg drawn
+   already open, the beams already out of his forehead, a pool in the dry cave, raindrops that then hung still.)
+2. **Every frame of the first full cut is watched** (`references/inspection.md`), and its list decides the fix round.
+   The film judge's score steers nothing; the pair judge (`review=pairs`) helps choose between two takes.
+3. **Known fixes go into the first prompts** (`references/directing.md`), and size, age and culture are settled in
+   gate 1.
+4. **Three trials a scene.** A trial is one paid clip of the scene, the first included. A slip that looks like chance:
+   one more take. The same fault again: change the prompt or the keyframe, never send the same words. After the third,
+   stop paying for that scene and pivot: another shot, the action split or simplified, or the best take so far. A
+   fourth clip needs the owner's yes.
+
 ## The phases
 
 | Phase | What | Typical cost | Output |
@@ -278,7 +298,7 @@ on 4–6.
    got worse (step 4); write down what each fix did. That log becomes the owner's report, and it is how the
    catalogue grows.
 
-**When to stop**: the film judge gives 4 or more on all eight dimensions with no major issue, the free checks are clean,
+**When to stop**: the every-frame list has nothing left that the owner would remake, the free checks are clean,
 the film is at least 5:00, watching the contact grid and the joins shows nothing a viewer would stop on, and reading
 the cut as a story (`storysheet.py`, Phase 3 step 5's question at every beat) finds nothing that couldn't happen at
 that point. Also
