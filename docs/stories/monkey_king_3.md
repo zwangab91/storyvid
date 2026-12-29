@@ -153,7 +153,7 @@ like a lamp once he owns it.
 | 1 | 一回到花果山，就听见猴子们在哭。 | F3 |
 | 2 | "有个混世魔王，抢走了石盆石碗，还抓走了好多小猴！ | F4, F5, F20 |
 | 2 | 他来时是云，去时是雾，只知道住在北边，不知道有多远！" | F4, F6 |
-| 2 | "别怕，"悟空说，"我去找他。" | F7 |
+| 2 | 悟空说："别怕，我去找他。" | F7 |
 | 3 | 悟空翻着筋斗到了北边。 | F8, F64 |
 | 3 | 魔王走出洞来，身高三丈，一身黑甲，提着大钢刀，低头一看就笑了："你不到四尺高，又没兵器，也敢来找我？" | F9, F10, F11, F12, F14; ours: he bends his head to look |
 | 4 | 悟空说："你看我小，我要大也不难；你看我没兵器，我这两只手，够得着天边的月亮！" | F13 |
@@ -170,8 +170,9 @@ like a lamp once he owns it.
 | 7 | 悟空笑着说："小的们，我有姓了，姓孙！" | F23 |
 | 7 | 猴子们拍手大叫："大王是老孙，我们就是二孙、三孙、小孙……一家孙，一窝孙！" | F24 |
 | 8 | 老孙教小孙们练武，竹竿当枪，木片当刀。 | F25; ours: 老孙 and 小孙们, carrying on the joke |
-| 8 | 他想去傲来国买些真刀真枪，再一想，不如刮一阵大风，把兵器库搬个精光！ | F26, F27, F68 |
-| 8 | 个个都有了，只有悟空不满意：魔王那把刀又大又笨，不顺手。 | F28, F29 |
+| 8 | 这怎么行？ | F26; ours: the storyteller's question |
+| 8 | 悟空飞到傲来国，吸一口气，呼地一吹，把人家的兵器库搬了个精光！ | F26, F27, F68 |
+| 8 | 个个都有了真刀真枪，只有悟空不满意：魔王那把刀又大又笨，不顺手。 | F28, F29 |
 | 9 | 通背猿猴说："这铁板桥下的水，通到东海龙宫。 | F30, F31; ours: one speaks for the four old monkeys |
 | 9 | 何不问问老龙王？" | F31 |
 | 10 | 扑通！ | F32 |
@@ -186,7 +187,7 @@ like a lamp once he owns it.
 | 11 | 又抬来一柄画戟，七千二百斤。 | F38, F77 |
 | 11 | "也还轻，轻，轻！" | F38 |
 | 12 | 龙婆在后面说："海底那块神铁，这几天忽然放光，莫不是在等他？" | F39; ours: the wife alone speaks, and "waiting" (the book: due to appear, and to meet this sage) |
-| 12 | 龙王说："那是大禹治水时，量海有多深的，能有什么用？" | F40 |
+| 12 | 龙王说："那是大禹治水时，拿来量海水深浅的，能有什么用？" | F40 |
 | 12 | "管它呢，送给他，请他出门就是了。" | F41 |
 | 13 | 海底深处，金光万道。 | F42 |
 | 13 | 悟空上前一摸，是根大铁柱子，两丈多长。 | F42, F43 |
@@ -194,29 +195,28 @@ like a lamp once he owns it.
 | 13 | 铁柱子就短了几尺，细了一圈。 | F44 |
 | 13 | "再细些更好。" | F45 |
 | 13 | 它真的又细了。 | F45 |
-| 14 | 悟空拿出来一看，两头是金箍，中间是黑铁，刻着一行字：如意金箍棒，一万三千五百斤。 | F46, F47 |
+| 14 | 悟空拿出来一看，两头是金箍，中间是黑铁，名叫如意金箍棒，重一万三千五百斤。 | F46, F47 |
 | 14 | "好宝贝，果然如意！" | F48; ours: said aloud, and sure of it (in the book he thinks "it must") |
 | 15 | 他耍起棒来，乌龟缩脖子，鱼虾藏脑袋。 | F49 |
 | 15 | 悟空坐下不走了："还少一身衣裳。" | F50, F51 |
 | 15 | "没有。" | F74 |
 | 15 | "没有？ | F70 |
 | 15 | 那就拿你试试这根棒子！" | F70 |
-| 15 | 龙王慌了，赶紧敲钟打鼓，叫来三个弟弟，凑了一双步云鞋，一副黄金甲，一顶紫金冠。 | F70, F52, F78, F75, F53 |
-| 15 | 悟空穿戴好，一路打出门去："打扰，打扰！" | F54 |
-| 16 | 水花一分，悟空跳上铁板桥，浑身金灿灿的，一滴水也没有。 | F55 |
-| 17 | 他把金箍棒往地上一竖，猴子们抱的抱，推的推，它动也不动。 | F56; ours: the hugging and pushing (the book: they all come to lift it, like dragonflies shaking an iron tree) |
-| 17 | 悟空伸手就拿了起来："宝贝都有主人。 | F57, F58 |
-| 17 | 它在海底不知躺了几千年，偏偏今年放了光。" | F58; ours: 几千年 (the book: who knows how many hundreds or thousands) |
-| 18 | "小！小！小！" | F59 |
-| 18 | 金箍棒变成一根绣花针，藏进了耳朵。 | F59 |
-| 18 | 天黑了，悟空又把它变大，握在手里，走出洞外，把腰一弯，叫一声："我长高！" | F71, F60; ours: that it is evening; 我 and 高 round the book's one word 長, so that it is heard as zhǎng |
-| 19 | 悟空长到了万丈高，脑袋像大山，眼睛像闪电，手里的棒子顶到了天上。 | F61, F72 |
-| 19 | 他伸出另一只手，真的够着了天边的月亮。 | ours: that he really reaches the moon; in the book it is only his boast to the demon (F13) |
-| 20 | 一转眼，悟空又变回不到四尺高。 | F62, F12 |
-| 20 | 夜深了，他坐在洞口看月亮。 | ours: the night, and that he sits looking at the moon |
-| 20 | 耳朵里那根绣花针，也到家了。 | F62; ours: that the staff, too, has come home (from F58) |
-| 21 | 可是海底下，还亮着灯。 | ours: the night's other light |
-| 21 | 四个龙王正商量着写告状信，要送上天去。 | F63 |
+| 16 | 龙王慌了，赶紧敲钟打鼓，叫来三个弟弟，凑了一双步云鞋，一副黄金甲，一顶紫金冠。 | F70, F52, F78, F75, F53 |
+| 16 | 悟空穿戴好，一路打出门去："打扰，打扰！" | F54 |
+| 17 | 水花一分，悟空跳上铁板桥，浑身金灿灿的，一滴水也没有。 | F55 |
+| 18 | 他把金箍棒往地上一竖，猴子们抱的抱，推的推，它动也不动。 | F56; ours: the hugging and pushing (the book: they all come to lift it, like dragonflies shaking an iron tree) |
+| 18 | 悟空伸手就拿了起来："宝贝都有主人。 | F57, F58 |
+| 18 | 它在海底不知躺了几百几千年，偏偏今年放了光。" | F58 |
+| 19 | 天黑了，悟空握着金箍棒，走出洞外，把腰一弯："大！大！大！" | F71, F60; ours: that it is evening; 大 for the book's one word 長 |
+| 20 | 他一下子有万丈高，脑袋像大山，眼睛像闪电，手里的棒子顶到了天上。 | F61, F72 |
+| 20 | 他伸出另一只手，真的够着了天边的月亮。 | ours: that he really reaches the moon; in the book it is only his boast to the demon (F13) |
+| 21 | "小！小！小！" | F59 |
+| 21 | 一转眼，悟空又不到四尺高了，金箍棒变成一根绣花针，藏进了耳朵。 | F62, F12, F59 |
+| 21 | 夜深了，他坐在洞口看月亮。 | ours: the night, and that he sits looking at the moon |
+| 21 | 耳朵里那根针，也到家了。 | F62; ours: that the staff, too, has come home (from F58) |
+| 22 | 可是海底下，还亮着灯。 | ours: the night's other light |
+| 22 | 四个龙王正商量着写告状信，要送上天去。 | F63 |
 
 ## Ours
 

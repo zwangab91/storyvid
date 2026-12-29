@@ -139,7 +139,7 @@ the Great Sage; hooks through his shoulders.
 
 | ¶ | sentence | from |
 |---|---|---|
-| 1 | 话说齐天大圣孙悟空，偷吃了天上的仙桃、仙酒和金丹。 | F1; ours: the recap for a new viewer, joining Part 5 |
+| 1 | 话说齐天大圣孙悟空，偷了天上的仙桃、仙酒和金丹。 | F1; ours: the recap for a new viewer, joining Part 5 |
 | 1 | 玉帝派十万天兵，围住花果山，打了一天，一只猴子也没捉到。 | F2, F3 |
 | 2 | 观音菩萨说："我知道一位神，一定捉得住他。" | F4 |
 | 2 | 那就是玉帝的外甥，二郎神。 | F5 |
@@ -147,19 +147,19 @@ the Great Sage; hooks through his shoulders.
 | 2 | 六个兄弟架着鹰，牵着狗，跟在后面。 | F7; ours: that the hawk and the hound are already at the cave (the book keeps them in camp until ¶4) |
 | 3 | 大圣笑嘻嘻地举起金箍棒："你是哪里来的小将？" | F8 |
 | 3 | 两个人打了三百多个回合，不分胜负。 | F9 |
-| 3 | 二郎神摇身一变，身高万丈，青脸红头发，手里的枪像一座山峰。 | F10, F61 |
+| 3 | 二郎神摇身一变，身高万丈，青脸獠牙红头发，手里的枪像一座山峰。 | F10, F61 |
 | 3 | 大圣也摇身一变，跟他一样高，连脸都一模一样，手里的棒像顶天的柱子。 | F11, F62 |
 | 3 | 云彩，才到他们的腰。 | ours: the clouds, to measure the giants by |
 | 4 | 脚底下，六个兄弟带着神兵、鹰和狗，冲进了猴群。 | F63 |
-| 4 | 猴子们丢了刀枪，跑的跑，喊的喊，像半夜里受惊的小鸟，好多都给捉走了。 | F13, F64 |
+| 4 | 猴子们丢了刀枪，像半夜里受惊的小鸟，好多都给捉走了。 | F13, F64 |
 | 4 | 大圣低头看见，心里一慌，收了法术，转身就往水帘洞跑。 | F14, F15 |
 | 5 | 六个兄弟挡住了洞口。 | F15 |
 | 5 | 大圣把金箍棒变成绣花针，藏进耳朵，自己变成一只麻雀，飞上了树梢。 | F16 |
 | 5 | 二郎神变成一只老鹰，扑了过来。 | F17; ours: the plain word 老鹰 for the book's 鷂鷹, for the ear |
-| 5 | 大圣变成一条鱼，钻进水里。 | F18 |
-| 5 | 二郎神变成一只鱼鹰，等在水面上。 | F19 |
-| 5 | 大圣变成一条水蛇，溜进草里。 | F20 |
-| 5 | 二郎神变成一只灰鹤，伸着尖尖的长嘴，来了。 | F21 |
+| 5 | 麻雀往水里一扎，成了一条鱼。 | F18 |
+| 5 | 老鹰往水面一落，成了一只鱼鹰，张嘴就啄。 | F19 |
+| 5 | 那鱼尾巴一甩，成了一条水蛇，溜进草里。 | F20; ours: the flick of the tail |
+| 5 | 鱼鹰一拍翅膀，成了一只灰鹤，伸着尖尖的长嘴，来了。 | F21; ours: the beat of the wings |
 | 6 | 灰鹤刚要啄，大圣就地一滚，滚下山崖，变成一座土地庙：嘴巴是庙门，牙齿是门板，舌头是菩萨，眼睛是窗户。 | F21, F22, F23; ours: that he rolls to dodge the crane (in the book he is a bustard by then, and a pellet knocks him down) |
 | 6 | 只有尾巴没处放，就竖在后面，变成一根旗杆。 | F24 |
 | 7 | 二郎神追来一看，笑了："庙我见多了，哪有旗杆竖在后面的！我先捣他的窗户，再踢他的门！" | F25, F26 |
@@ -167,44 +167,42 @@ the Great Sage; hooks through his shoulders.
 | 7 | 小庙猛地一跳，跳进云里去了。 | F28; ours: the clouds |
 | 8 | 李天王举起照妖镜一照，哈哈大笑："二郎，快去！那猴子到你家去了！" | F29; ours: that Li says 二郎 (the book: 真君), the only name the film has taught |
 | 8 | 原来，大圣变成了二郎神的样子，正坐在二郎庙里，看庙的小鬼一个个给他磕头呢。 | F30 |
-| 8 | 二郎神冲进庙门，小鬼们慌了："又来了一个爷爷！" | F31, F67; ours: that they cry out after he bursts in (in the book, just before) |
-| 8 | 大圣变回猴子："别嚷，这庙已经姓孙了！" | F31 |
-| 9 | 两个人打出庙门，又打回花果山，六个兄弟也围了上来。 | F32, F69 |
-| 9 | 太上老君站在南天门上，从胳膊上取下一个圈子，往下一丢，正打中大圣的头。 | F33, F34 |
+| 8 | 小鬼们忽然慌了："又来了一个二郎爷！" | F67; ours: 二郎爷 for the book's 爺爺, for the ear |
+| 8 | 二郎神冲进庙门，大圣变回猴子："别嚷，这庙已经姓孙了！" | F31 |
+| 9 | 两个人一路打回花果山，六个兄弟围了上来。 | F32, F69 |
+| 9 | 南天门上，太上老君要帮二郎神一把，从胳膊上取下一个圈儿，往下一丢，正打中大圣的头。 | F33, F34; ours: his aim said by the storyteller |
 | 9 | 大圣爬起来就跑，二郎神的狗追上来，一口咬住他的腿肚子。 | F35, F36 |
 | 9 | 大圣骂道："你不去咬你家主人，却来咬老孙！" | F36 |
-| 9 | 大家一拥而上，把他捆得紧紧的，叫他再也变不了。 | F37; ours: that tight ropes are what stop his changes (the book: hooks through the collarbones) |
+| 9 | 大家一拥而上，把他捆得紧紧的，叫他变不出花样来。 | F37; ours: that tight ropes are what stop his changes (the book: hooks through the collarbones) |
 | 10 | 押到天上的斩妖台，刀砍，砍不动；斧剁，剁不进；火烧，烧不着；雷打，打不伤。 | F38, F39 |
 | 10 | 太上老君说："我的五葫芦金丹，全在他肚子里呢！放进八卦炉去炼，炼出金丹，他也就烧成灰了。" | F40, F41 |
-| 11 | 大圣被推进了八卦炉，童子们扇起扇子，扇得炉子里一片通红。 | F42; ours: the red glow |
+| 11 | 老君解开绳子，把大圣推进了八卦炉。 | F42 |
+| 11 | 童子们扇起扇子，扇得炉子里一片通红。 | F42; ours: the red glow |
 | 11 | 大圣钻到一个有风的角落。 | F43 |
 | 11 | 风一吹，火就过不来。 | F43 |
 | 11 | 可是风搅着烟，把他的两只眼睛熏得红红的。 | F44 |
-| 11 | 扇呀，扇呀，扇了七七四十九天。 | F42, F45; ours: that the fanning never stopped |
+| 11 | 扇了七七四十九天。 | F42, F45; ours: that the fanning never stopped |
 | 12 | 老君来开炉取丹了。 | F45 |
 | 12 | 大圣正揉着眼睛流眼泪，忽然看见一道亮光，纵身就跳！ | F46, F83 |
 | 12 | 咣当一声，他蹬倒了八卦炉。 | F47; ours: the sound (the book: 唿喇一聲) |
 | 12 | 老君伸手去抓，被他一甩，摔了个倒栽葱。 | F48 |
-| 13 | 金甲熏黑了，两只眼睛也熏坏了，通红通红的，从此就叫火眼金睛。 | F44; ours: the blackened mail |
+| 13 | 金甲熏黑了，两只眼睛熏得通红，红里透着金光，从此就叫火眼金睛。 | F44; ours: the blackened mail, and the gold in the red |
 | 13 | 他从耳朵里掏出绣花针，迎风一晃，又是那根金箍棒。 | F49 |
-| 13 | 这一回，他不偷桃子，也不偷酒，他要找玉帝算账！ | ours: what he is after; the book gives no aim here (F84) |
+| 13 | "这一回，老孙不偷桃，不偷酒，要坐玉帝的龙椅！" | ours: his words here (the book gives no aim here, F84; soon after, in ch. 7, he tells the Buddha that the Emperor is to move out and leave Heaven to him) |
 | 13 | 砰，砰，砰，星官们一扇一扇关上了门。 | F50; ours: the sound, and one door after another |
 | 13 | 四大天王呢？ | F50 |
 | 13 | 跑得没了影。 | F50 |
 | 14 | 他一直打到灵霄宝殿门外。 | F51 |
-| 14 | 王灵官举起金鞭，挡在门口："泼猴，哪里去！" | F52 |
-| 14 | 大圣也不答话，举棒就打。 | F53 |
-| 15 | 三十六员雷将也赶来了，刀枪斧头，一齐打来。 | F54, F55 |
+| 15 | 三十六员雷将赶来了，刀枪斧头，一齐打来。 | F54, F55 |
 | 15 | 大圣喝一声："变！" | F85; ours: the shout, borrowed from ch. 4 (here the book only has 搖身一變) |
 | 15 | 变出三个头，六条胳膊，三根金箍棒，像纺车一样转起来，呼呼呼，呼呼呼，谁也靠近不了。 | F56, F57 |
-| 16 | 跟天一样高的大圣，打到了玉帝的大殿门口。 | F51; ours: his title, said again here |
-| 16 | 四面八方，全是天神。 | F54, F86 |
-| 16 | 四面八方，他的猴子，一只也没有。 | ours: the book has no monkey with him here and does not remark on it |
-| 17 | 玉帝吃了一惊，传下圣旨，派人到西天去请如来佛祖。 | F58 |
-| 17 | 天黑了，金箍棒还在转，呼呼呼，呼呼呼。 | F56, F57; ours: that it goes on into the night |
+| 16 | 名字跟天一样高的大圣，和玉帝只隔着一道门。 | F51; ours: his title, said again here |
+| 16 | 四面八方，全是天神；他的猴子，一只也没有。 | F54, F86; ours: that none of his monkeys is there (the book has none with him, and does not remark on it) |
+| 17 | 玉帝派人到西天去请如来佛祖。 | F58 |
+| 17 | 天黑了，金箍棒还在转。 | F56, F57; ours: that it goes on into the night |
 | 17 | 忽然，大圣的三张脸，一齐转了过去。 | ours: he sees the light first |
 | 18 | 天亮了。 | ours: the hour |
-| 18 | 这一回，是从西边亮起来的。 | ours: the light that comes before the Buddha of the West |
+| 18 | 是从西边亮起来的。 | ours: the light that comes before the Buddha of the West |
 
 ## Ours
 

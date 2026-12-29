@@ -120,10 +120,10 @@ him, no sunset: see Not what people remember.
 | ¶ | sentence | from |
 |---|---|---|
 | 1 | 话说齐天大圣孙悟空大闹天宫，十万天兵挡不住他，八卦炉烧不坏他。 | F1, F2; ours: the recap for a new viewer, joining Part 6 |
-| 1 | 他变出三个头，六条胳膊，一直打到灵霄宝殿门外。 | F3, F11; ours: the order. In the book, and in our Part 6, he fights his way to the doors first and grows the heads there |
+| 1 | 他一直打到灵霄宝殿门外，变出三个头，六条胳膊。 | F3, F11 |
 | 2 | 这天早上，天是从西边亮起来的。 | ours: the light that closed Part 6, and the hour |
-| 2 | 玉帝请的如来佛祖来了。 | F4, F52 |
-| 2 | "都停下吧。" | F5 |
+| 2 | 玉帝从西天请来了如来佛祖。 | F4, F52 |
+| 2 | 如来说："都停下吧。" | F5 |
 | 2 | 雷将们退开了。 | F6 |
 | 2 | 大圣收了法术，又是那个小小的猴子，气呼呼地问："你是谁？ | F6, F7 |
 | 2 | 敢来管我！" | F7 |
@@ -136,12 +136,12 @@ him, no sunset: see Not what people remember.
 | 4 | 如来又问："你有什么本事？" | F12 |
 | 4 | "七十二般变化，长生不老，一个筋斗，十万八千里！" | F13 |
 | 4 | "那我和你打个赌。 | F14 |
-| 4 | 翻得出我的手掌心，天宫就是你的；翻不出，就回下界去，再修几劫。" | F14, F51 |
+| 4 | 一个筋斗翻得出我的手掌心，天宫就是你的；翻不出，就回地上去，再修几劫。" | F14, F51 |
 | 4 | 如来伸开右手，手掌像一片荷叶那么大。 | F15 |
 | 4 | 大圣心里直笑："这如来真傻。 | F16 |
 | 4 | 这么小的手，我怎么会跳不出去？" | F16 |
 | 5 | 他把金箍棒变小，藏进耳朵，纵身一跳，站在如来的手心里："我去了！" | F17, F58; ours: that it goes into his ear now (here the book says only that he put it away) |
-| 6 | 他像风车一样，翻呀翻呀，翻过了云海，翻过了星星。 | F18, F19; ours: the clouds and stars |
+| 6 | 他像风车一样，翻过了云海，翻过了星星。 | F18, F19; ours: the clouds and stars |
 | 6 | 前面没有路了，只有五根肉红色的大柱子，撑着青青的天。 | F20, F21, F53 |
 | 6 | "这就是天边了！" | F21, F27 |
 | 7 | 大圣怕如来不信，拔根毫毛，变成一支笔，在中间的柱子上写了一行大字：齐天大圣，到此一游。 | F22, F23; ours: that he fears he will not be believed (the book: he wants something to show) |
@@ -159,25 +159,26 @@ him, no sunset: see Not what people remember.
 | 10 | 有这样的事？ | F31 |
 | 10 | 我决不信！ | F31 |
 | 10 | 等我再去看看！" | F31 |
-| 10 | 他刚要跳，那只手翻了过来，把他推出天门，推到了人间。 | F32, F54 |
+| 10 | 他刚要跳，那只手翻了过来，把他推出天门，推下人间。 | F32, F54 |
 | 10 | 五根手指，变成了金、木、水、火、土五座连在一起的大山，轻轻地，把他压住了。 | F32, F33 |
 | 10 | 这座山，就叫五行山。 | F33 |
 | 11 | 天上又摆起了酒席，桃子端上来了，仙酒也端上来了。 | F34 |
 | 11 | 这一回，还是没有请他。 | ours: the echo of Part 5 |
-| 12 | 酒喝得差不多了，有人跑来报告："那大圣，把头伸出来了！" | F35, F55 |
+| 12 | 酒喝得差不多了，有人跑来报信："那大圣，把头伸出来了！" | F35, F55 |
 | 12 | 如来说："不要紧。" | F36 |
-| 12 | 他拿出一张纸条，上面六个金字，叫弟子贴在山顶的大石头上。 | F36, F37, F56 |
+| 12 | 他拿出一张纸条，上面六个金字，叫弟子贴在山顶上。 | F36, F37, F56 |
 | 12 | 那座山，就生了根。 | F37 |
-| 13 | 如来又叫来一位土地公公，和几位天神一起守着大圣："他闯了大祸。 | F38, F57; ours: that he gives the guards the reason (F61: he says as much, and harder, to his own disciples) |
+| 13 | 如来临走，心里不忍，叫来一位土地公公守着大圣："他闯了大祸。 | F38, F57; ours: that he gives the guard the reason (F61: he says as much, and harder, to his own disciples) |
 | 13 | 饿了，给他吃铁丸子；渴了，给他喝铜汁。 | F39 |
 | 13 | 等日子满了，自然有人来救他。" | F40 |
 | 14 | 一年，又一年；一百年，又一百年。 | F41, F59 |
-| 14 | 大圣头上长了青苔，鼻子边都是泥，耳朵里长了藤，藏着那根小小的金箍棒。 | F42, F58 |
+| 14 | 大圣只有头和一只手，露在石头外面。 | F49, F60; ours: one hand (the book: the hand crawls out) |
+| 14 | 头上长了青苔，耳朵里长了藤，藤里藏着那根小小的金箍棒。 | F42, F58 |
 | 14 | 两只眼睛，还是骨碌碌地转。 | F43 |
 | 14 | 石头不会老，他也不会老。 | F13; ours: the answer to Part 1's 石头不会老，可是我们会老 |
 | 15 | 五行山下，来了个挖野菜的小孩。 | F44 |
 | 15 | 挖着挖着，挖到了大圣的脸上。 | F44 |
-| 15 | 他一点儿也不怕："你叫什么名字？" | F45; ours: his question |
+| 15 | 小孩一点儿也不怕："你叫什么名字？" | F45; ours: his question |
 | 15 | "孙悟空。" | F46, F62; ours: that he gives the child this name (to that child, grown old, he calls himself 齊天大聖) |
 | 16 | "谁给你起的？" | ours: the child's question |
 | 16 | "不能说。" | F48; ours: that he is asked, and so answers |

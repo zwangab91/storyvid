@@ -150,17 +150,17 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 1 | 他满天闲逛，跟天上的星官称兄道弟。 | F3, F4 |
 | 1 | 有人怕他闲出事来，玉帝就叫他去管蟠桃园。 | F5, F6 |
 | 1 | 叫一只猴子，去管桃子！ | F6; ours: the storyteller's aside |
-| 2 | 蟠桃园里，花像胭脂，桃子压弯了树枝。 | F70 |
+| 2 | 蟠桃园里，桃子压弯了树枝。 | F70 |
 | 2 | 土地公公说："前面的树，三千年一熟；中间的，六千年；后面的，九千年，吃了跟天地一样长寿。" | F8, F9, F10 |
 | 3 | 一天，桃子熟了一大半。 | F12 |
-| 3 | 大圣说："我困了，要睡一会儿，你们都出去。" | F13, F82 |
+| 3 | 大圣对看园子的说："我困了，要睡一会儿，你们都出去。" | F13, F82 |
 | 3 | 人一走，他脱了衣帽，爬上大树，专挑熟透的吃。 | F13 |
 | 3 | 过了两三天，大圣又困了。 | F14; ours: told as his getting sleepy again |
 | 3 | 再过两三天，大圣又困了。 | F14; ours: told as his getting sleepy again |
-| 3 | 这一回，他真的困了，变成两寸长的小人儿，在桃叶底下睡着了。 | F20, F82; ours: "this time he really was", the end of the joke |
-| 4 | 王母娘娘要开蟠桃大会，派七个仙女，提着七只花篮，来摘桃子。 | F15, F16 |
+| 3 | 这一回，他真的困了，变得只有两寸长，在桃叶底下睡着了。 | F20, F82; ours: "this time he really was", the end of the joke |
+| 4 | 王母娘娘派七个仙女，提着七只花篮，来摘桃子。 | F15, F16 |
 | 4 | 前面的树，摘了两篮；中间的树，摘了三篮；走到后面一看，除了几个小青桃，只剩一个，一半红，一半白。 | F17, F18, F71 |
-| 5 | 青衣仙女拉下树枝，红衣仙女摘了桃子，手一松，树枝弹了回去，把小人儿弹醒了。 | F19, F83 |
+| 5 | 青衣仙女拉下树枝，红衣仙女摘了桃子，手一松，树枝弹了回去，把一个小不点儿弹醒了。 | F19, F83 |
 | 5 | 他一下子变大，正是大圣！ | F21 |
 | 5 | "哪里来的妖怪，敢偷我的桃！" | F21 |
 | 6 | "大圣息怒！ | F22 |
@@ -169,18 +169,18 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 6 | "老规矩：西天的佛祖，南海的观音，大大小小的神仙。" | F23 |
 | 6 | "可请我吗？" | F24 |
 | 6 | 仙女们你看看我，我看看你："不曾听说。" | F24; ours: the look they exchange |
-| 6 | "我是齐天大圣，请我坐头一把椅子，也不多呀！" | F72; ours: the chair (the book: the seat of honour, 席尊) |
+| 6 | "我是齐天大圣，头一把椅子，就该请我坐！" | F72; ours: the chair (the book: the seat of honour, 席尊) |
 | 7 | "住！住！住！" | F25 |
 | 7 | 大圣一念咒，七个仙女就定在桃树底下，眼睛睁得圆圆的。 | F25 |
-| 8 | 大圣自己去打听。 | F26 |
-| 8 | 瑶池里，酒席摆得整整齐齐，椅子一排一排，全空着。 | F30, F89; ours: the rows of chairs (the book has stools) |
+| 8 | 大圣自己去看。 | F26 |
+| 8 | 瑶池里，酒席摆得整整齐齐，椅子一排一排，全空着，没有一把是给他留的。 | F30, F89, F24; ours: the rows of chairs (the book has stools), and that none is kept for him (F24 said in the hall) |
 | 8 | 一阵酒香飘来，他的口水流下来了。 | F31 |
 | 8 | 他拔几根毫毛，变成瞌睡虫，飞到造酒的人脸上。 | F32, F88 |
 | 8 | 一个个打起呼噜来。 | F32, F45 |
 | 8 | 大圣抱着酒缸，喝了个痛快。 | F33; ours: his arms round the vat |
-| 9 | 喝着喝着，他醉了，摇摇摆摆往家走，走错了路，走到了太上老君的宫门口。 | F34, F35, F36 |
+| 9 | 喝着喝着，他醉了，摇摇摆摆往家走，却走到了太上老君的宫门口。 | F34, F35, F36 |
 | 9 | "来都来了，看看他去。" | F74 |
-| 9 | 老君不在家。 | F36; ours: that he is out (the book: not to be seen; he is preaching in a high pavilion) |
+| 9 | 里面一个人也没有。 | F36 |
 | 9 | 炉子边放着五个葫芦，装满了金丹。 | F37 |
 | 9 | "仙家的宝贝！ | F75 |
 | 9 | 我尝几粒。" | F38 |
@@ -193,35 +193,35 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 11 | 猴子们端来一碗椰子酒。 | F42 |
 | 11 | 大圣直咧嘴："不好喝！ | F42 |
 | 11 | 天上的酒，你们还没尝过呢。 | F43 |
-| 11 | 每人半杯，个个都长生不老！" | F44 |
+| 11 | 等我再去拿几坛，每人半杯，个个都长生不老！" | F44 |
 | 11 | 他翻回瑶池，打呼噜的，还在打呼噜。 | F45 |
 | 11 | 夹着两坛，提着两坛，又回来了。 | F46 |
 | 11 | 花果山也开了个仙酒会。 | F47 |
 | 11 | 请的是谁？ | ours: his question to the fairies, asked again |
 | 11 | 每一只猴子。 | F47; ours: said as a guest list |
 | 12 | 天上可乱了。 | ours: the storyteller's turn |
-| 12 | 仙女喊："大桃子没了！" | F48, F77; ours: the cry (in the book they report to the Queen Mother) |
+| 12 | 仙女们一能动，就喊："大桃子没了！" | F48, F77; ours: the cry (in the book they report to the Queen Mother) |
 | 12 | 造酒的喊："仙酒没了！" | F49; ours: the cry |
 | 12 | 太上老君也跑来了："金丹没了！" | F50; ours: that he comes running |
 | 12 | 玉帝大怒，派出十万天兵，十八张天罗地网，把花果山围得水泄不通。 | F52, F53 |
 | 13 | "大圣，祸事了！" | F54 |
 | 13 | 大圣端着酒碗："今朝有酒今朝醉，莫管门前是与非。" | F54, F90; ours: the bowl in his hand |
 | 13 | "大圣，他们在门口骂人！" | F55 |
-| 13 | "别理他。" | F55 |
+| 13 | "别理他们。" | F55 |
 | 13 | "大圣，门打破了！" | F56 |
-| 13 | 大圣这才站起来。 | F56; ours: that he gets up only now |
-| 13 | 来帮忙的妖王们，堵在铁板桥头，冲不出去。 | F78, F85; ours: 来帮忙 (in the book he orders them out first) |
+| 13 | 大圣这才站起来："妖王们，先上！" | F56, F85; ours: that he gets up only now |
+| 13 | 妖王们被天兵堵在铁板桥头，冲不出去。 | F78 |
 | 13 | "开路！" | F57 |
 | 13 | 大圣来了。 | F57 |
 | 14 | 跟他称兄道弟的星官们骂道："你偷桃，偷酒，偷金丹，还把酒偷回家来喝！" | F58, F4, F52; ours: the reminder that they were his friends (both facts are the book's) |
 | 14 | 大圣笑嘻嘻地说："都有，都有。 | F59 |
 | 14 | 你要怎么样？" | F59 |
-| 15 | 这一仗，打得鸟儿不敢飞，老虎满山跑。 | F68 |
 | 15 | 大圣一根金箍棒，挡住了李天王，挡住了哪吒，挡住了四大天王。 | F61 |
 | 15 | 太阳落山了，他拔一把毫毛，嚼碎了一喷："变！" | F60, F80 |
 | 15 | 满天都是大圣，满天都是金箍棒！ | F61, F62; ours: 满天 (the book: a thousand of him, fighting in mid-air) |
+| 15 | 哪吒被打退了，五个天王也被打退了。 | F62 |
 | 15 | 十万天兵打了一整天，一只猴子也没捉到。 | F60, F69 |
-| 16 | 铁板桥头，猴子们见了他，大哭三声，又大笑三声。 | F63 |
+| 16 | 猴子们见了他，大哭三声，又大笑三声。 | F63 |
 | 16 | "哭什么？" | F64 |
 | 16 | "妖王们都被抓走了。" | F64 |
 | 16 | "笑什么？" | F64 |
@@ -230,9 +230,8 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 16 | 天亮了，看我的。" | F65 |
 | 17 | 夜里，山下一圈一圈，全是天兵的灯火；头顶上一层一层，全是网。 | F66, F53; ours: the lights |
 | 17 | 大圣睡着了，缩成小小的一团，就像那天睡在桃叶底下。 | F86, F20; ours: how he lies, and the echo of the garden |
-| 18 | 天快亮了。 | F67 |
-| 18 | 一朵云，正朝花果山飞来。 | F67, F81; ours: whose cloud it is (the book's cloud at dawn is 惠岸's) |
-| 18 | 云上站着一位神将，还有一只鹰，一条狗。 | F81, F87; ours: that he comes at dawn, on a cloud, alone (the book: later that day, on a wind, with six brothers and soldiers) |
+| 18 | 后半夜，一朵云，正朝花果山飞来。 | F67, F81; ours: the hour, and whose cloud it is (the book's cloud at dawn is 惠岸's) |
+| 18 | 云上站着一位神将，六个兄弟架着鹰，牵着狗，跟在后面。 | F81, F87; ours: that they come by night, on a cloud (the book: later that day, on a great wind, with soldiers) |
 | 18 | 那条狗，抬起了鼻子。 | ours: the hound's nose |
 
 ## Ours
