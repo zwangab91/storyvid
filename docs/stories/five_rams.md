@@ -123,6 +123,8 @@ F1–F24 are the legend. F30 and after come from books that only lend detail.
 | F59 | The middle: yellow robes | 衣黄衣，服黄玉 | 礼记·月令 |
 | F60 | Autumn (the west): white robes | 衣白衣，服白玉 | 礼记·月令 |
 | F61 | The kapok buds in the first month, dark red and golden red; from afar like countless lanterns | 望之如億萬華燈 | 广东新语 卷25, 木棉 (only for the pictures) |
+| F62 | The people of the Yue lands tattooed their bodies against the 蛟龍 (told here as the crocodile) | 文身斷髮，以避蛟龍之害 | 汉书·地理志下 |
+| F63 | The storm wind mostly rises at midsummer, at noon | 颶起多以仲夏以午 | 广东新语 卷1 |
 
 ## Characters
 
@@ -175,63 +177,60 @@ in the middle) to F59 (yellow is the middle); white with 稷 is what remains, an
 | 1 | 南方有一座城，靠着一条大江。 | F23 F15 |
 | 1 | 街上没有羊群，可是人人都叫它羊城。 | F23; ours: the streets without flocks |
 | 1 | 这是为什么呢？ | ours: the question that opens the story |
-| 2 | 传说，在很久很久以前的周朝，这里叫楚庭，背后是山，面前是水，水里有大龟，还有鳄鱼。 | F1 F30 F31 |
+| 2 | 传说，在很久很久以前的周朝，这里叫楚庭，背后是山，面前是水，水里还有鳄鱼。 | F1 F30 F31 |
 | 3 | 人们把家安在大榕树上，像鸟儿一样。 | F32 F38 F40; ours: that the trees they lived in were banyans |
-| 3 | 他们胳膊上画着鱼鳞似的花纹，撑着小船来去。 | F33 (tattoos on the body, told as patterns on the arms) |
+| 3 | 他们胳膊上刺着鱼鳞，鳄鱼见了，就当是自己人。 | F33 F62; ours: the crocodile's thought |
 | 4 | 饿了，就捞鱼，摸蛤蜊，摘果子。 | F34 F35 |
 | 4 | 夏至一到，满树的荔枝一下子全红了。 | F36 F37 |
-| 4 | 可是，谁也没有见过一粒米。 | F14; ours: taken as "none before the five came" (see Ours 5) |
+| 4 | 可是，这里还从来没有长过一棵稻子。 | F14; ours: taken as "none before the five came" (see Ours 5) |
 | 5 | 这一天，海上的云里出现一道弯弯的光圈，像彩虹一样。 | F41 |
 | 5 | 老渔夫喊道："快收船，大风要来了！" | F41 F42; ours: the old man and his words |
-| 6 | 大风从中午刮到半夜。 | F43 |
-| 6 | 江水涌上岸，小船一只只沉下去，荔枝落进水里。 | F44; ours: the litchis |
-| 7 | 第二天早上，家家的锅都空了。 | ours: the hungry morning after the storm |
+| 6 | 大风从中午刮到半夜。 | F43 F63 |
+| 6 | 江水涌上岸，小船一只只沉下去，荔枝落进水里。 | F44; ours: the litchis, and the flood at midsummer (F44's great tides are the eighth month's) |
+| 7 | 大水三天没有退，家家的锅都空了。 | ours: the hunger after the storm |
 | 7 | 小女孩阿妹捧着一只小陶碗，碗里只有屋檐滴下的雨水，叮咚，叮咚。 | ours: 阿妹 and her bowl |
 | 8 | 忽然，天边飞来五个小小的影子。 | F1 F19; ours: seen first as five shadows |
 | 8 | 原来是五位仙人，骑着五只羊！ | F1 |
 | 8 | 他们绕着楚庭飞了一圈，落在渡口边的小山上。 | F19 F15 F16 |
-| 9 | 五只羊，五种颜色，仙人的衣裳也是羊的颜色：东方的青，南方的红，西方的白，北方的黑，中央的黄。 | F1 F18 F56 F57 F58 F59 F60 |
-| 10 | 青羊昂着头，又高又瘦的老仙人举着麦穗。 | F2 F8 F56; ours: his build |
-| 10 | 白羊蹲下来，长眉毛的老仙人举着小米。 | F2 F5 F6; ours: his eyebrows, and 稷 told as 小米 |
-| 11 | 黑羊一蹦老高，大胡子仙人举着黍子。 | F2 F5 F8 F58; ours: his beard, and 翱翔 told as a leap |
-| 11 | 红羊低着犄角要顶架，胖仙人笑呵呵的，抱着豆荚。 | F6 F55 F57; ours: his build and laugh |
+| 9 | 五只羊，五种颜色，仙人的衣裳也是羊的颜色。 | F1 F18 |
+| 10 | 青羊昂着头，又高又瘦的老仙人举着麦穗。 | F2 F8 F13 F55 F56; ours: his build, and that his grain is wheat |
+| 10 | 白羊蹲下来，长眉毛的老仙人捧着一穗小米。 | F2 F5 F6; ours: his eyebrows, and 稷 told as 小米 |
+| 11 | 黑羊一蹦老高，大胡子仙人扛着黍子。 | F2 F5 F8 F58; ours: his beard, and 翱翔 told as a leap |
+| 11 | 红羊低着头，要拿角顶人，胖仙人笑呵呵的，抱着豆荚。 | F6 F13 F55 F57; ours: his build and laugh, and that his grain is beans |
 | 12 | 黄羊站在正中间，最年轻的仙人还没长胡子，举着稻穗。 | F5 F59; ours: no beard yet |
 | 12 | 一根秆子上，结着六个穗子！ | F2 |
 | 13 | 仙人们下了羊背，把谷穗交给羊。 | ours: the join between F2 (they hold the grain) and F21 (the rams carry it) |
-| 13 | 五只羊衔着谷穗，一步一步走到人们跟前。 | F21 F2; ours: their walk |
-| 14 | 黄羊低下头，把稻穗轻轻放进阿妹的空碗里，卧在她脚边。 | F2 F8; ours: into 阿妹 and her bowl |
+| 13 | 五只羊衔着谷穗，一步一步走到大榕树下，送到人们手里。 | F21 F2; ours: their walk, and the banyan |
+| 14 | 黄羊低下头，把稻穗轻轻放进阿妹的空碗里，用蹄子在泥里刨了个小坑，卧在她脚边。 | F2 F8 F11; ours: into 阿妹 and her bowl, and the little hole that shows her it is seed |
 | 15 | 五位仙人站在大石头上，望着江边的人家，把一句话说了一遍又一遍："愿这里家家户户，永远没有荒年，永远不挨饿。" | F3 F12 F17; ours: that they stood on this rock |
 | 16 | 说完，他们踏着云，飞进早晨的阳光里。 | F4 F20; ours: the morning sun |
-| 16 | 大石头上留下一个大脚印，里面一汪清水，天再旱也不会干。 | F17; ours: that the print is theirs, and a footprint |
 | 17 | 羊却没有走。 | F4 |
-| 17 | 阿妹伸手去摸黄羊，软软的毛一点一点变硬，变灰。 | F4 F9; ours: under her hand |
-| 17 | 五只羊都成了石头：站着的，蹲着的，跳着的，顶着犄角的，卧着的。 | F4 F6 F8 |
-| 18 | 阿妹饿极了，可是没有吃那把稻穗。 | ours: her choice |
-| 18 | 仙人留下的是种子。 | F11 F14 |
-| 18 | 吃了，只够一顿；种下去，年年都有。 | ours: what a seed is, said for a child |
-| 19 | 人们补好小船，又去捞鱼。 | F35; ours: the mending |
-| 19 | 稻子种在江边的黑泥里，另外四样种在山坡上。 | F30 F48 F49; ours: all four on the slope |
+| 17 | 阿妹伸手去摸黄羊，软软的毛一点一点变硬，变灰。 | F4 F9; ours: under her hand, and that he is a woolly sheep |
+| 17 | 五只羊都成了石头：站着的，蹲着的，跳着的，低着头的，卧着的。 | F4 F6 F8 |
+| 18 | 阿妹饿极了，捧着稻穗闻了又闻。 | ours: her hunger |
+| 18 | 她看看黄羊刨的小坑，说："吃了，只够一顿；种下去，年年都有。" | F11 F14; ours: what a seed is, said by her |
+| 19 | 水退了，人们补好小船，又去捞鱼。 | F35; ours: the mending |
+| 19 | 阿妹把稻子种在江边的黑泥里，大家把豆子种在山坡上。 | F30 F48 F49; ours: who plants what |
 | 20 | 又下雨了。 | ours: the rain, to answer the bowl |
-| 20 | 这一回，雨水没有落进空碗，落进了田里。 | ours: the answer to ¶7 |
-| 20 | 田里钻出嫩绿的小芽。 | ours: what any planting does |
-| 21 | 阿妹数着日子。 | ours: her waiting |
-| 21 | 数到一百天，稻穗沉甸甸地弯下头。 | F45 F46 F47 |
-| 21 | 大家留好种子，煮了第一锅饭。 | ours: the first pot |
+| 20 | 雨点落进田里，叮咚，叮咚，田里钻出嫩绿的小芽。 | ours: the answer to ¶7, and what any planting does |
+| 21 | 阿妹从夏天数到秋天，稻穗沉甸甸地弯下头。 | F45 F46 F47; ours: her counting |
+| 21 | 大家留好种子，围着长长的木槽舂米，咚，咚咚，像打鼓一样。 | F50 F51 F52; ours: the seed kept; a later book's trough |
+| 21 | 第一锅饭煮好了。 | ours: the first pot |
 | 21 | 一个人只分到一小口，阿妹嚼了很久很久。 | ours: one stalk feeds few |
 | 22 | 许多年过去，大风又来了。 | F41; ours: the return of the wind |
-| 22 | 可是这一回，家家的锅里都冒着热气。 | F3; ours: the wish seen come true |
+| 22 | 可是这一回，家家的米缸是满的，锅里冒着热气。 | F3; ours: the wish seen come true |
 | 22 | 阿妹成了阿婆，用那只小陶碗，给最小的孩子盛了满满一碗饭。 | ours: 阿妹 grown old, the full bowl |
-| 23 | 后来，小城长成了大城。 | F23 |
-| 23 | 人们在大厅的房梁上画了五只羊，旁边挂着五个谷袋。 | F22 |
-| 24 | 长长的木槽边，人们舂着米，咚，咚咚，像打鼓一样，几里外都听得见。 | F50 F51 F52 |
-| 25 | 小山边盖起了五仙观。 | F24 F15 |
-| 25 | 春天和秋天，人们来求个好收成，摸一摸石头羊，摸得羊背又光又亮。 | F14 F7 |
-| 26 | 过年的时候，家家把糯谷爆得噼噼啪啪开了花，做成圆圆的煎堆。 | F53 |
-| 26 | 孩子们在五仙观踢毽子。 | F54; ours: children (the book: townsmen and rich young men) |
-| 27 | 如今，人们还叫它羊城。 | F23 |
-| 27 | 天黑了，江边的窗子里亮起了灯。 | ours: the last picture |
-| 27 | 妈妈盛好一碗热腾腾的饭，放到孩子手里。 | ours: the last picture |
-| 27 | 她什么也没说，可是那句很老很老的话，就盛在碗里："愿这里家家户户，永远没有荒年，永远不挨饿。" | F3; ours: the words in the bowl |
+| 23 | 后来，楚庭长成了大城。 | F23 |
+| 23 | 官府大厅的房梁上，画着五只羊，旁边挂着五个谷袋。 | F22 |
+| 24 | 小山边盖起了五仙观。 | F24 F15 |
+| 24 | 大石头上，仙人的脚印里有一汪清水，天再旱也不干。 | F17; ours: that the print is theirs |
+| 24 | 春天和秋天，人们来求个好收成，把石头羊摸得又光又亮。 | F14 F7 |
+| 25 | 过年的时候，家家把糯谷爆得噼噼啪啪开了花，包进圆圆的煎堆里。 | F53 |
+| 26 | 如今，这座城叫广州，人们还叫它羊城。 | F23 |
+| 26 | 天黑了，江边的窗子里亮起了灯。 | ours: the last picture |
+| 26 | 妈妈盛好一碗热腾腾的饭，放到孩子手里。 | ours: the last picture |
+| 26 | 碗边上，画着一只小小的黄羊。 | ours: the ram on the bowl |
+| 26 | 那句很老很老的话，就盛在碗里："愿这里家家户户，永远没有荒年，永远不挨饿。" | F3; ours: the words in the bowl |
 
 ## Ours
 

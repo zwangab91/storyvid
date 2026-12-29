@@ -82,6 +82,12 @@ F1–F17 are her story. F20 and after come from books that only lend detail (F43
 | F44 | 神农 was careworn | 神農憔悴 | 淮南子·脩务训 |
 | F45 | He made digging tools of wood | 斲木為耜，揉木為耒 | 周易·系辞下 |
 | F46 | 蓬莱 is one of three mountains of the immortals in the 沧海 | 滄海之中，有蓬萊、方丈、瀛洲三神山 | 博物志, in 初学记 卷6 |
+| F47 | Her beak is worn through with carrying stones | 口穿豈為空銜石 | 王建《精卫词》, 全唐诗 卷298 |
+| F48 | She is in the trees in the morning and over the sea at dusk; when she has flown long and her feathers break, she falls into the water | 朝在樹頭暮海裏，飛多羽折時墮水 | 王建《精卫词》, 全唐诗 卷298 |
+| F49 | The mountains are not used up, and the sea is not filled | 高山未盡海未平 | 王建《精卫词》, 全唐诗 卷298 |
+| F50 | Seeing the sea half as deep, 麻姑 asks whether it will turn back into dry land | 豈將復還為陵陸乎 | 神仙传 卷3, 王远 |
+| F51 | People commonly call her the emperor's-daughter bird | 俗呼帝女雀 | 述异记, in 太平御览 卷925 |
+| F52 | The turtle says it to a frog who lives in a well | 埳井之蛙 | 庄子·秋水 |
 
 ## Characters
 
@@ -127,10 +133,12 @@ F1–F17 are her story. F20 and after come from books that only lend detail (F43
 | 1 | 一千里，量不尽它的宽；一千丈，量不到它的底。 | F20 (丈, a familiar measure, for the old 仞) |
 | 2 | 很久很久以前，炎帝教人们种庄稼。 | F17 F23 |
 | 2 | 他尝遍百草，哪些能吃，哪些有毒，一样一样告诉大家。 | F24 |
-| 3 | 他的小女儿名叫女娃，头发乌黑，额头上绑着一条花带子。 | F1; ours: her hair and band, chosen to match the bird (F6) |
-| 4 | 春天，一只红雀飞过，嘴里衔着一株九个穗的谷子。 | F25; ours: the season |
-| 4 | 女娃仰着头看。 | ours: that she was there; a girl looking up at a bird |
-| 4 | 几粒谷子掉在地上，炎帝捡起来，种进田里。 | F25 |
+| 3 | 他最小的女儿名叫女娃，小娃娃的娃。 | F1; ours: the character told aloud, so that no one hears 女娲 |
+| 3 | 她头发乌黑，额头上绑着一条花带子。 | ours: her hair and band, chosen to match the bird (F6) |
+| 4 | 春天，一只红雀飞过，嘴里衔着一株谷子，上面结着九个穗。 | F25; ours: the season |
+| 4 | 几粒谷子掉在地上，炎帝一粒一粒捡起来。 | F25 |
+| 4 | 女娃问："就这么几粒？" | ours: that she was there, and her question |
+| 4 | 炎帝说："一粒一粒种，就会有一大片。" | F25 F26; ours: his answer, which the bird's work repeats |
 | 4 | 秋天，田里一片金黄。 | F26; ours: the season and the colour |
 | 5 | 每天傍晚，炎帝站在田边，喊女儿回家："女娃——" | F1; ours: the evening call |
 | 5 | "来啦——"女娃光着脚跑过来。 | ours: her answer and her bare feet |
@@ -140,17 +148,18 @@ F1–F17 are her story. F20 and after come from books that only lend detail (F43
 | 6 | 扑通！ | ours: the sound of the stone |
 | 6 | 女娃笑了，露出一口雪白的牙。 | ours: her joy before the loss; white teeth for the bird's 白喙 (F6) |
 | 7 | 浪花退下去，她追着浪花跑；浪花涌上来，浪花追着她跑。 | F2; ours: the game with the waves |
-| 7 | 她越跑越远，没看见一个大浪涌过来。 | F3; ours: how it happened (the book says only 溺) |
+| 7 | 她只顾着跑，只顾着笑。 | ours: how it happened (the book says only 溺) |
+| 7 | 身后，一个大浪高高地立了起来。 | F3; ours: the wave |
 | 8 | 天黑了，女娃没有回家。 | F3; ours: the time of day |
 | 8 | 炎帝举着火把，找到海边。 | ours: her father looks for her |
 | 8 | 沙滩上有一串小小的脚印，通到水边。 | ours: the footprints |
 | 8 | 只有去的，没有回来的。 | F3; ours: 溺而不返 told by the footprints |
 | 9 | "女娃——"炎帝对着大海喊。 | ours: his call |
 | 9 | 这一次，没有人答应。 | F3; ours: the call of ¶5 without its answer |
-| 9 | 女娃淹死在东海里，再也没有回来。 | F3 F4 |
+| 9 | 女娃淹死在东海里。 | F3 F4 |
 | 9 | 潮水涨上来，把小脚印一个一个抹平了。 | F42; ours: the tide on the footprints |
-| 10 | 很远的北方，有一座发鸠山，山上长满了柘树。 | F5 |
-| 10 | 一天清早，柘树上多了一只小鸟。 | F5 F6; ours: the early morning |
+| 10 | 很远的北方，有一座发鸠山，山上长满了大树。 | F5; ours: 大树 for the book's 柘木, whose name is heard as 这 |
+| 10 | 一天清早，树枝上多了一只小鸟。 | F5 F6; ours: the early morning |
 | 10 | 它的样子像乌鸦，头上有一圈花纹，嘴巴雪白，两只脚红红的。 | F6; ours: the pattern as a ring |
 | 10 | 它叫着自己的名字："精卫！精卫！" | F7 |
 | 10 | 这只小鸟，就是女娃变的。 | F4 F8 |
@@ -160,43 +169,49 @@ F1–F17 are her story. F20 and after come from books that only lend detail (F43
 | 12 | 东海再大，她也要把它填平。 | F9 F15 |
 | 12 | 可是，拿什么填呢？ | ours: a storyteller's question |
 | 12 | 海边的石子，本来就是大海的。 | ours: why she does not take the stones of the beach |
-| 13 | 精卫向西飞。 | F9 F14 |
-| 13 | 西山一共七十七座，连绵一万七千里。 | F33 |
-| 13 | 有的像刀削出来的，有的冬天夏天都盖着雪。 | F34 F36 |
-| 14 | 她在松林里衔起一根小树枝，飞回东海，张开嘴。 | F9 F15 F37 |
+| 13 | 精卫向西飞，飞到西山。 | F9 F14 |
+| 13 | 西山一共七十七座，有一座像刀削出来的，有一座大夏天还盖着雪。 | F33 F34 F36; ours: that her 西山 are the mountains of 西山经 |
+| 13 | 山上的石头，多得数不清。 | F9; ours: the count |
+| 14 | 她在松林里衔起一根小树枝，飞回东海，张开嘴。 | F9 F15 F37; ours: that the twig is pine |
 | 14 | 小树枝落下去，漂在水上。 | F9; ours: the twig floats |
 | 15 | 她又从西山衔来一颗石子。 | F9 F37 |
 | 15 | 扑通！ | ours: the sound of ¶6 again |
-| 15 | 石子往下沉，往下沉，沉到了海底。 | F9; ours: the stone seen sinking |
+| 15 | 石子沉下去，沉到了海底。 | F9; ours: the stone seen sinking |
 | 15 | 水面上一个小小的圆圈，慢慢散开了。 | ours: how little the sea shows |
-| 16 | 大海有多宽？一千里也量不尽。 | F20 |
-| 16 | 大海有多深？一千丈也量不到底。 | F20 |
-| 16 | 精卫的嘴有多大？一次只能衔一颗石子。 | F9 F15; ours: the question, one stone at a time |
-| 17 | 早上，她衔着石子向东飞，一声不响；傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9 F41; ours: that she calls only when her beak is free |
+| 16 | 大海有多宽？ | F20; ours: the question |
+| 16 | 一千里也量不尽。 | F20 |
+| 16 | 精卫的嘴有多大？ | F15; ours: the question |
+| 16 | 一次只能衔一颗石子。 | F9 F15; ours: one stone at a time |
+| 17 | 早上，她衔着石子向东飞，一声不响；傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9; ours: out in the morning and home at dusk (from crows, F41), and that she calls only when her beak is free |
+| 17 | 石子磨破了她的嘴，海风吹断了她的羽毛。 | F47 F48; ours: that the wind breaks them |
+| 17 | 飞不动了，她就掉进浪里。 | F48 |
+| 17 | 第二天早上，她又来了。 | F9; ours: the next morning |
 | 18 | 大禹的时候，十年里有九年发大水。 | F27 |
-| 18 | 大雨把精卫压下来，她又飞上去，嘴里的树枝一直没松开。 | F9; ours: the bird in the rain, holding on |
-| 19 | 到了商汤的时候，八年里有七年大旱。 | F28 |
+| 18 | 大雨把精卫压下来，她又飞上去，嘴里的石子一直没松开。 | F9; ours: the bird in the rain, holding on |
+| 19 | 到了商汤做王的时候，八年里有七年大旱。 | F28 |
 | 19 | 江河都干了，石头晒得滚烫，只有东海还有水。 | F28 F32 |
 | 19 | 精卫飞到海边，还是一滴也不喝。 | F10; ours: the oath tested in that drought |
-| 19 | 人们叫她誓鸟：她发过的誓，从来不改。 | F10 F12; ours: the name explained |
-| 20 | 东海里有一只大鳖。 | F30 F31 |
-| 20 | 它说："水再多，东海也不涨；天再旱，东海也不落。 | F27 F28 F30 |
-| 20 | 过多少年，东海都不变。" | F29 |
-| 21 | 精卫一声不响。 | ours: her only answer; her beak is full (¶17) |
+| 19 | 人们叫她誓鸟，就是发过誓的鸟。 | F12; ours: the name told here, and explained |
+| 20 | 东海里有一只大鳖，背像一座小岛。 | F30 F31; ours: the island, for its size |
+| 20 | 它告诉井里的小青蛙："九年大水，东海没有涨；七年大旱，东海没有落。 | F27 F28 F30 F52 |
+| 20 | 再过多少年，东海还是东海。" | F29 |
+| 21 | 精卫又飞来了。 | F9; ours: set beside the turtle's words, which are not said to her |
 | 21 | 她的嘴里，衔着一颗石子。 | F9 F16 |
-| 22 | 后来，有一位仙女名叫麻姑，长长的头发垂到腰上。 | F38 |
-| 22 | 她说："我亲眼看见，东海三次变成了桑田。" | F39 |
-| 23 | 桑田又变成了大海。 | F39 |
-| 23 | 精卫又衔着石子飞来了。 | F9; ours: the two books side by side |
-| 24 | 麻姑又说："前些天我去蓬莱，海水比从前浅了差不多一半。" | F40 |
-| 24 | 海水为什么浅了？ | ours: a storyteller's question |
-| 24 | 麻姑没有说。 | F40; ours: saying that the book gives no reason |
+| 22 | 不知过了多少年，海水真的退下去了。 | F39 |
+| 22 | 海底露了出来，人们种上桑树，变成了一大片田。 | F39; ours: the planting |
+| 22 | 孩子们光着脚，在田里跑来跑去。 | ours: the children, barefoot like 女娃 |
+| 22 | 精卫落在桑树上，歇了一歇。 | ours: her rest |
+| 23 | 后来，海水又涨回来了。 | F39; ours: told as a scene |
+| 24 | 有一位仙女名叫麻姑。 | F38 |
+| 24 | 她说："东海变成桑田，我亲眼见过三次。 | F39 |
+| 24 | 前些天我去看，海水又浅了差不多一半。 | F40 |
+| 24 | 难道，东海又要变成陆地了吗？" | F50 |
 | 25 | 扑通！ | ours: the sound, the third time |
 | 25 | 海面上，一个小小的圆圈，慢慢散开了。 | ours: the ring of ¶15 again |
-| 26 | 人们说，精卫发誓的地方，今天还在海边。 | F11 |
-| 26 | 傍晚，精卫叫着自己的名字，向西飞去。 | F7 F9 F41 |
-| 27 | 东海还没有填平。 | F9 F16 |
-| 27 | 明天，她还会来。 | F9 F16 |
+| 26 | 傍晚，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house |
+| 26 | 精卫叫着自己的名字，向西飞去。 | F7 F9; ours: at dusk (F41) |
+| 27 | 山上的石头还没有衔完，东海还没有填平。 | F49 |
+| 27 | 明天，她还会来。 | F9 F16; ours: tomorrow |
 
 ## Ours
 

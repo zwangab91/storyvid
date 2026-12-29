@@ -140,7 +140,7 @@ source.
 | 4 | So on she went, hungry, her small feet red and blue with cold. She had matches to sell, a heap of them in her old apron and one bundle in her hand. | F8, F9, F10, F11 |
 | 5 | All day long, no one had bought a match. | F10 |
 | 5 | No one had given her a penny. | F10 |
-| 5 | A gentleman in a tall hat, a lady with a fur muff and a maid with a basket hurried past and went in, out of the cold. | ours: three passers-by with a face each, for the book's "no one" (F10); they go indoors, she stays out |
+| 5 | A gentleman in a tall hat, a lady with a fur muff and a maid with a basket hurried past, opened their doors and went in, out of the cold. | ours: three passers-by with a face each, for the book's "no one" (F10); they go indoors, she stays out |
 | 5 | No one stopped. | F10; ours: the short refrain, answered by "Now people stopped" |
 | 6 | Snowflakes fell on her long yellow hair, which curled so prettily at her neck, but she was not thinking of that. | F12 |
 | 6 | Light shone from every window, and the street smelled of roast goose. | F13 |
@@ -151,39 +151,38 @@ source.
 | 7 | She had sold nothing, and her father would beat her. | F16 |
 | 7 | And home was cold, too. | F17 |
 | 7 | The wind whistled in through the roof, past the straw and rags in the cracks. | F17 |
-| 8 | Her little hands were almost dead with cold. Oh, how much good one small match could do! But they were for selling, not for burning. If only she dared to strike one, and warm her fingers! | F18, F19; ours: "for selling, not for burning", the reason she would not dare |
+| 8 | Her little hands were almost dead with cold. Oh, how much good one small match could do!  If only she dared to strike one, and warm her fingers! | F18, F19; ours: "for selling, not for burning", the reason she would not dare |
 | 8 | She pulled one from the bundle and struck it on the wall. | F19, F20 |
 | 9 | Scritch! | F20 |
 | 9 | How it sputtered, how it burned! | F20 |
-| 9 | It was a strange light, warm and clear as a little candle, when she held her hand around it. It seemed to her that she was sitting by a great iron stove with shining brass knobs. | F21, F22 |
+| 9 | She held her hand around it, and it burned warm and clear, like a little candle. It was a strange light! It seemed to her that she was sitting by a great iron stove with shining brass knobs. | F21 |
 | 9 | The fire burned so bright, and warmed her so well! | F23 |
 | 9 | She stretched out her feet to warm them, too. | F24 |
 | 10 | And the flame went out. | F24 |
 | 10 | The stove was gone, and in her hand was only a little burnt stump. | F25 |
 | 11 | She struck another. | F26 |
-| 11 | Where its light fell, the wall turned clear as a veil, and she could see right into the room. | F26 |
+| 11 | Where its light fell, the wall grew thin as a veil, and she could see right through it, into the room behind. | F26 |
 | 11 | On a table with a shining white cloth stood a steaming roast goose, stuffed with apples and prunes. | F27 |
 | 11 | And, best of all, the goose hopped down from its dish. | F28 |
 | 11 | With a knife and fork in its back, it waddled across the floor, straight to the poor little girl. | F28 |
 | 11 | She held out her hand. | ours: a gesture, the second of her reaches (feet, one hand, both hands, both arms) |
 | 12 | And the match went out. | F29 |
 | 12 | Under her fingers was only the thick, cold wall. | F29; ours: her fingers touch the wall (the book: she sees it) |
-| 13 | She lit a third. Now she was sitting under the loveliest Christmas tree, finer than the one she had seen through a rich merchant's glass door. | F30, F31 |
+| 13 | She lit a third. Now she was sitting under the loveliest Christmas tree, finer than the one she had seen at Christmas, through the rich merchant's glass door. | F30, F31 |
 | 13 | A thousand candles burned on the green branches, and bright-coloured pictures, like the ones in shop windows, looked down at her. | F32 |
 | 13 | She stretched up both her hands. | F33 |
 | 14 | And the match went out. | F33 |
 | 14 | But the candles did not. | F34 |
-| 14 | They rose higher and higher, over the rooftops, and she saw that now they were the bright stars. | F34; ours: over the rooftops |
-| 14 | The snow had stopped. | ours: the book snows at dusk and has clear stars later; this joins them |
-| 15 | One star fell, and drew a long streak of fire across the sky. | F35 |
+| 14 | The snow had stopped, and they rose higher and higher, over the rooftops, until she saw that they were the bright stars. | F34; ours: that the snow has stopped, so that the stars can be seen; over the rooftops |
+| 15 | One of them fell, and drew a long streak of fire across the sky. | F35 |
 | 15 | "Now someone is dying," said the little girl. | F36 |
-| 15 | Her old grandmother, who was dead now, the only one who had ever been good to her, had told her that when a star falls, a soul goes up to God. | F37 |
+| 15 | Her old grandmother, the only one who had ever been good to her, was dead now. She had told her, "When a star falls, a soul goes up to God." | F37 |
 | 16 | She struck one more match. | F38 |
 | 16 | The light spread all around her, and in it stood her old grandmother, so bright, so gentle, so kind. | F38 |
 | 17 | "Grandmother!" she cried. | F39 |
 | 17 | "Oh, take me with you! I know you will be gone when the match goes out, gone like the warm stove, and the roast goose, and the beautiful Christmas tree!" | F39, F40 |
 | 18 | Quickly, quickly, she struck all the matches left in the bundle, to hold on to Grandmother. | F41 |
-| 18 | It was brighter than day. | F42 |
+| 18 | They blazed up, brighter than day. | F42 |
 | 19 | Never had Grandmother been so beautiful, or so tall. | F43 |
 | 19 | The little girl held up her arms, and this time the light did not go out. Grandmother lifted her up, and they flew, in brightness and joy, so high, so high. | F42, F43, F44; ours: her arms held up, and the light that stays, where the three matches went out |
 | 20 | And there was no cold, no hunger and no fear. | F45 |
@@ -193,7 +192,7 @@ source.
 | 22 | The New Year's sun rose over her and her matches, one bundle almost burnt away. | F48; ours: the sun, for the book's "New Year's morning rose" |
 | 22 | Now people stopped. "She was trying to warm herself," they said. | F49; ours: that they stop (the book: "people said") |
 | 23 | No one knew what beautiful things she had seen. | F50 |
-| 23 | No one knew how bright it was when she and her old grandmother went in together, out of the cold, into the joy of the New Year. | F50; ours: "out of the cold", said of the passers-by in paragraph 5 |
+| 23 | No one knew how bright it was when she and her old grandmother went in together, out of the cold, to the joy of the New Year. | F50; ours: "out of the cold", said of the passers-by in paragraph 5 |
 
 ## Ours
 

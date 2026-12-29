@@ -116,6 +116,13 @@ No film, series or modern retelling was consulted.
 | F89 | After this chapter, 姜子牙 leaves his mountain | 後子牙下山，正應文王羑里七載之事 | 第十四回 |
 | F90 | He is seventy-two then | 弟子三十二歲上山，如今虛度七十二歲了 | 第十五回 |
 | F91 | He is eighty when King Wen calls him, before the war: so the last scene is at least eight years later | 執意八十歲方被文王聘請歸國 | 第九十八回 |
+| F92 | The Dragon King sends the yaksha to see what is shaking the palace | 傳與巡海夜叉李艮，看海口是何物作怪 | 第十二回 |
+| F93 | The prince asks who killed the yaksha | 是甚人打死我巡海夜叉李艮 | 第十二回 |
+| F94 | He tears some forty or fifty scales off the Dragon King | 抓下四、五十片鱗甲 | 第十二回 |
+| F95 | He tells his mother that his spirit has nowhere to rest | 魂魄無棲 | 第十四回 |
+| F96 | He shouts that this time 李靖 will not be spared | 李靖休想今番饒你 | 第十四回 |
+| F97 | In the fire he cries out for his life | 把哪吒燒的大叫：「饒命 | 第十四回 |
+| F98 | The pagoda is given to burn him with, if he does not submit | 你便將此塔祭起燒他 | 第十四回 |
 
 ## Characters
 
@@ -173,9 +180,9 @@ Also no Ming or Qing court hats, no anime or game armour.
 
 | ¶ | sentence | from |
 |---|---|---|
-| 1 | 话说陈塘关总兵李靖，夫人怀着孩子，怀了三年零六个月，还没有生下来。 | F1, F2 |
+| 1 | 话说陈塘关总兵李靖，夫人怀孕三年零六个月，孩子还没有生下来。 | F1, F2 |
 | 1 | 李靖说："不是妖，就是怪。" | F3 |
-| 2 | 一天半夜，屋里满是红光，一个圆圆的肉球，滴溜溜满地转。 | F4 |
+| 2 | 当天半夜，屋里满是红光，一个圆圆的肉球，滴溜溜满地转。 | F4 |
 | 2 | 李靖一剑劈下去，肉球分开了，跳出一个白白净净的小娃娃。 | F5 |
 | 2 | 他右手的金镯子叫乾坤圈，肚子上的红绫叫混天绫。 | F6, F9 |
 | 3 | 李靖放下剑，把他抱了起来：明明是个好孩子。 | F8; ours: he lays the sword down |
@@ -185,38 +192,43 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 5 | 他坐在河边石头上，拿红绫蘸着水洗澡，河水全映红了。 | F14, F16 |
 | 5 | 他不知道，这条河通着东海。 | F15 |
 | 5 | 红绫摆一摆，江河晃一晃；红绫摇一摇，海底的水晶宫也跟着摇。 | F16 |
-| 6 | 水里钻出一个夜叉，蓝脸红发，举着大斧，又叫又骂。 | F17, F18, F22 |
-| 6 | 哪吒说："你是个什么东西，也会说话？" | F18 |
-| 7 | 夜叉一斧劈来。 | F19 |
+| 6 | 龙王派夜叉来看。 | F92 |
+| 6 | 夜叉蓝脸红发，举着大斧，从水里钻出来大叫："你拿的什么怪东西，把宫殿都摇动了？" | F17, F18 |
+| 6 | 哪吒说："你这畜生，是个什么东西，也会说话？" | F18 |
+| 7 | 夜叉大怒，一斧劈来。 | F18, F19 |
 | 7 | 哪吒把金圈往空中一抛，正打在他头上。 | F19 |
 | 7 | 夜叉倒下去，再也没有起来。 | F19 |
 | 7 | 哪吒笑着说："把我的圈子都弄脏了。" | F20 |
-| 8 | 龙王的三太子骑着水兽冲出浪来，举戟就刺。 | F21, F23; ours: the words between them are left out |
+| 8 | 龙王的三太子骑着水兽冲出浪来："是谁打死了夜叉？" | F21, F93 |
+| 8 | 哪吒说："是我。 | F22 |
+| 8 | 他来骂我，打死了也没什么。" | F22 |
+| 8 | 三太子举戟就刺。 | F23 |
 | 8 | 哪吒红绫一展，卷住了他，金圈又落了下来。 | F23 |
 | 8 | 地上躺着的，是一条小龙，再也不动了。 | F23 |
-| 9 | 傍晚，东海龙王来了。 | F25, F26; ours: at dusk (the book: the same day) |
-| 9 | 他是李靖的老朋友，眼里含着泪："你的儿子打死了我的三太子，还抽走了他的龙筋！" | F25, F27; ours: the tears (the book: 心酸) |
+| 9 | 傍晚，东海龙王气冲冲地来了。 | F25, F26, F27; ours: at dusk (the book: the same day) |
+| 9 | 他是李靖的老朋友："你的儿子打死了我的三太子，还抽走了他的龙筋！" | F25, F27 |
 | 10 | 李靖跑到后园。 | F29 |
 | 10 | 哪吒正低着头，搓一条亮闪闪的带子。 | F30; ours: his bent head, the shine |
-| 10 | 他仰起脸说："父亲，龙筋最贵重，我搓条带子，给您束铠甲。" | F30; ours: he looks up |
+| 10 | 他仰起脸说："父亲，龙筋最贵重，给您束铠甲。" | F30; ours: he looks up |
 | 11 | 李靖张着嘴，说不出话来。 | F31 |
-| 12 | 哪吒捧着龙筋去见龙王："伯父，我做错了。 | F32 |
+| 12 | 哪吒捧着龙筋去见龙王："伯父，我不知道，一时错了。 | F32 |
 | 12 | 龙筋没有动，还给您。" | F32 |
-| 13 | 龙筋还回来了，三太子回不来了。 | F33; ours: the storyteller's sum of what can and can't be given back |
-| 14 | 第二天，龙王上天告状。 | F33 |
-| 14 | 哪吒赶到天宫门口，把他打倒了。 | F37 |
-| 14 | 祸，闯得更大了。 | F39 |
+| 13 | 龙筋送回来了，三太子回不来了。 | F33; ours: the storyteller's sum of what can and can't be given back |
+| 14 | 第二天，龙王上天告状，又被哪吒从背后打倒了。 | F33, F37, F94 |
 | 15 | 四海龙王一起来了，捉住了李靖和夫人。 | F39, F40, F43 |
-| 15 | 哪吒放声大哭：祸是他闯的，受苦的却是爹娘。 | F41 |
-| 16 | 他放下金圈，放下红绫，空着手走到龙王面前："一人做事一人当！ | F35, F42, F44; ours: he lays the ring and sash down himself (in the book his master is keeping them) |
+| 15 | 哪吒放声大哭。 | F41 |
+| 16 | 他赶到龙王面前，大声说："一人做事一人当！ | F35, F44 |
 | 16 | 放了我的爹娘。 | F44 |
 | 16 | 我的身子是他们给的，今天，我还给他们。" | F45; ours: a child's words for 還於父母 |
-| 17 | 哪吒闭上了眼睛，再也没有醒来。 | F45; ours: the gentle wording |
+| 17 | 龙王们放了李靖和夫人。 | F46 |
+| 17 | 母亲哭着喊："娘不要你还！" | F34; ours: her words (the book tells of her tears earlier) |
+| 17 | 可是来不及了。 | F45 |
+| 17 | 哪吒闭上眼睛，死了。 | F45; ours: the gentle wording |
 | 18 | 他才七岁。 | F12; ours: the storyteller's pause |
-| 19 | 龙王们放了人，走了。 | F46 |
 | 19 | 母亲把哪吒安葬了。 | F47 |
-| 20 | 夜里，她一闭上眼，哪吒就站在面前："请在翠屏山给我盖座庙。 | F49, F50 |
-| 20 | 受三年香火，我就能回来。" | F49 |
+| 20 | 夜里，她一闭上眼，哪吒就站在面前："我没有地方安身。 | F50, F95 |
+| 20 | 请在翠屏山给我盖座庙。 | F49 |
+| 20 | 师父说，受三年香火，我就能回来。" | F49; ours: that he tells her of the three years (in the book his master tells only him) |
 | 21 | 母亲瞒着李靖，盖起了庙，供着哪吒的像。 | F52 |
 | 21 | 远远近近的人都来上香。 | F54 |
 | 22 | 才过了半年，李靖路过，冲进庙里骂道："你活着害父母，死了还骗人！" | F55, F56 |
@@ -226,31 +238,31 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 24 | 师父说："这是李靖的不对。" | F60 |
 | 24 | 他把莲花瓣铺在地上，把荷叶梗折成骨头，大喝一声："哪吒，还不起来！" | F61, F62 |
 | 25 | 莲花里跳起一个人来，个子高了一大截。 | F63 |
-| 25 | 头一回，是父亲把他抱起来的。 | F8; ours: the echo of ¶3 |
-| 25 | 这一回，他自己站住了。 | F63; ours: the echo of ¶3 |
+| 25 | 他拜倒在师父面前。 | F63 |
 | 26 | 哪吒提着火尖枪，踏着风火轮，呼地冲到陈塘关："李靖！ | F64, F65 |
 | 26 | 出来见我！" | F65 |
 | 26 | 他不叫父亲了。 | F65; ours: pointed out for a child |
-| 27 | 从前，他要仰起脸才看得见父亲。 | F12, F30; ours: the looking up |
-| 27 | 现在，李靖骑在马上，也要仰起脸看他。 | F63, F64, F66; ours: the looking up |
+| 27 | 李靖骑在马上，也得仰起脸看他。 | F63, F64, F66; ours: the looking up, answering ¶10 |
 | 27 | 李靖打不过，掉头就跑。 | F67 |
-| 28 | 山岗上，一位老道人把李靖挡在身后。 | F68; ours: the Taoist steps in front (in the book 李靖 hides behind him) |
-| 28 | 哪吒一枪刺去，一朵白莲花接住了枪尖。 | F69 |
-| 28 | 老道人袖子一扬，一座金塔罩住了哪吒，塔里亮起了火光。 | F70 |
-| 29 | "你认不认父亲？" | F71 |
+| 27 | 哪吒紧紧追赶："今天休想我饶你！" | F67, F96 |
+| 28 | 山岗上，一位道人把李靖挡在身后。 | F68 |
+| 28 | 他袖子一扬，一座金塔罩住了哪吒。 | F70 |
+| 28 | 塔里起了火，哪吒大叫："饶命！" | F70, F97 |
+| 29 | 道人问："你认不认父亲？" | F71 |
 | 30 | 哪吒只好喊："父亲！" | F71, F73; ours: the two demands told as one |
 | 31 | 火灭了，他一点儿也没烧坏。 | F72 |
 | 31 | 可是嘴里叫了，心里还是不服。 | F74 |
-| 32 | 老道人把金塔给了李靖，后来，人们叫他托塔天王。 | F75, F76 |
-| 32 | 哪吒踏上风火轮，回师父那里去了。 | F77 |
-| 33 | 很多年后，父子俩到了同一支军队里。 | F78, F89, F90, F91; ours: 很多年 (at least eight) |
+| 32 | 道人把金塔给了李靖："他再不服，就拿塔罩他。" | F75, F98 |
+| 32 | 哪吒踏上风火轮，回师父那里学本领去了。 | F77, F79; ours: 学本领 (the book: he goes back to the mountain) |
+| 33 | 很多年后，父子俩到了同一支军队里，并肩打仗，却谁也不提从前。 | F78, F89, F90, F91; ours: 很多年 (at least eight), and that neither speaks of the past |
 | 33 | 一天，城门外来了一个三头八臂的人，蓝脸红发，脚踏两团火。 | F80 |
-| 33 | 士兵们吓坏了。 | F80 |
-| 34 | 李靖走出去，仰起脸问："来的是什么人？" | F81; ours: he looks up |
+| 33 | 士兵们不认得他，慌忙跑去报信。 | F80 |
+| 34 | 李靖托着金塔走出去，仰起脸问："来的是什么人？" | F81, F75; ours: the pagoda in his hand, and that he looks up |
 | 35 | 那人一见是他，连忙叫道："父亲！ | F81 |
 | 35 | 是我，哪吒！" | F81 |
-| 36 | 这一回，没有人逼他。 | F81; ours: the storyteller points it out |
-| 37 | 站在门外的，不是妖，也不是怪，是他的孩子。 | F3, F8, F81; ours: the answer to ¶1 |
+| 36 | 这一回，没有人问他认不认父亲。 | F81, F71; ours: the storyteller points it out |
+| 37 | 李靖大吃一惊，手里的金塔，慢慢放了下来。 | F81; ours: that he lowers the pagoda |
+| 37 | 不是妖，也不是怪，明明是个好孩子。 | F3, F8; ours: the answer to ¶1, in the words of ¶3 |
 
 ## Ours
 

@@ -143,40 +143,43 @@ suits, no paper lanterns, no red couplets.
 |---|---|---|
 | 1 | 听，深山里有个小小的声音："山臊——山臊——" | F1, F7; ours: opening on the sound |
 | 2 | 那是荆楚西边的大山，一座连着一座，遮住了天。 | F1, F13, F14; ours: joining 神異經's "western mountains" to the gorges west of Chu |
-| 2 | 冬天的早晨，猿猴长长地叫一声，空空的山谷就一声一声地应。 | F15 |
+| 2 | 喊一声，山谷就一声一声地应。 | F15; ours: a shout, for the book's gibbon |
 | 3 | 叫"山臊"的，是一个小人儿。 | F1, F7, F10 |
 | 3 | 他只有一尺多高，还够不着大人的膝盖；大冷天也光着膀子。 | F2; ours: the knee, for size; the winter cold |
 | 3 | 他叫的，是自己的名字。 | F7 |
-| 4 | 天快黑了，山臊蹲在溪水里翻石头。 | F3, F5, F16, F17 |
-| 4 | 翻开一块，没有；翻开两块，没有；翻开第三块——一只大螃蟹！ | F3, F16; ours: the count of three |
+| 4 | 天快黑了，山臊蹲在溪水里翻石头。 | F3, F5; ours: that he turns stones, lent by his cousins in other books (F16, F17) |
+| 4 | 翻开一块，没有；翻开两块，没有；翻开第三块——一只大螃蟹！ | F3; ours: the count of three, and the stones (F16) |
 | 5 | 他有螃蟹，可他没有火。 | F3, F5; ours: that he has no fire of his own, which the book implies |
 | 5 | 人有火。 | F5 |
 | 5 | 山臊呢，一点也不怕人。 | F4 |
 | 6 | 古书上说，有人在山里过夜，碰见了他。 | F5 |
 | 6 | 是谁呢？ | ours: the storyteller's question |
 | 6 | 书上没写。 | ours: the storyteller says honestly that the book names nobody |
-| 6 | 咱们就说，是砍柴的爹爹和他的小女儿吧。 | F17, F18, F19; ours: these two people, said openly to be ours |
-| 7 | 出门时，奶奶给了他们一小罐伞子盐，大盐粒像撑开的小伞。 | F20, F21; ours: the grandmother and the jar |
-| 7 | 奶奶说："山里有个小精怪，叫山臊。 | F7, F10, F11; ours: the grandmother says it |
-| 7 | 别惹他，谁惹了他，就一阵冷，一阵热。" | F9; ours: the warning in her mouth |
+| 6 | 咱们就说，是砍竹子的爹爹和他的小女儿吧。 | F19; ours: these two people, said openly to be ours |
+| 7 | 出门时，奶奶给了他们一小罐盐，盐粒大得像撑开的小伞。 | F20, F21; ours: the grandmother and the jar |
+| 7 | 奶奶说："山里有个山臊，别惹他。 | F7, F10, F11; ours: the grandmother says it |
+| 7 | 谁惹了他，就一阵冷，一阵热。" | F9; ours: the warning in her mouth |
 | 8 | 爹爹砍了一捆青竹。 | F19; ours: the bamboo, so that it lies ready |
-| 8 | 天黑了，他们搭起圆圆的草棚，拾来干柴，生了一堆火。 | F5, F22; ours: the dry wood, which will run out |
-| 9 | 火光里走出了山臊，提着一串虾和螃蟹。 | F3, F5; ours: the string |
-| 9 | 他看看爹爹，看看小女儿，往火边一蹲，把螃蟹摆上热石头。 | F4, F5, F18; ours: the looks |
+| 8 | 天黑了，他们搭起草棚，在棚前生了一堆火。 | F5, F22; ours: the hut |
+| 8 | 林子里有个声音："山臊——山臊——"，越来越近。 | F5, F7; ours: that they hear him coming |
+| 9 | 黑影里走出了山臊，提着一串虾和螃蟹。 | F3, F5; ours: the string |
+| 9 | 小女儿躲到爹爹身后。 | ours: her fear |
+| 9 | 山臊看看他们，往火边一蹲，把螃蟹凑到火上烤。 | F4, F5; ours: the look |
 | 10 | 螃蟹慢慢变红了。 | F5; ours: the colour |
 | 10 | 咔嚓，咔嚓，他吃得真香。 | F5; ours: the sound |
 | 10 | 火是别人的火，坐得最舒服的，倒是他。 | F4, F5; ours: the joke |
-| 11 | 第二天傍晚，等他们去溪边打水了，山臊踮起脚，从罐子里捧出一粒盐，往螃蟹上擦一擦，咬一口，乐得直叫："山臊！ | F6, F7, F20; ours: the next evening, the water, the tiptoe, his delight |
-| 11 | 山臊！" | F7 |
+| 11 | 第二天傍晚，趁他们去溪边打水，山臊踮起脚，从罐子里捧出一粒盐，往螃蟹上擦一擦，咬一口，乐得直叫："山臊！山臊！" | F6, F7, F20; ours: the next evening, the water, the tiptoe, his delight |
+| 11 | 再来一粒！又来一粒！ | F6; ours: how he empties the jar |
 | 12 | 爹爹回来一看，盐只剩罐子底了。 | F6; ours: how much is left |
 | 12 | 他忘了奶奶的话，抓起扁担就赶。 | F9; ours: how he offends him |
 | 12 | 山臊不跑，仰着头望着他。 | F4; ours: the look |
 | 13 | 那天夜里，爹爹病了，一阵冷，一阵热。 | F9 |
 | 13 | 干柴烧完了，火越来越小。 | ours: why bamboo goes into the fire |
 | 13 | 山臊又蹲在火边，烤他的螃蟹。 | F5 |
+| 13 | 他的影子爬满了草棚。 | ours: the huge shadow of a tiny man |
 | 14 | 小女儿怕山臊。 | ours: her fear |
 | 14 | 可她更怕火灭了，爹爹会冷。 | ours: her reason, the heart of the film |
-| 14 | 她不赶山臊，也不骂他，只抱起一根青竹，轻轻地放进火里。 | F8; ours: who it was, and that she does not offend him |
+| 14 | 她抱起一根青竹，轻轻地放进火里。 | F8; ours: who it was |
 | 15 | 青竹不肯着火，竹节上冒出一颗颗水珠，咝咝地响。 | F23; ours: the hiss |
 | 15 | 山臊歪着头，凑过去看。 | F4; ours: his curiosity |
 | 16 | 噼——啪！ | F8, F12 |
@@ -186,34 +189,36 @@ suits, no paper lanterns, no red couplets.
 | 17 | 山臊！" | F7 |
 | 17 | 越跑越远，越跑越小。 | F12 |
 | 18 | 小女儿捂着耳朵。 | ours: her gesture |
-| 18 | 山里静悄悄的。 | F12; ours: the quiet |
+| 18 | 山谷一声一声地应。 | F12, F15; ours: the echo of the crack |
 | 18 | 她笑了，又放进一根青竹。 | ours: she finds out what did it |
 | 18 | 噼——啪！ | F8, F12 |
 | 18 | 这一夜，火一直亮着。 | ours: the fire kept, answered by the last line |
 | 19 | 天亮了，爹爹的病好了。 | ours: the book does not say how the fever ends |
-| 19 | 火堆边还留着一只红红的螃蟹。 | ours: the crab he dropped |
+| 19 | 火堆边还留着一只红螃蟹。 | ours: the crab he dropped |
 | 19 | 爹爹笑了："他吃了咱们的盐，倒请咱们吃螃蟹。" | F6; ours: Papa's joke |
 | 20 | 他们扛着青竹下了山。 | ours: the way home |
-| 20 | 年底了，村里咚咚地敲着细腰鼓。 | F25 |
-| 20 | 小女儿把山里的事一讲，家家都去砍青竹。 | F30; ours: how the news spreads |
-| 21 | 一年的最后一夜，一家人围坐着，等鸡叫。 | F26, F29 |
-| 22 | 人们说，东方大海上的扶桑山有一只玉鸡。 | F27, F28 |
-| 22 | 玉鸡一叫，金鸡就叫；金鸡一叫，石鸡就叫；石鸡一叫，天下的鸡就都叫了。 | F27 |
+| 20 | 奶奶揭开盐罐："你惹他了吧？" | ours: her warning comes back |
+| 20 | 爹爹红了脸。 | ours: his answer |
+| 20 | 小女儿把山里的事一讲，家家都去砍青竹：新的一年，谁也不想一阵冷，一阵热。 | F9, F30; ours: how the news spreads, and why |
+| 21 | 一年的最后一夜，一家人围坐着，等鸡叫。 | F26, F29; ours: that they wait for it |
+| 21 | 外面黑黑的："山臊——山臊——" | F7, F11; ours: that he is heard on that night |
+| 22 | 奶奶搂住小女儿："别怕。东方大海上的扶桑山，有一只玉鸡。 | F27, F28; ours: the grandmother tells it |
+| 22 | 玉鸡一叫，金鸡就叫；金鸡一叫，石鸡就叫；石鸡一叫，天下的鸡就都叫了。" | F27 |
 | 23 | 喔喔喔！ | F29 |
-| 23 | 全家都起来了。 | F29 |
-| 23 | 新年第一件事，就是在院子里烧青竹，让山臊跑得远远的。 | F30, F12 |
+| 23 | 全家都跑到院子里。 | F29, F30 |
+| 23 | 新年第一件事，就是烧青竹，让山臊跑得远远的。 | F30, F12 |
+| 23 | 小女儿捂着耳朵，躲到门后。 | F41; ours: behind the door |
 | 24 | 噼——啪！ | F8, F12 |
 | 24 | 这就是爆竹。 | F30, F35 |
-| 24 | 这一家响了，那一家就响；这个村响了，那个村就响。 | F31; ours: village to village, in the roosters' pattern |
-| 24 | 一声，两声，十声，百声，四面八方都太平了。 | F24 |
-| 25 | 大人孩子整整衣裳，互相拜年。 | F32 |
-| 25 | 先给最小的道喜：又长大一岁啦！ | F33 |
+| 24 | 这一家响了，那一家就响。 | F31; ours: a later custom (1201), put into this night |
+| 24 | 一声，两声，十声，百声，四面八方都太平了。 | F24; ours: a later poem's words (Song), put into this night |
+| 25 | 大家互相拜年，先给最小的道喜：又长大一岁啦！ | F32, F33 |
 | 25 | 小女儿咬一口胶牙糖，把牙都粘住了。 | F34; ours: her teeth stuck fast |
-| 26 | 后来，爆竹改用纸卷，里面没有竹子了。 | F35, F36 |
-| 26 | 可直到今天，它还叫"爆竹"：它的名字，还记着火堆里那根青竹。 | F35, F36; ours: that the name remembers |
+| 26 | 后来，人们用纸卷起火药，做成了鞭炮。 | F35, F36 |
+| 26 | 里面没有竹子了，可它还叫"爆竹"，还记着火堆里的青竹。 | F35, F36; ours: that the name remembers |
 | 27 | 过年的时候，你听：噼——啪！ | ours: the listener's own New Year |
-| 27 | 很远很远的深山里，有个小小的声音："山臊——山臊——"，越跑越远，听不见了。 | F7, F11, F12; ours: that he can still be heard today |
-| 28 | 火还亮着，一家人都在。 | ours: the last picture |
+| 27 | 很远很远的深山里，有个小小的声音："山臊——山臊——"，越跑越远，又去溪水里翻石头了。 | F7, F11, F12; ours: that he can still be heard today, and goes back to his crabs |
+| 28 | 灯还亮着，一家人都在。 | ours: the last picture |
 | 28 | 新年到了。 | F29 |
 
 ## Ours

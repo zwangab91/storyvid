@@ -163,11 +163,11 @@ that men of the upper and middle classes wore wigs: that ours wear their own hai
 | 9 | And off she went with her two proud daughters. | F27 |
 | 10 | Alone, Cinderella went to her mother's grave. | F28 |
 | 11 | "Shake and shiver, little tree, throw gold and silver over me!" | F29 |
-| 12 | And the bird threw down a dress of gold and silver, and slippers of silk. | F30; ours: "of silk", for "embroidered with silk and silver" |
+| 12 | And the bird threw down a dress of gold and silver, and slippers worked with silk and silver. | F30 |
 | 13 | At the feast her stepsisters took her for a foreign princess. | F31 |
 | 13 | The King's son took her hand and danced with no one else. | F32 |
 | 13 | When another man asked her to dance, the King's son said, "She dances with me." | F32; ours: "She dances with me", for the book's "she is my dancer" |
-| 14 | At evening he followed, to see whose daughter she was, but she sprang into her father's dovecote. He told her father, who broke it open with an axe. There was no one inside. She had slipped out at the back and given her dress to the bird, and now she lay by the hearth in her grey smock. | F33, F34, F35, F36, F37 |
+| 14 | At evening he followed, to see whose daughter she was, but she sprang into her father's dovecote. He told her father. "Could it be Cinderella?" the old man thought, and broke it open with an axe. There was no one inside. She had slipped out at the back and given her dress to the bird, and now she lay by the hearth in her grey smock. | F33, F34, F35, F36, F37 |
 | 15 | The next evening, in a finer dress, she fled from him up the pear tree, quick as a squirrel. Her father cut it down, but she was already back in the ashes. | F38, F39, F40, F40a |
 | 16 | On the third day her dress shone brightest, and her slippers were all of gold. | F41 |
 | 16 | But this time the King's son had the palace stairs smeared with sticky black pitch, and when she ran, her left slipper stuck tight. | F43 |
@@ -182,7 +182,7 @@ that men of the upper and middle classes wore wigs: that ours wear their own hai
 | 20 | He looked at her foot, and took the false bride back. Then the other sister, on her mother's word, cut a piece off her heel. But again the doves called, "There is blood in the shoe!" | F51, F52, F53 |
 | 21 | "Have you no other daughter?" the King's son asked. | F54 |
 | 21 | "No," said Cinderella's father. | F55 |
-| 21 | "Only my dead wife's puny little Cinderella." | F55 |
+| 21 | "Only my dead wife's puny little Cinderella. She can't be the bride." | F55 |
 | 21 | "She is much too dirty," said the stepmother. | F56 |
 | 21 | "Call her," said the King's son. | F57 |
 | 22 | Cinderella washed her hands and face, and bowed before him. | F58 |
