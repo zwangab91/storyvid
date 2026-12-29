@@ -373,7 +373,8 @@ python3 -I $S/gaps.py <dir> [--seam-pause natural]  # the pause between two line
 python3 -I $S/besttakes.py <rec>/<N>... [--since b,b:V] [--why]   # best take per beat across versions
 python -m paperwing review <dir> --free | --strips <out>          # free checks / close-ups of findings
 bash $S/pull_render.sh <area>/<id> <dir> "<beats>"|all           # pull with the render, what changed, sheets
-python3 -I $S/sheets.py <dir> <film.mp4> <out>      # every frame at 8/s + glitch.tsv (the dense inspection)
+python3 -I $S/everyframe.py <dir> <film.mp4> <out>  # every frame, none skipped (the every-frame watch; --clips)
+python3 -I $S/sheets.py <dir> <film.mp4> <out>      # glitch.tsv + a frame every 1/8 s
 python3 -I $S/filmzoom.py <film.mp4> <t0> <t1> <png> [--crop x,y,w,h]   # every frame between two times
 python3 -I $S/clipsheet.py <dir> <beat> <png> [--fps 2]                # a beat's own clip, keyframe first
 python3 -I $S/glitch.py <dir> [<beat> ...]          # sudden changes inside raw clips

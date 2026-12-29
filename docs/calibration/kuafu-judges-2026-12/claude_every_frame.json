@@ -1,0 +1,212 @@
+{
+ "s01": {
+  "choice": "keep",
+  "likelihood": 30,
+  "why": "the line's picture (peak in the clouds) is right and handsome; the only risk is the white ribbons that appear, wriggle and vanish over the mountain at 2.6-8.4 s, which most viewers will take for wind."
+ },
+ "s02": {
+  "choice": "keep",
+  "likelihood": 12,
+  "why": "everything the line names (snakes in ears, snakes round hands, staff) is there and steady; the sun growing rays at 3.1-3.8 s is the only oddity."
+ },
+ "s03": {
+  "choice": "keep",
+  "likelihood": 6,
+  "why": "exactly the line (elders basking outside their homes, sunlit fields), four distinct people, nothing jumps."
+ },
+ "s04": {
+  "choice": "keep",
+  "likelihood": 8,
+  "why": "happy, readable, exactly the line; the only fault is the on-the-spot run, which the owner tolerates."
+ },
+ "s05": {
+  "choice": "keep",
+  "likelihood": 3,
+  "why": "the sun really goes down and the light goes with it, exactly the line; no fault found."
+ },
+ "s06": {
+  "choice": "remake",
+  "likelihood": 55,
+  "why": "at 4.0-7.0 s the howl becomes a scribble of white strips, rings and two brain-like balls that appear from nowhere, cross the moon and vanish; the wolves, the night and the wind are right, which is why it could still be kept."
+ },
+ "s07": {
+  "choice": "keep",
+  "likelihood": 7,
+  "why": "warm, alive and exactly the line; the only slip is sparks crossing the boy's face."
+ },
+ "s08": {
+  "choice": "keep",
+  "likelihood": 7,
+  "why": "The line is shown exactly (sun slowly sinking, dusk falling) and nothing breaks."
+ },
+ "s09": {
+  "choice": "keep",
+  "likelihood": 17,
+  "why": "The raised fist says \"he made up his mind\" clearly; the glowing snakes are the only odd thing."
+ },
+ "s10": {
+  "choice": "keep",
+  "likelihood": 30,
+  "why": "He does set off after the sun; the doubt is the second he spends walking on air (5.7-6.7 s)."
+ },
+ "s11": {
+  "choice": "keep",
+  "likelihood": 22,
+  "why": "The giant's stamp with dust and flying stones sells the line; the staff's flip hides in the swing."
+ },
+ "s12": {
+  "choice": "remake",
+  "likelihood": 55,
+  "why": "A second sun appears beside the first at 9.7-10.4 s; the staff also jumps hands at 3.8 s."
+ },
+ "s13": {
+  "choice": "keep",
+  "likelihood": 42,
+  "why": "The burst of birds sells the line; the doubt is the tree that topples across him by itself at 3.3 s and sinks away at 5.3 s, with birds melting on his chest at 3.7-4.3 s."
+ },
+ "s14": {
+  "choice": "keep",
+  "likelihood": 30,
+  "why": "The picture is just what the line says; the doubt is the fawn that turns into a stag at 2.9-3.2 s and the second stag that comes out of nothing at 4.6-5.2 s."
+ },
+ "s15": {
+  "choice": "keep",
+  "likelihood": 13,
+  "why": "footprints and desert are stable and show the line; only specks of birds from nowhere at 7.6 s."
+ },
+ "s16": {
+  "choice": "remake",
+  "likelihood": 88,
+  "why": "every footprint in the desert is a bright blue pool of water (\"small lake\" drawn literally), and a trail of them already lies ahead of him from 5.75 s."
+ },
+ "s17": {
+  "choice": "keep",
+  "likelihood": 7,
+  "why": "nothing appears, jumps or contradicts; starlit walk matches the line."
+ },
+ "s18": {
+  "choice": "keep",
+  "likelihood": 24,
+  "why": "the only real fault is that he shrinks almost on the spot (2.8-6.8 s) and ends with his feet off the ground."
+ },
+ "s19": {
+  "choice": "remake",
+  "likelihood": 68,
+  "why": "land and trees spring up out of the valley in half a second as he starts running (4.1-4.7 s), after the staff grows a forked top at 2.17 s."
+ },
+ "s20": {
+  "choice": "keep",
+  "likelihood": 40,
+  "why": "the moons read as the nine nights and nothing pops hard; the risk is the valley turning into a stony path under his staff at 3.1-3.5 s."
+ },
+ "s21": {
+  "choice": "remake",
+  "likelihood": 70,
+  "why": "a third hand grows behind the staff at 5.6 s and stays to the end (and the staff moves and jumps by itself at 1.4-1.7 s)."
+ },
+ "s22": {
+  "choice": "keep",
+  "likelihood": 20,
+  "why": "the big sun, the fire and the golden light all play as the line says; only the sun's change of design at 1.3-1.8 s could bother."
+ },
+ "s23": {
+  "choice": "keep",
+  "likelihood": 42,
+  "why": "the arms do open and nothing breaks, but the embrace of the sun is only half shown (one arm, staff in the other hand, from 2.7 s on), and a cloud grows out of the staff's tip at 3.1-5.0 s."
+ },
+ "s24": {
+  "choice": "keep",
+  "likelihood": 10,
+  "why": "heat, sweat and strain are all clearly played and nothing jumps."
+ },
+ "s25": {
+  "choice": "remake",
+  "likelihood": 58,
+  "why": "the staff flies across his face from one hand to the other on its own at 1.0-1.4 s; the rest is good, and it could pass as a prop changing hands."
+ },
+ "s26": {
+  "choice": "keep",
+  "likelihood": 42,
+  "why": "a lively run that does tell the line; the one real fault is the staff doubling and jumping from hand to hand at 6.8 s."
+ },
+ "s27": {
+  "choice": "keep",
+  "likelihood": 27,
+  "why": "the big moment, the river drunk dry, is really shown, and inventively; the risk is only that the ribbon at 4.0-5.5 s looks like vomiting."
+ },
+ "s28": {
+  "choice": "keep",
+  "likelihood": 15,
+  "why": "the river empties and his thirst and dismay are clearly played; nothing jumps."
+ },
+ "s29": {
+  "choice": "keep",
+  "likelihood": 17,
+  "why": "Calm, clean, on the line (marsh, flock of birds); the only real doubt is that the far-off"
+ },
+ "s30": {
+  "choice": "remake",
+  "likelihood": 52,
+  "why": "From 2.6 s the land, hills and clouds slide the same way he runs, so he runs forwards and"
+ },
+ "s31": {
+  "choice": "keep",
+  "likelihood": 11,
+  "why": "Heavy steps, wind and dust are just what the line says, and the background never moves."
+ },
+ "s32": {
+  "choice": "keep",
+  "likelihood": 13,
+  "why": "A clean, moving push-in to his face; only the kneeling down itself is missing."
+ },
+ "s33": {
+  "choice": "keep",
+  "likelihood": 24,
+  "why": "The sad look back at the sunset works; the two clouds sliding past each other in opposite"
+ },
+ "s34": {
+  "choice": "remake",
+  "likelihood": 80,
+  "why": "At 2.6-3.3 s the staff jumps up by itself and lands back in his fist, where the line says"
+ },
+ "s35": {
+  "choice": "remake",
+  "likelihood": 54,
+  "why": "From frame 0 a curled, rooted tree stands where the fallen staff should lie, in a modelled"
+ },
+ "s36": {
+  "choice": "keep",
+  "likelihood": 18,
+  "why": "the trees visibly grow into an endless forest as the line says, in style; the leaf that becomes a bird (4.3-4.7 s) is the only odd thing, and it is small and quick."
+ },
+ "s37": {
+  "choice": "keep",
+  "likelihood": 22,
+  "why": "calm, lovely and stable in style; the only case for a remake is that the hillsides of pink cloud the line promises are never seen (whole clip, buds only)."
+ },
+ "s38": {
+  "choice": "keep",
+  "likelihood": 5,
+  "why": "simple, stable, pretty and exactly the line; nothing jumps."
+ },
+ "s39": {
+  "choice": "remake",
+  "likelihood": 86,
+  "why": "a traveller sits on thin air from 4.4 s to the end, among three identical men, with a staff that appears from nowhere at 4.8 s."
+ },
+ "s40": {
+  "choice": "remake",
+  "likelihood": 60,
+  "why": "at 1.9 s a girl turns into a taller boy in a single frame while the boy turns into her, mid-frame; only the bustle of five running children might hide it."
+ },
+ "s41": {
+  "choice": "keep",
+  "likelihood": 30,
+  "why": "calm, stable and true to the line; the one fault is the old woman's hand held over the old man's face from 1.5 to 5.7 s."
+ },
+ "s42": {
+  "choice": "keep",
+  "likelihood": 8,
+  "why": "a beautiful, steady closing sunset that fits the line; the only thing missing is any hint of the giant."
+ }
+}

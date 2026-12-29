@@ -270,6 +270,8 @@ and motion that reads as natural. Neither judge rewards a change of angle.
 |---|---|
 | `README.md` | this report |
 | `results.md` | the output of `analyze.py`: every table, and every beat with every judge's call and the owner's notes |
+| `claude_blind.md`, `claude_answers.json` | a Claude inspector on the same 76 clips, 8 frames each (2026-12-13) |
+| `claude_every_frame.md`, `claude_every_frame.json` | Claude reading every frame of the final film's 42 clips (2026-12-29): 5 of the owner's 7 remakes, against 2 at 8 frames |
 | `analyze.py` | recomputes every number from the four data files (Python 3, no dependencies) |
 | `answers.json` | the owner's 76 answers (choice, note, time), as saved by the page |
 | `items.json` | the 76 items unblinded: part, beat, line, caption, which take on which side, clip sha256, the seconds each showed, the clip judge's stored verdicts |

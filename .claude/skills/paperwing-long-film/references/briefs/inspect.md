@@ -1,8 +1,9 @@
 # Inspector brief: watch the film, all of it, and find everything that does not make sense
 
-Give this file to each read-only inspector subagent, with: the film, its beats (about 12 per inspector), the film
-folder (a pull with media and the render), the sheets folder (`sheets.py`), and an output folder. Used on all 14
-films before posting (Dec 16): four inspectors a film, 48 beats each film.
+Give this file to each read-only inspector subagent, with: the film, its beats (about 6 per inspector), the film
+folder (a pull with media and the render), the every-frame sheets (`everyframe.py`), the glitch folder (`sheets.py`),
+and an output folder. Don't show it earlier verdicts on the film. Used on all 14 films before posting (Dec 16, with a
+frame every 1/8 s), and with every frame on 美猴王出世 (Dec 29).
 
 ## Why every frame
 
@@ -35,11 +36,11 @@ folder. Run Python that reads film files with `python3 -I`, exactly as shown bel
 
 ## What you have
 
-- The sheets folder: `index.tsv` lists each beat's start and end in the film (seconds) and its sheets `bNN_1.jpg`,
-  `bNN_2.jpg`, ... Each sheet holds 20 frames, 4 a row: **every 1/8 s of the beat, its whole length, nothing
-  skipped**, labelled `film time  bNN +time in beat`. The first tile of a beat's first sheet is its **keyframe**
-  (`K keyframe`), the picture the clip was asked to start from. Captions are burned in, as viewers see them.
-- `glitch.tsv` in the same folder: a scan of **every frame** of the render (30 a second) for abrupt local changes
+- The every-frame folder: `bNN_01.jpg`, `bNN_02.jpg`, ... **every frame of the beat, nothing sampled** (only exact
+  repeats of the frame before are left out), 25 a sheet, 5 a row, each labelled with its film time in seconds.
+  `index.tsv`: beat, start, end, frames, distinct frames, sheets. Captions are burned in, as viewers see them.
+- The glitch folder: one sheet a beat starts with its **keyframe** (`K keyframe`, first tile of `bNN_1.jpg`), the
+  picture the clip was asked to start from. `glitch.tsv` there: a scan of **every frame** of the render (30 a second) for abrupt local changes
   from one frame to the next (a thing popping in or out, a jitter, a morph), outside the dissolves. A pointer, not a
   verdict: many rows are harmless (falling leaves, a blink), and some real defects are gradual and don't show. Look
   at every row for your beats.
@@ -67,8 +68,10 @@ folder. Run Python that reads film files with `python3 -I`, exactly as shown bel
    - Check every `glitch.tsv` row of the beat: open that moment with `filmzoom.py` at full frame rate.
    - Anything that looks even slightly off: open it with `filmzoom.py`, cropped close, and decide. Report only what
      you have confirmed in the frames, with the film times.
-   - Then think about the beat as a whole: does it make sense in the story, after the previous beat and before the
-     next?
+   - Then think about the beat as a whole: does the action the line names happen, and is a big moment played big?
+     Does it make sense in the story, after the previous beat and before the next?
+   - Write the beat's notes into your output file before you open the next beat: what each figure does from the first
+     frame to the last, as motion, then what is wrong. Read 4 or 5 sheets a message, and skip none.
 3. Your first beat starts with a cut from the beat before (not yours): check that dissolve. Your last beat runs into
    the next: check it too.
 
@@ -140,11 +143,15 @@ Write `<your output folder>/findings.md`:
 ```
 # <film> beats A–B: findings
 Beats watched: A–B, every sheet (N sheets), every glitch row (M rows) checked.
-| beat | film time | beat time | severity | what (concrete: who, what, which frames) | why it does not make sense | evidence file | fix |
+| beat | film time | beat time | severity | what (concrete: who, what, which frames) | why it does not make sense | evidence file | fix | remake? |
 ...
 ## Looked at and judged fine
 (the glitch rows and suspicious moments you checked and why each is fine, one line each)
 ```
+
+**remake?** is yes or no: would the owner, watching at normal speed, want this beat made again? They remake for things
+that pop in, jump or vanish, cloned people, a thing that makes no sense, a shot out of style, a big moment played small,
+and a prop passed awkwardly from hand to hand; they let small hand and finger slips go.
 
 Your final message (your return value) is short: the number of findings by severity, and the blockers in one line
 each (beat, time, what).

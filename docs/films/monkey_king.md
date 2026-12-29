@@ -92,6 +92,31 @@ aside); drop it if they are not wanted.
 | 18, 19, 27, 37, 39, 41 | various | 18: no flinch at the thunder. 19: body jumps three-quarter to front, tail pop (148.83-149.03). 27: no iron bridge in view. 37: opens off its keyframe under the dissolve. 39: a monkey and a peach pop in at the right edge (307.6-307.95, 312.88). 41: no sorrow on the troop's faces. | Minor, never retaken. | None. |
 | passing takes | see Beats fixed | The minors left in the takes that passed. | Minor. | None. |
 
+## Every-frame watch (2026-12-29, films v6; nothing remade)
+Eight Claude inspectors read all 11,969 frames of the render, about six beats each, without this ledger. They would
+remake 13 of the 48 beats; every one was then looked at again on the render. The film is posted and was the best
+received of the batch: the list is for the next films, and for this one only if the owner asks.
+
+| beat | film time | what a viewer sees | known before? |
+|---|---|---|---|
+| 2 | 9.62-10.40 | Bare branches poke in at both edges and sprout into two big pine boughs in under a second. | New |
+| 6 | 38.93-39.60 | The egg is already open with the monkey awake inside when the picture arrives: egg becomes monkey is never shown. | New (R1's redraw asked for a cracked egg) |
+| 10 | 76.9-84.7 | The golden light comes out of his forehead, above his open eyes, and is already there when the shot opens. The line: 眼里射出两道金光. | New (11's beams start at his brow too) |
+| 17 | 131.8-137.0 | The rain falls for ~0.6 s, then every drop hangs still for 5 s. The line: 大雨哗啦啦地落下来. 18's rain hangs still too. | New |
+| 18 | 137.05-144.36 | Thunder, and no little monkey burrows into anyone's arms; the babies sleep on. | Listed as a minor |
+| 27 | 204.48-212.08 | The falls crash into a wide pool inside the cave. The line: 里面竟然没有水. | New |
+| 35 | 273.8-280.6 | The crowning is a nod: backs stay upright, and the rest is nearly still. | Accepted in R1 |
+| 37 | 289.4-290.7 | Low in the frame, the middle brown monkey changes into another, lighter one. Quick and easy to miss. | Partly (opens off its keyframe) |
+| 21, 26, 32, 43, 46 | see Still open | The little monkey from the stream; the dive into the pool; the pale monkeys' swap; the tears that dry unwiped; the raft that barely leaves. | Still open above |
+
+Should-fix, not worth a remake alone: the stone is a different rock in nearly every beat of 2-7; 3's "by day" sun on a
+night sky; 7's legs hidden by the caption on 胳膊腿儿一个不少; 13's dragonfly splits in two (105.70-106.10); 15-18 hold one camera and
+sleeping smiles for 29 s; 39 a monkey rises from the rock (307.62-308.05); 47 he faces the cliff and the peaches are gone.
+
+For the next films: a big moment needs its **before** in the keyframe (the egg closed, the eyes shut, no beams yet), or
+the clip opens with it already done. Rain, leaves or wind painted into a keyframe stay hanging there: 16, 17 and 18 all
+have them (untested: a keyframe with a wet, dark sky and no drops, the rain asked for in the motion prompt).
+
 ## Lessons for this film
 - The sheet shows him grown: in newborn beats say "The character sheet shows him grown up; here he is a newborn" (8,
   11, 9 R2). Without it, 9 R1 zoomed to sheet size.

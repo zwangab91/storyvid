@@ -19,10 +19,11 @@ dimensions below are where to start, not where to stop. When you find a kind of 
 
 - **Phase 3, before any clip**: dimensions 1–6 on the cast sheets and keyframes. A wrong design caught here costs a
   sheet and its keyframes; caught after the clips, every beat it appears in is a paid retake.
-- **Phase 7, before the verdict**: all dimensions on the cut, and every frame of it (the dense inspection below).
+- **Phase 7, before the verdict**: all dimensions on the cut, and every frame of it (the every-frame watch below), **on the first full
+  cut**, before any round steered by a judge's findings.
 - **Before posting a batch**: all dimensions on every film, one inspector per two or three films in parallel, plus
   one for sound across all of them and one for the cross-film view (shared characters, one studio's look); and the
-  dense inspection of every film, one inspector per ~12 beats.
+  every-frame watch of every film, one inspector per ~6 beats.
 
 ## Tools
 
@@ -31,7 +32,8 @@ python3 -I $S/castsheet.py <dir> cast.jpg          # every character sheet in on
 python3 -I $S/storysheet.py <dir> <out>            # each beat's line and caption beside its pictures, in order
 python3 -I $S/contact.py <dir> c.png "<beats>"     # keyframe + clip at 2/35/65/97 %: a quick look, never a pass
 python -m paperwing review <dir> --free            # sheet frames, cuts, openings
-python3 -I $S/sheets.py <dir> <film.mp4> <out>     # a frame every 1/8 s, and glitch.tsv (the dense inspection)
+python3 -I $S/everyframe.py <dir> <film.mp4> <out> # every frame of the film, none skipped (the every-frame watch)
+python3 -I $S/sheets.py <dir> <film.mp4> <out>     # glitch.tsv: sudden changes to open (and a frame every 1/8 s)
 ```
 
 Look closely at faces, hands, costumes and backgrounds of the main shots with ffmpeg crops, not only at contact-sheet
@@ -104,7 +106,19 @@ for it.
 - A beat wrong on its own: a `visual` that names positively what is there, then a plain exclusion.
 - Cost: a keyframe ~$0.04, a clip ~$0.07 a second (~$0.70–1.00 a beat), a narration re-record ~$0.10–0.20.
 
-## Watching every frame (the dense inspection)
+## Watching every frame
+
+**No sampling (the owner's rule, 2026-12-29).** Claude takes still images, not video or sound, so "watching" is reading
+every frame the film has, in order (`everyframe.py`). Measured on Kuafu's 42 clips against the owner's own answers
+(`docs/calibration/kuafu-judges-2026-12/claude_every_frame.md`): 8 frames a clip caught 2 of the owner's 7 remakes,
+every frame 5. The Gemini judges sample too (`paperwing/review.py`: 4 frames a second for a clip, 1 for the film).
+The sheets below at 1/8 s are how the 14 films of December were inspected; `glitch.tsv` is still worth opening. On
+美猴王出世 v6, passed that way, the every-frame watch found five beats nobody had listed. Most of them play at a speed
+1/8 s shows, so ask the plain question of every beat: **does the picture do what the line says?** (Rain that hangs
+still under "the rain poured down"; a pool in the cave under "inside there was no water".)
+
+What the owner hears (narration, music, tones) nobody has heard for them: say so in the report.
+
 
 On Dec 16 the owner found three defects in 嫦娥奔月 in minutes, after every check had passed it: 嫦娥 on the bench
 with her face and chest turned to us while her hips still faced away (beat 13, 2.5–6 s), her shuttle melting into
@@ -114,7 +128,8 @@ and the melt fell between two samples. So watch every frame, and reason about it
 
 1. Know the story first: `python3 -I $S/audit_storyboard.py <dir> --full` and the cast in `project.json`, so you
    know what each beat must show and what its neighbours show.
-2. `python3 -I $S/sheets.py <dir> <film.mp4> <out> [--beats "3 4 5"]` (about a minute for a 5-minute film): every
+2. `python3 -I $S/everyframe.py <dir> <film.mp4> <out> [--beats "3 4 5"]`: every frame, 25 a sheet, about 9 sheets a
+   beat. Then `python3 -I $S/sheets.py <dir> <film.mp4> <out2>` (about a minute for a 5-minute film): every
    beat of the render as sheets of a frame every 1/8 s, captions as viewers see them, the keyframe as the first tile;
    and `glitch.tsv`, up to four moments a beat where part of the picture changes abruptly from one frame to the next.
 3. Read every sheet in order. Follow every person, body, hand, prop and background thing from tile to tile; compare
@@ -124,7 +139,8 @@ and the melt fell between two samples. So watch every frame, and reason about it
    `python3 -I $S/filmzoom.py <film.mp4> <t0> <t1> <out.png> --crop x,y,w,h` (every frame, 2 s at most; on a clip in
    `media/` too). Rows are pointers: leaves and blinks score, a slow morph does not. Report only what the frames show.
 
-Give the work to read-only subagents, one per ~12 beats (four for a 48-beat film), each with `briefs/inspect.md` (the
+Give the work to read-only subagents, one per ~6 beats (50-60 sheets each, eight for a 48-beat film; more does not fit
+one context), each with `briefs/inspect.md` (the
 owner's examples, the dimensions and this method, as the 14 films' inspectors had them). Each writes `findings.md`: a table (beat, film time, beat time, severity, what,
 why it does not make sense, evidence image, fix wording), then "Looked at and judged fine", one line per glitch row.
 Keep a ledger per film: every finding, the decision (retake, redraw, accept), the wording sent, each round's verdict.
