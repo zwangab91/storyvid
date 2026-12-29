@@ -1,7 +1,7 @@
 # 爆竹的来历 (Why New Year Firecrackers Are Called "Bamboo")
 
 Story file for `paperwing/runs/firecrackers_long_zh.txt` (captions `firecrackers_long_zh.en.txt`). Written
-2026-12-29; corrected the same day to the revised text (version 2) by the fact-checker. Kind: Chinese folk legend.
+2026-12-29; corrected the same day to the revised text (version 3) by the fact-checker. Kind: Chinese folk legend.
 Planned for the Spring Festival of 2027 (New Year's Day: 6 February).
 
 ## Sources
@@ -23,7 +23,7 @@ All read on 2026-12-29 from Chinese Wikisource, in the original; copies in the s
 
 - 《荊楚歲時記》 (`jingchu.txt`): 宗懍 of the Liang, 6th century, with 杜公瞻's Sui commentary. The New Year of the
   Chu country: the family together on the last night; up at cock-crow; bamboo burned first of all in the courtyard to
-  drive off 山臊 and evil ghosts; then greetings, the youngest congratulated first; the sticky candy.
+  drive off 山臊 and evil ghosts; then greetings, the youngest congratulated first.
 
 **Cousins of 山臊: other creatures in other books.** 李時珍 (《本草綱目》 獸之四, `bencao_shouzhisi.txt`) sets them all side by
 side as 俱相類, "all of a kind". That is the ground for lending. The film does not say that it borrows:
@@ -48,10 +48,11 @@ side as 俱相類, "all of a kind". That is the ground for lending. The film doe
 
 **Later books, 600 years and more after the film's time.**
 
-- 范成大, 爆竹行, in 《石湖詩集》 卷30 (12th c., Suzhou; `shihushiji30.txt`): the sweating bamboo, one bang, two bangs, ten,
-  a hundred, and the children standing back. His preface puts the custom on the 25th of the twelfth month, and in the
+- 范成大, 爆竹行, in 《石湖詩集》 卷30 (12th c., Suzhou; `shihushiji30.txt`): the sweating bamboo (¶15) and one bang, two
+  bangs, ten, a hundred (¶24). In the poem a strong servant handles the stalk and the children stand back. His preface puts the custom on the 25th of the twelfth month, and in the
   poem the hot stalk is struck on the ground to make it burst. The film's bang in the fire is 《神異經》's.
-- 《會稽志》 卷13 (1201, Shaoxing; `kuaijizhi13.txt`): bamboo heard from house to house, on New Year's Eve.
+- 《會稽志》 卷13 (1201, Shaoxing; `kuaijizhi13.txt`): bamboo heard from house to house, on New Year's Eve
+  (the hundred bangs of ¶24).
 - What became of the name when paper took the bamboo's place. 《申報》, 26 January 1886 (`shenbao1886_01_26.txt`), and
   《清稗類鈔》 (`qingbaileichao102.txt`): the paper ones are still called 爆竹. But 《通俗編》 卷31 (翟灝, 18th c.;
   `tongsubian31.txt`) calls them 爆仗, and 《會稽志》 calls the ones with powder 爆杖. Both names were in use; the film's
@@ -90,7 +91,7 @@ side as 俱相類, "all of a kind". That is the ground for lending. The film doe
 | F17 | (a being of 東昌, a cousin) A woodcutter sleeps in the mountains; it turns up stones in the stream for shrimps and crabs and roasts them at his fire | 有人伐木，宿於山中…從澗中發石取蝦蟹，就人火邊，燒炙以食兒 | 幽明錄 |
 | F18 | (a being of 安國縣, a cousin) A foot tall, fond of salt, it steals the woodcutters' salt, and roasts stone crabs at their fire, perched on a stone | 裁長一尺許好噉鹽伐木人鹽輙偷將去…山澗中取石蟹…出就火邉跂石炙噉之 | 永嘉郡記, in 太平御覽 卷942 |
 | F19 | The people of Chu live by fishing, hunting and cutting wood in the hills | 以漁獵山伐為業 | 漢書·地理志下 |
-| F20 | The big grains are an inch across, raised in the middle like an open umbrella, so it is called umbrella salt | 粒大者方寸，中央隆起，形如張繖，故因名之曰繖子鹽 | 水經注 卷33, 江水 |
+| F20 | The big grains (not all of them) are an inch across, raised in the middle like an open umbrella, so it is called umbrella salt | 粒大者方寸，中央隆起，形如張繖，故因名之曰繖子鹽 | 水經注 卷33, 江水 |
 | F21 | It comes from the hundred salt wells along a stream above the gorges | 翼帶鹽井一百所，巴、川資以自給 | 水經注 卷33, 江水 |
 | F22 | A round grass hut is called 蒲, or 庵 | 草圓屋曰蒲…又謂之庵 | 釋名 卷五 |
 | F23 | A five-foot length of bamboo is heated on firewood; its joints sweat as the fire goes through | 截筒五尺煨以薪節間汗流火力透 | 范成大, 爆竹行 |
@@ -103,14 +104,13 @@ side as 俱相類, "all of a kind". That is the ground for lending. The film doe
 | F31 | On New Year's Eve the bursting bamboo is heard from house to house (Shaoxing, 1201) | 除夕爆竹相聞 | 會稽志 卷13 |
 | F32 | Then old and young all straighten their clothes and give their greetings in turn | 於是長幼悉正衣冠，以次拜賀 | 荊楚歲時記 |
 | F33 | The youngest is congratulated first, for the young gain a year | 俗云小者得歲，先酒賀之 | 荊楚歲時記, commentary |
-| F34 | They eat "glue-teeth" candy | 膠牙餳 | 荊楚歲時記 |
 | F35 | In old times it was always real bamboo in a fire; later people rolled paper, and called that 爆仗 | 古皆以真竹著火爆之…後人卷紙為之，稱曰爆仗 | 通俗編 卷31 |
 | F36 | Later people used gunpowder rolled in paper; the bang is like bamboo cracking, so it is still called 爆竹 | 後人踵事增華易之以火藥捲紙爲之其聲則亦與竹裂相將故仍名之曰爆竹 | 申報 1886-01-26 |
 | F37 | The name is read sāo | 山繅，音『騷』，或作『𤢖』 | 國語·魯語下, 韋昭's note |
 | F38 | Clothes: a warm short jacket, trousers with two legs, light sandals for the road | 襦，䎡也，言溫䎡也…袴，跨也，兩股各跨別也…屩，蹻也，出行著之 | 釋名 卷五 |
 | F39 | A house roofed with grass | 屋以草蓋曰茨 | 釋名 卷五 |
 | F40 | A painted rooster is put up on the door on New Year's morning | 帖畫雞 | 荊楚歲時記 |
-| F41 | Children stand back from the bang | 兒童却立避其鋒 | 范成大, 爆竹行 |
+| F41 | A strong servant takes the heated stalk; the children stand back from it | 健僕取将仍疾走兒童却立避其鋒 | 范成大, 爆竹行 |
 | F42 | In later times paper wrapped round gunpowder, which goes off with a bang, is also called 爆竹 | 後世以紙裹火藥，爆火發聲，亦稱爆竹 | 清稗類鈔, 爆竹 |
 | F43 | In old times it was done on New Year's morning, but in Suzhou (12th c.) on the night of the 25th | 古以歳朝而吴以二十五夜 | 范成大, preface to 臘月村田樂府 |
 
@@ -128,11 +128,11 @@ mirror a picture.
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | 山臊 (Shansao) | silent: ageless; a small grown man, not a child or a baby | Just over a foot tall (F2), human in form (F10). silent: about 30 cm, the top of his head below a grown man's knee and level with the girl's knee; two legs, two arms, five fingers; sturdy, round-bellied; skin brown as a river pebble; a round face, bright black eyes, thick brows, a few wisps of beard, short tousled black hair. **He must not look like** a monkey, a troll, a goblin or a gnome (no pointed hat or ears), a Japanese yokai or kappa, a green or horned demon, a baby, or the 年兽 (no lion's mane, no fur). No tail, no wings | Bare-bodied (F2): bare chest, arms and feet in every scene, winter too. silent: a short skirt of dry fern and river grass from waist to knee (ours, for a children's film) | Nobody's friend and nobody's enemy: he comes for the fire and the salt (F5, F6). He does harm when he is offended (F9) |
-| 小女儿 (the little girl) | silent: about seven | silent: round face, black hair in two small knots, one on each side; as tall as her father's waist; brave and careful, never cute-posing | silent: a rust-red hemp jacket crossed left over right (右衽) with a sash (襦, F38), loose trousers tied at the shin (袴, F38), straw sandals (屩, F38) | the bamboo cutter's daughter, the youngest of the house. Afraid of 山臊 (¶9, ¶14). Ours; the books name nobody |
+| 小女儿 (the little girl) | silent: about seven | silent: round face, black hair in two small knots, one on each side; as tall as her father's waist; brave and careful, never cute-posing | silent: a rust-red hemp jacket crossed left over right (右衽) with a sash (襦, F38), loose trousers tied at the shin (袴, F38), straw sandals (屩, F38) | the bamboo cutter's daughter, the youngest of the house. Afraid of 山臊 (¶9, ¶14); she lays the first stalk on New Year's morning (¶23). Ours; the books name nobody |
 | 爹爹 (Papa) | silent: about thirty-five | silent: lean and strong, short black beard, hair in a topknot wrapped in a plain cloth | silent: indigo hemp jacket crossed left over right (右衽), a sash, brown trousers tied at the shin, straw sandals; a carrying pole and a short bamboo knife | her father, who cuts bamboo in the hills (F19; the cousins' books have woodcutters, F17, F18). Ours |
 | 奶奶 (Grandma) | silent: about sixty-five | silent: small, a little stooped, white hair in a low bun with a wooden pin | silent: ochre hemp jacket crossed left over right (右衽), long dark-brown wrap skirt | Papa's mother; she warns, scolds and comforts (¶7, ¶20, ¶22). Ours |
 | the family on New Year's Eve | silent | the three above, and nobody new | their same clothes, brushed and straightened (F32) | |
-| the villagers | silent: all ages | silent: six or seven, each different: a stooped old man with a white beard, a stout woman with a blue head-cloth, a tall youth, two boys, a mother with a baby on her back | silent: hemp jackets crossed left over right (右衽), trousers or wrap skirts in ochre, sage and indigo, straw sandals | neighbours, who cut bamboo (¶20) and answer in their own yards (¶24) |
+| the villagers | silent: all ages | silent: six or seven, each different: a stooped old man with a white beard, a stout woman with a blue head-cloth, a tall youth, two boys, a mother with a baby on her back | silent: hemp jackets crossed left over right (右衽), trousers or wrap skirts in ochre, sage and indigo, straw sandals | neighbours, who cut bamboo (¶20) and burn it in their own yards (¶24) |
 | the Jade, Golden and Stone Roosters | ageless | three roosters of one shape in three materials: pale green jade, bright gold, grey stone (F27). silent: long tails; the jade one alone on the peak by the rising sun | | each answers the one before |
 | the family's rooster | | silent: an ordinary farmyard cock, red-brown with a black-green tail | | |
 
@@ -146,14 +146,13 @@ mirror a picture.
 | The hut | One small round hut of grass on a frame of branches, big enough for two. On Papa's bad night 山臊's shadow covers it (¶13) | F22; ours: the shadow |
 | The fire | One wood fire on bare ground in front of the hut, a few steps clear of the grass. 山臊 holds his crabs to the flames; silent: on a green twig. No hot stone: that belongs to a cousin's tale, where it burns the creatures. Low on the night Papa is ill, bright after the bamboo | F5; ours: the place |
 | The salt jar | One small brown clay jar with a wide mouth, about as tall as 山臊's chest. Stands beside the hut | ours; salt F6 |
-| The salt | Umbrella salt, not named in the film. White crystals; the big ones an inch across, flat-edged, raised in the middle like a tiny open umbrella. In 山臊's two hands one is as big as half his head | F20, F21 |
+| The salt | Umbrella salt, not named in the film. White crystals, large ones and small; the big ones an inch across, the size of a thumb-tip, flat-edged, raised in the middle like a tiny open umbrella. In 山臊's two hands one is as big as half his head | F20, F21 |
 | The bamboo | Fresh green stalks with clear joints, about as long as the girl is tall, tied in one bundle. **Real bamboo throughout**: no paper crackers, no fuse, no gunpowder, until ¶26 | F8, F23, F35 |
-| The carrying pole | One plain wooden pole. Papa raises it once and never strikes with it | ours |
-| The house and courtyard | Mud-walled, grass-roofed house (F39), a bamboo fence, a beaten-earth yard with one fire in it. A plank door the girl stands behind (¶23). People sit on mats round low tables: no chairs. Oil lamps, no lanterns. On New Year's morning a painted rooster on the door (F40) | F39, F40; the rest silent |
+| The carrying pole | One plain wooden pole. Papa raises it once, sees how small 山臊 is, and lowers it (¶12). It must not look held in the air by magic: the book gives 山臊 no such power | ours |
+| The house and courtyard | Mud-walled, grass-roofed house (F39), a bamboo fence, a beaten-earth yard with one fire in it: Papa and the girl lay the first stalk together and step well back (¶23, F41). On New Year's Eve the family sits round a fire on the earth floor (¶21). People sit on mats round low tables: no chairs. Oil lamps, no lanterns. On New Year's morning a painted rooster on the door (F40) | F39, F40; the rest silent |
 | Fusang Mountain | A single peak rising from the eastern ocean, the sun coming up beside it | F27, F28 |
-| Glue-teeth candy | Pale gold malt candy that pulls into strings | F34; silent: the colour |
 | Paper firecrackers (¶26) | Gunpowder rolled in plain paper, then many small rolls plaited into one string (鞭炮). A close view of hands rolling paper; no writing on it | F35, F36, F42; silent: the string |
-| The lamp (¶28) | silent: in the girl's house, one small oil lamp. If the last picture is a home of today, an ordinary lamp. No red paper lantern in the old village | ours |
+| The last picture (¶28) | silent: a lamp, a family round it, the smallest child with hands over the ears, laughing. ¶27 speaks to the viewer's own New Year, so this may be a home of today with a child of today, or the girl's house with one small oil lamp; choose one and keep it. No red paper lantern in the old village | ours |
 
 ## Lines
 
@@ -175,7 +174,7 @@ mirror a picture.
 | 6 | 书上没写。 | ours: the storyteller says honestly that the book names nobody |
 | 6 | 咱们就说，是砍竹子的爹爹和他的小女儿吧。 | F19; ours: these two people, said openly to be ours; one who cuts in the hills, as in the cousins' books (F17, F18) |
 | 7 | 快过年了。 | F30; ours: that they set out just before the New Year |
-| 7 | 出门时，奶奶给了他们一小罐盐，粒粒有指头大，像撑开的小伞。 | F20, F21; ours: the grandmother, the jar, and that this is the salt he steals |
+| 7 | 出门时，奶奶给了他们一小罐盐，大粒的有指头大，像撑开的小伞。 | F20, F21; ours: the grandmother, the jar, and that this is the salt he steals |
 | 7 | 奶奶说："山里有个山臊，别惹他。 | F7, F9, F11; ours: the grandmother says it |
 | 7 | 谁惹了他，就一阵冷，一阵热。" | F9; ours: the warning in her mouth |
 | 8 | 爹爹砍了一捆青竹。 | F19; ours: the bamboo, so that it lies ready |
@@ -192,7 +191,7 @@ mirror a picture.
 | 12 | 爹爹回来一看，盐只剩罐子底了。 | F6; ours: how much is left |
 | 12 | 他忘了奶奶的话，抓起扁担就赶。 | F9; ours: how he offends him |
 | 12 | 山臊不跑，仰着头望着他。 | F4; ours: the look |
-| 12 | 扁担落不下去了。 | ours: that Papa cannot strike him |
+| 12 | 扁担落不下去了。 | ours: that Papa cannot bring himself to strike him |
 | 13 | 那天夜里，爹爹病了，一阵冷，一阵热。 | F9; ours: that it comes the same night |
 | 13 | 干柴烧完了，火越来越小。 | ours: why bamboo goes into the fire |
 | 13 | 山臊又蹲在火边，烤他的螃蟹。 | F5 |
@@ -220,18 +219,18 @@ mirror a picture.
 | 20 | 奶奶揭开盐罐："你惹他了吧？" | ours: her warning comes back |
 | 20 | 爹爹红了脸。 | ours: his answer |
 | 20 | 小女儿把山里的事一讲，家家都去砍青竹：新的一年，谁也不想一阵冷，一阵热。 | F9, F30; ours: how the news spreads, and the reason they give |
-| 21 | 一年的最后一夜，一家人围着火，等鸡叫。 | F26, F29; ours: that they wait for it |
+| 21 | 一年的最后一夜，一家人围着火，等鸡叫。 | F26, F29; ours: the fire, and that they wait for the cock |
 | 21 | 外面黑黑的，那声音又来了："山臊——山臊——" | F7, F11, F30; ours: that he is heard near the houses on that night |
-| 22 | 奶奶搂住小女儿："别怕，鸡一叫，咱们就烧青竹。 | F29, F30; ours: the grandmother tells it, as a comfort |
+| 22 | 奶奶搂住小女儿："别怕，鸡一叫，咱们就烧青竹。 | F29, F30; ours: the grandmother says it, as a comfort |
 | 22 | 东海扶桑山上，有一只玉鸡。 | F27, F28 |
 | 22 | 玉鸡一叫，金鸡就叫；金鸡一叫，石鸡就叫；石鸡一叫，天下的鸡就都叫了。" | F27 |
 | 23 | 喔喔喔！ | F29 |
 | 23 | 全家都跑到院子里。 | F29, F30 |
 | 23 | 新年第一件事，就是烧青竹。 | F30 |
-| 23 | 小女儿把第一根放进火里，赶紧捂住耳朵。 | F30; ours: that she lights the first one |
+| 23 | 爹爹和小女儿把第一根放进火里，赶紧捂住耳朵。 | F30; ours: that the two of them light the first one, the father beside the child |
 | 24 | 噼——啪！ | F8, F12 |
 | 24 | 这就是爆竹。 | F30, F35 |
-| 24 | 一声，两声，十声，百声，外头那个声音，听不见了。 | F12, F30, F31; ours: the count, and that his voice is gone |
+| 24 | 一声，两声，十声，百声，外头那个声音，听不见了。 | F12, F24, F31; ours: a Song poem's count (Suzhou, 12th c.) put into this New Year's morning, and that his voice is gone |
 | 25 | 大家拜年，先给最小的道喜：又长大一岁啦！ | F32, F33 |
 | 26 | 后来，人们用纸卷起火药，做成了鞭炮。 | F35, F36, F42 |
 | 26 | 里面没有竹子了，可它还叫"爆竹"，还记着火堆里的青竹。 | F36, F42; ours: that the name remembers |
@@ -240,58 +239,67 @@ mirror a picture.
 | 27 | 他又蹲在溪水里，翻石头了。 | F3; ours: the stones, lent by the cousins (F16, F17) |
 | 27 | 螃蟹有了，可他还是没有火。 | F3, F5; ours: that he has no fire of his own, as in ¶5 |
 | 28 | 灯亮着，一家人都在。 | ours: the last picture |
-| 28 | 最小的那个捂着耳朵，笑了。 | ours: the last picture, the little girl of ¶18 in every family |
+| 28 | 最小的那个捂着耳朵，笑了。 | ours: the last picture; the little girl of ¶18 in every family |
 
 ## Ours
 
-**Most of this film is ours.** Of its 79 sentences, 60 hold something of ours: 17 of them are ours entirely, 43 build on
-a quoted text. Only 19 rest wholly on the books. In the mountain story (¶6–20) it is 42 of 48. The old book gives
+**Most of this film is ours.** Of its 82 sentences, 63 hold something of ours: 19 of them are ours entirely, 44 build on
+a quoted text. Only 19 rest wholly on the books. In the mountain story (¶6–20) it is 44 of 50. The old book gives
 山臊's habits in 95 characters; **the plot is ours**: who meets him, the order of things, the quarrel, the bad night, the
 girl's choice, the village. The narrator says part of this aloud (书上没写。咱们就说……), about the two people only.
 
-The additions, the largest first, for the owner to approve or strike out. None contradicts a book used here.
+The additions, the largest first, for the owner to approve or strike out. None contradicts 《神異經》 or 《荊楚歲時記》.
 
 1. **Papa, his little girl and Grandma.** The book says only 人 ("people", "someone").
 2. **The girl's choice: why bamboo goes into the fire.** The book: "someone once put bamboo in the fire". Ours: the dry
    wood is gone, Papa is ill, and she fears the fire going out more than she fears 山臊.
 3. **The village takes it up, and why** (¶20): the girl tells her story, and nobody wants to go cold and hot in the new
-   year. The books say what New Year bamboo is for (以辟山臊惡鬼). **No book says who began it.**
-4. **He is heard outside on New Year's Eve** (¶21). The books burn bamboo at dawn to keep him off, so he may be near; none
-   says that he calls outside the houses that night. This is the closest the film comes to the 年兽 story (below).
-5. **Every word the family says.** Grandma: 山里有个山臊，别惹他…… (the warning itself is the book's, F9), 你惹他了吧？, 别怕, and the
-   roosters (the book's words, F27, in her mouth). Papa: 他吃了咱们的盐，倒请咱们吃螃蟹. The books give nobody a line.
-6. **How he is offended.** The book: 犯之令人寒熱. Ours: Papa takes up his carrying pole over the salt. No blow is struck.
-7. **The fever gone by morning, and the crab left by the fire.** No book says how the fever ends; a viewer will think
+   year. The books say what New Year bamboo is for (以辟山臊惡鬼). **No book says who began it.** That they set out just
+   before the New Year (快过年了, ¶7) is ours too: it brings his tale, which has no season in the book, to the custom.
+4. **He comes on New Year's Eve and is gone by morning** (¶21, ¶24). The books burn bamboo at dawn to keep him off, so he
+   may be near; none says that he calls outside the houses that night. This is the closest the film comes to the 年兽 story
+   (below).
+5. **His want, and the end** (¶5, ¶27): he has crabs and no fire, and at the end 他还是没有火. The book only shows him using
+   other people's fires (暮依其火). It leaves the viewer a little sorry for him; the book has no pity for him.
+6. **Every word the family says.** Grandma: 山里有个山臊，别惹他…… (the warning itself is the book's, F9), 你惹他了吧？, 别怕，鸡一叫，咱们就烧青竹,
+   and the roosters (the book's words, F27, in her mouth). Papa: 他吃了咱们的盐，倒请咱们吃螃蟹. The books give nobody a line.
+7. **How he is offended.** The book: 犯之令人寒熱. Ours: Papa takes up his carrying pole over the salt, and then cannot bring
+   himself to strike (扁担落不下去了, ¶12). He falls ill all the same: for the chase, not for a blow.
+8. **The fever gone by morning, and the crab left by the fire.** No book says how the fever ends; a viewer will think
    that the bamboo cured it. He drops the crab in his fright; he does not turn kind.
-8. **What is lent by his cousins** (other creatures; see Sources): that he **turns over stones** for his crabs (¶4, ¶27),
+9. **What is lent by his cousins** (other creatures; see Sources): that he **turns over stones** for his crabs (¶4, ¶27),
    from the 山都 and the being of 東昌; and that the man he meets is one who cuts in the hills, from the beings of 東昌 and
    安國縣. Nothing else of theirs is used. The film tells the stones as his own habit.
-9. **Later customs set in this New Year's morning.** The bangs answering from house to house (¶24) are Shaoxing's New Year's
-   Eve in 1201; "one bang, two, ten, a hundred, and all is at peace" (¶24) and the children who stand back (¶23) are a
-   12th-century poem about the 25th of the twelfth month in Suzhou. In the 6th century we know only that each house burned
-   bamboo in its own yard.
-10. **The place.** The book has him in the far west of the world (西荒), and "now in mountains everywhere". The gorges west of
+10. **Papa and the little girl lay the first stalk on New Year's morning** (¶23). 《荊楚歲時記》 says only that it is done in the
+    courtyard. In the one old poem with children in it, a strong servant does it and they stand back (F41).
+11. **A later poem's count set in this New Year's morning** (¶24): "one bang, two, ten, a hundred" is 范成大's, about the 25th of
+    the twelfth month in 12th-century Suzhou; bangs from house to house are Shaoxing's New Year's Eve in 1201. In the 6th
+    century we know only that each house burned bamboo in its own yard.
+12. **The place.** The book has him in the far west of the world (西荒), and "now in mountains everywhere". The gorges west of
     Chu are our choice, because the New Year custom is the Chu country's.
-11. **The order**: the fire on the first evening; the salt at dusk, the fever and the bamboo on the second. The book lists
+13. **The order**: the fire on the first evening; the salt at dusk, the fever and the bamboo on the second. The book lists
     habits, not days.
-12. **The jade rooster told on this night**, as a comfort. The chain of roosters is 《神異經》's, rising at cock-crow is
+14. **The jade rooster told on this night**, as a comfort. The chain of roosters is 《神異經》's, rising at cock-crow is
     《荊楚歲時記》's; joining them is ours. So is the salt he steals being umbrella salt.
-13. **The end**: the name that "remembers" the bamboo, the far-off voice today, the lamp still bright.
-14. **Fright and fun**: the voice coming nearer (¶8), the shadow over the hut (¶13), his tilted head, his joy at the salt.
-15. **In the pictures only**: his skirt of fern, every face, build and colour.
+15. **Fright and fun**: the voice coming nearer (¶8), the shadow over the hut (¶13), his tilted head, his joy at the salt;
+    the name that "remembers" the bamboo (¶26); the child who covers her ears and laughs (¶18, ¶23, ¶28).
+16. **In the pictures only**: his skirt of fern, every face, build and colour.
 
 ## Left out
 
 - **That he is a ghost or demon.** The book ends: 此雖人形而変化，然亦鬼魅之類, "human in form, but he changes shape, and is one of
   the ghosts and demons"; at New Year the bamboo keeps off 山臊惡鬼. The film calls him only 一个小人儿 and never says that he
-  can change shape. **This makes him milder than the book does.** What keeps him from being harmless is the fever (¶7,
-  ¶13), the voice in the dark (¶8, ¶21) and the shadow (¶13).
+  can change shape. **This makes him milder than the book does**, and the end (¶27, Ours 5) makes him milder still. What
+  keeps him from being harmless is the fever (¶7, ¶13), the voice in the dark (¶8, ¶21) and the shadow (¶13).
+- **What the New Year bamboo is for is shown, not said.** The book: 以辟山臊惡鬼. The film has no such sentence any more; it is
+  plain from ¶20 (why they cut it), ¶22 (别怕……咱们就烧青竹) and ¶24 (his voice can't be heard).
 - The gibbon's cry in the gorge (F15): only the echo is kept.
 - The drums of the 臘 day, 8th of the twelfth month, which drive out plague (《荊楚歲時記》).
 - 杜公瞻's other opinion, in the same commentary: common people thought the custom came from the torches of the
   royal courtyard (庭燎). Learned, and it has no picture. So another origin was already being told about 600.
 - The rest of the New Year table: straightening their clothes (kept in the pictures), pepper and cypress wine, peach
-  soup, 屠蘇 wine, the five pungent plates, the raw egg, the pills; the peach board and the two door gods. In the book the
+  soup, 屠蘇 wine, the "glue-teeth" candy (膠牙餳), the five pungent plates, the raw egg, the pills; the peach board and the
+  two door gods. In the book the
   youngest is congratulated with wine; the film keeps the congratulation and leaves out the wine, for children. Also the
   bowl of rice kept over from the old year.
 - The crueller tales of the cousins: the hot stones and the burned house (永嘉郡記), the lost child (幽明錄), the
@@ -299,6 +307,7 @@ The additions, the largest first, for the owner to approve or strike out. None c
 - Their one leg, their backward feet, the 抱朴子's rule that calling a mountain spirit by name makes it harmless.
 - 㺊, the lion-like beast of 《神異經》's 中荒經 that comes into villages and homes. It has nothing to do with bamboo or the
   New Year.
+- 范成大's "all is at peace on every side, above and below" (F24), and houses answering each other (F31) as a sentence of its own.
 - The other name of the paper ones, 爆仗 (F35).
 
 ## Not what people remember
@@ -311,8 +320,8 @@ The additions, the largest first, for the owner to approve or strike out. None c
   height is in its commentary.) The date is second-hand: 祝淳翔 of the Shanghai Library, 年兽传说探源 (thepaper.cn,
   newsDetail_forward_2778438), quotes 孙玉声 in 《金刚钻》, 17 January 1933. There 年 is a man-eating beast chained up by the
   紫微 star, and firecrackers are not mentioned. We have not seen the newspaper itself.
-- **¶21 comes close to it**: a voice outside on New Year's Eve, a family inside waiting. But he eats nobody, breaks nothing,
-  and there is no red, no lantern and no old beggar.
+- **¶21–24 come close to it**: a voice outside on New Year's Eve, a family inside waiting, bangs in the morning and the voice
+  gone. But he eats nobody, breaks nothing, and there is no red, no lantern and no old beggar.
 - **He is not a monster who eats people.** He eats shrimps and crabs, and he likes them salted (捕蝦蟹 … 盜人鹽以食蝦蟹).
 - **爆竹 is bamboo.** Real stalks in a real fire (以竹著火中), with no paper and no powder.
 - **It was done at cock-crow on New Year's morning**, before anything else (鷄鳴而起。先於庭前爆竹), not at midnight. The Eve and
@@ -323,11 +332,13 @@ The additions, the largest first, for the owner to approve or strike out. None c
 
 ## For the owner
 
-1. **The share that is ours** (60 of 79 sentences; the whole plot). The narrator says 书上没写，咱们就说 about the two people. Should the
+1. **The share that is ours** (63 of 82 sentences; the whole plot). The narrator says 书上没写，咱们就说 about the two people. Should the
    video description also say that the tale of how the custom began is ours? Recommended, since the title promises an origin.
-2. **The voice outside on New Year's Eve** (¶21, Ours 4): keep it for the fright, or strike the sentence to stay further from 年兽?
+2. **He comes on New Year's Eve** (¶21, ¶24; Ours 4): keep it for the fright, or strike it to stay further from 年兽?
 3. **The turned stones** (¶4, ¶27) are his cousins' habit, told as his. Keep, or let him only catch crabs, as his own entry says?
-4. **One leg or two**: two is proposed (Sources, Legs). To be settled before his sheet is drawn.
+4. **A small child helps her father lay bamboo in a fire so that it bursts** (¶23), in a film for children. Keep, or give the
+   stalk to Papa alone, as the old poem gives it to a grown man (F41)?
+5. **One leg or two**: two is proposed (Sources, Legs). To be settled before his sheet is drawn.
 
 ## Working notes
 
@@ -335,9 +346,9 @@ The additions, the largest first, for the owner to approve or strike out. None c
 fire alight for someone she loves sends it running, and one crack, passed from door to door and from year to year, is how
 everybody greets the New Year together. The feeling at the end: a laugh, and then warmth.
 
-**Ending.** The far-off voice of paragraph 1 comes back, this time running away, home to the stream of paragraph 4; the
-light the girl feared would go out is still bright; the family is all there. Its last picture is a lit lamp and a family
-round it.
+**Ending.** The far-off voice of paragraph 1 comes back, this time running home to the stream of paragraph 4. His want of
+paragraph 5 stays open: a crab, and still no fire. Against it, the last picture: a lit lamp, a whole family, and the
+smallest child laughing with her hands over her ears, as in ¶18.
 
 **Register.** Chinese folk legend: a warm storyteller at the fire, with the dry humour the old entry has. A custom still
 there today.
@@ -348,26 +359,24 @@ hut, the sweating bamboo, the roosters, the New Year's morning).
 
 | Planted | Paid off |
 |---|---|
-| ¶1 a small voice deep in the mountains | ¶8 it comes nearer; ¶17 it runs away; ¶21 it is outside; ¶27 it runs away every New Year |
-| ¶2 the valley answers a shout | ¶18 it answers the crack; ¶24 the houses answer each other |
+| ¶1 a small voice deep in the mountains | ¶8 it comes nearer; ¶17 it runs away; ¶21 it is outside; ¶24 it can't be heard; ¶27 it runs home every New Year |
+| ¶2 the valley answers a shout | ¶18 it answers the crack |
 | ¶3 he calls his own name | ¶11 with joy; ¶17 in fright; ¶26 the firecracker's own name; ¶27 |
 | ¶4 turning stones in the stream | ¶27 he goes back to it |
-| ¶5 people have fire, and he isn't afraid of people | ¶10 most at home at someone else's fire; ¶17 the same fire sends him running |
+| ¶5 he has a crab but no fire; people have fire, and he isn't afraid of them | ¶10 most at home at someone else's fire; ¶17 the same fire sends him running; ¶21 the family's fire; ¶27 still no fire |
 | ¶7 the salt with its big grains | ¶11 he steals it; ¶12; ¶19 "he ate our salt"; ¶20 Grandma lifts the lid |
-| ¶7 "cold, then hot" if you cross him | ¶13 and ¶20, the same words |
+| ¶7 "cold, then hot" if you cross him | ¶13, ¶19 and ¶20, the same words |
+| ¶7 it is nearly New Year | ¶20, ¶21 |
 | ¶8 a bundle of green bamboo | ¶14 into the fire; ¶20 home; ¶23; ¶26 |
-| ¶14 more afraid that the fire will go out | ¶18 bright all night; ¶28 the lamp still bright |
+| ¶14 more afraid that the fire will go out | ¶18 bright all night; ¶28 the lamp |
 | ¶17 the dropped crab | ¶19 "treating us to crab" |
-| ¶18 the girl covers her ears | ¶23 again, behind the door |
-| ¶22 one rooster sets off the next | ¶24 one house sets off the next |
+| ¶18 the girl covers her ears and laughs | ¶23 covers them again; ¶28 covers them and laughs |
+| ¶22 one rooster sets off the next; "when the cock crows, we'll burn bamboo" | ¶23 they do; ¶24 one bang, two, ten, a hundred |
 
 **Pronunciation Guide**: `山臊 = 山搔` (shān sāo, by 韋昭's note, F37). Without it the voice may read sào.
 
-**Readings.** Version 1: independent reader 4 4 3 4 4 4 4 4 3 (spirit, sources, shape, ending, transitions, voice, music,
-pictures, audience); fact-checker, nothing that changes the story, nineteen smaller findings. Version 2 (this text): second
-fact-check done, see "Open" below; not read again by a reader.
+**Readings** (spirit, sources, shape, ending, transitions, voice, music, pictures, audience). Version 1: 4 4 3 4 4 4 4 4 3;
+version 2: 4 4 3 4 4 4 4 4 4; version 3 (this text): not read by a reader. Fact-checks: all three versions; nothing that
+changes the story in any of them.
 
-**Open in the text** (second fact-check; the manuscript has not been changed for these): ¶7 盐粒大得像撑开的小伞 gives the grains an
-umbrella's size, where the book gives them its shape (an inch across, F20); captions ¶7, ¶20 ("all through") and ¶27 ("it").
-
-**Names to check by ear**: 山臊 (shān sāo), 荆楚, 够不着 (zháo), 着火 (zháo), 扶桑, 胶牙糖, 粘住 (zhān), 应 (yìng, ¶2, ¶18), 倒请 (dào).
+**Names to check by ear**: 山臊 (shān sāo), 楚地, 够不着 (zháo), 着火 (zháo), 蹿 (cuān), 扶桑, 应 (yìng, ¶2, ¶18), 倒请 (dào), 喔 (wō).
