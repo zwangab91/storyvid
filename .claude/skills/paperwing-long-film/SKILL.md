@@ -217,6 +217,9 @@ Kuafu's lessons but has not been run end to end yet; the proven fallback is one 
      time and the season of each stage.
    - Then run `python3 -I $S/storysheet.py /tmp/<name>/1 /tmp/<name>/story` (each beat's line beside its pictures,
      in story order) and ask of every beat: given what the story has told us so far, can this picture exist now?
+   - Check every sheet and keyframe against the story file (`docs/stories/<name>.md`, Characters and Places): age, look,
+     clothes, number and the things' materials. A picture that contradicts the book is redrawn before the owner sees it;
+     what the file marks `silent` may vary, but never toward a famous film's design.
    - Check the cast sheets against the ledger too. A sheet with someone who can't exist yet puts them into every beat
      it is cast in.
    - Fix a failing beat with a `visual` that names exactly who is there and excludes the rest, or fix the sheet with

@@ -34,7 +34,9 @@ story's kind (not every story poetic). Then an independent reading against its r
 owner's read before any spending. After the storyboard, the skill's `scripts/fidelity.py` and a read-through check that
 the Director's retelling kept the spirit, the facts and the payoffs, with no contradictions, before the clips. Word for
 word is not the goal: the picture shows what the manuscript describes. **The source book is the ground truth** (the
-owner's rule): its events and its ending, never the TV or Disney version's.
+owner's rule): its events and its ending, never the TV or Disney version's. Every story has a file of its
+facts, `docs/stories/<name>.md` (the skill's `references/facts.md`): each fact with the book's own words, each
+character's look, each sentence traced or marked ours. The sheets, storyboard and keyframes are checked against it too.
 
 ## Commands
 

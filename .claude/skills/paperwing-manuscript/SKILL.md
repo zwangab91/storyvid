@@ -25,9 +25,13 @@ The references:
 - `references/craft.md`: what makes it filmable. Choosing the story, sources, what is ours, shape, writing for the
   camera, length, names, saving and recording.
 - `references/critique.md`: the independent reading's rubric and how to run it.
+- `references/facts.md`: the story file (`docs/stories/<name>.md`): every fact with the book's own words, every
+  character's look, every sentence of the manuscript traced or marked ours; and the fact-checker's brief.
 
 The scripts:
 
+- `scripts/source.py`: downloads whole Wikisource pages as text, for the story file.
+- `scripts/facts.py`: checks a story file: the quotations against the source texts, the lines against the manuscript.
 - `scripts/fidelity.py`: the storyboard set against the manuscript, beat by beat, to show where to look.
 - The long-film skill's `storylen.py`: the length.
 - `scripts/dubfit.py`: a dub's lines against the finished film's clips (section 12).
@@ -65,6 +69,11 @@ Disney, a picture-book abridgement). List those differences in the notes for the
 and check a surprising one in the original language. Ours is only what the book leaves blank: details to look at, a
 line of speech, joins between scenes. A cruel moment stays in the story, told gently and never shown (`voice.md`
 section 7); a scene cut for length changes nothing that remains. Anything else goes to the owner first.
+
+**The story file comes before the draft** (`references/facts.md`): the facts with the book's exact words, the
+characters' ages, looks, clothes and relations, the places and things. Read the original language; a translation is a
+help, never the authority. Get the source texts themselves (`curl` from Wikisource or Gutenberg), not a web-reading
+helper's summary of them.
 
 ## 3. Before drafting: the spirit, the ending, the register
 
@@ -123,6 +132,9 @@ The reader earns its keep. On Kuafu's manuscript it found every picture problem 
 retakes (`voice.md` section 10). On Red Riding Hood it judged a Grimm voice as Grimm, gave the voice 5/5, and found
 a gun nobody explains and an ending on speech.
 
+**The fact-check** is a second, separate agent with its own brief (`references/facts.md`): it looks only for what the
+book does not support. Run `facts.py` first (no problems), then the fact-checker, then again after the last edit.
+
 ## 7. The caption translation
 
 Write the other language's version with the same care (`voice.md` section 9), paragraph by paragraph, as
@@ -134,7 +146,8 @@ step 10. If the readers' first reading had no translation, have the second reade
 Send the owner both texts (SendUserFile), and for a Chinese story a few lines on the choices:
 
 - the spirit sentence;
-- what is ours and what was left out;
+- what is ours, as a list to approve or strike out, and what was left out;
+- the fact-check's result, and where the quoted sources are (`docs/stories/<name>.md`);
 - the reader's scores.
 
 Nothing paid starts until they say yes. Their notes outrank the reader's. This is the cheapest moment to change the
@@ -267,6 +280,8 @@ is how Kuafu's English (`paperwing/runs/kuafu_long_zh.en_narration.txt`, `pw_kua
 - [ ] Spirit sentence, ending, register and plants table written before drafting
 - [ ] Draft: ending first; ear, plain words, restraint; camera rules; length measured
 - [ ] Hinge test, plants table and adjective pass done
+- [ ] The story file: facts quoted, characters and places, every line traced or marked ours; `facts.py` clean
+- [ ] Fact-check by a separate agent; nothing left that changes the story, nothing unsupported left unmarked
 - [ ] Independent reading: all dimensions 4 or more, spirit sentences match
 - [ ] Caption translation written with the same care
 - [ ] The owner has read both texts and said yes
