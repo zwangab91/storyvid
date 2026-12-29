@@ -1,0 +1,14 @@
+{
+  "kind": "paperwing",
+  "film": true,
+  "edit_clips": {
+    "10": "Make the two beams of golden light come out of the monkey's two eyes, not out of his forehead.",
+    "17": "Make the rain pour down hard without stopping, every drop streaking downward from the first frame to the last.",
+    "21": "Remove the third little monkey that climbs out of the stream near the end; the water below the left boulder stays empty.",
+    "48": "Make the fur of the small monkey sitting between the two standing stones dark chocolate brown."
+  },
+  "budget_usd": 174.2,
+  "minutes": 40,
+  "export": false,
+  "review": false
+}
