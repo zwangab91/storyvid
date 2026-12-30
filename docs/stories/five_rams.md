@@ -170,9 +170,9 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | the red immortal | silent; about 55 is ours | silent. Proposal: round and stout, bald brow, small moustache, laughing cheeks | ancient robe and cap (F5), brick red | rides the red ram; one stalk with six bean pods (beans are ours, Ours 4) |
 | the five rams | – | F1: five colours. F6: horns slightly curved (the poem: 角形彎以長, curved and long). Ours: that they are woolly sheep. Proposal: big enough to ride, alive in the poses of their later stones: green stands with his head up, white crouches, black leaps with both front hooves raised, red lowers his horns, yellow lies down (F6, F8). Green is a soft sage tint in the wool, never neon | no saddles, no bells, no ribbons. **Not** 喜羊羊 or any cartoon sheep, **not** the Asian Games mascots, **not** goats on two legs; no wings | they carry the grain (F21) and stay (F4, F72). The yellow one scrapes a little hole with his hoof (¶11, ours); that they stay to watch over the place (¶14) is ours. A yellow **ram**: 黄羊 is also the name of a gazelle |
 | the five stone rams | – | F9: all grey-blue; F6: mottled, large and small; F7: polished backs. The same five poses | – . **Not** the modern statue in Yuexiu Park (one big ram high up with grain in its mouth, four small ones round it): here they are five separate stones on the ground | the rams, changed; under the banyan, where the temple later stands (F72) |
-| 阿妹 (Amei) | ours: about 6; in ¶19 about 65, 阿婆 | ours: a small sturdy girl, a short black bob, a gap in her front teeth, sun-browned. Old: white hair, the same round face and gap | ours: F33 only for the cut (short clothes, short sleeves): a short sleeveless undyed tunic to the knee, barefoot, small fish-scale tattoos on her upper arms (F33, F64; the blue is ours) | she stands for the 州人, the people who received the grain (F2). One small round brown clay bowl with a chip in the rim, the same all her life: full of litchis (¶3), rain (¶6), the rice stalk (¶11), full of cooked rice (¶19) |
-| the old fisherman | ours: about 60 | ours: lean, grey loose hair (F33), scale tattoos on both arms | short tunic, short sleeves (F33), a palm-leaf hat | one of the boatmen who know the sign (F42); only ¶4 and ¶5 |
-| the people of 楚庭 | all ages | F33, F64: loose hair, scales like a crocodile's (not a fish's) tattooed on the arms. Give each a different age, build and cloth | F33: short plain clothes, short sleeves. Ours: bare feet; hemp and bark-cloth browns and greys. **Not** grass skirts, face paint, feathers or spears | F2 |
+| 阿妹 (Amei) | ours: about 6; in ¶19 about 65, 阿婆 | ours: a small sturdy girl, a short black bob, a gap in her front teeth, sun-browned. Old: white hair, the same round face and gap | ours: F33 only for the cut (short clothes, short sleeves): a short sleeveless undyed tunic to the knee, barefoot; no tattoos | she stands for the 州人, the people who received the grain (F2). One small round brown clay bowl with a chip in the rim, the same all her life: full of litchis (¶3), rain (¶6), the rice stalk (¶11), full of cooked rice (¶19) |
+| the old fisherman | ours: about 60 | ours: lean, grey loose hair (F33) | short tunic, short sleeves (F33), a palm-leaf hat | one of the boatmen who know the sign (F42); only ¶4 and ¶5 |
+| the people of 楚庭 | all ages | F33, F64: loose hair, no tattoos since 2026-12-30 (the books have them, F64, but the text no longer says why). Give each a different age, build and cloth | F33: short plain clothes, short sleeves. Ours: bare feet; hemp and bark-cloth browns and greys. **Not** grass skirts, face paint, feathers or spears | F2 |
 | the people of the later city | all ages | ours: ordinary Chinese townspeople | ours: ¶21, Ming cross-collared clothes, never the Qing shaved forehead and queue | F7, F14 |
 | mother and child | ours: about 30 and 5 | ours: plain and warm | ours: plain cotton jackets; no phones, no logos, no electric gadgets in view | the last picture (¶22), New Year's Eve |
 
@@ -235,7 +235,7 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | 14 | 羊却没有走。 | F4 F72 |
 | 14 | 阿妹伸手去摸黄羊，软软的毛一点一点变硬，变灰。 | F4 F9; ours: under her hand, and that he is a woolly sheep |
 | 14 | 站着的，蹲着的，跳着的，低着头的，卧着的，五只羊都变成了石头，留下来守着这里。 | F4 F6 F8 F72; ours: that they stay to watch over the place (Ours 8) |
-| 14 | 阿妹把脸贴上去，石头还是暖的。 | ours: her answer to it, and the warmth |
+| 14 | 阿妹把脸贴在黄羊身上，石头还是暖的。 | ours: her answer to it, and the warmth |
 | 15 | 阿妹饿极了，捧着稻穗闻了又闻。 | ours: her hunger |
 | 15 | 她剥开一粒，放到嘴边，又放下了。 | ours: the grain she does not eat |
 | 15 | 她看看黄羊刨的小坑，说："吃了，就没有了。我们把它种下去吧！" | F14; ours: that she reads the hole, and her words |
@@ -253,7 +253,7 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | 20 | 可是这一回，家家的米缸是满的，锅里冒着热气。 | F3; ours: the wish seen come true |
 | 20 | 阿妹成了阿婆，用那只小陶碗，给最小的孩子盛了满满一碗饭。 | ours: 阿妹 grown old, the full bowl |
 | 21 | 后来，楚庭长成了大城。 | F67 F68 |
-| 21 | 大家忘不了那株稻穗，也叫它穗城，稻穗的穗。 | F77; ours: that they could not forget it, and which 穗 it is |
+| 21 | 大家忘不了那株稻穗，也把这座城叫穗城，稻穗的穗。 | F77; ours: that they could not forget it, and which 穗 it is |
 | 21 | 小山脚下，盖起了五仙观。 | F24 F72 |
 | 21 | 大石头上，仙人的脚印里有一汪清水，天再旱也不干。 | F17 F69; ours: that the immortal's print and this print are one |
 | 21 | 人们来求个好收成，把石头羊摸得又光又亮。 | F14 F7 |
@@ -316,8 +316,8 @@ For the owner to approve or strike out, the largest first:
    **and each ram brings his own to somebody** (¶9 to ¶11): wheat to the old fisherman, millet to an old woman, 黍子 to a
    house in the tree, bean pods through a bamboo gate, rice to 阿妹. The book has the stalks left "to the people of the
    town"; the poses are the stones'.
-10. (The crocodiles of ¶2 and ¶3, and their tattoos as the reason the beasts spare them, went on 2026-12-30: a danger the story
-    never came back to. 屈大均's tattoos, F64, stay as a picture on the grown-ups' arms, unexplained.)
+10. (The crocodiles of ¶2 and ¶3 went on 2026-12-30, a danger the story never came back to; and with them the tattoos that
+    kept the people safe, F64: unexplained, they would only puzzle.)
 11. **The rock and the temple.** That the five stood on the rock to give the blessing (¶12) is ours. That the print is an
     immortal's footprint (¶21) is not: a carved stone said so by the 17th century (F69), though the man who saw it called
     that laughable. F17 says only 拇跡. That the temple stands where the rams turned to stone is the book's (F72); the
@@ -376,7 +376,7 @@ No cut makes anyone better or worse than the books do: they give the five no fau
 5. **The wish, and the rams that watch** (Ours 7 and 8): the legend's one spoken line now ends in our words, and the stones are
    given a purpose.
 6. **Later books in the ancient scenes.** The legend is set in the 9th century BC. Its world is drawn from later writers:
-   clothes and tattoos (2nd century BC; 17th for 龙户), homes in trees (3rd century), the hills and crocodiles (as seen
+   clothes (2nd century BC), homes in trees (3rd century), the hills (as seen
    in the early 3rd century), the storm (about 900, and 17th), the farming year and the litchis (17th), and **one made
    thing, the pounding trough** (about 900, ¶19). From ¶21 the film walks forward: the walled city (3rd century), the
    temple (Ming), then today.

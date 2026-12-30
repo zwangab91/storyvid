@@ -178,7 +178,7 @@ frame.
 | 11 | In a tiny room sat an old woman, spinning flax with a spindle. | F21 |
 | 11 | The King's order had never reached her. | F55; borrowed from Perrault: why one spindle is left (Grimm does not say) |
 | 12 | "What is that, jumping about so merrily?" asked the girl. | F23 |
-| 12 | She had never seen a spindle, for her father had ordered them all burned. | F15; ours: that she had never seen one, which follows from the King's order (Basile's Talia, 1634, had not either) |
+| 12 | She had never seen a spindle. | F15; ours: that she had never seen one, which follows from the King's order (Basile's Talia, 1634, had not either) |
 | 12 | She reached for it, to try it herself. | F23 |
 | 13 | She had hardly touched it when it pricked her finger, and the curse came true. | F24 |
 | 13 | She sank down on the bed that stood there, and slept. | F25 |
@@ -244,7 +244,7 @@ the one that failed, a sentence of its own explaining what a spindle is, is now 
    on the boy's ear, "at last, a hundred years late". The slap and the yell are the book's (F53).
 5. **The hedge is briar and its flowers are roses** (¶16, ¶19). The book says thorns and "große schöne Blumen"; her
    name, Dornröschen, says the rest. That it did not flower for a hundred years is ours too; the book is silent.
-6. **"She had never seen a spindle, for her father had ordered them all burned"** (¶12): what the King's order (F15) must mean
+6. **"She had never seen a spindle"** (¶12): what the King's order (F15) must mean
    for her question (F23). The oldest cousin says it outright: Basile's Talia (1634) had never seen a distaff or a spindle.
 7. **What a spindle is** (¶8), in passing, for children who have never seen one. And **why one spindle was left** (¶11): "The
    King's order had never reached her." Grimm does not say; Perrault does (F55), and it is the one thing taken from him.

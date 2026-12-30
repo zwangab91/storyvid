@@ -205,7 +205,7 @@ background, no worn-mural texture, no small forest animals around the deer.
 | 28 | 那头九色鹿，是从前的我。 | F37 |
 | 28 | 那时候，我不过是一头鹿。 | F36; ours: 不过是, the man's own words of ¶12 |
 | 28 | 可是，谁在水里喊救命，我都会去。 | F36; ours: the cry from the water, and 谁 for 人兽, people and animals alike |
-| 28 | 就是那个人再喊，我也会去。" | F57; ours: that wish told as what he would do |
+| 28 | 哪怕是那个人再喊，我也会去。" | F57; ours: that wish told as what he would do |
 
 ## Ours
 

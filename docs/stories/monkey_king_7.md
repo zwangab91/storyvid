@@ -281,7 +281,7 @@ first one. Now he has to wait for someone else. The viewer knows from ¶13 that 
 | Part 1: 石头不会老，可是我们会老; Part 2: 从此跟那块仙石一样，不会老了 | ¶14 |
 | Part 2: the name | ¶15, ¶16 |
 | Part 2: 你这一去，准会闯祸 | ¶13 他闯了大祸 |
-| Part 5: 可请我吗？; Part 6: 要坐玉帝的龙椅 | ¶3 我要天宫; ¶11 还是没有请他 |
+| Part 5: 可请我吗？; Part 6: 要坐玉帝的龙椅 | ¶3 天宫就该归谁; ¶11 还是没有请他 |
 | Part 6: six arms, three staffs | ¶17 one empty hand |
 
 **Hinge test**: 话说 · 这天夜里 · 你为什么这样闹 · 如来又问 · 变小，藏进耳朵 · 像风车 · 怕如来不信 · 翻回来 · 火眼金睛 · 有这样的事 · 天上又 · 酒喝得差不多了 ·

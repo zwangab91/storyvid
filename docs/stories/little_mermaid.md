@@ -286,7 +286,7 @@ the prince's black (F21).
 | 19 | She had a body like theirs, rising out of the foam. | F89 |
 | 20 | "Who are you?" she asked, and she had a voice again. | F90; ours: the prince's question of ¶11, for the book's "To whom am I coming?" |
 | 20 | "We are the daughters of the air," they said. | F91 |
-| 20 | "We have no souls either, but no one has to give us one. | F91 |
+| 20 | "We have no souls either, but we do not need anyone to give us one. | F91 |
 | 20 | With three hundred years of good deeds we can make our own. | F91, F116 |
 | 20 | We blow cool winds over the hot lands, and carry the scent of flowers. | F92 |
 | 20 | Little mermaid, you too have tried with your whole heart to do good. | F93 |

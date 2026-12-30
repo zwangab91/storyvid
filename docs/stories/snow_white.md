@@ -265,7 +265,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 19 | "I must not let anyone in," said Snow White. | F38 |
 | 19 | "But you may look!" said the old woman. | F38 |
 | 19 | The comb was so pretty that the child opened the door. | F39 |
-| 19 | Hardly had the old woman put it in her hair when down she fell. | F40 |
+| 19 | Hardly had the old woman put it in the child's hair when down she fell. | F40 |
 | 20 | In the evening the dwarfs drew out the comb, and she awoke. | F41 |
 | 21 | And again the looking-glass told the queen that Snow White lived. | F90 |
 | 21 | "Snow White shall die," she cried, "even if it costs me my own life!" | F42 |
@@ -300,14 +300,14 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 30 | And Snow White was fond of him, and went. | F63 |
 | 31 | That evening all seven dwarfs went home together. | ours: what becomes of them (the book says no more of them) |
 | 31 | No one had to keep watch any more. | F54; ours: the end of the watch that one of them always kept |
-| 32 | The wicked queen was invited to their wedding, and her looking-glass said: "Lady Queen, you are fairest here, it is true, But the young queen is a thousand times fairer than you." | F64, F65; ours: "it is true", for the rhyme |
+| 32 | The wicked queen was invited to the wedding, and her looking-glass said: "Lady Queen, you are fairest here, it is true, But the young queen is a thousand times fairer than you." | F64, F65; ours: "it is true", for the rhyme |
 | 32 | She had no rest until she went to see. | F66 |
 | 32 | There stood Snow White, and the queen could not move for fear. | F67 |
 | 33 | Iron shoes stood glowing on the coals. | F68 |
 | 33 | The wicked queen had to put them on, and dance until she fell down dead. | F68 |
 | 34 | Far away, her looking-glass still hung on the wall, and no one asked it who was the fairest of all. | F9, F68; ours: the glass after the queen's death: it speaks when it is asked, and the one who asked is dead |
 | 35 | When winter came again, the snow fell like feathers. | F1, F65; ours: the closing picture, a winter day after the wedding |
-| 35 | At a window sat the young queen, as white as snow, as red as blood, with hair as black as ebony, and watched it fall. | F2, F4, F5; ours: the closing picture, in the words of her mother's wish; the old queen looked into a glass, this one looks out |
+| 35 | At a window sat the young queen, as white as snow, as red as blood, with hair as black as ebony, and watched the flakes fall. | F2, F4, F5; ours: the closing picture, in the words of her mother's wish; the old queen looked into a glass, this one looks out |
 
 ## Ours
 

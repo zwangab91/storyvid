@@ -160,7 +160,7 @@ the "never" at the end of each look says how.
 | 8 | And the cradle by the little window stood empty. | ours: the parents' loss as one quiet picture; the book says nothing more of them |
 | 9 | Rapunzel had everything she needed, and she grew to be the loveliest child under the sun. | F14, F17; ours: that the promise of ¶7 was kept (the book says nothing of these years) |
 | 9 | But when she was twelve, the enchantress wanted her all to herself, and shut her away from all the world, in a tower in the forest. | F18, F35; ours: the reason, from her own words later: she thought she had parted her from all the world |
-| 9 | It had no stairs and no door, only a little window at the top, and thorns grew thick all round its foot. | F18, F42; ours: the thorns named here, before the king's son falls into them |
+| 9 | It had no stairs and no door, only a little window at the top, and thorns grew thick beside it. | F18, F42; ours: the thorns named here, before the king's son falls into them |
 | 10 | There she grew up, alone. | F22, F23; ours: "grew up", for the book's few years, so that she is a grown young woman when the king's son comes |
 | 10 | To pass the time she sang, and her sweet voice went out over the trees. | F23; ours: "over the trees" |
 | 10 | One day the king's son rode by. | F22 |

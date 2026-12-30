@@ -207,7 +207,7 @@ fields), F41 (the crows behind her day in ¶16 and ¶17), F42 (the tide of ¶9),
 | 17 | 傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9; ours: home at dusk |
 | 17 | 田边，炎帝还站在喊女儿的地方。 | ours: her father, where he called her home in ¶5; the last we see of him |
 | 17 | 他抬起头听着，一直到听不见。 | ours: her father hears the bird |
-| 17 | 第二天早上，她又来了。 | F9; ours: the next morning |
+| 17 | 第二天早上，海边，她又来了。 | F9; ours: the next morning |
 | 18 | 大禹治水的时候，十年里有九年发大水，东海却一点儿也没有涨。 | F27 F53 |
 | 18 | 暴雨把精卫打下来，她又飞上去，嘴里还紧紧衔着那颗石子。 | F9; ours: the bird in the rain, holding on |
 | 19 | 到了商汤做王的时候，八年里有七年大旱，江河都干了，东海却一点儿也没有浅。 | F28 F32 |
@@ -371,7 +371,7 @@ by a fresh reader over the old ending (which it called cut off) and over a first
 | ¶6 扑通 | ¶15 扑通 and the ring; ¶22 扑通 and the ring; ¶25 扑通 |
 | ¶8 只有去的，没有回来的 | ¶24 有去的，也有回来的 |
 | ¶1 the sun and the stars rise from the sea | ¶25 太阳从海里升起来 |
-| ¶17 第二天早上，她又来了 | ¶23 她都会来; ¶25 她又来了 |
+| ¶17 第二天早上，海边，她又来了 | ¶23 她都会来; ¶25 她又来了 |
 | ¶9 抹平 | ¶12, ¶24 填平 |
 | ¶11 the rock of her oath | ¶16 she climbs out onto it |
 | ¶13 trees and stones past counting | ¶24 not all carried yet |
@@ -384,7 +384,7 @@ by a fresh reader over the old ending (which it called cut off) and over a first
   from the side and a little above, wings beating, the camera travelling with her while mountains slide past below; (c)
   leaving (¶13, ¶23): seen from behind, growing smaller toward the western mountains. She never hangs in one place in the
   air and never turns round in the shot.
-- *Twig and stone*: the twig is in ¶14 and among her loads in ¶16, the stone from ¶15 on. In her beak from the first frame to the last, except
+- *Twig and stone*: the twig is in ¶14, among her loads in ¶16 and in her beak in ¶20, the stone from ¶15 on. In her beak from the first frame to the last, except
   where they fall (¶14, ¶15). There, start with it in the beak low over the water. ¶18 and ¶20: it never falls. ¶22: the
   ring on the water alone, no bird.
 - *The torch* (¶9): one small light at the edge of the dark sea, 炎帝 beside it, seen from far off.
