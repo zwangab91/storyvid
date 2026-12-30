@@ -4,8 +4,8 @@
   "title": "In Light and Joy",
   "narrationText": "外婆把她抱了起来，她们在光明和欢乐里飞，飞得那么高，那么高。",
   "translationText": "In Light and Joy.",
-  "visualPrompt": "High above the snowy roofs and church spire of an old Danish town at night. Grandmother, very tall and shining with warm pale-gold light, carries the Little Match Girl on her arm; the girl has both arms round her neck and smiles. They rise together through the falling snow towards the bright stars, their light touching the roofs below.",
-  "motionPrompt": "They rise slowly through the snow towards the stars.",
+  "visualPrompt": "High above the snowy roofs and church spire of an old Danish town at night. Grandmother, very tall and shining with warm pale-gold light, carries the Little Match Girl on her arm; the girl has both arms round her neck and smiles. The snow has stopped. They rise together through the clear night towards the bright stars, their light touching the roofs below.",
+  "motionPrompt": "They rise slowly through the clear night towards the stars.",
   "backgroundTone": "moonlit-indigo",
   "musicMood": "joyful-finale",
   "characterIds": [
