@@ -58,9 +58,10 @@ than its line, $0.11 a beat for everything else with the pictures drawn again be
   inspection of every frame. If this batch needs only the last kind, at the same rate, it ends near $1,785. That is an assumption
   no film has tested yet. The caps hold it to $2,100 whatever happens. The longest, 冰雪女王 and 海的女儿, would end close to
   their $80.
-- The picture model is `gemini-nano-banana-3`, as in the last batch. The style of the pictures is not settled: the
-  trial the owner asked for is done ($48.46, `docs/stories/style-trial.md`), and the owner is choosing. Another style on the
-  same models costs the same; GPT 2.6 Image, which the trial proposes, adds about $1.4 to a film.
+- The picture model is `gemini-nano-banana-3`, as in the last batch. The style is settled for the six
+  Monkey King films only (2026-12-30: 工笔重彩 on golden silk, pale blue under the mountain); for the other nineteen the owner is
+  choosing from the trial ($48.46, `docs/stories/style-trial.md`). Another style on the same models costs the same; GPT 2.6 Image,
+  which the trial proposes, adds about $1.4 to a film.
 - Each manifest's `budget_usd` is 6: enough for the pictures, not for the clips. The clips come from a film's fix
   manifest, whose budget is set when the owner has approved its pictures.
 
@@ -70,7 +71,10 @@ than its line, $0.11 a beat for everything else with the pictures drawn again be
   notes) and show it with the first character sheets.
 - **哪吒 in the Monkey King films** keeps the hair of the style trial's first pictures (the owner's choice, 2026-12-30, and the
   book's: two hair-knots, a fringe, hair above the shoulder). No shaved head.
-- **Monkey King, Parts 2 to 7**: one body, a different dress at each stage (`monkey_king_series.md`, section 3): lock the cast.
+- **Monkey King, Parts 2 to 7**: one body, a different dress at each stage (`monkey_king_series.md`, section 3): lock the cast,
+  悟空 from `sheet-wukong-owners-look.png`. Part 7 changes its ground at ¶12, which one `"art_style"` for a whole run cannot do yet.
+- **Every film in another style than painted paper**: `"art_style"` has to be saved with the film, and the storyboard step taught to
+  write no paper words (`docs/ARCHITECTURE.md`, `"art_style"`). Neither is built.
 - **神农 and 精卫**: one 炎帝 for both (locked cast), with an older look for the end of 神农.
 - **哪吒**: two designs, six arms in Part 4 and eight in his own film.
 - **白雪公主**: the seven dwarfs first, as a cheap test. The film is dropped if they can't be told apart.

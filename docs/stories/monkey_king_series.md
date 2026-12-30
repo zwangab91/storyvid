@@ -114,6 +114,10 @@ The owner approved this look on 2026-12-30 (「就用现在这版吧」, of the 
 `archive/stories/xiyou-battle/`: `battle-owners-look.png`, `mountain.png` and his sheet, `sheet-wukong-owners-look.png` (the first
 sheet with the same fur and fangs; `style-trial.md`). `sheet-wukong.png` there is the older one: brown fur, no fangs.
 
+**The look of the six films** (the owner, 2026-12-30, 「可以 就这么定」): 工笔重彩 on golden silk (`[gongbi]` in
+`paperwing/art_style.toml`) for Parts 2 to 7, and pale blue (`[gongbi-bright]`) only for the time under the mountain at the end of
+Part 7 (`monkey_king_7.md`, Places and things). Part 1 is out in painted paper and stays so.
+
 **The staff** (Part 3 on): black iron with a gold band at each end: 「兩頭是兩個金箍，中間乃一段烏鐵」. In the sea it is a
 pillar as thick as a grain measure and over two 丈 long: 「約有斗來粗，二丈有餘長」. Outside the palace it is still 「二丈長短，碗口粗細」,
 about five times his height; in battle in chapter 5 「碗來粗細，丈二長短」, about three times. **The pictures follow the

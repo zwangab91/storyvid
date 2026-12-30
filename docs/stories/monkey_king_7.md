@@ -114,6 +114,7 @@ him, no sunset: see Not what people remember.
 
 | what | the book's words | proposal where silent |
 |---|---|---|
+| The ground of the pictures | none: the owner's choice, 2026-12-30 | golden silk, as in all of Parts 2 to 6, to the end of the feast (¶11); **pale blue only for the time under the mountain**. Where it changes is Claude's reading, for the owner to see on the storyboard: at ¶12, with the first picture on the earth (his head out of the stone); a picture back in Heaven in ¶12 is still gold. All of ¶13 to ¶18 is pale blue |
 | The palm | F15, F16 | level, flesh-red like the pillars, with a golden light on it, soft lines. The book does not say that he shrinks: he stands on it at his own size, both feet together. (If a picture makes him smaller, that is ours) |
 | The five pillars | F20, F53 | flesh-red (「五根肉紅柱子」), the very colour of the palm, slightly bent, a crease or two across each; blue-green sky between; no nails shown until ¶9 |
 | The writing | F23, F29 | brush strokes seen from the side, never readable; tiny on the finger |

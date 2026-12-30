@@ -290,7 +290,9 @@ after saving everything: export locally with the command above.
 
 - **Batch 2: 25 new films.** The owner approved all 25 scripts on 2026-12-30: `docs/stories/batch-2.md` has the record, the
   estimate of each film and what each still needs before its pictures. An approved text changes only with the owner's yes
-  (`sha256sum -c --quiet docs/stories/approved.sha256`). Nothing paid is approved yet, and the art style is still open.
+  (`sha256sum -c --quiet docs/stories/approved.sha256`). Nothing paid is approved yet. The art style is
+  settled for the six Monkey King films (工笔重彩 on golden silk, pale blue only under the mountain; `style-trial.md`) and open for
+  the other nineteen.
 - **Storage** (`docs/STORAGE.md`): in the private bucket `gen-lang-client-0687362599-paperwing` (project "Paperwing
   Animation Production") since 2026-12-06. Still to come: a Files view, "Run from this version", reuse of unchanged
   steps, the Drive delivery copy (STORAGE.md, Status). `generated-assets` was deleted on 2026-12-11.

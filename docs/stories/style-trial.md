@@ -158,8 +158,8 @@ missing arms: the first, over one wide area, spoiled his mail and 哪吒's hand;
 the staffs it took away. Its third take is finished free from the picture's own pixels (`xiyou-battle/finish.py`): 4.75 % of the
 picture changed, every other pixel is the original's. Looked at by Claude only, and not yet tried in motion. The picture, the
 original and its two character sheets are in the bucket (`archive/stories/xiyou-battle/`, by `xiyou-battle/archive.sh`).
-Where the 西游记 films are on golden silk (all six, or all but the end of 五行山: the owner has not settled it), **they start from
-this picture**, its `[gongbi]` words and its two sheets, not from `gongbi-silk`.
+On golden silk the 西游记 films (the owner's choice of ground is at the end of this file) **start from this picture**, its
+`[gongbi]` words and its two sheets, not from `gongbi-silk`.
 
 **By the book** (the owner's wish, 2026-12-30: the yellow fur and the fangs of the mountain picture, `style-gpt-gongbi-xiyou`; and
 their question whether his whole costume is the book's). Checked against chapters 2 to 4 (Wikisource): right are the crown with
@@ -183,5 +183,10 @@ tried in motion. The choices are in
 **What the owner settled on** (the same day): the fangs back, and the plumes off again. The standard now is `battle-owners-look.png`
 (`by_the_book.py --black-boots`: the yellow fur, the small fangs, the black boots, the crown as first drawn; 2.4 % of the six-hands
 picture changed) and the mountain picture as it was first drawn (`mountain.png`). The versions with plumes and without fangs stay
-in the bucket as tried. **The owner approved it: 「就用现在这版吧」.** His sheet has the
-same fur and fangs now (`sheet-wukong-owners-look.png`, `xiyou-battle/sheet.py`; in place, free; the owner has yet to see it).
+in the bucket as tried. **The owner approved it: 「就用现在这版吧」.** His sheet has the same fur and fangs now
+(`sheet-wukong-owners-look.png`, `xiyou-battle/sheet.py`; in place, free; sent to the owner, who has not remarked on it).
+
+**The ground, settled by the owner** (2026-12-30, 「可以 就这么定」): the six 西游记 films, Parts 2 to 7, are on **golden silk**
+(`[gongbi]`, from `battle-owners-look.png`), and only the time under the mountain at the end of 五行山 is **pale blue**
+(`[gongbi-bright]`, from `mountain.png`). Which pictures of Part 7 that is: `monkey_king_7.md`, Places and things. The looks of the
+other nineteen films, the picture model and any test in motion are not settled.
