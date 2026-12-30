@@ -110,8 +110,9 @@ table above, the book's words and every part's own notes:
   ([扬子晚报, 2026-03-15](https://www.yzwb.net/news/wy/202603/t20260315_331717.html)). Off after the furnace.
 - **Fur: yellow**, as in the mountain picture (「一身黃毛」, ch. 75).
 
-The pictures to draw from: `archive/stories/xiyou-battle/battle-owners-look.png` and `mountain.png` in the bucket
-(`style-trial.md`). `sheet-wukong.png` there is older: brown fur, no fangs; his sheet has to be drawn again first.
+The owner approved this look on 2026-12-30 (「就用现在这版吧」, of the battle picture). The pictures to draw from, in the bucket's
+`archive/stories/xiyou-battle/`: `battle-owners-look.png`, `mountain.png` and his sheet, `sheet-wukong-owners-look.png` (the first
+sheet with the same fur and fangs; `style-trial.md`). `sheet-wukong.png` there is the older one: brown fur, no fangs.
 
 **The staff** (Part 3 on): black iron with a gold band at each end: 「兩頭是兩個金箍，中間乃一段烏鐵」. In the sea it is a
 pillar as thick as a grain measure and over two 丈 long: 「約有斗來粗，二丈有餘長」. Outside the palace it is still 「二丈長短，碗口粗細」,

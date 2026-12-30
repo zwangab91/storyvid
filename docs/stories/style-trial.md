@@ -183,4 +183,5 @@ tried in motion. The choices are in
 **What the owner settled on** (the same day): the fangs back, and the plumes off again. The standard now is `battle-owners-look.png`
 (`by_the_book.py --black-boots`: the yellow fur, the small fangs, the black boots, the crown as first drawn; 2.4 % of the six-hands
 picture changed) and the mountain picture as it was first drawn (`mountain.png`). The versions with plumes and without fangs stay
-in the bucket as tried.
+in the bucket as tried. **The owner approved it: 「就用现在这版吧」.** His sheet has the
+same fur and fangs now (`sheet-wukong-owners-look.png`, `xiyou-battle/sheet.py`; in place, free; the owner has yet to see it).
