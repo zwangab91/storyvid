@@ -1,0 +1,17 @@
+{
+  "id": "style-mountain",
+  "index": 8,
+  "title": "Under the Mountain",
+  "narrationText": "\"我叫孙悟空。\"\"孙悟空，\"小孩说。好久好久，没有人喊过这个名字了。",
+  "translationText": "Under the Mountain.",
+  "visualPrompt": "A close, quiet picture at the foot of a huge rock mountain. From a gap in the stone at the left only Sun Wukong's head and his right hand come out; nothing else of him is seen. He wears no crown; moss and green grass grow in the hair of his head, there is dried mud on his cheek. His face fills the left half of the picture: tired golden eyes, wide open, looking up, surprised and touched. On the right, very near, the child squats on his heels with his basket of wild greens beside him and looks straight into his eyes, not afraid. Soft morning light on both faces, a few wild plants between the stones.",
+  "motionPrompt": "The child tilts his head; Wukong's eyes slowly open wider; the grass on his head stirs in the wind.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "somber-tense",
+  "characterIds": [
+    "wukong",
+    "child"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

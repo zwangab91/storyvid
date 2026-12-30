@@ -1,0 +1,16 @@
+{
+  "id": "style-peaches",
+  "index": 5,
+  "title": "In the Peach Garden",
+  "narrationText": "人一走，他脱了衣帽，爬上大树，专挑熟透的吃。",
+  "translationText": "In the Peach Garden.",
+  "visualPrompt": "Morning in the peach garden of Heaven. Wukong sits at his ease on the bough of a low, spreading old peach tree, a big ripe peach in each hand, his cheeks full. He has taken off his crown and his ochre-yellow robe, and they hang on a twig beside him; he wears nothing but his golden fur. All round him big rosy peaches, leaves and some rouge-red blossom; a small pavilion with a green tiled roof behind. Nobody else is there. Quiet, sunny and funny.",
+  "motionPrompt": "He bites, chews and swings one foot; a petal falls.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "wukong-robe"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

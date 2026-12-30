@@ -120,6 +120,26 @@ limbs = "the finely outlined body, posture"
 layers = "curling clouds, waves and hills"
 refs = ["silk-children-at-play.jpg"]
 
+[gongbi-silk]
+name = "工笔重彩（黄绢）"
+medium = "traditional Chinese gongbi painting in heavy mineral colour on old golden silk: rich azurite blue, malachite green, cinnabar, ochre and shell white in smooth opaque layers, with fine touches of gold; the silk is a warm golden tan with its fine weave just visible, clean and evenly lit, and the colours painted on it are still fresh and strong"
+line = "fine, crisp, elegant ink outlines around every form, darker and firmer round the main figures, every hair, eye and finger drawn sharply; delicate patterns on cloth and armour, blue-green mountains in stacked decorative shapes, clouds and waves drawn as rhythmic curling lines"
+stage = "figures stand against large areas of bare golden silk, with shell-white cloud, pale rock or a lighter patch of silk directly behind any figure whose fur or clothes come near the colour of the silk, so that every figure reads at once even when the picture is very small; the sky is always the bare golden silk, never blue; figures are set higher or lower in the picture rather than nearer or farther; hills are stacked azurite and malachite shapes edged with a thin gold line; water is even rows of fine, scale-like curved lines, and a towering swell is a tall fan of such lines with small curled white crests, as on Chinese court robes and porcelain; clouds are long flat ribbons of shell white"
+people = "every human figure is drawn as in Chinese court painting on silk: a pale, round or oval face with clear dark brows, bright open eyes with distinct dark pupils and a small red mouth, hardly shaded, the feeling plain to see; cloth full of tiny patterns with even folds; children round-headed and lively, adults about seven heads tall"
+never = "NO Western shading, NO realistic sea, NO deep perspective, NO picture-book faces, NO loose splashes, NO blurry or faded edges, NO stains or cracks in the silk, NO blue sky, NO calligraphy, NO red seal stamps, NO scroll mounting"
+daylight = "warm golden-tan silk with blue-green land and shell-white clouds reaching all four edges"
+dusk = "golden silk warmed with bands of cinnabar and rose cloud across the whole canvas"
+night = "silk darkened to deep azurite and ink blue, with fine gold and shell-white lights"
+ground = "plain warm golden-tan silk"
+made = "painted in fine outline and mineral colour"
+swatch = "mineral pigments and gold"
+craft = "mineral colour, fine outlines"
+frame = "Chinese court painting on golden silk in fine outline and mineral colour"
+film = "2D animation of a gongbi painting come alive, every fine outline and mineral colour kept while it moves"
+limbs = "the finely outlined body, posture"
+layers = "curling clouds, waves and hills"
+refs = ["silk-children-at-play.jpg"]
+
 [puppet]
 name = "木偶定格"
 medium = "handmade stop-motion puppet film: carved and painted wooden puppet heads with matte painted features, real miniature clothes sewn from cotton, hemp and silk, small real props, a tabletop set of plaster rock, wood and dried plants before a hand-painted sky backdrop"

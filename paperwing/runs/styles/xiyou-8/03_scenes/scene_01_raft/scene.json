@@ -1,0 +1,16 @@
+{
+  "id": "style-raft",
+  "index": 1,
+  "title": "Alone on the Sea",
+  "narrationText": "有一天，大海上漂来一只木筏，筏子上站着一只猴子。",
+  "translationText": "Alone on the Sea.",
+  "visualPrompt": "A vast, quiet sea under a vast, empty sky, seen from far away. One very small golden monkey stands alone on a raft of dry pine logs tied with vines, low in the right half of the picture, and pushes with a long green bamboo pole. He is bare: he wears nothing but his golden fur, no robe, no crown, no boots, and carries no staff. He leans forward, eager and brave. No land, no other creature; more than half of the picture is left empty.",
+  "motionPrompt": "The raft rises and falls on the long waves; he pushes the pole and looks ahead.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "somber-tense",
+  "characterIds": [
+    "wukong-robe"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

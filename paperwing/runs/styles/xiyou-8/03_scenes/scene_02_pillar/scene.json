@@ -1,0 +1,17 @@
+{
+  "id": "style-pillar",
+  "index": 2,
+  "title": "The Iron Pillar",
+  "narrationText": "海底深处，金光万道。悟空上前一摸，是根大铁柱子，两丈多长。",
+  "translationText": "The Iron Pillar.",
+  "visualPrompt": "Deep under the sea, in the Dragon King's treasury. A thick pillar of rough black iron stands upright in the white sand, more than five times as tall as the monkey beside it, and golden light pours from it in rays. Wukong, in his red robe and yellow sash, bareheaded, reaches out and lays one hand on the iron, his eyes shining. A few steps behind him the old Dragon King looks on, both sleeves raised. Shrimp soldiers and crab soldiers with spears peep out from behind pale glass-green columns; coral and long water-weed at the edges.",
+  "motionPrompt": "He lays his hand on the iron and the light flares; the weed sways.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "wukong-robe",
+    "dragon-king"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

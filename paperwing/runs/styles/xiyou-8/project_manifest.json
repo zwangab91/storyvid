@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "studio": "Paperwing Studio",
+  "archiveRef": {
+    "series": "styles",
+    "project": "style-trial-xiyou-8",
+    "autoSave": false,
+    "locked": false
+  },
+  "project": {
+    "id": "style-trial-xiyou-8",
+    "slug": "style-trial-xiyou-8",
+    "title": "Old Tales Retold",
+    "nativeTitle": "画风试验",
+    "subtitle": "One set of scenes in each art style",
+    "language": "zh",
+    "activeAudioLocale": "zh",
+    "isPilot": false,
+    "voiceName": "Kore",
+    "imageQuality": "high",
+    "videoClipDuration": "auto",
+    "musicPrompt": "",
+    "captionMode": "bilingual",
+    "useSearchGrounding": false,
+    "castLocked": false
+  },
+  "departments": {
+    "story": {
+      "manuscriptPath": "01_story/manuscript.txt"
+    },
+    "lookdev": {
+      "styleBiblePath": "02_lookdev/style_bible.json",
+      "characters": [
+        {
+          "id": "wukong",
+          "name": "Sun Wukong",
+          "role": "the Monkey King, small, quick and proud",
+          "folder": "02_lookdev/characters/wukong"
+        },
+        {
+          "id": "nezha",
+          "name": "Nezha",
+          "role": "the Heavenly King's third son, a boy of about eight",
+          "folder": "02_lookdev/characters/nezha"
+        },
+        {
+          "id": "child",
+          "name": "the child",
+          "role": "a village child who digs wild greens below the mountain",
+          "folder": "02_lookdev/characters/child"
+        },
+        {
+          "id": "laojun",
+          "name": "the Old Lord",
+          "role": "Laozi, the old alchemist of Heaven",
+          "folder": "02_lookdev/characters/laojun"
+        },
+        {
+          "id": "wukong-robe",
+          "name": "Wukong in the red robe",
+          "role": "the Monkey King before he has any armour",
+          "folder": "02_lookdev/characters/wukong-robe"
+        },
+        {
+          "id": "dragon-king",
+          "name": "the Dragon King",
+          "role": "Ao Guang, the old Dragon King of the Eastern Sea",
+          "folder": "02_lookdev/characters/dragon-king"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "style-raft",
+        "index": 1,
+        "title": "Alone on the Sea",
+        "folder": "03_scenes/scene_01_raft",
+        "durationSec": 8
+      },
+      {
+        "id": "style-pillar",
+        "index": 2,
+        "title": "The Iron Pillar",
+        "folder": "03_scenes/scene_02_pillar",
+        "durationSec": 8
+      },
+      {
+        "id": "style-battle",
+        "index": 3,
+        "title": "Three Heads, Six Arms",
+        "folder": "03_scenes/scene_03_battle",
+        "durationSec": 8
+      },
+      {
+        "id": "style-hall",
+        "index": 4,
+        "title": "He Does Not Bow",
+        "folder": "03_scenes/scene_04_hall",
+        "durationSec": 8
+      },
+      {
+        "id": "style-peaches",
+        "index": 5,
+        "title": "In the Peach Garden",
+        "folder": "03_scenes/scene_05_peaches",
+        "durationSec": 8
+      },
+      {
+        "id": "style-furnace",
+        "index": 6,
+        "title": "Out of the Furnace",
+        "folder": "03_scenes/scene_06_furnace",
+        "durationSec": 8
+      },
+      {
+        "id": "style-pillars",
+        "index": 7,
+        "title": "The End of the Sky",
+        "folder": "03_scenes/scene_07_pillars",
+        "durationSec": 8
+      },
+      {
+        "id": "style-mountain",
+        "index": 8,
+        "title": "Under the Mountain",
+        "folder": "03_scenes/scene_08_mountain",
+        "durationSec": 8
+      }
+    ]
+  }
+}

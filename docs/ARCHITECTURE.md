@@ -620,7 +620,7 @@ the requests and an upstream change ports line by line.
   them to the spend ledger). For a new film, or with
   `PAPERWING_REMAKE` for a film already made. A run with it unset is Paperwing's, and the parity check still compares
   that request. It may also be `fal:<name>`, a model reached through fal.ai (`models.toml` `[pictures."fal:<name>"]`, from fal's schemas
-  and model pages on Dec 9 2026: `gpt-image-2.6` (OpenAI's GPT Image 2.6 Sunburst, quality high), `mai-image-2.7`
+  and model pages on Dec 9 2026: `gpt-image-2.6` (OpenAI's GPT Image 2.6 Sunburst, quality high; `gpt-image-2.6-2k` is the same model drawn at 2048×1152), `mai-image-2.7`
   (Microsoft), `flux-3.1` (Black Forest Labs, prompt expansion off), `seedream-5.5` (ByteDance), `kling-image-4`
   (drawn at 2K, its smallest)). The picture functions then get `fal.ImageRouter` in place of the Gemini client
   (`Choices.painter`): the request pipeline builds is Paperwing's, and only the picture itself goes to fal, its text as

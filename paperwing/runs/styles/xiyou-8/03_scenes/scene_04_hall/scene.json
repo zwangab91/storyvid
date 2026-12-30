@@ -1,0 +1,16 @@
+{
+  "id": "style-hall",
+  "index": 4,
+  "title": "He Does Not Bow",
+  "narrationText": "灵霄宝殿里，老头儿弯腰下拜，悟空却站得笔直。",
+  "translationText": "He Does Not Bow.",
+  "visualPrompt": "The great hall of Heaven, wide and high, red columns and gold, small coral trees in agate vases. In the middle of the floor Wukong stands bolt upright, in his red robe and yellow sash, with a winged crown of purple gold on his head, grinning, one thumb pointing at himself. Beside him a short old man with a long white beard, in a pale silver-white robe and black gauze cap, bows very low. Along both sides rows of gods in court robes of many colours, holding jade tablets, stare at the monkey, shocked. At the far end, on a high throne behind a curtain of beads, only the dim shape of the Jade Emperor can be seen. Comic and grand.",
+  "motionPrompt": "The old man bows lower; Wukong lifts his chin; the bead curtain stirs.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "wukong-robe"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

@@ -1,0 +1,16 @@
+{
+  "id": "style-pillars",
+  "index": 7,
+  "title": "The End of the Sky",
+  "narrationText": "前面没有路了，只有五根肉红色的大柱子，撑着青青的天。",
+  "translationText": "The End of the Sky.",
+  "visualPrompt": "The end of the sky. Five huge flesh-red pillars stand side by side in a sea of cloud and rise out of the top of the picture: smooth and round, slightly bent, of different thickness, with a crease or two across each. A blue-green vapour hangs between them. In front of the middle pillar, very small, Wukong stands on a cloud with his hands on his hips and his head thrown back, looking up, sure that he has won. He is bareheaded, his golden mail dark with smoke over a scorched red robe, pale grey-blue cloud shoes on his feet, no staff in his hands. Nobody else; much empty space.",
+  "motionPrompt": "Cloud drifts between the pillars; he looks up and nods to himself.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "somber-tense",
+  "characterIds": [
+    "wukong"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

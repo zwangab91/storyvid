@@ -14,6 +14,7 @@ trailer or upload that YouTube shows. Nothing was kept, and no frame is ever sen
 | `storybook` | 手绘绘本，带纹理 | the 26 video covers of the earlier look at what others post | gouache and crayon grain, shapes from paint, one colour mood |
 | `ink-light` | 水墨淡彩, Chinese stories only | old originals (below) | wash, bleeding edges, light colour |
 | `gongbi` | 工笔重彩, Chinese stories only | old originals (below) | even fine outline, mineral colour, silk |
+| `gongbi-silk` | the golden silk of the `gongbi` battle, which the owner likes for looking like a real old painting (2026-12-30), with the open faces and firm outlines of `gongbi-bright` | our own `gongbi` pictures | warm golden silk, never a blue sky; white cloud or pale rock behind a figure near the silk's colour; every line sharp |
 | `gongbi-bright` | 工笔重彩 for 西游记 (the owner likes the `gongbi` battle, 2026-12-30) | our own `gongbi` pictures | the same painting on fresh pale silk with a cool sky, firmer outlines round the main figures, open eyes: the first set's silk is as dark as Wukong's fur, so he sinks into it at phone size |
 | `ink` | 水墨, 《小蝌蚪找妈妈》 | 12 frames of the film; old originals (below) | no outline, solid soft ink shapes, two thirds empty, one small colour accent |
 | `puppet` | 木偶, 《神笔》 | 9 stills | carved painted heads, sewn clothes, a small real set, painted sky |
@@ -133,3 +134,9 @@ Result (experiments `style-gongbi-xiyou`, `style-gpt-gongbi-xiyou`; looked at by
 three. GPT's battle is right to the last hand: 悟空 six hands on three staffs, 哪吒 six hands with his six weapons. Gemini's shows
 five of 悟空's hands. In the picture the owner liked (`style-gpt-gongbi-2`) he has four hands and more than three staffs. At
 phone width the pale ground keeps both fighters clear, where the brown silk swallowed 悟空. Not tried: how the fine lines move.
+
+**Golden silk or pale blue** (`paperwing/runs/styles/xiyou-8/`, `pw_style_gpt_xiyou_silk.json` and `pw_style_gpt_xiyou_bright.json`): the
+owner likes the golden silk of the first battle and also the pale mountain picture, and asked for both grounds on the same,
+and more, scenes, side by side. Eight scenes, one of each kind the six films need: a tiny monkey on a raft in an empty sea,
+the iron pillar under the sea, the battle, the hall of Heaven, the peach garden, out of the furnace, the five pillars, under
+the mountain. Same words, same six characters, same model for both, at 2048x1152 (the owner found the 1344x768 picture blurred).
