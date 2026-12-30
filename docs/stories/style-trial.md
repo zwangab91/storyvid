@@ -178,4 +178,7 @@ yellow fur, the first picture's own boots and mouths, and two plumes with yellow
 because Part 3's narration names it so. 3.5 % of the six-hands picture changed, all of it on or above 悟空. The mountain picture
 lost its two fangs to match (`mountain-no-fangs.png`, `mountain_mouth.py`, 0.07 %). Free; looked at by Claude only, and not yet
 tried in motion: six thin plumes are what a clip is most likely to bend or lose. The choices are in
-`monkey_king_series.md`, section 3, and go before the book's words there. **These two pictures are the standard now.**
+`monkey_king_series.md`, section 3, and go before the book's words there.
+
+**The fangs stay** (the owner, the same day, after seeing him without them). The standard now is `battle-plumes-fangs.png` (black
+boots, plumes, the small fangs of the version by the book) and the mountain picture as it was first drawn (`mountain.png`).

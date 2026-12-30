@@ -1,4 +1,4 @@
-"""悟空 under the mountain without the two fangs (the owner's wish, 2026-12-30), to match the battle picture.
+"""悟空 under the mountain without the two fangs (tried on 2026-12-30; the owner kept the fangs).
 
     python mountain_mouth.py <keyframe-style-mountain.png of experiments/style-gpt-gongbi-xiyou> <out.png>
 

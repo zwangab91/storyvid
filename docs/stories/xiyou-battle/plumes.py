@@ -1,6 +1,6 @@
 """Two long pheasant plumes with yellow tufts on each of 悟空's crowns (the owner's wish, 2026-12-30: as the television series has him).
 
-    python plumes.py <picture from by_the_book.py --black-boots --no-fangs> <out.png>
+    python plumes.py <picture from by_the_book.py --black-boots> <out.png>
 
 The book gives the 鳳翅紫金冠 no plumes. They are the stage's: in use in Ming plays, and 悟空's in the 西游 plays (yzwb.net, 2026-03-15).
 The crown, its wings and its purple and gold stay as painted. The plumes are painted at eight times the size and scaled down,

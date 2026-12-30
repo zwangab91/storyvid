@@ -138,7 +138,7 @@ The numbers do not all run on; a missing one has no row.
 | The six brothers 梅山六兄弟 (¶19) | silent: grown men | as in Part 6: six different faces | as in Part 6 | behind him on the same cloud; one holds the hawk, one the hound |
 | The hawk, the hound (¶19) | – | as in Part 6: a grey hawk; 細犬 (ch. 6), silent: lean, black, long-legged | silent: a red collar | his; the brothers hold them |
 
-**Never**: fangs or pale cloud shoes (the owner's look for him: `monkey_king_series.md`, section 3), a headband, a tiger skin; seven identical fairies; a two-inch Monkey drawn any bigger beside the leaf; a
+**Never**: pale cloud shoes (the owner's look for him: `monkey_king_series.md`, section 3), a headband, a tiger skin; seven identical fairies; a two-inch Monkey drawn any bigger beside the leaf; a
 third eye or armour on the god of the last picture; a wolf for the hound; the Barefoot Immortal as a beggar.
 
 ## Places and things

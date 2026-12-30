@@ -103,15 +103,16 @@ table above, the book's words and every part's own notes:
 
 - **Boots: black, in every part.** From the Dragon Palace on, with gold cloud lines: these are the 步云鞋 of Part 3 ¶16 (the book
   gives 「步雲履」 no colour), so picture and narration agree. Before it, plain black (「烏靴」, ch. 2). No pale cloud shoes.
-- **Teeth: small and even, no fangs.** (The book has 「獠牙向外生」, ch. 58.)
+- **Fangs: kept**, one small pair from the upper lip, over a closed mouth too (「獠牙向外生」, ch. 58). The owner tried him without
+  them the same day and took them back.
 - **The crown: purple gold with its phoenix wings, and two long pheasant plumes**, each rising from a fluffy yellow tuft and bending
   back in an arc. The book gives it none; plumes were worn on the stage in Ming plays and are 悟空's in the 西游 plays
   ([扬子晚报, 2026-03-15](https://www.yzwb.net/news/wy/202603/t20260315_331717.html)). It stays purple, not the series' red:
   Part 3 says 「一顶紫金冠」. The rest of the series' costume is not copied. Off after the furnace, plumes and all.
 - **Fur: yellow**, as in the mountain picture (「一身黃毛」, ch. 75).
 
-The pictures to draw from: `archive/stories/xiyou-battle/battle-plumes.png` and `mountain-no-fangs.png` in the bucket
-(`style-trial.md`). `sheet-wukong.png` there is older: brown fur, no plumes; his sheet has to be drawn again first.
+The pictures to draw from: `archive/stories/xiyou-battle/battle-plumes-fangs.png` and `mountain.png` in the bucket
+(`style-trial.md`). `sheet-wukong.png` there is older: brown fur, no fangs, no plumes; his sheet has to be drawn again first.
 
 **The staff** (Part 3 on): black iron with a gold band at each end: 「兩頭是兩個金箍，中間乃一段烏鐵」. In the sea it is a
 pillar as thick as a grain measure and over two 丈 long: 「約有斗來粗，二丈有餘長」. Outside the palace it is still 「二丈長短，碗口粗細」,

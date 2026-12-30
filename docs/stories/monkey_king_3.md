@@ -145,7 +145,7 @@ In the story's order; the numbers are only names.
 | The tigers and leopards (¶20) | – | F101: the beasts of the mountain, small below the giant, their heads to the ground | none | wild beasts of the same mountain; they come to serve him in the book (參拜猴王為尊, ch. 3) |
 | The sea court | – | 蝦兵、蟹將 (ch. 3); turtles, fish and shrimps that hide (F49) | silent: shrimps and crabs upright, holding spears | servants |
 
-**Never**: fangs, pale cloud shoes (the owner's look for him: `monkey_king_series.md`, section 3), a tiger-skin skirt, a golden headband, a mermaid daughter, the staff glowing
+**Never**: pale cloud shoes (the owner's look for him: `monkey_king_series.md`, section 3), a tiger-skin skirt, a golden headband, a mermaid daughter, the staff glowing
 like a lamp once he owns it.
 
 ## Places and things
