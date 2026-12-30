@@ -99,7 +99,8 @@ Second round, mean of three scores out of 10:
 First round, the looks only Gemini drew: feature-2d 9, 7, 7; paper (today's look) 6, 8, 8, from readers who may have
 known it is ours; suzhou-print 6, 6, 6; ink-comic 6, 5, 5; mist-3d 5, 4, 5.
 
-**Proposed to the owner** (all drawn by GPT 2.6 Image): temple for the six Journey to the West films and 哪吒闹海; storybook
+**Proposed to the owner** (all drawn by GPT 2.6 Image): gongbi-bright for the six Journey to the West films (first proposed
+in temple; the owner likes the gongbi battle, 2026-12-30); temple for 哪吒闹海; storybook
 for the Grimm and Andersen films except two; gongbi for 精卫填海, 神农尝百草, 伏羲画卦 and 仓颉造字; paper-cut for 爆竹的来历 and
 五羊衔谷; puppet for 卖火柴的小女孩 and 坚定的锡兵; mural for 九色鹿; shadow-puppet for 燧人取火. Ink, ink-light and woodcut were
 dropped by all three readers of the second round (the owner had asked to keep ink-light: it is their call).
@@ -116,7 +117,7 @@ of coloured petal dapples instead of a rainbow (nine colours and snow-white antl
 the sutra afterwards: the brown face and legs made a tenth colour, now the same fawn; and the man sits astride
 (「汝可騎我背上，捉我兩角」), where these pictures have him lying along its back. The shaved 哪吒 is dropped: he keeps his fringe, his two hair-knots and his hair cut above the shoulder.
 
-**Cost.** $44.58 in all: Gemini $23.81 (467 pictures, by usage), GPT 2.6 Image $13.68 (189, estimated from fal's token
+**Cost.** $45.50 in all, the two gongbi sets for 西游记 ($0.36 and $0.56) included: Gemini $24.17 (474 pictures, by usage), GPT 2.6 Image $14.24 (196, estimated from fal's token
 prices, not a bill), Kling $7.09 (78 pictures, list price; $1.79 of it is two runs whose requests were refused, which fal's
 page says are not charged). A keyframe cost $0.052 with Gemini, $0.075 with GPT and $0.068 with Kling: GPT adds about $1.4 to
 a film.
@@ -128,3 +129,7 @@ three pictures from the novel, one of each kind the films need: the battle (Part
 and wild) and under the mountain (Part 7, two faces close). 悟空 and 哪吒 are drawn from what the novel says of them, later
 chapters too: 「一身黃毛」 (ch. 75), 「毛臉雷公嘴 … 獠牙向外生」 (ch. 58), a staff of 「丈二長短」 (ch. 5); 哪吒's brocade robe,
 breast mirror and flying ribbons (「繡帶舞風飛彩焰，錦袍映日放金花。環絛灼灼攀心鏡，寶甲輝輝襯戰靴」, ch. 51).
+Result (experiments `style-gongbi-xiyou`, `style-gpt-gongbi-xiyou`; looked at by Claude only, no blind readers): the look holds in all
+three. GPT's battle is right to the last hand: 悟空 six hands on three staffs, 哪吒 six hands with his six weapons. Gemini's shows
+five of 悟空's hands. In the picture the owner liked (`style-gpt-gongbi-2`) he has four hands and more than three staffs. At
+phone width the pale ground keeps both fighters clear, where the brown silk swallowed 悟空. Not tried: how the fine lines move.

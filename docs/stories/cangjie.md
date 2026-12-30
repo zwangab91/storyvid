@@ -64,7 +64,7 @@ Not told in the film: F2 as a sentence, F8, F12, F23–F31, F33–F35. F16 is an
 | F24 | 王充 doubts it: the grain and the weeping were real, but only happened at the same time | 或時倉頡適作書，天適雨粟，鬼偶夜哭 | 论衡·感虚 |
 | F25 | The view 王充 argues against: writing brings disorder, and these are its omens | 此言文章興而亂漸見，故其妖變，致天雨粟、鬼夜哭也 | 论衡·感虚 |
 | F26 | A Han tomb relief: four eyes, loose hair, a long beard, animal skins, sitting under a flowering tree, talking with a man dressed alike, perhaps 沮诵 | 左边一人四目，披发长须衣兽皮，坐在一株开着花朵的大树下，下面有榜，题名“仓颉” | the 沂南 tomb, described in 造字者考 |
-| F27 | Another tradition makes him an emperor, not a scribe, with a dragon's brow, a wide open mouth and four shining eyes | 倉帝史皇氏名頡姓侯岡龍顏侈哆四[目]靈光 (the lost 目 is ours) | 春秋元命苞, in 绎史 卷5 |
+| F27 | Another tradition makes him an emperor, not a scribe, with a dragon's brow, a wide open mouth and four shining eyes (the copy has lost the word 目 after 四) | 倉帝史皇氏名頡姓侯岡龍顏侈哆四 … 靈光 | 春秋元命苞, in 绎史 卷5 |
 | F28 | 刘勰: ghosts wept and grain flew; and by writing offices were ordered and the people understood | 蒼頡造之，鬼哭粟飛；黃帝用之，官治民察 | 文心雕龙·练字 |
 | F29 | Another reading of 鬼 (ghost) is 兔 (hare), afraid for its hair, which makes brushes | 鬼或作兔，兔恐有取毫為筆 | 高诱's note, in 太平御览 卷747 |
 | F30 | His temple stele: a sage from Heaven, four eyes of spirit light | 四目靈光爲百王作憲 | 隶释 卷25 |

@@ -96,7 +96,7 @@ The numbers do not all run on; a missing one has no row.
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | 孙悟空 | to ¶10 as in Part 6; at the child's visit some 380 to 400 years later (F59), and he looks no older | under four feet: 身不滿四尺 (ch. 2); golden fur, tail, eyes red-rimmed with golden pupils (Part 6). ¶12–¶18: his head out of the rock, and one hand: 露著頭，伸著手 (F49; silent: the right one). Moss on his head, creepers in his ears, 鬢邊少髮多青草，頷下無鬚有綠莎, mud on brow and nose (F42); 指頭粗，手掌厚 (ch. 14). The needle in his ear among the creepers | ¶1 the three-headed shape of Part 6, silent for the rest: ¶1–¶10 no crown, smoke-black mail over the scorched red robe, cloud shoes (Part 6). From ¶12 only fur, bare head; when he is freed he is unclothed (赤條條, ch. 14) | the waiting one |
-| 如来 | silent: ageless; he calls himself 老僧, an old monk (ch. 7) | 丈六金身 (ch. 7, the Star of Longevity's verse): a golden body sixteen feet tall, four times Wukong's height, and no taller. A palm like a lotus leaf (F15). He laughs as he asks (the first line of ¶3), laughs coldly at the claim to the throne (¶3), scolds in ¶8 (F8, F66, F68), and in ¶13 is sorry for him (F38). silent: half-closed eyes; his voice sharpens, his face and body stay still | silent: a plain ochre-red robe over one shoulder | the one he cannot leave |
+| 如来 | silent: ageless; he calls himself 老僧, an old monk (ch. 7) | 丈六金身 (ch. 7, the Star of Longevity's verse): a golden body sixteen feet tall, four times Wukong's height, and no taller. A palm like a lotus leaf (F15). He laughs as he asks (the first line of ¶3), laughs coldly at the claim to the throne (¶3), scolds in ¶8 (F8, F66, F68), and in ¶13 is sorry for him (F38). silent: half-closed eyes. His face shows it, too: he smiles as he asks, laughs aloud and coldly, then scolds (「如來笑道」, 「呵呵冷笑道」, 「如來罵道」); his body stays still | a wide-sleeved ochre-red robe: the slip comes out of the sleeve (「袖中只取出一張帖子」, ¶12); silent: the colour | the one he cannot leave |
 | 阿难 (the book's 阿儺) | silent: a young monk | silent: shaved head | silent: a plain brown robe | the disciple who sticks up the slip (F56). 迦葉 came too (F4): if he is drawn, silent: an old monk in grey |
 | The thirty-six thunder generals | as in Part 6 | – | – | they draw back in ¶2 |
 | 玉帝, 王母 and the gods at the feast | as in Parts 4 and 5 | – | – | the hosts |
@@ -114,12 +114,12 @@ him, no sunset: see Not what people remember.
 
 | what | the book's words | proposal where silent |
 |---|---|---|
-| The palm | F15, F16 | level, golden, soft lines on it. The book does not say that he shrinks: he stands on it at his own size, both feet together. (If a picture makes him smaller, that is ours) |
-| The five pillars | F20, F53 | rose-pink, slightly bent, a crease or two across each; blue-green sky between; no nails shown until ¶9 |
+| The palm | F15, F16 | level, flesh-red like the pillars, with a golden light on it, soft lines. The book does not say that he shrinks: he stands on it at his own size, both feet together. (If a picture makes him smaller, that is ours) |
+| The five pillars | F20, F53 | flesh-red (「五根肉紅柱子」), the very colour of the palm, slightly bent, a crease or two across each; blue-green sky between; no nails shown until ¶9 |
 | The writing | F23, F29 | brush strokes seen from the side, never readable; tiny on the finger |
 | The puddle | F24 | behind the pillar's foot: he stands with his back to us |
 | The mountain | F32, F33, F54 | on the earth, in open country, under an ordinary sky: five peaks joined like the fingers of a hand laid flat, five faint tints: pale gold, green, blue-black, red, yellow. It settles; it does not crash |
-| The slip | F36, F37 | a strip of paper with gold strokes, not readable; on a square rock (一塊四方石) at the top (the text says only 山顶) |
+| The slip | F36, F37 | a strip of paper with gold strokes, not readable; golden rays go up from it (「金光萬道，瑞氣千條」, ch. 8 and 14), seen from far off; on a square rock (一塊四方石) at the top (the text says only 山顶) |
 | The stone box | 石匣; 石崖之下 (ch. 8) | a cleft at the foot of the cliff, just wide enough for a head and an arm |
 | Iron pellets and copper | F39 | a wooden bowl, dark round pellets; a clay cup with a red-gold glow. Not shown poured in |
 | The staff | F17, F58 | ¶5: small, going into his ear; ¶14: a needle among the creepers in his ear |

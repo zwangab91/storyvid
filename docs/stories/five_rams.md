@@ -102,7 +102,7 @@ F75 and F83 speak against the film (Ours 1, 3, 5 and 6).
 | F30 | Hills behind and sea before; high ground for mulberries, low ground rich and wet; forests, birds and beasts | 負山帶海，博敞渺目，高則桑土，下則沃衍，林麓鳥獸，于何不有 | 水经注 卷37, on 番禺 |
 | F31 | Its waters hold fish, turtles, alligators and crocodiles (none are in the film) | 海怪魚鼈，黿鼉鮮鰐 | 水经注 卷37, on 番禺 |
 | F32 | The people of southern Yue live in nests, in the trees | 南越巢居，北朔穴居，避寒暑也 | 博物志 卷1 |
-| F33 | South of 九疑 (屈大均 reads this as Yue) life is on the water: loose hair, bodies tattooed to look like scaled creatures, short wraps and no trousers, for wading, short sleeves for poling boats | 陸事寡而水事眾，於是民人被髮文身，以像鱗蟲，短綣不絝，以便涉游，短袂攘卷，以便刺舟 | 淮南子·原道训 |
+| F33 | South of 九疑 (屈大均 reads this as Yue) life is on the water: loose hair, bodies tattooed to look like scaled creatures, short wraps and no trousers (恊 in this copy stands for 絝), for wading, short sleeves for poling boats | 陸事寡而水事眾，於是民人被髮文身，以像鱗蟲，短綣不恊，以便涉游，短袂攘卷，以便刺舟 | 淮南子·原道训 |
 | F34 | Fruit, snails and clams are enough without buying | 果隋蠃蛤，不待賈而足 | 史记·货殖列传 |
 | F35 | The people of the southeast eat what the water gives | 東南之人食水產，西北之人食陸畜 | 博物志 卷1 |
 | F36 | At midsummer, before noon, all the litchis turn red together, and can be eaten | 夏至日將巳時，翕然俱赤，則可食也 | 广志, in 齐民要术 卷10 |

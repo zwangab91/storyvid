@@ -105,7 +105,7 @@ F1–F16, F42 and F43 are his story. F17–F34, F39 and F40 lend detail. F35–F
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 神农 (炎帝), ¶3–¶21 | silent: about 45, the same as in 精卫填海 | F5, F15: gaunt and careworn. As in `jingwei.md`: broad-shouldered but lean, sun-browned, lines round tired kind eyes, thick dark eyebrows, black hair tied up with a plain cord, a short full black beard, earth on his hands. He is thinner from ¶12 on. He has no fear for himself (F6). **Not** an ox's head or horns, a see-through belly, a halo, long white eyebrows | silent (F34: they weave their own cloth). As in `jingwei.md`: a knee-length ochre-red cross-collared hemp tunic, a rope belt, bare shins, straw sandals. **Not** a cape or skirt of leaves, a crown, silk, armour | he teaches everyone to sow (F2) |
+| 神农 (炎帝), ¶3–¶21 | silent: about 45, the same as in 精卫填海 | F5, F15: gaunt and careworn. As in `jingwei.md`: broad-shouldered but lean, sun-browned, lines round tired kind eyes, thick dark eyebrows, black hair tied up with a plain cord, a short full black beard, earth on his hands. He is thinner from ¶12 on. He has no fear for himself (F6). The books: 「人身牛首」 (帝王世纪), 「弘身而牛顛…龍顏而大脣」 (路史 卷12), 「蒼色大眉」 (春秋命历序). Drawn as a man with what they give a man: a big, broad frame gone lean, thick brows, wide lips. **Not** an ox's head or horns (For the owner), a see-through belly, a halo, long white eyebrows | silent (F34: they weave their own cloth). As in `jingwei.md`: a knee-length ochre-red cross-collared hemp tunic, a rope belt, bare shins, straw sandals. **Not** a cape or skirt of leaves, a crown, silk, armour | he teaches everyone to sow (F2) |
 | 神农, old, ¶22–¶25 | F33: a very long life; about 75 is ours | the same man: the same eyes, eyebrows and shoulders, a little bent; hair and beard white, the same length. **Not** a long flowing beard, **not** an immortal | the same tunic, faded and patched | nobody here has seen his face; the name 神农 is known to all the world (F43) |
 | the little girl, ¶1–¶17 | silent: about 6 | silent: a round brown face, two short tufts of hair tied with red cord, bare feet. **Not** 女娃 of 精卫填海: no patterned headband, no loose black hair | silent: a plain sage-green hemp tunic to the knees | Grandma's grandchild |
 | 奶奶 (Grandma), ¶1–¶20 | silent: about 65 | silent: small and quick, a wrinkled brown face, grey hair in a low knot with a wooden pin | silent: a rust-brown hemp tunic to mid-calf, a cord belt, straw sandals | the girl's grandmother |
@@ -124,7 +124,7 @@ F1–F16, F42 and F43 are his story. F17–F34, F39 and F40 lend detail. F35–F
 | the rows | silent | sprigs, leaves and roots on bare trodden earth in front of a house: two clear rows, later a third, shorter one. No signs and no writing |
 | 甘草 | F21, F22 | a long thin root, brown-red outside, yellow inside. Always a root |
 | the bitter root | F23 | a small knotty yellow root |
-| the vine | F24, F26 | a climbing plant with smooth pointed leaves in pairs and small bright yellow flowers in clusters. The same plant in ¶14 and ¶22 |
+| the vine | F24, F26 | a climbing plant with a reddish stem (「其藤色赤」), thick, shiny pointed leaves in pairs (「葉如羅勒，光而厚」) and small bright yellow flowers in clusters. The same plant in ¶14 and ¶22 |
 | the pot | F29 (his pot), F30 (pottery) | a small round clay pot on three legs, plain brown, over a low fire; Grandma alone tends it. A wooden spoon |
 | the village | as in `jingwei.md` | small round half-sunken pit houses with steep thatch down to the ground, small plots of millet, a slope behind. No tiles, no palace |
 | the mountains | F16 | many ranges, green, then red, then bare; never named |
@@ -265,7 +265,7 @@ that he grows thin is its 神農憔悴 (F5).
 - **His death from 断肠草.** In no old book we read. The same page of the Ming novel mentions a death from a hundred-legged worm and calls it a false rumour. The old
   books let him live very long. 沈括 and 李时珍 give 断肠草 as a common name of our vine; in the passages read they do not connect it with him.
 - **The ladder and scaffold of 神农架.** No old book found.
-- **The leaf cape and the ox head.** 帝王世纪 has 人身牛首; for the leaves we found no text. We draw neither.
+- **The leaf cape and the ox head.** For the leaves we found no text. The ox head is in the old books: 帝王世纪 「生炎帝，人身牛首」, 三皇本纪, 通志. 张湛's note on 列子 reads it as a likeness: 「牛首虎鼻非戴角」, not wearing horns. We draw a man; the owner is asked.
 - **He tasted to heal.** The oldest text speaks of food, water and knowing what to avoid. Healing came later.
 - **It was he alone.** 帝王世纪 gives the tasting also to 伏羲 and 岐伯; 王履 and 胡直 did not believe it; 鲁迅 gave it to the nameless many.
 - **The whip instead of the tongue.** In 搜神记 the whip is enough. Later books have both.

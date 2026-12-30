@@ -69,7 +69,7 @@ or for the record: F9, F19, F23, F42–F51.
 | F6 | A serpent's body and a human head | 蛇身人首，有聖德 | 帝王世纪, in 太平御览 卷78 |
 | F7 | He is of the east, of wood and of spring (his green comes from the rainbow and from another old book) | 首德于木，爲百王先。帝出于震，未有所因，故位在東方，主春 | 帝王世纪, in 太平御览 卷78 |
 | F8 | The green essence made the 易, with no writing, to draw things | 宓犧方牙蒼精作《易》，無書以畫事 | 易通卦验, in 太平御览 卷78 |
-| F9 | A long head, long eyes, white hairs in his brows | 長頭修目，龜齒龍唇，眉有白毫 | 拾遗记 卷1 |
+| F9 | A long head, long eyes, a turtle's teeth and a dragon's lips, white hairs in his brows | 長頭修目，龜齒龍唇，眉有白毫 | 拾遗记 卷1 |
 | F10 | His beard hangs to the ground | 鬚垂委地 | 拾遗记 卷1 |
 | F11 | He looked up at the signs in the sky and down at the patterns on the earth | 仰則觀象於天，俯則觀法於地 | 周易·系辞下 |
 | F12 | He looked at the markings of birds and beasts and at what suits the land | 觀鳥獸之文，與地之宜 | 周易·系辞下 |
@@ -94,7 +94,7 @@ or for the record: F9, F19, F23, F42–F51.
 | F31 | Fire is weak inside and strong outside, fierce without and dark within | 内弱外剛外威内暗 | 乾坤凿度 卷上 |
 | F32 | 离 is fire, and also lightning | 離為火、為日、為電 | 说卦 |
 | F33 | 震 is thunder; it is what moves | 震為雷…震，動也 | 说卦 |
-| F34 | In the marsh of 雷泽 there is a thunder god | 雷澤中有雷神 | 山海经·海内东经 |
+| F34 | In the marsh of 雷泽 there is a thunder god, with a dragon's body and a man's head, drumming on his belly | 雷澤中有雷神，龍身而人頭，鼓其腹 | 山海经·海内东经 |
 | F35 | In the eighth month thunder goes back into the earth, where it keeps the roots and shelters the sleeping insects; in the second it comes out, and everything follows it out of the ground | 雷以二月出其卦曰豫…言萬物隨雷出地皆逸豫也以八月入其卦曰歸妹…言雷復歸入地則孕毓根核保藏蟄蟲 | 汉书·五行志 |
 | F36 | Thunder within the earth (the image of 复, the winter solstice) | 雷在地中復 | 周易·复, 大象 |
 | F37 | Thunder comes out of the earth and stirs (the image of 豫) | 雷出地奮豫 | 周易·豫, 大象 |
@@ -132,8 +132,8 @@ Three stages of Fuxi and two of his mother: each needs its own description in th
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 伏羲 as a boy (¶3–¶6, first two sentences) | silent: about 6 | F6: a human head and a serpent's body; F63: the serpent begins at the waist; F8, F64: of the green essence, F4: the green rainbow. Proposal: a round face, long bright eyes (F9), black hair to the shoulders; from the waist down one smooth blue-green tail with small scales, about twice as long as his body, lying on the ground in a curve. **Not** a mermaid (no fin, no fish tail), no legs, no fangs, no forked tongue, no horns, no crown; gentle, curious | F41. Proposal: a short sleeveless top of soft brown skins tied with a cord, ending at the waist | 华胥's son (F5) |
-| 伏羲 grown (¶6, from 一年又一年, to ¶22) | silent: from about 40 to about 60; the text gives only the beard | F10: a beard to the ground; F9: long eyes, white hairs in his brows. Proposal: the same face and the same tail, now long and strong; a dark beard streaked with grey that reaches the ground, hair tied back with a cord. **Not** the leaf cape and the two horn-like knobs of later portraits (not traced to any old book) | the same skins, longer, over one shoulder | he glides; he never walks. Write 游, coil, lean, reach, never legs or steps |
+| 伏羲 as a boy (¶3–¶6, first two sentences) | silent: about 6 | F6: a human head and a serpent's body; F63: the serpent begins at the waist; F8, F64: of the green essence, F4: the green rainbow. Proposal: a longish head and long bright eyes (F9), black hair to the shoulders; from the waist down one smooth blue-green tail with small scales, about twice as long as his body, lying on the ground in a curve. **Not** a mermaid (no fin, no fish tail), no legs, no fangs, no forked tongue, no horns, no crown; gentle, curious | F41. Proposal: a short sleeveless top of soft brown skins tied with a cord, ending at the waist | 华胥's son (F5) |
+| 伏羲 grown (¶6, from 一年又一年, to ¶22) | from grown to very old: 「在位一百一十年」 (太平御覽 卷78) | F10: a beard to the ground; F9: long eyes, white hairs in his brows. Proposal: the same long head and the same tail, now long and strong; the beard reaches the ground, dark at first and white by the end (「白髯委地」, 路史 后纪一), a gentle bony brow (「額有骨表」, the same page), hair tied back with a cord; the turtle's teeth and dragon's lips are left out. **Not** the leaf cape and the two horn-like knobs of later portraits | the same skins, longer, over one shoulder | he glides; he never walks. Write 游, coil, lean, reach, never legs or steps |
 | 华胥 (Huaxu), young (¶2–¶4) | silent: about 25 | silent: a human woman with two legs, a calm, curious face, long black hair tied low | F41: a knee-length wrap of skins and woven reeds, bare feet | his mother (F5) |
 | 华胥, old (¶21, ¶22) | silent; ours: very old, no longer able to walk to the marsh | ours: the same face, lined, grey hair; she sits in the mouth of the cave, from which the marsh is seen far off; she does not get up | the same clothes | – |
 | the people of the cave (¶4) | silent | silent: about eight, men and women of all ages, all with legs | F41: skins and reeds, bare feet | – |
