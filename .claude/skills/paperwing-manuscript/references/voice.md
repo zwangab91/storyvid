@@ -77,7 +77,11 @@ complete … you should think about this, how each story should be ended):
   are said in the book's words and never shown. Don't decide that a book's ending is unfit for children: that is the owner's
   decision, and this one has been made. Quiet pictures of ours after Grimm's or Andersen's last line were tried on six tales and all cut.
 - **A fable, a joke, a satire**: a turn and a line, and out. Not every ending should linger (该隽永的就隽永，不该的就不该).
-- **The book is a few lines with no ending** (精卫, 神农, 伏羲, 燧人, 仓颉): the last scene is ours, so mark it and ask the owner.
+- **The book is a few lines with no ending** (精卫, 爆竹, 神农, 伏羲, 燧人, 仓颉): the last scene has to be ours. Tell the owner once, when the script is
+  first shown, and record it in the story file. The owner kept all six and wants no label on them (这些就不用标明了, 2026-12-30).
+- **What an addition is for**: 保留基本的故事流畅度 (the owner, 2026-12-30), so that one thing leads to the next where the book is silent. It grows from
+  what the book does say (在原文基础上做一些适当发挥) and never changes the book's events or its ending. The model is 五行山 ¶15 to ¶17: the novel
+  has the child who was not afraid, and the two names he gives himself; the talk between them is ours.
 
 Look at the batch side by side too: a house formula shows when three films end on the same shot or the same words. The owner has
 objected twice to endings made alike: an old person with a child, a return to the first line, a question handed to the viewer.

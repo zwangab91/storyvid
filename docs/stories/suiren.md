@@ -288,7 +288,7 @@ What is ours, and why it follows from them:
 
 ## For the owner
 
-1. **The ending**: the film stops at the first red point, before the new fire is lit, on 近. No one explains it. The night of the new fire is told by no book, and the last words are ours. Two other endings are in the Working notes.
+1. **The ending**: the film stops at the first red point, before the new fire is lit, on 近. No one explains it. The night of the new fire is told by no book, and the last words are ours. Two other endings are in the Working notes. **Settled**: The owner, 2026-12-30: keep our last scene, and it needs no label, on the reading page or in the description. This file goes on recording it, for the fact checks.
 2. **The largest addition** is the fire that dies in the rain (¶11 to ¶13). Without it the film has no difficulty at home and no turn; with it, one event stands in the middle of the film that no
    book has. It could be cut back to: he comes home with a twig of the fire tree, and it is used up.
 3. **The boy becomes the old man.** Some sixty-five years pass between ¶22 and ¶25. He is recognised by the white feather; if the picture model loses it, the sentence 那位老爷爷，就是当年喊肚子疼的小男孩 carries it.

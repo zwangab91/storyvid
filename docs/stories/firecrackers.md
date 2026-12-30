@@ -371,8 +371,7 @@ The additions, the largest first, for the owner to approve or strike out. None c
 ## For the owner
 
 
-1. **The share that is ours** (77 of 99 sentences; the whole plot). The film itself does not say so; ¶26 says only what the old book really has. Should the
-   video description say that the tale of how the custom began is ours? Recommended, since the title promises an origin.
+1. **The share that is ours** (77 of 99 sentences; the whole plot, and the last scene). The owner, 2026-12-30: keep our last scene, and it needs no label, on the reading page or in the description. This file goes on recording it, for the fact checks.
 2. **The turned stones** (¶3) are his cousins' habit, told as his. Keep, or let him only catch crabs, as his own entry says?
 3. **One leg or two**: two is proposed (Sources, Legs). To be settled before his sheet is drawn.
 4. **Length**: storylen gives about 430 s, a film of about 6.2 minutes, against the usual 360–380 s.

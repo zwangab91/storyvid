@@ -324,6 +324,8 @@ The first four make someone gentler, or a scene lighter, than the old text does.
 
 ## For the owner
 
+**The last scene is settled.** The owner, 2026-12-30: keep our last scene, and it needs no label, on the reading page or in the description. This file goes on recording it, for the fact checks.
+
 1. **Her father's search** (Ours 1), with the torch that burns all night, is a new event for a person of the myth. It is
    what the drowning is told by. Without it, ¶8 and ¶9 would be two sentences.
 2. **The poem's darker end** (Left out 2): 王建's bird wishes to die and leave the work to her children. We end on 她又来了.

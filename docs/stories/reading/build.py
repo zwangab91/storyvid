@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build the owner's reading page of a batch of manuscripts: every script beside its translation, what is ours marked,
-the old book's words behind each sentence, and the questions only the owner can answer.
+"""Build the owner's reading page of a batch of manuscripts: every script beside its translation, what is ours marked
+(except a last scene the owner has settled: "unmarked" in films.json gives its first paragraph), the old book's words behind each sentence, and the questions only the owner can answer.
 
     python3 docs/stories/reading/build.py <out dir>
 
@@ -58,7 +58,9 @@ for f in D['films']:
         for r, t in zip(rr, split(p, [r[1] for r in rr])):
             src, _, ours = r[2].partition('ours:')
             ids = list(dict.fromkeys(re.findall(r'F\d+[a-z]?', src))); ids = [x for x in ids if x in facts]; used |= set(ids)
-            k = 0 if not ours else (1 if ids else 2); count[k] += 1
+            k = 0 if not ours else (1 if ids else 2)
+            if i >= f.get('unmarked', 999): k, ours = 0, ''
+            else: count[k] += 1
             ours = re.sub(r'\s*\((?:Ours|For the owner|see )[^)]*\)', '', ours).strip()
             ours = re.sub(r'\s*\(F\d+[a-z]?(?:, F\d+[a-z]?)*\)|, F\d+[a-z]?(?=[);,.]|$)|F\d+[a-z]?: ', '', ours)
             ours = ours[:1].upper() + ours[1:]

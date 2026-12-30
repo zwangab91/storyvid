@@ -272,8 +272,7 @@ that he grows thin is its 神農憔悴 (F5).
 
 ## For the owner
 
-1. **The ending is ours** (¶22 to ¶25). It is told as plainly as the rest, without 人们说, so a viewer may take it for an old legend. If it stays, please put one line in the
-   video description: 结尾是我们编的，古书没有. To stop where the books stop, the film would end on ¶21, 一年有多少天，就有多少种.
+1. **The ending is ours** (¶22 to ¶25): the child who hands him a date. The owner, 2026-12-30: keep our last scene, and it needs no label, on the reading page or in the description. This file goes on recording it, for the fact checks.
 2. **The sweet root as a cure** (¶10, ¶13, ¶17). The old physicians say it of the root (F21, F22, F28), no book says it of him; it is legend, not medicine. Please put one
    line in the video description: 传说故事；不认识的植物不要吃，误食要马上去医院，甘草解不了毒. If the film has a last card, there too.
 3. **Tea is missing.** Many viewers will look for it. If you want it, the honest place is the description (a later legend), not the film.

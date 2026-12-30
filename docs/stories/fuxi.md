@@ -325,7 +325,7 @@ with what each stands for. The rest is ours:
 1. **The serpent's tail** (blue-green, against 女娲's gold). It follows the books (F6, F50, F51) and the Han reliefs (F63), and matches our 女娲.
    The other way: 拾遗记's man with a long head, long eyes and a beard to the ground, whose body it leaves unsaid; then ¶3, ¶8, ¶13, ¶14 and ¶16 change.
 2. **The question about thunder is ours**, and so is the last scene, in which his old mother, looking at her palm, says she has seen its
-   footprint. It hints that the footprint was the thunder's, and so whose son he is; it never says it. No old book says it outright either.
+   footprint. It hints that the footprint was the thunder's, and so whose son he is; it never says it. No old book says it outright either. **The last scene is settled**: The owner, 2026-12-30: keep our last scene, and it needs no label, on the reading page or in the description. This file goes on recording it, for the fact checks.
 3. **No dragon horse, no turtle.** If families expect them, they could be told in the video's description, not in the film.
 4. **女娲 is not mentioned.** Many books make them brother and sister, or husband and wife. Viewers will see two serpent tails.
 5. **The nets are not told** (see Left out). One paragraph after ¶14 could hold them, about 25 s.

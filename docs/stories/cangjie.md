@@ -259,6 +259,8 @@ weeping, and the schoolbook that opens with his name. What is ours:
 
 ## For the owner
 
+**The last scene is settled.** The owner, 2026-12-30: keep our last scene, and it needs no label, on the reading page or in the description. This file goes on recording it, for the fact checks.
+
 1. **Four eyes: said, not drawn.** Drawn, he is recognised at once, but every close-up has four eyes, which picture models will
    get wrong.
 2. **The farmer's lie** is ours, though the books speak of deceit. He is not punished, and nobody scolds him.

@@ -91,7 +91,7 @@ face and a thunder-god's beak of a mouth: 「一個毛臉雷公」. He rocks whe
 | F2. At the empty feast, at Laozi's, and home again | Part 5 | 大圣 | into the Jade Pool in the shape and clothes of 赤脚大仙 (¶8). silent: himself again as soon as he sees that nobody is there, robe and crown on; at his own feast in the cave the yellow robe over the mail | a wine vat; five gourds; four wine jars | take another's shape; make sleep-insects of his hairs; go unseen (not told) |
 | G. The captain under siege | Part 5's battle; Part 6 to his capture | 大圣; 李天王 says 那猴子 (Part 6 ¶8). The book's enemies say 「弼馬溫」, the texts of 5 and 6 don't | crown, golden mail, cloud shoes: 「整黃金甲，登步雲履，按一按紫金冠」 | the staff | a thousand of himself; in Part 6 a giant with 二郎神's own face, then the chain of changes |
 | H. Out of the furnace | Part 6 from the furnace on; Part 7 until the hand turns over | 大圣 | the golden mail smoked dark (ours, said in Part 6). **In the pictures only**, ours: no crown, the red robe scorched at the hems; cloud shoes. No text says that the crown is lost | the staff, from his ear. In Part 7 he puts it back there before he jumps | nothing can hurt him; eyes red-rimmed and golden, 「火眼金睛」; three heads and six arms at the hall's doors, laid aside when the Buddha comes |
-| I. Under the mountain | Part 7 from the feast on; the child comes some 380 to 400 years in (he is 130 when Wukong is freed after 「五百餘年」, ch. 14) | to the storyteller still 大圣; nobody under the mountain calls him anything. In the book people say 「石匣中老猿」, 「神猴」, and he gives his name as 齐天大圣 first, then as 孙悟空 (ch. 14) | only his head and one hand are out of the stone (silent: the right). Bare head; nothing but fur (「赤條條」 when he is freed). Over the years moss, earth and creepers: 「頭上堆苔蘚，耳中生薜蘿。鬢邊少髮多青草，頷下無鬚有綠莎。眉間土，鼻凹泥」 | nothing; the needle is still in his ear, among the creepers (¶14) | move his eyes and his hand, and speak: 「口能言，身不能動」, 「手兒爬出，可以搖掙搖掙」. In the film he says nothing there |
+| I. Under the mountain | Part 7 from the feast on; the child comes some 380 to 400 years in (he is 130 when Wukong is freed after 「五百餘年」, ch. 14) | to the storyteller 大圣 until he gives the child his name (¶16), then 孙悟空. In the book people say 「石匣中老猿」, 「神猴」, and he gives his name as 齐天大圣 first, then as 孙悟空 (ch. 14) | only his head and one hand are out of the stone (silent: the right). Bare head; nothing but fur (「赤條條」 when he is freed). Over the years moss, earth and creepers: 「頭上堆苔蘚，耳中生薜蘿。鬢邊少髮多青草，頷下無鬚有綠莎。眉間土，鼻凹泥」 | nothing; the needle is still in his ear, among the creepers (¶14) | move his eyes and his hand, and speak: 「口能言，身不能動」, 「手兒爬出，可以搖掙搖掙」. In the film he speaks only to the child (¶16, ¶17) |
 
 **Never, in any part**: the tight golden headband (it comes only with the pilgrimage), the tiger-skin skirt (the same),
 long pheasant plumes on the crown, a yellow jacket with a neck scarf, opera face paint (a heart-shaped red mask), a cape.
@@ -138,7 +138,7 @@ it is too small to read.
 | 如来佛祖 | 7 (named in 5 and 6; in 6 only his voice, ¶17) | 「丈六金身」 (a verse at the feast): sixteen feet, about four times Wukong's height; 「伸開右手，卻似個荷葉大小」. He laughs, laughs coldly (「呵呵冷笑」) and scolds (「如來罵道」) | golden, plain ochre-red robe over one shoulder, half-closed eyes. He rebukes (¶3) and scolds (¶8), and is sorry for him (¶13): his voice sharpens, his face and body stay still. The laughing is left to the pictures | a Buddha as big as the sky; a palm like a landscape: Wukong stands on it at his own size |
 | 阿难, 迦叶 | 7 | 「阿儺、迦葉二尊者」; 阿儺 sticks up the slip | one young monk, one old, in plain robes. The text has only one 弟子, without a name | – |
 | The guards of the mountain | 7 (the text has only the earth god) | 「一尊土地神祗，會同五方揭諦」 (ch. 7); 「有土地、山神、監押大聖的天將」 (ch. 8) | a tiny old earth god in a straw hat; if the others are drawn, calm guardian figures far off, up on the rocks | the earth god of the peach garden; gaolers with chains |
-| The child on the mountain | 7 | an old man of 130 remembers (ch. 14): 「我那小時見你時，你頭上有草，臉上有泥，還不怕你」; he had gathered greens from Wukong's face, 「在我臉上挑菜」 | six or seven, hair in two tufts, patched blue tunic, bare feet, a small basket, a trowel. **Neither of them says a word** | a cowherd on an ox, a flute, a peach |
+| The child on the mountain | 7 | an old man of 130 remembers (ch. 14): 「我那小時見你時，你頭上有草，臉上有泥，還不怕你」; he had gathered greens from Wukong's face, 「在我臉上挑菜」 | six or seven, hair in two tufts, patched blue tunic, bare feet, a small basket, a trowel. The two talk, in words of ours (7 ¶15 to ¶17) | a cowherd on an ox, a flute, a peach |
 
 ## 5. Places and things
 
@@ -265,7 +265,7 @@ own list. The ones that matter across the series:
 - The Buddha's hand is the size of a lotus leaf, and the mountain comes down gently. In the book he is well guarded under it (the
   film keeps only the earth god), and fed.
 - The Buddha is not all gentleness: he asks how a monkey dares, and calls him 尿精猴子.
-- The child under the mountain brings him nothing and says nothing; he is only not afraid.
+- The child under the mountain brings him nothing. He is not afraid, has never heard of 齐天大圣, and asks whom he is waiting for (the words are ours).
 - After the capture 花果山 was burned and most of its monkeys died (ch. 28).
 
 ## 10. For the pictures
@@ -294,8 +294,8 @@ own list. The ones that matter across the series:
    text file be brought in line?
 2. **The lost crown** (6, 7) is ours, and only in the pictures: no text says it. The book is silent.
 3. **The last scene of Part 7** is part book, part ours. Chapters 8 and 14 give his looks, the hand, the guards, the loneliness and
-   a child who was not afraid. Ours are that we see the visit itself, the full basket and the going home, and that he already waits for a
-   rescuer. Nobody speaks. The Buddha rebukes and scolds him as in the book, in fewer words.
+   a child who was not afraid. Ours are that we see the visit itself, what the two say (put back at the owner's word, 2026-12-30), the full basket and the going home, and that
+   he already waits for a rescuer. The Buddha rebukes and scolds him as in the book, in fewer words.
 4. **哪吒** (4, 5, 6) differs from the boy in our own 哪吒 film (`docs/stories/nezha.md`), which follows 《封神演义》. The
    description may say that the two films follow two books; it must not say that 《西游记》 has no lotus body (ch. 83 has it).
 5. **Left out as too cruel or too crude**: the two messengers beaten to a pulp (4), that the hooks went through his collarbones (6: the film says only that hooks locked him).

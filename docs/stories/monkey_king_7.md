@@ -7,7 +7,7 @@ Part 7 of 7, and for now the last. What must stay the same across the parts is i
 - 《西游记》, by tradition 吴承恩's, first printed 1592: 第七回 八卦爐中逃大聖 五行山下定心猿 (from the Buddha's arrival to the end).
   Chinese Wikisource, 西遊記/第007回, read whole on 2026-12-29. Its text follows no single edition (its talk page says it was
   probably typed from modern collated ones) and was not compared with a facsimile of 1592.
-- **For ¶13 to ¶16**, the same novel's 第八回 and 第十四回 (西遊記/第008回, 西遊記/第014回), both read whole. Chapter 8
+- **For ¶13 to ¶18**, the same novel's 第八回 and 第十四回 (西遊記/第008回, 西遊記/第014回), both read whole. Chapter 8
   gives his loneliness and his guards, and that he can speak but not move; chapter 14 his looks, the hand, the staff
   in his ear, the years, and a child who dug greens from his face and was not afraid.
 - 第二十八回 (西遊記/第028回), read for one point: what became of 花果山 and its monkeys (¶14, and see Left out).
@@ -63,6 +63,8 @@ The numbers do not all run on; a missing one has no row.
 | F39 | Iron pellets and melted copper | 但他饑時，與他鐵丸子吃；渴時，與他溶化的銅汁飲 | 西遊記 第七回 |
 | F40 | The promise, among the orders for the guards; nobody is shown telling Wukong | 待他災愆滿日，自有人救他 | 西遊記 第七回 |
 | F71 | What the food is, in the poem that follows: suffering | 渴飲溶銅捱歲月，饑餐鐵彈度時光。天災苦困遭磨折 | 西遊記 第七回 |
+| F73 | To the old man who had been that child he shouts his great title first; the man does not know him by it | 我是齊天大聖！你們這裡人家，也有認得我的。我也曾見你來。」那老者道：「你在那裡見我？ | 西遊記 第十四回 |
+| F74 | Asked to take a new name under the mountain, he says that he has one | 我已有名了，叫做孫悟空 | 西遊記 第八回 |
 | F72 | The chapter's own close: nobody knows in what year his time will be full | 畢竟不知向後何年何月方滿災殃，且聽下回分解 | 西遊記 第七回 |
 | F41 | Over five hundred years, when he is freed | 只在這山腳下，已五百餘年了 | 西遊記 第十四回 |
 | F42 | Moss, creepers, mud | 頭上堆苔蘚，耳中生薜蘿 … 眉間土，鼻凹泥 | 西遊記 第十四回 |
@@ -93,7 +95,7 @@ The numbers do not all run on; a missing one has no row.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 孙悟空 | to ¶10 as in Part 6; at the child's visit some 380 to 400 years later (F59), and he looks no older | under four feet: 身不滿四尺 (ch. 2); golden fur, tail, eyes red-rimmed with golden pupils (Part 6). ¶12–¶16: his head out of the rock, and one hand: 露著頭，伸著手 (F49; silent: the right one). Moss on his head, creepers in his ears, 鬢邊少髮多青草，頷下無鬚有綠莎, mud on brow and nose (F42); 指頭粗，手掌厚 (ch. 14). The needle in his ear among the creepers | ¶1 the three-headed shape of Part 6, silent for the rest: ¶1–¶10 no crown, smoke-black mail over the scorched red robe, cloud shoes (Part 6). From ¶12 only fur, bare head; when he is freed he is unclothed (赤條條, ch. 14) | the waiting one |
+| 孙悟空 | to ¶10 as in Part 6; at the child's visit some 380 to 400 years later (F59), and he looks no older | under four feet: 身不滿四尺 (ch. 2); golden fur, tail, eyes red-rimmed with golden pupils (Part 6). ¶12–¶18: his head out of the rock, and one hand: 露著頭，伸著手 (F49; silent: the right one). Moss on his head, creepers in his ears, 鬢邊少髮多青草，頷下無鬚有綠莎, mud on brow and nose (F42); 指頭粗，手掌厚 (ch. 14). The needle in his ear among the creepers | ¶1 the three-headed shape of Part 6, silent for the rest: ¶1–¶10 no crown, smoke-black mail over the scorched red robe, cloud shoes (Part 6). From ¶12 only fur, bare head; when he is freed he is unclothed (赤條條, ch. 14) | the waiting one |
 | 如来 | silent: ageless; he calls himself 老僧, an old monk (ch. 7) | 丈六金身 (ch. 7, the Star of Longevity's verse): a golden body sixteen feet tall, four times Wukong's height, and no taller. A palm like a lotus leaf (F15). He laughs as he asks (the first line of ¶3), laughs coldly at the claim to the throne (¶3), scolds in ¶8 (F8, F66, F68), and in ¶13 is sorry for him (F38). silent: half-closed eyes; his voice sharpens, his face and body stay still | silent: a plain ochre-red robe over one shoulder | the one he cannot leave |
 | 阿难 (the book's 阿儺) | silent: a young monk | silent: shaved head | silent: a plain brown robe | the disciple who sticks up the slip (F56). 迦葉 came too (F4): if he is drawn, silent: an old monk in grey |
 | The thirty-six thunder generals | as in Part 6 | – | – | they draw back in ¶2 |
@@ -101,11 +103,11 @@ The numbers do not all run on; a missing one has no row.
 | The messenger, 巡視靈官 (F35) | silent: a young officer; **not** 王灵官 (Part 6 ¶14) | – | silent: light armour | – |
 | 土地公公 | silent: very old, tiny; **not** the one of the peach garden | silent: round face, white beard, a knobbed stick | silent: grey-green robe, straw hat | the guard the film gives him (¶13) |
 | The other guards (in the book, not in the text) | silent: grown men | 五方揭諦, five of them (F38); later also 山神 and 天將 (F57). silent: calm guardian figures, each different | silent: temple armour, long scarves | his guards. The text speaks only of the earth god; if a picture shows them, far off, up on the rocks |
-| The child | a small child: 你小時, 我那小時 (F44, F45); silent: six or seven. In the book a boy, 老者 when he is old | silent: hair in two tufts, a gap in the teeth. He and the Great Sage say nothing to each other | silent: patched blue tunic, bare feet, a small basket and a little trowel | not afraid of him (F45) |
+| The child | a small child: 你小時, 我那小時 (F44, F45); silent: six or seven. In the book a boy, 老者 when he is old | silent: hair in two tufts, a gap in the teeth. The child and 悟空 talk (¶15 to ¶17) | silent: patched blue tunic, bare feet, a small basket and a little trowel | not afraid of him (F45) |
 
 **Never**: a Buddha as big as the sky (sixteen feet, F15's palm); chains; a headband; a monk in white (唐僧 does not appear,
 and nothing in the film names him); 花果山 green and full, or the split stone, in ¶14 (see Left out: a bare hillside over the
-sea, a few small monkeys seen from behind, looking out). In ¶15 and ¶16 no ox, no flute, no fruit handed to
+sea, a few small monkeys seen from behind, looking out). In ¶15 to ¶18 no ox, no flute, no fruit handed to
 him, no sunset: see Not what people remember.
 
 ## Places and things
@@ -134,7 +136,8 @@ him, no sunset: see Not what people remember.
 | 2 | 雷将们退开了。 | F6 |
 | 2 | 大圣收了法术，又是那个小小的猴子，气呼呼地问："你是谁？ | F6, F7 |
 | 2 | 敢来管我！" | F7 |
-| 3 | "你为什么这样闹？" | F50 |
+| 3 | "我是如来。 | F8 |
+| 3 | 你为什么这样闹？" | F50 |
 | 3 | "谁的本事大，天宫就该归谁！ | F65 |
 | 3 | 叫玉帝搬出去，让给我！" | F9; ours: that he says it now (in the book, just after the Buddha has rebuked him) |
 | 3 | "你一个猴子，也敢抢玉帝的位子？ | F66 |
@@ -189,14 +192,22 @@ him, no sunset: see Not what people remember.
 | 14 | 石头不会老，他也不会老。 | F13; ours: the answer to Part 1's 石头不会老，可是我们会老 |
 | 15 | 五行山下，来了个挖野菜的小孩。 | F44 |
 | 15 | 挖着挖着，挖到了大圣的脸上。 | F44 |
-| 15 | 他头上有草，脸上有泥，小孩一点儿也不怕。 | F45 |
-| 16 | 篮子装满了，小孩回家了。 | F44; ours: the full basket, and the going home |
-| 16 | 大圣认识的人，一个也没有来看过他。 | F47 |
-| 16 | 山脚下，他的手还伸在石头外面，等那个来救他的人。 | F49, F60, F40, F69; ours: that he already waits for a rescuer (in the book, only after 观音 has told him of one) |
+| 15 | 他头上有草，脸上有泥，小孩一点儿也不怕，蹲下来问："你是谁呀？" | F45; ours: that the child speaks to him |
+| 16 | "我是齐天大圣！" | F73; ours: that he says it to the child, on that day |
+| 16 | 小孩摇摇头："没听说过。" | F73; ours: the child's words (in the book the man he became does not know him by that name) |
+| 16 | 大圣的眼睛不转了。 | ours: the answer to ¶14's 两只眼睛，还是骨碌碌地转 |
+| 16 | 过了好一会儿，他说："我叫孙悟空。" | F74; ours: that he says it to the child, after a while |
+| 17 | "孙悟空，"小孩说。 | ours: the child says his name back |
+| 17 | 好久好久，没有人喊过这个名字了。 | F47; ours: said of the name |
+| 17 | "你把手伸得这么长，在等谁呀？" | F49; ours: the question |
+| 17 | 孙悟空想了想："不知道。" | F69; ours: his answer (in the book he learns who will come only from 观音, later) |
+| 18 | 篮子装满了，小孩回家了。 | F44; ours: the full basket, and the going home |
+| 18 | 这么多年，孙悟空认识的人，一个也没有来看过他。 | F47 |
+| 18 | 山脚下，他的手还伸在石头外面，等那个来救他的人。 | F49, F60, F40, F69; ours: that he already waits for a rescuer (in the book, only after 观音 has told him of one) |
 
 ## Ours
 
-Of the 65 sentences, 52 are wholly from the book and 13 have something of ours in them.
+Of the 74 sentences, 52 are wholly from the book and 22 have something of ours in them.
 
 **How it ends.** The child goes home, nobody he knows ever comes, and his hand reaches out of the stone, waiting for the one who will
 free him. The hand, the loneliness and the promise of a rescuer are the book's (F49, F47, F40); the last sentence is ours, made of them.
@@ -204,10 +215,14 @@ The book's own chapter ends on the same question, in what year his time will be 
 
 The ones that matter most:
 
-- **The child's visit is shown as it happens** (¶15, ¶16). In the book it is only remembered: Wukong reminds a man of a hundred and
+- **The child's visit is shown as it happens** (¶15 to ¶18). In the book it is only remembered: Wukong reminds a man of a hundred and
   thirty that he picked greens from his face, and the old man remembers grass on his head, mud on his face, and that he was not afraid (F44,
-  F45). Neither says that they spoke, and in the film they don't. Ours are the full basket and the going home.
-- **That he waits for his rescuer already** (¶16). In the book the promise is made to his guards (F40), nobody is shown telling him, and he
+  F45). Neither says whether they spoke.
+- **What the two say to each other** (¶15 to ¶17) is ours, put back and filled out at the owner's word (2026-12-30: 这个加上我们编的吧 … 在原文基础上做一些适当发挥). It grows from two
+  places in the book: to the old man who had been that child he shouts 我是齊天大聖！ and is not known by it (F73), and to 观音, under the mountain, he says 我已有名了，叫做孫悟空 (F74).
+  So the largest name in Heaven means nothing to a child, and the one his teacher gave him is still his. A fresh reader (one, 2026-12-30) found nothing in it against
+  chapters 8 and 14. The full basket and the going home are ours too.
+- **That he waits for his rescuer already** (¶18). In the book the promise is made to his guards (F40), nobody is shown telling him, and he
   waits for a rescuer only once 观音 has spoken to him, near the end of the five hundred years (F69). The film does not say that he knows.
 - **海那边的花果山上，还有猴子在等大圣回家** (¶14). That they live on, and ask whether the Great Sage is home today, is the book's, five hundred
   years later (F64); that they wait all that time is ours.
@@ -226,7 +241,7 @@ In the pictures only: the hand open and still; every look marked `silent:` above
   after his capture 二郎神 and his brothers burned the mountain (此山被顯聖二郎神率領那梅山七弟兄，放火燒壞了), more than half of the
   monkeys died (燒殺了大半), and about a thousand of 47,000 are left, hiding (只有千把; 不敢出頭頑耍，只是深潛洞府). If the
   series goes on, this is what he will find.
-- The Buddha naming himself, and the harder half of his anger: 初世為人的畜生, and the warning that he may lose his life
+- The Buddha's full name for himself (西方極樂世界釋迦牟尼尊者; ¶3 has 我是如来), and the harder half of his anger: 初世為人的畜生, and the warning that he may lose his life
   (性命頃刻而休). The film has the rebuke (¶3) and the scolding (¶8); the poems are left out.
 - **All his guards but one.** In the book an earth god and five guardians (五方揭諦, F38) watch him, later also a mountain god and
   generals of Heaven (F57). The film speaks only of the old earth god, so he looks less feared, and more alone, than in the book.
@@ -260,16 +275,16 @@ words; that he laughs, and laughs coldly (F8), is left to the pictures.
 
 ## For the owner
 
-- **The child** (¶15, ¶16) comes from chapter 14, where it is an old man's memory; the film shows the day itself, without a word spoken.
+- **The child** (¶15 to ¶18) comes from chapter 14, where it is an old man's memory; the film shows the day itself, and lets them talk (the owner's decision, 2026-12-30).
 - **The troop** gets one line (¶14: there were still monkeys waiting). The novel has 花果山 burned by then and about a thousand
   monkeys left (ch. 28); the film does not say so.
 - The monkey pee and 尿精猴子 are the book's best joke. The first is told, and drawn from behind.
 - If the series goes on, the next film can open on this hand.
-- **Length**: 1,123 characters, about 363 s by `storylen.py`.
+- **Length**: 1,250 characters, about 404 s by `storylen.py`.
 
 ## Working notes
 
-- **Before the pictures of ¶15 and ¶16**: one web essay says that the 1986 television series has a child bring him a peach under
+- **Before the pictures of ¶15 to ¶18**: one web essay says that the 1986 television series has a child bring him a peach under
   the mountain. Ours grows from the greens-picker of chapter 14. Nobody here has seen those scenes: look before designing ours,
   so that nothing resembles them.
 
@@ -289,16 +304,18 @@ someone will come.
 | ¶6, ¶7 five pillars | ¶9 |
 | ¶6 灵霄宝殿就归我坐了 | ¶9, ¶10; Part 5's 头一把椅子 before it |
 | ¶7 一泡猴尿 | ¶8 尿精猴子; ¶9 |
-| ¶13 自然有人来救他 | ¶16 等那个来救他的人 |
-| ¶14 只有头和一只手 | ¶16 |
-| ¶4 the Buddha's open right hand | ¶16 his own |
+| ¶13 自然有人来救他 | ¶18 等那个来救他的人 |
+| ¶14 只有头和一只手 | ¶18 |
+| ¶4 the Buddha's open right hand | ¶18 his own |
 | Part 1: 石头不会老，可是我们会老; Part 2: 从此跟那块仙石一样，不会老了 | ¶14 |
 | Part 2: 你这一去，准会闯祸 | ¶13 他闯了大祸 |
-| Part 4: 只许叫我齐天大圣 | ¶14 等大圣回家 |
-| Part 6: six arms, three staffs | ¶16 one empty hand |
+| Part 4: 只许叫我齐天大圣 | ¶14 等大圣回家; ¶16 没听说过 |
+| Part 2: the name his teacher gave him | ¶16 我叫孙悟空 |
+| ¶14 眼睛还是骨碌碌地转 | ¶16 眼睛不转了 |
+| Part 6: six arms, three staffs | ¶18 one empty hand |
 
 **Hinge test**: 话说 · 如来佛祖，到了 · 你为什么这样闹 · 如来又问 · 变小，藏进耳朵 · 像风车 · 怕如来不信 · 翻回来 · 火眼金睛 · 有这样的事 · 玉帝又 · 有人来报信 ·
-如来临走 · 一年又一年 · 五行山下 · 篮子装满了.
+如来临走 · 一年又一年 · 五行山下 · 我是齐天大圣 · 孙悟空，小孩说 · 篮子装满了.
 
 **By ear**: 五行山 wǔxíng; 劫 jié; 一泡 yì pāo; 撒 sā; 尿精 niàojīng; 中指 zhōngzhǐ; 指缝 zhǐfèng; 铜汁 tóngzhī; 长了青苔, 长了藤 zhǎng;
 挖 wā; 还 hái throughout.
