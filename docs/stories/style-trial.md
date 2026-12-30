@@ -14,7 +14,7 @@ trailer or upload that YouTube shows. Nothing was kept, and no frame is ever sen
 | `storybook` | 手绘绘本，带纹理 | the 26 video covers of the earlier look at what others post | gouache and crayon grain, shapes from paint, one colour mood |
 | `ink-light` | 水墨淡彩, Chinese stories only | old originals (below) | wash, bleeding edges, light colour |
 | `gongbi` | 工笔重彩, Chinese stories only | old originals (below) | even fine outline, mineral colour, silk |
-| `ink` | 水墨, 《小蝌蚪找妈妈》 | 12 frames of the film | no outline, solid soft ink shapes, two thirds empty, one small colour accent |
+| `ink` | 水墨, 《小蝌蚪找妈妈》 | 12 frames of the film; old originals (below) | no outline, solid soft ink shapes, two thirds empty, one small colour accent |
 | `puppet` | 木偶, 《神笔》 | 9 stills | carved painted heads, sewn clothes, a small real set, painted sky |
 | `paper-cut` | 剪纸, 《金色的海螺》 | 6 stills; 12 frames of 《猴子捞月》 | openwork patterns, flat ground, long-eyed oval faces, a few bold cut shapes |
 | `temple` | 年画、庙宇建筑、佛像雕塑, 《大闹天宫》 | 12 frames of the film | flat pure colour in thin outline, misty green and blue skies, scroll clouds, dance-like poses |
@@ -32,8 +32,8 @@ artist, and none of those films' own character designs. Our characters keep the 
 
 ## The old originals
 
-Seventeen Chinese prints and paintings were looked at in the Cleveland Museum of Art's open collection (all CC0, public
-domain). Four go to the picture model as models of manner (`paperwing/style_refs/`), cropped to leave out most of the
+Twenty Chinese prints and paintings were looked at in the Cleveland Museum of Art's open collection (all CC0, public
+domain). Six go to the picture model as models of manner (`paperwing/style_refs/`), cropped to leave out most of the
 writing and the mounts:
 
 | file | the work | sent for |
@@ -42,6 +42,8 @@ writing and the mounts:
 | `suzhou-print-children.jpg` | *Mother and Sons*, colour woodblock print, 1736–95, 2025.23 | `suzhou-print` |
 | `silk-children-at-play.jpg` | *Children at Play*, ink and colour on silk, dated 1508, 1915.110 | `gongbi` |
 | `song-ink-pine.jpg` | *Watching the Deer by a Pine Shaded Stream*, ink and light colour on silk, 1127–1279, 1997.88 | `ink-light` |
+| `ink-lotus-fish-rock.jpg` | Bada Shanren (八大山人), *Fish and Rocks*, ink on paper, mid- to late 1600s, 1953.247 | `ink` (from round 3) |
+| `ink-magpie.jpg` | Muqi (牧溪), *Willow and Magpie*, ink on paper, mid-1200s, 1982.53 | `ink` (from round 3) |
 
 No open copy of an old mural, shadow puppet or paper-cut was found that could be fetched, so those three are asked for in
 words alone.

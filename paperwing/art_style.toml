@@ -78,6 +78,7 @@ frame = "freehand boneless Chinese ink painting, almost all of it empty"
 film = "hand-painted 2D ink animation, soft-edged ink figures moving through empty wash"
 limbs = "the soft ink body, posture"
 layers = "faint washes of water and mist"
+refs = ["ink-lotus-fish-rock.jpg", "ink-magpie.jpg"]
 
 [gongbi]
 name = "工笔重彩"
