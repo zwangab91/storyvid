@@ -48,7 +48,7 @@ Where they differ:
 - *The girl's name.* 女娃 in every edition of 山海经 we read. 《太平御览》卷925 quotes it as 名媱, and 《博物志》 as 女媱, "the Red
   Emperor's daughter". The film follows 山海经.
 - *Her day.* 王建 has her in the trees in the morning and over the sea at dusk (朝在樹頭暮海裏). The film sends her east to the
-  sea in the morning and home to the west at dusk (¶16, ¶22): ours.
+  sea in the morning and home to the west at dusk (¶16, ¶17, ¶23): ours.
 - *The sea.* 庄子's sea never changes; 神仙传's has been mulberry fields three times. The two cannot both be told in her
   story, which needs a sea that only she is trying to change. The film keeps 庄子's sea, and of 麻姑's words only the last:
   the water is about half as deep, will it be land again?
@@ -57,7 +57,7 @@ Where they differ:
 
 F1–F17 and F47–F49 are her story. The others come from books that only lend detail. Not told, only for the pictures or for
 the record: F12 (her name 誓鸟), F30, F31, F52 (庄子's turtle and frog), F33, F34, F36 (the western mountains), F39 (the mulberry
-fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F46, F51, F54.
+fields), F41 (the crows behind her day in ¶16 and ¶17), F42 (the tide of ¶9), F43–F46, F51, F54.
 
 | id | fact | the book's words | where |
 |---|---|---|---|
@@ -130,7 +130,7 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 
 | what | the book | how to draw it |
 |---|---|---|
-| 东海, the East Sea | F20 (nobody can measure it), F21 (sun and stars rise from it), F27, F28 (it never rises or falls) | flat bands of deep blue and grey-green paper to the horizon, no far shore. The shoreline and the rock stand at the same height in ¶11, ¶17 and ¶18: flood and drought do not change it. In ¶20, seen from above, it is half as deep, and still a sea |
+| 东海, the East Sea | F20 (nobody can measure it), F21 (sun and stars rise from it), F27, F28 (it never rises or falls) | flat bands of deep blue and grey-green paper to the horizon, no far shore. The shoreline and the rock stand at the same height in ¶11, ¶18 and ¶19: flood and drought do not change it. In ¶21, seen from above, it is half as deep, and still a sea |
 | the beach | F11 (東海畔) | wide pale sand; the tide line |
 | 炎帝's fields | F23, F25, F26 | small plots of millet by a river plain; a wooden digging fork stuck in the earth |
 | the nine-eared grain | F25 (九穗禾) | one stalk of millet with nine small golden ears, held crosswise in the red bird's beak |
@@ -144,7 +144,7 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 | the rock of the oath (¶11, ¶16) | F11 says only "the place" | one flat-topped dark boulder at the edge of the sand; the same shape in every scene; low enough for a wet bird to hop onto |
 | the flood of 禹's time | F27 | brown water over the fields and treetops, slanting rain; the sea beside it at its usual level |
 | the drought of 汤's time | F28, F32 | a cracked empty river bed, white-hot stones, no cloud; the sea beside it blue and full |
-| 蓬莱 (not named in the text; behind 麻姑 in ¶20, if wanted) | F40, F46 | one steep green island in the sea, a few pines, low mist; a pale band on the cliff shows where the water used to stand |
+| 蓬莱 (not named in the text; behind 麻姑 in ¶21, if wanted) | F40, F46 | one steep green island in the sea, a few pines, low mist; a pale band on the cliff shows where the water used to stand |
 | the footprints | silent (ours) | small bare feet, one line, toes toward the sea |
 
 ## Lines
@@ -153,7 +153,7 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 |---|---|---|
 | 1 | 东方有一片大海，叫东海。 | F2 |
 | 1 | 太阳和星星，都从海里升起来。 | F21 F22 |
-| 1 | 走一千里，走不到它的边；放一千丈长的绳子，够不着它的底。 | F20 (丈, a familiar measure, for the old 仞); ours: the walk and the rope |
+| 1 | 船走一千里，走不到它的边；放一千丈长的绳子，够不着它的底。 | F20 (丈, a familiar measure, for the old 仞); ours: the boat and the rope |
 | 2 | 很久很久以前，炎帝教人们种庄稼。 | F17 F23 |
 | 3 | 他最小的女儿名叫女娃，小娃娃的娃。 | F1; ours: the character told aloud, so that no one hears 女娲 |
 | 3 | 她头发乌黑，额头上绑着一条花带子。 | ours: her hair and band, chosen to match the bird (F6) |
@@ -201,38 +201,40 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 | 15 | 扑通！ | ours: the sound of ¶6 again |
 | 15 | 石子沉下去，沉到了海底。 | F9; ours: the stone seen sinking |
 | 15 | 水面上一个小小的圆圈，慢慢散开了。 | ours: how little the sea shows |
-| 16 | 早上，她向东飞，衔着树枝，衔着石子，一声不响；傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9; ours: out in the morning and home at dusk (as crows do; 王建 has her over the sea at dusk), and that she calls only when her beak is free |
-| 16 | 田边，炎帝抬起头，听了很久。 | ours: her father hears the bird, the last we see of him |
+| 16 | 早上，她向东飞，衔着树枝，衔着石子，一声不响。 | F7 F9; ours: out in the morning and home at dusk (as crows do; 王建 has her over the sea at dusk), and that she calls only when her beak is free |
 | 16 | 石子磨破了她的嘴，海风吹断了她的羽毛。 | F47 F48; ours: that the wind breaks them |
 | 16 | 飞不动了，她就掉进浪里，再湿淋淋地爬上石头。 | F48; ours: that she climbs out on the rock of her vow |
-| 16 | 第二天早上，她又来了。 | F9; ours: the next morning |
-| 17 | 大禹治水的时候，十年里有九年发大水，东海却一点儿也没有涨。 | F27 F53 |
-| 17 | 暴雨把精卫打下来，她又飞上去，嘴里还紧紧衔着那颗石子。 | F9; ours: the bird in the rain, holding on |
-| 18 | 到了商汤做王的时候，八年里有七年大旱，江河都干了，东海却一点儿也没有浅。 | F28 F32 |
-| 18 | 石头晒得滚烫，精卫衔起一颗，还是向东飞。 | F9 F32; ours: the hot stone in her beak |
-| 19 | 一年又一年，东海还是那片东海。 | F29 |
-| 19 | 西山上，喜鹊衔着树枝，飞回去给自己搭窝。 | F56 |
-| 19 | 精卫衔起一颗石子，又飞向东海。 | F9 F16 |
-| 20 | 不知又过了多少年，仙女麻姑从海上飞过，低头一看。 | F38 F40; ours: that she flies over the sea and looks down |
-| 20 | 她说："海水比我上次来的时候，浅了差不多一半。 | F40 |
-| 20 | 难道，它要变成陆地了吗？" | F50 |
-| 21 | 扑通！ | ours: the sound, the third time |
-| 21 | 海面上，一个小小的圆圈，慢慢散开了。 | ours: the ring of ¶15 again |
-| 22 | 直到今天，海边的孩子还会问老人："东海那么大，女娃填得平吗？" | F16 F49; ours: the children ask; 直到今天 is the old book's 今猶, which it says of her stones |
-| 22 | 老人望着海面说："填得平，填不平，她都会来。" | F9 F49 F55; ours: his words, 王建's and 韩愈's lines said for a child |
-| 23 | 太阳落山了，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house |
-| 23 | "来啦——"孩子们光着脚，跑过沙滩。 | ours: 女娃's own answer and bare feet (¶5, ¶6), in today's children |
-| 23 | 沙滩上的小脚印，有去的，也有回来的。 | ours: the answer to ¶8 (只有去的，没有回来的) |
-| 23 | 海面上，精卫叫着自己的名字，向西飞去。 | F7 F9 F16; ours: at dusk (F41) |
-| 24 | 潮水涨了，又落了。 | ours: a night goes by |
-| 24 | 太阳从海里升起来。 | ours: the sunrise of ¶1 again |
-| 24 | 扑通！ | ours: the sound, the last time |
-| 24 | 小小的一声。 | ours: how small it is |
-| 24 | 她又来了。 | F9 F16; ours: this morning too, as in ¶16 |
+| 17 | 傍晚，她向西飞，一路叫着自己的名字："精卫！精卫！" | F7 F9; ours: home at dusk |
+| 17 | 田边，炎帝还站在喊女儿的地方。 | ours: her father, where he called her home in ¶5; the last we see of him |
+| 17 | 他抬起头听着，一直到听不见。 | ours: her father hears the bird |
+| 17 | 第二天早上，她又来了。 | F9; ours: the next morning |
+| 18 | 大禹治水的时候，十年里有九年发大水，东海却一点儿也没有涨。 | F27 F53 |
+| 18 | 暴雨把精卫打下来，她又飞上去，嘴里还紧紧衔着那颗石子。 | F9; ours: the bird in the rain, holding on |
+| 19 | 到了商汤做王的时候，八年里有七年大旱，江河都干了，东海却一点儿也没有浅。 | F28 F32 |
+| 19 | 石头晒得滚烫，精卫衔起一颗，还是向东飞。 | F9 F32; ours: the hot stone in her beak |
+| 20 | 一年又一年，东海还是那片东海。 | F29 |
+| 20 | 西山上，喜鹊衔着树枝，飞回去给自己搭窝。 | F56 |
+| 20 | 精卫衔着小树枝，从喜鹊窝旁边飞过，飞向东海。 | F9 F16 F56; ours: that she passes their nests |
+| 21 | 不知又过了多少年，仙女麻姑从海上飞过，低头一看。 | F38 F40; ours: that she flies over the sea and looks down |
+| 21 | 她说："海水比我上次来的时候，浅了差不多一半。 | F40 |
+| 21 | 难道，它要变成陆地了吗？" | F50 |
+| 22 | 扑通！ | ours: the sound, the third time |
+| 22 | 海面上，一个小小的圆圈，慢慢散开了。 | ours: the ring of ¶15 again |
+| 23 | 直到今天，海边的孩子还会问老人："东海那么大，女娃填得平吗？" | F16 F49; ours: the children ask; 直到今天 is the old book's 今猶, which it says of her stones |
+| 23 | 老人望着海面说："填得平，填不平，她都会来。" | F9 F49 F55; ours: his words, 王建's and 韩愈's lines said for a child |
+| 24 | 太阳落山了，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house |
+| 24 | "来啦——"孩子们光着脚，跑过沙滩。 | ours: 女娃's own answer and bare feet (¶5, ¶6), in today's children |
+| 24 | 沙滩上的小脚印，有去的，也有回来的。 | ours: the answer to ¶8 (只有去的，没有回来的) |
+| 24 | 海面上，精卫叫着自己的名字，向西飞去。 | F7 F9 F16; ours: at dusk (F41) |
+| 25 | 潮水涨了，又落了。 | ours: a night goes by |
+| 25 | 太阳从海里升起来。 | ours: the sunrise of ¶1 again |
+| 25 | 扑通！ | ours: the sound, the last time |
+| 25 | 小小的一声。 | ours: how small it is |
+| 25 | 她又来了。 | F9 F16; ours: this morning too, as in ¶17 |
 
 ## Ours
 
-Of the 78 sentences, 29 are wholly ours, 29 are partly ours and 20 rest wholly on a book. Her own story is about eighty characters.
+Of the 80 sentences, 30 are wholly ours, 31 are partly ours and 19 rest wholly on a book. Her own story is about eighty characters.
 
 **The owner's test (2026-12-29):** an addition must be a natural extension of the old text, and must not feel artificial,
 rigid or invented for its own sake. Every sentence of ours was held to it, by us and by a fresh reader who was not told
@@ -240,22 +242,22 @@ our verdicts. What failed is gone (see "Gone since version 4"). What stays, the 
 
 1. **Her father looks for her** (¶5, ¶8, ¶9), from 溺而不返 (F3), seen from the shore. The evening call and 来啦; his torch, the
    footprints that only go in, his call to the sea that nobody answers. The books are silent on 炎帝 after her death. He is
-   seen once more, in ¶16: at the edge of his field he looks up at her call and listens for a long time. The book's bird
+   seen once more, in ¶17: at the edge of his field he looks up at her call and listens for a long time. The book's bird
    calls its own name; that he hears it is ours, and nothing says that he knows her.
 2. **How it happened** (¶6, ¶7), from 游于東海. She plays with a stone and the waves, and a big wave rises behind her. The book
    says only 溺. Nobody is shown in the water.
-3. **She is at work in the flood and in the drought** (¶17, ¶18). 庄子's two trials are about this very sea (F27, F28), and the
+3. **She is at work in the flood and in the drought** (¶18, ¶19). 庄子's two trials are about this very sea (F27, F28), and the
    book says 常, always. That she held on to her stone in the rain and picked up a hot one in the drought is ours. No old
    book puts 禹 or 汤 in her story.
 4. **Father and daughter over the grain** (¶4). The bird, the grain and the planting are 拾遗记's (F25). That 女娃 was there, her
    question and his answer 一粒一粒种，就会有一大片 are ours. The bird's work repeats it, one stone at a time.
 5. **A twig floats and a stone sinks** (¶14, ¶15), from 木石 (F9). In ¶16 she still carries both, because the book says that she
    always does (常銜西山之木石).
-6. **麻姑 flies over the sea** (¶20). Her words are 神仙传's (F40, F50); in the book she says them at a feast, and not about 精卫.
-   The stone and the ring after her question (¶21) let the child wonder. Nothing says that 精卫 made the sea shallower.
-7. **Her day** (¶16, ¶23, ¶24): out with a stone in the morning, home at dusk, calling. The call and the stones are the book's;
+6. **麻姑 flies over the sea** (¶21). Her words are 神仙传's (F40, F50); in the book she says them at a feast, and not about 精卫.
+   The stone and the ring after her question (¶22) let the child wonder. Nothing says that 精卫 made the sea shallower.
+7. **Her day** (¶16, ¶17, ¶24, ¶25): out with a stone in the morning, home at dusk, calling. The call and the stones are the book's;
    the hours are ours. She falls into the water in 王建's poem; that she climbs out, dripping, onto the rock is ours.
-8. **The ending** (¶22 to ¶24, rewritten 2026-12-30: the owner found the old one 有点平淡, almost not complete). To this day the
+8. **The ending** (¶23 to ¶25, rewritten 2026-12-30: the owner found the old one 有点平淡, almost not complete). To this day the
    children by the sea ask the old people whether she can ever fill it; 填得平，填不平，她都会来. Then the
    father's call in every house, today's children answering 来啦 with her bare feet, their footprints 有去的，也有回来的, and at
    sunrise one small 扑通: 她又来了. What it rests on: 今猶, she
@@ -301,7 +303,7 @@ The first three make someone gentler, or a scene lighter, than the old text does
   market at noon.
 - **庄子's turtle and frog** (F30, F31, F52): the turtle of the East Sea tells the frog in the well that neither the flood nor
   the drought changed the sea. The film shows the flood and the drought and leaves the two talkers out.
-- **The East Sea that became mulberry fields three times** (F39), which 麻姑 says just before her words in ¶20. A sea that
+- **The East Sea that became mulberry fields three times** (F39), which 麻姑 says just before her words in ¶21. A sea that
   turns to land by itself would make 精卫's work pointless.
 - **The western mountains of 西山经**: 77 of them over 17,517 li, one cut foursquare, one with snow all year (F33, F34, F36).
   Only for the pictures.
@@ -329,14 +331,14 @@ The first three make someone gentler, or a scene lighter, than the old text does
 
 1. **Her father's search** (Ours 1), with the torch that burns all night, is a new event for a person of the myth. It is
    what the drowning is told by. Without it, ¶8 and ¶9 would be two sentences.
-2. **The ring on the water after 麻姑's question** (¶21). If it says too much, strike it; the rest stands.
+2. **The ring on the water after 麻姑's question** (¶22). If it says too much, strike it; the rest stands.
 3. **The poem's darker end** (Left out 2): 王建's bird wishes to die and leave the work to her children. We end on 她又来了.
 4. **西山.** 山海经 says only 西山 in her story. We take it as the mountains of its own 西山经, now only for the pine wood (¶14)
    and the pictures.
 5. **女娃 and 女娲.** The girl's name (nǚ wá) is one tone away from the goddess of our 女娲补天 (nǚ wā). The text says 小娃娃的娃,
    which tells the character, not the old meaning of the name (说文: 圜深目皃，或曰吳楚之閒謂好曰娃, deep round eyes, or a
    beautiful girl). The video description should say she is the Flame Emperor's daughter, not the goddess.
-6. **Length.** storylen gives about 399 s, a film of about 5.8 minutes; the ending of 2026-12-30 added about 31 s.
+6. **Length.** storylen gives about 411 s, a film of about 6.0 minutes; the ending of 2026-12-30 added about 31 s.
 7. **Her reason.** The book gives none: she carries wood and stones to fill the sea. The film says that she resents the sea, which
    did not let her go home (¶11, from 述异记 and 王建).
 
@@ -362,17 +364,17 @@ by a fresh reader over the old ending (which it called cut off) and over a first
 
 | planted | paid off |
 |---|---|
-| ¶1 a thousand li cannot measure it | ¶19 东海还是那片东海; ¶20 half as deep |
-| ¶4 a small bird, something small in its beak, 一粒一粒, a field of gold, 一年，两年 | ¶14, ¶15 the twig, the stone; ¶19 一年又一年 |
+| ¶1 a thousand li cannot measure it | ¶20 东海还是那片东海; ¶21 half as deep |
+| ¶4 a small bird, something small in its beak, 一粒一粒, a field of gold, 一年，两年 | ¶14, ¶15 the twig, the stone; ¶20 一年又一年 |
 | ¶3 black hair, patterned band; ¶6 red feet | ¶10 the bird |
-| ¶5 every evening his call, and 来啦; bare feet | ¶9 no answer; ¶16 in the evening she calls her own name; ¶23 every house calls, and children answer 来啦 |
-| ¶6 扑通 | ¶15 扑通 and the ring; ¶21 扑通 and the ring; ¶24 扑通 |
-| ¶8 只有去的，没有回来的 | ¶23 有去的，也有回来的 |
-| ¶1 the sun and the stars rise from the sea | ¶24 太阳从海里升起来 |
-| ¶16 第二天早上，她又来了 | ¶22 她都会来; ¶24 她又来了 |
-| ¶9 抹平 | ¶12, ¶23 填平 |
+| ¶5 every evening his call, and 来啦; bare feet | ¶9 no answer; ¶17 in the evening she calls her own name; ¶24 every house calls, and children answer 来啦 |
+| ¶6 扑通 | ¶15 扑通 and the ring; ¶22 扑通 and the ring; ¶25 扑通 |
+| ¶8 只有去的，没有回来的 | ¶24 有去的，也有回来的 |
+| ¶1 the sun and the stars rise from the sea | ¶25 太阳从海里升起来 |
+| ¶17 第二天早上，她又来了 | ¶23 她都会来; ¶25 她又来了 |
+| ¶9 抹平 | ¶12, ¶24 填平 |
 | ¶11 the rock of her oath | ¶16 she climbs out onto it |
-| ¶13 trees and stones past counting | ¶23 not all carried yet |
+| ¶13 trees and stones past counting | ¶24 not all carried yet |
 
 **For the pictures**
 
@@ -380,17 +382,17 @@ by a fresh reader over the old ending (which it called cut off) and over a first
   the red bird is in ¶4 alone.
 - *Flights*: (a) taking off from the rock, the twig or the stone already in her beak, wings half open; (b) over land: seen
   from the side and a little above, wings beating, the camera travelling with her while mountains slide past below; (c)
-  leaving (¶13, ¶22): seen from behind, growing smaller toward the western mountains. She never hangs in one place in the
+  leaving (¶13, ¶23): seen from behind, growing smaller toward the western mountains. She never hangs in one place in the
   air and never turns round in the shot.
 - *Twig and stone*: the twig is in ¶14 and among her loads in ¶16, the stone from ¶15 on. In her beak from the first frame to the last, except
-  where they fall (¶14, ¶15). There, start with it in the beak low over the water. ¶17 and ¶19: it never falls. ¶21: the
+  where they fall (¶14, ¶15). There, start with it in the beak low over the water. ¶18 and ¶20: it never falls. ¶22: the
   ring on the water alone, no bird.
 - *The torch* (¶9): one small light at the edge of the dark sea, 炎帝 beside it, seen from far off.
 - *Worn* (¶16): a chipped white beak and a few ragged feathers, no blood. She falls into the water once, far off and small;
   then, in another picture, she is a wet bird on the rock.
-- *Calling*: only with an empty beak (¶10, ¶16 evening, ¶22).
-- *Witness*: 麻姑 (¶20) is never in one picture with 精卫. Her words are heard, not written.
-- *Flood* (¶17): slanting rain and tilted wings, no tall curling waves.
+- *Calling*: only with an empty beak (¶10, ¶17, ¶23).
+- *Witness*: 麻姑 (¶21) is never in one picture with 精卫. Her words are heard, not written.
+- *Flood* (¶18): slanting rain and tilted wings, no tall curling waves.
 - *¶7–9*: the girl is last seen running, laughing, small on the wide wet sand, the wave still behind her. She is not in ¶8
   or ¶9. The footprints' toes point to the water.
 
@@ -408,3 +410,5 @@ it stood). All of its findings are in except one: ¶16 keeps the twigs beside th
 Not followed: the reader's meeting of father and bird (in no book), its shorter length (the owner wants the full one)
 and its spoken vow to fill the sea (the old oath is only not to drink); the first fact-checker's sentences that keep all
 three names, the 漳 river and the comparison of the two evening calls (all cut instead).
+
+**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 4 5 4 5 4 5 4 4 4. Changed after it: the sea is measured in 里 (¶1), her day is two paragraphs, morning and evening (¶16, ¶17), and she ends ¶20 on the sea. Not followed: a line that the sea shall keep no more children (¶12): no old book gives her that reason. The text is now 1,271 characters, ~411 s by `storylen.py`, 51 beats; 80 sentences, 19 wholly from the book, 31 partly ours, 30 wholly ours.

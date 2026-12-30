@@ -105,6 +105,7 @@ Andersen. House look: `european`.
 | F71 | Then the tin soldier melts to a lump | saa smeltede Tinsoldaten til en Klat | da.txt, paragraph 28 |
 | F72 | Next day the maid takes out the ashes and finds him as a little tin heart | da Pigen Dagen efter tog Asken ud, fandt hun ham som et lille Tinhjerte | da.txt, paragraph 28 |
 | F73 | Of the dancer there is only the spangle, and it is burnt coal-black | af Dandserinden derimod var der kun Pailletten, og den var brændt kulsort | da.txt, paragraph 28 |
+| F74 | Towards evening all the other tin soldiers go into their box, and the people of the house go to bed | kom alle de andre Tinsoldater i deres Æske og Folkene i Huset gik til Sengs | da.txt, paragraph 5 |
 
 ## Characters
 
@@ -166,11 +167,12 @@ seen from down where he is.
 | 4 | I have only a box, with twenty-five of us in it. | F18 |
 | 4 | Still, I must get to know her." | F18 |
 | 4 | And from behind a snuffbox he watched her. | F19 |
-| 5 | At night, when everyone had gone to bed, the toys paid visits, made war and held a ball. | F20, F21 |
+| 5 | At night the other soldiers were put back in their box, and everyone went to bed. | F20, F74 |
+| 5 | Then the toys paid visits, made war and held a ball. | F21 |
 | 5 | Only two never stirred: the little dancer, on the tip of her toe, and the tin soldier, just as steadfast on his one leg. | F22, F23, F24 |
 | 5 | He never took his eyes off her. | F24 |
 | 6 | The clock struck twelve, and snap! off sprang the lid of the snuffbox. | F25 |
-| 6 | There was no snuff in it, but a little black troll. | F25 |
+| 6 | There was no snuff in it, only a little troll on a spring. | F25; ours: the spring (the book: it was a trick box) |
 | 6 | "Tin soldier, keep your eyes to yourself!" | F26 |
 | 6 | The tin soldier pretended not to hear. | F27 |
 | 6 | "Just wait till tomorrow!" said the troll. | F28 |
@@ -232,7 +234,7 @@ seen from down where he is.
 
 ## Ours
 
-Of the 78 sentences, 71 rest wholly on the book and 7 have something of ours; none is wholly ours. No event and no cause
+Of the 79 sentences, 71 rest wholly on the book and 8 have something of ours; none is wholly ours. No event and no cause
 is added, and the film ends where Andersen does. The largest first:
 
 1. **"Now I shall never see the little dancer again," he thought** (¶14). The book says that he thought of her, "whom he
@@ -251,11 +253,12 @@ is added, and the film ends where Andersen does. The largest first:
 
 ## Left out
 
-All for length (the Danish has about 1,470 words, the film 897). Nothing that remains has another cause or another order,
+All for length (the Danish has about 1,470 words, the film 908). Nothing that remains has another cause or another order,
 but two cuts shade someone a little:
 
 - **The troll sounds more like a real goblin than the book's.** "Det var saadant et Kunststykke" (it was a trick box, F25)
-  is not said. The lid, the missing snuff and the picture must show that he is a pop-up toy.
+  is not said. Since 2026-12-30 the film calls him "only a little troll on a spring" (¶6), so that nobody takes him for a
+  goblin; that he is black (F24, F25) is left to the picture, where he is a dark little toy.
 - **He is not called modest.** In the book everyone wants to see the remarkable man who has travelled in a fish, "but the
   tin soldier was not at all proud".
 
@@ -366,3 +369,5 @@ its door is already open.
 
 **Sound.** Words to listen for in the recording: draught (as "draft"), bayonet, spangle, parlour, and toll (¶12), which
 must not sound like "troll" (¶11).
+
+**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 5 5 5 5 5 5 5 4 4. Changed after it: the other soldiers go back in the box (¶5, F74), the troll is plainly a toy on a spring (¶6), and two captions. The text is now 908 words, ~423 s by `storylen.py`, 53 beats; 79 sentences, 71 wholly from the book, 8 partly ours, 0 wholly ours.

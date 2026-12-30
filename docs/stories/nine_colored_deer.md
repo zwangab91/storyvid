@@ -89,6 +89,7 @@ and Not what people remember. None of the three tellings says **which** nine col
 | F53 | In the second version the antlers are for the same whisk handle, but the hide is for a seat cushion | 我思得其皮作坐褥，欲得其角作拂柄 | 九色鹿經 (本二, T0181a) |
 | F55 | Everyone eats from one bowl and with the fingers, without spoons or chopsticks | 食以一器，眾味相調，手指斟酌，略無匙箸 | 大唐西域記 卷二, 物產 |
 | F54 | In the other telling the queen, hearing that the king has let the deer go, dies of rage | 元后聞王放之。恚盛心碎。死入太山 | 六度集經 卷六, 修凡鹿王 |
+| F57 | The Buddha on the man (调达 in this life): "I have always wished him well" | 我雖有善意向之，而故欲害我 | 九色鹿經, the closing words |
 
 ## Characters
 
@@ -167,7 +168,7 @@ background, no worn-mural texture, no small forest animals around the deer.
 | 11 | 金碗盛满银米，银碗盛满金米，都赏给他！" | F18 |
 | 12 | 人群里站着那个被救上岸的人。 | F19; ours: the crowd |
 | 12 | 他盯着两只碗，心想："说出来，我就发财了。 | F19; ours: his staring at the bowls |
-| 12 | 一头鹿，是死是活，有什么关系？" | F19 |
+| 12 | 不过是一头鹿，是死是活，有什么关系？" | F19 |
 | 13 | 他去见国王："我能捉到它。" | F19a, F20; ours: he goes by himself (in the sutra the recruiter takes him) |
 | 13 | 话刚出口，他脸上就长满了疮。 | F20 |
 | 14 | 第二天，国王坐上车，带着大象、战马和弓箭手出发。 | F21, F25, F26, F39; ours: the next day, the elephants and horses (the sutra says only a great force) |
@@ -190,10 +191,9 @@ background, no worn-mural texture, no small forest animals around the deer.
 | 22 | "大王！那天，他抱着木头喊救命，我拼了命，把他驮上岸。 | F5, F6, F30 |
 | 22 | 他发过誓不说的。 | F30 |
 | 22 | 人要是忘了恩情，还不如水里那截木头。" | F30 |
-| 23 | 国王替自己的百姓羞愧，问那个人："它救了你，你怎么反倒要杀它？" | F31 |
+| 23 | 国王替自己的百姓脸红，问那个人："它救了你，你怎么反倒要杀它？" | F31; ours: that it shows in his face |
 | 23 | 一连问了三遍。 | F31 |
 | 23 | 那个人一句话也答不出来。 | ours: the sutra gives him neither shame nor an answer here |
-| 24 | 九色鹿没有求国王罚那个人。 | F32; ours: said outright; the sutra tells of no such request, and ends the tale on 忍辱如是 |
 | 24 | 国王放走了九色鹿，下令："从今往后，谁敢追赶这头鹿，重重地罚！" | F32; ours: "punished severely", for death with his five degrees of kin |
 | 24 | 他空着手，回王宫去了。 | F33; ours: the empty hands, answering 有什么得不到的 (F17) |
 | 25 | 从此，人人都知道九色鹿在哪里，可是再也没有人来害它。 | F32, F34; ours: that everyone knows where it is |
@@ -203,12 +203,13 @@ background, no worn-mural texture, no small forest animals around the deer.
 | 27 | 乌鸦站在它的角上。 | F4; ours: where it sits |
 | 28 | 佛陀讲完了，对弟子阿难说："那只乌鸦，是从前的你。 | F37; ours: said to Ananda (the sutra: to all the disciples) |
 | 28 | 那头九色鹿，是从前的我。 | F37 |
-| 28 | 那时候，我只是一头鹿。 | F36 |
-| 28 | 可是，谁在水里喊救命，我都驮他上岸。" | F36; ours: the cry from the water; 驮, the word of the rescue, for 度, carry across, and 谁 for 人兽, people and animals alike |
+| 28 | 那时候，我不过是一头鹿。 | F36; ours: 不过是, the man's own words of ¶12 |
+| 28 | 可是，谁在水里喊救命，我都会去。 | F36; ours: the cry from the water, and 谁 for 人兽, people and animals alike |
+| 28 | 就是那个人再喊，我也会去。" | F57; ours: that wish told as what he would do |
 
 ## Ours
 
-Of the 63 sentences, 35 rest wholly on the book, 26 have something of ours and 2 are wholly ours (one each in ¶4 and
+Of the 63 sentences, 33 rest wholly on the book, 28 have something of ours and 2 are wholly ours (one each in ¶4 and
 ¶23). No event is added or moved. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on): the last paragraph went (today's Ganges, and a little deer
 that is not afraid), with the deer's rings (now the sutra's own words, that they lived and grazed with it, ¶26) and
 "tired" (¶15). What stays, the largest first, for the owner to approve or strike out:
@@ -225,7 +226,10 @@ that is not afraid), with the deer's rings (now the sutra's own words, that they
    knows afterwards, is ours.
 4. **"No mountain god came, no tree god came"** (¶4). The man calls them (F6), and the one who comes is a deer. It prepares the
    king's "it may be a god from heaven" (F26).
-5. **The man has no answer** (¶23). The sutra gives him no words here, and no shame (F31).
+5. **The Buddha's last words** (¶28): that the deer would go to the same man again if he cried. It tells as a deed what the
+   sutra has the Buddha say of him, 我雖有善意向之, "I have always wished him well" (F57). The words 不過是一頭鹿 are the man's
+   own thought of ¶12 (F19), taken up by the Buddha of himself.
+5b. **The king is ashamed for his man** (¶23), in his face; and **the man has no answer**. The sutra gives him no words here, and no shame (F31).
 6. **He goes to the king himself** (¶13; the sutra: the recruiter takes him, F19a) and shows the soldiers the way (¶14; the
    sutra has him beside the chariot, F28).
 7. **The Buddha speaks to Ananda** (¶28): "that crow was you". The sutra has him say it to all the disciples (F37).
@@ -349,3 +353,5 @@ deer's leap into the sky were added for the film.
 | ¶11 bowls of silver and gold | ¶26 bowls of new rice |
 | ¶4 it carries him ashore | ¶28 "man or beast, I would carry them all to the shore" |
 | ¶2 its friend the crow, ¶15-17 三声 "朋友" | ¶28 the friend still sitting beside him |
+
+**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 4 5 4 4 5 5 4 4 4. Changed after it: 九色鹿没有求国王罚那个人 is out (it cannot be painted, and ¶28 says it better), the king is ashamed 替自己的百姓 (¶23), and the last words now carry the sutra's "I have always wished him well" (F57): 就是那个人再喊，我也会去. Not followed: a softer end for the queen: the sutra gives none, and another old telling (六度集經) has her die of rage. The text is now 1,222 characters, ~395 s by `storylen.py`, 49 beats; 63 sentences, 33 wholly from the book, 28 partly ours, 2 wholly ours.

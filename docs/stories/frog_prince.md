@@ -107,17 +107,17 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | The frog | silent: full grown | seinen dicken häßlichen Kopf (F15); cold (dem kalten Frosch, F50); she calls him garstig (F36). silent: a fat common pond frog, wide mouth, muddy green with brown blotches and warts, pale belly, always wet, round gold-brown eyes; as big as her two fists, so she can carry him with two fingers (F52) and he can hold the ball in his mouth (F25). He swims, hops and creeps as a frog does and sits like a frog, never upright like a man. No crown, no clothes, no eyelashes, no smile like a cartoon's | none | the prince under the witch's spell (F58) |
 | The prince, a king's son, "the young king" | des jungen Königs (F62). silent: about twenty | mit schönen und freundlichen Augen (F56). silent: a broad open face, warm brown eyes, dark-brown hair to the collar, no beard | silent: a frog-green wool coat to the knee with plain bone buttons, a cream linen shirt, brown breeches, brown boots: the green tells a child who he is. No crown, no sword, no cape, no white-and-gold uniform | the frog that was; her companion and husband (F57); Henry's master (F63) |
 | The king, her father | silent: about fifty-five | silent: large and upright, a square grey beard, heavy grey eyebrows, kind until he is angry (F51) | silent: a deep-blue wool robe with a brown fur collar, a broad plain golden crown | father of the princess and her sisters (F2); his word is law at table |
-| Faithful Henry (Heinrich) | silent: about fifty, a man who has served his master since the prince was a boy | der treue Heinrich (F62). silent: broad and strong, a square, gentle, clean-shaven face, deep tired eyes, short hair grey at the temples, bareheaded | der Diener (F62). silent: a servant's plain slate-grey coat to the knee, pewter buttons, dark breeches, grey stockings, black shoes. Around his chest, over the coat, three flat dark iron bands with rivets, like the hoops of a barrel, one above the other (drei eiserne Bande … um sein Herz, F63). Three in his first scene (¶10) and until the first crack (¶25); then two, then one, then none (¶28). Not armour, not chains, not a machine man. In ¶10 a polishing cloth in his hand (ours) | the prince's servant (F62) |
+| Faithful Henry (Heinrich) | silent: about fifty, a man who has served his master since the prince was a boy | der treue Heinrich (F62). silent: broad and strong, a square, gentle, clean-shaven face, deep tired eyes, short hair grey at the temples, bareheaded | der Diener (F62). silent: a servant's plain slate-grey coat to the knee, pewter buttons, dark breeches, grey stockings, black shoes. Around his chest, over the coat, three flat dark iron bands with rivets, like the hoops of a barrel, one above the other (drei eiserne Bande … um sein Herz, F63). Three in his first scene (¶10) and until the first crack (¶26); then two, then one, then none (¶29). Not armour, not chains, not a machine man. In ¶10 a polishing cloth in his hand (ours) | the prince's servant (F62) |
 | The courtiers (at the table in every picture of the meal, F30) | silent: all ages | allen Hofleuten (F30). silent: five at table, each different: a thin old man with a white pointed beard, a stout red-cheeked man with a brown moustache, an old lady with a white lace cap, a tall young woman with a black bun, a freckled young man with ginger hair | silent: dark-green, plum, black with a white collar, ochre and rust-brown court clothes, white linen collars | the king's court (F30). silent: what they do at the meal; ours, they sit, eat and look on |
 | The wicked witch | silent | einer bösen Hexe (F58). Named by the prince, never drawn | none | she put the spell on the prince (F58) |
-| The smith (¶24) | silent | silent: the book has no smith, only that Henry had the bands laid on (legen lassen, F63). Named once by the narrator; he need not be drawn | silent: if drawn, a leather apron | ours: he closes the bands round Henry |
+| The smith (¶25) | silent | silent: the book has no smith, only that Henry had the bands laid on (legen lassen, F63). Named once by the narrator; he need not be drawn | silent: if drawn, a leather apron | ours: he closes the bands round Henry |
 | The horses | silent | acht weißen Pferden (F61): eight, all white | weiße Straußfedern auf dem Kopf … goldenen Ketten (F61) | they draw the prince's carriage |
 
 ## Places and things
 
 | what | from the book | silent: proposed |
 |---|---|---|
-| The sun | die Sonne selber, die doch so vieles gesehen hat (F3); it wakes them (F60; in the film "the castle", ¶23) | a plain golden disc without a face; its wonder is a widening glow. It opens the film, wakes the castle, and closes the film |
+| The sun | die Sonne selber, die doch so vieles gesehen hat (F3); it wakes them (F60; in the film "the castle", ¶24) | a plain golden disc without a face; its wonder is a widening glow. It opens the film, wakes the castle, and closes the film |
 | The king's castle | dem Schlosse des Königs (F4); a marble staircase (F31) | a small old German castle: pale plaster walls, steep red-tiled roofs, two round towers, at the edge of the forest |
 | The forest | ein großer dunkler Wald (F4), close to the castle | old oaks and beeches, deep green shade, one patch of sun at the well |
 | The linden tree | einer alten Linde (F5) | one very big old tree, heart-shaped leaves, wide crown over the well |
@@ -167,7 +167,7 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 9 | She did not listen, and soon she had forgotten him. | F28 |
 | 9 | The poor frog had to climb back into his well. | F28, F29 |
 | 10 | But there was one who had not forgotten him. | F63, F72; ours: said here, where she forgets; the book tells of Henry's grief only at the end |
-| 10 | In another kingdom, a servant named Henry polished an empty carriage, as he did every evening, three iron bands around his chest. | F59, F61, F62, F63; ours: this look at him, the polishing, every evening, that a carriage already stands there, the bands seen on his chest |
+| 10 | In another kingdom a servant named Henry, with three iron bands around his chest, was polishing an empty carriage, as he did every evening. | F59, F61, F62, F63; ours: this look at him, the polishing, every evening, that a carriage already stands there, the bands seen on his chest |
 | 11 | The next day the princess sat at dinner with the king and his court. | F30 |
 | 11 | Splish, splash, splish, splash: something came creeping up the marble stairs, and knocked. | F31, F32 |
 | 11 | She opened the door, and there sat the frog. | F33 |
@@ -201,57 +201,59 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 21 | But when he fell, he was a frog no longer. | F56 |
 | 21 | There stood a king's son in a green coat, with beautiful, friendly eyes. | F56; ours: that he is standing, and his green coat (it tells a child who he is) |
 | 22 | "A wicked witch turned me into a frog," he told her by candlelight, "and no one but you could set me free." | F58, F63; ours: the candle, and that he tells her before he becomes her husband (in the book just after) |
-| 22 | She gave him her hand, and, as her father wished, he became her dear companion and husband. | F57; ours: that she gives him her hand |
-| 22 | "Tomorrow," he said, "we will go together to my kingdom." | F59 |
-| 23 | In the morning the sun woke the castle, and a carriage came driving up, drawn by eight white horses with ostrich feathers on their heads. | F60, F61; ours: the castle (the book: it woke the two of them) |
-| 23 | Up at the back stood the prince's servant, Faithful Henry, with the three iron bands around his chest. | F62, F63; ours: the bands seen around his chest (the book: um sein Herz, around his heart) |
-| 24 | When his master was turned into a frog, Henry had asked a blacksmith to fasten them round his heart, to keep it from bursting with sorrow. | F63; ours: the smith (the book: he had them laid on) |
-| 24 | Now he had come to take his master home. | F64 |
-| 24 | He helped them both in and climbed up behind, full of joy. | F65 |
-| 25 | They had not gone far when, crack! | F66 |
-| 25 | The prince turned round. | F67 |
-| 25 | "Henry, the carriage is breaking!" | F67 |
-| 26 | "No, master, the carriage is safe and sound. | F68; ours: "safe and sound", for the rhyme (the book: der Wagen nicht) |
-| 26 | It's a band from my heart that fell to the ground. | F68; ours: that it falls to the ground (the book: absprangen, F70) |
-| 26 | I wore it there in grief and woe when you were a frog in the well below." | F68 |
-| 27 | Crack! it went again, and once again, crack! | F69 |
-| 27 | Each time the prince thought it was the carriage. | F69 |
-| 27 | But it was only the iron bands springing from Faithful Henry's heart, because his master was free and happy. | F70 |
-| 28 | The princess looked back. | ours: her look back, so that she is in the last scene and we see the bands |
-| 28 | Three broken bands lay behind them on the road. | F69, F70; ours: the bands left lying on the road |
-| 28 | They could hold Henry's sorrow, but not his joy. | F63, F65; ours: that his joy broke them (the book: they sprang off because his master was freed and happy, F70) |
+| 22 | This time she did not run. | ours: her answer to ¶8, where she snatched up the ball and ran |
+| 22 | She gave him her hand. | F57; ours: that she gives him her hand |
+| 23 | So, as her father wished, he became her dear companion and husband. | F57 |
+| 23 | "Tomorrow," he said, "we will go together to my kingdom." | F59 |
+| 24 | In the morning the sun woke the castle, and a carriage came driving up, drawn by eight white horses with ostrich feathers on their heads. | F60, F61; ours: the castle (the book: it woke the two of them) |
+| 24 | Up at the back stood the prince's servant, Faithful Henry, with the three iron bands around his chest. | F62, F63; ours: the bands seen around his chest (the book: um sein Herz, around his heart) |
+| 25 | When his master was turned into a frog, Henry had asked a blacksmith to fasten those bands round his heart, to keep it from bursting with sorrow. | F63; ours: the smith (the book: he had them laid on) |
+| 25 | Now he had come to take his master home. | F64 |
+| 25 | He helped them both in and climbed up behind, full of joy. | F65 |
+| 26 | They had not gone far when, crack! | F66 |
+| 26 | The prince turned round. | F67 |
+| 26 | "Henry, the carriage is breaking!" | F67 |
+| 27 | "No, master, the carriage is safe and sound. | F68; ours: "safe and sound", for the rhyme (the book: der Wagen nicht) |
+| 27 | It's a band from my heart that fell to the ground. | F68; ours: that it falls to the ground (the book: absprangen, F70) |
+| 27 | I wore it there in grief and woe when you were a frog in the well below." | F68 |
+| 28 | Crack! it went again, and once again, crack! | F69 |
+| 28 | Each time the prince thought it was the carriage. | F69 |
+| 28 | But it was only the iron bands springing from Faithful Henry's heart, because his master was free and happy. | F70 |
+| 29 | The princess looked back. | ours: her look back, so that she is in the last scene and we see the bands |
+| 29 | Three broken bands lay behind them on the road. | F69, F70; ours: the bands left lying on the road |
+| 29 | They could hold Henry's sorrow, but not his joy. | F63, F65; ours: that his joy broke them (the book: they sprang off because his master was freed and happy, F70) |
 
 ## Ours
 
 Of the 82 rows of the Lines table, 65 are wholly the book's and 16 are partly ours; one is ours entirely ("The princess
-looked back", ¶28). No event of the book is changed; one thing is told in another
-order (4). On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on): the sun that marvels again at Henry (¶28)
+looked back", ¶29). No event of the book is changed; one thing is told in another
+order (4). On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on): the sun that marvels again at Henry (¶29)
 and "This time she did not forget her promise" (¶22) went, and the prince's "Tomorrow we will go together to my kingdom" (F59) came
-back, so that the carriage of ¶23 is expected. The additions that stay, the largest first:
+back, so that the carriage of ¶24 is expected. The additions that stay, the largest first:
 
 1. **Henry's evening in the middle (¶10).** In another kingdom he polishes an empty carriage, "as he did every evening",
    three iron bands around his chest. The book brings him in only at the end, but it says there how he grieved when his
    master was turned into a frog and had the bands laid on (F63), and he still wears them. So he is shown where the princess
    forgets the frog. The other kingdom is the book's (F59). The polishing, "every evening", and that a carriage already
    stands there are ours: the book sends one to fetch the freed king (F64), and does not say that Henry waited for him or
-   how he knew when to come. Why he wears the bands is told in ¶24, when he arrives, as in the book. The Grimms' own note
+   how he knew when to come. Why he wears the bands is told in ¶25, when he arrives, as in the book. The Grimms' own note
    says the tale was formerly known in Germany above all under his name (F72).
-2. **The last paragraph (¶28).** The book ends on the bands springing off "because his master was free and happy" (F70, our
-   ¶27). After that, all is ours:
+2. **The last paragraph (¶29).** The book ends on the bands springing off "because his master was free and happy" (F70, our
+   ¶28). After that, all is ours:
    - the princess looks back, and three broken bands lie along the road (the book says only that they sprang off);
    - "They could hold Henry's sorrow, but not his joy": the sorrow is the book's cause for the bands (F63) and Henry's joy is
      the book's (F65), but that his joy broke them is ours.
-3. **"She gave him her hand" (¶22).** Ours. The 1857 text says only "by her father's will" (F57), and the film says that too; that she held him
+3. **"This time she did not run. She gave him her hand." (¶22).** The first half answers ¶8, where she ran home with her ball. Ours. The 1857 text says only "by her father's will" (F57), and the film says that too; that she held him
    dear as she had promised is in the 1812 edition only (F57a). It makes her better than the 1857 text does.
 4. **The order in ¶22.** The prince tells of the witch just before he becomes her husband; in the book, just after.
-5. **The smith (¶24).** The book says that Henry had the bands laid round his heart (legen lassen, F63): by whom, it does
+5. **The smith (¶25).** The book says that Henry had the bands laid round his heart (legen lassen, F63): by whom, it does
    not say.
 6. **The well level with the grass (¶2), and the grass the ball rolls over (¶3).** The book has the ball strike the ground
    and roll straight in (F9, F10), and has grass beside the well (F25).
 7. **The prince's green coat (¶21)**, so that a small child sees at once that he was the frog; and that he is standing.
 8. **Small things**: the frog hops onto the table by himself (¶16; the book: he wanted to be there, and then he sat there,
-   F45); the candle (¶22); the sun wakes "the castle" (¶23; the book: the two of them, F60); the bands seen around Henry's
-   chest (¶10, ¶23; the book: around his heart).
+   F45); the candle (¶22); the sun wakes "the castle" (¶24; the book: the two of them, F60); the bands seen around Henry's
+   chest (¶10, ¶24; the book: around his heart).
 9. **The rhymes.** The frog's call follows the book's, without its repeated ending; "I say" is ours. Henry's rhyme keeps the
    book's sense and gives it end-rhymes; "safe and sound" and "fell to the ground" are ours (captions: 好好的，没有坏;
    掉了下来).
@@ -303,7 +305,7 @@ Apart from the order in ¶22 (Ours 4), none of this changes an event, its order,
 2. **Henry's evening (¶10, Ours 1)** is the largest addition. "As he did every evening" says that he has kept the carriage
    ready all along, which the book does not. Struck out, the text still holds together, but he arrives from nowhere at
    the end, as in the book.
-3. **The last paragraph (¶28, Ours 2) is ours.** Keep it, or end on the book's own last words (¶27: "because his master was
+3. **The last paragraph (¶29, Ours 2) is ours.** Keep it, or end on the book's own last words (¶28: "because his master was
    free and happy").
 4. **"She gave him her hand" (¶22, Ours 3)** makes the marriage her choice too; in 1857 it is her father's will alone.
 
@@ -315,10 +317,10 @@ most faithful heart breaks its iron for joy. At the end: laughter at her temper,
 lets go.
 
 **The ending.** Last picture: three broken bands on a morning road, the carriage rolling on, sun on Henry's face. Last
-line: "They could hold Henry's sorrow, but not his joy." What it turns: iron made to hold sorrow in can't hold joy. The meaning is said once (¶28); the king's two sayings are the book's own.
+line: "They could hold Henry's sorrow, but not his joy." What it turns: iron made to hold sorrow in can't hold joy. The meaning is said once (¶29); the king's two sayings are the book's own.
 
 **Register.** Grimm: a storyteller's homely voice, short sentences, quick talk, sound words (splish splash, crack), dry
-humour, one comment, on the bands (¶28).
+humour, one comment, on the bands (¶29).
 
 **Her names for him** carry her side of the story: old splasher (¶5), dear frog (¶5, when she wants something), a horrid
 frog (¶12), you horrid frog (¶20); then the narrator's word for him, her dear
@@ -328,13 +330,13 @@ companion (¶22). All are the book's.
 
 | planted | paid off |
 |---|---|
-| ¶1 the sun, which has seen so much, marvels at her face | ¶23 the sun wakes the castle |
-| ¶3 something golden rolls away and she cries | ¶28 something iron is left behind on the road, and he is glad |
+| ¶1 the sun, which has seen so much, marvels at her face | ¶24 the sun wakes the castle |
+| ¶3 something golden rolls away and she cries | ¶29 something iron is left behind on the road, and he is glad |
 | ¶6 companion, golden plate, bed | ¶16 the plate; ¶19 he asks for the bed, and she throws him; ¶22 "her dear companion" |
 | ¶7 "A frog sits in the water and croaks. He can't be anyone's companion!" | ¶11 splish, splash, up the marble stairs; ¶22 "her dear companion and husband" |
 | ¶9 she had soon forgotten him | ¶10 one had not; ¶14 "Don't you know what you said to me?" |
-| ¶10 Henry polishes the empty carriage every evening; three iron bands, unexplained | ¶23 the carriage comes; ¶24 why the bands; ¶25–28 they break |
-| ¶11 her heart pounds | ¶24 Henry's heart, held in iron; ¶27 set free |
+| ¶10 Henry polishes the empty carriage every evening; three iron bands, unexplained | ¶24 the carriage comes; ¶25 why the bands; ¶26–28 they break |
+| ¶11 her heart pounds | ¶25 Henry's heart, held in iron; ¶28 set free |
 
 **For whoever directs it**
 
@@ -352,13 +354,15 @@ companion (¶22). All are the book's.
 - *Henry's evening* (¶10): he rubs the carriage's side with a cloth, slowly; the carriage is empty and has no horses. Dusk,
   nobody else in the yard.
 - *The table* (¶16): she lifts the frog to the chair beside her (F44); from there he hops onto the table.
-- *The bands* are counted: three (¶10, ¶23–24), two after the first crack, one, none. Each breaks open and falls on the
-  road; none fades. In ¶28 three lie on the road and none is on Henry; they broke at three different times on
+- *The bands* are counted: three (¶10, ¶24–25), two after the first crack, one, none. Each breaks open and falls on the
+  road; none fades. In ¶29 three lie on the road and none is on Henry; they broke at three different times on
   the way (F66, F69), so they lie spaced along the road, not in a heap.
 - *The carriage* has a canopy and open sides (Places), seen from the side, Henry standing up on its back, not on the
   ground. Eight horses are hard to count and to walk: show the pairs front-on or from a little above and standing still
-  in ¶23, with white feathers and golden chains (F61: the text names only the feathers), and in ¶25–28 frame the carriage
+  in ¶24, with white feathers and golden chains (F61: the text names only the feathers), and in ¶26–28 frame the carriage
   and Henry, with only the last pair in sight.
-- *¶22*: they sit and talk by the candle, he in his green coat, she with a wool shawl over her nightgown;
-  then she gives him her hand. No picture of the two in bed, and none in ¶23: the sun wakes the castle.
+- *¶22 and ¶23*: they sit and talk by the candle, he in his green coat, she with a wool shawl over her nightgown;
+  then she gives him her hand. No picture of the two in bed, and none in ¶24: the sun wakes the castle.
 - *Names*: Henry (nothing hard for the voice). "Linden" is the tree, 椴树 in the captions.
+
+**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 4 5 4 5 4 5 4 4 4. Changed after it: Henry is met as the one who had not forgotten (¶10), she does not run this time (¶22), and the bands go round his heart (¶25). The text is now 876 words, ~409 s by `storylen.py`, 51 beats; 85 sentences, 67 wholly from the book, 16 partly ours, 2 wholly ours.

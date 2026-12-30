@@ -171,13 +171,12 @@ mirror a picture.
 | 5 | 人有火。 | F5 |
 | 5 | 山臊呢，一点也不怕人。 | F4 |
 | 6 | 古书上说，谁在山里过夜，生起火来，他就会来。 | F5 |
-| 6 | 这一回，是砍竹子的爹爹和他的小女儿。 | F19; ours: these two people; one who cuts in the hills, as in the cousins' books (F17, F18) |
-| 7 | 快过年了。 | F30; ours: that they set out just before the New Year |
+| 7 | 快过年了，爹爹要带小女儿进山砍青竹，挑去换年货。 | F17, F18, F19, F30; ours: these two people (one who cuts in the hills, as in the cousins' books), that they set out just before the New Year, the bamboo, so that it lies ready, and what it is worth to them |
 | 7 | 出门时，奶奶给了他们一小罐盐，一粒就有指头那么大。 | F20; ours: the grandmother, the jar, and that this is the salt he steals |
 | 7 | 奶奶说："山里有个山臊，别惹他。 | F7, F9, F11; ours: the grandmother says it |
 | 7 | 谁惹了他，就一阵冷，一阵热。" | F9; ours: the warning in her mouth |
-| 8 | 爹爹来砍青竹，要挑去换年货。 | F19; ours: the bamboo, so that it lies ready, and what it is worth to them |
-| 8 | 一天砍不完，天黑前，他们搭起草棚，在棚前生了一堆火。 | F5, F22; ours: the hut, and that the work takes more than a day |
+| 8 | 一天砍不完。 | ours: that the work takes more than a day |
+| 8 | 天黑前，他们搭起草棚，在棚前生了一堆火。 | F5, F22; ours: the hut |
 | 8 | 林子里有个声音："山臊——山臊——"，越来越近。 | F5, F7; ours: that they hear him coming |
 | 9 | 黑影里走出了山臊，提着一串虾和螃蟹。 | F3, F5; ours: the string |
 | 9 | 小女儿躲到爹爹身后。 | ours: her fear |
@@ -192,6 +191,7 @@ mirror a picture.
 | 12 | 山臊不跑，站在他脚边，仰着头望着他。 | F4; ours: the look |
 | 12 | 这么小的一个人儿！ | F2; ours: what Papa sees |
 | 12 | 扁担落不下去了。 | ours: that Papa cannot bring himself to strike him |
+| 12 | 可是，惹已经惹了。 | F9; ours: said outright, the hinge to his fever |
 | 13 | 那天夜里，爹爹病了，一阵冷，一阵热。 | F9; ours: that it comes the same night |
 | 13 | 干柴烧完了，火越来越小。 | ours: why bamboo goes into the fire |
 | 13 | 山臊又蹲在火边，烤他的螃蟹。 | F5 |
@@ -221,13 +221,13 @@ mirror a picture.
 | 20 | 小女儿抢着说："他不怕人，他怕竹子响！" | F4, F8, F12; ours: that she says it, and to whom |
 | 20 | 这话一传开，家家都砍来青竹，在院子里备着。 | F30; ours: how the news spreads, and that the bamboo stands ready |
 | 21 | 一年的最后一夜，家家围着火，等鸡叫。 | F26, F29; ours: the fire, and that they wait for the cock |
-| 21 | 山臊最爱往火边凑。 | F5 |
 | 21 | 小女儿问："奶奶，鸡怎么还不叫呀？" | ours: a child's question on a long night |
 | 21 | 奶奶说："要等东海扶桑山上的玉鸡先叫。 | F27, F28; ours: the grandmother says it |
 | 21 | 玉鸡一叫，金鸡就叫；金鸡一叫，石鸡就叫；石鸡一叫，天下的鸡就都叫了。" | F27 |
 | 22 | 喔喔喔！ | F29 |
 | 22 | 新年到了！ | F29 |
 | 22 | 天还没亮，家家都跑到院子里，生起一堆火。 | F29, F30; ours: that it is still dark |
+| 22 | 山臊最爱往火边凑。 | F5 |
 | 22 | 黑影里，那个声音来了："山臊——山臊——"，越来越近。 | F5, F7, F11, F30; ours: that the fires draw him to the houses that morning |
 | 23 | 小女儿挑了最粗的一根青竹："我不要爹爹再生病！" | F9, F30; ours: her fear for her father, and her words |
 | 23 | 她和爹爹一起，把青竹放进火里。 | F30; ours: that the two of them lay it, the father beside the child |
@@ -244,12 +244,13 @@ mirror a picture.
 | 27 | "山臊——山臊——"那个小小的声音越跑越远，跑回深山里。 | F7, F11, F12; ours: that he can still be heard today |
 | 27 | 他又蹲在溪水里，翻石头了。 | F3; ours: the stones, lent by the cousins (F16, F17) |
 | 27 | 螃蟹有了，可他还是没有火。 | F3, F5; ours: that he has no fire of his own, as in ¶5 |
+| 27 | 明年过年，他还会来的。 | F5; ours: that he comes back every year, as the custom does |
 | 28 | 窗里的灯亮着，一家人都在。 | ours: the last picture |
 | 28 | 最小的那个捂着耳朵，笑了。 | ours: the last picture; the little girl of ¶18 in every family |
 
 ## Ours
 
-**Most of this film is ours.** Of its 87 sentences, 70 hold something of ours: 18 of them are ours entirely, 52 build on
+**Most of this film is ours.** Of its 88 sentences, 71 hold something of ours: 19 of them are ours entirely, 52 build on
 a quoted text. Only 17 rest wholly on the books. In the mountain story (¶6–20) nearly every sentence holds something of ours. The old book gives
 山臊's habits in 95 characters; **the plot is ours**: who meets him, the order of things, the quarrel, the bad night, the
 girl's choice, the village.
@@ -258,7 +259,7 @@ girl's choice, the village.
 rigid or invented for its own sake. Every sentence of ours was held to it, by us and by a fresh reader who was not told
 our verdicts (natural 66, a stretch 5, artificial none). Changed for it: the roosters answer the child's 鸡怎么还不叫呀 instead of
 coming out of nowhere; ¶6 tells his habit and then this one time, instead of 书上没写。咱们就说……, which told the listener that
-the people were made up; ¶21 says that he loves a fire before the fires are lit, so that the bamboo ready in every yard has a reason.
+the people were made up; ¶22 says that he loves a fire where the fires are lit, so that the bamboo ready in every yard has a reason.
 
 The additions, the largest first, for the owner to approve or strike out. None contradicts 《神異經》 or 《荊楚歲時記》.
 
@@ -271,7 +272,7 @@ The additions, the largest first, for the owner to approve or strike out. None c
 4. **He comes at the New Year's first cock-crow and is gone by daylight** (¶22, ¶24). The books burn bamboo at dawn to keep him off, so he
    may be near; none says that he calls outside the houses then. The film's reason is his own habit: he comes to a fire (F5). This is the closest the film comes to the 年兽 story
    (below). Why they drive him off when nobody has crossed him: the girl fears that her father will be ill again (¶23), ours.
-5. **His want, and the end** (¶5, ¶27): he has crabs and no fire, and at the end 他还是没有火. The book only shows him using
+5. **His want, and the end** (¶5, ¶27): he has crabs and no fire, and at the end 他还是没有火. 明年过年，他还会来的: the custom comes round every year, and so does he. The book only shows him using
    other people's fires (暮依其火). It leaves the viewer a little sorry for him; the book has no pity for him.
 6. **Every word the family says.** Grandma: 山里有个山臊，别惹他…… (the warning itself is the book's, F9), 你惹他了吧？,
    and the roosters (the book's words, F27, in her mouth). The girl: 他不怕人，他怕竹子响！, 奶奶，鸡怎么还不叫呀？, 我不要爹爹再生病！ Papa: 他吃了咱们的盐，倒请咱们吃螃蟹. The books give nobody a line.
@@ -352,7 +353,7 @@ The additions, the largest first, for the owner to approve or strike out. None c
 4. **A small child helps her father lay bamboo in a fire so that it bursts** (¶23), in a film for children. Keep, or give the
    stalk to Papa alone, as the old poem gives it to a grown man (F41)?
 5. **One leg or two**: two is proposed (Sources, Legs). To be settled before his sheet is drawn.
-6. **Length**: storylen gives about 433 s, a film of about 6.3 minutes, against the usual 360–380 s.
+6. **Length**: storylen gives about 439 s, a film of about 6.4 minutes, against the usual 360–380 s.
 
 ## Working notes
 
@@ -395,3 +396,5 @@ present text (version 5) takes the findings of a fresh reading of our additions 
 Fact-checks: nothing that changes the story in any version.
 
 **Names to check by ear**: 山臊 (shān sāo), 楚地, 够不着 (zháo), 着火 (zháo), 蹿 (cuān), 扶桑, 应 (yìng, ¶2, ¶18), 倒请 (dào), 喔 (wō).
+
+**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 4 5 4 4 4 5 5 4 5. Changed after it: why they are on the mountain and why they stay the night (¶7, ¶8), 惹已经惹了 for the hinge to his fever (¶12), 山臊最爱往火边凑 where the fires are lit (¶22), and a last line, 明年过年，他还会来的 (¶27). The text is now 1,358 characters, ~439 s by `storylen.py`, 55 beats; 88 sentences, 17 wholly from the book, 52 partly ours, 19 wholly ours.

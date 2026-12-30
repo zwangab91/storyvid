@@ -77,6 +77,7 @@ Perrault's tale, where the English title "Sleeping Beauty" comes from, is a diff
 | F52 | The fire in the kitchen rises, flickers and cooks the food; the roast begins to sizzle again | das Feuer in der Küche erhob sich, flackerte: und kochte das Essen: der Braten fieng wieder an zu brutzeln | p. 254 |
 | F53 | The cook gives the boy a box on the ear so that he yells, and the maid finishes plucking the hen | und der Koch gab dem Jungen eine Ohrfeige daß er schrie: und die Magd rupfte das Huhn fertig. | p. 254 |
 | F54 | The wedding of the king's son and Dornröschen is held with all splendour, and they live happily to their end | Und da wurde die Hochzeit des Königssohns mit dem Dornröschen in aller Pracht gefeiert, und sie lebten vergnügt bis an ihr Ende. | p. 254 |
+| F55 | In the French telling, the old woman spinning in her tower had not heard of the king's order | Cette bonne femme n’avait point ouï parler des défenses que le roi avait faites de filer au fuseau. | Perrault, 1697 (not Grimm) |
 
 ## Characters
 
@@ -157,7 +158,7 @@ frame.
 | 3 | He invited the wise women, who knew magic, so that they would be kind to the child. | F5, F7 |
 | 4 | But there were thirteen wise women, and the King had only twelve golden plates. | F6 |
 | 4 | So one had to stay at home. | F6 |
-| 5 | After the feast, the wise women gave the child their magic gifts: the first gave goodness, the second beauty, the third riches, and so on, with everything in the world one could wish for. | F7, F8 |
+| 5 | After the feast, the wise women gave the child their magic gifts: the first gave goodness, the second beauty, the third riches, and so on, until she had everything in the world one could wish for. | F7, F8 |
 | 6 | Eleven had given their gifts when in came the thirteenth. | F9 |
 | 6 | No one had invited her, and she came for revenge. | F6, F10 |
 | 6 | She greeted no one. | F10 |
@@ -168,13 +169,14 @@ frame.
 | 7 | But the twelfth still had her gift to give. | F13 |
 | 7 | She could not undo the curse, only soften it. | F13 |
 | 7 | "It shall not be death," she said, "but a deep sleep, a hundred years long." | F14 |
-| 8 | So, to keep his dear child safe, the King ordered every spindle in the kingdom, every sharp stick for spinning thread, to be burned. | F15; ours: what a spindle is, said in passing for children |
+| 8 | So, to keep his dear child safe, the King ordered every spindle in the kingdom to be burned, down to the last sharp little stick that thread was spun on. | F15; ours: what a spindle is, said in passing for children |
 | 9 | The years went by, and every gift came true. | F16 |
 | 9 | The princess grew up so kind, so clever and so beautiful that everyone who saw her loved her. | F16, F17 |
 | 10 | On the very day she turned fifteen, the King and Queen were away, and she was left on her own. | F17 |
 | 10 | She wandered from room to room until she came to an old tower. | F18 |
 | 11 | She climbed the winding stair to a little door, and turned a rusty key. | F19, F20 |
 | 11 | In a tiny room sat an old woman, spinning flax with a spindle. | F21 |
+| 11 | The King's order had never reached her. | F55; borrowed from Perrault: why one spindle is left (Grimm does not say) |
 | 12 | "What is that, jumping about so merrily?" asked the girl. | F23 |
 | 12 | She had never seen a spindle, for her father had ordered them all burned. | F15; ours: that she had never seen one, which follows from the King's order (Basile's Talia, 1634, had not either) |
 | 12 | She reached for it, to try it herself. | F23 |
@@ -225,7 +227,7 @@ frame.
 
 ## Ours
 
-16 of the 74 sentences have something of ours: 3 are wholly ours (¶26, the two of ¶28), 13 partly; the other 58
+16 of the 75 sentences have something of ours: 3 are wholly ours (¶26, the two of ¶28), 13 partly; the other 59
 rest wholly on the book. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the one that failed, a sentence of its own explaining what a spindle is, is now a few words inside the King's order (¶8).
  No event of the book is changed and its ending is kept. The largest first:
@@ -244,7 +246,8 @@ the one that failed, a sentence of its own explaining what a spindle is, is now 
    name, Dornröschen, says the rest. That it did not flower for a hundred years is ours too; the book is silent.
 6. **"She had never seen a spindle, for her father had ordered them all burned"** (¶12): what the King's order (F15) must mean
    for her question (F23). The oldest cousin says it outright: Basile's Talia (1634) had never seen a distaff or a spindle.
-7. **What a spindle is** (¶8), in passing, for children who have never seen one.
+7. **What a spindle is** (¶8), in passing, for children who have never seen one. And **why one spindle was left** (¶11): "The
+   King's order had never reached her." Grimm does not say; Perrault does (F55), and it is the one thing taken from him.
 8. **The hen "for the pot", and a feather in the maid's fingers** (¶20), so that nobody takes the hen for one more sleeping
    animal. In the book it is still to be plucked when the prince comes by (F43), but the maid then plucks it "fertig", to
    the end (F53), and in the edition of 1812 she was plucking it when she fell asleep ("das Huhn …, das sie rupfte").
@@ -368,3 +371,5 @@ only the cook's hand comes down.
 - *Pronunciation*: nothing hard; "Briar" is BRY-er.
 - *Chinese captions*: wise women 女智者, briar 野蔷薇 and Briar Rose 野蔷薇公主, so that name and hedge share a word; 全是刺 …
   全是蔷薇花 carries "nothing but thorns … nothing but roses".
+
+**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 5 5 4 5 5 5 4 4 4. Changed after it: what a spindle is, more simply (¶8), and why one was left: the old woman had never heard of the order (¶11, F55, borrowed from Perrault). Not followed: the queen's open arms at the waking: not in Grimm. The text is now 939 words, ~438 s by `storylen.py`, 55 beats; 75 sentences, 59 wholly from the book, 13 partly ours, 3 wholly ours.

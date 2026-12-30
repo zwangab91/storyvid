@@ -141,6 +141,9 @@ No film, series or modern retelling was consulted for the text.
 | F112 | When 李靖 asks, 哪吒 tells him the story of the fire dates himself | 哪吒把火棗之事說了一遍 | 第七十六回 |
 | F113 | He tells his father that he went to heaven's gate to stop the complaint | 請回伯父敖光不必上本 | 第十三回 |
 | F114 | 李靖 goes in to report first, and 哪吒 is then called in after him | 李靖進殿回子牙，備言前事。子牙大喜，傳令：「令來。」哪吒進殿 | 第七十六回 |
+| F115 | Why he burns the temple (said at home, just after): he may lose the jade belt of his office; enemies at court will accuse him | 你要把我這條玉帶送了纔罷！如今權臣當道 | 封神演義 第十四回 |
+| F116 | Once he has the pagoda he turns it on enemies: 罗宣 | 李靖祭起按三十三天黃金寶塔，乃大叫曰：「羅宣！今日你難逃此難矣！」 | 封神演義 第六十五回 (his next time in the story is 第六十四回) |
+| F117 | And on 孔宣, and on 高觉 (after the scene at the gate); in the chapters searched (15 to 54, 64 to 100) never on Nezha | 李靖也祭起黃金塔來，把高覺罩在裏面 | 封神演義 第九十回; 孔宣: 第七十回 |
 
 ## Characters
 
@@ -253,7 +256,7 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 20 | 母亲瞒着李靖，盖起了庙，供着哪吒的像。 | F52 |
 | 20 | 远远近近的人都来上香。 | F54 |
 | 21 | 才过了半年，李靖路过，冲进庙里骂道："你活着害父母，死了还骗人！" | F55, F56 |
-| 21 | 他一鞭打碎了哪吒的像，又放火烧了庙。 | F57 |
+| 21 | 他怕这座庙连累他丢了官，一鞭打碎了哪吒的像，又放火烧了庙。 | F57, F115; ours: the reason told as he does it (in the book he says it at home, just after) |
 | 22 | 哪吒的魂儿回来，对着一片焦土说："骨肉我都还了，为什么还要烧我的家？" | F58, F59 |
 | 23 | 他去找师父。 | F60 |
 | 23 | 师父说："这是李靖的不对。" | F60 |
@@ -275,6 +278,7 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 31 | 道人把金塔给了李靖："他再不服，就拿塔罩他。" | F75, F98 |
 | 31 | 哪吒踏上风火轮，走了。 | F77 |
 | 32 | 很多年后，父子俩到了同一支军队里，一同打仗，却谁也不提从前。 | F75, F78, F89, F90, F91; ours: 很多年 (at least eight), and that neither speaks of the past (the Taoist tells them not to; the book never says whether they do) |
+| 32 | 那座金塔，李靖只拿来打敌人，一次也没有罩过哪吒。 | F116, F117; ours: said in one sentence (the book tells each use and draws no conclusion) |
 | 32 | 一天，城门外来了一个三头八臂的人，蓝脸红发，脚踏两团火。 | F80 |
 | 32 | 士兵们不认得他，慌忙跑去报信。 | F80 |
 | 33 | 李靖托着金塔走出去，仰起脸问："来的是什么人？" | F81, F100; ours: the pagoda in his hand, and that he looks up |
@@ -288,7 +292,7 @@ Also no Ming or Qing court hats, no anime or game armour.
 
 ## Ours
 
-21 of the 85 sentences have something of ours; the other 64 rest wholly on the book. No event of the book is
+23 of the 86 sentences have something of ours; the other 63 rest wholly on the book. No event of the book is
 changed or moved. What we add is mostly at the death and in the last scene: a cry and a gesture. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the thought at the end, 不是妖，也不是怪，明明是个好孩子, went (nothing he has just seen leads to it), and 哪吒's reason for stopping the Dragon
 King, 怕连累父母, came back from the book (¶14, F35). For
@@ -305,7 +309,10 @@ the owner to approve or strike out, the largest first:
 3. **这一回，没有人逼他** (¶35). In the book 李靖 asks only who is there, and 哪吒 says "father" at once (F81). That it matters is
    ours; the book makes nothing of the word. It is fair because the film no longer hides what speaks against it: ¶31
    says what the pagoda is for, and in ¶33 it is in his father's hand.
-4. **却谁也不提从前** (¶32). The Taoist orders it: 再不必言其前事 (F75). That they keep to it, on both sides, is ours; the book
+4. **李靖 never once turns the pagoda on him again** (¶32). The book gives it to him to burn 哪吒 with if he disobeys, and after
+   that shows it thrown only at enemies: 罗宣 (F116), 孔宣 and 高觉 (F117). Chapters 15 to 54 and 64 to 100 were searched;
+   55 to 63 could not be had, and 李靖 is not yet back in the story there. The book draws no conclusion; the sentence is ours.
+   And **却谁也不提从前** (¶32). The Taoist orders it: 再不必言其前事 (F75). That they keep to it, on both sides, is ours; the book
    never shows them speaking of it.
 5. **龙筋送回来了，三太子回不来了** (¶13): the storyteller's sum, the hinge of the film. The Dragon King's grief before it is the
    book's (F33).
@@ -357,7 +364,8 @@ Where a cut makes a person better or worse than the book does, it is said in bol
   grown-up must not seem to recommend it to a child.
 - His burial by his mother (F47); the dream now follows the death. That the temple stands on 翠屏山 (F49).
 - The manner of his death. The Dragon King's praise 也有孝名: the film never praises what he does.
-- 李靖 scolding his wife for weeping (F51), and his fear of enemies at court. That his spirit drifts to his master, who
+- 李靖 scolding his wife for weeping (F51). His fear for his office is back since 2026-12-30 (¶21, F115), told as he burns the
+  temple, where the book has him say it at home just after. That his spirit drifts to his master, who
   sends him to ask for the temple (F48, F49). The spirit's threat to give his mother no peace (F109). **Kinder than the
   book.**
 - 李靖 forbidding the pilgrims to come; his master telling 李靖 that he was narrow-hearted.
@@ -429,7 +437,7 @@ Where a cut makes a person better or worse than the book does, it is said in bol
    makes him the lotus body and gives the pagoda. Two books: I would give the two boys different designs and say so in
    the description. The Dragon King can share one design.
 6. **Sheets**: he needs four (newborn, seven, lotus youth, three heads), and 李靖 two (black beard, grey beard).
-7. **Length**: about 468 s read aloud, 6.8 minutes. See Working notes.
+7. **Length**: about 479 s read aloud, 6.9 minutes, just at the 60 beats a storyboard may have. See Working notes.
 
 ## Working notes
 
@@ -456,7 +464,7 @@ sentences where it hurts, no comment.
 | ¶31 the pagoda, to hold him down | ¶33 in his father's hand; ¶36 lowered |
 | ¶7, ¶8 再也没有起来, 再也不动了 | ¶17 死了 |
 
-**Length**: 1,447 characters, about 468 s by `storylen.py` (58 beats), over the 430 s allowed. If it must be shorter, take
+**Length**: 1,482 characters, about 479 s by `storylen.py` (60 beats), over the 430 s allowed. If it must be shorter, take
 ¶20's second sentence, ¶30's first, or ¶35 whole (the second reader's suggestion).
 
 **For the storyboard**: the river turns red because of the sash, and must look like silk and light, not blood. The

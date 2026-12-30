@@ -176,13 +176,13 @@ None of them may look like a figure from a studio film, television version or st
 | 11 | "I'm not stupid," he thought, "so it must be my job I'm not fit for. How odd!" | F25 |
 | 11 | And he told the Emperor, "Quite the loveliest thing!" | F21, F26 |
 | 12 | Soon the whole city was talking of nothing else. | F27 |
-| 12 | At last the Emperor went to see for himself, with all his gentlemen. | F28 |
+| 12 | At last the Emperor went to see for himself, with all his courtiers. | F28 |
 | 12 | The swindlers were weaving with all their might, without a thread. | F28 |
 | 13 | "What a pattern, Your Majesty! What colours!" said the two old officials, for each was sure that everyone else could see it. | F29 |
 | 14 | "I can't see a thing!" thought the Emperor. "Am I stupid? Am I not fit to be Emperor?" | F30 |
 | 14 | But he did not say so. | F31 |
 | 14 | "Oh, it is very beautiful," he said, and nodded at the empty loom. | F31 |
-| 15 | "Oh, it is very beautiful!" said all his gentlemen, who saw no more than he did. | F32 |
+| 15 | "Oh, it is very beautiful!" said all his courtiers, who saw no more than he did. | F32 |
 | 15 | He must wear it, they said, in the great procession. | F32 |
 | 15 | And the Emperor gave each swindler a medal for his buttonhole. | F33 |
 | 16 | All through the night before the procession, more than sixteen candles burned, and people could see how busy the swindlers were. | F34 |
@@ -196,12 +196,13 @@ None of them may look like a figure from a studio film, television version or st
 | 17 | Light as a spider's web, Your Majesty! | F38 |
 | 17 | You would think you had nothing on, but that is just the beauty of it." | F38 |
 | 18 | Off came all his fine clothes, and in front of the great mirror, piece by piece, the swindlers dressed him in nothing. | F40, F41 |
-| 18 | "What a perfect fit!" said all his gentlemen, and he turned round and round, as if he saw it. | F41, F42, F44 |
+| 18 | "What a perfect fit!" said all his courtiers, and he turned round and round, as if he saw it. | F41, F42, F44 |
 | 19 | Two chamberlains felt along the floor for the long train of his coat, and walked after him, holding up the air. | F45, F46; ours: that they are two |
 | 20 | Then the Emperor walked out in the great procession, under his splendid canopy. | F46 |
 | 20 | "How marvellous the Emperor's new clothes are!" said everyone in the street and at the windows. | F46 |
-| 20 | Nobody could see a thing, and nobody said so, for anyone who said so must be very stupid, or not fit for his job. | F47 |
 | 20 | None of the Emperor's clothes had ever been such a success. | F47 |
+| 20 | Nobody could see a thing. | F47 |
+| 20 | And nobody said so. | F47 |
 | 21 | "But he hasn't got any clothes on," said a little child. | F48 |
 | 22 | "Good heavens, listen to this innocent child!" said the father. | F49 |
 | 22 | And one neighbour whispered to the next what the child had said. | F49 |
@@ -340,3 +341,5 @@ narrator's straight face. Name the Emperor's coat in every picture before that: 
 ¶2 and ¶17. The bell (¶2) has no clock face. The same six gentlemen every time, each different.
 
 **Names for the voice.** None.
+
+**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 5 5 5 5 4 5 5 4 5. Changed after it: "courtiers" for "gentlemen", ¶20 ends on "And nobody said so." without giving the reason a second time, and two captions. The text is now 866 words, ~404 s by `storylen.py`, 50 beats; 76 sentences, 64 wholly from the book, 12 partly ours, 0 wholly ours.
