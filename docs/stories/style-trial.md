@@ -118,7 +118,7 @@ of coloured petal dapples instead of a rainbow (nine colours and snow-white antl
 the sutra afterwards: the brown face and legs made a tenth colour, now the same fawn; and the man sits astride
 (「汝可騎我背上，捉我兩角」), where these pictures have him lying along its back. The shaved 哪吒 is dropped: he keeps his fringe, his two hair-knots and his hair cut above the shoulder.
 
-**Cost.** $48.07 in all, the four gongbi sets for 西游记 ($0.36, $0.56 and twice $1.28) included: Gemini $24.17 (474 pictures, by usage), GPT 2.6 Image $16.81 (224, estimated from fal's token
+**Cost.** $48.46 in all, the four gongbi sets for 西游记 ($0.36, $0.56 and twice $1.28) and two touch-ups (twice $0.20) included: Gemini $24.17 (474 pictures, by usage), GPT 2.6 Image $17.20 (230, estimated from fal's token
 prices, not a bill), Kling $7.09 (78 pictures, list price; $1.79 of it is two runs whose requests were refused, which fal's
 page says are not charged). A keyframe cost $0.052 with Gemini, $0.075 with GPT and $0.068 with Kling: GPT adds about $1.4 to
 a film.
@@ -152,3 +152,11 @@ clouds of their own, which then came back in every scene: a pale film needs shee
 only to make it clearer, Claude had it drawn again from new words, and everything in it changed: the ground, the clouds and
 hills, and the two designs (yellow fur, bared fangs and an open mouth for 悟空, a wide smile, brocade and a breast mirror for
 哪吒). A picture the owner likes is changed in place from now on (`"touch_up"`, `paperwing/touchup.py`), never drawn again.
+What was wrong in the picture is put right in place: 悟空 had four hands and more than three staffs, and has six hands on three
+staffs now (「六隻手拿著三條棒架住」, ch. 4). Two touch-ups (`style-touch-battle`, `style-touch-battle-2`, three takes each) drew the
+missing arms: the first, over one wide area, spoiled his mail and 哪吒's hand; the second, over tight areas, left the outlines of
+the staffs it took away. Its third take is finished free from the picture's own pixels (`xiyou-battle/finish.py`): 4.75 % of the
+picture changed, every other pixel is the original's. Looked at by Claude only, and not yet tried in motion. The picture, the
+original and its two character sheets are in the bucket (`archive/stories/xiyou-battle/`, by `xiyou-battle/archive.sh`).
+Where the 西游记 films are on golden silk (all six, or all but the end of 五行山: the owner has not settled it), **they start from
+this picture**, its `[gongbi]` words and its two sheets, not from `gongbi-silk`. One thing the book has otherwise: its fur is browner than 「一身黃毛」 (ch. 75), and he has no 「獠牙」 (ch. 58); the owner's to decide.

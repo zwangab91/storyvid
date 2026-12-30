@@ -509,7 +509,8 @@ the requests and an upstream change ports line by line.
   beat's keyframe, a mask of the area and the text to the edit endpoint of the run's picture model, which must be one with
   a `mask` setting in `models.toml` (GPT 2.6 Image through fal.ai). Such a model repaints the whole frame all the same, so
   the run takes only the area from its answer and lays it on the old picture with a soft edge inside the area. Whatever
-  the area covers is painted anew, so it is drawn tight round what changes (points in the picture's pixels). Every take
+  the area covers is painted anew, so it is drawn tight round what changes (points in the picture's pixels); but round a
+  thing to be taken away it is drawn about 10 px wider, or the soft edge keeps that thing's outline. Every take
   is kept in the scene's `pictureEdits`; the first becomes the keyframe, `"use": 2` puts in another free, and the same
   manifest again pays for nothing. A clip that opened on the old picture is dropped, as for `"visual"`. Paperwing has no
   such step: its Generate draws the keyframe anew, everything in it included. For a picture the owner likes with one thing
