@@ -113,6 +113,7 @@ side as 俱相類, "all of a kind". That is the ground for lending. The film doe
 | F41 | A strong servant takes the heated stalk; the children stand back from it | 健僕取将仍疾走兒童却立避其鋒 | 范成大, 爆竹行 |
 | F42 | In later times paper wrapped round gunpowder, which goes off with a bang, is also called 爆竹 | 後世以紙裹火藥，爆火發聲，亦稱爆竹 | 清稗類鈔, 爆竹 |
 | F43 | In old times it was done on New Year's morning, but in Suzhou (12th c.) on the night of the 25th | 古以歳朝而吴以二十五夜 | 范成大, preface to 臘月村田樂府 |
+| F44 | The old year goes out in the sound of the bursting bamboo | 爆竹聲中一嵗除 | 王安石, 元日 (王荆公詩註 卷41) |
 
 ## Characters
 
@@ -234,6 +235,7 @@ mirror a picture.
 | 24 | 噼——啪！ | F8, F12 |
 | 24 | 这就是爆竹。 | F30, F35 |
 | 24 | 一声，两声，十声，百声，外头那个声音，听不见了。 | F12, F24, F31; ours: a Song poem's count (Suzhou, 12th c.) put into this New Year's morning, and that his voice is gone |
+| 24 | 旧的一年，也跟着走了。 | F44; ours: 也跟着, that it goes the way he went |
 | 25 | 天亮了，大家拜年，先给最小的道喜：又长大一岁啦！ | F32, F33; ours: the daylight |
 | 26 | 从那以后，年年过年，鸡一叫，头一件事就是烧爆竹。 | F29, F30, F31; ours: 从那以后, that this family's New Year was the first |
 | 26 | 后来，人们用纸卷起火药，做成了鞭炮。 | F35, F36, F42 |
@@ -247,7 +249,7 @@ mirror a picture.
 
 ## Ours
 
-**Most of this film is ours.** Of its 86 sentences, 69 hold something of ours: 18 of them are ours entirely, 51 build on
+**Most of this film is ours.** Of its 87 sentences, 70 hold something of ours: 18 of them are ours entirely, 52 build on
 a quoted text. Only 17 rest wholly on the books. In the mountain story (¶6–20) nearly every sentence holds something of ours. The old book gives
 山臊's habits in 95 characters; **the plot is ours**: who meets him, the order of things, the quarrel, the bad night, the
 girl's choice, the village.
@@ -343,7 +345,7 @@ The additions, the largest first, for the owner to approve or strike out. None c
 
 ## For the owner
 
-1. **The share that is ours** (69 of 86 sentences; the whole plot). The film no longer says so itself (¶6). Should the
+1. **The share that is ours** (70 of 87 sentences; the whole plot). The film no longer says so itself (¶6). Should the
    video description say that the tale of how the custom began is ours? Recommended, since the title promises an origin.
 2. **He comes before dawn on New Year's Day** (¶22, ¶24; Ours 4): keep it for the fright, or strike it to stay further from 年兽?
 3. **The turned stones** (¶4, ¶27) are his cousins' habit, told as his. Keep, or let him only catch crabs, as his own entry says?

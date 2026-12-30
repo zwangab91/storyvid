@@ -153,12 +153,12 @@ the "never" at the end of each look says how.
 | 6 | "Have mercy!" said the man. | F13 |
 | 6 | "Without it my wife would die." | F13 |
 | 7 | "Then take all you like," said the enchantress, "but give me the child she will have. | F14 |
-| 7 | I will care for it like a mother." | F14 |
+| 7 | It shall have everything it needs, and I will care for it like a mother." | F14 |
 | 7 | In his fear, he promised. | F15 |
 | 8 | As soon as the baby was born, the enchantress came. | F16 |
 | 8 | She named the girl Rapunzel, after the leaves, and took her away. | F16; ours: "after the leaves", said for the listener |
 | 8 | And the cradle by the little window stood empty. | ours: the parents' loss as one quiet picture; the book says nothing more of them |
-| 9 | Rapunzel grew to be the loveliest child under the sun. | F17 |
+| 9 | Rapunzel had everything she needed, and she grew to be the loveliest child under the sun. | F14, F17; ours: that the promise of ¶7 was kept (the book says nothing of these years) |
 | 9 | But when she was twelve, the enchantress shut her away from all the world, in a tower in the forest. | F18, F35 |
 | 9 | Thorns grew thick beside it, and it had no stairs and no door, only a little window at the top. | F18, F42; ours: the thorns named here, before the king's son falls into them |
 | 10 | There she grew up, alone. | F22, F23; ours: "grew up", for the book's few years, so that she is a grown young woman when the king's son comes |
@@ -215,7 +215,7 @@ the "never" at the end of each look says how.
 
 ## Ours
 
-23 of the 75 sentences have something of ours, and three of those are wholly ours: the empty cradle (¶8), "He stood still
+24 of the 75 sentences have something of ours, and three of those are wholly ours: the empty cradle (¶8), "He stood still
 and listened" (¶28) and the last sentence of the film (¶32). No event of the book is changed or given another cause.
 On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on): "and her song went out over the trees, as far as it liked"
 went from the last sentence (her voice had always gone out over the trees, ¶10), and the thorns stand beside the tower, no longer
@@ -261,8 +261,8 @@ makes a person better or worse than the book does, it says so.
 - That the wife knew she could get none of it (F5); the husband's question "was fehlt dir, liebe Frau?" (F6), and that
   his wife saw the plant from the window, said a second time to the enchantress (F13).
 - That he digs "in aller Eile" (F8), and that the second climb is again at dusk (F11): the picture shows both.
-- That the enchantress's anger gives way when she hears why he stole, and "es soll ihm gut gehen" (F14). Without them she
-  is **a little harder** than the book's at the bargain; "Then take all you like" and "like a mother" still carry it.
+- That the enchantress's anger gives way when she hears why he stole (F14). "Es soll ihm gut gehen" is back since 2026-12-30
+  (¶7, and kept in ¶9): the tower is built by someone who promised to be a mother.
 - The first, general telling of the call (F19, F21): see Ours, 7. That the hair falls "zwanzig Ellen" (F21): "all the way
   to the ground".
 - That "a few years" pass in the tower (F22): "There she grew up" says more (Ours, 4). That he rides home after the
@@ -392,7 +392,7 @@ in sun; the wild land by day · ¶28–30 a bright morning · ¶31 day · ¶32 a
 **The captions.** The plant and the girl share a name in the book, so both are 莴苣 (the girl 莴苣姑娘, as in the title; 莴苣
 in the rhyme and at the naming). *Zauberin* is 女巫 throughout. The German text never says *Hexe*, a witch, but Adelung
 (vol. 4, 1801, p. 1657) gives *Zauberer*, feminine *Zauberinn*, as "im gemeinen Leben eine Hexe", so the word is fair (For
-the owner, 3). Dame Gothel is 戈特尔太太. The king's son is 国王的儿子 when he first rides by and 王子 after that.
+the owner, 3). Dame Gothel is 教母 (Gothel is a dialect word for godmother; 戈特尔太太 would sound like a neighbour). The king's son is 国王的儿子 when he first rides by and 王子 after that.
 
 **Length.** 869 words, about 405 s and 51 beats by `storylen.py`: over the 360 to 380 s aimed at.
 

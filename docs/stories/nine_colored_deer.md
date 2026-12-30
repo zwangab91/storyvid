@@ -193,6 +193,7 @@ background, no worn-mural texture, no small forest animals around the deer.
 | 23 | 国王替自己的百姓羞愧，问那个人："它救了你，你怎么反倒要杀它？" | F31 |
 | 23 | 一连问了三遍。 | F31 |
 | 23 | 那个人一句话也答不出来。 | ours: the sutra gives him neither shame nor an answer here |
+| 24 | 九色鹿没有求国王罚那个人。 | F32; ours: said outright; the sutra tells of no such request, and ends the tale on 忍辱如是 |
 | 24 | 国王放走了九色鹿，下令："从今往后，谁敢追赶这头鹿，重重地罚！" | F32; ours: "punished severely", for death with his five degrees of kin |
 | 24 | 他空着手，回王宫去了。 | F33; ours: the empty hands, answering 有什么得不到的 (F17) |
 | 25 | 从此，人人都知道九色鹿在哪里，可是再也没有人来害它。 | F32, F34; ours: that everyone knows where it is |
@@ -207,7 +208,7 @@ background, no worn-mural texture, no small forest animals around the deer.
 
 ## Ours
 
-Of the 61 sentences, 34 rest wholly on the book, 25 have something of ours and 2 are wholly ours (one each in ¶4 and
+Of the 63 sentences, 35 rest wholly on the book, 26 have something of ours and 2 are wholly ours (one each in ¶4 and
 ¶23). No event is added or moved. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on): the last paragraph went (today's Ganges, and a little deer
 that is not afraid), with the deer's rings (now the sutra's own words, that they lived and grazed with it, ¶26) and
 "tired" (¶15). What stays, the largest first, for the owner to approve or strike out:
@@ -270,8 +271,8 @@ its enemy in life after life). The deer is as in the book.
   孙陀利; the king as the Buddha's father 悦头檀 (version two) or 鹙鹭子 (六度集经). A child knows none of them, and
   naming the man would turn the end from kindness to an enmity; unnamed, he is only a greedy man, not a lasting enemy. The film keeps the two that matter, the crow and the
   deer. That Ananda had a devoted heart and found the way (阿難有至意得道) goes with them.
-- **Forbearance** (忍辱如是), the sutra's own last word on the tale, and its other teaching names (菩萨, 波罗蜜): not
-  explained, not preached (For the owner, 6).
+- **The words** forbearance (忍辱如是), 菩萨 and 波罗蜜: not said. Forbearance itself is now shown (¶24: the deer does not ask
+  for the man to be punished).
 - **From 六度集经**: the names 修凡, 摩因光 and 和致; the man's foul breath; crossing the river; the god who tests the
   king by sending deer to eat all the crops; the queen's death.
 - The words of 诸天龙神 in the man's cry (gods and dragons): two gods are enough, and a named dragon would be drawn.
@@ -313,8 +314,8 @@ deer's leap into the sky were added for the film.
    of ours would fit after the king comes home: 王后呢，只好自己从床上起来了。
 5. **The punishment.** The film's king says 重重地罚, "punished severely"; in the sutra whoever chases the deer is put to
    death with his whole family. Approve the softer words, or ask for the book's: 谁敢追赶这头鹿，全家都是死罪！
-6. **The point of the story.** The sutra says that its point is forbearance (忍辱) toward an enemy of many lives. The film
-   leaves that out and keeps compassion, the sutra's other sentence, as "man or beast, I would carry them all to the shore".
+6. **The point of the story.** The sutra ends on two things: compassion, and forbearance (忍辱) toward an enemy of many lives.
+   The film carries the first in ¶4 and ¶28, and since 2026-12-30 the second in one plain sentence (¶24: 九色鹿没有求国王罚那个人).
 7. **The deer listening at the water every evening** (¶27) is ours. The film ends, as the sutra does, on the Buddha's words; the sutra's
    peace, the deaths of those in the tale and the teaching are left out.
 

@@ -113,6 +113,7 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 | F53 | 禹 worked in the pouring rain, with the wind for his comb; he opened the rivers and led them out | 禹沐浴霪雨，櫛扶風，決江疏河 | 淮南子·脩务训 |
 | F54 | 麻姑 has lived long: she says that she and 王方平 have not met for more than five hundred years | 忽已五百餘年 | 神仙传 卷3, 王远 |
 | F55 | Her work is so small that nobody can see it; people laugh, the poet admires her: she does not ask when it will end, and gives her whole life to it | 渺渺功難見，區區命已輕。人皆譏造次，我獨賞專精。豈計休無日，惟應盡此生 | 韩愈《学诸进士作精卫衔石填海》, 全唐诗 卷343 |
+| F56 | On the same western mountains many birds carry twigs; magpies and swallows build nests with them for themselves | 西山銜木眾鳥多，鵲來燕去自成窠 | 顾炎武, 精衛 (17th century) |
 
 ## Characters
 
@@ -210,8 +211,8 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 | 18 | 到了商汤做王的时候，八年里有七年大旱，江河都干了，东海却一点儿也没有浅。 | F28 F32 |
 | 18 | 石头晒得滚烫，精卫衔起一颗，还是向东飞。 | F9 F32; ours: the hot stone in her beak |
 | 19 | 一年又一年，东海还是那片东海。 | F29 |
-| 19 | 精卫又飞来了。 | F9 |
-| 19 | 她的嘴里，衔着一颗石子。 | F9 F16 |
+| 19 | 西山上，喜鹊衔着树枝，飞回去给自己搭窝。 | F56 |
+| 19 | 精卫衔起一颗石子，又飞向东海。 | F9 F16 |
 | 20 | 不知又过了多少年，仙女麻姑从海上飞过，低头一看。 | F38 F40; ours: that she flies over the sea and looks down |
 | 20 | 她说："海水比我上次来的时候，浅了差不多一半。 | F40 |
 | 20 | 难道，它要变成陆地了吗？" | F50 |

@@ -193,7 +193,8 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 18 | "Never look down on someone who helped you when you were in need." | F51 |
 | 19 | So she picked the frog up with two fingers, carried him upstairs and put him in a corner. | F52 |
 | 19 | When she was in bed, he came creeping across the floor. | F53 |
-| 19 | "Lift me up, or I'll tell your father." | F53 |
+| 19 | "I want to sleep just as well as you do. | F53 |
+| 19 | Lift me up, or I'll tell your father!" | F53 |
 | 20 | Then she was furious. | F54 |
 | 20 | She snatched him up and threw him with all her might against the wall. | F54 |
 | 20 | "Now you will have your rest, you horrid frog!" | F55 |

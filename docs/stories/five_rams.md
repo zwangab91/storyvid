@@ -146,6 +146,7 @@ F75 speak against the film (Ours 4 and 6).
 | F74 | Against the film: wheat is sown when the late rice is in, and cut in the first month | 晚禾既獲，即開畦以種小麥，正月而收 | 广东新语 卷14, 麦 |
 | F75 | Against the film: Guangzhou is hot, and wheat sown there comes up but sets no grain | 廣州地熱，種麥則苗而不實 | 岭表录异 卷中 |
 | F76 | The hill people of eastern Guangdong sow the five grains with knives, without a plough | 其人耕無犁鋤，率以刀治土種五穀，曰刀耕 | 广东新语 卷7, 佘人 |
+| F77 | Of Guangzhou's many other names, "City of Rams" and "City of Rice Ears" are the best known, and both come from this legend | 广州众多别名中，“羊城”“穗城”最广为人知。这两个别名源于五仙乘羊赠穗的美丽神话 | 广州日报大洋网, 2022-12-09 (the oldest book with 穗城 was not found) |
 
 ## Characters
 
@@ -253,8 +254,8 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | 20 | 可是这一回，家家的米缸是满的，锅里冒着热气。 | F3; ours: the wish seen come true |
 | 20 | 阿妹成了阿婆，用那只小陶碗，给最小的孩子盛了满满一碗饭。 | ours: 阿妹 grown old, the full bowl |
 | 21 | 后来，楚庭长成了大城。 | F67 F68 |
-| 21 | 小山脚下，大榕树旁，盖起了五仙观。 | F24 F15 F72; ours: beside the banyan of ¶3 |
-| 21 | 大石头上，仙人的脚印里有一汪清水，天再旱也不干。 | F17 F69; ours: that the immortal's print and this print are one |
+| 21 | 大家忘不了那株稻穗，也叫它穗城，稻穗的穗。 | F77; ours: that they could not forget it, and which 穗 it is |
+| 21 | 小山脚下盖起了五仙观，大石头上，仙人的脚印里有一汪清水，天再旱也不干。 | F24 F72 F17 F69; ours: that the immortal's print and this print are one |
 | 21 | 春天和秋天，人们来求个好收成，把石头羊摸得又光又亮。 | F14 F7 |
 | 22 | 如今，这座城叫广州，人们还叫它羊城。 | F23 |
 | 22 | 大年三十的晚上，江边的窗子里亮起了灯，油锅里的煎堆滚得又圆又黄。 | F53 F73; ours: the last picture |
