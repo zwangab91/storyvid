@@ -68,6 +68,8 @@ than its line, $0.11 a beat for everything else with the pictures drawn again be
 
 - **九色鹿** names the house look `people` for now. Add the Indian one first (the text is in `nine_colored_deer.md`, Working
   notes) and show it with the first character sheets.
+- **哪吒 in the Monkey King films** keeps the hair of the style trial's first pictures (the owner's choice, 2026-12-30, and the
+  book's: two hair-knots, a fringe, hair above the shoulder). No shaved head.
 - **Monkey King, Parts 2 to 7**: one body, a different dress at each stage (`monkey_king_series.md`, section 3): lock the cast.
 - **神农 and 精卫**: one 炎帝 for both (locked cast), with an older look for the end of 神农.
 - **哪吒**: two designs, six arms in Part 4 and eight in his own film.

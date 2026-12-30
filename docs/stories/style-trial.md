@@ -65,9 +65,11 @@ Year and temple, wooden puppets, woodcut, textured picture book, ink with light 
 Three independent reviewers of the first sixteen sets (each shown the pictures only) found two faults that come from
 our own character descriptions and not from any look: the deer's nine colours in broad patches read as a rainbow flag,
 and 哪吒 with a fringe and long hair reads as a girl. `styles/cn_redesign` (the battle and the two deer scenes, four
-sheets) gives both a new description: a fawn coat with rows of small dapples in eight more colours, and a boy's shaved
-head with two tied tufts, as in old Chinese pictures of children (`pw_style_redesign_mural.json`,
-`pw_style_gpt_redesign_*.json`).
+sheets) gives the deer a new description, a fawn coat with rows of small dapples in eight more colours
+(`pw_style_redesign_mural.json`, `pw_style_gpt_redesign_*.json`). It also gave 哪吒 a shaved head with two tied tufts, and
+the four sets are drawn that way. **That was a mistake, taken back on 2026-12-30:** the owner prefers the first 哪吒, and the
+book agrees (ch. 4, 「總角才遮顖，披毛未蓋肩」, `monkey_king_4.md` F39: two small hair-knots, the hair not yet to the shoulders).
+The folder has his first description again. A reader's "reads as a girl" is no reason to leave the book.
 
 Manifests: `paperwing/runs/pw_style_*.json`, each with its own small budget.
 
@@ -108,8 +110,9 @@ with three hands (GPT woodcut and epic-3d). Kling draws the finest materials and
 deer, human legs on 精卫, two joined bodies for 哪吒; its ink set is the exception, clean and the best of
 the three inks (Claude's view). In nearly every set 精卫 still holds the pebble while the ripples spread.
 
-**The redesign** (`paperwing/runs/styles/cn_redesign/`) worked in all four sets: a fawn deer with rows of coloured petal
-dapples instead of a rainbow, 哪吒 plainly a boy with a shaved head and two tufts, the man lying along the deer's back.
+**The redesign** (`paperwing/runs/styles/cn_redesign/`): the deer worked in all four sets and stays, a fawn deer with rows
+of coloured petal dapples instead of a rainbow (nine colours and snow-white antlers, as the sutra has it), the man lying
+along its back. The shaved 哪吒 is dropped: he keeps his fringe, his two hair-knots and his hair cut above the shoulder.
 
 **Cost.** $44.58 in all: Gemini $23.81 (467 pictures, by usage), GPT 2.6 Image $13.68 (189, estimated from fal's token
 prices, not a bill), Kling $7.09 (78 pictures, list price; $1.79 of it is two runs whose requests were refused, which fal's
