@@ -1,7 +1,7 @@
 # 冰雪女王（安徒生 1844）的文化内核
 
 底本：H. C. Andersen, *Sneedronningen. Et Eventyr i syv Historier*（1844 年 12 月 21 日出版，扉页 1845；评注本 VII 印作"21.12.1845"，当是笔误，《贝林时报》1844 年 12 月 23 日已有书评）。
-稿子：`paperwing/runs/snow_queen_long_en.txt`（26 段，1,044 词）。¶ 按空行分段计数，歌谣也算一段。
+稿子：`paperwing/runs/snow_queen_long_en.txt`（29 段，1,117 词）。¶ 按空行分段计数，歌谣也算一段。
 中文名一律用《冰雪女王》，不用《白雪皇后》。
 
 ## 内核一句话
@@ -72,42 +72,21 @@
 
 | 面 | 稿子在哪里 | 力度 | 听的人会带走什么 |
 |---|---|---|---|
-| 镜子与碎片 | ¶1–2 "you saw only what was wrong"；¶7 扯玫瑰；¶19–20 化开 | **强** | 碎玻璃让人只看见坏处 |
-| 冰冷的理智 | ¶8 "only his times tables came out"；¶17 拼"永恒" | **有但弱** | 他变坏了、变冷了。听不出他是**变聪明了却没了心**；拼字像女王随便出的一道难题。雪花、理智的镜子、他自以为重要，都删了 |
-| 孩子的心 | ¶14 "It is in her heart." | **有但弱** | 她勇敢、心好。**"因为她是孩子"被删了**，于是 ¶23 "Unless you become like children" 来得没有铺垫 |
-| 圣诗、祷告 | ¶6、¶8 对 ¶16、¶19、¶24–25 | **强** | 同一首歌，先唱，后懂 |
-| 女孩救男孩 | ¶9–20 | **强** | 她光着脚走到世界尽头，用眼泪救了他 |
-| 长大仍是孩子 | ¶22–26 | **强** | 原书末句，不动 |
+| 镜子与碎片 | ¶1–2，¶2 "you saw only what was wrong"；¶7 扯玫瑰；¶22–23 化开 | **强** | 碎玻璃让人只看见坏处 |
+| 冰冷的理智 | ¶8 看雪花 "Much more interesting than real flowers! Not one fault in them!"，害怕时 "only his times tables came out"；¶20 拼冰 "he thought nothing was so important"，拼不出"永恒" | **有但弱** | 他只爱没有毛病的雪花，丢了祷文，把拼冰看得比什么都要紧。可是没有一处说他**变聪明了却没了心**：没有放大镜，没有人夸他脑袋好，冰湖也没有"理智的镜子"这个名字 |
+| 孩子的心 | ¶17 "It is in her heart, for she is a sweet, innocent child." | **强** | 她的力量就是她的心，因为她是个孩子。¶26 "Unless you become like children" 和 ¶29 "children at heart" 都从这里来 |
+| 圣诗、祷告 | ¶6、¶8 对 ¶19、¶22、¶27–28 | **强** | 同一首歌，先唱，后懂 |
+| 女孩救男孩 | ¶10–23 | **强** | 她光着脚走到世界尽头，用眼泪救了他 |
+| 长大仍是孩子 | ¶25–29 | **强** | 停在原书的末句，不动 |
 
-**总评**：骨架和结尾已经是内核；缺的是正中间那一块冰：冷的**理智**。现在的稿子讲"冷心对热心"，安徒生讲的是"冷的聪明对热的心"。补三处，都是书里的原话。结尾不改。
+**总评**：骨架、格尔达的心和结尾就是内核；弱的是正中间那一块冰：冷的**理智**。稿子让人看见它（没有毛病的雪花、乘法口诀、拼冰），却没有点明，所以听起来更像"冷心对热心"，而安徒生讲的是"冷的聪明对热的心"。
 
 ## 建议修改
 
-三处合计约多 45 词（约 21 秒）。只取两处时，取前两处。
+**不必加新的意思，结尾不改。** 若要让"冰冷的理智"更清楚，书里有两样现成的东西，稿子没有用：
 
-### 1. ¶8（服务"冰冷的理智"；40 词改为 61 词）
-
-> When winter came, Kay held a magnifying glass over the snowflakes. "Much more interesting than real flowers! Not one fault in them, if only they don't melt!" Then he hitched his little sledge behind a great white sleigh, and off they raced into the whirling snow. Frightened, he tried to say the Lord's Prayer, but only his times tables came out.
-
-> 冬天来了，加伊拿着放大镜看雪花。"比真的花有意思多了！一点儿毛病也没有，只要它们别化掉！"后来，他把自己的小雪橇拴在一辆白色的大雪橇后面，一下子就冲进了漫天飞雪。他害怕了，想背主祷文，可背出来的，全是乘法口诀。
-
-出处：第二个故事，Brændeglas 一段，几乎逐句。前接 ¶7 扯掉真玫瑰，后应 ¶19 眼泪化冰（"别化掉"）；乘法口诀也不再突然。画面：放大镜下一朵星星似的雪花。代价：删去大雪橇"绕着广场跑"，可以画出来。
-
-### 2. ¶14（服务"孩子的心"；只多 7 词）
-
-> Night and day he ran, under the northern lights, to a wise woman's house. "Give Gerda the strength of twelve men," he begged. The woman drew him aside, so that Gerda should not hear. "I can give her no greater power than she has. See how people and animals all help her, and how far she has come on bare feet! It is in her heart, for she is a sweet, innocent child. Take her to the bush with red berries, where the Snow Queen's garden begins, and hurry back. Only she can get the glass out of Kay."
-
-> 北极光下，驯鹿日日夜夜地跑，跑到了一个有智慧的女人家里。"请给格尔达十二个大汉的力气吧。"它恳求说。女人把它拉到一边，不让格尔达听见。"她自己的力量，比我能给的还要大。"她说，"你看，人也好，动物也好，个个都来帮她，她光着一双脚，走了这么远！那力量就在她的心里，因为她是一个善良、天真的孩子。冰雪女王的花园，是从长红果子的树丛那里开始的。把她送到那儿，你就赶快回来。只有她，才能把碎片从加伊身上取出来。"
-
-出处："hun er et sødt uskyldigt Barn"。这半句早先的稿子里有，1d9f3af 那次修改时掉了；`docs/stories/snow_queen.md` 的 Working notes（Register 一条和 Plants and payoffs 表）至今还写着它在。它是 ¶23 和 ¶26 的伏笔。
-
-### 3. ¶17（服务"冰冷的理智"；71 词改为 88 词）
-
-> The Snow Queen's palace had a hundred halls, empty and shining, and a frozen lake she called the Mirror of Reason, the best thing in the world. There sat Kay, blue with cold, fitting pieces of ice together like a puzzle, and he thought nothing was so important. "Make the word Eternity," she said, "and you shall be free, and have the whole world and a pair of new skates." Then she flew off to powder the volcanoes with snow. He tried and tried, but he could not.
-
-> 冰雪女王的宫殿有一百座大厅，空荡荡，亮闪闪，还有一片结了冰的湖。她管它叫"理智的镜子"，说那是世界上最好的东西。加伊就坐在那里，冻得浑身发青，像拼图一样，把一块块冰拼来拼去，觉得什么事也没有这个要紧。"拼出'永恒'这个词，"她说，"你就自由了，整个世界都给你，再加一双新冰鞋。"说完，她就飞走了，给火山撒雪去了。他拼了又拼，可是怎么也拼不出来。
-
-出处：第七个故事，Forstandens Speil、"af den allerhøieste Vigtighed"。"理智"一词六岁孩子未必懂，但当名字听无妨；若嫌难，可只留"and he thought nothing was so important"半句。
+- **放大镜**（¶8；第二个故事，Brændeglas 一段）：书里他是拿着放大镜看雪花的，末了还有半句"只要别化掉"，正好前应 ¶7 扯掉的真玫瑰，后应 ¶22 化冰的眼泪。不说出来，也可以画出来：镜片底下一朵星星似的雪花。
+- **"理智的镜子"**（¶20；第七个故事，Forstandens Speil）：那片冰湖的名字。"理智"一词六岁孩子未必懂，但当名字听无妨。
 
 ## 出处表
 

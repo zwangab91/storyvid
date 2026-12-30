@@ -73,7 +73,7 @@ Not told in the film: F2 as a sentence, F8, F12, F23–F31, F33–F35. F16 is an
 | F33 | Knots were how things were governed before | 及神農氏，結繩為治 | 说文解字·叙 |
 | F34 | 休, to rest: a man against a tree | 止也从人依木 | 说文解字, 休 |
 | F35 | Deceit had already sprouted while knots still ruled; then Cangjie made writing | 庶業其繁，飾偽萌生 | 说文解字·叙 |
-| F36 | 郑玄 and 王肃 on the knots: a knot was tied to remember a matter, and its size showed the size of the matter. 《尚书正义》 quotes 郑玄 with the rope, as F9 has it; 《周易注疏》 卷12 quotes him with the knot itself: 事大大結其繩事小小結其繩, a big matter a big knot, a small matter a small one (read in the 四庫 copy kept with 伏羲, `src21/fuxi/zhouyi_zhushu.txt`) | 言結繩者當如鄭注云為約事大大其繩事小小其繩王肅亦曰結繩識其政事是也 | 尚书正义, preface |
+| F36 | 郑玄 and 王肃 on the knots: a knot was tied to remember a matter, and its size showed the size of the matter. 《尚书正义》 quotes 郑玄 with the rope; 《周易注疏》 卷12 quotes him with the knot itself: 事大大結其繩事小小結其繩, a big matter a big knot, a small matter a small one (read in the 四庫 copy) | 言結繩者當如鄭注云為約事大大其繩事小小其繩王肅亦曰結繩識其政事是也 | 尚书正义, preface |
 | F37 | Among the Han slips from 居延 one has only the two characters 蒼頡 left, and another begins with them, with a wrong character at the end | 蒼頡(（19）97、8)…蒼頡作書，以教後詣 | the slips listed with 苍颉篇 |
 
 ## Characters

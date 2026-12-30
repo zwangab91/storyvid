@@ -68,7 +68,6 @@ for f in D['films']:
     clean = lambda t: re.sub(r'\*\*|`|^(?:Left out|Against the film): |\s*\(for the pictures only\)|, F\d+[a-z]?(?=[);,.]|$)|\s*\(F\d+[a-z]?\)', '', t)
     (OUT / f'{n}.json').write_text(json.dumps({'p': paras, 'f': {k: [clean(x) for x in v] for k, v in facts.items() if k in used}}, ensure_ascii=False, separators=(',', ':')))
     print(f"{f['n']:>2} {n:18} {f['min']} min  book {count[0]} partly {count[1]} ours {count[2]}")
-D['dims'] = ['Spirit', 'faithful to the book', 'shape', 'ending', 'transitions', 'voice', 'music of the words', 'pictures', 'right for children']
 page = (HERE / 'page.html').read_text()
 assert page.count('/*DATA*/') == 1
 (OUT / 'index.html').write_text(page.replace('/*DATA*/', json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))

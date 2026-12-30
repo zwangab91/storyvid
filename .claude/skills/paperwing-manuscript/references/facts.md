@@ -69,4 +69,8 @@ translation and the story file, and this brief:
 > story** / **unsupported, not marked** / **small**), and a corrected sentence in the manuscript's language and voice.
 > Then list the additions marked `ours` that you would not allow, and why. If a part is clean, say so in one line.
 
+**Check again after every rewrite, however small.** On 2026-12-30 all 25 scripts of the batch, already checked once, were held to their books again after the
+owner asked for fidelity, and 24 had something to put back or take out: a reason of ours for what the book leaves unexplained, a softened scolding, a boast
+drawn as fact, an episode dropped to save time. A clean check doesn't prove there is nothing left: later readers still found a few.
+
 A finding that changes the story is always fixed. An unsupported detail is cut, corrected or marked `ours`.

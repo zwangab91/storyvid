@@ -99,6 +99,7 @@ The numbers do not all run on; a missing one has no row.
 | F94 | The Buddha's order: stop fighting, open the ring, and let him come out | 佛祖傳法旨：「教雷將停息干戈，放開營所，叫那大聖出來 | 西遊記 第七回 |
 | F90 | One somersault carries him a hundred and eight thousand li | 會駕觔斗雲，一縱十萬八千里 | 西遊記 第七回 |
 | F91 | The Buddha opens his right hand, no bigger than a lotus leaf | 伸開右手，卻似個荷葉大小 | 西遊記 第七回 |
+| F95 | The men at the furnace all pull at him, and he puts them down one by one, like a white-browed tiger gone mad | 慌得那架火、看爐與丁甲一班人來扯，被他一個個都放倒，好似癲癇的白額虎，風狂的獨角龍 | 西遊記 第七回 |
 | F92 | The novel closes its chapters with the storyteller's formula | 畢竟不知那猴王性命何如，且聽下回分解 | 西遊記 第六回 |
 
 ## Characters
@@ -192,6 +193,7 @@ the Great Sage; hooks through his shoulders.
 | 12 | 老君来开炉取丹。 | F45 |
 | 12 | 大圣正揉着眼睛流眼泪，忽然看见一道亮光，纵身就跳！ | F46, F83 |
 | 12 | 咣当一声，他蹬倒了八卦炉。 | F47; ours: the sound (the book: 唿喇一聲) |
+| 12 | 看炉的、扇火的一齐来拉，被他一个个放倒，活像一只发了疯的大老虎。 | F95 |
 | 12 | 老君伸手去抓，被他一甩，摔了个倒栽葱。 | F48 |
 | 13 | 大圣的金甲熏黑了，两只眼睛通红，红里透着金光，从此就叫火眼金睛。 | F44; ours: the blackened mail, and the gleam of gold in the red |
 | 13 | 他从耳朵里掏出绣花针，迎风一晃，又是那根金箍棒。 | F49 |
@@ -290,7 +292,7 @@ In the pictures only: **no crown after the furnace**; every look marked `silent:
   which is ours; the book is silent.
 - **The hooks** (¶9, ¶11) are the book's: they are what stops his changes. The book puts them through his collarbones; the film only says
   that they locked him, and the pictures show ropes and closed hooks round him, never through him, no wound.
-- **Length**: 1,454 characters, about 470 s by `storylen.py`, 59 beats (60 is the limit).
+- **Length**: 1,486 characters, about 480 s by `storylen.py`, 60 beats (the limit).
 
 ## Working notes
 

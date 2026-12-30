@@ -5,11 +5,11 @@
 
 ## 内核一句话
 
-**新年前夜，满街没有一个人看她一眼；她却在几根火柴的光里，看见了没人给过她的暖、饱、美和疼爱，最后被世上唯一疼过她的外婆抱走；早晨人们停下来，看见的只是一把烧过的火柴。**
+**新年前夜，没有一个人买过她一根火柴，没有一个人给过她一个铜板；她却在几根火柴的光里，看见了没人给过她的暖、饱、美和疼爱，最后被世上唯一疼过她的外婆抱走；早晨人们看见的，只是一把烧过的火柴。**
 
-再短一点：没有人看见她，也没有人知道她看见了什么。
+再短一点：没有人买，没有人给，也没有人知道她看见了什么。
 
-**把握**：很有把握。原文的骨架就是一串"没有"：没有人买，没有人给（"Ingen havde den hele Dag kjøbt af hende; Ingen havde givet hende en lille Skilling"）；火柴光里没有冷、没有饿、没有怕（"ingen Kulde, ingen Hunger, ingen Angst"）；最后，没有人知道（"Ingen vidste"）。把"看见"放在正中，是我们的综合，但开头、结尾和四次火光都指向它。
+**把握**：很有把握。原文的骨架就是一串"没有"：没有人买，没有人给（"Ingen havde den hele Dag kjøbt af hende; Ingen havde givet hende en lille Skilling"）；火柴光里没有冷、没有饿、没有怕（"ingen Kulde, ingen Hunger, ingen Angst"）；最后，没有人知道（"Ingen vidste"）。把"看见"放在正中，是我们的综合，但四次火光和结尾都指向它。
 
 **最强的对手**：
 1. "控诉冷漠的、贫富悬殊的社会"。中国课堂的主流读法，西方也有（Hugus 1999）。它抓得住开头和早晨，抓不住中间那几团光，更抓不住"他们在上帝那里"。
@@ -25,7 +25,7 @@
 
 ## 各面与证据
 
-### 一、没有人看见她（冷漠，不加一句指责）
+### 一、没有人买，没有人给（冷漠，不加一句指责）
 
 - 原文只记"没有人买、没有人给"，不骂谁。三样东西摆在一起，读者自己会比：每扇窗里的亮光、满街的烤鹅香、她隔着玻璃门看过的富商家的圣诞树（"gjennem Glasdøren havde seet hos den rige Kiøbmand"）。
 - 这个故事的来历就跟施舍有关。安徒生自己说，出版商弗林克（Flinch）寄来三幅画请他挑一幅写，"Billedet, jeg valgte, var en lille fattig Pige med Svovlstikker"（我挑的那幅，是一个卖火柴的穷苦小女孩）。Dal 的校注本查出：伦德比（Lundbye）这幅画早先配在 1843 年历书的一篇小文上，题目是《行善要行得好》（"Gjør vel, naar du giver"）；又说当时卖火柴"tjente ofte som alibi for regulært tiggeri, der var forbudt"（常常是乞讨的幌子，因为乞讨是犯禁的）。
@@ -73,21 +73,17 @@
 
 | 面 | 稿子在哪里 | 强度 |
 |---|---|---|
-| 一、没有人看见她 | ¶5 "no one had bought a match. No one had given her a penny … No one stopped."；¶6 窗光和烤鹅；¶13 "through the rich merchant's glass door" | **强**。三个路人是我们加的，比书里冷一点，但没有骂人 |
+| 一、没有人买，没有人给 | ¶5 "no one had bought a match. No one had given her a penny."，接着是她的样子 "how beaten down she looked, the poor little thing!"；¶6 窗光和烤鹅；¶13 "through the rich merchant's glass door" | **强**。跟书里一样，只说没有人买、没有人给，不说有谁从她身边走过，也不骂人 |
 | 二、四次火光 | ¶9–19，炉、鹅、树、外婆，伸脚、伸一只手、伸双手、张开双臂，一步步到被抱住 | **强**，全片最好的部分。velsignet 一词没有译出，作"so gentle, so kind"，不伤 |
 | 三、从不敢到全划着 | ¶7 "She dared not go home"，¶8 "If only she dared to strike one"，¶18 "Quickly, quickly, she struck all the matches … to hold on to Grandmother" | **强** |
 | 四、被接走与冻死并排 | ¶20 "They were with God." 紧接 ¶21 "But in the corner … She had died of the cold" | **强**。中文字幕保留了"她们和上帝在一起了"，这是许多中国课本删过的一句 |
-| 五、懂了一半 | ¶22 "People stopped. 'She was trying to warm herself,' they said."；¶23 两句 "No one knew" | **强**。¶5 "No one stopped" 与 ¶22 "People stopped" 前后相扣，不说一句教训 |
+| 五、懂了一半 | ¶22 "She was trying to warm herself," 人们说；¶23 两句 "No one knew" | **强**。¶5 的 "no one had bought"、"No one had given" 与 ¶23 的 "No one knew" 前后相扣，不说一句教训 |
 
-**一个什么都不知道的听众会带走什么**：大家都急着回家，没有人停下来看一个挨冻的小女孩；她在火柴光里看见了最好的东西，外婆来接她了；第二天人们停下来，可是他们不知道。这就是内核。
+**一个什么都不知道的听众会带走什么**：整整一天，没有人买她的火柴，也没有人给她一个铜板；她在火柴光里看见了最好的东西，外婆来接她了；第二天早晨，人们说她是想暖一暖自己，可是他们不知道她看见过什么。这就是内核。
 
 ## 建议修改
 
 **不改。** 五面都在，而且是用动作和画面说的，没有一处说教。23 段里 "no one / no / no one knew" 的骨架跟丹麦文一样，不要为了"更动人"再加话。
-
-想过、但不建议的：
-- 补回"看上去那么畏缩，可怜的小东西"（forkuet … den lille Stakkel, F11）：¶4–5 已经够了，加了反而是旁白在替人心疼。
-- 让 ¶5 的三个路人早晨也在人群里：那就成了点名责备，安徒生没有这样做。
 
 两处请守住：
 - ¶20 的 "They were with God." 和字幕"她们和上帝在一起了"，不要因为中国观众而删。

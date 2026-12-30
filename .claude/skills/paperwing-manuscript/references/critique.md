@@ -25,7 +25,9 @@ stories.md row.
 
 **A whole batch** also needs one reading as a batch: three fresh readers, each every text, in different orders, with the owner's own past complaints as
 the checklist (`docs/stories/panel-2026-12-30.md`). Single readings missed what only shows side by side: 17 of 25 films ended by returning to their opening.
-Choose the kinds of ending for the whole batch before drafting. Two more faults it found: a film that opens on someone about to tell a story instead of on the
+Choose the kinds of ending for the whole batch before drafting. After a rework, judge it blind: give three fresh readers the old and the new text as X and Y, in
+random order, without saying which is which, and keep the old one where they prefer it (燧人取火), unless the new one is closer to the book. Then one new panel on the
+whole batch, and no more: asking again until the scores rise measures the asking (`docs/stories/panel-2026-12-30-b.md`). Two more faults it found: a film that opens on someone about to tell a story instead of on the
 story, and words of ours in the mouth of a real teacher (the Buddha): give such a figure only what the book has him say.
 
 ## The reader's brief
@@ -51,7 +53,8 @@ Score each dimension from 1 to 5. Give one line of evidence for each, quoting th
 4. **The ending.** Does it answer the opening, changed by what happened? Is it shown in pictures rather than
    explained? Where the story allows, does it reach past the story into a lasting or present time, such as what is
    still there today, a custom, or the way the world is? Is the meaning stated at most once, plainly, and earned by
-   what came before? Say your first reaction after the last line: finished or cut off, flat or still in the ear? A promise
+   what came before? Does the film stop where its book stops, in the way that suits its kind (some endings should linger, a fable's should not)?
+   Quote anything after the book's last event that is not in the book. Say your first reaction after the last line: finished or cut off, flat or still in the ear? A promise
    or a statement with no picture reads as unfinished. If a part follows, do you want it now, and does the last line lead
    truly into it? (5: an ending you remember. 1: it stops, or it preaches.)
 5. **Transitions.** Does each paragraph hinge on the one before, through time, cause, place or light? Read only the

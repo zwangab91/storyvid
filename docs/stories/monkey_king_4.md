@@ -311,7 +311,7 @@ What is dropped, and why nothing that stays is changed by it, except where a lin
 - He strikes with a trick, from behind. It is the book's, and the film tells it straight.
 - **The troop.** Many of the monkeys stop ageing here (¶5), and in Part 6 many are caught. No part says what becomes of them; the
   book does, in ch. 28 (the series file, §4).
-- **Length**: 1,439 characters, about 465 s by `storylen.py` (6.7 min of film), over the 360 to 380 s aimed at.
+- **Length**: 1,460 characters, about 472 s by `storylen.py` (6.8 min of film), over the 360 to 380 s aimed at.
 
 ## Working notes
 

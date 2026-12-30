@@ -73,46 +73,22 @@
 | 面 | 稿子在哪里 | 强度 |
 |---|---|---|
 | 一、坚定 | ¶2、¶5、¶15、¶17、¶20 都用 "steadfast"；¶10 "trembled. But he looked straight ahead" | **强** |
-| 一、咬牙使劲 | ¶13 "He never blinked." | **弱，还略微走样**。书里是他**不让人说**自己眨眼，这里成了天生不怕。事实档案自己也写了"seems more fearless" |
-| 二、外人；"跟我一样" | ¶3 "thought she had only one, like him"；¶17 "She was steadfast too." | **强**；只是 ¶18 的眼泪跟"她也坚定"没有连上，会听成"回家了，所以想哭" |
+| 一、咬牙使劲 | ¶13 "held himself as stiff as he could. Nobody was going to say that he had blinked." | **强**。跟书里一样，是他**不让人说**自己眨过眼：他也怕，可是不肯让人看出来 |
+| 二、外人；"跟我一样" | ¶3 "thought she had only one, like him"；¶17 "She was steadfast too."，¶18 紧接着 "It touched the tin soldier so much" | **强**。他想哭，是因为她也一样坚定 |
 | 三、沉默 | ¶8 "He had only to call, 'Here I am!'"；¶18 "that would not have been proper … neither said a word" | **强**，骨气和可惜都听得见 |
-| 四、说不清 | ¶7 "Was it the troll, or only the draught?"；¶19 "gave no reason at all"；¶20 两个 "whether" | **强**；"把戏匣子"一句没有，靠画面让孩子看出那是弹簧玩具 |
-| 五、锡心与亮片 | ¶22 | **强**，没有解释，正好 |
+| 四、说不清 | ¶7 "Was it the troll, or only the draught?"；¶19 "gave no reason at all"；¶20 两个 "whether" | **强**；"把戏匣子"一句没有，¶6 只说 "a little troll on a spring"，再靠画面让孩子看出那是弹簧玩具 |
+| 五、锡心与亮片 | ¶22 "a little tin heart … burnt black as coal" | **强**，停在安徒生的最后一笔，没有解释，正好 |
 
-**一个什么都不知道的听众会带走什么**：一个只有一条腿的锡兵，遇到什么都站得直直的，心里一直想着小舞蹈家，最后变成一颗心。内核在了。要补的是：他站得直，是使劲站直的；他想哭，是因为她也一样。
+**一个什么都不知道的听众会带走什么**：一个只有一条腿的锡兵，遇到什么都站得直直的，心里一直想着小舞蹈家，最后变成一颗心。他站得直，是使劲站直的；他想哭，是因为她也一样。这就是内核。
 
-## 建议修改（两处，都很小，都是原文的句子）
+## 建议修改
 
-### 1. ¶13，让坚定看得出是"使劲"（服务于面一）
-
-现在 38 词，改后 55 词，约多 6–7 秒。
-
-> Where the plank ended, the gutter plunged into a canal. To him it was a great waterfall. The poor tin soldier held himself as stiff as he could. Nobody was going to say that he had blinked. The boat spun three or four times, filled to the brim, and the water closed over his head.
-
-字幕：
-
-> 木板到了头，水沟一下子冲进运河。对他来说，那就是一道大瀑布。可怜的锡兵把身子挺得直直的，能挺多直就挺多直。谁也别想说，他眨过一下眼睛。小船转了三四圈，灌满了水，水没过了他的头顶。
-
-- 出自 F49，逐句照原文。孩子一听就懂：他也怕，可是他不肯让人看出来。画面不用改，仍是他在船里站得笔直。
-
-### 2. ¶18，把眼泪和"她也坚定"连起来（服务于面二）
-
-现在 29 词，改后 35 词，约多 2–3 秒。
-
-> It touched the tin soldier so much that he nearly wept tears of tin, but that would not have been proper. He looked at her, and she looked at him, and neither said a word.
-
-字幕：
-
-> 这打动了锡兵，他差一点流下锡做的眼泪，可那也不合规矩。他望着她，她望着他，谁也没有说一句话。
-
-- 出自 F62（"det rørte Tinsoldaten"）。"It" 接的是 ¶17 最后一句 "She was steadfast too."，两段之间不要插别的。
+**不改。** 结尾停在安徒生停的地方（¶22，烧黑的亮片），后面不加话。¶17 最后一句 "She was steadfast too." 和 ¶18 第一句 "It touched the tin soldier so much" 要紧挨着，中间不要插别的。
 
 想过、但不建议的：
 - ¶6 补"那不过是个把戏匣子"：画面能说清，字句已经满了。
 - 补回 "that is no place for her"：¶4 的盒子和城堡已经说了。
-- 补回第一稿的末句（"锡不够做两条腿，却够做一颗心"）：那是替听众说出意思。现在停在烧黑的亮片上，更好。
-
-稿子本来就偏长（874 词）。两处合计多 23 词；如果要省，先做第 1 处。
+- 末尾替那颗锡心说一句意思（比如"锡不够做两条腿，却够做一颗心"）：那是替听众说出意思。停在烧黑的亮片上，更好。
 
 ## 出处表
 

@@ -1,13 +1,13 @@
 # 白雪公主（KHM 53）的文化内核
 
 底本：格林兄弟 1857 年第七版 *Sneewittchen*。不是迪士尼（1937）。
-稿子：`paperwing/runs/snow_white_long_en.txt`（32 段，镜子的歌谣各算一段）。¶ 按空行分段计数。
+稿子：`paperwing/runs/snow_white_long_en.txt`（33 段，镜子的歌谣各算一段）。¶ 按空行分段计数。
 
 ## 内核一句话
 
 **一个总要问镜子"谁最美"的人，嫉妒像野草一样在她心里越长越高，白天黑夜不得安宁，最后烧死的是她自己；而被她追杀的那个孩子，一次次开门，又一次次有人心疼她，活了下来。**
 
-再短一点：镜子只会比较。日子要到没有人再问它，才安宁。
+再短一点：镜子只会比较；总要去问它的人，不得安宁。
 
 **把握**：高。最硬的证据在原文的用词：定本里王后的嫉妒前后四次同"Ruhe"（安宁）连在一起；格林兄弟改了又改，"像野草"这个比喻到 1850 年才写进去。
 
@@ -61,7 +61,7 @@
 ### 五、玻璃棺材：时间停住，孩子长大
 
 - „Nun lag Sneewittchen lange lange Zeit in dem Sarg und verweste nicht"（白雪公主在棺材里躺了很久很久，没有腐坏）。原文没说她长大。
-- **可是最老的亲戚说了**。巴西莱《小女奴》（1634，Burton 英译）："she had grown as any other child of her age would, and the chests had lengthened with her"（她像同龄的孩子一样长大了，匣子也跟着她变长）。我们 ¶25 的"那个孩子长成了一位大姑娘"因此有近四百年的先例，不是凭空而来。
+- **可是最老的亲戚说了**。巴西莱《小女奴》（1634，Burton 英译）："she had grown as any other child of her age would, and the chests had lengthened with her"（她像同龄的孩子一样长大了，匣子也跟着她变长）。我们 ¶26 的"那个孩子长成了一位大姑娘"因此有近四百年的先例，不是凭空而来。
 - 唤醒她的不是吻，是仆人绊了一跤；这也是原文。
 
 ### 六、烧红的铁鞋：嫉妒烧到自己身上
@@ -92,40 +92,21 @@
 
 | 面 | 在哪里 | 强弱 |
 |---|---|---|
-| 没有安宁 | ¶5 "she was content" → ¶8 "had no rest" → ¶22 "her envious heart had rest, as far as an envious heart can" → ¶29 "She had no rest until she went to see" | **强**。一条完整的线，用的是书里的词 |
-| 嫉妒像野草，越长越高 | ¶8 只有"turned yellow and green with envy" | **有但弱**。看得到脸色，看不到它在长；故事文件"Left out"里写明为篇幅删了 |
-| 镜子只会比较 | ¶4、7、15、29；¶31 "no one asked it who was the fairest of all" | **强**。¶31 是自己加的，却是全片最准的一笔 |
-| 三次开门 | ¶16 "She looks honest"；¶18；¶21 "could resist no longer" | **强**，不责备孩子 |
-| 怜悯 | ¶9 "he took pity"；¶26 "the dwarfs took pity on him" | **强**，同一个词用了两次，和书里一样 |
-| 玻璃里的时间 | ¶24–25 "Winter after winter, the snow fell on the glass and melted" | **强** |
-| 嫉妒烧到自己 | ¶20 "even if it costs me my own life!" → ¶30 | **强**，铁鞋一句带过 |
-| 回答"第二口玻璃棺材" | ¶32 她坐在**窗**前，不在镜前 | **强**，而且一字不解释 |
+| 没有安宁 | ¶5 "she was content" → ¶8 "day and night she had no rest" → ¶23 "her envious heart had as much rest as an envious heart can have" → ¶32 "but she had no rest. She had to see." | **强**。一条完整的线，用的是书里的词 |
+| 嫉妒像野草，越长越高 | ¶8 "turned yellow and green with envy. It grew in her heart like a weed" | **强**。用的就是书里的比喻，只少"越长越高"半句；后面三次出门、¶23 的"安宁"、¶32 的"不得安宁"，都是同一棵草在长 |
+| 镜子只会比较 | ¶4、5、7、14、17、20、23、31 | **强**。她一次次问，它一次次比，最后一次（¶31）还是 "a thousand times fairer than you" |
+| 三次开门 | ¶15 "She looks honest"；¶18；¶22 "could resist no longer" | **强**，不责备孩子 |
+| 怜悯 | ¶9 "he took pity on her"；¶27 "the dwarfs took pity on him" | **强**，同一个词用了两次，和书里一样 |
+| 玻璃里的时间 | ¶25–26 "She lay there a long, long time, as if asleep, and the child became a young woman." | **强**，只有一句；长大是我们加的 |
+| 嫉妒烧到自己 | ¶20 "even if it costs me my own life!" → ¶33 "dance until she fell down dead" | **强**，照书说全，全片停在这一句 |
 
-**一个什么都不知道的听众会带走什么**：嫉妒的人从来不得安宁，最后害了自己。这是内核。小风险："Let no one in" 说了两遍，低龄孩子可能只记住"别给陌生人开门"；¶31 把重心拉了回来。
+**一个什么都不知道的听众会带走什么**：嫉妒的人从来不得安宁，最后害了自己。这是内核。那个有人心疼的孩子，故事说到 ¶29 她跟王子走了为止；最后两段（¶32–33）只看着王后。小风险：小矮人的 "Let no one in" 说了三遍（¶12、¶16、¶19），低龄孩子可能只记住"别给陌生人开门"；结尾把重心带回到嫉妒的人身上。
 
 ## 建议修改
 
-只有一处，**建议做**。**结尾（¶31–32）不改**，它比内核句说得更好。
+**不改。** 结尾停在格林停的地方（¶33，烧红的铁鞋），后面不加话。
 
-### ¶8（服务于"嫉妒像野草"）
-
-现在：
-
-> The queen turned yellow and green with envy, and had no rest. "Take the child into the forest," she told a huntsman. "Kill her, and bring me proof."
-
-改成：
-
-> The queen turned yellow and green with envy. It grew in her heart like a weed, higher and higher, and day and night she had no rest. "Take the child into the forest," she told a huntsman. "Kill her, and bring me proof."
-
-字幕：
-
-> 王后嫉妒得脸上又黄又绿。嫉妒像野草一样，在她心里越长越高，她白天黑夜都不得安宁。"把那孩子带到森林里去，"她吩咐一个猎人，"杀了她，带个凭证回来。"
-
-- **从哪里长出来**：整句就是 1857 年的原文，一个字也不是添的（"wuchsen wie ein Unkraut in ihrem Herzen immer höher, daß sie Tag und Nacht keine Ruhe mehr hatte"），原来的位置也在这里，在她叫猎人之前。
-- **为什么**：六岁的孩子不一定懂"envy"，但见过野草。有了它，后面三次出门、¶22 的"安宁"、¶29 的"不得安宁"就都是同一棵草在长；她的恶有了来由，而不只是坏。
-- **长度**：多 15 个词，约 7 秒。这部片子已约 7.1 分钟；若嫌长，去掉"higher and higher"（字幕去掉"越长越高"，改成"像野草一样，在她心里疯长"）。
-- 画面不必画野草：王后的脸和那片黄绿的影子已经够了；千万别让模型把比喻画实。
-- 顺带：`docs/stories/snow_white.md` 说 ¶25 的长大是"a true invention"，可以补一句：巴西莱 1634 已有此说。F13 也可补上"wie ein Unkraut … immer höher"。
+画面不必画野草（¶8）：王后的脸和那片黄绿的影子已经够了；千万别让模型把比喻画实。
 
 ## 出处表
 

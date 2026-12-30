@@ -526,5 +526,5 @@ The book's side is quoted in the tables above; what "people remember" is general
   Travel (¶8, ¶12, ¶17): the camera tracks beside them, or they go away from us. The robbers' seizing is one gesture, no
   blows.
 - **House look**: `"european"`.
-- **Count**: 1,116 words, about 520 s by `storylen.py`, 60 beats; 109 sentences, 101 wholly from the book, 8 partly ours,
+- **Count**: 1,117 words, about 521 s by `storylen.py`, 60 beats; 109 sentences, 102 wholly from the book, 7 partly ours,
   0 wholly ours.

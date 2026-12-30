@@ -1,8 +1,8 @@
 # 海的女儿（安徒生 1837）的文化内核
 
 底本：H. C. Andersen, *Den lille Havfrue*，见《讲给孩子们听的童话》第三册，1837 年 4 月 7 日出版。
-稿子：`paperwing/runs/little_mermaid_long_en.txt`（21 段，1,054 词）。¶ 按空行分段计数。
-结局按已定的办：先化泡沫，再到天空的女儿那里去。
+稿子：`paperwing/runs/little_mermaid_long_en.txt`（23 段，1,102 词）。¶ 按空行分段计数。
+结局跟书里一样：先化泡沫，再到天空的女儿那里去，停在安徒生的最后一句。
 
 ## 内核一句话
 
@@ -75,34 +75,18 @@
 | 面 | 稿子在哪里 | 力度 | 听的人会带走什么 |
 |---|---|---|---|
 | 两重渴望 | ¶2 花香与窗；¶6–7 灵魂与星星；¶8 "to win the prince, and a soul" | **强** | 她想要王子，也想要灵魂，升到星星那里去 |
-| 灵魂不靠别人 | ¶7 "Only a man who loved you above all … could give you a soul"；¶18 "we can make our own" | **有但弱** | 知道现在能自己挣了；但两句相隔十一段，**"不必等别人给"没有说出来**，像天上掉下的补偿 |
-| 声音，不被知道的给予 | ¶10、¶12 "And she could not tell him"；¶18 又有了声音 | 声音**强**；"给了一切而他不知"**有但弱** | 知道她说不出。最后一晚只剩"等太阳"，看不见她给了多少 |
-| 不肯杀他 | ¶14–15 | **强** | 她本可以活，却把刀扔了 |
-| 泡沫，然后天空的女儿 | ¶16–19 | **强** | 她没有死，变成了风里的好事 |
-| 孩子的末段 | ¶20 先淘气、后乖，末尾是"a whole year less to wait" | **有**，要挟的味道已淡 | 我乖，她就早一点到 |
-| 结尾 | ¶21 "The child never knows … it smells of flowers." | **强** | 看不见的好意就在窗口 |
+| 灵魂不靠别人 | ¶7 "Only a man who loved you above all … could give you a soul"；¶20 "no one has to give us one. We make our own, by doing good." | **强** | ¶20 正好回答 ¶7 祖母的话：灵魂用不着别人来给，做好事，自己就能造一个 |
+| 声音，不被知道的给予 | ¶10、¶14 "And the little mermaid could not tell him."；¶15 最后一支舞，"For him she had left her home and given her voice, and he never knew."；¶20 又有了声音 | **强** | 她说不出，给了一切，他一点儿也不知道 |
+| 不肯杀他 | ¶16–17 | **强** | 她本可以活，却把刀扔了 |
+| 泡沫，然后天空的女儿 | ¶18–22 | **强** | 她没有死，变成了风里的好事 |
+| 孩子的末段 | ¶23 照书的次序，先好孩子、后淘气的孩子，末尾是 "every tear adds a day" | **强**，Travers 说的那点"要挟"也原样在 | 我乖，她们就早一点到；我使坏，她们就多等一天 |
+| 结尾 | ¶23 "Unseen, we float into the houses where children live, and the child never knows" | **有** | 看不见的好意就在屋里。可是最后的话说的是孩子乖不乖，不是她；内核最响的地方在 ¶17 和 ¶20 |
 
-**总评**：内核已经在稿子里，而且没有一处走向电影版。¶21 是我们自己加的，却长在内核上：王子不知道，孩子也不知道，她仍然把花香送来。**结尾不改。** 只补两处，使这条线从头通到尾。上帝没有点名（"星星"代"上帝的国"），与叶君健的读法相合，我不建议动。
+**总评**：内核在稿子里从头通到尾：¶7 祖母说灵魂要靠人给，¶15 他一点儿也不知道，¶17 她扔了刀，¶20 灵魂可以自己造。没有一处走向电影版。结尾全是安徒生的，后面没有我们的话。祖母说灵魂升到"星星"那里（¶6），到 ¶22 才点出上帝的天国（"God's kingdom"）。
 
 ## 建议修改
 
-### 1. ¶18（服务"灵魂不靠别人"；71 词改为 78 词）
-
-> "Who are you?" she asked, and she had a voice again. "We are the daughters of the air," they said. "We have no souls either, but no one has to give us one. With three hundred years of good deeds we can make our own. We blow cool winds over the hot lands, and carry the scent of flowers. You tried with your whole heart, and suffered, and you have risen to us. Now you can make yours."
-
-> "你们是谁呀？"她问。她又有声音了。"我们是天空的女儿，"她们说，"我们也没有灵魂。可是，用不着别人来给。做满三百年的好事，我们自己就能得到一个。我们给炎热的地方送去凉风，把花儿的香味带到四方。你全心全意地努力过，也受过苦，这才升到我们中间来。现在，你也可以给自己挣一个灵魂了。"
-
-出处："af en fremmed Magt afhænger … men de kunne selv …"（事实表 F91，现列在 Left out）。只多半句，正好回答 ¶7 祖母的"could give you a soul"。
-
-### 2. ¶14（服务"不被知道的给予"；60 词改为 93 词，约多 15 秒）
-
-> The wedding bells rang. On the ship that night she danced more beautifully than ever, and her heart hurt more than her feet. For him she had left her home and given her voice, and he never knew. Then she stood on the quiet ship, waiting for the sun that would be her death. Up came her sisters. Their long hair was gone. "We gave it to the witch for this knife," they said. "Strike it into the prince's heart before sunrise, and you will be a mermaid again, and can come home."
-
-> 婚礼的钟声响了。那天夜里，她在船上跳舞，跳得比什么时候都美，可是她的心比她的脚还要疼。为了他，她离开了家，给出了自己的声音，他却一点儿也不知道。后来，她站在静悄悄的船上，等着太阳升起。太阳一出来，她就要死去了。姐姐们从海里升上来，她们的长头发都没有了。"我们把头发给了女巫，换来了这把刀，"她们说，"太阳出来以前，把它刺进王子的心，你就会变回人鱼，可以回家了。"
-
-出处：最后一舞与"uden at han havde Tanke derom"，逐句有据。事实文件自己写着这是"The hardest cut; the first scene to put back"。它接住 ¶5 "He did not know"、¶12 "she could not tell him"，再传给 ¶21 "The child never knows"；也让扔刀更有分量：给了这么多，仍不伤他。若嫌长，可删 ¶7 "Up there they think a fish's tail is ugly."（事实文件已列为可删）抵回一部分。
-
-没有第三处。
+**不改。** 结尾停在安徒生停的地方（¶23），后面不加话。
 
 ## 出处表
 

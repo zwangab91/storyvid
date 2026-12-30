@@ -452,7 +452,7 @@ Where a cut makes a person better or worse than the book does, it is said in bol
    the description. The Dragon King can share one design.
 6. **Sheets**: he needs four (newborn, seven, lotus youth, three heads), and 李靖 two (black beard, grey beard). The 三太子
    speaks in the palace: one sheet as a young man, one as the little dragon.
-7. **Length**: about 474 s read aloud, 6.9 minutes, 59 beats. See Working notes.
+7. **Length**: about 473 s read aloud, 6.9 minutes, 59 beats. See Working notes.
 
 ## Working notes
 
@@ -488,7 +488,7 @@ words, his answer, and hers (¶16 to ¶20); the gate (¶36 to ¶39). The rest pa
 | ¶33 就拿塔罩他 | ¶34 一次也没有罩过哪吒 |
 | ¶7, ¶10 再也没有起来, 再也不动了 | ¶19 死了 |
 
-**Length**: 1,467 characters, about 474 s by `storylen.py` (59 beats), at the edge of what the storyboard holds. If it must be shorter,
+**Length**: 1,464 characters, about 473 s by `storylen.py` (59 beats), at the edge of what the storyboard holds. If it must be shorter,
 take ¶7's last sentence, ¶22's last, or ¶13.
 
 **For the storyboard**: the river turns red because of the sash, and must look like silk and light, not blood. The

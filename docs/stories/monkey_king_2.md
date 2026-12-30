@@ -210,7 +210,7 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 | 9 | 后山的桃子熟了七回，他吃饱了七回。 | F30 |
 | 10 | 这天，祖师讲道，悟空听得抓耳挠腮，手舞足蹈。 | F106, F31 |
 | 10 | 祖师问他："教你算命，好吗？" | F81, F85, F32 |
-| 10 | "能长生不老吗？" | F32 |
+| 10 | 悟空问："能长生不老吗？" | F32 |
 | 10 | "不能。" | F32 |
 | 10 | "不学，不学！" | F32 |
 | 10 | "教你练功呢？" | F33 |
@@ -352,7 +352,7 @@ What viewers may expect is from general knowledge; no film or series was looked 
 - The pun 姓 / 性 is the book's own joke and works only by ear; the English caption explains it in half a sentence.
 - **孙字里头，有个小娃娃 (¶8)** is the Master's own reasoning (F95), and the character still shows it: 子, a child. Nothing has to be written in the picture.
 - He takes a frightened man's clothes and the film does not scold him for it. The book does not either.
-- **Length**: 1,379 characters, about 446 s by `storylen.py`, over the 380 s aimed at.
+- **Length**: 1,406 characters, about 455 s by `storylen.py`, over the 380 s aimed at.
 
 ## Working notes
 

@@ -1,7 +1,7 @@
 # 莴苣姑娘（KHM 12）的文化内核
 
 底本：格林兄弟 1857 年第七版 *Rapunzel*。
-稿子：`paperwing/runs/rapunzel_long_en.txt`（32 段，871 词）。¶ 按空行分段计数，歌谣也算一段。
+稿子：`paperwing/runs/rapunzel_long_en.txt`（33 段，880 词）。¶ 按空行分段计数，歌谣也算一段。
 
 ## 内核一句话
 
@@ -71,39 +71,21 @@
 | 面 | 在哪里 | 力度 | 听的人会得到什么 |
 |---|---|---|---|
 | 一、渴望与代价 | ¶3–8；¶4 "Cost what it may"；¶8 "the cradle by the little window stood empty" | **强** | 嘴馋的窗口，最后对着空摇篮；代价不说自明 |
-| 二、养母的爱变成塔 | ¶7 "like a mother"；¶9；¶18 "more than the old woman does"；¶21 "I thought I had shut you away from all the world" | **有但弱** | ¶7 只有半句承诺，¶9 一开口就关起来，中间没有一点她待孩子好的影子。孩子多半只听见"坏女巫抢了孩子关起来"，那就离动画片不远了。故事档案也自认她在交易那里"a little harder"（比书里更硬一点） |
-| 三、歌声 | ¶10、¶11、¶17、¶25、¶27–29、¶32；¶10 "He stopped his horse and listened" 与 ¶28 "He stood still and listened" 相对 | **强** | 全稿的脊梁，比原书更清楚 |
+| 二、养母的爱变成塔 | ¶7 "I will care for it like a mother."；¶9 "Rapunzel had everything she needed"，十二岁却被关进塔里；¶18 "more than the old woman does"；¶20 她脱口叫的是"教母"（字幕）；¶21 "I thought I had shut you away from all the world" | **有，不点明** | 她答应过像亲娘一样待孩子，孩子也真的什么都不缺；然后是一座没有门的塔，¶10 "There she grew up, alone"。为什么关她，书里没有说，稿子也不说 |
+| 三、歌声 | ¶10、¶11、¶17、¶23、¶25、¶29–31；¶10 "He stopped his horse and listened" 与 ¶30 "He stood still. He knew that voice." 相对 | **强** | 全稿的脊梁，比原书更清楚 |
 | 四、头发 | ¶13、¶16、¶19 "but I can't get down"、¶21、¶23–25 | **强** | 梯子与剪刀都看得见；没有魔法 |
-| 五、眼泪 | ¶26–30；¶30 "Two of her tears fell on his eyes" | **强** | 她救了他；失明说得轻 |
-| 结尾 | ¶32 "And in the evenings Rapunzel sang, and the door was never shut" | **强，不动** | 塔没有门，家门不关；一句话收住二、三两面 |
+| 五、眼泪 | ¶26–32；¶32 "Two of her tears fell on his eyes" | **强** | 她救了他；失明说得轻 |
+| 结尾 | ¶33 "there the four of them lived happily for a long, long time" | **有，不动** | 一家四口回了家，停在格林停的地方。塔和歌声都不再提起 |
 
-**一个从没听过的六岁孩子会觉得故事的心在哪里**：歌声找到了他，眼泪治好了他，门再也不关。这是内核的后半，稿子已经带到了，而且带得很好。**缺的是前半的一口气：那座塔是一个说过"像亲娘一样"的人造的。** 补上它，结尾那扇不关的门才是对"爱"说的，不只是对"坏人"说的。
+**一个从没听过的六岁孩子会觉得故事的心在哪里**：歌声找到了他，眼泪治好了他，一家人回了家。这是内核的后半，稿子带到了，而且带得很好。**前半（那座塔，是一个说过"像亲娘一样"的人造的）在 ¶7 和 ¶9，说得很轻，** 孩子未必自己连得上；结尾也不回头说它。
 
-## 建议修改（三处，按价值排；前两处合用最好，共约多 13 词、6 秒）
+## 建议修改
 
-**1. ¶9：先让她被好好养大，再关门。** 服务第二面。出处：书里的承诺"Es soll ihm gut gehen"（F14）；La Force "la fit élever avec tous les soins imaginables"（用尽一切心思把她养大）。"什么也不缺"是我们的延伸，不改任何事件：十二岁以前书里本来就没说过她一句不好。她什么都有，下一段却是 "There she grew up, alone"，缺的那一样不必说出来。
+**不改。** 结尾停在格林停的地方（¶33），后面不加话。
 
-> Rapunzel had everything she needed, and she grew to be the loveliest child under the sun. But when she was twelve, the enchantress shut her away from all the world, in a tower in the forest. Thorns grew thick beside it, and it had no stairs and no door, only a little window at the top.
+**不建议动的**：¶7 与 ¶9（承诺，和它的兑现）、¶10 与 ¶30 的呼应、¶25 小鸟的话、¶29 的荒野歌声、¶32。也不建议替女巫说出"因为怕失去她"：书里没说，说出来就是说教。
 
-> 莴苣姑娘什么也不缺，一天天长大，成了太阳底下最美的孩子。可是，她十二岁那年，女巫把她和全世界隔开，关进了森林里的一座高塔。塔旁边长着一丛丛密密的荆棘。塔没有楼梯，也没有门，只有顶上一扇小窗户。
-
-**2. ¶7：补全书里的承诺。** 服务第二面。出处 F14 原话，当初是为篇幅删的。它让 ¶9 的"什么也不缺"成为兑现。
-
-> "Then take all you like," said the enchantress, "but give me the child she will have. It shall have everything it needs, and I will care for it like a mother." In his fear, he promised.
-
-> "那就随你拿吧，"女巫说，"可是，她生下的孩子得归我。孩子什么也不会缺，我会像亲娘一样待这孩子。"丈夫心里害怕，就答应了。
-
-**3. ¶20，只改字幕：戈特尔太太 → 教母。** 服务第二面。Frau Gothel 就是方言的"教母"；"戈特尔太太"对中国孩子是个陌生的邻居，"教母"一听就知道是养大她的人，这句说漏嘴才扎心。英文 "Dame Gothel" 不动，不多一个词。把握稍低：若主人宁可字幕与英文的专名对齐，留着也行。
-
-英文（全段照旧，不改）：
-
-> The enchantress came only by day, and knew nothing. But once, without thinking, Rapunzel said, "Dame Gothel, why are you so much heavier to pull up than the king's son?"
-
-字幕：
-
-> 女巫只在白天来，什么也不知道。可是有一次，莴苣姑娘想也没想，就说："教母，怎么拉您上来，比拉王子沉得多呢？"
-
-**不建议动的**：¶10 与 ¶28 的呼应、¶25 小鸟的话、¶27 的荒野歌声、¶30、¶32。也不建议替女巫说出"因为怕失去她"：书里没说，说出来就是说教。
+**字幕**：¶20 用"教母"，不用"戈特尔太太"。Frau Gothel 就是方言的"教母"；"戈特尔太太"对中国孩子是个陌生的邻居，"教母"一听就知道是养大她的人，这句说漏嘴才扎心。英文照用 "Dame Gothel"。
 
 ## 出处表
 

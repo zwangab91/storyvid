@@ -72,11 +72,15 @@ complete … you should think about this, how each story should be ended):
 - **There is a next part**: finish this part on its own last picture, then make the viewer want the next (section 8, chapter
   novels). The last part of a round makes no promise: it stays on its picture.
 - **The book has its own last line** (most of Andersen): leave it alone.
-- **The book ends on an event** (most of Grimm): at most one quiet picture of ours after it, made of things already in the
-  story, that answers the opening. A picture that only says "they were happy" is flat (Rapunzel singing at an open door); one
-  that answers what hurt is not (she had been shut away: "the door was never shut").
+- **The book ends on an event, or on its formula** (most of Grimm): stop there too, with nothing of ours after it, however
+  abrupt or hard it is (请忠实原著, the owner, 2026-12-30). 灰姑娘 stops on the sisters' blindness and 白雪公主 on the red-hot shoes. They
+  are said in the book's words and never shown. Don't decide that a book's ending is unfit for children: that is the owner's
+  decision, and this one has been made. Quiet pictures of ours after Grimm's or Andersen's last line were tried on six tales and all cut.
+- **A fable, a joke, a satire**: a turn and a line, and out. Not every ending should linger (该隽永的就隽永，不该的就不该).
+- **The book is a few lines with no ending** (精卫, 神农, 伏羲, 燧人, 仓颉): the last scene is ours, so mark it and ask the owner.
 
-Look at the batch side by side too: a house formula shows when three films end on the same shot or the same words.
+Look at the batch side by side too: a house formula shows when three films end on the same shot or the same words. The owner has
+objected twice to endings made alike: an old person with a child, a return to the first line, a question handed to the viewer.
 **Test an ending blind**: give fresh readers the script and two or three endings, unlabelled and in random order, and ask
 which feels finished and which stays in the ear. Then have another reader read the chosen one cold, in its place.
 

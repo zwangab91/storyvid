@@ -72,47 +72,21 @@
 | 面 | 稿子在哪里 | 强度 |
 |---|---|---|
 | 一、怕（宫里的人） | ¶6 "that gave him a funny feeling"；¶9 "Could I be stupid? … Nobody must know!"；¶11 "it must be my job I'm not fit for"；¶14 "Am I stupid? Am I not fit to be Emperor?" | **强**，一人一句，层层递上去 |
-| 一、怕（全城的人） | ¶20 "Nobody could see a thing, and nobody said so." | **有但弱**。安徒生给的理由删掉了 |
+| 一、怕（全城的人） | ¶20 "Nobody could see a thing. And nobody said so." | **有但弱**。安徒生在这里把理由又说了一遍，稿子没有说 |
 | 二、都以为只有自己看不见 | ¶13 "each was sure that everyone else could see it" | **强** |
-| 二、想照别人 | ¶4 "I could tell the clever from the stupid!"；¶7 "everyone longed to see how stupid his neighbour was" | **强**；¶4 少了"谁配不上差事"一半 |
+| 二、想照别人 | ¶4 "I could see who is not fit for his job, and tell the clever from the stupid!"；¶7 "everyone longed to see how stupid his neighbour was" | **强**。他想拿去查别人的话，到 ¶14 落回他自己头上 |
 | 三、孩子；悄悄话变成喊声 | ¶21–23 | **强** |
 | 四、知道了还走到底 | ¶24 "he thought they were right"；¶25 | **强**，停在"the train that was not there at all"，很好 |
 
 **一个什么都不知道的听众会带走什么**：皇帝爱漂亮，被骗子骗了，大臣们怕丢脸不敢说，一个孩子说了真话，皇帝还是硬着头皮走完。已经很接近内核。缺的一环是街上的人：听到 ¶20，孩子只知道大家没说，不知道大家**跟大臣一样怕**，容易听成中国课堂那种"皇帝和大臣笨，老百姓聪明"。
 
-事实档案里删这一句的理由是"¶3 和 ¶7 已经说过"。我不同意：¶3 是骗子说的规矩，隔了十几段；¶7 说的是想看邻居出丑，不是怕自己出丑。
+街上的人为什么怕，要靠 ¶3 和 ¶7 去推：¶3 是骗子说的规矩，隔了十几段；¶7 说的是想看邻居出丑，不是怕自己出丑。
 
-## 建议修改（两处，第一处最要紧）
+## 建议修改
 
-### 1. ¶20，补回安徒生自己的理由（服务于面一、面二）
+**不改。** 结尾 ¶21–25 停在安徒生停的地方，一个字也不动。
 
-现在 52 词，改后 64 词，约多 5 秒。
-
-> Then the Emperor walked out in the great procession, under his splendid canopy. "How marvellous the Emperor's new clothes are!" said everyone in the street and at the windows. Nobody could see a thing, and nobody said so, for anyone who said so must be very stupid, or not fit for his job. None of the Emperor's clothes had ever been such a success.
-
-字幕：
-
-> 皇帝就这样走进了盛大的游行队伍，头上是华丽的华盖。"皇上的新衣服真了不起！"街上的人、窗口的人都说。谁也没看见什么，谁也没有说出来：一说出来，就等于承认自己配不上那份差事，或者笨得很。皇帝的衣服，还从来没有哪一件这样大受欢迎。
-
-- 出自 F47（"for saa havde han jo ikke duet i sit Embede, eller været meget dum"），是原句，不是我们的话。写成 "anyone who said so"，是怕 "he" 被听成皇帝。
-- 删去 "in his new clothes"：原文这里没有，下一句又马上说到。
-- "None of his clothes" 改成 "None of the Emperor's clothes"，免得 "his" 指到街上的人；原文也是 "Ingen af Keiserens Klæder"。
-
-### 2. ¶4，补回皇帝的另一半打算（服务于面二；可改可不改）
-
-现在 24 词，改后 33 词，约多 3–4 秒。
-
-> "In clothes like that, I could see who is not fit for his job, and tell the clever from the stupid!" thought the Emperor. And he gave them a great deal of money.
-
-字幕：
-
-> "穿上这样的衣服，我就能看出谁配不上自己的差事，还能分出谁聪明、谁笨！"皇帝想。于是，他给了他们一大笔钱。
-
-- 出自 F8。他想拿去查别人的那句话，到 ¶14 落回他自己头上（"Am I not fit to be Emperor?"），这个回马枪就响了；同时让 ¶3 的规矩多听一遍，为 ¶20 铺路。
-
-想过、但不建议的：¶19 补上侍从官"不敢让人看出他们什么也没看见"（F45）。那也是原文，可是跟 ¶20 的理由挨得太近，会重复；这一层交给画面里两人的脸。
-
-结尾 ¶21–25 不动。
+有两处的"怕"，书里说了，稿子没有说：¶19 的侍从官"不敢让人看出他们什么也没看见"（F45），¶20 的街上人一说出来就等于不称职、笨得很（F47）。这一层交给画面里的脸。
 
 ## 出处表
 

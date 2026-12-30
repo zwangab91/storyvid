@@ -119,7 +119,7 @@ or for the record: F9, F19, F23, F42–F51.
 | F56 | What bends all things: nothing is quicker than the wind; what moves all things: nothing is quicker than thunder | 動萬物者，莫疾乎雷…橈萬物者，莫疾乎風 | 说卦 |
 | F57 | 坎 is water; and the rain that wets all things stands for it | 坎為水…雨以潤之 | 说卦 |
 | F58 | The firm and the yielding (the two kinds of line) are the images of day and night | 剛柔者，晝夜之象也 | 周易·系辞上 |
-| F59 | 乾 is the firm and 坤 the yielding (乾 is all whole lines, 坤 all broken ones: F24) | 乾剛坤柔 | 虞翻, in 周易集解 卷15 |
+| F59 | 乾 is the firm and 坤 the yielding (乾 is all whole lines, 坤 all broken ones) | 乾剛坤柔 | 虞翻, in 周易集解 卷15 |
 | F60 | Two strokes are like the breath of 阴 and 阳, but they are not yet the likeness of all things and make no trigram: it takes three strokes to draw sky, earth, thunder, wind, water, fire, mountain and marsh | 但二畫之體雖象陰陽之氣未成萬物之象未得成卦必三畫以象三才寫天地雷風水火山澤之象乃謂之卦也 | 孔颖达's 疏, 周易注疏 卷一, 乾 |
 | F61 | A trigram grows from the bottom up | 易氣從下生 | 周易乾凿度 卷上 |
 | F62 | In winter the cold shuts everything fast and the 阳 lies hidden below; in this month it rises, and thunder begins | 冬隂閉固…陽伏於下是月陽升雷始 | 高诱's note, 吕氏春秋·仲春纪 |

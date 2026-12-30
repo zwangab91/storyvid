@@ -71,6 +71,11 @@ and check a surprising one in the original language. Ours is only what the book 
 line of speech, joins between scenes. A cruel moment stays in the story, told gently and never shown (`voice.md`
 section 7); a scene cut for length changes nothing that remains. Anything else goes to the owner first.
 
+**Fidelity comes before scores, length and taste** (the owner, 2026-12-30: 请不要为了分高瞎改，还是要忠于原著 / 在原著基础之上). A film stops
+where the book stops. A reader's complaint is repaired only with something the book has, or with a cut. Before acting on a
+reader's claim about the book, read the passage yourself: one was half wrong (who strikes first, 巨灵神 or 悟空). When a weakness is the
+book's own, keep it and tell the owner so. A longer film is better than a book cut to fit.
+
 **The story file comes before the draft** (`references/facts.md`): the facts with the book's exact words, the
 characters' ages, looks, clothes and relations, the places and things. Read the original language; a translation is a
 help, never the authority. Get the source texts themselves (`curl` from Wikisource or Gutenberg), not a web-reading
@@ -86,8 +91,8 @@ Then write these three down in your working notes. This is the step that separat
 1. **The spirit sentence**: what the story means, and what the audience should feel at the end (`voice.md`
    section 1). It grows from the core; don't impose one.
 2. **The ending**: its last picture and its last line, and what it turns (`voice.md` section 2). Ask:
-   - What kind of ending does this story want? Kuafu's is one kind, not the form for all: a hero still at work, a part with
-     a sequel, a book with its own last line and a fairy tale each end differently.
+   - What kind of ending does this story want? If the book has an ending, that is the film's, and nothing of ours follows it.
+     Kuafu's is one kind, not the form for all: a hero still at work, a part with a sequel, a fable and a fairy tale each end differently.
    - What does the opening set up that the ending answers?
    - What does the hero's cost become?
    - Does the story reach the audience's own time?

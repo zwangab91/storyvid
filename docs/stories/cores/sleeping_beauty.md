@@ -1,7 +1,7 @@
 # 睡美人（《野蔷薇公主》，KHM 50）的文化内核
 
 底本：格林兄弟 1857 年第七版 *Dornröschen*。不是佩罗（1697），更不是迪士尼（1959）。
-稿子：`paperwing/runs/sleeping_beauty_long_en.txt`（28 段）。¶ 按空行分段计数。
+稿子：`paperwing/runs/sleeping_beauty_long_en.txt`（30 段）。¶ 按空行分段计数。
 
 ## 内核一句话
 
@@ -59,7 +59,7 @@
 
 - 厨师伸着的手、烤肉、火、墙上的苍蝇，全停在一个动作中间，百年之后一样一样接上：„der Koch gab dem Jungen eine Ohrfeige daß er schrie: und die Magd rupfte das Huhn fertig"（厨师给了小帮厨一个耳光，打得他哇哇叫；女仆把鸡毛拔完了）。睡眠不是死亡，也没有谁老去、谁失去；咒语改轻的正是这一点（"kein Tod … sondern ein hundertjähriger tiefer Schlaf"）。
 - Lüthi（转引自 Vaz da Silva 2018）："tells of death and resurrection"（讲的是死与复活）；公主是人的精神的形象，故事讲的"not just one girl, but of all mankind"（不只是一个女孩，而是全人类）。
-- 有人（Vogt）说这是冬去春来的植物神话；Bolte-Polívka 存疑。它不能作来历的证据，但作为画面是贴的，片子的结尾正是这么用的。
+- 有人（Vogt）说这是冬去春来的植物神话；Bolte-Polívka 存疑。它不能作来历的证据，但作为画面是贴的：¶18 的树篱全是刺，到 ¶22 全是花。
 
 ### 五、睡与长成
 
@@ -81,37 +81,18 @@
 
 | 面 | 在哪里 | 强弱 |
 |---|---|---|
-| 第十三位 | ¶4 "the King had only twelve golden plates. So one had to stay at home."；¶6 | **强**。因果干净，不评判 |
-| 国王防不住 | ¶8 烧纺锤 → ¶10 "On the very day she turned fifteen, the King and Queen were away" → ¶12 "for she had never seen a spindle" | **有，稍弱**。三处都在，可"没见过"和"烧掉"隔了四段，六岁孩子未必自己连得上；连上了，这就是全片最妙的一处反讽 |
-| 日子到了，树篱自己开 | ¶17 刺像有手；¶19 "Now the hundred years were just over, and the day had come for her to wake … Before he could touch them, they parted by themselves" | **强**。比原文还清楚。¶18 的"I am not afraid"是书里的话，¶19 随即说明起作用的不是胆量 |
-| 停住，再接上 | ¶14–15 → ¶20–21 → ¶23–26；"a hundred years late" | **强**，全片最有趣的部分 |
-| 睡与长成 | ¶16 → ¶28 "all winter long, a briar hedge is nothing but thorns. Then its day comes, and it is nothing but roses." | **强**，只用画面说 |
-| 父母这一边 | ¶1 "If only we had a child!" → ¶23 "stood the child they had wished for" | **强**（自己加的，长得自然） |
+| 第十三位 | ¶3 "the King had only twelve golden plates. So one had to stay at home."；¶5 "the one nobody had invited" | **强**。因果干净，不评判 |
+| 国王防不住 | ¶7 烧纺锤 → ¶9 "on the very day she turned fifteen, the King and Queen were not at home" → ¶13 "The girl had never seen a spindle. All the others had been burned before she could walk." | **强**。¶13 把父亲的禁令和她伸手的那一下放在一处，孩子一听就懂：正因为都烧了，她才不知道要小心。这两句是我们的（书里没有明说；"从没见过"巴西莱已有），不评论，也不解释为什么还剩下一只 |
+| 日子到了，树篱自己开 | ¶19 刺像有手；¶22 "on that very day the hundred years were over, and it was time for her to wake … Before he could touch them, they parted by themselves" | **强**。比原文还清楚。¶21 王子的 "I am not afraid" 是书里的话，老人回他 "They were not afraid either"（我们的），¶22 随即说明起作用的不是胆量 |
+| 停住，再接上 | ¶15–17 → ¶23–24 → ¶26–29；¶29 "a hundred years late" | **强**，全片最有趣的部分 |
+| 睡与长成 | ¶18 "nothing but thorns, higher every year" → ¶22 "it was nothing but roses" | **有**，只用树篱这一幅画说；没有一句话点明那一百年里有什么在长 |
+| 父母这一边 | ¶1 "If only we had a child!" → ¶27 "there stood the child they had wished for, wide awake" | **强**（自己加的，长得自然） |
 
-**一个什么都不知道的听众会带走什么**：等它的日子到了，刺里会开出花来。就是内核的后半句。前半句（怎么防也防不住）听得到，但要自己拼。
+**一个什么都不知道的听众会带走什么**：纺锤全烧了，那一天还是来了；一百年满了，刺自己开成了花，大家从停住的地方接着活。内核的两半都听得到。最后停在婚礼上（¶30），不再说一遍。
 
 ## 建议修改
 
-只有一处，小，建议做；不做也不伤内核。**结尾不改。**
-
-### ¶12（服务于"国王防不住的事"）
-
-现在：
-
-> "What is that, jumping about so merrily?" asked the girl, for she had never seen a spindle. She reached for it, to try it herself.
-
-改成：
-
-> "What is that, jumping about so merrily?" asked the girl. She had never seen a spindle, for her father had ordered them all burned. She reached for it, to try it herself.
-
-字幕：
-
-> "那个蹦来蹦去、欢欢喜喜的，是什么呀？"公主问。她从来没见过纺锤，因为父亲早就下令，把它们统统烧掉了。她伸出手，也想自己试一试。
-
-- **从哪里长出来**：F15（国王下令烧掉全国的纺锤）加 F23（她不认得那样东西）；"从没见过"有巴西莱 1634 年的先例。没有新事件。
-- **为什么**：让父亲的爱和这一下针扎碰在一句话里，孩子一听就懂：正因为都烧了，她才不知道要小心。不评论，不说教。
-- **长度**：多 7 个词，约 3 秒。
-- 顺带：`docs/stories/sleeping_beauty.md` 把"for she had never seen a spindle"记作"我们的"，可以补一句：巴西莱已有此说。
+**不改。** 结尾停在格林停的地方（¶30："and lived merrily to the end of their days"），后面不加话。
 
 ## 出处表
 
