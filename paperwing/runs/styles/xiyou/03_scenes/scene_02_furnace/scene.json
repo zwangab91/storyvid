@@ -1,0 +1,17 @@
+{
+  "id": "style-furnace",
+  "index": 2,
+  "title": "Out of the Furnace",
+  "narrationText": "咣当一声，他蹬倒了八卦炉。看炉的、扇火的一齐来拉，被他一个个放倒，活像一只发了疯的大老虎。",
+  "translationText": "Out of the Furnace.",
+  "visualPrompt": "Inside the Old Lord's high hall in Heaven, lit by fire. In the middle Sun Wukong leaps out over a great round bronze furnace that he has just kicked over: it lies tipped on its side, its lid rolling away, orange flames, sparks and smoke pouring from its mouth. He is bareheaded now, his golden mail smoked dark, his golden eyes red-rimmed and blazing, his mouth open in a roar, his arms flung wide, no staff in his hands. Two furnace boys in plain blue tunics tumble backwards with their big plantain-leaf fans, and a furnace keeper sits down hard on the floor. On the right the Old Lord reaches out one hand to catch him. Red columns and dark blue beams behind. Comic and wild, nobody is hurt.",
+  "motionPrompt": "He bursts out over the tipping furnace, sparks fly, the boys tumble back with their fans.",
+  "backgroundTone": "moonlit-indigo",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "wukong",
+    "laojun"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

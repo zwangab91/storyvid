@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "studio": "Paperwing Studio",
+  "archiveRef": {
+    "series": "styles",
+    "project": "style-trial-xiyou",
+    "autoSave": false,
+    "locked": false
+  },
+  "project": {
+    "id": "style-trial-xiyou",
+    "slug": "style-trial-xiyou",
+    "title": "Old Tales Retold",
+    "nativeTitle": "画风试验",
+    "subtitle": "One set of scenes in each art style",
+    "language": "zh",
+    "activeAudioLocale": "zh",
+    "isPilot": false,
+    "voiceName": "Kore",
+    "imageQuality": "high",
+    "videoClipDuration": "auto",
+    "musicPrompt": "",
+    "captionMode": "bilingual",
+    "useSearchGrounding": false,
+    "castLocked": false
+  },
+  "departments": {
+    "story": {
+      "manuscriptPath": "01_story/manuscript.txt"
+    },
+    "lookdev": {
+      "styleBiblePath": "02_lookdev/style_bible.json",
+      "characters": [
+        {
+          "id": "wukong",
+          "name": "Sun Wukong",
+          "role": "the Monkey King, small, quick and proud",
+          "folder": "02_lookdev/characters/wukong"
+        },
+        {
+          "id": "nezha",
+          "name": "Nezha",
+          "role": "the Heavenly King's third son, a boy of about eight",
+          "folder": "02_lookdev/characters/nezha"
+        },
+        {
+          "id": "child",
+          "name": "the child",
+          "role": "a village child who digs wild greens below the mountain",
+          "folder": "02_lookdev/characters/child"
+        },
+        {
+          "id": "laojun",
+          "name": "the Old Lord",
+          "role": "Laozi, the old alchemist of Heaven",
+          "folder": "02_lookdev/characters/laojun"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "style-battle",
+        "index": 1,
+        "title": "Three Heads, Six Arms",
+        "folder": "03_scenes/scene_01_battle",
+        "durationSec": 8
+      },
+      {
+        "id": "style-furnace",
+        "index": 2,
+        "title": "Out of the Furnace",
+        "folder": "03_scenes/scene_02_furnace",
+        "durationSec": 8
+      },
+      {
+        "id": "style-mountain",
+        "index": 3,
+        "title": "Under the Mountain",
+        "folder": "03_scenes/scene_03_mountain",
+        "durationSec": 8
+      }
+    ]
+  }
+}

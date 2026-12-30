@@ -1,0 +1,17 @@
+{
+  "id": "style-battle",
+  "index": 1,
+  "title": "Three Heads, Six Arms",
+  "narrationText": "哪吒变出三个头，六条胳膊。悟空也变：三个头，六条胳膊，三根金箍棒！",
+  "translationText": "Three Heads, Six Arms.",
+  "visualPrompt": "In mid-air above the green Mountain of Flowers and Fruit, two small fighters clash. On the left Sun Wukong, changed by magic, with exactly three monkey heads side by side and exactly six arms. He has exactly three long black iron staffs with gold ends, and holds each one crosswise in two hands: two hands on the high staff, two hands on the middle staff, two hands on the low staff, blocking. On the right Nezha, changed too, with exactly three boy's heads side by side and exactly six arms, leaps at him with six different weapons, one in each hand: a sword, a curved sabre, a rope, a heavy studded club, an embroidered silk ball and a small wheel of fire. Behind Wukong, on a green hilltop at the left edge, his monkeys jump and wave plain coloured flags; behind Nezha, on a bank of cloud at the right edge, stand the soldiers of Heaven with spears, shouting. No writing on any flag. Both fighters are large and stand out light and clear against the open sky. Lively and playful, nobody is hurt.",
+  "motionPrompt": "They clash and spring apart in mid-air, the staffs and the six weapons whirling.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "wukong",
+    "nezha"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

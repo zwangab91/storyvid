@@ -14,6 +14,7 @@ trailer or upload that YouTube shows. Nothing was kept, and no frame is ever sen
 | `storybook` | 手绘绘本，带纹理 | the 26 video covers of the earlier look at what others post | gouache and crayon grain, shapes from paint, one colour mood |
 | `ink-light` | 水墨淡彩, Chinese stories only | old originals (below) | wash, bleeding edges, light colour |
 | `gongbi` | 工笔重彩, Chinese stories only | old originals (below) | even fine outline, mineral colour, silk |
+| `gongbi-bright` | 工笔重彩 for 西游记 (the owner likes the `gongbi` battle, 2026-12-30) | our own `gongbi` pictures | the same painting on fresh pale silk with a cool sky, firmer outlines round the main figures, open eyes: the first set's silk is as dark as Wukong's fur, so he sinks into it at phone size |
 | `ink` | 水墨, 《小蝌蚪找妈妈》 | 12 frames of the film; old originals (below) | no outline, solid soft ink shapes, two thirds empty, one small colour accent |
 | `puppet` | 木偶, 《神笔》 | 9 stills | carved painted heads, sewn clothes, a small real set, painted sky |
 | `paper-cut` | 剪纸, 《金色的海螺》 | 6 stills; 12 frames of 《猴子捞月》 | openwork patterns, flat ground, long-eyed oval faces, a few bold cut shapes |
@@ -120,3 +121,9 @@ page says are not charged). A keyframe cost $0.052 with Gemini, $0.075 with GPT 
 a film.
 
 **Kling's limits for a reference picture:** at least 300 px a side, a width to height ratio of 0.4 to 2.5, 30 MB, ten of them.
+
+**工笔 for 西游记** (`paperwing/runs/styles/xiyou/`, `pw_style_gongbi_bright.json` and `pw_style_gpt_gongbi_bright.json`):
+three pictures from the novel, one of each kind the films need: the battle (Part 4), out of the furnace (Part 6, comic
+and wild) and under the mountain (Part 7, two faces close). 悟空 and 哪吒 are drawn from what the novel says of them, later
+chapters too: 「一身黃毛」 (ch. 75), 「毛臉雷公嘴 … 獠牙向外生」 (ch. 58), a staff of 「丈二長短」 (ch. 5); 哪吒's brocade robe,
+breast mirror and flying ribbons (「繡帶舞風飛彩焰，錦袍映日放金花。環絛灼灼攀心鏡，寶甲輝輝襯戰靴」, ch. 51).
