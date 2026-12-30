@@ -14,7 +14,8 @@ from paperwing import art_style as S, cinema, manifest as M, pipeline as P  # no
 from paperwing.genai import Client  # noqa: E402
 
 RUNS = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs")
-TRIALS = sorted(n for n in os.listdir(RUNS) if n.startswith("pw_style_"))
+TRIALS = sorted(n for n in os.listdir(RUNS) if n.startswith("pw_style_") and not n.startswith("pw_style_gpt_"))
+GPT = sorted(n for n in os.listdir(RUNS) if n.startswith("pw_style_gpt_"))  # the same requests, drawn by GPT Image
 # words of Paperwing's own look that no request in another style may still carry
 PAPER = re.compile(r"tissue|carle|caterpillar|scissor|acrylic|collage|cutouts?\b|cut-paper|cardboard|painted paper", re.I)
 
@@ -108,8 +109,26 @@ def test_a_styles_old_originals_follow_paperwings_own_images(tmp_path, monkeypat
     want = [p["inlineData"]["data"] for p in S.originals("suzhou-print")[1:]]
     for parts in pictures(gem):
         assert [p["inlineData"]["data"] for p in parts[-2:]] == want
-        assert parts[-3]["text"].startswith("OLD ORIGINALS, FOR THE MANNER ONLY: the 2 images after this text are")
+        assert parts[-3]["text"].startswith("OLD ORIGINALS, FOR THE MANNER ONLY: the last 2 images attached are")
         assert sum("OLD ORIGINALS" in (p.get("text") or "") for p in parts) == 1
+
+
+@pytest.mark.parametrize("name", GPT)
+def test_gpt_image_gets_the_same_words_and_pictures(name, tmp_path, monkeypatch, gem):
+    from test_paperwing_models import FakeFal
+    from paperwing import fal as F
+    fake, client = FakeFal(), F.Fal
+    monkeypatch.setattr(F, "Fal", lambda log=print: client(key="fal-test", session=fake, log=log, sleep=lambda s: None))
+    monkeypatch.setenv("FAL_KEY", "fal-test")
+    p = run(name, tmp_path, monkeypatch)
+    with open(os.path.join(RUNS, name), encoding="utf-8") as f:
+        style = S.STYLES[json.load(f)["art_style"]]
+    assert all(s.get("keyframeImage") for s in p["scenes"])
+    subs = [args for _, _, args, _ in fake.submits()]
+    assert len(subs) == len(p["scenes"]) + len(p["characters"]) and not texts(gem)
+    for args in subs:
+        assert args["prompt"].startswith("THE MEDIUM COMES FIRST") and f"- Medium: {style['medium']}." in args["prompt"]
+        assert len(args.get("image_urls") or []) >= len(style["refs"])
 
 
 def test_every_old_original_is_used_and_has_its_source_written_down():

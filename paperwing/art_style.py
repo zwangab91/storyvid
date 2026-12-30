@@ -94,7 +94,7 @@ CLIP = "Animate Image 1 ("
 LEAD = ("THE MEDIUM COMES FIRST. This picture is a {frame}, and everything in it is made that way: figures, water, sky, "
         "land and light. The description below says WHO is there and WHAT happens; HOW it looks comes only from the "
         "medium, so set the scene as a master of this medium would.\n")
-MODEL = ("OLD ORIGINALS, FOR THE MANNER ONLY: the {n} after this text {is_are} genuine old work in this medium. Learn from "
+MODEL = ("OLD ORIGINALS, FOR THE MANNER ONLY: the last {n} attached {is_are} genuine old work in this medium. Learn from "
          "{it_them} how lines run, how colours sit, how faces, cloth, water, hills and empty space are done. NEVER copy "
          "what {it_they} show{s}: not the people, objects, places, composition, damage, writing, seals or edges.")
 

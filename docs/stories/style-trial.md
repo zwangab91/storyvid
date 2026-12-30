@@ -54,4 +54,7 @@ at evening. Six of the looks also draw two scenes of The Little Match Girl; the 
 `nine_colored_deer.md` forbade the Dunhuang look; the owner lifted that on 2026-12-30 ("因为我们是重新画"). The deer keeps
 our nine colours, not the 1981 film's white coat.
 
+Six of the looks are also drawn by OpenAI's GPT Image 2.6 (through fal.ai), the owner's idea of 2026-12-30: the same
+characters, scenes and words, so that only the picture model differs (`pw_style_gpt_*.json`, about $1 each, estimated).
+
 Manifests: `paperwing/runs/pw_style_*.json`, each with its own small budget ($26.40 in all, at most). Estimated: $9.90.
