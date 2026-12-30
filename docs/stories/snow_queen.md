@@ -436,7 +436,7 @@ The book's side is quoted in the tables above; what "people remember" is general
    angels stroke her feet and hands, so that she feels the cold less (F99, ¶16).
 2. **Two stories cut nearly whole**: the garden of the woman who could conjure, and the crow with the prince and princess.
    Keeping either would add about a minute. The film is about 501 s of reading (1,075 words, `storylen.py`),
-   about 7.1 minutes: one of the three longest of this round.
+   about 7.3 minutes: one of the three longest of this round.
 3. **The prayer, the angels, the hymn and the Bible verse stay**, in plain words, because the plot turns on them.
 4. **The name Kay**: Danish Kay sounds like "kai" (rhymes with "my"); an English narrator will say "kay". Choose one before
    the recording. The captions say 加伊, after the Danish.

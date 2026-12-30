@@ -4,7 +4,7 @@ the old book's words behind each sentence, and the questions only the owner can 
 
     python3 docs/stories/reading/build.py <out dir>
 
-Reads films.json (order, titles, questions), docs/stories/<id>.md (Facts, Lines) and paperwing/runs/<id>_long_*.txt.
+Reads films.json (order, titles, questions), cores.json (each story's cultural core, from docs/stories/cores/), docs/stories/<id>.md (Facts, Lines) and paperwing/runs/<id>_long_*.txt.
 Writes index.html and one <id>.json a film."""
 import html, json, re, subprocess, sys
 from pathlib import Path
@@ -43,7 +43,7 @@ def seconds(path):
     return int(re.findall(r'~(\d+) s read aloud', r)[-1]), float(re.findall(r'predicted film ~([\d.]+) min', r)[-1])
 
 
-D = json.loads((HERE / 'films.json').read_text())
+D = json.loads((HERE / 'films.json').read_text()); CORES = json.loads((HERE / 'cores.json').read_text())
 for f in D['films']:
     n, l = f['id'], f['lang']; o = 'en' if l == 'zh' else 'zh'
     s = (ROOT / f'docs/stories/{n}.md').read_text()
@@ -64,7 +64,7 @@ for f in D['films']:
             ours = ours[:1].upper() + ours[1:]
             ss.append([t, k, ids, ours])
         paras.append([ss, c])
-    f['sec'], f['min'] = seconds(main); f['count'] = count
+    f['sec'], f['min'] = seconds(main); f['count'] = count; f['core'] = CORES.get(n)
     clean = lambda t: re.sub(r'\*\*|`|^(?:Left out|Against the film): |\s*\(for the pictures only\)|, F\d+[a-z]?(?=[);,.]|$)|\s*\(F\d+[a-z]?\)', '', t)
     (OUT / f'{n}.json').write_text(json.dumps({'p': paras, 'f': {k: [clean(x) for x in v] for k, v in facts.items() if k in used}}, ensure_ascii=False, separators=(',', ':')))
     print(f"{f['n']:>2} {n:18} {f['min']} min  book {count[0]} partly {count[1]} ours {count[2]}")

@@ -41,10 +41,11 @@ header.story{padding-bottom:18px}.crumb{display:flex;justify-content:space-betwe
 .note p{max-width:78ch}.note p:last-child{margin:0}.note q,.note .quote{font-family:var(--read);font-size:16px}.note .quote{display:block;margin:2px 0}
 .one .par{grid-template-columns:34px minmax(0,68ch)}.only-zh .is-en,.only-en .is-zh{display:none}
 footer{display:flex;justify-content:space-between;gap:16px;margin-top:30px;flex-wrap:wrap}
+.core .one{font:600 20px/1.75 var(--read);max-width:44em;margin-bottom:14px}.core dl{display:grid;grid-template-columns:6em minmax(0,42em);gap:8px 18px;margin:0;line-height:1.75}.core dt{color:var(--soft)}.core dd{margin:0}
 @media(max-width:760px){main{padding:20px 16px 64px}
 ol.films a{grid-template-columns:26px minmax(0,1fr) auto;gap:2px 10px}.en{display:block;margin:0}ol.films .bar{grid-column:2/-1;order:5;margin:5px 0 2px}ol.films .ask{grid-column:2/-1;order:6}.ask:empty{display:none}
 dl.q>div{grid-template-columns:minmax(0,1fr)}
-.par,.one .par{grid-template-columns:minmax(0,1fr);gap:4px}.par>.num{padding:0}.note{grid-column:1}.cap{margin-top:6px}.tools{gap:8px 14px}}
+.core dl{grid-template-columns:minmax(0,1fr);gap:0}.core dd{margin:0 0 10px}.par,.one .par{grid-template-columns:minmax(0,1fr);gap:4px}.par>.num{padding:0}.note{grid-column:1}.cap{margin-top:6px}.tools{gap:8px 14px}}
 @media print{.tools,.crumb,footer{display:none}}
 </style>
 </head>
@@ -60,7 +61,7 @@ const mins=f=>f.min.toFixed(1)+' min';
 const ask=(rows)=>'<dl class="q">'+rows.map(r=>'<div><dt>'+(r.q?'<h3>'+e(r.q)+'</h3><p>'+it(r.t)+'</p>':it(r.t))+'</dt><dd><b>Unless you say otherwise</b>'+it(r.d)+'</dd></div>').join('')+'</dl>';
 function home(){
  document.title='Scripts to approve';
- app.innerHTML='<h1>21 scripts, ready for you to read</h1><p style="margin-top:14px">Nothing has been paid for. Please read them, answer the three questions below, and tell me in our chat which films I may start: “approve all”, or a list of numbers. To change a line, give me the film and the paragraph number.</p>'+
+ app.innerHTML='<h1>'+F.length+' scripts, ready for you to read</h1><p style="margin-top:14px">Nothing has been paid for. Please read them, answer the three questions below, and tell me in our chat which films I may start: “approve all”, or a list of numbers. To change a line, give me the film and the paragraph number.</p>'+
  '<nav class="top" aria-label="On this page"><a href="#films">The films</a><a href="#questions">Three questions for all of them</a><a href="#checked">How they were checked</a></nav>'+
  '<h2 id="films">The films, in the order I would make them</h2><p class="soft">The bar shows how much of each script is not in the old books. Dark yellow is a sentence of the book with something of ours in it, bright yellow is a sentence that is all ours. The original myths of 精卫, 五羊 and 爆竹 are only a few lines long, so most of those scripts had to be added from other old books or by us.</p>'+
  '<ol class="films">'+F.map(f=>{const n=f.count[0]+f.count[1]+f.count[2],a=f.count[1]/n*100,b=f.count[2]/n*100;
@@ -79,8 +80,9 @@ async function story(f){
  if(location.hash.slice(1)!==slug(f))return;
  const n=f.count[0]+f.count[1]+f.count[2],i=F.indexOf(f),p=F[i-1],q=F[i+1],o=f.lang==='zh'?'en':'zh';
  const step=(x,t)=>x?'<a href="#'+slug(x)+'">'+t+' <span lang="zh">'+e(x.zh)+'</span></a>':'<span></span>';
- app.innerHTML='<div class="crumb"><a href="#">All 21 scripts</a><span class="soft">Film '+f.n+' of 21'+(f.series?', '+e(f.series):'')+'</span></div><header class="story"><h1><span lang="zh">'+e(f.zh)+'</span></h1><p style="font:20px/1.4 var(--read);margin-top:6px">'+e(f.en)+'</p><div class="meta"><span>'+mins(f)+' long</span><span>From '+it(f.src)+'</span><span>Narrated in '+(f.lang==='zh'?'Chinese':'English')+'</span></div><p>'+it(f.about)+'</p></header>'+
- '<h2 style="margin-top:14px">Your call</h2>'+ask(f.ask.map(a=>({t:a[0],d:a[1]})))+
+ app.innerHTML='<div class="crumb"><a href="#">All '+F.length+' scripts</a><span class="soft">Film '+f.n+' of '+F.length+(f.series?', '+e(f.series):'')+'</span></div><header class="story"><h1><span lang="zh">'+e(f.zh)+'</span></h1><p style="font:20px/1.4 var(--read);margin-top:6px">'+e(f.en)+'</p><div class="meta"><span>'+mins(f)+' long</span><span>From '+it(f.src)+'</span><span>Narrated in '+(f.lang==='zh'?'Chinese':'English')+'</span></div><p>'+it(f.about)+'</p></header>'+
+ (f.core?'<h2 style="margin-top:14px"><span lang="zh">文化内核</span></h2><div class="core" lang="zh"><p class="one">'+e(f.core.core)+'</p><dl>'+[['最早的意思','old'],['后来的人','since'],['今天','today'],['稿子里','script']].map(x=>'<dt>'+x[0]+'</dt><dd>'+e(f.core[x[1]])+'</dd>').join('')+'</dl></div>':'')+
+ '<h2'+(f.core?'':' style="margin-top:14px"')+'>Your call</h2>'+ask(f.ask.map(a=>({t:a[0],d:a[1]})))+
  '<h2>What may surprise people</h2><ul style="margin:0;padding-left:20px;max-width:68ch">'+f.differs.map(x=>'<li>'+it(x)+'</li>').join('')+'</ul>'+
  '<h2>How the last reader scored it</h2><p>'+D.dims.map((x,i)=>'<span style="white-space:nowrap">'+x+' <b>'+f.scores[i]+'</b></span>').join(', ')+'.</p><p class="soft small">Out of 5. '+(f.since||'I made small corrections after this reading.')+'</p><h2>The script</h2><p class="soft">'+f.count[0]+' of '+n+' sentences come wholly from the book, '+f.count[1]+' have something of ours in them, and '+(f.count[2]||'none')+(f.count[2]===1?' is':' are')+' all ours. Tap any sentence to see where it comes from.</p>'+
  '<div class="tools"><span class="seg" role="group" aria-label="Language">'+[['both','Both'],['zh','中文'],['en','English']].map(x=>'<button type="button" data-show="'+x[0]+'">'+x[1]+'</button>').join('')+'</span><span class="key small"><span class="k2">All ours</span><span class="k1">Partly ours</span></span></div><div id="script">'+

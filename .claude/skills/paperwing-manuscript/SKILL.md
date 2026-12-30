@@ -19,6 +19,7 @@ maintain the same quality for any of our future films." This skill has two halve
 
 The references:
 
+- `references/core.md`: finding a story's cultural core, and holding the script against it.
 - `references/voice.md`: what makes a manuscript art. The spirit, the ending, plants and payoffs, transitions,
   music, plain words, restraint, the register for each kind of story, the caption translation, Kuafu paragraph by
   paragraph, and what the Director does.
@@ -77,10 +78,13 @@ helper's summary of them.
 
 ## 3. Before drafting: the spirit, the ending, the register
 
-Write these three down in your working notes first. This is the step that separates a masterpiece from a summary.
+First find the story's **cultural core** (文化内核) by reading widely: what the oldest text rests on, what later readers made of
+it, what it means now (`references/core.md`). The owner asks for it of every story. Save it as `docs/stories/cores/<name>.md`.
+
+Then write these three down in your working notes. This is the step that separates a masterpiece from a summary.
 
 1. **The spirit sentence**: what the story means, and what the audience should feel at the end (`voice.md`
-   section 1). Find it in the story and its tradition; don't impose one.
+   section 1). It grows from the core; don't impose one.
 2. **The ending**: its last picture and its last line, and what it turns (`voice.md` section 2). Ask:
    - What kind of ending does this story want? Kuafu's is one kind, not the form for all: a hero still at work, a part with
      a sequel, a book with its own last line and a fairy tale each end differently.
@@ -285,6 +289,7 @@ is how Kuafu's English (`paperwing/runs/kuafu_long_zh.en_narration.txt`, `pw_kua
 
 - [ ] Free to use; sources read whole; kept facts listed; no event or ending changed from the book; differences from the
       popular version listed for the owner
+- [ ] Cultural core researched and saved with its sources; the finished draft held against it, facet by facet
 - [ ] Spirit sentence, ending, register and plants table written before drafting
 - [ ] Draft: ending first; ear, plain words, restraint; camera rules; length measured
 - [ ] Hinge test, plants table and adjective pass done
