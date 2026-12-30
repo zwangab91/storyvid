@@ -75,3 +75,26 @@ than its line, $0.11 a beat for everything else with the pictures drawn again be
 - **哪吒**: two designs, six arms in Part 4 and eight in his own film.
 - **白雪公主**: the seven dwarfs first, as a cheap test. The film is dropped if they can't be told apart.
 - **Dates**: 爆竹的来历 for February 5 (New Year's Eve), 五羊衔谷 for February 6 (New Year's Day).
+
+## Held against the books again (2026-12-30): what waits for the owner
+
+Eight independent checkers read all 25 stories' looks against the originals, after 哪吒's shaved head. The pictures' side is corrected in
+the story files. The approved scripts are unchanged; these lines are softer than their book, and change only with the owner's yes:
+
+| film | now | the book's |
+|---|---|---|
+| 白雪公主 ¶9 | "… and she believed the child was dead." | "The cook had to boil them in salt, and the wicked woman ate them up, and thought she had eaten Snow White's." |
+| 莴苣姑娘 ¶25 | "… and sings no more. You will never see her again." | "… and sings no more. The cat has got it, and will scratch your eyes out too. You will never see her again." |
+| 大闹天宫（下） ¶6 | 灰鹤刚要啄，大圣就地一滚，滚下山崖 | 二郎神变回原样，一弹子打过来，大圣趁势滚下山崖 |
+| 大闹天宫（下） ¶9 | 又用钩子锁住 | 又用钩刀穿了他的琵琶骨 (told; the picture shows only the ropes) |
+| 九色鹿 ¶24 | 谁敢追赶这头鹿，重重地罚！ | 谁敢追赶这头鹿，全家都是死罪！ |
+| 仓颉造字 ¶9 | 人们说，他准是长了四只眼睛。(drawn with two) | 他长着四只眼睛。(drawn with four: 「蒼頡四目」, 論衡, and both Han reliefs) |
+
+Single words, the same way: 海的女儿 ¶20 "Who are you?" ("Til hvem kommer jeg!", To whom am I coming?), ¶21 "the sun" ("Guds Sol", God's sun), ¶7
+"the stars" ("den himmelske Verden"), ¶23 "unkind" ("ondt", wicked); 卖火柴的小女孩 ¶22 "her and her matches" ("det lille Liig", the little body).
+白雪公主 ¶26 "and the child became a young woman" is ours: the book never says she grows. Claude would keep it.
+
+Looks where Claude keeps the film's way unless the owner says otherwise: 神农/炎帝 as a man, not 「人身牛首」 (both films); 山臊 on two legs (the
+spine's text says human in form; other books' quotations give him one); the people of 楚庭 without the books' tattoos; Rapunzel's prince leaping
+from the tower told, not drawn; the Emperor in a shirt and crown (as in the first illustrator's picture) and the woman of Finmark in a shift, where
+their books have them naked or nearly; 悟空's face hairy, as the novel has it, where Part 1's film has a bare peach one.
