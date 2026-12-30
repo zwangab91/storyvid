@@ -175,7 +175,8 @@ frame.
 | 10 | She wandered from room to room until she came to an old tower. | F18 |
 | 11 | She climbed the winding stair to a little door, and turned a rusty key. | F19, F20 |
 | 11 | In a tiny room sat an old woman, spinning flax with a spindle. | F21 |
-| 12 | "What is that, jumping about so merrily?" asked the girl, for she had never seen a spindle. | F23; ours: that she had never seen one, which follows from the King's order |
+| 12 | "What is that, jumping about so merrily?" asked the girl. | F23 |
+| 12 | She had never seen a spindle, for her father had ordered them all burned. | F15; ours: that she had never seen one, which follows from the King's order (Basile's Talia, 1634, had not either) |
 | 12 | She reached for it, to try it herself. | F23 |
 | 13 | She had hardly touched it when it pricked her finger, and the curse came true. | F24 |
 | 13 | She sank down on the bed that stood there, and slept. | F25 |
@@ -224,7 +225,7 @@ frame.
 
 ## Ours
 
-16 of the 73 sentences have something of ours: 3 are wholly ours (¶26, the two of ¶28), 13 partly; the other 57
+16 of the 74 sentences have something of ours: 3 are wholly ours (¶26, the two of ¶28), 13 partly; the other 58
 rest wholly on the book. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the one that failed, a sentence of its own explaining what a spindle is, is now a few words inside the King's order (¶8).
  No event of the book is changed and its ending is kept. The largest first:
@@ -241,7 +242,8 @@ the one that failed, a sentence of its own explaining what a spindle is, is now 
    on the boy's ear, "at last, a hundred years late". The slap and the yell are the book's (F53).
 5. **The hedge is briar and its flowers are roses** (¶16, ¶19). The book says thorns and "große schöne Blumen"; her
    name, Dornröschen, says the rest. That it did not flower for a hundred years is ours too; the book is silent.
-6. **"For she had never seen a spindle"** (¶12): what the King's order (F15) must mean for her question (F23).
+6. **"She had never seen a spindle, for her father had ordered them all burned"** (¶12): what the King's order (F15) must mean
+   for her question (F23). The oldest cousin says it outright: Basile's Talia (1634) had never seen a distaff or a spindle.
 7. **What a spindle is** (¶8), in passing, for children who have never seen one.
 8. **The hen "for the pot", and a feather in the maid's fingers** (¶20), so that nobody takes the hen for one more sleeping
    animal. In the book it is still to be plucked when the prince comes by (F43), but the maid then plucks it "fertig", to

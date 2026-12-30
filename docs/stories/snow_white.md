@@ -108,6 +108,7 @@ every other garment and piece of furniture is a proposal, not confirmed.
 | F88 | The king's son answers full of joy, and tells her what has happened | Der Königssohn sagte voll Freude „du bist bei mir,“ und erzählte was sich zugetragen hatte | 1857, p. 272 |
 | F89 | The dwarfs hear what has happened before they tell her who the pedlar was | Als die Zwerge hörten was geschehen war | 1857, p. 269 |
 | F90 | After the comb the glass gives the queen the same answer as before | Da antwortete er, wie vorher | 1857, p. 270 |
+| F91 | Envy and pride grow like a weed in her heart, higher and higher, so that she has no rest by day or night | der Neid und Hochmuth wuchsen wie ein Unkraut in ihrem Herzen immer höher | 1857, p. 265 |
 
 ## Characters
 
@@ -227,7 +228,8 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 5 | "You, Lady Queen," said the glass, and she was content. | F10 |
 | 6 | But when Snow White was seven years old, it said: | F11 |
 | 7 | "Lady Queen, you are fairest here, it is true, But Snow White is a thousand times fairer than you." | F12; ours: "it is true", for the rhyme |
-| 8 | The queen turned yellow and green with envy, and had no rest. | F13 |
+| 8 | The queen turned yellow and green with envy. | F13 |
+| 8 | It grew in her heart like a weed, higher and higher, and day and night she had no rest. | F91 F13 |
 | 8 | "Take the child into the forest," she told a huntsman. | F14 |
 | 8 | "Kill her, and bring me proof." | F14; ours: the proof named only when it comes (the book names it here: lungs and liver) |
 | 9 | Deep in the forest he drew his knife, and Snow White wept. | F14, F15; ours: "deep" |
@@ -315,7 +317,9 @@ the comb (¶20, F90), and "I love you more than anything in the world" (¶28, F6
 1. **She grows up in the glass coffin** (¶25): "in that long, long time the child became a young woman". The book has a
    child die, "lange lange Zeit" pass and a young queen marry (F56, F62, F65). It never says that she grew. What it says
    of that time is that she did not decay ("verweste nicht") and was *still* ("noch") as white, as red and as black as
-   before; Hunt's English goes further, "she did not change". No German word is contradicted, but it is a true invention.
+   before; Hunt's English goes further, "she did not change". No German word is contradicted, but it is ours. The tale's
+   oldest cousin has it already: in Basile's *The Young Slave* (1634, II.8) the girl grows in her crystal chests and the chests
+   lengthen with her.
 2. **The looking-glass nobody asks** (¶31): it still hangs on the queen's wall, and the one who asked it is dead. The question that
    drove the story has stopped. And **the last picture** (¶32, one sentence): a winter after the wedding, the young queen at a
    window in the snow, told in the words of her mother's wish. The book ends on the queen's death (F68). This comes
@@ -341,7 +345,7 @@ Length decided most of these. Where a cut changes how a person comes out, it say
   "und das boshafte Weib aß sie auf und meinte sie hätte Sneewittchens Lunge und Leber gegessen", the wicked woman ate
   them up and thought she had eaten Snow White's. Left out because the film is for children of five to nine. That she is
   deceived is told ("she believed the child was dead"); that she then sees through it, "merkte daß der Jäger sie betrogen hatte", is not.
-- The hatred named, and the envy growing in her heart "wie ein Unkraut", like a weed; her taunts ("Nun bist du die schönste
+- The hatred named (the envy growing "wie ein Unkraut", like a weed, is back since 2026-12-30: ¶8, F91); her taunts ("Nun bist du die schönste
   gewesen"; "Du Ausbund von Schönheit"; "diesmal können dich die Zwerge nicht wieder erwecken"); her witchcraft over the
   comb; the hidden room (for the picture only).
 
