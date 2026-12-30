@@ -128,7 +128,7 @@ Words in Chinese are the book's. `silent:` is our proposal.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 美猴王, from ¶8 孙悟空 | looks no more than thirty: 年不過三旬 (ch. 2); has lived some three hundred years: 三五百載 (ch. 1) | under four feet tall: 身不滿四尺 (ch. 2); high cheekbones, sunken cheeks, pointed mouth: 孤拐面，凹臉尖嘴 (ch. 2); sways when he walks: 拐呀拐的 (F25), a rolling gait, never a limp. silent: golden fur, pale-peach face and a long tail, as in Part 1's film | On the raft and at the landing (¶1): none, as in Part 1. From the end of ¶1 a red robe, a yellow sash, black boots, bare head (F7). silent: the robe is plain, with a crossed collar, **left panel over right** (右衽; the other way is how the dead are dressed, 禮記·喪大記); too big for him at first, faded by the years. Where the sash and the boots came from the book does not say | the troop's king; Subodhi's pupil |
+| 美猴王, from ¶8 孙悟空 | looks no more than thirty: 年不過三旬 (ch. 2); has lived some three hundred years: 三五百載 (ch. 1) | under four feet tall: 身不滿四尺 (ch. 2); high cheekbones, sunken cheeks, pointed mouth: 孤拐面，凹臉尖嘴 (ch. 2); sways when he walks: 拐呀拐的 (F25), a rolling gait, never a limp. fur: yellow, the book's own (「一身黃毛，兩塊紅股，一條尾巴」, ch. 75), so the red buttocks show whenever he is bare; a hairy face, 「毛臉雷公」 (ch. 3), short golden hair on it, never a bare human one (Part 1's film has a pale-peach face: the owner's choice); a long tail | On the raft and at the landing (¶1): none, as in Part 1. From the end of ¶1 a red robe, a yellow sash, black boots, bare head (F7). silent: the robe is plain, with a crossed collar, **left panel over right** (右衽; the other way is how the dead are dressed, 禮記·喪大記); too big for him at first, faded by the years. Where the sash and the boots came from the book does not say | the troop's king; Subodhi's pupil |
 | The people on the shore | silent: grown men | silent: sunburnt, wiry | silent: short tunics tied with a rope, trousers rolled to the knee, straw hats. The one who can't run wears the red robe (ours: the book says only 衣裳, F6), with no yellow sash and no boots on him: Ming commoners were forbidden both (不許用黃; 庶人不許穿靴, 明史 卷67) | strangers |
 | The townspeople | silent: all ages | busy with rank and money (F8). silent: they never look at him | silent: Ming dress, cross-collared robes, the square cap 四方平定巾 (明史 卷67); an official's sedan chair, a money-changer's counter | strangers |
 | The woodcutter 樵夫 | silent: thirty to forty; his father died when he was eight or nine, his mother is old now (ch. 1); she is spoken of, never seen | silent: lean, kind face, short beard | 頭上戴箬笠, a hat of bamboo-shoot sheaths; 身上穿布衣, cotton; 腰間繫環絛, a silk cord; 足下踏草履, straw sandals; 手執衠鋼斧, a steel axe (ch. 1) | Subodhi's neighbour, and an only son |
@@ -356,7 +356,7 @@ What viewers may expect is from general knowledge; no film or series was looked 
 
 ## Working notes
 
-- **For the pictures (¶12)**: at midnight a thin slanting moon with three stars beside it stands over the back door. Together they
+- **For the pictures (¶12)**: at midnight a bright moon (「月明清露冷，八極迥無塵」, ch. 2) with three stars beside it stands over the back door. Together they
   draw the character 心, as the cave's name 斜月三星洞 does. Nobody says so.
 
 **Spirit**: a nobody born of a stone is given a name and a gift by a teacher he may never name. He keeps the

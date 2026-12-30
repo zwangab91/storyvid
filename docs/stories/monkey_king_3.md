@@ -100,7 +100,7 @@ In the story's order; the numbers are only names.
 | F59 | Small, small, small: a needle for his ear | 叫：「小！小！小！」即時就小做一個繡花針兒相似，可以揌在耳朵裡面藏下 | 西遊記 第三回 |
 | F71 | "Big! Big! Big!": he walks out holding the staff | 叫：「大！大！大！」 … 走出洞外，將寶貝揝在手中 | 西遊記 第三回 |
 | F60 | Outside the cave, staff in hand, he bends his back and calls "Grow!" | 走出洞外，將寶貝揝在手中，使一個法天像地的神通，把腰一躬，叫聲：「長！」 | 西遊記 第三回 |
-| F61 | Ten thousand zhang tall | 他就長的高萬丈，頭如泰山，腰如峻嶺，眼如閃電 | 西遊記 第三回 |
+| F61 | Ten thousand zhang tall | 他就長的高萬丈，頭如泰山，腰如峻嶺，眼如閃電，口似血盆，牙如劍戟 | 西遊記 第三回 |
 | F72 | The giant's staff reaches the top of heaven (and the bottom of hell) | 手中那棒，上抵三十三天，下至十八層地獄 | 西遊記 第三回 |
 | F101 | Tigers, leopards, wolves, the beasts of the whole mountain (and the kings of the 72 caves) bow to the ground in terror | 把些虎豹狼蟲、滿山群怪、七十二洞妖王，都諕得磕頭禮拜 | 西遊記 第三回 |
 | F62 | In an instant he takes back his shape; the needle in his ear; back into the cave | 霎時收了法像，將寶貝還變做個繡花針兒，藏在耳內，復歸洞府 | 西遊記 第三回 |
@@ -127,7 +127,7 @@ In the story's order; the numbers are only names.
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 孙悟空 | looks under thirty: 年不過三旬 (F12) | under four feet: 身不滿四尺 (F12); 孤拐面，凹臉尖嘴 (ch. 2). silent: golden fur, as in Part 1's film | ¶2–¶15: bare head, 穿一領紅色衣，勒一條黃絛，足下踏一對烏靴 (ch. 2). From the end of ¶16: the phoenix-winged crown, golden chain-mail and cloud-walking shoes (F53). silent: that the red robe is still under the mail; ¶21, the same clothes, small again, among the troop | the troop's king, 老孙 |
+| 孙悟空 | looks under thirty: 年不過三旬 (F12) | under four feet: 身不滿四尺 (F12); 孤拐面，凹臉尖嘴 (ch. 2); fur: yellow, the book's own (「一身黃毛，兩塊紅股，一條尾巴」, ch. 75), so the red buttocks show whenever he is bare; a hairy face, 「毛臉雷公」 (ch. 3), short golden hair on it, never a bare human one (Part 1's film has a pale-peach face: the owner's choice) | ¶2–¶15: bare head, 穿一領紅色衣，勒一條黃絛，足下踏一對烏靴 (ch. 2). From the end of ¶16: the phoenix-winged crown, golden chain-mail and cloud-walking shoes (F53). silent: that the red robe is still under the mail; ¶21, the same clothes, small again, among the troop | the troop's king, 老孙 |
 | 混世魔王 | silent: a man's middle age | 腰廣十圍，身高三丈 (F10): about **eight** times Wukong's height (30 尺 against under 4); 磊落兇模樣 (ch. 2). silent: dark face, tangled black beard | 烏金盔，映日光明: a dark-gold helmet that shines in the sun; black silk robe, black iron mail (F11), flowered boots (花褶靴, ch. 2); a plank-wide steel sword (F14) | the thief from the north |
 | The hair-monkeys (¶4, ¶5; ¶8 if the armoury is shown) | silent: like half-grown monkeys | two or three hundred against the demon (F15), 千百個 in the armoury (F27). silent: golden, a hand high to knee high, all copies of Wukong | silent: none | his own hairs |
 | The stolen little ones | young: 子姪 (F5) | tearful (F19). silent: browns only | silent: none | the troop's children |
@@ -137,9 +137,9 @@ In the story's order; the numbers are only names.
 | The yaksha (巡海的夜叉) | silent: grown | silent: a stocky sea-demon, blue-green skin, bulging eyes, hair like waterweed | silent: a plain short jacket and trousers, a short spear | the sea patrol; he bars Wukong's way (F69), then hurries to report (ch. 3) |
 | 东海龙王 敖广 | old: 老龍王 (ch. 3) | silent: a dragon's horned head with long whiskers on a stooping old man's body | silent: sea-green court robe, a small gold cap | the neighbour |
 | 龙婆 (with 龙女 beside her) | silent: an old woman; a girl of sixteen | silent: human faces, small coral horns | silent: dark green and pale green robes with wide sleeves | the king's wife and daughter (in the book the two speak the first words together, F39; in the film the wife alone) |
-| 敖順 of the north | younger than 敖广: 舍弟, 賢弟 (ch. 3) | silent: the same head, black | silent: a black robe | **gives the shoes** (F53) |
-| 敖閏 of the west | the same | silent: the same head, white | silent: a white robe | **gives the golden mail** (F53); it is his advice to dress Wukong, send him off and write to Heaven (F75) |
-| 敖欽 of the south | the same | silent: the same head, red | silent: a red robe | **gives the crown** (F53); he wanted to fight (left out) |
+| 敖順 of the north | younger than 敖广: 舍弟, 賢弟 (ch. 3) | silent: the same head; scales silver-white like all four (「銀鱗舞鏡明」, ch. 45, in their dragon shape) | silent: a black robe | **gives the shoes** (F53) |
+| 敖閏 of the west | the same | silent: the same head and silver scales | silent: a white robe | **gives the golden mail** (F53); it is his advice to dress Wukong, send him off and write to Heaven (F75) |
+| 敖欽 of the south | the same | silent: the same head and silver scales | silent: a red robe | **gives the crown** (F53); he wanted to fight (left out) |
 | The bearers | silent: grown | the fork: a whitefish officer (鮊太尉) with eel strongmen (鱔力士) (F76); the halberd: a bream and a carp commander (鯾提督, 鯉總兵) (F77). silent: fish heads on upright bodies | silent: plain officers' coats | servants |
 | The bell and drum | silent: grown | an alligator officer (鼉將) at the bell, a turtle officer (鱉帥) at the drum (F78) | silent: plain officers' coats | servants |
 | The tigers and leopards (¶20) | – | F101: the beasts of the mountain, small below the giant, their heads to the ground | none | wild beasts of the same mountain; they come to serve him in the book (參拜猴王為尊, ch. 3) |
@@ -153,12 +153,12 @@ like a lamp once he owns it.
 | what | the book's words | proposal where silent |
 |---|---|---|
 | The demon's cave | 陡崖之前，乃是那水臟洞 (ch. 2), on a high steep mountain (F8) | a dark cave mouth at the foot of a sheer cliff, lit by day; ¶1–¶5 |
-| 傲来国 and its armoury (¶8) | 座城池，六街三市，萬戶千門; 兵器館、武庫, with 刀、槍、劍、戟、斧、鉞、毛、鐮、鞭、鈀、撾、簡、弓、弩、叉、矛 (ch. 3) | a walled Ming town, every door shut, dust and leaves flying; a storehouse with its doors blown open and its racks bare |
+| 傲来国 and its armoury (¶8) | 座城池，六街三市，萬戶千門; 兵器館、武庫, with 刀、槍、劍、戟、斧、鉞、毛、鐮、鞭、鈀、撾、簡、弓、弩、叉、矛 (ch. 3) | a walled Ming town, every door shut, dust and leaves flying; inside the palace gate a storehouse, whose doors he opens himself (「徑闖入朝門裡 … 打開門扇看時」, ch. 3); its racks bare afterwards |
 | The iron bridge | F31 | Part 1's: a flat bridge of dark iron plates behind the waterfall, water beneath |
 | The Dragon Palace | 水晶宮 (ch. 3) | a Ming palace of pale glass-green pillars on white sand, weeds and coral outside; no bubbles of air in lines |
 | The fork and the halberd | 九股叉 (F36), 畫桿方天戟 (F38): nine prongs; a painted shaft. The fork comes with an officer and his strongmen, the halberd with **two** commanders (F76, F77) | the halberd longer and heavier than the fork; Wukong turns each with one hand |
 | The pillar | F42, F43: iron, as thick as a grain measure (斗來粗), over two 丈 long: **more than five** of him (over 20 尺 against under 4) | rough black iron standing in the sand; gold light round it only until he touches it |
-| 如意金箍棒 | black iron, a gold band at each end (F46), one line of writing beside the band (F47). Outside the palace two 丈 long, a bowl's mouth thick: still about **five** of him (F79); in battle in Part 5 one 丈 two, about **three** of him (F80) | **ours, for the pictures: a little taller than he is** whenever he holds it at his own size (For the owner); if the writing is drawn, too small to read |
+| 如意金箍棒 | black iron, a gold band at each end (F46), one line of writing beside the band (F47); faint stars, dragon lines and phoenix script along the iron (「中間星斗暗鋪陳，兩頭箝裹黃金片。花紋密佈鬼神驚，上造龍紋與鳳篆」, ch. 75). Outside the palace two 丈 long, a bowl's mouth thick: still about **five** of him (F79); in battle in Part 5 one 丈 two, about **three** of him (F80) | **the book's lengths, in the pictures too** (2026-12-30; it was "a little taller than he is", ours); if the writing is drawn, too small to read |
 | The bell and the drum | 一面鐵鼓、一口金鐘 (F78) | a drum of dark iron on a stand, a golden bell in a frame, by the hall door |
 | The shoes, the mail, the crown | 藕絲步雲履, 鎖子黃金甲, 鳳翅紫金冠 (F53): shoes of lotus-root silk, golden chain-mail, a crown of purple gold with phoenix wings | the shoes pale grey-blue; the mail to the hip; the crown small, two wings at its sides |
 | The needle | F59 | the film shows it once, in ¶21: large on his open palm, then into his ear (F62). In the book the troop sees it before the giant too (F59, F71) |
@@ -325,7 +325,7 @@ Nothing that remains changes its cause or its order, except where a line says so
 2. **The raid** (¶8) is told as the book tells it. He takes a neighbour's arms without paying, and neither the book nor the film
    blames him for it. It is where the troop's real swords and spears come from: in Part 4 some carry them, and in Part 6 ¶4 they throw them down.
 3. **The length of the staff.** The book's is two 丈 outside the palace and one 丈 two in battle: five times and three times his
-   height. We draw it a little taller than he is, in every part. Is that all right?
+   height. The pictures now follow the book (2026-12-30): about five of him when he leaves the palace, about three in battle.
 4. **Length**: 1,451 characters, about 469 s by `storylen.py`.
 
 ## Working notes

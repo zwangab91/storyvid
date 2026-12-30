@@ -112,7 +112,7 @@ the "never" at the end of each look says how.
 | Rapunzel, the plant | a bed of it, "so frisch und grün" (F4); eaten as salad (F9). Which plant it is, the book does not say, and the dictionaries give the name to several (F49, F50, F51); Hunt's "rampion" is a bellflower eaten for its root | our choice: lamb's lettuce (F51); low, round rosettes of small, smooth, spoon-shaped bright-green leaves, close to the soil, in rows; never a big head of lettuce, never a flower. In the text it is "salad leaves so fresh and green". One **handful** in his hand (F8), a wooden bowl of it on the table |
 | The tower | in a forest, no stairs, no door, only a little window at the very top (F18); the window about twenty ells (13 m) up (F21, F53) | silent: a plain round tower of pale grey stone standing alone in a grassy clearing among tall dark firs, as high as the treetops, a small pointed slate roof; one small arched window; thorn bushes (wild roses without flowers) thick against its foot, seen from the first picture of the tower (¶9), but with a patch of grass under the window, where the callers stand and the braids come down. The thorns are within a leap of that window: there is only one, and he falls from it into them (F42). The same tower in every picture |
 | The iron hook | "oben um einen Fensterhaken" (F21), "oben am Fensterhaken" (F38) | one big black iron hook in the stone just beside the window, on the outside, always on the same side |
-| The hair | see the ledger below | two braids, each as thick as a wrist, the colour of ripe straw in sun |
+| The hair | see the ledger below | two braids, each as thick as a wrist, fine and golden like spun gold (F20: "fein wie gesponnen Gold"); never glowing |
 | The climb | they climb up the hair (F21, F27, F28) | **drawn simply**: seen from outside and a little way off; the two braids hang side by side from the iron hook straight down the wall to the grass, like a double rope; the climber halfway up, facing the wall, both hands on the braids and both feet flat against the stones; Rapunzel only a small head and two hands at the window beside the hook. The hook takes the weight, never her head, but she also helps to pull (F34): her hands are on the braids. In motion the camera rises with the climber and the stones slide down past (directing.md, Jack 44) |
 | The silk ladder | woven of skeins of silk, one brought each evening (F32) | silent: silk of one colour, pale blue, so that it is never taken for hair; a narrow rope ladder with braided rungs, a little longer each time it is seen (ours, ¶19). It lies in her lap or in coils on the floor in the evenings, is never hung out of the window, and is never in sight when the enchantress is there; it is never finished (ours) |
 | The scissors | "eine Scheere" (F36) | plain black iron scissors, always at the enchantress's belt except in the cutting picture |
@@ -159,7 +159,7 @@ the "never" at the end of each look says how.
 | 9 | Rapunzel had everything she needed, and grew to be the loveliest child under the sun. | F14, F17; ours: that the promise of ¶7 was kept (the book says nothing of these years) |
 | 9 | But when she was twelve, the enchantress shut her away from all the world, in a tower in the forest. | F18, F35 |
 | 9 | It had no stairs and no door, only a little window at the top, and thorns grew thick beside it. | F18, F42; ours: the thorns named here, before the king's son falls into them |
-| 10 | There she grew up, alone. | F22, F23; ours: "grew up", for the book's few years, so that she is a grown young woman when the king's son comes |
+| 10 | There she grew up, alone. | F22, F23; ours: "grew up", for the book's few years, so that she is a grown young woman when the king's son comes: she marries him and has twins, and the book's years ("zwölf Jahre" and "ein paar Jahre") would make her about fourteen |
 | 10 | To pass the time she sang, and her sweet voice went out over the trees. | F23; ours: "over the trees" |
 | 10 | One day the king's son rode by. | F22 |
 | 10 | He stopped his horse and listened. | F22 |
@@ -380,7 +380,7 @@ three seasons · ¶29–32 the wild land, a clear bright morning · ¶33 day.
   up; every beat from the cut (¶21) on needs "her golden hair short and loose, to her jaw, no braids".
 - *The cut*: draw the moment after. The braids already on the floor, the scissors open in the enchantress's hand,
   Rapunzel with a hand at her neck. No blade near her face.
-- *The leap* (¶26): don't draw it. Draw the empty window with the braids swinging and the dark thorn bushes below, or him
+- *The leap* (¶26): told, not drawn, like the red-hot shoes in 白雪公主: a children's film doesn't show someone jumping from a tower. Draw the empty window with the braids swinging and the dark thorn bushes below, or him
   sitting among the bushes with his eyes closed. No wound, no blood.
 - *Blindness* is closed eyes and hands held out, from the thorns to the tears. No bandage, no stick.
 - *The tears*: a close two-shot, already in the embrace, he kneeling so that they can fall on his eyes; his eyes closed at the first frame and open at the last.

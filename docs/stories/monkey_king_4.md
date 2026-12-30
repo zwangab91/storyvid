@@ -108,7 +108,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 孙悟空, from ¶13 齐天大圣 | three hundred and forty-two (F7); looks under thirty: 年不過三旬 (ch. 2) | under four feet: 身不滿四尺 (ch. 2); 一雙怪眼似明星，兩耳過肩查又硬 … 尖嘴咨牙 (ch. 4). silent: golden fur (Part 1's film), long tail | ¶1–¶5 and ¶9–¶12 silent: the red robe with the yellow sash, black boots, no armour. ¶7 and ¶8: 急整衣冠 (ch. 3), silent: the same robe with the winged gold crown. From ¶13 the ochre-yellow robe (F55). ¶14–¶18: 戴上紫金冠，貫上黃金甲，登上步雲鞋 (ch. 4). ¶20–¶22: 頂冠貫甲，甲上罩了赭黃袍，足踏雲履 (ch. 4) | the troop's king; Heaven's groom; Heaven's great nobody |
+| 孙悟空, from ¶13 齐天大圣 | three hundred and forty-two (F7); looks under thirty: 年不過三旬 (ch. 2) | under four feet: 身不滿四尺 (ch. 2); 一雙怪眼似明星，兩耳過肩查又硬 … 尖嘴咨牙 (ch. 4); fur: yellow, the book's own (「一身黃毛，兩塊紅股，一條尾巴」, ch. 75), so the red buttocks show whenever he is bare; a hairy face, 「毛臉雷公」 (ch. 3), short golden hair on it, never a bare human one (Part 1's film has a pale-peach face: the owner's choice); a long tail | ¶1–¶5 and ¶9–¶12 silent: the red robe with the yellow sash, black boots, no armour. ¶7 and ¶8: 急整衣冠 (ch. 3), silent: the same robe with the winged gold crown. From ¶13 the ochre-yellow robe (F55). ¶14–¶18: 戴上紫金冠，貫上黃金甲，登上步雲鞋 (ch. 4). ¶20–¶22: 頂冠貫甲，甲上罩了赭黃袍，足踏雲履 (ch. 4) | the troop's king; Heaven's groom; Heaven's great nobody |
 | The two men of the dream 勾死人 | silent: grown men | silent: pale, thin | silent: dark gaolers' coats, plain caps; a rope and a sheet of paper (F4) | servants of the dead |
 | The ten kings 十代冥王 | silent: elderly | more flustered than fierce (F9) | silent: dark red, blue and black court robes, square caps, long sleeves; each different | judges of the dead |
 | 龙王 敖广 | 老龍王 (ch. 3) | as in Part 3 | as in Part 3 | the first to complain |
@@ -119,7 +119,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | 独角鬼王 | silent: a man's prime | two of them (F64), one horn each (獨角). silent: broad, blue-grey skin, one taller than the other | silent: rough brown clothes; one carries the folded robe on both hands | his flatterers; they want to serve him |
 | 天兵 (¶14) | silent: young men | silent: many, small behind the Mighty Spirit | 槍刀劍戟 (ch. 4). silent: dark temple-mural armour | Heaven's army |
 | 巨灵神 | silent | silent: a giant three times a man's height, dark face, round eyes | 結束整齊 (ch. 4). silent: bronze scale armour, bare arms; 宣花斧 (F37) | the vanguard |
-| 哪吒三太子 | a boy: 總角 (F39), 小哥 (ch. 4). silent: seven or eight; the milk teeth are a taunt (F40), no proof of his age | two small hair-knots, a fringe, hair above the shoulder (F39); fine-boned and fair: 骨秀更清妍 (ch. 4) | 甲冑齊整 (F39). silent: a child's red and gold scale armour, boots. No ring, no red sash, no wheels under his feet: those are 《封神演义》's. Here the fire wheel is a weapon in his hand (F41) | 托塔天王三太子 (ch. 4), 李天王's third son |
+| 哪吒三太子 | a boy: 總角 (F39), 小哥 (ch. 4). silent: seven or eight; the milk teeth are a taunt (F40), no proof of his age | two small hair-knots, a fringe, hair above the shoulder (F39); fine-boned and fair: 骨秀更清妍 (ch. 4) | 甲冑齊整 (F39). The same boy in ch. 51: 「玉面嬌容如滿月，朱脣方口露銀牙 … 繡帶舞風飛彩焰，錦袍映日放金花。環絛灼灼攀心鏡，寶甲輝輝襯戰靴」: a brocade robe, bright armour with a mirror on the breast, embroidered ribbons flying, battle boots. silent: the armour red and gold, a child's size. No ring, no red sash as a weapon, no wheels under his feet: those are 《封神演义》's. Here the fire wheel is a weapon in his hand (F41) | 托塔天王三太子 (ch. 4), 李天王's third son |
 | 五斗星君, the star lords (¶21) | silent: grown men of different ages | silent: five, each a different face | silent: the court's dress (F72) with a small gold star at the brow, as in Part 5 | they bring him to his house and drink with him, merrily: nothing in their faces gives the empty title away (the storyteller does, ¶21); his "brothers" in Part 5 |
 | The troop | all ages | silent: browns, as in Part 1; the gibbon with the cream ruff among them | none; some with spears and swords (ch. 3) | his family |
 | The heavenly horses | – | a thousand (F23), swift and strong: 嘶風逐電精神壯 (ch. 4). silent: of every colour | none | they obey him (F25) |
@@ -131,16 +131,16 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | what | the book's words | proposal where silent |
 |---|---|---|
 | The bridge and the pine | F3, F74 | Part 1's iron bridge; he falls asleep in late sun and wakes in the morning, with the troop on guard round him |
-| The city of the dead | 那城上有一鐵牌，牌上有三個大字，乃「幽冥界」 (ch. 3) | a grey-violet city wall in mist, a gate with an iron plate (writing not readable), blue lamps; strange, not frightening |
+| The city of the dead | 那城上有一鐵牌，牌上有三個大字，乃「幽冥界」 (ch. 3) | a grey-violet city wall in mist, a gate with an iron plate, its three characters 幽冥界 plain in one picture (he reads them to learn where he is; laid over afterwards if the model gets them wrong), blue lamps; strange, not frightening |
 | 生死簿 | 捧出五六簿文書並十類簿子 (ch. 3) | thick thread-bound books, a wide table; show his brush crossing lines, no readable characters |
 | 南天门 (¶7: he is there first, the Star far behind; ¶11: nobody dares to stop him, F30) | F54; ranks of generals, guards in gold armour, 柱上纏繞著金鱗耀日赤鬚龍, 橋上盤旋著彩羽凌空丹頂鳳 (ch. 4) | green glazed tiles, white jade, gold light |
 | 灵霄宝殿 | 金釘攢玉戶，彩鳳舞朱門 … 大金葫蘆頂 (ch. 4); inside, coral in agate vases: 瑪瑙瓶中，插幾枝彎彎曲曲珊瑚樹 (ch. 4); a curtain (F20) | red doors with gold studs, a gold gourd on the roof; the curtain is of beads |
 | 御马监, the stables | F23, F24, F73 | long open stables on cloud meadows, night with stars and one lantern (¶9: he is up at night among the sleeping horses) |
 | The table | 公案 (F30), 席面 (ch. 4) | a low desk set with wine and dishes |
-| The robe | 赭黃袍 (F33) | plain ochre-yellow silk, wide sleeves, a little too long for him |
-| The flag | F35 | a tall pole at the cave, a big ochre-red flag; seen edge-on or folded by the wind: he calls the title out himself (¶13), so nothing on it need be read |
+| The robe | 赭黃袍 (F33) | plain ochre-yellow silk, wide sleeves, a little too long for him; with it, in his own words about these days, the purple-gold crown, a belt of Lantian jade and the cloud shoes (「頭戴的是紫金冠，身穿的是赭黃袍，腰繫的是藍田帶，足踏的是步雲履」, ch. 27) |
+| The flag | F35 | a tall pole at the cave, a big ochre-red flag with 齊天大聖 on it in four large characters (「旗上寫『齊天大聖』四大字」), plain in one picture, laid over afterwards if the model gets them wrong; 哪吒 looks up and reads them. Elsewhere it may fly edge-on |
 | 哪吒's six weapons | F41; 縛妖索子如飛蟒，降妖大杵似狼頭 (ch. 4) | one to a hand: sword, sabre, a rope that flies like a python, a heavy studded pestle, an embroidered ball, a small wheel of fire |
-| 齐天大圣府 | F49; two offices with a staff: 司俱有仙吏，左右扶持 (ch. 4) | a new red-pillared house, almost empty of furniture (the bareness is ours), a servant or two at the door; a white wall, and over it the tops of peach trees; the peaches still half green (nearly ripe, ¶22) |
+| 齐天大圣府 | F49; two offices with a staff: 司俱有仙吏，左右扶持 (ch. 4) | a new red-pillared house, almost empty of furniture (the bareness is ours), clerks and attendants at the door with nothing to do (「司俱有仙吏，左右扶持」); a white wall, and over it the tops of peach trees; the peaches still half green (nearly ripe, ¶22) |
 | The two bottles | F50 | white porcelain, with a yellow silk ribbon; in ¶21 seen empty, on their sides |
 
 ## Lines
@@ -259,7 +259,7 @@ People and causes:
 The rest:
 
 - ¶1: Part 3 summed up. 是梦吗, asked (¶5): the book answers yes (F12), and the names stay struck out all the same (F13).
-- The horses bow their heads (¶9). The book has their ears laid flat, which looks like anger in a picture.
+- The horses bow their heads (¶9). In the picture as in the book: ears laid back, hooves together (「泯耳攢蹄」), heads low, plainly tame.
 - Small: page by page (¶3); the Star's white beard and smile (¶6); the robe put on after the title is named, and what 齐天 means (¶13);
   "the biggest name in heaven or on earth" (¶21).
 - Every look marked `silent` in the two tables above.

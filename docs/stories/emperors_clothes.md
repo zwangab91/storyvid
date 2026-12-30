@@ -97,7 +97,7 @@ much older dress.) Unless its cell names a source, no garment marked `silent` ha
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | The Emperor, dressed (¶1 until he undresses in ¶18) | silent: about fifty | silent: stout, round pink face, small dark eyes, proud chin, his own grey-brown hair in one soft roll over each ear, tied behind with a black ribbon; a small plain gold crown. Vain, never cruel | F3: a coat for every hour, so **another coat at every visit**. Silent, the colours. Only ¶2 names two: blue at ten, red at eleven (here sky blue and poppy red). For the pictures only, never said: apricot in ¶4–11; bright yellow in ¶12–15; the blue one again in ¶17, because the procession is in the forenoon (F36), until he undresses in ¶18. All of one cut: silk to the knee with gold braid, cream waistcoat and knee breeches, white stockings, black buckled shoes | F1, F8: ruler of the empire; everyone's master |
-| The Emperor undressed (from "Off came all his fine clothes", ¶18, to the end) | the same man | the same face, hair and gold crown; bare shins and bare feet. Never bare-chested, never naked | **The text never says what he has on; the picture must.** F41 and ¶18: all his clothes come off. What he keeps is ours, for a family film: his gold crown, a loose, thick, plain white linen shirt with long full sleeves, down to the thigh (Pedersen draws him in one, crowned), and plain white linen drawers tied with tapes just below the knee. Not see-through, no colour, no lace, no gold: nobody must take it for a costume. Nothing on his shoulders, nothing trailing behind | the same |
+| The Emperor undressed (from "Off came all his fine clothes", ¶18, to the end) | the same man | the same face, hair and gold crown; bare shins and bare feet. Never bare-chested, never naked | **The book says he has nothing on** ("lagde alle sine Klæder", F41; "ikke noget paa", F48); a children's film can't show that. He wears what Vilhelm Pedersen, the book's first illustrator, drew: his gold crown and one loose, thick, plain white linen shirt with long full sleeves, down to the thigh, bare legs and feet. No drawers (they were ours; out on 2026-12-30). Not see-through, no colour, no lace, no gold: nobody must take it for a costume. Nothing on his shoulders, nothing trailing behind | the same |
 | The first swindler | silent: about forty | silent: tall and thin, long nose, long face, ginger hair tied at the neck; the talker | silent: threadbare rust-brown coat with patched elbows, brown breeches, grey stockings | F5, F6: a swindler posing as a weaver; the other's partner |
 | The second swindler | silent: about thirty-five | silent: short and round, bald on top with a fringe of black hair, thick black eyebrows, a wide smile | silent: bottle-green waistcoat over rolled white shirtsleeves, black breeches | the same |
 | The old minister | F16, F17: old. Silent: about seventy-five | F16: honest, sensible; F17: good, decent; F21: spectacles. Silent: small and stooped, thin white hair tied behind, round wire spectacles, kind anxious face | silent: long dove-grey court coat, black breeches, white stockings, buckled shoes | F16: he has good sense, and nobody does his office better |
@@ -127,7 +127,7 @@ None of them may look like a figure from a studio film, television version or st
 | The candles | F34: more than sixteen | silent: plain wax candles in brass sticks on the sills, table and floor |
 | Scissors and needles | F35: big scissors; a needle without thread | silent: iron shears as long as a forearm, one pair each; one steel needle each, its eye empty |
 | The medals | F33: "et Ridderkors", a knight's cross to hang in the buttonhole, one each; the film says "medal" | silent: a small gold cross on a red ribbon; both swindlers wear theirs from ¶15 to ¶18, their last scene |
-| The big mirror | F40: big | silent: as tall as a man, plain gilt frame. It shows what is there: a man in his shirt, drawers and crown, and no new clothes |
+| The big mirror | F40: big | silent: as tall as a man, plain gilt frame. It shows what is there: a man in his shirt and crown, and no new clothes |
 | The canopy | F43, F46: lovely, carried over him | silent: a crimson silk roof with a gold fringe on four gilt poles. The richest cloth in the picture, over the man with no coat |
 | The train | F45, F46, F52: on the coat; not there at all | nothing. Two men, four empty hands closed on air at knee height, and bare cobbles between them and the Emperor's bare heels |
 
@@ -225,11 +225,10 @@ moral is said, in the book or in the film.
 
 The additions, the largest first:
 
-1. **What he wears in the pictures from ¶18 on: his crown, a long white shirt and white drawers.** In the book he takes
+1. **What he wears in the pictures from ¶18 on: his crown and a long white shirt.** In the book he takes
    off all his clothes (F41), and the narrator says the same: "Off came all his fine clothes", and then the child, "he
-   hasn't got any clothes on". The narration never mentions the crown or the underclothes, so the sheet, the storyboard
-   and every picture prompt have to. Vilhelm Pedersen drew him crowned and in a shirt too (source 6); the drawers are
-   ours alone.
+   hasn't got any clothes on". The narration never mentions the crown or the shirt, so the sheet, the storyboard
+   and every picture prompt have to. Both are Vilhelm Pedersen's, the book's first illustrator (source 6).
 2. **The bell and the two coats** (¶2 only): blue at ten, red at eleven, as an example of the book's "en Kjole for hver
    Time paa Dagen" (F3). Nothing later depends on them. That he wears the blue one again on the morning of the
    procession is for the pictures only.
@@ -282,7 +281,7 @@ What else is not told:
   he then held himself more proudly than ever (F53). The last words belong to the chamberlains, who go on carrying the
   train, "som der slet ikke var".
 - **The swindlers are not caught, and the book does not say that they run away.** They are last seen dressing him.
-- **The book never says what he has on in the street.** He "lagde alle sine Klæder", took off all his clothes (F41), and the
+- **In the book he has nothing on in the street.** He "lagde alle sine Klæder", took off all his clothes (F41), and the
   child says "ikke noget paa", nothing on (F48). Pedersen's picture gives him a crown and a shirt.
 - **Nobody laughs in the book.** The people first whisper, then shout ("raabte tilsidst hele Folket").
 - **The book does not say whether the child is a boy or a girl** ("et lille Barn"), and the first to answer is the
@@ -295,7 +294,7 @@ What else is not told:
 ## For the owner
 
 1. **He is not naked in the pictures, and the narration does not say so.** We hear "Off came all his fine clothes" and "he
-   hasn't got any clothes on"; we see a crown, a long white shirt and white drawers. In the book he takes off all his
+   hasn't got any clothes on"; we see a crown and a long white shirt, as in Pedersen's picture. In the book he takes off all his
    clothes, and the child says "ikke noget paa", nothing on.
 2. **One sentence near the end is Andersen's own later wording.** "And he held himself more proudly than ever" is not in the
    text of 1837, which the film follows everywhere else; he added it himself for the edition of 1850 and kept it. Without
@@ -338,7 +337,7 @@ row of people admiring bare wood. The night: from the street, through lit window
 **For the storyboard.** The cloth is never drawn: no sentence shows it, and every picture prompt that has a loom needs
 "bare wood, no threads, no cloth". "Train" means the tail of a coat (never a railway train), and nothing trails behind
 him. **From ¶18 on the text only says that his clothes are off, so every picture prompt has to say what he wears: his gold
-crown, a loose, opaque white shirt to the thigh, white linen drawers (underpants) tied below the knee, bare feet.** Never
+crown, a loose, opaque white shirt to the thigh, bare legs and bare feet.** Never
 naked, never bare-chested, and never in anything that looks like new clothes, though everyone in ¶20 praises "the
 Emperor's new clothes". Name the Emperor's coat in every picture before that: another one at every visit, blue only in
 ¶2 and ¶17. The bell (¶2) has no clock face. The same six gentlemen every time, each different.

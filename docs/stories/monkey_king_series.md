@@ -46,7 +46,7 @@ are in `paperwing/runs/pw_monkey_king_golden.json`). Later parts must not contra
 - **The stone** stands on the summit of 花果山 and is now split. In the film: two tall grey-ochre halves pierced with round
   holes, side by side. Refrain: 还是老样子.
 - **He is golden in the film, not grey.** The text of Part 1 says 灰灰的小猴子; the posted film says 金灿灿的小猴子 and draws
-  him with bright golden-yellow fur, a paler cream-gold chest and a pale-peach face. The film is what viewers saw, so **gold is fixed**. The book gives no colour. He is the only golden monkey on the mountain.
+  him with bright golden-yellow fur, a paler cream-gold chest and a pale-peach face. The film is what viewers saw, so **gold is fixed**. The book agrees: 「一身黃毛，兩塊紅股，一條尾巴」 (ch. 75). It also gives him a hairy face, 「毛臉雷公嘴」 (ch. 58, 毛臉 also in ch. 3), a jutting brow and small fangs (「額顱闊，獠牙向外生」), where the film's face is pale peach: whether Parts 2–7 take the book's face is the owner's choice. He is the only golden monkey on the mountain.
 - **The troop** is brown: chestnut, cocoa, umber, grey-brown, never golden; big and small, all bare of clothes.
 - **He is no bigger than the grown monkeys** and wears nothing at all in Part 1.
 - **水帘洞**: a waterfall over the cave mouth, a flat bridge of iron plates (铁板桥), and beyond it stone beds, stools,
@@ -153,7 +153,7 @@ it is too small to read.
 | 蟠桃园 | 4 (its wall), 5 | 「有三千六百株」 | the Great Sage's mansion stands beside it, on its right |
 | 太上老君's 兜率宫 (never named in the texts), the furnace | 5, 6 | 「爐左右安放著五個葫蘆」; 「八卦爐」. It lies **above** the throne hall: 「兜率宮是三十三天之上」 | five gourds standing left and right of the stove; a big bronze furnace with eight sides |
 | 五行山 | 7 | 「金、木、水、火、土五座聯山」, 「輕輕的把他壓住」 | on the earth, under an ordinary sky: five joined peaks like the fingers of a hand laid flat |
-| The flag | 4–6 | 「旗上寫『齊天大聖』四大字」 | a tall pole at the cave mouth; its writing is never readable: seen edge-on, from behind, or folded by the wind |
+| The flag | 4–6 | 「旗上寫『齊天大聖』四大字」 | a tall pole at the cave mouth; the four characters are plain in one picture of each part (both of Heaven's captains look up and read them), otherwise edge-on, from behind, or folded by the wind |
 
 ## 6. Running phrases
 
@@ -300,7 +300,7 @@ own list. The ones that matter across the series:
    description may say that the two films follow two books; it must not say that 《西游记》 has no lotus body (ch. 83 has it).
 5. **Left out as too cruel or too crude**: the two messengers beaten to a pulp (4), that the hooks went through his collarbones (6: the film says only that hooks locked him).
    Kept: the blow that ends 混世魔王 (3), the monkey pee (7).
-6. **The length of the staff.** The book's is three to five times his height. We draw it a little taller than he is. Is that all right?
+6. **The length of the staff.** The book's is three to five times his height. The pictures now follow the book (2026-12-30).
 7. **The fate of the troop.** The book burns 花果山 after the capture (ch. 28). The films do not say so; Part 7 says
    only that there were still monkeys waiting for him (¶14). If the series goes on, he will find the rest.
 8. **The three calamities** (三災利害, ch. 2). In the book his long life has a condition: thunder, fire and wind, one every five hundred

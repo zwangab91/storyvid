@@ -52,6 +52,22 @@ python3 -I .claude/skills/paperwing-manuscript/scripts/facts.py docs/stories/<na
 It proves that every quotation is really in the source texts, that the Lines table is the manuscript word for word,
 and that every id exists. It can't judge whether a quotation supports its line: that is the fact-checker's work.
 
+## Looks: five rules (2026-12-30)
+
+They come from a mistake the owner caught: 哪吒 was given a shaved head because reviewers said he looked like a girl, while
+ch. 4 gives him a fringe and hair above the shoulder. A check of all 25 stories then found more of the same kind.
+
+1. **Every description that reaches a picture model is taken from the story's file**: sheets, scene prompts, trials and
+   tests too. Never written from memory.
+2. **A reader's or reviewer's remark on a look is held against the book before anything is redrawn.** If the book has
+   the look, the look stays.
+3. **Search the whole book, not only the film's chapters**, for each character: a novel often describes them later (悟空's
+   fur and face in ch. 58 and 75, 哪吒's robe in ch. 51, 燃燈's two hair-knots in 封神 ch. 50, which the file had as bald).
+4. **Quote to the end of the sentence.** The half that was cut off is usually the one that matters ("... but after the
+   second kiss she no longer looked like ice").
+5. **"Hard to draw" and "too much for children" are the owner's calls.** Write such a departure under "For the owner", with
+   the book's words, before the picture is made; never as a silent choice in a table.
+
 ## The fact-checker's brief
 
 A fresh agent, not the writer and not the story's reader. Give it the source texts, the manuscript, its caption

@@ -112,8 +112,9 @@ deer, human legs on 精卫, two joined bodies for 哪吒; its ink set is the exc
 the three inks (Claude's view). In nearly every set 精卫 still holds the pebble while the ripples spread.
 
 **The redesign** (`paperwing/runs/styles/cn_redesign/`): the deer worked in all four sets and stays, a fawn deer with rows
-of coloured petal dapples instead of a rainbow (nine colours and snow-white antlers, as the sutra has it), the man lying
-along its back. The shaved 哪吒 is dropped: he keeps his fringe, his two hair-knots and his hair cut above the shoulder.
+of coloured petal dapples instead of a rainbow (nine colours and snow-white antlers, as the sutra has it). Checked against
+the sutra afterwards: the brown face and legs made a tenth colour, now the same fawn; and the man sits astride
+(「汝可騎我背上，捉我兩角」), where these pictures have him lying along its back. The shaved 哪吒 is dropped: he keeps his fringe, his two hair-knots and his hair cut above the shoulder.
 
 **Cost.** $44.58 in all: Gemini $23.81 (467 pictures, by usage), GPT 2.6 Image $13.68 (189, estimated from fal's token
 prices, not a bill), Kling $7.09 (78 pictures, list price; $1.79 of it is two runs whose requests were refused, which fal's

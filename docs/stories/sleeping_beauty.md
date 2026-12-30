@@ -92,7 +92,7 @@ smock and felt hat, the brick hearth and the red-tiled roof were not confirmed a
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | The King | silent: about 35 at the feast, 50 on the day of the sleep, and 50 still when he wakes | silent: broad and warm-faced, short brown beard, grey in it by the second age; not small, round or comic | silent: a long belted wool gown of walnut brown with a fur edge, a plain narrow gold circlet; at the second age the same gown | the Queen's husband, the girl's father (F1, F4) |
-| The Queen | silent: about 30 at the start, 45 on the day of the sleep and when she wakes | silent: tall, soft oval face, dark-blond hair pinned up under a white linen veil | silent: a high-waisted long wool gown of deep teal with wide sleeves, a thin gold circlet over the veil; at the pool she is bathing (F2: "im Bade saß"): shown at its edge, wrapped from shoulders to feet in a long white linen cloth | the King's wife, the girl's mother (F1, F4) |
+| The Queen | silent: about 30 at the start, 45 on the day of the sleep and when she wakes | silent: tall, soft oval face, dark-blond hair pinned up under a white linen veil | silent: a high-waisted long wool gown of deep teal with wide sleeves, a thin gold circlet over the veil; at the pool she is bathing (F2: "im Bade saß"): sitting in the water up to her shoulders, in a white linen bathing shift | the King's wife, the girl's mother (F1, F4) |
 | The frog | silent | silent: a small common frog, green-brown, the size of the Queen's palm, wet and shining. No crown, no clothes: it is no prince | none | it speaks to the Queen once and is not seen again (F2, F3) |
 | The King's daughter, later called Briar Rose | a newborn at the feast (F4); fifteen that very day when she is pricked (F17); fifteen still when she wakes (silent: nothing in the castle has aged) | "so schön" (F4, F47); "schön, sittsam, freundlich und verständig" (F16). Silent: chestnut-brown hair in two long braids, brown eyes, freckles, a lively, curious face. Never golden curls, never a black headband | silent: as a baby, white linen swaddling tied with one ribbon of rose-hip red; at fifteen a plain ankle-length wool kirtle of rose-hip red over a white linen shift, narrow laced sleeves, soft leather shoes; the same dress asleep and awake; at the wedding the same red in finer cloth, with a wreath of wild roses. Never a pink or blue ball gown, never bare shoulders | the King and Queen's long-wished-for child (F1, F4). silent: the only one |
 | The wise women, all thirteen | silent: every age from twenty-five to eighty | "weise Frauen" (F5): women with magic gifts ("Wundergaben", F7), not fairies. No wings, no wands, no pointed hats, no sparkles, all human height | silent: long wool gowns and mantles of country cloth in thirteen different colours; see the list under this table | "ihrer dreizehn in seinem Reiche" (F6); twelve are the King's guests, one is not asked |
@@ -129,7 +129,7 @@ frame.
 | what | the book | how to draw it |
 |---|---|---|
 | The castle | "Schloß", with a hall (F26), a kitchen (F43), a yard and a stable (F27, F42), a roof with a flag (F31), an old tower (F18) and trees before it (F30) | silent: a modest stone castle of about 1400: thick grey walls, a steep red-tiled roof, one round old tower of rougher, darker stone. No forest of white spires and blue cones |
-| The pool | "im Bade", "aus dem Wasser ans Land" (F2) | silent: that it is a pool; the text says only that she was bathing; a small stone-edged pool in the castle garden, in summer; the Queen at its edge, wrapped in a long linen cloth |
+| The pool | "im Bade", "aus dem Wasser ans Land" (F2) | silent: that it is a pool; the text says only that she was bathing; a small stone-edged pool in the castle garden, in summer; the Queen sitting in the water to her shoulders, the frog coming out onto the stone beside her |
 | The cradle | silent (the word is ours) | one carved wooden cradle on rockers, with the girl in it, at the feast (¶2–6). Never shown empty: the text has no empty cradle |
 | The golden plates | "zwölf goldene Teller" (F6) | twelve, plain gold, all alike, on a white cloth, in two rows of six |
 | The spindle | "Spindel" (F11, F21), a thing "das so lustig herumspringt" (F23) | a hand spindle, "every pointed stick that thread was spun on" (¶7): a smooth wooden stick a hand and a half long, pointed at the end, with a round wooden whorl, hanging and turning on its thread. **No spinning wheel anywhere in the film**: the book has none |
@@ -137,7 +137,7 @@ frame.
 | The flax | "ihren Flachs" (F21) | a bundle of pale gold flax tied to a distaff, a straight stick tucked under the old woman's arm |
 | The winding stair, the little door, the key | "die enge Wendeltreppe", "eine kleine Thüre", "ein verrosteter Schlüssel" (F19, F20) | worn stone steps turning upward; a low plank door; one big iron key red with rust, already in the lock |
 | The tiny room | "in einem kleinen Stübchen", with a bed (F21, F25) | round stone walls, one small window, one narrow wooden bed with white linen ("the old woman's" is ours), a stool. From F25 on show only the bed and the window: the book says nothing more of the old woman, so she must neither vanish in a shot nor sit there afterwards |
-| The hall | "der Saal", with the throne raised ("oben bei dem Throne", F44) | the hall of the feast (silent), the sleep, the waking (silent: and of the wedding): one room, long tables, two wooden thrones on one step |
+| The hall | "der Saal", with the throne raised ("oben bei dem Throne", F44) | the hall of the feast (silent), the sleep, the waking (silent: and of the wedding): one room, long tables, one wide wooden throne on a step; the King and Queen lie asleep beside it |
 | The kitchen | hearth, roast, wall with flies (F27, F28, F43) | silent: a brick hearth, one roast on a spit (the German names no spit), a white wall. Asleep, the flames stand quite still, low and folded like cut paper; awake, they leap |
 | The black hen | "vor dem schwarzen Huhn, das sollte gerupft werden" (F43) | a dead hen, limp on the board before the maid, not one more sleeping animal (it was to be plucked, F43); all its feathers still on in ¶23; in ¶29 only black feathers flying, and then a bare hen |
 | The hedge | "Dornenhecke"; round the castle and higher than its flag (F31); on the day "lauter große schöne Blumen" (F41) | wild briar: long arching stems, hooked thorns, dark green, not one flower for a hundred years. A ring round the castle, taller than the roof when seen from outside, with open sky above the yard inside. On the day: covered in big, five-petalled wild roses, pink and white.  |
@@ -308,7 +308,7 @@ out.
 ## For the owner
 
 1. **The kiss, and her age.** She is fifteen in the book, and is kissed asleep and then married; the text says so as briefly
-   as the book. We propose to show him bending over her hand or her forehead, seen from the side, and then her open eyes:
+   as the book. We show him kissing her forehead (he is looking at her face: "daß er die Augen nicht abwenden konnte, und er bückte sich"), seen from the side, and then her open eyes:
    the book does not say where he kisses her.
 2. **The title.** Grimm's own is Dornröschen, Briar Rose. "Sleeping Beauty" and 睡美人 come from Perrault's tale; both
    are free to use, and more people know them.
@@ -360,8 +360,8 @@ only the cook's hand comes down.
 - *Sleeping things only breathe.* No blinking, no turning heads, no drifting; the flames stand still.
 - *"As if they had hands"* would be drawn as hands. Draw interlaced briar stems pulled tight; no fingers, no faces.
 - *The young men.* Only the closed hedge at dusk, or one figure far off walking toward it. Nobody in the thorns.
-- *The old man speaks to the prince* on the road within sight of the hedge; what he tells is not drawn as a thought bubble: show the two of them, and the
-  dark hedge behind them.
+- *The old man speaks to the prince* on a village road, no hedge in sight: the prince has yet to go and see it ("es sollte ein Schloß dahinter stehen"). What he
+  tells is not drawn as a thought bubble: show the two of them.
 - *The old woman* is in the pictures of ¶11–13 only. ¶14 is a close shot of the finger, then the bed alone.
 - *The spindle that jumps about* (¶12) hangs and turns on its thread, bobbing up and down. No face, no legs.
 - *The cook's hand* is held out toward the boy, and the boy ducks, in every kitchen picture from ¶16 to ¶29; boy, maid and hen are in the

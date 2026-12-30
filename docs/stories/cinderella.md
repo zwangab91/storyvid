@@ -272,7 +272,7 @@ What is not told:
   ashes (F9), her early rising and each of her chores (F8); the sisters ordering her to comb their hair and buckle their
   shoes (F19a), and her tears at it (F19).
 - The father's question to his stepdaughters word for word, the jewels (F12), the thicket and the hat knocked off (F14):
-  the picture can show the twig brushing his hat. That the stepsisters get what they asked for.
+  the picture shows the hazel twig knocking his hat off. That the stepsisters get what they asked for.
 - Three visits a day to the tree (F17); the tree rhyme is told once of its three times.
 - The stepmother not knowing her at the feast either (F31): only the stepsisters are named.
 - The silk in the embroidery of the first slippers (F30). That he dances with nobody else (F32): his hand and his answer say it.
@@ -390,7 +390,8 @@ Grimm summarises, with room kept for the four rhymes.
   next picture.
 - ¶17 to ¶23: three rides past the same tree. Give each its own view (from the tree, from behind the rider, close on
   Cinderella), always one brown horse and one rider with one bride.
-- ¶26: two pictures of the same church door. Going in: the elder on the bride's right, the younger on her left. Coming out:
+- ¶26: two pictures of the same church door, bride and bridegroom together in both ("Als die Brautleute nun zur Kirche giengen").
+  Going in: the elder on the couple's right, the younger on their left. Coming out:
   the two have changed sides. Each time the doves fly up from her shoulders, and the sister holds a hand, then both hands, over
   her eyes; no beak near a face, no blood, no empty eye. The last picture: the two sisters
   side by side, their eyes closed.

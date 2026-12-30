@@ -114,7 +114,7 @@ time and place; none has been checked against a picture of the time.
 | The windows | Light from every one (F13). silent: warm yellow candlelight behind small panes |
 | The corner | Between two houses, one a little farther out in the street (F14); the same corner in the morning (F46). silent: she sits on the snowy ground with the projecting house's plain wall beside her |
 | The wall | Thick and cold (F29); gauze-thin while the second match burns (F26). silent: rough old red brick, dusted with snow |
-| Home | Only the roof over them, wind whistling in, the biggest cracks stuffed with straw and rags (F17). silent: one bare garret under the tiles, no fire, nobody in it |
+| Home | Only the roof over them, wind whistling in, the biggest cracks stuffed with straw and rags (F17). silent: one bare garret under the tiles, no fire; nobody is shown (her father is there in the book, and she is afraid of him) |
 | The slippers | Very large, her mother's (F4). silent: worn brown leather, flat and backless, twice as long as her foot |
 | The two carriages | They tear past (F5). silent: closed black town carriages, two dark horses each, lanterns at the front |
 | The matches | A heap in the old apron, one bundle in her hand (F9); she takes every match from the bundle (F19, F41); the bundle nearly burnt at the end (F48). silent: thin split sticks of pale wood as long as her finger, the ends dipped in yellow sulphur, about twenty to a bundle, tied with string. Never a matchbox: she strikes them on the wall (F19) |

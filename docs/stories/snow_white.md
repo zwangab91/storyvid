@@ -189,7 +189,7 @@ Always the same order from left to right, first to seventh, so that a count is e
 each (¶11, F27, F93). That is all it says of him, and all the film says. He needs the first sheet. He has no character of his own,
 and he is no leader and no baby of the family.
 
-**No sentence needs all seven side by side.** Except for the seventh in ¶11, the text says "the dwarfs" or "they":
+**One picture needs all seven side by side: ¶24, round her bier** ("All seven wept"; "setzten sich alle siebene daran und beweinten es"). Except for the seventh in ¶11, the text elsewhere says "the dwarfs" or "they":
 
 | ¶ | who is in the picture |
 |---|---|
@@ -200,7 +200,7 @@ and he is no leader and no baby of the family.
 | 12, she tells them; the offer | Snow White with two or three of them, others from the seventh as well; then she stands alone on the step, and small backs go off up the mountain; then one of them, earnest, a hand on the bolt |
 | 16, the laces | one pair of hands with a small knife, another man holding her up (the book: they all do it, F36) |
 | 19, the comb | the second, drawing it out; the third behind him |
-| 24, nothing helps, and they weep | the fourth and the fifth with her, at her laces and her hair; then two or three bowed heads by the little lights. In the book all seven sit round her (F52) |
+| 24, nothing helps, and they weep | the fourth and the fifth with her, at her laces and her hair; then all seven sitting round the bier, each one himself, weeping (F52) |
 | 25, the watch | one of them sitting by the glass (F55), and the owl, the raven and the dove beside it one after another (F69) |
 | 26, the years | one man alone in each picture, always in winter (ours), a different one each time: the first, the third, the fifth. No round of the seasons: that is how the studio film passes the time |
 | 27, the king's son asks | two or three of them round the glass (F58), not the seventh in front |
@@ -213,7 +213,7 @@ and he is no leader and no baby of the family.
 | The snow | ¶1; ¶26 for the picture | big soft flakes falling slowly, as feathers do (F1); draw snow, never feathers. None at the wedding (¶30–33) |
 | The looking-glass | ¶3–7, 13, 14, 17, 20, 23, 30, 31 | on the wall (F9). silent: a round glass about as wide as a face, in a plain dark wooden frame with one thin gold line. It shows only what is in front of it, the queen's own face; it speaks and nothing else happens. **Not**: a face or a mask in the glass, smoke, flames, a frame of snakes or star signs. |
 | The forest | ¶9–10 | leaves on the trees (the book has her look at every leaf), sharp stones and thorns (F18). silent: beeches and firs, late summer. Trees are only trees: no faces, no clutching branches |
-| The little house | ¶10–24 | very small, dainty and clean (F71), alone on a mountainside. silent: a low miner's house, stone below and dark timber above, a shingle roof, one door with a bolt and one window (F72), side by side (ours). It is tidy when she finds it: she does not clean up a mess. **Not**: a thatched toy house with carved animals, a water-wheel or a bridge |
+| The little house | ¶10–24 | very small, dainty and clean (F71), in the forest, with the mountains behind ("in den Wald gerieth und zu dem Zwergenhaus kam"; only the coffin stands out on the mountain). silent: a low miner's house, stone below and dark timber above, a shingle roof, one door with a bolt and one window (F72), side by side (ours). It is tidy when she finds it: she does not clean up a mess. **Not**: a thatched toy house with carved animals, a water-wheel or a bridge |
 | The table | ¶10–12: the text names the seven little plates and the first dwarf's chair | a low table with a white cloth, seven little plates, each with its little spoon, seven little knives and forks and seven little cups (F20); vegetables and bread (F22); little chairs (F25) |
 | The beds | ¶10–11 | seven little beds side by side along the wall with snow-white sheets (F21); no names carved on them |
 | The seven little lights | ¶11 | seven small flames (F24), lit in the house after they come in, not carried through the forest. silent: candle ends in clay holders |
@@ -221,8 +221,8 @@ and he is no leader and no baby of the family.
 | The laces | ¶15–16 | a lace for a bodice, plaited of yellow, red and blue silk (F33, F73) |
 | The comb | ¶18–19 | silent: a small comb of pale horn with a row of green stones |
 | The secret room | ¶20, picture only | hidden and lonely (F43). silent: a bare stone tower room, one candle, one table. **Not**: a cauldron, skulls, a raven, bottles of smoke |
-| The apple | ¶20–22 | white with one red cheek (F43): half white and half red, matt. **Not** red all over, not shining, no skull or dripping poison on it. The queen eats the white half, the child takes the red one through the window (F46, F48); the door stays shut this time |
-| The coffin | ¶25–28 | clear glass on every side (F54), with a lid that she can lift herself (F61); on the open mountain (F55). silent: thin dark wooden edges, on a flat rock. Long enough for a grown woman from the first (ours; the pictures only, no word says it). The book's golden letters (F57's prince reads them) are left off: writing can't be drawn |
+| The apple | ¶20–22 | white with one red cheek (F43): half white and half red, and beautiful: whoever sees it wants it ("daß jeder, der ihn erblickte, Lust danach bekam"). **Not** red all over, no skull or dripping poison on it. The queen eats the white half, the child takes the red one through the window (F46, F48); the door stays shut this time |
+| The coffin | ¶25–28 | clear glass on every side (F54), with a lid that she can lift herself (F61); on the open mountain (F55). silent: thin dark wooden edges, on a flat rock. Long enough for a grown woman from the first (ours; the pictures only, no word says it). The book's golden letters are on it ("schrieben mit goldenen Buchstaben seinen Namen darauf"; the prince reads them, F57): one line of small gold lettering along the side, seen at a slant, too fine to read |
 | The bush | ¶28 | one low, bare, thorny bush on the path (F60) |
 | The wedding castle | ¶30, 32, 33 | the king's son's father's castle (F62). silent: a stone hall, candles, bright windows, guests in the back; the season is ours: not winter |
 | The iron shoes | ¶33 | set over a fire of coals, carried in with tongs, put down before her, red-hot (F68, F106). **Never drawn**, nor is the dance: the whole paragraph is told over the outside of the palace at night: bright windows, no snow |
@@ -397,8 +397,8 @@ rest. No event, cause or order that remains is changed. Where a cut changes how 
   his father's castle he asks her to (F62).
 
 **The rest**
-- **The golden letters** on the coffin, her name and that she was a king's daughter: writing can't be drawn. In the book he
-  reads them before he asks for the coffin; the reason he gives is that he cannot live without seeing her.
+- **What the golden letters say**, her name and that she was a king's daughter: the letters are in the pictures, too fine to
+  read, and the narration does not mention them. In the book he reads them before he asks for the coffin; the reason he gives is that he cannot live without seeing her.
 - Why the mother wishes: the red looked so beautiful in the white snow. "As lovely as the clear day".
 - The queen's question in full after the first time, and the whole answer at the second and third asking (Ours 2).
 - That the queen puts on her fine clothes for the wedding (F105); her curse, and her fear when the glass has spoken. That the
@@ -435,8 +435,8 @@ rest. No event, cause or order that remains is changed. Where a cut changes how 
    though the book still says "Kind" at the comb and at her death. The film does the first.
 2. **Length.** 1,074 words, about 501 s read aloud, a film of about 7.3 minutes: over the 470 s that 60 beats can carry. If it
    must be shorter, the first cut would be ¶17, the second asking.
-3. **The seven dwarfs: a cheap test first.** Draw the seven one by one before the other pictures, the seventh first. No sentence
-   needs all seven side by side: ¶11 can be seven small flames with shapes behind them, ¶24 bowed heads round the bed.
+3. **The seven dwarfs: a cheap test first.** Draw the seven one by one before the other pictures, the seventh first. One picture
+   needs all seven side by side, the bier in ¶24; ¶11 can be seven small flames with shapes behind them.
 
 ## Working notes
 
@@ -481,7 +481,7 @@ dwarfs", "Let no one in!", "fell down dead" and the glass's answers are the musi
 | ¶25 one of them always kept watch | ¶27 "Not for all the gold in the world" |
 
 **For the storyboard.** The rule for ¶33: only the palace's bright windows from outside, at night, without snow (ours, for the
-picture; the text does not say it). ¶9: the knife is held low and never pointed at the child. ¶10 and ¶11: the table has its
+picture; the text does not say it). ¶9: he has drawn the knife and lifted it ("den Hirschfänger gezogen hatte") when she begins to cry; no wound, no close shot of the blade at her. ¶10 and ¶11: the table has its
 plates, spoons, knives, forks and cups, and a little is gone from every plate. ¶15 and ¶18: late afternoon at the door. The lacing
 and the combing are seen from behind or from the side, the old hands at her laces, then at her hair. ¶21: the door is shut and she leans out of the window. ¶22: only the shut
 door with its bolt, then the small hand. ¶25–28: the same coffin, the same rock, the same length in every picture, a
