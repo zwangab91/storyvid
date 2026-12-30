@@ -765,7 +765,13 @@ the requests and an upstream change ports line by line.
     changes their text on the way out: each phrase of Paperwing's that says painted paper becomes the style's own words,
     and the ART STYLE block becomes the style's block (medium, line, strict constraints). The palette stays. The house
     look stays too, unless the style's tradition has its own way with people (`people`, e.g. a shadow puppet's profile),
-    which then takes its line's place. Images, order, models and settings do not change.
+    which then takes its line's place. A style may also say how its tradition builds water, hills, sky and distance
+    (`stage`). Order, models and settings do not change.
+  - A picture request opens with the medium, and "picture book" and "storybook scene" go out of it: with them, the first
+    round of the trial drew every tradition as one Western picture book with a filter over it.
+  - Old originals. A style's `refs` name pictures in `style_refs/`, sent after Paperwing's own images with a line that
+    says they are models of manner, never of content. Only public-domain works from a museum's open collection
+    (`docs/stories/style-trial.md` lists them); never a frame of anyone's film.
   - The guard. A request that still speaks of paper craft afterwards (a new phrase upstream, a character description or
     a scene written for paper) raises `StyleError` before it is sent. So the text of a film in another style must be
     free of paper words; the Director writes them today, so a film made this way needs its storyboard step taught first.
@@ -1346,6 +1352,7 @@ storyvid/
 │   ├── models.toml     # models a manifest may choose instead of Paperwing's, their settings and prices (models.py)
 │   ├── choices.py      # a run's model and clip choices (image_model, clip_model, clips, takes); fal.py: fal.ai
 │   ├── art_style.toml  # other art styles to try ("art_style"; art_style.py puts their words into the requests)
+│   ├── style_refs/     # old public-domain prints and paintings some of those styles are shown (their "refs")
 │   ├── house_look.toml # the house look for people a manifest names ("house_look"; house_look.py reads it)
 │   ├── gcs.py, store.py, previews.py   # the bucket, film versions, the Library's preview copies
 │   ├── parity/         # the parity check against Paperwing's TypeScript server

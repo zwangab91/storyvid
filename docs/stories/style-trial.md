@@ -12,14 +12,15 @@ trailer or upload that YouTube shows. Nothing was kept, and no frame is ever sen
 |---|---|---|---|
 | (none) | 彩纸 | our own films | the control: Paperwing's look as it is |
 | `storybook` | 手绘绘本，带纹理 | the 26 video covers of the earlier look at what others post | gouache and crayon grain, shapes from paint, one colour mood |
-| `ink-light` | 水墨淡彩, Chinese stories only | general knowledge of the tradition | wash, bleeding edges, light colour |
-| `gongbi` | 工笔重彩, Chinese stories only | general knowledge of the tradition | even fine outline, mineral colour, silk |
+| `ink-light` | 水墨淡彩, Chinese stories only | old originals (below) | wash, bleeding edges, light colour |
+| `gongbi` | 工笔重彩, Chinese stories only | old originals (below) | even fine outline, mineral colour, silk |
 | `ink` | 水墨, 《小蝌蚪找妈妈》 | 12 frames of the film | no outline, solid soft ink shapes, two thirds empty, one small colour accent |
 | `puppet` | 木偶, 《神笔》 | 9 stills | carved painted heads, sewn clothes, a small real set, painted sky |
 | `paper-cut` | 剪纸, 《金色的海螺》 | 6 stills; 12 frames of 《猴子捞月》 | openwork patterns, flat ground, long-eyed oval faces, a few bold cut shapes |
 | `temple` | 年画、庙宇建筑、佛像雕塑, 《大闹天宫》 | 12 frames of the film | flat pure colour in thin outline, misty green and blue skies, scroll clouds, dance-like poses |
 | `shadow-puppet` | 皮影 | 9 stills; 12 frames of a modern shadow 《西游记》 | strict profile, stained translucent hide, backlit screen |
-| `woodcut` | 版画 | nothing found to look at: general knowledge | black key block, gouged white lines, two or three flat inks |
+| `woodcut` | 版画, read as black-and-white woodcut | nothing found to look at: general knowledge | big black shapes, gouged white lines, one or two flat tints |
+| `suzhou-print` | 版画 and 年画, read as an old New Year print | old originals (below) | black key-block line, a few flat inks, ridged water, round pale faces |
 | `mural` | 九色鹿: 敦煌壁画 | 12 frames of the 1981 film | flat mineral colour, red-earth or clay plaster, rows of small hills, thin outline |
 | `epic-3d` | 《哪吒之魔童降世》《大圣归来》 | 9 and 18 stills | exaggerated sculpted characters, saturated warm light on cool shadow |
 | `mist-3d` | 《白蛇：缘起》 | 9 stills | porcelain skin, jade and rose light, misty hills |
@@ -28,6 +29,22 @@ trailer or upload that YouTube shows. Nothing was kept, and no frame is ever sen
 
 The words are in `paperwing/art_style.toml`: tradition, material and manner of drawing, with no film title, studio or
 artist, and none of those films' own character designs. Our characters keep the looks in their `docs/stories/` files.
+
+## The old originals
+
+Seventeen Chinese prints and paintings were looked at in the Cleveland Museum of Art's open collection (all CC0, public
+domain). Four go to the picture model as models of manner (`paperwing/style_refs/`), cropped to leave out most of the
+writing and the mounts:
+
+| file | the work | sent for |
+|---|---|---|
+| `suzhou-print-river.jpg` | *Fierce Battle at the Red Cliff*, colour woodblock print, 1736–95, 2025.97 | `suzhou-print` |
+| `suzhou-print-children.jpg` | *Mother and Sons*, colour woodblock print, 1736–95, 2025.23 | `suzhou-print` |
+| `silk-children-at-play.jpg` | *Children at Play*, ink and colour on silk, dated 1508, 1915.110 | `gongbi` |
+| `song-ink-pine.jpg` | *Watching the Deer by a Pine Shaded Stream*, ink and light colour on silk, 1127–1279, 1997.88 | `ink-light` |
+
+No open copy of an old mural, shadow puppet or paper-cut was found that could be fetched, so those three are asked for in
+words alone.
 
 ## What is drawn
 

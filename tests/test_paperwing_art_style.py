@@ -84,11 +84,39 @@ def test_a_trial_draws_every_sheet_and_keyframe_in_its_own_style(name, tmp_path,
         assert f"- Medium: {style['medium']}." in t and style["never"] in t
         assert t.count("- PEOPLE") == 1 and (style["people"] or "THE PAPERWING HOUSE LOOK") in t
         assert ("THE PAPERWING HOUSE LOOK" in t) == (not style["people"])
+        assert t.startswith("THE MEDIUM COMES FIRST. This picture is a " + style["frame"]) and style["stage"] in t
+        others = t
+        for v in style.values():
+            others = others.replace(v, "") if isinstance(v, str) else others
+        assert not style["people"] or not re.search(r"picture[- ]book|storybook", others, re.I)  # the house look says it
     if style is not None:
         sheets = [t for t in got if "character design" in t]
         assert all(f"a clear {style['view']} head-and-shoulders portrait" in t for t in sheets)
         frames = [t for t in got if "Backdrop guidance" in t]
         assert all(any(style[k] in t for k in ("daylight", "dusk", "night")) for t in frames)
+
+
+def pictures(fake) -> list[list[dict]]:
+    calls = [body["contents"] for model, url, body in fake.calls if "image" in model or "banana" in model]
+    return [(c if isinstance(c, dict) else c[0])["parts"] for c in calls]
+
+
+def test_a_styles_old_originals_follow_paperwings_own_images(tmp_path, monkeypatch, gem):
+    run("pw_style_suzhou_print.json", tmp_path, monkeypatch)
+    refs = S.STYLES["suzhou-print"]["refs"]
+    assert len(refs) == 2 and len(S.originals("suzhou-print")) == 3 and S.originals("mural") == []
+    want = [p["inlineData"]["data"] for p in S.originals("suzhou-print")[1:]]
+    for parts in pictures(gem):
+        assert [p["inlineData"]["data"] for p in parts[-2:]] == want
+        assert parts[-3]["text"].startswith("OLD ORIGINALS, FOR THE MANNER ONLY: the 2 images after this text are")
+        assert sum("OLD ORIGINALS" in (p.get("text") or "") for p in parts) == 1
+
+
+def test_every_old_original_is_used_and_has_its_source_written_down():
+    with open(os.path.join(RUNS, "..", "..", "docs", "stories", "style-trial.md"), encoding="utf-8") as f:
+        doc = f.read()
+    assert {r for s in S.STYLES.values() for r in s["refs"]} == set(os.listdir(S.REFS))
+    assert all(f"`{r}`" in doc for r in os.listdir(S.REFS))
 
 
 def test_the_clips_are_asked_for_in_the_style_too(tmp_path, monkeypatch, gem):
@@ -130,4 +158,7 @@ def test_a_bad_toml_is_refused(tmp_path):
     f = tmp_path / "art_style.toml"
     f.write_text('[x]\nname = "x"\n', encoding="utf-8")
     with pytest.raises(S.StyleError, match=r"\[x\] must have"):
+        S.read(str(f))
+    f.write_text("[x]\nrefs = ['nowhere.jpg']\n" + "".join(f'{k} = "words"\n' for k in S.FIELDS), encoding="utf-8")
+    with pytest.raises(S.StyleError, match="not in style_refs/"):
         S.read(str(f))
