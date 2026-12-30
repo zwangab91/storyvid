@@ -167,7 +167,7 @@ the Great Sage; hooks through his shoulders.
 | 7 | 二郎神追来一看，笑了："庙我见多了，哪有旗杆竖在后面的！我先捣他的窗户，再踢他的门！" | F25, F26 |
 | 7 | 大圣吓了一跳："好狠，好狠！门是我的牙，窗是我的眼！" | F27 |
 | 7 | 小庙猛地一跳，跳进云里去了。 | F28; ours: the clouds |
-| 8 | 李天王举起照妖镜一照，哈哈大笑："二郎，快去！那猴子到你家去了！" | F29; ours: that Li says 二郎 (the book: 真君), the only name the film has taught |
+| 8 | 云头上，李天王举起照妖镜一照，哈哈大笑："二郎，快去！那猴子到你家去了！" | F29; ours: that Li says 二郎 (the book: 真君), the only name the film has taught |
 | 8 | 原来，大圣变成了二郎神的样子，坐在二郎庙里，看庙的小鬼一个个给他磕头呢。 | F30 |
 | 8 | 小鬼们忽然慌了："又来了一个二郎爷！" | F67; ours: 二郎爷 for the book's 爺爺, for the ear |
 | 8 | 二郎神冲进庙门，大圣变回猴子："别嚷，这庙已经姓孙了！" | F31 |
@@ -175,10 +175,10 @@ the Great Sage; hooks through his shoulders.
 | 9 | 南天门上，太上老君要帮二郎神一把，从胳膊上取下一个圈儿，往下一丢，正打中大圣的头。 | F87, F33, F34 |
 | 9 | 大圣跌了一跤，爬起来就跑，二郎神的狗追上来，一口咬住他的腿肚子。 | F35, F36 |
 | 9 | 大圣骂道："你不去咬你家主人，却来咬老孙！" | F36 |
-| 9 | 大家一拥而上，把他捆得紧紧的，叫他变不出花样来。 | F37; ours: that tight ropes are what stop his changes (the book: hooks through the collarbones) |
+| 9 | 大家一拥而上，用绳子捆住他，又用钩子锁住，叫他再也变不出花样来。 | F37 |
 | 10 | 押到天上的斩妖台，刀砍，砍不动；斧剁，剁不进；火烧，烧不着；雷打，打不伤。 | F38, F39 |
 | 10 | 太上老君说："我的五葫芦金丹，全在他肚子里呢！放进八卦炉去炼，炼出金丹，他也就烧成灰了。" | F40, F41 |
-| 11 | 老君解开绳子，把大圣推进了八卦炉。 | F81, F42 |
+| 11 | 老君解开绳子，取下钩子，把大圣推进了八卦炉。 | F81, F42 |
 | 11 | 童子们扇起扇子，扇得炉子里一片通红。 | F42; ours: the red glow |
 | 11 | 大圣钻到一个有风的角落。 | F43 |
 | 11 | 风一吹，火就过不来。 | F43 |
@@ -203,14 +203,15 @@ the Great Sage; hooks through his shoulders.
 | 17 | 玉帝派人到西天去请如来佛祖。 | F58 |
 | 17 | 天黑了，金箍棒还在转。 | F56, F57; ours: that it goes on into the night |
 | 17 | 忽然，大圣的三张脸，一齐转了过去。 | ours: he sees the light first |
-| 18 | 天亮了。 | ours: the hour |
-| 18 | 是从西边亮起来的。 | ours: the light that comes before the Buddha of the West |
+| 18 | 西边的天，亮了。 | ours: the light that comes before the Buddha of the West (in ch. 8 he sends out a light that fills the sky, 放舍利之光) |
 
 ## Ours
 
-Of the 64 sentences, 39 are wholly from the book and 25 have something of ours in them. The largest first, in the text:
+Of the 63 sentences, 40 are wholly from the book and 23 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+ropes that stop his changes (¶9) went for the book's own hooks (F37, F81), named and never shown, and the dawn that rose in the west
+(¶18) is now only a light in the western sky at night. What stays, the largest first, in the text:
 
-- **The night, the three faces turning, the daybreak in the west** (¶17, ¶18). The book gives no hour and no sign: the
+- **The night, the three faces turning, the light in the west** (¶17, ¶18). The book gives no hour and no sign: the
   Buddha simply arrives, from the west.
 - **"Old Sun will have the Jade Emperor's own chair!"** (¶13). At this point the book gives no aim: 「不分好歹，卻又大亂天宮」. What he
   wants is the book's all the same: soon after, before the Buddha, he asks for Heaven itself (F88), and from his mountain he had
@@ -220,7 +221,6 @@ Of the 64 sentences, 39 are wholly from the book and 25 have something of ours i
 - **Erlang comes at dawn** (¶2), to take up Part 5's cloud. In the book dawn brings 惠岸, and Erlang comes later that day.
 - **He rolls down the cliff by himself**, to dodge the crane (¶6). In the book Erlang's pellet knocks him down and he uses the
   fall.
-- **Tight ropes are what stop his changes** (¶9). In the book it is the hooks.
 - The hawk and the hound at the cave from the start (¶2); the book keeps them in camp until the attack.
 - The golden mail blackened by the smoke, and the gleam of gold in his red eyes (¶13; the name 金睛 is the book's).
 - Small: the recap; the clouds at the giants' waists and the little temple jumping into them; the fish's flick, the fish hawk's
@@ -268,22 +268,22 @@ In the pictures only: **no crown after the furnace**; every look marked `silent:
 
 ## For the owner
 
-- **The night and the dawn in the west** (¶17, ¶18; Part 7 ¶2 repeats it) are ours. A light from the west before the Buddha fits
-  the book; a real daybreak there is an invention.
+- **The night and the light in the west** (¶17, ¶18; Part 7 ¶2 repeats it) are ours; the book gives no hour and no sign.
 - **要坐玉帝的龙椅** (¶13) puts into his mouth here what he says to the Buddha a little later in the book. With Part 5's chairs it
   gives him a hurt as his reason; the book gives only his pride (強者為尊該讓我).
 - **王灵官 is left out** (Left out). If you want him back, he costs one paragraph, about nine seconds.
 - **The crown.** The text no longer says that it is lost. The pictures of Parts 6 and 7 still leave it off after the furnace,
   which is ours; the book is silent.
-- The hooks are left out.
-- **Length**: 1,382 characters, about 447 s by `storylen.py`; you allowed about 430.
+- **The hooks** (¶9, ¶11) are the book's: they are what stops his changes. The book puts them through his collarbones; the film only says
+  that they locked him, and the pictures show ropes and closed hooks round him, never through him, no wound.
+- **Length**: 1,396 characters, about 451 s by `storylen.py`; you allowed about 430.
 
 ## Working notes
 
 **Spirit**: nothing in Heaven can hold him, every fire only makes him harder, and at the Jade Emperor's door he has all the
 gods round him and not one monkey. At the end: exultation, then vertigo.
 
-**Ending**: the light from the wrong side of the sky. **Pull**: who comes from the west?
+**Ending**: a light in the western sky, in the middle of the night. **Pull**: who comes from the west?
 
 **Register**: Part 1's storyteller; the changes as a clapping game, one line each; short breath in the last third.
 
@@ -294,7 +294,7 @@ gods round him and not one monkey. At the end: exultation, then vertigo.
 | ¶1 一只猴子也没捉到 | ¶4 好多都给捉走了; ¶16 一只也没有 |
 | ¶4 转身就往水帘洞跑 | ¶5 六个兄弟挡住了洞口 |
 | ¶5 the needle in his ear | ¶13 |
-| Part 5: ¶6 头一把椅子, ¶8 没有一把是给他留的 | ¶13 要坐玉帝的龙椅; Part 7, 还是没有请他 |
+| Part 5: ¶6 头一把椅子 | ¶13 要坐玉帝的龙椅; Part 7, 还是没有请他 |
 | ¶6 the tail that fits nowhere | ¶7 |
 | ¶11 the smoke | ¶12, ¶13 火眼金睛 |
 | Parts 4 and 5: 跟天一样高 | ¶16 名字跟天一样高 |
@@ -308,7 +308,7 @@ place in Heaven, a night before the light. The fourth, after the second reading 
 last one (¶5), the tusks are back, 老君 unties him before the furnace, he says himself what he wants (the chair), 王灵官 is cut.
 
 **Hinge test**: 话说 · 观音菩萨说 · 笑嘻嘻 · 脚底下 · 挡住了洞口 · 灰鹤刚要啄 · 追来一看 · 照妖镜 · 一路打回 · 押到天上 · 解开绳子 ·
-开炉取丹 · 金甲熏黑了 · 一直打到 · 三十六员 · 名字跟天一样高 · 派人到西天 · 天亮了.
+开炉取丹 · 金甲熏黑了 · 一直打到 · 三十六员 · 名字跟天一样高 · 派人到西天 · 西边的天.
 
 **By ear**: 两刃 liǎngrèn; 獠牙 liáoyá; 啄 zhuó; 旗杆 qígān; 圈儿 quānr; 扇 shān but 扇子 shànzi; 腿肚子 tuǐdùzi; 剁 duò; 蹬倒 dēngdǎo, but 倒栽葱 dàozāicōng; 灵霄 língxiāo;
 雷将 léijiàng; 还 hái throughout.

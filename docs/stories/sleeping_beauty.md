@@ -109,7 +109,7 @@ smock and felt hat, the brick hearth and the red-tiled roof were not confirmed a
 | The flies | – | silent: three ordinary little black flies on the white kitchen wall, real size in a close shot, no faces | none | – (F27) |
 | The princes who came before | "Jünglinge", young men (F34) | never drawn in the thorns, alive or dead. If one is seen at all, only one, whole, from behind, far off, walking toward the closed hedge | silent: a cloak of the past century | kings' sons (F33) |
 | The prince | "der Jüngling" (F38), a young man; silent: about nineteen | silent: slim, dark-brown hair to the ears, an open, cheerful face. Not a knight: no armour, no sword in his hand, no shield, no white horse (the book names none and he needs none, F41) | silent: a hundred years later in fashion than the court, so that the years can be seen: a short moss-green doublet with slashed sleeves, grey hose, tall brown boots, a flat brown cap with one feather, a short dark cloak | another king's son, come into the land from outside (F35) |
-| The old man | "ein alter Mann", "der gute Alte" (F35, F39); silent: about seventy-five | silent: thin, bald on top, long white beard, kind worried eyes | silent: a grey country smock, a felt hat, a walking stick in his left hand the whole time | he tells the prince the tale (F35, F36). In the book it is his own grandfather who told him of the deaths (F37), and he warns the prince (F39); the film leaves out the warning. He is nobody's grandfather in the book |
+| The old man | "ein alter Mann", "der gute Alte" (F35, F39); silent: about seventy-five | silent: thin, bald on top, long white beard, kind worried eyes | silent: a grey country smock, a felt hat, a walking stick in his left hand the whole time | he tells the prince the tale (F35, F36). In the book it is his own grandfather who told him of the deaths (F37), and he warns the prince (F39), as in the film (¶18). He is nobody's grandfather in the book |
 
 **The thirteen, one by one** (all of it ours; the book only counts them). In order of speaking: 1 (goodness) about
 eighty, white hair, ivory gown and grey shawl; 2 (beauty) about forty, auburn hair, saffron yellow; 3 (riches) about
@@ -168,8 +168,7 @@ frame.
 | 7 | But the twelfth still had her gift to give. | F13 |
 | 7 | She could not undo the curse, only soften it. | F13 |
 | 7 | "It shall not be death," she said, "but a deep sleep, a hundred years long." | F14 |
-| 8 | Now, a spindle is a sharp stick for spinning thread. | ours: what a spindle is, for children |
-| 8 | So, to keep his dear child safe, the King ordered every spindle in the kingdom to be burned. | F15 |
+| 8 | So, to keep his dear child safe, the King ordered every spindle in the kingdom, every sharp stick for spinning thread, to be burned. | F15; ours: what a spindle is, said in passing for children |
 | 9 | The years went by, and every gift came true. | F16 |
 | 9 | The princess grew up so kind, so clever and so beautiful that everyone who saw her loved her. | F16, F17 |
 | 10 | On the very day she turned fifteen, the King and Queen were away, and she was left on her own. | F17 |
@@ -225,8 +224,10 @@ frame.
 
 ## Ours
 
-16 of the 74 sentences have something of ours: 4 are wholly ours (one in ¶8, ¶26, the two of ¶28), 12 partly; the other 58
-rest wholly on the book. No event of the book is changed and its ending is kept. The largest first:
+16 of the 73 sentences have something of ours: 3 are wholly ours (¶26, the two of ¶28), 13 partly; the other 57
+rest wholly on the book. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+the one that failed, a sentence of its own explaining what a spindle is, is now a few words inside the King's order (¶8).
+ No event of the book is changed and its ending is kept. The largest first:
 
 1. **The last two sentences** (¶28): "Even now, all winter long, a briar hedge is nothing but thorns. Then its day
    comes, and it is nothing but roses." After the book's own last line; they add no event. They repeat in today's world
@@ -241,7 +242,7 @@ rest wholly on the book. No event of the book is changed and its ending is kept.
 5. **The hedge is briar and its flowers are roses** (¶16, ¶19). The book says thorns and "große schöne Blumen"; her
    name, Dornröschen, says the rest. That it did not flower for a hundred years is ours too; the book is silent.
 6. **"For she had never seen a spindle"** (¶12): what the King's order (F15) must mean for her question (F23).
-7. **What a spindle is** (¶8), for children who have never seen one.
+7. **What a spindle is** (¶8), in passing, for children who have never seen one.
 8. **The hen "for the pot", and a feather in the maid's fingers** (¶20), so that nobody takes the hen for one more sleeping
    animal. In the book it is still to be plucked when the prince comes by (F43), but the maid then plucks it "fertig", to
    the end (F53), and in the edition of 1812 she was plucking it when she fell asleep ("das Huhn …, das sie rupfte").

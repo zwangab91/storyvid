@@ -258,7 +258,8 @@ the prince's black (F21).
 | 12 | And she could not tell him. | F56, F69 |
 | 13 | Then his parents sent him over the sea to meet a king's daughter, and the little mermaid sailed with him. | F70, F126 |
 | 13 | At last the princess came. | F114 |
-| 13 | She was the girl from the temple. | F71, F73 |
+| 13 | She had been brought up far away, in the holy temple. | F71 |
+| 13 | She was the girl who had found him. | F31, F73 |
 | 13 | "It is you!" he cried. | F73 |
 | 13 | The little mermaid kissed his hand, and felt her heart breaking. | F74 |
 | 14 | The wedding bells rang. | F75 |
@@ -266,7 +267,7 @@ the prince's black (F21).
 | 14 | Up came her sisters. | F78 |
 | 14 | Their long hair was gone. | F78 |
 | 14 | "We gave it to the witch for this knife," they said. | F79 |
-| 14 | "Strike it into the prince's heart before sunrise, and you can come home." | F80 |
+| 14 | "Strike it into the prince's heart before sunrise, and you will be a mermaid again, and can come home." | F80 |
 | 15 | She drew back the curtain of the purple tent on deck. | F76, F82 |
 | 15 | There he slept, his bride's head on his breast. | F82 |
 | 15 | The little mermaid kissed his forehead. | F82 |
@@ -297,7 +298,7 @@ the prince's black (F21).
 
 ## Ours
 
-11 of the 92 sentences have something of ours, none of them wholly by the count of the Lines table; the two in the last
+11 of the 93 sentences have something of ours, none of them wholly by the count of the Lines table; the two in the last
 paragraph are ours in all but their materials. The largest first:
 
 1. **The last two sentences** (¶21): "The little mermaid may be flying still. Now and then a little breeze comes in at the
@@ -315,6 +316,10 @@ paragraph are ours in all but their materials. The largest first:
 5. Small ones: her nights at the window and her sisters' leaving made one moment (¶2); "she took it" for "cut off" (¶10);
    the scent of flowers and "Who are you?" said aloud, where the book reports them (¶2, ¶11); and her own "Who are you?" to
    the daughters of the air, the prince's question again, where the book has "To whom am I coming?" (¶18, F90).
+
+On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on)
+and found all eleven natural. Two places where a cut had lost the sense got the book's own words back: why a king's daughter was
+at the temple (¶13, F71), and that she will be a mermaid again, without which "come home" contradicts the witch (¶14, F80).
 
 No spoken line is invented: every other speech is a shortened translation of a speech in the book. No event, cause or
 person is changed by an addition; what the cuts do is under Left out.
@@ -408,13 +413,13 @@ In the book's order:
 ## For the owner
 
 1. **The last two sentences are ours** (¶21): she may be flying still, and the breeze at the window. The book ends
-   with ¶20, on the naughty child's tears.
+   with ¶20, on the naughty child's tears; the film turns the two children round there, so that the good child's year comes last.
 2. **God is not named.** Andersen has "Guds Sol" and "Guds Rige"; the film has the sun, and "the stars" for heaven (¶7,
    ¶20). If you want the book's word in ¶20: "In three hundred years we shall float into God's kingdom."
 3. **The naughty child is told** (¶20), as in the book. It is the part that scolds; many tellings drop it. Without it the
    three hundred years could only grow shorter.
 4. **Her hair**: the book gives no colour and the text no longer does. The sheet proposes pale sand-gold, never red.
-5. **Length**: about 482 s (1,035 words), a film of about 7 minutes, the longest of this round. To bring it to 6.4: strike
+5. **Length**: about 491 s (1,054 words), a film of about 7.1 minutes, the longest of this round. To bring it to 6.4: strike
    her nights in the sea with her sisters' song (¶12), "Up there they think a fish's tail is ugly" (¶7) and the storm's
    "For a moment she was glad" (¶4). Each is the book's own.
 
@@ -445,7 +450,7 @@ the listener what to feel.
 | ¶6 a soul rises to the shining stars; ¶7 her wish to rise there | ¶20 "In three hundred years we shall rise to the stars" |
 | ¶6 we are only foam on the sea | ¶16 her body melts into foam; ¶17 she rises out of it |
 | ¶7 three hundred years for a soul; only someone else could give it | ¶18 three hundred years, and a soul of her own making |
-| ¶9 you can never come home | ¶14 "and you can come home"; ¶15 the knife thrown away |
+| ¶9 you can never come home | ¶14 "you will be a mermaid again, and can come home"; ¶15 the knife thrown away |
 | ¶9 the morning after he marries another | ¶14 the sun that would be her death |
 | ¶11 one flower from each sleeping sister's garden | ¶14 the sisters' hair given for her |
 

@@ -200,8 +200,8 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 21 | But when he fell, he was a frog no longer. | F56 |
 | 21 | There stood a king's son in a green coat, with beautiful, friendly eyes. | F56; ours: that he is standing, and his green coat (it tells a child who he is) |
 | 22 | "A wicked witch turned me into a frog," he told her by candlelight, "and no one but you could set me free." | F58, F63; ours: the candle, and that he tells her before he becomes her husband (in the book just after) |
-| 22 | This time she did not forget her promise. | F57a; ours: "this time" |
 | 22 | She gave him her hand, and, as her father wished, he became her dear companion and husband. | F57; ours: that she gives him her hand |
+| 22 | "Tomorrow," he said, "we will go together to my kingdom." | F59 |
 | 23 | In the morning the sun woke the castle, and a carriage came driving up, drawn by eight white horses with ostrich feathers on their heads. | F60, F61; ours: the castle (the book: it woke the two of them) |
 | 23 | Up at the back stood the prince's servant, Faithful Henry, with the three iron bands around his chest. | F62, F63; ours: the bands seen around his chest (the book: um sein Herz, around his heart) |
 | 24 | When his master became a frog, Henry had a smith close them round his heart, to keep it from bursting with sorrow. | F63; ours: the smith (the book: he had them laid on) |
@@ -219,13 +219,14 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 28 | The princess looked back. | ours: her look back, so that she is in the last scene and we see the bands |
 | 28 | Three broken bands lay behind them on the road. | F69, F70; ours: the bands left lying on the road |
 | 28 | They could hold in his sorrow, but not his joy. | F63, F65; ours: that his joy broke them (the book: they sprang off because his master was freed and happy, F70) |
-| 28 | And the sun itself, which has seen so much, shone on Faithful Henry's face, and marvelled. | F3; ours: the opening's sun comes back, for Henry |
 
 ## Ours
 
-Of the 83 rows of the Lines table, 64 are wholly the book's and 18 are partly ours; one is ours entirely ("The princess
+Of the 82 rows of the Lines table, 65 are wholly the book's and 16 are partly ours; one is ours entirely ("The princess
 looked back", ¶28). No event of the book is changed; one thing is told in another
-order (4). The additions that matter, the largest first:
+order (4). On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on): the sun that marvels again at Henry (¶28)
+and "This time she did not forget her promise" (¶22) went, and the prince's "Tomorrow we will go together to my kingdom" (F59) came
+back, so that the carriage of ¶23 is expected. The additions that stay, the largest first:
 
 1. **Henry's evening in the middle (¶10).** In another kingdom he polishes an empty carriage, "as he did every evening",
    three iron bands around his chest. The book brings him in only at the end, but it says there how he grieved when his
@@ -238,11 +239,9 @@ order (4). The additions that matter, the largest first:
    ¶27). After that, all is ours:
    - the princess looks back, and three broken bands lie along the road (the book says only that they sprang off);
    - "They could hold in his sorrow, but not his joy": the sorrow is the book's cause for the bands (F63) and Henry's joy is
-     the book's (F65), but that his joy broke them is ours;
-   - the sun of the first line marvels again, at Henry. The book's sun marvels only at the princess (F3).
-3. **"This time she did not forget her promise. She gave him her hand" (¶22).** That she held him dear as she had promised
-   is in the 1812 edition only (F57a); "this time" and her hand are ours. The 1857 text says only "by her father's will"
-   (F57). It makes her better than the 1857 text does.
+     the book's (F65), but that his joy broke them is ours.
+3. **"She gave him her hand" (¶22).** Ours. The 1857 text says only "by her father's will" (F57), and the film says that too; that she held him
+   dear as she had promised is in the 1812 edition only (F57a). It makes her better than the 1857 text does.
 4. **The order in ¶22.** The prince tells of the witch just before he becomes her husband; in the book, just after.
 5. **The smith (¶24).** The book says that Henry had the bands laid round his heart (legen lassen, F63): by whom, it does
    not say.
@@ -277,7 +276,7 @@ What makes a person better or worse than the book does is said at each one.
 - That she was afraid of the frog, and that he was to sleep in her lovely clean bed (F50). "She did not even dare to touch
   that cold frog" stays.
 - That nobody could have freed him "from the well" (F58): "set me free" keeps the rest.
-- "Tomorrow we will go together to my kingdom" (F59: ¶24 says it), and that the two then fell asleep (F60).
+- That the two then fell asleep (F60).
 - The horses' golden chains, and that the feathers are white (F61): draw both.
 
 Apart from the order in ¶22 (Ours 4), none of this changes an event, its order, its cause or the ending.
@@ -305,8 +304,7 @@ Apart from the order in ¶22 (Ours 4), none of this changes an event, its order,
    the end, as in the book.
 3. **The last paragraph (¶28, Ours 2) is ours.** Keep it, or end on the book's own last words (¶27: "because his master was
    free and happy").
-4. **"This time she did not forget her promise. She gave him her hand" (¶22, Ours 3)** makes the marriage her choice too.
-   The promise kept rests on the Grimms' first edition of 1812; the hand is ours; in 1857 it is her father's will alone.
+4. **"She gave him her hand" (¶22, Ours 3)** makes the marriage her choice too; in 1857 it is her father's will alone.
 
 ## Working notes
 
@@ -316,11 +314,10 @@ most faithful heart breaks its iron for joy. At the end: laughter at her temper,
 lets go.
 
 **The ending.** Last picture: three broken bands on a morning road, the carriage rolling on, sun on Henry's face. Last
-line: the sun marvels again. What it turns: at the start the sun marvels at a beautiful face, at the end at a faithful one;
-iron made to hold sorrow in can't hold joy. The meaning is said once (¶28); the king's two sayings are the book's own.
+line: "They could hold in his sorrow, but not his joy." What it turns: iron made to hold sorrow in can't hold joy. The meaning is said once (¶28); the king's two sayings are the book's own.
 
 **Register.** Grimm: a storyteller's homely voice, short sentences, quick talk, sound words (splish splash, crack), dry
-humour, one comment on the princess (¶22, "This time she did not forget her promise") and one on the bands (¶28).
+humour, one comment, on the bands (¶28).
 
 **Her names for him** carry her side of the story: old splasher (¶5), dear frog (¶5, when she wants something), a horrid
 frog (¶12), you horrid frog (¶20); then the narrator's word for him, her dear
@@ -330,11 +327,11 @@ companion (¶22). All are the book's.
 
 | planted | paid off |
 |---|---|
-| ¶1 the sun, which has seen so much, marvels at her face | ¶23 the sun wakes the castle; ¶28 it marvels at Henry's |
+| ¶1 the sun, which has seen so much, marvels at her face | ¶23 the sun wakes the castle |
 | ¶3 something golden rolls away and she cries | ¶28 something iron is left behind on the road, and he is glad |
 | ¶6 companion, golden plate, bed | ¶16 the plate; ¶19 he asks for the bed, and she throws him; ¶22 "her dear companion" |
 | ¶7 "A frog sits in the water and croaks. He can't be anyone's companion!" | ¶11 splish, splash, up the marble stairs; ¶22 "her dear companion and husband" |
-| ¶9 she had soon forgotten him | ¶10 one had not; ¶14 "Don't you know what you said to me?"; ¶22 "this time she did not forget her promise" |
+| ¶9 she had soon forgotten him | ¶10 one had not; ¶14 "Don't you know what you said to me?" |
 | ¶10 Henry polishes the empty carriage every evening; three iron bands, unexplained | ¶23 the carriage comes; ¶24 why the bands; ¶25–28 they break |
 | ¶11 her heart pounds | ¶24 Henry's heart, held in iron; ¶27 set free |
 

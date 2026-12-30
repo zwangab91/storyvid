@@ -172,7 +172,7 @@ background, no worn-mural texture, no small forest animals around the deer.
 | 13 | 话刚出口，他脸上就长满了疮。 | F20 |
 | 14 | 第二天，国王坐上车，带着大象、战马和弓箭手出发。 | F21, F25, F26, F39; ours: the next day, the elephants and horses (the sutra says only a great force) |
 | 14 | 那个人走在车边，给他们带路。 | F28; ours: that he shows them the way |
-| 15 | 中午，九色鹿累了，在树下睡得正熟。 | F22; ours: noon, and that the deer is tired |
+| 15 | 中午，九色鹿在树下睡得正熟。 | F22; ours: noon |
 | 15 | 树顶上的乌鸦望见了兵马，急忙叫："朋友，快起来！国王来捉你了！" | F4, F22 |
 | 16 | 九色鹿没有醒。 | F22 |
 | 16 | 乌鸦又叫："朋友，快起来！兵马到了！" | F23 |
@@ -196,30 +196,27 @@ background, no worn-mural texture, no small forest animals around the deer.
 | 24 | 国王放走了九色鹿，下令："从今往后，谁敢追赶这头鹿，重重地罚！" | F32; ours: "punished severely", for death with his five degrees of kin |
 | 24 | 他空着手，回王宫去了。 | F33; ours: the empty hands, answering 有什么得不到的 (F17) |
 | 25 | 从此，人人都知道九色鹿在哪里，可是再也没有人来害它。 | F32, F34; ours: that everyone knows where it is |
-| 26 | 几千头鹿赶来，围在它身边，一圈，又一圈，又一圈。 | F34; ours: the rings, for 依附 (come close and stay) |
-| 26 | 它们从不碰人们的庄稼。 | F34a |
+| 26 | 几千头鹿赶来，和它住在一起，一同吃草喝水，从不碰人们的庄稼。 | F34, F34a |
 | 26 | 风调雨顺，家家的碗里，都盛满了新米饭。 | F35, F43; ours: the bowls of rice, answering the bowls of silver and gold |
 | 27 | 每天傍晚，九色鹿还是走到水边，竖起耳朵，听一听有没有人呼喊。 | F3, F33, F36; ours: the evening and the listening, a picture of 不捨於慈 |
 | 27 | 乌鸦站在它的角上。 | F4; ours: where it sits |
 | 28 | 佛陀讲完了，对弟子阿难说："那只乌鸦，是从前的你。 | F37; ours: said to Ananda (the sutra: to all the disciples) |
 | 28 | 那头九色鹿，是从前的我。 | F37 |
 | 28 | 那时候，我虽然只是一头鹿，可不管是人是兽，我都要把他们驮上岸去。" | F36; ours: "would carry", for "carried"; 驮, the word of the rescue, for 度, carry across |
-| 29 | 今天，恒河还在流着。 | ours: the closing picture, back at the river of the deer (F3), today |
-| 29 | 傍晚，一头小鹿到水边喝水，一点儿也不怕。 | F34; ours: the little deer, answering 别怕 (F8) |
 
 ## Ours
 
-Of the 64 sentences, 34 rest wholly on the book, 27 have something of ours and 3 are wholly ours (one each in ¶4,
-¶23 and ¶29). No event is added or moved. The additions that matter, the largest first, for the owner to approve or strike
-out:
+Of the 61 sentences, 34 rest wholly on the book, 25 have something of ours and 2 are wholly ours (one each in ¶4 and
+¶23). No event is added or moved. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on): the last paragraph went (today's Ganges, and a little deer
+that is not afraid), with the deer's rings (now the sutra's own words, that they lived and grazed with it, ¶26) and
+"tired" (¶15). What stays, the largest first, for the owner to approve or strike out:
 
 1. **The punishment is softened** (¶24): 重重地罚, "punished severely", where the sutra has death for whoever chases the
    deer and for his kin to the fifth degree (F32). It makes the king milder than the book's (Left out; For the owner, 5).
-2. **The end** (¶27, ¶29). Every evening the deer comes to the water (¶2), and after everything it still does, and listens for
-   anyone calling. The sutra says that it always ate and drank by the Ganges (F3) and went back to its old place (F33); the
+2. **The deer at the water** (¶27). Every evening the deer comes to the water (¶2), and after everything it still does, and listens
+   for anyone calling. The sutra says that it always ate and drank by the Ganges (F3) and went back to its old place (F33); the
    evening and the listening are ours, a picture for the Buddha's sentence, "even as an animal he did not give up
-   loving-kindness" (F36). The last picture, a little deer at the Ganges of today, not at all afraid, is ours too, and
-   answers the deer's first words, 别怕.
+   loving-kindness" (F36).
 3. **The secret** said at the start (除了它的朋友乌鸦，谁也不知道它在这里), so that the end can answer it:
    人人都知道九色鹿在哪里，可是再也没有人来害它. The sutra says only that the deer asks the man not to tell (F12), that
    no one may chase it (F32) and that the herd is never harmed again (F34). That only the crow knew, and that everyone
@@ -233,11 +230,11 @@ out:
 8. **The bowls.** Heralds carry the bowls of silver and gold through the land (¶11); at the end every family's bowl is full of new
    rice (¶26; the sutra: the five grains ripen in plenty).
 9. **Three rings.** The man's three circles of thanks are the sutra's, and so is the army "ring on ring" (數重; three is
-   ours); the herd in rings round the deer is our picture for 依附.
+   ours).
 10. The king goes home **empty-handed** (¶24), answering his own "what can't I get?".
 11. Small things: the deer's pricked ears and unsteady legs, the man's respect as he walks round, "some days later", the
     moonlight in the dream, daybreak, the crowd, the man's staring at the bowls, the elephants and horses, "the next day",
-    noon and that the deer is tired, the king's raised hand, the crow on the antlers.
+    noon, the king's raised hand, the crow on the antlers.
 12. All looks marked `silent` or "ours" above, the nine colours above all.
 
 ## Left out
@@ -316,16 +313,16 @@ deer's leap into the sky were added for the film.
    death with his whole family. Approve the softer words, or ask for the book's: 谁敢追赶这头鹿，全家都是死罪！
 6. **The point of the story.** The sutra says that its point is forbearance (忍辱) toward an enemy of many lives. The film
    leaves that out and keeps compassion, the sutra's other sentence, as "man or beast, I would carry them all to the shore".
-7. **The end is ours**: the deer listening at the water every evening (¶27) and the little deer of today (¶29). The sutra
-   ends with peace, the deaths of those in the tale, and the teaching.
+7. **The deer listening at the water every evening** (¶27) is ours. The film ends, as the sutra does, on the Buddha's words; the sutra's
+   peace, the deaths of those in the tale and the teaching are left out.
 
 ## Working notes
 
 - **Spirit**: a deer tells a drowning stranger "don't be afraid" and is sold by him for gold; it answers with tears and the
   truth, not harm, and goes on listening for the next cry, until no creature by that river need be afraid. The feeling at
   the end: hurt that has turned into quiet trust.
-- **Ending**: last picture, a little deer drinking at the Ganges in the evening; last words, 一点儿也不怕. What it
-  turns: the deer that had to hide is known to everyone and safe; the story turns out to be the teller's own.
+- **Ending**: last words, the Buddha's: man or beast, I would carry them all to the shore. The story turns out to be the
+  teller's own. Last picture (ours, for the storyboard): while he says it, the deer by the river in the evening.
 - **Register**: Chinese folk legend, plain and warm, short sentences as in the sutra. No "moral of the story": the
   Buddha's own sentence (F36, ¶28) says the meaning once.
 - **House look, proposed text** for `[folk.indian]` in `paperwing/house_look.toml`: "Ordinary people in this story are
@@ -342,10 +339,9 @@ deer's leap into the sky were added for the film.
 | ¶2 nine colours, antlers white as snow: wonder | ¶8 the same words in the queen's dream: wanting |
 | ¶3 he calls the mountain god and the tree god; ¶4 neither comes | ¶19 "it may be a god from heaven"; ¶28 who the deer was |
 | ¶3 the piece of wood that held him up | ¶22 worth less than that piece of wood |
-| ¶4 the deer's first words, 别怕 | ¶29 the last words, 一点儿也不怕 |
-| ¶2 every evening it comes to the water to drink | ¶27 it still comes, and listens; ¶29 in the evening a little deer comes |
+| ¶2 every evening it comes to the water to drink | ¶27 it still comes, and listens |
 | ¶4 it pricks up its ears and hears; ¶17 the crow pecks its ear | ¶27 it still pricks up its ears and listens |
-| ¶5 three circles of thanks | ¶18 the soldiers' rings; ¶26 the deer's rings |
+| ¶5 three circles of thanks | ¶18 the soldiers' rings |
 | ¶10 "what can't I get?" | ¶24 he goes home empty-handed |
 | ¶11 bowls of silver and gold | ¶26 bowls of new rice |
 | ¶4 it carries him ashore | ¶28 "man or beast, I would carry them all to the shore" |

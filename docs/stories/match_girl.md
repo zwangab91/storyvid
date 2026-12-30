@@ -196,36 +196,33 @@ loosely, the gentleman's hat (a tall one that folds flat in "Skyggen", 1847).
 | 18 | Quickly, quickly, she struck all the matches left in the bundle, to hold on to Grandmother. | F41 |
 | 18 | They blazed up, brighter than day. | F42 |
 | 19 | Never had Grandmother been so beautiful, or so tall. | F43 |
-| 19 | The little girl held up her arms, and this time the light did not go out. | ours: her arms held up, and the light that stays, where three matches went out |
-| 19 | Grandmother lifted her up, and they flew, in brightness and joy, so high, so high. | F43, F44 |
+| 19 | The little girl held up her arms, and Grandmother lifted her up, and they flew, in brightness and joy, so high, so high. | F43, F44; ours: her arms held up |
 | 20 | And there was no cold, no hunger and no fear. | F45 |
 | 20 | They were with God. | F45 |
 | 21 | But in the corner between the houses, in the cold morning, sat the little girl, with red cheeks and a smile on her lips. | F14, F46 |
 | 21 | She had died of the cold, on the last evening of the old year. | F47 |
 | 22 | The New Year's sun rose over her and her matches, one bundle almost burnt away. | F48; ours: the sun, for the book's "New Year's morning rose" |
-| 22 | Now people stopped. | F49; ours: that they stop (the book: "people said") |
+| 22 | People stopped. | F49; ours: that they stop (the book: "people said") |
 | 22 | "She was trying to warm herself," they said. | F49 |
 | 23 | No one knew what beautiful things she had seen. | F50 |
-| 23 | No one knew how bright it was when she and her old grandmother went in together, out of the cold, to the joy of the New Year. | F50; ours: "out of the cold", said of the passers-by in paragraph 5 |
+| 23 | No one knew how bright it was when she and her old grandmother went in together, to the joy of the New Year. | F50 |
 
 ## Ours
 
-10 of the 74 sentences have something of ours: 3 are wholly ours (one in ¶5, one in ¶11, one in ¶19), 7 partly. The largest
-first:
+9 of the 73 sentences have something of ours: 2 are wholly ours (one in ¶5, one in ¶11), 7 partly. On 2026-12-30 a fresh
+reader held every one to the owner's test (a natural extension of the book, never stitched on), and three phrases went:
+"and this time the light did not go out" (¶19), "Now" in "Now people stopped" (¶22), and "out of the cold" inside
+Andersen's last sentence (¶23). What stays, the largest first:
 
 1. **The three passers-by** (¶5): a gentleman in a tall hat, a lady with a fur muff, a maid with a basket. They hurry past,
    open their doors and go in, and "no one stopped". The book says only that nobody bought and nobody gave (F10); that
    people passed her by in the street, and did not stop, is ours, and it makes the town a little colder than the book does.
-2. **"The little girl held up her arms, and this time the light did not go out"** (¶19). The book has her afraid that
-   Grandmother will be gone when the match goes out (F39), then says that it was brighter than day (F42) and that they flew
-   in brightness (F44). It never says whether that light went out. We say it did not.
-3. **"Out of the cold"** (¶23), set inside the book's last sentence, and said first of the three in ¶5. The book's own
-   verb is "gone in" (gaaet ind, F50).
-4. **"Now people stopped"** (¶22). The book has only "people said" (F49). They are not named, and nobody is reproached.
-5. **One hand held out to the goose, and her fingers on the wall** (¶11, ¶12), between the book's feet to the stove and both
+2. **She holds up her arms** to Grandmother (¶19), before Grandmother lifts her up (F43).
+3. **People stopped** (¶22). The book has only "people said" (F49). They are not named, and nobody is reproached.
+4. **One hand held out to the goose, and her fingers on the wall** (¶11, ¶12), between the book's feet to the stove and both
    hands to the tree.
-6. **The snow has stopped** before the stars are seen (¶14). The book has snow at dusk and clear stars later.
-7. Small ones: "over the rooftops" (¶14); the New Year's sun, for the book's New Year's morning (¶22); the boy's joke said
+5. **The snow has stopped** before the stars are seen (¶14). The book has snow at dusk and clear stars later.
+6. Small ones: "over the rooftops" (¶14); the New Year's sun, for the book's New Year's morning (¶22); the boy's joke said
    aloud, where the book reports it (¶3).
 
 No event, cause, person or ending is changed. No spoken line is added: the girl's and the people's words are Andersen's,
@@ -245,7 +242,6 @@ Small details only, all for length. No event is missing, and no cut makes anyone
   home (F16): "She had sold nothing" says it.
 - The stove's brass drum (F22): in an English line it would be heard, and drawn, as a musical drum.
 - The fine china (F27); that the Christmas tree was bigger, not only finer, than the merchant's (F31).
-- That the candles are "now" the stars (F34): see the second check in the fact-checker's report.
 - That she strikes the fourth match on the wall again (F38): the picture shows it.
 - The word "blessed" ("velsignet"), which Andersen uses of the fire, of Grandmother and of the tree (F23, F38, F40): told as
   "so bright", "so kind" and "beautiful".
@@ -278,9 +274,6 @@ The book's side is quoted; what "people remember" is general knowledge, not chec
    father's mother) is what the usual Chinese versions say, and what many children will expect.
 2. **The three passers-by in the evening are ours** (¶5). The book has only "no one". If you strike them out, "No one
    stopped" stays and says enough.
-3. **"This time the light did not go out" is ours** (¶19). The book leaves it unsaid.
-4. **"Out of the cold" in the last sentence is ours**, set inside Andersen's own: he says that she and her grandmother
-   went in to the joy of the New Year.
 
 What happens is not softened: her father's beating and her death are told as the book has them, in one plain sentence
 each.
@@ -308,13 +301,13 @@ each.
 
   | planted | paid off |
   |---|---|
-  | ¶1 dreadfully cold, the last evening of the year | ¶20 no cold; ¶23 out of the cold, the New Year |
-  | ¶5 no one had bought, no one had given, no one stopped | ¶22 now people stopped; ¶23 no one knew, no one knew |
-  | ¶5 went in, out of the cold (they) | ¶23 went in together, out of the cold (she and her grandmother) |
+  | ¶1 dreadfully cold, the last evening of the year | ¶20 no cold; ¶23 the New Year |
+  | ¶5 no one had bought, no one had given, no one stopped | ¶22 people stopped; ¶23 no one knew, no one knew |
+  | ¶5 went in, out of the cold (they) | ¶23 went in together (she and her grandmother) |
   | ¶6 lit windows, ¶13 the glass door: she looks in from outside | ¶23 she goes in |
   | ¶8 "If only she dared to strike one, and warm her fingers!" | ¶22 "She was trying to warm herself" |
   | ¶9, ¶11, ¶13 she reaches | ¶19 she holds up her arms and is lifted |
-  | ¶10, ¶12, ¶14 it went out | ¶18 all the rest of the bundle at once; ¶19 "this time the light did not go out" |
+  | ¶10, ¶12, ¶14 it went out | ¶18 all the rest of the bundle at once |
   | ¶15 when a star falls, a soul goes up to God | ¶19–20 they fly; they were with God |
   | ¶8 one bundle, one match pulled from it | ¶18 the rest; ¶22 one bundle almost burnt away |
 

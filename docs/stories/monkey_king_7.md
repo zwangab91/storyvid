@@ -122,8 +122,8 @@ him, no sunset: see Not what people remember.
 | ¶ | sentence | from |
 |---|---|---|
 | 1 | 话说齐天大圣孙悟空大闹天宫，谁也挡不住他，一直打到灵霄宝殿门外，变出三个头，六条胳膊。 | F1, F2, F3, F11; ours: the recap for a new viewer, joining Part 6 |
-| 2 | 这天早上，天是从西边亮起来的。 | ours: the light that closed Part 6, and the hour |
-| 2 | 玉帝从西天请来了如来佛祖。 | F4, F52 |
+| 2 | 这天夜里，西边的天忽然亮了。 | ours: the light that closed Part 6, and the hour |
+| 2 | 玉帝从西天请来的如来佛祖，到了。 | F4, F52 |
 | 2 | 如来说："都停下吧。" | F5 |
 | 2 | 雷将们退开了。 | F6 |
 | 2 | 大圣收了法术，又是那个小小的猴子，气呼呼地问："你是谁？ | F6, F7 |
@@ -182,8 +182,6 @@ him, no sunset: see Not what people remember.
 | 15 | 挖着挖着，挖到了大圣的脸上。 | F44 |
 | 15 | 小孩一点儿也不怕："你叫什么名字？" | F45; ours: his question |
 | 15 | "孙悟空。" | F46, F62; ours: that he gives the child this name (to that child, grown old, he calls himself 齊天大聖) |
-| 16 | "谁给你起的？" | ours: the child's question |
-| 16 | "不能说。" | F48; ours: that he is asked, and so answers |
 | 16 | "孙悟空，你把手伸得这么长，在等谁呀？" | F49, F60; ours: the child's question |
 | 16 | 他的眼睛不转了。 | F43; ours: that they stop |
 | 16 | 好久好久，没有人喊过这个名字了。 | F47; ours: the thought |
@@ -193,11 +191,13 @@ him, no sunset: see Not what people remember.
 
 ## Ours
 
-Of the 69 sentences, 47 are wholly from the book and 22 have something of ours in them. The largest first:
+Of the 67 sentences, 46 are wholly from the book and 21 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+"Who gave it to you?" "I'm not allowed to say." (¶16) went, a question no child would ask, put there to recall Part 2; and the day that
+broke in the west (¶2) is now a light in the night sky. What stays, the largest first:
 
 - **The whole talk with the child** (¶15, ¶16). The book has a very old man remember that as a child he saw him and was not afraid,
   and Wukong remind him that he gathered greens from his face. What they said then is ours: the question; that he answers with
-  his name and not with 齐天大圣; that he can't say who gave it (his vow to his teacher, F48); that his eyes stop; that he
+  his name and not with 齐天大圣; that his eyes stop; that he
   does not know whom he waits for; the full basket.
 - **The open, quiet hand** at the end (¶14, ¶17). The book's hand struggles and waves; ours is one, and open, as the Buddha's was.
 - **A calm Buddha.** In the book he laughs, laughs coldly, and scolds: 尿精猴子, 初世為人的畜生 (ch. 7). His pity at the end is the
@@ -207,7 +207,7 @@ Of the 69 sentences, 47 are wholly from the book and 22 have something of ours i
   (F64); that they wait is ours.
 - **石头不会老，他也不会老** (¶14): the answer to Part 1. His long life is the book's.
 - **他闯了大祸** (¶13), as the reason given to the guard. It answers the teacher's 准会闯祸 in Part 2.
-- **The light in the west and the morning** (¶2). They join Part 6.
+- **The light in the west and the night** (¶2). They join Part 6.
 - Small: the recap; that he won't do the sum; that he fears he won't be believed; the clouds and stars he passes; the staff into
   his ear just then; the tiny writing.
 
@@ -254,7 +254,7 @@ his pity is kept.
   monkeys left (ch. 28); the film does not say so.
 - The monkey pee stays: it is the book's best joke. It is told, and drawn from behind.
 - If the series goes on, the next film can open on this hand.
-- **Length**: 1,147 characters, about 371 s by `storylen.py`.
+- **Length**: 1,135 characters, about 367 s by `storylen.py`.
 
 ## Working notes
 
@@ -275,13 +275,13 @@ first one. Now he has to wait for someone else. The viewer knows from ¶13 that 
 | ¶13 自然有人来救他 | ¶16 在等谁呀？ 不知道; ¶17 等那个人来 |
 | ¶4 the Buddha's open right hand | ¶17 his own |
 | Part 1: 石头不会老，可是我们会老; Part 2: 从此跟那块仙石一样，不会老了 | ¶14 |
-| Part 2: the name, and the teacher he may not speak of | ¶15, ¶16 |
+| Part 2: the name | ¶15, ¶16 |
 | Part 2: 你这一去，准会闯祸 | ¶13 他闯了大祸 |
-| Part 5: 可请我吗？ 没有一把是给他留的; Part 6: 要坐玉帝的龙椅 | ¶3 我要天宫; ¶11 还是没有请他 |
+| Part 5: 可请我吗？; Part 6: 要坐玉帝的龙椅 | ¶3 我要天宫; ¶11 还是没有请他 |
 | Part 6: six arms, three staffs | ¶17 one empty hand |
 
-**Hinge test**: 话说 · 这天早上 · 你为什么这样闹 · 如来又问 · 变小，藏进耳朵 · 像风车 · 怕如来不信 · 翻回来 · 火眼金睛 · 有这样的事 · 天上又 · 酒喝得差不多了 ·
-如来临走 · 一年又一年 · 五行山下 · 谁给你起的 · 篮子装满了.
+**Hinge test**: 话说 · 这天夜里 · 你为什么这样闹 · 如来又问 · 变小，藏进耳朵 · 像风车 · 怕如来不信 · 翻回来 · 火眼金睛 · 有这样的事 · 天上又 · 酒喝得差不多了 ·
+如来临走 · 一年又一年 · 五行山下 · 你把手伸得这么长 · 篮子装满了.
 
 **By ear**: 五行山 wǔxíng; 劫 jié; 一泡 yì pāo; 撒 sā; 中指 zhōngzhǐ; 指缝 zhǐfèng; 铜汁 tóngzhī; 长了青苔, 长了藤 zhǎng, but 伸得这么长 cháng;
 挖 wā; 还 hái throughout.

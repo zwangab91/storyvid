@@ -160,9 +160,9 @@ the "never" at the end of each look says how.
 | 8 | And the cradle by the little window stood empty. | ours: the parents' loss as one quiet picture; the book says nothing more of them |
 | 9 | Rapunzel grew to be the loveliest child under the sun. | F17 |
 | 9 | But when she was twelve, the enchantress shut her away from all the world, in a tower in the forest. | F18, F35 |
-| 9 | Thorns stood thick at its foot, and it had no stairs and no door, only a little window at the top. | F18, F42; ours: the thorns named here, and thick, ready for the king's son's fall |
+| 9 | Thorns grew thick beside it, and it had no stairs and no door, only a little window at the top. | F18, F42; ours: the thorns named here, before the king's son falls into them |
 | 10 | There she grew up, alone. | F22, F23; ours: "grew up", for the book's few years, so that she is a grown young woman when the king's son comes |
-| 10 | To pass the time she sang, and her sweet voice went out over the trees. | F23; ours: "over the trees", the picture the last line comes back to |
+| 10 | To pass the time she sang, and her sweet voice went out over the trees. | F23; ours: "over the trees" |
 | 10 | One day the king's son rode by. | F22 |
 | 10 | He stopped his horse and listened. | F22 |
 | 11 | He could find no door. | F24 |
@@ -211,18 +211,19 @@ the "never" at the end of each look says how.
 | 30 | He saw Rapunzel, and he saw his little boy and his little girl. | F44, F47; ours: that he sees the children, and "his" (the book: the twins she had borne; he can see as before) |
 | 31 | She laid her hand in his, and he led them home to his kingdom, and the people met them with joy. | F48; ours: her hand in his, as in the tower, and "met them" (the book: he is received with joy) |
 | 32 | They lived happily for a long, long time. | F48 |
-| 32 | And in the evenings Rapunzel sang at the open door, and her song went out over the trees, as far as it liked. | ours: the last picture and the last words, after the book's own ending; her voice is the book's |
+| 32 | And in the evenings Rapunzel sang at the open door. | ours: the last picture, after the book's own ending; her singing is the book's (F23), and the tower had no door (F18) |
 
 ## Ours
 
 23 of the 75 sentences have something of ours, and three of those are wholly ours: the empty cradle (¶8), "He stood still
 and listened" (¶28) and the last sentence of the film (¶32). No event of the book is changed or given another cause.
-For the owner to approve or strike out, the largest first.
+On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on): "and her song went out over the trees, as far as it liked"
+went from the last sentence (her voice had always gone out over the trees, ¶10), and the thorns stand beside the tower, no longer
+at its foot, where the callers stand (¶9). For the owner to approve or strike out, the largest first.
 
-1. **The last sentence of the film** (¶32): "And in the evenings Rapunzel sang at the open door, and her song went out
-   over the trees, as far as it liked." It comes after the book's own ending, "glücklich und vergnügt" (F48), so the
-   film's last picture and last words are ours, not the Grimms'. The song rests on her voice (F23), and the open door
-   answers the tower without one (F18). It contradicts nothing.
+1. **The last sentence of the film** (¶32): "And in the evenings Rapunzel sang at the open door." It comes after the book's own
+   ending, "glücklich und vergnügt" (F48), so the film's last picture and last words are ours, not the Grimms'. The song rests
+   on her voice (F23), and the open door answers the tower without one (F18). It contradicts nothing.
 2. **She sings to the twins, and is singing when he finds her** (¶27, ¶28). The book says only that he heard "eine
    Stimme" that seemed familiar (F45). He had it from her singing (F22, F25) and their evenings together (F33). That
    she sings in the wild land makes her braver there than the book does, which has her live "in großem Jammer und
@@ -246,7 +247,7 @@ For the owner to approve or strike out, the largest first.
 10. **Her hand laid in his again** when he leads her home (¶31), as when she said yes (F31); that he sees Rapunzel and
     his two children (¶30), and "his": the book never says so, but leaves no other reading.
 11. Small ones: "God was sending them one", for the wife's hope that he would (¶1); "salad leaves" to say what rapunzel
-    is, and "after the leaves" for her name; the thorns at the tower's foot, thick, named early (¶9), where the book
+    is, and "after the leaves" for her name; the thorns beside the tower, named early (¶9), where the book
     names them only when he falls; "hidden" behind the tree, where he stands; the iron of the hook, the ground; "Your
     song gave my heart no rest" said aloud where the book reports it; "without thinking"; "and waited"; his standing
     still to listen, and his hands held out before him; the people meeting them all, where the book has him received.
@@ -311,9 +312,8 @@ makes a person better or worse than the book does, it says so.
 ## For the owner
 
 1. **The film's last words are ours** (Ours, 1). The book ends on "They lived happily for a long, long time." To end where
-   the Grimms do, turn the two sentences of ¶32 round: "In the evenings Rapunzel sang at the open door, and her song went
-   out over the trees, as far as it liked. And they lived happily for a long, long time." /
-   每到傍晚，莴苣姑娘就在敞开的门前唱歌，歌声飘过树林，想飘多远，就飘多远。他们幸福地生活了很久很久。
+   the Grimms do, turn the two sentences of ¶32 round: "In the evenings Rapunzel sang at the open door. And they lived happily for a long, long time." /
+   每到傍晚，莴苣姑娘就在敞开的门前唱歌。他们幸福地生活了很久很久。
 2. **She sings to the twins, and is singing when he finds her** (Ours, 2). The book says only that he heard a voice, and
    that she lived in grief and want.
 3. **女巫 in the captions.** The book's *Zauberin* is an enchantress, and the English says so; 女巫 is a witch, a shade
@@ -337,10 +337,8 @@ voice: Rapunzel's song brings love to her window, and when everything else has b
 that he finds his way back by. The feeling at the end is relief after long sorrow: everything that was shut stands
 open.*
 
-**The ending.** Its last picture is an open door at evening, Rapunzel singing in it, and the trees her song goes out
-over. Its last line is ours: "as far as it liked"; the book's own ending is the sentence before it. It turns: the tower
-with no door (an open door), the song that could leave the tower when she could not (she is as free as it is), and the
-evenings, when the thefts, the trap and the leap happened. The meaning is never stated.
+**The ending.** Its last picture is an open door at evening, Rapunzel singing in it. Its last line is ours; the book's own ending is the sentence before it. It turns: the tower
+with no door (an open door), and the evenings, when the thefts, the trap and the leap happened. The meaning is never stated.
 
 **The register.** Grimm: a storyteller at the hearth, plain household words, short main clauses, threes, a rhyme that
 comes back. No psychology: they love, fear, long and weep, and the text says so once. No irony about the enchantress.
@@ -352,9 +350,9 @@ comes back. No psychology: they love, fear, long and weep, and the text says so 
 | ¶3, ¶8 the little window of the house | ¶9 the little window of the tower |
 | ¶2 "all the world was afraid of her" | ¶9 "shut her away from all the world"; ¶21 "I thought I had shut you away from all the world" |
 | ¶9 a tower with no door | ¶32 she sings at the open door |
-| ¶9 thorns thick at its foot | ¶26 down into the thorns |
+| ¶9 thorns thick beside it | ¶26 down into the thorns |
 | ¶7 "like a mother" | ¶18 "more than the old woman does"; ¶22 "without pity" |
-| ¶10 the song goes out over the trees; he stops and listens | ¶28 he hears singing, stands still and listens; ¶32 "as far as it liked" |
+| ¶10 the song goes out over the trees; he stops and listens | ¶28 he hears singing, stands still and listens |
 | ¶12, ¶15 the rhyme; ¶13, ¶16 down came the braids, up climbed the caller | ¶24, ¶25 the same, as a trap |
 | ¶18 she laid her hand in his | ¶31 she laid her hand in his |
 | ¶19 the ladder, almost long enough | ¶20 the slip of the tongue that loses it |
@@ -394,6 +392,6 @@ in the rhyme and at the naming). *Zauberin* is 女巫 throughout. The German tex
 (vol. 4, 1801, p. 1657) gives *Zauberer*, feminine *Zauberinn*, as "im gemeinen Leben eine Hexe", so the word is fair (For
 the owner, 3). Dame Gothel is 戈特尔太太. The king's son is 国王的儿子 when he first rides by and 王子 after that.
 
-**Length.** 883 words, about 412 s and 52 beats by `storylen.py`: over the 360 to 380 s aimed at.
+**Length.** 869 words, about 405 s and 51 beats by `storylen.py`: over the 360 to 380 s aimed at.
 
 **Names for the voice.** Rapunzel (ruh-PUN-zul), Gothel (GO-tel). Listen to both, and to "skein", in the first recording.

@@ -17,11 +17,11 @@ Contents: 1 The seven parts · 2 What Part 1 fixed · 3 The Monkey King, stage b
 | Part | Title | Novel | What it means | Opens on | Ends on |
 |---|---|---|---|---|---|
 | 1 | 美猴王出世 (posted) | ch. 1, first half | Stones never grow old, but those we love do | the stone on the summit | his raft still sailing, the troop waiting by the split stone |
-| 2 | 石猴拜师 | ch. 1, second half; ch. 2 up to his landing at home | A nobody born of a stone is given a name and a gift by a teacher whose pupil he may never say he is | the raft at sea | home, a few of the old monkeys past leaping; a skill and a name; a deep bow toward the western sea; two empty hands closed into fists; a black cloud in the north |
-| 3 | 龙宫借宝 | ch. 2, the end; ch. 3, first half | What is truly yours knows your hand | the troop crying | small again under the moon, the staff a needle in his ear; a lamp under the sea, where four dragon kings talk over their complaint to Heaven |
-| 4 | 齐天大圣 | ch. 3, second half; ch. 4 | He strikes his name out of the book of death and writes one as high as heaven; heaven lets him have it because it is empty | the nap under the pine | two empty wine bottles and an empty title that nobody dares to call empty; the smell of peaches from next door, nearly ripe |
-| 5 | 大闹天宫（上） | ch. 5 | Everybody is asked to the feast except him, and no chair is his, so he helps himself, and the sky closes over him | the idle Great Sage | asleep under the net of heaven; in the small hours a cloud comes, on it a god, and behind him six brothers with a hawk and a hound |
-| 6 | 大闹天宫（下） | ch. 6; ch. 7 up to the ring of thunder generals | Nothing in Heaven can hold him, and at the Jade Emperor's door he has all the gods round him and not one of his monkeys | the siege at daybreak | one door between him and the Jade Emperor, ringed by gods; night; then day breaks, from the west |
+| 2 | 石猴拜师 | ch. 1, second half; ch. 2 up to his landing at home | A nobody born of a stone is given a name and a gift by a teacher whose pupil he may never say he is | the raft at sea | home, a few of the old monkeys past leaping; a skill and a name, and not a word of whose they were; two empty hands closed into fists; a black cloud in the north |
+| 3 | 龙宫借宝 | ch. 2, the end; ch. 3, first half | What is truly yours knows your hand | the troop crying | small again, the staff a needle in his ear, the troop feasting; a lamp under the sea, where four dragon kings talk over their complaint to Heaven |
+| 4 | 齐天大圣 | ch. 3, second half; ch. 4 | He strikes his name out of the book of death and writes one as high as heaven; heaven lets him have it because it is empty | the nap under the pine | two empty wine bottles and an empty title, which he does not know is empty; the smell of peaches from next door, nearly ripe |
+| 5 | 大闹天宫（上） | ch. 5 | Everybody is asked to the feast except him, so he helps himself, and the sky closes over him | the idle Great Sage | asleep under the net of heaven; in the small hours a cloud comes, on it a god, and behind him six brothers with a hawk and a hound |
+| 6 | 大闹天宫（下） | ch. 6; ch. 7 up to the ring of thunder generals | Nothing in Heaven can hold him, and at the Jade Emperor's door he has all the gods round him and not one of his monkeys | the siege at daybreak | one door between him and the Jade Emperor, ringed by gods; night; then a light in the western sky |
 | 7 | 五行山 | ch. 7, the rest | He could leap to the end of the sky and not out of one open hand; what is left him is a hand held out from the stone, and a promise he has not heard | the light from the west; the Buddha stops the fight | the hand outside the stone, open, waiting |
 
 **The line through all seven**: he comes out of a stone in Part 1 and is under a stone in Part 7. In Part 1 he weeps
@@ -154,13 +154,13 @@ it is too small to read.
 
 - 话说 opens every part. The first one or two sentences tell a newcomer who he is.
 - 还是老样子 for the split stone (1, 2).
-- 石头不会老，可是我们会老 (1), answered in 2 (他照着练，从此跟那块仙石一样，不会老了; 悟空也是), 4 (花果山的猴子，好多也跟那块仙石一样，不会老了 …
-  他怕有一天不能在一起，才漂过大海；如今，不用怕了) and 7 (石头不会老，他也不会老).
+- 石头不会老，可是我们会老 (1), answered in 2 (他照着练，从此跟那块仙石一样，不会老了; 悟空也是), 4 (花果山的猴子，好多都不会老了 …
+  他怕有一天大家不能在一起，才漂过大海；如今，不用怕了) and 7 (石头不会老，他也不会老).
 - He says things two or three times, as the book has him do: 不学，不学！(2) 轻，轻，轻！(3) 好！好！好！(2, 4) 不好，不好！(5).
 - 老孙 is how he says "I" once he has a name (3 on).
 - 变！ before a change (3 to 6). 大！大！大！ and 小！小！小！ (3), for himself and the staff together (in the book he says them to the
   staff).
-- 请的是谁？ (5, to the fairies; and again of his own feast). 头一把椅子, 没有一把是给他留的 (5), 要坐玉帝的龙椅 (6), 还是没有请他 (7).
+- 请的是谁？ (5, to the fairies; and again of his own feast). 头一把椅子 (5), 要坐玉帝的龙椅 (6), 还是没有请他 (7).
 - 这一回: the nap that is real (5), what he wants this time (6), the feast without him again (7). Nowhere else.
 - 哄: 怎么哄我来养马, and then 哄住他就是了 (4).
 - 一个筋斗，十万八千里 (2, and the wager in 7).
@@ -175,15 +175,14 @@ it is too small to read.
 | 1: 我们会老得跳不动，再也不能在一起了; 2: a few of the old ones can't leap any more (ours) | 4: he strikes the monkeys' names from the book, and many stop ageing: 如今，不用怕了; 5: he steals wine so that each may have half a cup; 7: he has all the time there is, and is alone |
 | 1: the waterfall runs down to the sea | 3: the water under the iron bridge leads to the Dragon Palace |
 | 1: two beams of golden light from his eyes that fade | 6: the furnace leaves him with 火眼金睛 |
-| 2: a teacher he may not name; 你这一去，准会闯祸 | 7: a child asks who gave him his name: 不能说; 他闯了大祸 |
+| 2: his name; 你这一去，准会闯祸 | 7: a child calls him by it; 他闯了大祸 |
 | 2: 从哪里来，就回哪里去 | 7: back in a stone |
 | 3: 你看我小，我要大也不难; 够得着天边的月亮 | 3: the giant's hand reaches the moon |
 | 3: the needle in his ear | 4, 6: out it comes; 7: it stays there, unseen |
 | 2: 桃子熟了七回，他吃饱了七回; 4: the mansion beside the peach garden, 桃子，快熟了 | 5: 桃子熟了一大半 |
-| 4: an empty title; the star lords who don't dare to say so | 5: 可请我吗？ |
-| 5: 头一把椅子，就该请我坐; the rows of chairs, 没有一把是给他留的 (ours) | 6: 要坐玉帝的龙椅 (ours in these words; in the book he soon says as much to the Buddha); 7: 我要天宫, and 还是没有请他 |
+| 4: an empty title, and he does not know | 5: 可请我吗？ |
+| 5: 头一把椅子，就该请我坐; the rows of empty chairs | 6: 要坐玉帝的龙椅 (ours in these words; in the book he soon says as much to the Buddha); 7: 我要天宫, and 还是没有请他 |
 | 5: a god on a cloud in the small hours, his six brothers with hawk and hound | 6: 二郎神 at daybreak; the hound's bite |
-| 5: asleep under a peach leaf | 5: asleep under the net of heaven |
 | 5: the peaches, the wine and the golden pills | 6: neither blade nor fire can hurt him |
 | 5: the star gods he calls brothers | 5: they stand at his door and scold him; 6: they shut their doors |
 | 5: nobody asked him to the feast | 5: 请的是谁？每一只猴子; 7: Heaven feasts again without him |
@@ -202,7 +201,7 @@ it is too small to read.
 | The troop's complaint about 混世魔王: the cave, the stolen little ones | ch. 2 | 2 (as its last scene) and 3 (as its first; the bowls and basins too) |
 | 混世魔王; the little ones brought home; 一家孙 | ch. 2 | 3 |
 | The drill, the raid on 傲来国's armoury | ch. 3 | 3 (told as one breath; his reason, his thought of buying, and the kings of the 72 caves left out) |
-| The feasts after the demon's defeat and after the giant | ch. 2, 3 | left out |
+| The feasts after the demon's defeat and after the giant | ch. 2, 3 | the first left out; the second in 3 (¶21) |
 | The Dragon Palace, the staff, the armour, the needle, the giant | ch. 3 | 3 |
 | The seven sworn brothers | ch. 3, 4 | left out |
 | The dream of the underworld, the book | ch. 3 | 4 |
@@ -278,17 +277,17 @@ own list. The ones that matter across the series:
    a child who was not afraid; every word of the conversation is ours. The Buddha is milder than the book's.
 4. **哪吒** (4, 5, 6) differs from the boy in our own 哪吒 film (`docs/stories/nezha.md`), which follows 《封神演义》. The
    description may say that the two films follow two books; it must not say that 《西游记》 has no lotus body (ch. 83 has it).
-5. **Left out as too cruel or too crude**: the two messengers beaten to a pulp (4), the hooks through his collarbones (6).
+5. **Left out as too cruel or too crude**: the two messengers beaten to a pulp (4), that the hooks went through his collarbones (6: the film says only that hooks locked him).
    Kept: the blow that ends 混世魔王 (3), the monkey pee (7).
 6. **The length of the staff.** The book's is three to five times his height. We draw it a little taller than he is. Is that all right?
 7. **The fate of the troop.** The book burns 花果山 after the capture (ch. 28). The films do not say so; Part 7 says
    only that there were still monkeys waiting for him (¶14). If the series goes on, he will find the rest.
 8. **The three calamities** (三災利害, ch. 2). In the book his long life has a condition: thunder, fire and wind, one every five hundred
    years, and the 72 changes are taught to escape them. No part says so; from Part 2 on he simply never grows old.
-9. **The feasts at home** (Part 3). The book has one after the demon's defeat and a loud one after the giant. The film has neither, and
-   ends that night on one small figure under the moon.
+9. **The feasts at home** (Part 3). The book has one after the demon's defeat and a loud one after the giant. The film has the second,
+   with gongs and drums; the first is left out.
 10. **The chair** (5, 6, 7) is ours as a thread. The book gives him the wish for the seat of honour, the missing invitation and the claim to
    Heaven; it does not say that one leads to the other.
 11. **王灵官** is cut from Part 6. The book's only god who holds him alone after the furnace is gone, so he looks stronger than he is there.
-12. **Lengths** by `storylen.py`: Part 2 about 413 s, 3 about 415, 4 about 423, 5 about 460, 6 about 447, 7 about 371. Parts 5 and 6 are over
+12. **Lengths** by `storylen.py`: Part 2 about 408 s, 3 about 422, 4 about 417, 5 about 458, 6 about 451, 7 about 367. Parts 5 and 6 are over
    the 430 s you allowed, Parts 2 to 4 over the 380 s aimed at.

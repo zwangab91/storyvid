@@ -146,8 +146,8 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 | 1 | 话说花果山水帘洞的美猴王，是石头里生的。 | F1, F83; ours: the recap for a new viewer, joining Part 1 |
 | 1 | 他不愿意变老，就撑着一只木筏，漂过大海，去找长生不老的神仙。 | F2, F3 |
 | 2 | 好多天后，木筏靠了岸。 | F4 |
-| 2 | 美猴王吓跑了渔夫，抓住一个跑不动的，剥下人家的红袍子，学人穿在身上，摇摇摆摆进了城。 | F5, F6, F7; ours: that the red robe he wears at the end is the one he took here |
-| 2 | 他到处打听神仙，可城里人只忙着当官、挣钱，谁也没想过自己会老。 | F8 |
+| 2 | 美猴王吓跑了渔夫，抓住一个跑不动的，剥下人家的衣裳，学人穿在身上，摇摇摆摆进了城。 | F5, F6, F7 |
+| 2 | 他到处打听神仙，可城里人只忙着当官、挣钱，谁也没想过自己会老。 | F8; ours: 会老, said plainly for the book's 更無一個為身命者 (not one of them cares for his own life) |
 | 3 | 八九年后，他又漂过西边的海，来到一座高山。 | F9, F10 |
 | 3 | 一个樵夫边砍柴边唱："云边走，谷口行，碰见的不是神仙，就是道人！" | F11, F68, F12 |
 | 3 | 美猴王上前就拜："老神仙！" | F13 |
@@ -217,19 +217,19 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 | 17 | "大王，怎么去了这么久！ | F64 |
 | 17 | 有个妖魔来抢水帘洞，抓走了好多小猴！" | F65, F84 |
 | 18 | 悟空没带回刀，也没带回枪，只带回一身本事，和一个名字。 | F66, F44, F28; ours: the sum of what he brings home |
-| 18 | 名字是谁给的，他半个字也没说，只朝着西边的大海，深深一拜。 | F57, F9; ours: that his silence is told here, and the bow |
+| 18 | 名字是谁给的，他半个字也没说。 | F57; ours: that his silence is told here |
 | 19 | 他两手空空，握紧了拳头。 | F66; ours: the gesture |
 | 19 | 北边的天上，压着一团黑云。 | F78; ours: the cloud seen from the mountain |
 
 ## Ours
 
 Of the 77 sentences, 64 are wholly from the book and 13 have something of ours in them, none an event that changes the
-story. The three that matter most:
+story. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+the bow to the western sea (¶18) went, a ceremony just when his children have been stolen, and so did the word "red" on the shore (¶2). The
+three that matter most:
 
-- **¶18, the bow to the western sea, and saying there that he keeps silent.** The book has neither at his landing: he
-  hears about the demon, is furious (心中大怒) and goes. The silence is what he promised the Master: 決不敢提起師父一字. The
-  bow is wholly ours: a thanks without a word, toward the place he came from. It takes nothing from the Master's
-  coldness, and he has already thanked him to his face (悟空謝了). What he hides is whose pupil he is, not that he had a
+- **¶18, saying there that he keeps silent.** The book has nothing of it at his landing: he hears about the demon, is furious (心中大怒)
+  and goes. The silence is what he promised the Master: 決不敢提起師父一字. What he hides is whose pupil he is, not that he had a
   teacher: the same day he tells the troop 幸遇一老祖.
 - **¶17, "a few of the old ones could not leap any more"**, and 悟空也是 before it. The book says neither. In it the troop
   comes leaping out, big and small, and its only old monkeys are the four wise ones of ch. 3 (四個老猴). Ours is
@@ -241,8 +241,8 @@ story. The three that matter most:
 
 The rest:
 
-- ¶2: that the red robe he wears at the end (ch. 2) is the one he took on the shore, where ch. 1 says only 衣裳. A safe
-  guess: he says he has worn these clothes since that country (著此衣，穿此履).
+- ¶2: 谁也没想过自己会老, said plainly for the book's 更無一個為身命者 (F8). In the pictures the clothes he takes are the red robe of ch. 2: he says
+  he has worn these since that country (著此衣，穿此履).
 - ¶19: the closed empty fists, and the black cloud over the north (the demon lives there and comes as cloud, F78).
 - ¶18: the sum of what he brings home.
 - ¶17: the split stone seen from the air, still the same.
@@ -304,23 +304,21 @@ What viewers may expect is from general knowledge; no film or series was looked 
 
 ## For the owner
 
-- **The bow (¶18)** is the one act in this part that the book does not have. It can go without touching anything else:
-  "名字是谁给的，他半个字也没说。"
 - **不会老了 (¶11)** leaves out the three calamities (三災利害: thunder, fire and wind, one every five hundred years). No
   part tells of them, so the series lets him, and later his monkeys, simply never grow old.
 - **The old monkeys (¶17)** are ours, put there for Part 4 ¶5. If you want nothing but the book, the sentence can end at
   又拜又哭.
 - The pun 姓 / 性 is the book's own joke and works only by ear; the English caption explains it in half a sentence.
 - He takes a frightened man's clothes and the film does not scold him for it. The book does not either.
-- **Length**: 1,277 characters, about 413 s by `storylen.py`, over the 380 s aimed at.
+- **Length**: 1,262 characters, about 408 s by `storylen.py`, over the 380 s aimed at.
 
 ## Working notes
 
-**Spirit**: a nobody born of a stone is given a name and a gift by a teacher he may never name. He keeps the silence, and
-bows. At the end: pride with an ache in it.
+**Spirit**: a nobody born of a stone is given a name and a gift by a teacher he may never name. He keeps the
+silence. At the end: pride with an ache in it.
 
-**Ending**: home, the stone unchanged, the troop crying; what he brings back is his skill and a name; one bow to the
-western sea; empty fists, a black cloud. The opening's want, never to grow old, is granted in ¶11 and seen again in the
+**Ending**: home, the stone unchanged, the troop crying; what he brings back is his skill and a name, and not a word
+of whose they were; empty fists, a black cloud. The opening's want, never to grow old, is granted in ¶11 and seen again in the
 stone of ¶17 (悟空也是). **Pull**: a demon has carried off the little ones, and he has no weapon.
 
 **Register**: Part 1's storyteller; brisk, dry, warm; dialogue in short turns.
@@ -331,8 +329,8 @@ stone of ¶17 (悟空也是). **Pull**: a demon has carried off the little ones,
 | ¶1 他不愿意变老 (Part 1: 石头不会老，可是我们会老) | ¶11 不会老了; ¶17 the stone, 还是老样子, 悟空也是 |
 | Part 1: 我们会老得跳不动; ¶17 有几只老的，已经跳不动了 | Part 4 ¶5: the troop's names struck out |
 | ¶4 he eats pine nuts | ¶6 像个吃松果的猢狲; ¶13 a pine tree |
-| ¶2 a raft for many days, ¶3 a second sea | ¶16 less than one 时辰; ¶18 the bow to the western sea |
-| ¶15 半个字也不许 | ¶18 半个字也没说; Part 7, 不能说 |
+| ¶2 a raft for many days, ¶3 a second sea | ¶16 less than one 时辰 |
+| ¶15 半个字也不许 | ¶18 半个字也没说 |
 | ¶15 从哪里来，就回哪里去 | ¶17 home; Part 7, back in a stone |
 | ¶15 你这一去，准会闯祸 | Parts 3 to 7 |
 | ¶17 有个妖魔 | ¶19 the black cloud in the north; Part 3 |
@@ -341,7 +339,7 @@ stone of ¶17 (悟空也是). **Pull**: a demon has carried off the little ones,
 夏天 · 祖师听见笑声 · 悟空掉下泪来 · 悟空拜了又拜 · 云底下 · 悟空没带回刀 · 他两手空空.
 
 **By ear**: 悟空 wùkōng; 猢狲 húsūn; 孙; 祖师; 教你 and 教他 jiāo; 三更 sāngēng (not gèng); 倒背着手 dào bèi; 筋斗 jīndǒu; 斜月
-xiéyuè; 拖着 tuōzhe; 喝道 hèdào (not hē); 时辰 shíchen; 一只木筏 zhī but 只朝着 zhǐ; 姓 / 性 both xìng.
+xiéyuè; 拖着 tuōzhe; 喝道 hèdào (not hē); 时辰 shíchen; 一只木筏 zhī; 姓 / 性 both xìng.
 
 **For the voice**: ¶14 is shouted (喝道; the book 怒喝道). The riddle in ¶10 is a thought: he never says it
 to the others (暗暗在心).

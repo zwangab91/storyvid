@@ -102,8 +102,9 @@ In the story's order; the numbers from F64 on were added later.
 | F61 | Ten thousand zhang tall | 他就長的高萬丈，頭如泰山，腰如峻嶺，眼如閃電 | 西遊記 第三回 |
 | F72 | The giant's staff reaches the top of heaven (and the bottom of hell) | 手中那棒，上抵三十三天，下至十八層地獄 | 西遊記 第三回 |
 | F62 | In an instant he takes back his shape; the needle in his ear; back into the cave | 霎時收了法像，將寶貝還變做個繡花針兒，藏在耳內，復歸洞府 | 西遊記 第三回 |
-| F73 | The feast after the giant (not in the film: Left out) | 此時遂大開旗鼓，響振銅鑼，廣設珍饈百味，滿斟椰液萄漿，與眾飲宴多時 | 西遊記 第三回 |
+| F73 | The feast after the giant | 此時遂大開旗鼓，響振銅鑼，廣設珍饈百味，滿斟椰液萄漿，與眾飲宴多時 | 西遊記 第三回 |
 | F81 | What the Dragon King's complaint names: the weapon first, then the armour; the staff first of the things handed over | 強坐水宅，索兵器，施法施威；要披掛，騁兇騁勢 … 獻神珍之鐵棒，鳳翅之金冠，與那鎖子甲、步雲履，以禮送出 | 西遊記 第三回 |
+| F83 | He plays with the staff, grows happy with it, and so walks out of the cave to grow | 他弄到歡喜處，跳上橋，走出洞外 | 西遊記 第三回 |
 
 ## Characters
 
@@ -159,7 +160,7 @@ like a lamp once he owns it.
 | 3 | 魔王走出洞来，身高三丈，一身黑甲，提着大钢刀，低头一看就笑了："你不到四尺高，又没兵器，也敢来找我？" | F9, F10, F11, F12, F14; ours: he bends his head to look |
 | 4 | 悟空说："你看我小，我要大也不难；你看我没兵器，我这两只手，够得着天边的月亮！" | F13 |
 | 5 | 悟空跳上去，劈脸就打。 | F65 |
-| 5 | 魔王放下刀，跟他比拳头，比不过，抓起刀就砍。 | F66, F14 |
+| 5 | 魔王怕人笑话，放下刀，跟他比拳头，比不过，抓起刀就砍。 | F66, F14 |
 | 5 | 悟空拔下一把毫毛，嚼碎了一喷："变！" | F15 |
 | 5 | 变出两三百只小猴，有的抱腿，有的捻鼻子。 | F15, F16 |
 | 5 | 悟空夺过大刀，一刀下去，世上就没有混世魔王了。 | F17; ours: the storyteller's play on the demon's name in place of the blow |
@@ -199,7 +200,7 @@ like a lamp once he owns it.
 | 14 | 悟空拿出来一看，两头是金箍，中间是黑铁，名叫如意金箍棒，重一万三千五百斤。 | F46, F47 |
 | 14 | "好宝贝，果然如意！" | F48; ours: said aloud, and sure of it (in the book he thinks "it must") |
 | 15 | 他耍起棒来，乌龟缩脖子，鱼虾藏脑袋。 | F49 |
-| 15 | 悟空坐下不走了："还少一身衣裳。" | F50, F51 |
+| 15 | 悟空坐下不走了："还少一身配得上它的衣裳。" | F50, F51 |
 | 15 | "没有。" | F74 |
 | 15 | "没有？ | F70 |
 | 15 | 那就拿你试试这根棒子！" | F70 |
@@ -209,28 +210,28 @@ like a lamp once he owns it.
 | 18 | 他把金箍棒往地上一竖，猴子们抱的抱，推的推，它动也不动。 | F56; ours: the hugging and pushing (the book: they all come to lift it, like dragonflies shaking an iron tree) |
 | 18 | 悟空伸手就拿了起来："宝贝都有主人。 | F57, F58 |
 | 18 | 它在海底不知躺了几百几千年，偏偏今年放了光。" | F58 |
-| 19 | 天黑了，悟空握着金箍棒，走出洞外，把腰一弯："大！大！大！" | F71, F60; ours: that it is evening; 大 for the book's one word 長 |
+| 19 | 悟空耍着金箍棒，越耍越高兴，一直耍到天黑。 | F83; ours: until dark |
+| 19 | 他走出洞外，把腰一弯："大！大！大！" | F71, F60, F83; ours: 大 for the book's one word 長 |
 | 20 | 他一下子有万丈高，脑袋像大山，眼睛像闪电，手里的棒子顶到了天上。 | F61, F72 |
 | 20 | 他伸出另一只手，真的够着了天边的月亮。 | ours: that he really reaches the moon; in the book it is only his boast to the demon (F13) |
 | 21 | "小！小！小！" | F59; ours: that he calls it here, after the giant, and for himself too (in the book to the staff alone, before it) |
 | 21 | 一转眼，悟空又不到四尺高了，金箍棒变成一根绣花针，藏进了耳朵。 | F62, F12, F59 |
-| 21 | 夜深了，他坐在洞口看月亮。 | ours: the night, and that he sits looking at the moon |
-| 21 | 耳朵里那根针，也到家了。 | F62; ours: that the staff, too, has come home |
+| 21 | 猴子们敲锣打鼓，摆酒庆贺，一直闹到夜深。 | F73; ours: into the night (the book: 多時, for a long time) |
 | 22 | 可是海底下，还亮着灯。 | ours: the night's other light |
 | 22 | 四个龙王正商量着写告状信，要送上天去。 | F63 |
 
 ## Ours
 
-Of the 68 sentences, 50 are wholly from the book and 18 have something of ours in them. Events and pictures, the largest
+Of the 68 sentences, 51 are wholly from the book and 17 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+the lonely figure looking at the moon and the needle "come home" (¶21) went, and the book's feast with drums and gongs stands there
+instead (F73); the demon's reason for putting down his sword (¶5, F66), the clothes to match the staff (¶15, F51) and the play that
+carries him out of the cave (¶19, F83) came back. Events and pictures, the largest
 first:
 
 - **The giant reaches the moon** (¶20). The largest invention. The book has the boast to the demon (F13) and, a chapter later,
   the giant (F61) with the staff in his hand (F72). It never joins them. The staff stays in his one hand; the moon is for the other.
-- **He sits at the mouth of the cave and looks at the moon** (¶21), where the book has a feast (Left out). He is not asleep: Part 5
-  ends on his sleep.
-- **Evening and night** (¶19–¶22). The book gives no hour for the giant. Its one hour in these scenes is 早間: he called on the
-  Dragon King in the morning.
-- **The staff, too, has come home** (¶21). It rests on 物各有主, 可可的今歲放光 (F58).
+- **Evening and night** (¶19–¶22). The book gives no hour for the giant or the feast (多時, for a long time). Its one hour in these
+  scenes is 早間: he called on the Dragon King in the morning.
 - **The lamp under the sea** (¶22). The book has the four kings talking over their complaint as he leaves; the lamp and the hour
   are ours.
 - **The bowls and basins fly home** with the little ones (¶6).
@@ -270,8 +271,8 @@ Nothing that remains changes its cause or its order, except where a line says so
 - **On the bridge**: the troop on its knees (大王好華彩耶); the dragonflies and the iron tree; his telling of how the staff shrank;
   the needle shown to the troop, and made big again for them (F59, F71). That the name and the weight are carved on the staff (F47).
 - **With the giant**: the staff's lower end, down to the eighteen hells; the beasts and the 72 kings who kneel in terror.
-- **The feast after the giant** (F73): the 72 kings do homage, with flags, drums, gongs and long drinking. The film goes from the giant
-  to one small figure under the moon, so the book's loud close becomes a quiet one (For the owner).
+- Of **the feast after the giant** (F73): the 72 kings doing homage, the flags and the drinks by name. The gongs, the drums and the long
+  evening are in (¶21).
 - 健將 and their titles; the seven sworn brothers.
 - That the complaint which reaches Heaven is 敖廣's alone, and comes after the dream of the underworld: Part 4.
 
@@ -298,17 +299,16 @@ Nothing that remains changes its cause or its order, except where a line says so
 2. **The threat.** 那就拿你试试这根棒子！ is the book's (F70). It makes him a bully for a moment, and gives the dragons their reason in ¶22.
 3. **The length of the staff.** The book's is two 丈 outside the palace and one 丈 two in battle: five times and three times his
    height. We draw it a little taller than he is, in every part. Is that all right?
-4. **The feasts.** The book has one after the demon's defeat (¶7) and one, with drums and gongs, after the giant; the film has
-   neither, and ends with one small figure under the moon. One clause before 夜深了 would keep the second: 洞里敲锣打鼓，喝酒庆贺。
+4. **The feasts.** The book has one after the demon's defeat (left out) and one, with drums and gongs, after the giant (¶21).
 5. **The moon.** That he really reaches it is ours.
-6. **Length**: 1,283 characters, about 415 s by `storylen.py`.
+6. **Length**: 1,305 characters, about 422 s by `storylen.py`.
 
 ## Working notes
 
 **Spirit**: what is truly yours knows your hand. A small monkey nobody takes seriously brings his own people home, finds the one
 thing in the world that fits him, and is so happy with it that he never notices whom he has offended.
 
-**Ending**: small again under the moon he has just reached, the needle home in his ear; then a lamp under the sea. **Pull**: the
+**Ending**: small again, the needle in his ear, the troop feasting with gongs and drums; then a lamp under the sea. **Pull**: the
 letter to Heaven.
 
 **Register**: Part 1's storyteller at his merriest; quick turns, sound words, numbers told with relish.
@@ -319,13 +319,12 @@ letter to Heaven.
 | ¶3 你不到四尺高 | ¶21 又不到四尺高了 |
 | ¶4 我要大也不难; 够得着天边的月亮 | ¶20 both |
 | ¶5 the sword he wins | ¶8 不顺手 |
-| ¶6 都到家了; ¶7 the family name | ¶21 也到家了 |
 | ¶9 the water under the bridge (Part 1's waterfall runs to the sea) | ¶10, ¶17 |
-| ¶12 莫不是在等他 | ¶18 宝贝都有主人; ¶21 |
+| ¶12 莫不是在等他 | ¶18 宝贝都有主人 |
 | ¶15 the threat, ¶16 the clothes | ¶22 告状信 |
 
 **Hinge test**: 话说 · 有个混世魔王 · 翻着筋斗 · 你看我小 · 劈脸就打 · 抖抖身子 · 我有姓了 · 老孙教小孙们 · 通背猿猴说 · 扑通 · 开口就要 · 龙婆 ·
-海底深处 · 拿出来一看 · 耍起棒来 · 龙王慌了 · 水花一分 · 往地上一竖 · 天黑了 · 一下子 · 小小小 · 可是海底下.
+海底深处 · 拿出来一看 · 耍起棒来 · 龙王慌了 · 水花一分 · 往地上一竖 · 越耍越高兴 · 一下子 · 小小小 · 可是海底下.
 
 **By ear**: 混世 hùnshì; 傲来国 Àolái guó; 夜叉 yèchā; 大禹 Yǔ; 量海水 liáng hǎishuǐ (¶12); 金箍棒 jīngūbàng; 长 is cháng in
 两丈多长, 太长 (¶13); 通背猿猴 as in Part 1 (read 通贝猿猴).

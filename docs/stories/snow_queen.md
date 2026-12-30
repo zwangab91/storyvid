@@ -146,6 +146,7 @@ that what is said about the cuts can be checked.
 | F119 | The Snow Queen is off to whitewash Etna and Vesuvius a little | Det var de ildsprudende Bjerge, Ætna og Vesuv, som man kalder dem. — “Jeg skal hvidte dem lidt! | 7th story |
 | F120 | The clock in Grandmother's room said tick, tock | og Uhret sagde: “dik! dik!” og Viseren dreiede | 7th story |
 | F121 | The robber girl's reindeer stood tied | et Rensdyr, der havde en blank Kobberring om Halsen og var bundet | 5th story |
+| F122 | The Snow Queen's garden begins two miles from the wise woman's house, and there the bush stands | To Mile herfra begynder Sneedronningens Have, derhen kan Du bære den lille Pige | 6th story |
 
 ## Characters
 
@@ -245,7 +246,7 @@ has been checked against a period source.
 | 12 | Far downstream it ran ashore, and she walked on in her bare feet, asking for Kay, until the leaves were falling. | F41; ours: that the boat runs ashore (it stands in for the garden, left out), and her asking told in a word |
 | 12 | In a dark forest, robbers seized her. | F42 |
 | 12 | "She shall play with me!" cried the robbers' little girl. | F43 |
-| 12 | In the corner where her reindeer stood tied, she listened gravely to Gerda's story. | F44, F121 |
+| 12 | In a corner of their sooty old hall, where her reindeer stood tied, she listened gravely to Gerda's story. | F87, F44, F121 |
 | 12 | Then she slept, with one arm round Gerda and a knife in her other hand. | F45 |
 | 13 | Above them two wood pigeons cooed, "We have seen Kay, in the Snow Queen's sleigh. | F46, F47, F88 |
 | 13 | She must be bound for Lapland." | F47 |
@@ -257,7 +258,7 @@ has been checked against a period source.
 | 14 | "I can give her no greater power than she has. | F54 |
 | 14 | See how people and animals all help her, and how far she has come on bare feet! | F54 |
 | 14 | It is in her heart. | F55, F98 |
-| 14 | Take her to the bush with red berries. | F108 |
+| 14 | Take her to the bush with red berries, where the Snow Queen's garden begins, and hurry back. | F108, F122 |
 | 14 | Only she can get the glass out of Kay." | F109 |
 | 15 | At the bush the reindeer kissed her, weeping, and turned back, and she stood barefoot in the terrible cold. | F56, F57 |
 | 16 | Living snowflakes came at her: white hedgehogs, knots of snakes, fat little bears. | F58 |
@@ -314,6 +315,10 @@ has another's deed. Every spoken line is Andersen's, translated and in places sh
 5. **The boat runs ashore** (¶12), in place of the garden where an old woman draws it in with her crook (Left out); and Gerda
    "asking for Kay" on the road, told in one word.
 6. **"Only his times tables came out"** (¶8): the book says that he could remember nothing else (F28); here he is heard.
+
+On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on) and
+found all seven natural; two places where a cut had lost the sense got the book's own words back: whose hall the corner is
+in (¶12, F87), and that the Snow Queen's garden begins at the bush and the reindeer is told to hurry back (¶14, F108, F122).
 
 Wording a little off the Danish, not counted: people and animals "all help her", where the book has "must serve her" (F54);
 the glass melts with the ice, where the tears "consumed" it (F67); "mocked" of Gerda, where the book has "teased" (F104);
@@ -426,8 +431,8 @@ The book's side is quoted in the tables above; what "people remember" is general
 1. **Barefoot from the river on**, as the wise woman says of her in the book. The rug on the reindeer softens it, and the
    angels stroke her feet and hands, so that she feels the cold less (F99, ¶16).
 2. **Two stories cut nearly whole**: the garden of the woman who could conjure, and the crow with the prince and princess.
-   Keeping either would add about a minute. The film is about 477 s of reading (1,023 words, `storylen.py`),
-   about 6.9 minutes: one of the three longest of this round.
+   Keeping either would add about a minute. The film is about 487 s of reading (1,044 words, `storylen.py`),
+   about 7.1 minutes: one of the three longest of this round.
 3. **The prayer, the angels, the hymn and the Bible verse stay**, in plain words, because the plot turns on them.
 4. **The name Kay**: Danish Kay sounds like "kai" (rhymes with "my"); an English narrator will say "kay". Choose one before
    the recording. The captions say 加伊, after the Danish.

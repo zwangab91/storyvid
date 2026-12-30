@@ -235,7 +235,7 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 13 | 龙王看见龙筋，伤心极了。 | F33 |
 | 13 | 龙筋送回来了，三太子回不来了。 | F33; ours: the storyteller's sum of what can and can't be given back |
 | 14 | 第二天，龙王上天告状。 | F33, F37 |
-| 14 | 哪吒不许他告，从背后把他打倒了。 | F37, F38, F113; ours: the reason comes before the blow (in the book he says it after) |
+| 14 | 哪吒怕连累父母，不许他告，从背后把他打倒了。 | F35, F37, F38, F113 |
 | 15 | 四海龙王一起来了，捉住了李靖和夫人。 | F39, F40, F43 |
 | 15 | 哪吒放声大哭。 | F41 |
 | 16 | 他赶到龙王面前："一人做事一人当！ | F35, F44 |
@@ -281,20 +281,20 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 34 | 是我，哪吒！ | F81 |
 | 34 | 吃了师父三颗枣，就长成这样了！" | F79, F112; ours: that he says it unasked, in a child's words (in the book 李靖 asks first) |
 | 35 | 这一回，没有人逼他。 | F81, F71; ours: the storyteller points it out |
-| 36 | 李靖大吃一惊，慢慢放下手里的金塔：不是妖，也不是怪，明明是个好孩子。 | F3, F8, F101; ours: that he lowers the pagoda, and that he sees a good child (the words are from the night of the birth; here the book has him astonished at the magic) |
+| 36 | 李靖大吃一惊，慢慢放下了手里的金塔。 | F101, F100; ours: that he lowers the pagoda |
 
 ## Ours
 
-20 of the 83 sentences have something of ours; the other 63 rest wholly on the book. No event of the book is
-changed or moved. What we add is mostly at the death and in the last scene: a cry, a gesture, and what they mean. For
+19 of the 83 sentences have something of ours; the other 64 rest wholly on the book. No event of the book is
+changed or moved. What we add is mostly at the death and in the last scene: a cry and a gesture. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+the thought at the end, 不是妖，也不是怪，明明是个好孩子, went (nothing he has just seen leads to it), and 哪吒's reason for stopping the Dragon
+King, 怕连累父母, came back from the book (¶14, F35). For
 the owner to approve or strike out, the largest first:
 
-1. **李靖 lowers the pagoda, and sees a good child** (¶33, ¶36). The book has him in that army with the pagoda (F100) and has
-   him go out, ask, and be astonished (F81, F101). That he carries it out to the gate, that his hand sinks when he hears
-   父亲, and that he thinks 不是妖，也不是怪，明明是个好孩子, is ours. The words are the book's, but they are what he saw on the
-   night of the birth (F3, F8). It makes him gentler than the book does: there he only asks 你如何得此大術, how did you come
-   by this great magic, and goes in to report. It is the answer to ¶31, where he is given the pagoda to punish his son
-   with.
+1. **李靖 lowers the pagoda** (¶33, ¶36). The book has him in that army with the pagoda (F100) and has him go out, ask, and be
+   astonished (F81, F101). That he carries it out to the gate, and that his hand sinks when he hears 父亲, is ours. It makes him
+   gentler than the book does: there he only asks 你如何得此大術, how did you come by this great magic, and goes in to report. It is the
+   answer to ¶31, where he is given the pagoda to punish his son with.
 2. **娘不要你还！ 可是来不及了** (¶17). The book has her weep on the first evening (F34) and after his death (F102), and is
    silent about her at the moment itself. The cry is ours, so that somebody who loves him refuses what he gives.
 3. **这一回，没有人逼他** (¶35). In the book 李靖 asks only who is there, and 哪吒 says "father" at once (F81). That it matters is
@@ -335,7 +335,7 @@ Where a cut makes a person better or worse than the book does, it is said in bol
 
 **Heaven's gate**
 
-- Told in one sentence, 哪吒不许他告，从背后把他打倒了. Not told: that his master sent him there (F36) with a charm that hid him; the foot
+- Told in one sentence, 哪吒怕连累父母，不许他告，从背后把他打倒了. Not told: that his master sent him there (F36) with a charm that hid him; the foot
   on the Dragon King's back; ten or twenty blows; forty or fifty scales torn off, with blood; the little green snake in
   his sleeve (F37, F38). **Kinder than the book by far.** But without his master's order the blow is also his alone.
 - That the four kings come with the Jade Emperor's leave (F40).
@@ -402,9 +402,9 @@ Where a cut makes a person better or worse than the book does, it is said in bol
 
 ## For the owner
 
-1. **The last picture, and it is ours**: 李靖 lowers the pagoda and sees a good child (¶36). The scene is the novel's
+1. **The last picture, and it is ours**: 李靖 lowers the pagoda (¶36). The scene is the novel's
    (第七十六回); there 哪吒 says "father" at once, and 李靖 is only astonished at the magic. The lowered hand answers ¶31 without a word, and it makes him
-   gentler than the book does. To strike the gesture: "李靖走出去，仰起脸问" in ¶33 and "李靖大吃一惊。不是妖，也不是怪，明明是个好孩子。"
+   gentler than the book does. To strike the gesture: "李靖走出去，仰起脸问" in ¶33 and "李靖大吃一惊。"
    in ¶36. The film could also stop earlier: at the lotus (¶24), bright, but it hides that he then hunts his father; or at the
    pagoda (¶31), honest and cold, a word he was made to say. I would keep the ending as it is.
 2. **娘不要你还！** (¶17), also ours. A child who hears "today I give it back to them" hears at once that his mother does not
@@ -424,24 +424,22 @@ Where a cut makes a person better or worse than the book does, it is said in bol
    makes him the lotus body and gives the pagoda. Two books: I would give the two boys different designs and say so in
    the description. The Dragon King can share one design.
 6. **Sheets**: he needs four (newborn, seven, lotus youth, three heads), and 李靖 two (black beard, grey beard).
-7. **Length**: about 459 s read aloud, 6.7 minutes. See Working notes.
+7. **Length**: about 456 s read aloud, 6.6 minutes. See Working notes.
 
 ## Working notes
 
 **Spirit**: a boy with more strength than sense finds that some things can't be given back, and gives back all he has;
-and long after, with nobody making him, he calls his father "father", and his father puts the pagoda down: neither
-demon nor monster, but a good child. The feeling to leave: an ache for a seven-year-old, then the quiet of being
+and long after, with nobody making him, he calls his father "father", and his father puts the pagoda down. The feeling to leave: an ache for a seven-year-old, then the quiet of being
 recognised.
 
-**Ending**: the novel's last scene between the two, the pagoda lowered, and the words of the night he was born.
+**Ending**: the novel's last scene between the two, and the pagoda lowered.
 
 **Register**: the storyteller of a 神魔小说, 话说: quick and funny at the river, plain and slow in the middle, short
 sentences where it hurts, no comment.
 
 | Planted | Paid |
 |---|---|
-| ¶1 不是妖，就是怪 | ¶36 不是妖，也不是怪 |
-| ¶3 明明是个好孩子 | ¶36 明明是个好孩子 |
+| ¶1 不是妖，就是怪 | ¶3 明明是个好孩子 |
 | ¶6 蓝脸红发, the yaksha | ¶32 蓝脸红发, himself |
 | ¶10 he looks up, with a present | ¶26 and ¶33 his father looks up |
 | ¶10 父亲, freely | ¶25 no longer; ¶29 forced; ¶34 freely |
@@ -451,7 +449,7 @@ sentences where it hurts, no comment.
 | ¶31 the pagoda, to hold him down | ¶33 in his father's hand; ¶36 lowered |
 | ¶7, ¶8 再也没有起来, 再也不动了 | ¶17 死了 |
 
-**Length**: 1,420 characters, about 459 s by `storylen.py` (57 beats), over the 430 s allowed. If it must be shorter, take
+**Length**: 1,410 characters, about 456 s by `storylen.py` (57 beats), over the 430 s allowed. If it must be shorter, take
 ¶20's second sentence, ¶30's first, or ¶35 whole (the second reader's suggestion).
 
 **For the storyboard**: the river turns red because of the sash, and must look like silk and light, not blood. The

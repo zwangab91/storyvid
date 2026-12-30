@@ -175,7 +175,7 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 7 | "住！住！住！" | F25 |
 | 7 | 大圣一念咒，七个仙女就定在桃树底下，眼睛睁得圆圆的。 | F25 |
 | 8 | 大圣自己去看。 | F26 |
-| 8 | 瑶池里，酒席摆得整整齐齐，椅子一排一排，全空着，没有一把是给他留的。 | F30, F89, F24, F91; ours: the rows of chairs (the book has stools), and that he sees none is kept for him (in the book he is told, not shown, that he is not invited) |
+| 8 | 瑶池里，酒席摆得整整齐齐，椅子一排一排，全空着，客人一个也没到。 | F30, F89; ours: the rows of chairs (the book has stools) |
 | 8 | 一阵酒香飘来，他的口水流下来了。 | F31 |
 | 8 | 他拔几根毫毛，变成瞌睡虫，飞到造酒的人脸上。 | F32, F88 |
 | 8 | 一个个打起呼噜来。 | F32, F45 |
@@ -211,7 +211,7 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 13 | "大圣，他们在门口骂人！" | F55 |
 | 13 | "别理他们。" | F55 |
 | 13 | "大圣，门打破了！" | F56 |
-| 13 | 大圣这才站起来，叫山里七十二洞的妖王："你们先上！" | F56, F85; ours: that he gets up only now |
+| 13 | 大圣这才站起来，叫山里七十二洞的妖王："你们先上，老孙随后就来！" | F56, F85; ours: that he gets up only now |
 | 13 | 妖王们被天兵堵在铁板桥头。 | F78 |
 | 13 | "开路！" | F57 |
 | 13 | 大圣来了。 | F57 |
@@ -231,22 +231,24 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 16 | 大圣说："安心睡觉。 | F65 |
 | 16 | 天亮了，看我的。" | F65 |
 | 17 | 夜里，山下一圈一圈，全是天兵的灯火；头顶上一层一层，全是网。 | F66, F53; ours: the lights |
-| 17 | 大圣睡着了，缩成小小的一团，就像那天睡在桃叶底下。 | F86, F20; ours: how he lies, and the echo of the garden |
+| 17 | 大圣睡着了，缩成小小的一团。 | F86; ours: how he lies |
 | 18 | 后半夜，一朵云，朝花果山飞来。 | F67, F81; ours: the hour, and whose cloud it is (the book's cloud at dawn is 惠岸's) |
 | 18 | 云上站着一位神将，六个兄弟架着鹰，牵着狗，跟在后面。 | F81, F87; ours: that they come by night, on a cloud (the book: later that day, on a great wind, with soldiers) |
 | 18 | 那条狗，抬起了鼻子。 | ours: the hound's nose |
 
 ## Ours
 
-Of the 88 sentences, 63 are wholly from the book and 25 have something of ours in them. The largest first:
+Of the 88 sentences, 63 are wholly from the book and 25 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+"not one of them was for him" (¶8), which nobody in the book notices, went for the book's own "no guest had come yet" (F30), and so did the
+reminder of the peach leaf in ¶17; "Old Sun is right behind you" (¶13) came back. What stays, the largest first:
 
 - **The last picture (¶18).** In the book the one who comes by cloud, at dawn, is 惠岸 (F67); he fights, loses, and only then is
   二郎神 sent for. Erlang comes later that same day, on a great wind, with six brothers, soldiers, hawk and hound (F81). We
   show him in the small hours, on a cloud, with the six brothers, the hawk and the hound; no soldiers. Part 6 opens at that
   daybreak. No outcome changes. The hound's nose is ours; its bite in Part 6 pays it.
-- **The chair.** 头一把椅子 (¶6) is the book's 席尊, the seat of honour. The rows of empty chairs in ¶8, 没有一把是给他留的, are ours: in
-  the book he is not invited (F24, F91), but nobody looks for his seat in the hall. It is the first of three: Part 6 ¶13, 要坐玉帝的龙椅;
-  Part 7, 还是没有请他.
+- **The chair.** 头一把椅子 (¶6) is the book's 席尊, the seat of honour. The rows of chairs in ¶8 are ours
+  (the book has stools); that they are empty, because nobody has come yet, is the book's (F30). It is the first of three: Part 6 ¶13,
+  要坐玉帝的龙椅; Part 7, 还是没有请他.
 - **请的是谁？每一只猴子。** (¶11) The feast in the cave is the book's; the echo of his question to the fairies is ours.
 - **The star gods** (¶14): the reminder that the friends of ¶1 stand at his door. The book names the same gods in both places
   (九曜, 二十八宿, 四大天王, 普天星相) and does not remark on it.
@@ -255,8 +257,7 @@ Of the 88 sentences, 63 are wholly from the book and 25 have something of ours i
   fairies come he really is tired and asleep (F82, F20). 这一回，他真的困了 is our turn of it.
 - The three cries in Heaven (¶12). The losses and their order are the book's; there they are reports, and Laozi is announced, not
   running.
-- The lamps round the mountain (the book has bells and calls), and the sleeper curled small as under the leaf (¶17). He keeps his
-  own size.
+- The lamps round the mountain (the book has bells and calls), and the sleeper curled up small (¶17). He keeps his own size.
 - Small: the recap; 叫一只猴子，去管桃子！; the look the fairies exchange; his arms round the vat; 咯嘣，咯嘣; the bowl in his hand, and
   that he gets up only when the gate is broken; 满天都是大圣.
 
@@ -296,19 +297,19 @@ Of the 88 sentences, 63 are wholly from the book and 25 have something of ours i
 
 ## For the owner
 
-- **Length**: 1,423 characters, about 460 s by `storylen.py`, the longest of the seven and over the 430 s you allowed for Parts 5
+- **Length**: 1,416 characters, about 458 s by `storylen.py`, the longest of the seven and over the 430 s you allowed for Parts 5
   and 6. The Barefoot Immortal is already cut.
 - **The ending.** Erlang on his cloud in the small hours is our arrangement of the book's next day (Ours, the last picture): it
   leaves out 惠岸, who comes first in the book, and joins straight on to Part 6.
-- **The chairs** (¶8), empty and none for him, are ours. They give the reason for 要坐玉帝的龙椅 in Part 6. The book gives no such
-  reason; it lets him find out that he is not invited, and drink.
+- **The chair** (¶6) is the book's seat of honour. The film no longer says that none was kept for him; Part 6's 要坐玉帝的龙椅 answers what he
+  asks for here.
 
 ## Working notes
 
 **Spirit**: everybody was asked except him, so he helps himself, and the sky quietly closes over him. At the end: a
 child's sleep in the middle of a net; the laugh still there, the chest a little tight.
 
-**Ending**: asleep, small, as under the peach leaf. **Pull**: the god with the six brothers, the hawk and
+**Ending**: asleep, curled up small, under the nets. **Pull**: the god with the six brothers, the hawk and
 the hound, in the small hours.
 
 **Register**: Part 1's storyteller at full stretch; everything twice or three times, deadpan.
@@ -317,9 +318,9 @@ the hound, in the small hours.
 |---|---|
 | ¶1 跟天上的星官称兄道弟 | ¶14 跟他称兄道弟的星官们骂道 |
 | ¶3 大圣又困了 | ¶3 他真的困了 |
-| ¶3 在桃叶底下睡着了 | ¶5 弹醒了; ¶17 |
+| ¶3 在桃叶底下睡着了 | ¶5 弹醒了 |
 | ¶6 请的是谁？可请我吗？ | ¶11 请的是谁？每一只猴子 |
-| ¶6 头一把椅子，就该请我坐 | ¶8 没有一把是给他留的; Part 6 ¶13, 要坐玉帝的龙椅; Part 7, 还是没有请他 |
+| ¶6 头一把椅子，就该请我坐 | ¶8 the rows of empty chairs; Part 6 ¶13, 要坐玉帝的龙椅; Part 7, 还是没有请他 |
 | ¶8 the snorers | ¶11 还在打呼噜 |
 | ¶3, ¶8, ¶9 peaches, wine, pills | ¶12; Part 6, where nothing can hurt him |
 | ¶18 the hound's nose | Part 6, its bite |
