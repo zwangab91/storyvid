@@ -5,7 +5,7 @@ A "film" manifest names the change and where it is, in the picture's own pixels:
 
     "image_model": "fal:gpt-image-2.6",
     "touch_up": {"4": {"change": "Give the monkey six arms and exactly three staffs.",
-                       "area": [[105, 215], [470, 150], [900, 375], [480, 560]],   # what may change (one polygon)
+                       "area": [[[105, 215], [470, 150], [480, 560]]],             # polygons: what may change
                        "keep": [[[222, 225], [500, 235], [508, 330]]],             # polygons inside it that may not
                        "takes": 3}}
 
@@ -13,6 +13,8 @@ The run sends the beat's keyframe as it is, a mask (white: may change) and the t
 endpoint (models.toml: the ones with a "mask" setting). A picture model repaints the whole frame even so, a little
 differently everywhere: so only the area is taken from its answer and laid on the old picture, with a soft edge that
 stays inside the area. Outside it every pixel is the old one.
+Draw the area tight, round the very things that change: whatever it covers is painted anew (one wide polygon round
+悟空's arms cost him his golden mail, and 哪吒 a hand).
 
 Every take is kept in media/ and in the scene's "pictureEdits"; the first becomes the beat's keyframe, and "use": 2
 (the same change and area) puts in the second, free. The same manifest run again pays for nothing. A clip that opened
@@ -55,7 +57,7 @@ def parse(m: dict) -> dict[int, dict]:
     if v is None:
         return {}
     if not isinstance(v, dict) or not v:
-        raise TouchUpError('"touch_up" must map beat numbers to {"change": text, "area": [[x, y], ...]}')
+        raise TouchUpError('"touch_up" must map beat numbers to {"change": text, "area": [polygon, ...]}')
     out = {}
     for b, t in v.items():
         if not (isinstance(b, str) and b.isascii() and b.isdigit() and int(b) >= 1):
@@ -64,16 +66,16 @@ def parse(m: dict) -> dict[int, dict]:
             raise TouchUpError(f'"touch_up": beat {b} takes {", ".join(sorted(KEYS))}')
         if not isinstance(t.get("change"), str) or not t["change"].strip():
             raise TouchUpError(f'"touch_up": beat {b} needs the "change" to make, in words')
-        keep = t.get("keep") or []
-        if not isinstance(keep, list):
-            raise TouchUpError(f'"touch_up": beat {b}\'s "keep" must be a list of polygons')
+        where, keep = t.get("area"), t.get("keep") or []
+        if not isinstance(where, list) or not where or not isinstance(keep, list):
+            raise TouchUpError(f'"touch_up": beat {b}\'s "area" (and "keep") must be a list of polygons')
         takes, use = t.get("takes", 1), t.get("use", 1)
         for key, n in (("takes", takes), ("use", use)):
             if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= MAX_TAKES:
                 raise TouchUpError(f'"touch_up": beat {b}\'s "{key}" must be 1 to {MAX_TAKES}')
         if use > takes:
             raise TouchUpError(f'"touch_up": beat {b} has {takes} take(s), so it cannot "use" take {use}')
-        out[int(b)] = {"change": t["change"].strip(), "area": _polygon(t.get("area"), f'beat {b}\'s "area"'),
+        out[int(b)] = {"change": t["change"].strip(), "area": [_polygon(p, f'beat {b}\'s "area"') for p in where],
                        "keep": [_polygon(p, f'beat {b}\'s "keep"') for p in keep], "takes": takes, "use": use}
     return out
 
@@ -162,9 +164,11 @@ def _box(a: np.ndarray, r: int) -> np.ndarray:
 
 def area(t: dict, w: int, h: int) -> np.ndarray:
     """What may change, as a (height, width) bool array; raises TouchUpError when it is off the picture or empty."""
-    if any(x > w or y > h for p in [t["area"], *t["keep"]] for x, y in p):
+    if any(x > w or y > h for p in [*t["area"], *t["keep"]] for x, y in p):
         raise TouchUpError(f'"touch_up": a point lies outside the picture ({w}x{h})')
-    a = _filled(t["area"], w, h)
+    a = np.zeros((h, w), bool)
+    for p in t["area"]:
+        a |= _filled(p, w, h)
     for p in t["keep"]:
         a &= ~_filled(p, w, h)
     if not a.any():

@@ -147,3 +147,8 @@ films, and pale blue only for the last part of 五行山, under the mountain. To
 (肉紅), the staffs in battle too short (about three of him), the boots left on in the peach garden, and the gold a little more
 orange than the first battle's (200, 146, 81 against about 207, 142, 62). The pale set's character sheets grew mountains and
 clouds of their own, which then came back in every scene: a pale film needs sheets on a bare ground first.
+
+**The owner's choice for the battle** (2026-12-30): the first golden-silk picture (`style-gpt-gongbi-2`), not the later one. Asked
+only to make it clearer, Claude had it drawn again from new words, and everything in it changed: the ground, the clouds and
+hills, and the two designs (yellow fur, bared fangs and an open mouth for 悟空, a wide smile, brocade and a breast mirror for
+哪吒). A picture the owner likes is changed in place from now on (`"touch_up"`, `paperwing/touchup.py`), never drawn again.

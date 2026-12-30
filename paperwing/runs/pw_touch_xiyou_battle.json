@@ -7,9 +7,18 @@
   "export": false,
   "touch_up": {
     "4": {
-      "change": "The monkey fighter on the left has three heads but only four arms, and his staffs are tangled. Repaint his arms and his staffs: he has exactly six arms with six furry hands, and exactly three black staffs with gold ends, each one straight and whole and held by two of his hands. The first staff is the one raised above his heads, held by the raised arm he has and by a new arm that rises behind his right-hand head. The second staff is level with his chest and points toward the other fighter, held by the arm he stretches out and by a new arm beside it. The third staff runs low across his waist, held by the two lower hands he has. The three staffs do not cross or touch one another, and they stop before they reach the other fighter. The new arms match the old ones: brown fur, red sleeve with gold pattern. Where a staff is taken away there is plain golden silk, cloud, robe or the other fighter's white sleeve and looped rope, whole again.",
-      "area": [[105, 215], [120, 168], [470, 150], [545, 175], [640, 200], [700, 238], [742, 275], [745, 345], [900, 375], [905, 418], [800, 455], [700, 500], [600, 540], [480, 560], [330, 560], [190, 450], [150, 330]],
-      "keep": [[[222, 228], [250, 212], [340, 203], [420, 205], [500, 235], [506, 325], [440, 338], [380, 348], [245, 335]]],
+      "change": "The fighter on the left is a monkey with three heads. He must have six arms and exactly three black staffs with gold ends, two hands on each staff. Staff one, raised above his heads, stays where it is; add a fifth arm for it: a brown furry forearm in a red sleeve rises from behind the right-hand head, and its hand grips this staff just before its right gold end. Staff two, which slants from his lower left hand down across his red robe, stays where it is; add a sixth arm for it: red sleeve and brown furry forearm, coming from his side below the outstretched arms, the elbow outward, its hand gripping this staff just before its right gold end. Staff three: his two outstretched hands on the right, one above the other, together grip one single straight staff that stands steeply between them, its lower gold end a little below the lower hand, its upper gold end well above the upper hand, leaning slightly to the right. Take away every other staff: the one that pointed at the child, the long slanting one and the short one with a gold end. Where they were there is only plain golden silk with its weave, cloud, the child's looped rope running on unbroken, and the child's white patterned sleeve, whole. All six hands are the same pale pinkish hands.",
+      "area": [
+        [[593, 355], [885, 410], [891, 382], [599, 327]],
+        [[561, 433], [773, 366], [763, 338], [551, 405]],
+        [[562, 431], [731, 254], [711, 234], [542, 411]],
+        [[534, 421], [455, 517], [477, 535], [556, 439]],
+        [[521, 517], [670, 209], [642, 195], [493, 503]],
+        [[568, 316], [612, 316], [616, 362], [568, 362]],
+        [[526, 402], [574, 402], [574, 450], [526, 450]],
+        [[372, 176], [400, 164], [470, 158], [520, 205], [548, 262], [552, 318], [520, 330], [508, 322], [506, 262], [492, 222], [462, 206], [430, 205], [398, 206], [376, 204]],
+        [[372, 484], [404, 446], [440, 434], [480, 440], [506, 458], [498, 492], [462, 512], [436, 528], [396, 518]]
+      ],
       "takes": 3
     }
   }

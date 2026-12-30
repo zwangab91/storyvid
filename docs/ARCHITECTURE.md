@@ -505,10 +505,11 @@ the requests and an upstream change ports line by line.
   cannot be edited in the same run. Tested on eight clips (`docs/films/monkey_king.md`): good at removing something,
   no use for motion or timing, and a tenth dearer per second than a new clip.
 - `"touch_up"` (a `"film"` manifest's; off by default; `touchup.py`): change one part of a beat's picture and keep every
-  other pixel of it. `"touch_up": {"4": {"change": "…", "area": [[x, y], …], "keep": [polygon, …], "takes": 3}}` sends the
+  other pixel of it. `"touch_up": {"4": {"change": "…", "area": [polygon, …], "keep": [polygon, …], "takes": 3}}` sends the
   beat's keyframe, a mask of the area and the text to the edit endpoint of the run's picture model, which must be one with
   a `mask` setting in `models.toml` (GPT 2.6 Image through fal.ai). Such a model repaints the whole frame all the same, so
-  the run takes only the area from its answer and lays it on the old picture with a soft edge inside the area. Every take
+  the run takes only the area from its answer and lays it on the old picture with a soft edge inside the area. Whatever
+  the area covers is painted anew, so it is drawn tight round what changes (points in the picture's pixels). Every take
   is kept in the scene's `pictureEdits`; the first becomes the keyframe, `"use": 2` puts in another free, and the same
   manifest again pays for nothing. A clip that opened on the old picture is dropped, as for `"visual"`. Paperwing has no
   such step: its Generate draws the keyframe anew, everything in it included. For a picture the owner likes with one thing

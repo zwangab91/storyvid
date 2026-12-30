@@ -9,7 +9,7 @@ from test_paperwing_manifest import gem, manifest, project, quiet  # noqa: F401 
 from test_paperwing_models import FalClient, fal  # noqa: F401  (fal is a fixture)
 from paperwing import manifest as M, touchup as T
 
-AREA = [[10, 10], [60, 10], [60, 50], [10, 50]]
+AREA = [[[10, 10], [60, 10], [60, 50], [10, 50]]]
 MODEL = "fal:gpt-image-2.6"
 
 
@@ -31,7 +31,7 @@ def test_a_picture_comes_through_png_and_back_unchanged():
 
 @pytest.mark.parametrize("bad, says", [
     ({"0": {"change": "x", "area": AREA}}, "not a beat number"), ({"4": {"area": AREA}}, "needs the \"change\""),
-    ({"4": {"change": "x"}}, "polygon"), ({"4": {"change": "x", "area": AREA, "takes": 9}}, "1 to 4"),
+    ({"4": {"change": "x"}}, "polygons"), ({"4": {"change": "x", "area": AREA[0]}}, "polygon"), ({"4": {"change": "x", "area": AREA, "takes": 9}}, "1 to 4"),
     ({"4": {"change": "x", "area": AREA, "use": 2}}, "cannot \"use\""), ({"4": {"change": "x", "mask": "a"}}, "takes")])
 def test_a_wrong_touch_up_is_refused(bad, says):
     with pytest.raises(T.TouchUpError, match=says):
