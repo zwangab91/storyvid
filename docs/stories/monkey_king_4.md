@@ -91,6 +91,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F72 | How the court of Heaven is dressed | 絳紗衣，星辰燦爛；芙蓉冠，金璧輝煌。玉簪珠履，紫綬金章 | 西遊記 第四回 |
 | F73 | The officers of the stables | 會聚了監丞、監副、典簿、力士、大小官員人等 | 西遊記 第四回 |
 | F74 | He sleeps the night through, his four captains and the troop around him | 四健將領眾圍護，不敢高聲 … 睡這一夜，還不醒來 | 西遊記 第三回 |
+| F76 | The novel closes its chapters with the storyteller's formula | 畢竟不知向後如何，且聽下回分解 | 西遊記 第四回 |
 
 ## Characters
 
@@ -203,10 +204,12 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | 20 | 悟空抽了抽鼻子。 | ours: the gesture |
 | 20 | 墙那边，就是王母娘娘的蟠桃园。 | F49, F52 |
 | 20 | 桃子，快熟了。 | ours: the threat, answering Part 2's seven ripenings |
+| 21 | 一只猴子，住在桃园隔壁，能不出事吗？ | F49; ours: the storyteller's joke |
+| 21 | 且听下回分解。 | F76 |
 
 ## Ours
 
-Of the 68 sentences, 51 are wholly from the book and 17 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+Of the 70 sentences, 52 are wholly from the book and 18 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the star lords looking from the empty bottles to him (¶19) went, and the storyteller now says what the book says (加他個空銜 … 更不知官銜品從): he does
 not know that the name is empty; the stone went from ¶5, where a newcomer has never heard of it; and Heaven sends its soldiers because
 he has run away (¶14, F36), as in the book. What stays, the largest first:
@@ -215,6 +218,8 @@ he has run away (¶14, F36), as in the book. What stays, the largest first:
   goes to sea for himself, to escape the king of the dead (F53), though the troop weeps with him over death (俱以無常為慮). The
   book strikes out the names and says that many monkeys no longer aged; it doesn't look back to the voyage. 不用怕了 is true for
   many of them (多有不老者), not for all.
+- **The storyteller's joke** (¶21): a monkey living next door to a peach garden. The house beside the garden is the book's (F49), and
+  so is 且听下回分解 (F76). Part 5's first lines go one better: 叫一只猴子，去管桃子！
 - **The end of ¶20**: the scent of peaches over the wall, his sniff, and that the peaches are nearly ripe. The garden next door is
   the book's (F49); in ch. 5 he eats them ripe.
 - 以为是大官 in ¶9: in the book he doesn't know what the post is (F75) and guesses "the highest" at the feast (F27).
@@ -273,7 +278,7 @@ What is dropped, and why nothing that stays is changed by it.
 - He strikes with a trick, from behind. It is the book's, and the film tells it straight.
 - **The troop.** Many of the monkeys stop ageing here (¶5), and in Part 6 many are caught. No part says what becomes of them; the
   book does, in ch. 28 (the series file, §4).
-- **Length**: 1,290 characters, about 417 s by `storylen.py` (6.0 min), over the 360 to 380 s aimed at.
+- **Length**: 1,315 characters, about 425 s by `storylen.py` (6.2 min), over the 360 to 380 s aimed at.
 
 ## Working notes
 

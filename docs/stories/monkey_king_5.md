@@ -100,6 +100,8 @@ Numbers missing from the list were rows taken out when the text changed; they ar
 | F88 | The people making the wine | 見右壁廂長廊之下，有幾個造酒的仙官、盤糟的力士，領幾個運水的道人、燒火的童子，在那裡洗缸刷甕 | 西遊記 第五回 |
 | F89 | The hall of the feast | 直至寶閣，按住雲頭，輕輕移步，走入裡面 … 九鳳丹霞扆，八寶紫霓墩，五彩描金桌，千花碧玉盆 | 西遊記 第五回 |
 | F90 | He is drinking with the cave kings when the soldiers come | 那大聖正與七十二洞妖王並四健將分飲仙酒 | 西遊記 第五回 |
+| F92 | 二郎神 means to fight him by changing shapes | 小聖來此，必須與他鬥個變化 | 西遊記 第六回 |
+| F93 | The novel closes its chapters with the storyteller's formula | 畢竟天曉後如何處治，且聽下回分解 | 西遊記 第五回 |
 
 ## Characters
 
@@ -235,13 +237,18 @@ third eye or armour on the god of the last picture; a wolf for the hound.
 | 18 | 后半夜，一朵云，朝花果山飞来。 | F67, F81; ours: the hour, and whose cloud it is (the book's cloud at dawn is 惠岸's) |
 | 18 | 云上站着一位神将，六个兄弟架着鹰，牵着狗，跟在后面。 | F81, F87; ours: that they come by night, on a cloud (the book: later that day, on a great wind, with soldiers) |
 | 18 | 那条狗，抬起了鼻子。 | ours: the hound's nose |
+| 19 | 大圣会变，这位神将也会变。 | F92; ours: told here, before they meet |
+| 19 | 到底谁变得过谁？ | F92; ours: the storyteller asks it |
+| 19 | 且听下回分解。 | F93 |
 
 ## Ours
 
-Of the 88 sentences, 63 are wholly from the book and 25 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+Of the 91 sentences, 64 are wholly from the book and 27 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 "not one of them was for him" (¶8), which nobody in the book notices, went for the book's own "no guest had come yet" (F30), and so did the
 reminder of the peach leaf in ¶17; "Old Sun is right behind you" (¶13) came back. What stays, the largest first:
 
+- **The storyteller's question** (¶19): both can change their shape; which can out-change the other? 二郎神 announces it himself in the
+  book (F92). 且听下回分解 is the novel's own (F93).
 - **The last picture (¶18).** In the book the one who comes by cloud, at dawn, is 惠岸 (F67); he fights, loses, and only then is
   二郎神 sent for. Erlang comes later that same day, on a great wind, with six brothers, soldiers, hawk and hound (F81). We
   show him in the small hours, on a cloud, with the six brothers, the hawk and the hound; no soldiers. Part 6 opens at that
@@ -297,7 +304,7 @@ reminder of the peach leaf in ¶17; "Old Sun is right behind you" (¶13) came ba
 
 ## For the owner
 
-- **Length**: 1,416 characters, about 458 s by `storylen.py`, the longest of the seven and over the 430 s you allowed for Parts 5
+- **Length**: 1,444 characters, about 467 s by `storylen.py`, the longest of the seven and over the 430 s you allowed for Parts 5
   and 6. The Barefoot Immortal is already cut.
 - **The ending.** Erlang on his cloud in the small hours is our arrangement of the book's next day (Ours, the last picture): it
   leaves out 惠岸, who comes first in the book, and joins straight on to Part 6.

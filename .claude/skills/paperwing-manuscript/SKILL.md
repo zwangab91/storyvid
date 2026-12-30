@@ -82,6 +82,8 @@ Write these three down in your working notes first. This is the step that separa
 1. **The spirit sentence**: what the story means, and what the audience should feel at the end (`voice.md`
    section 1). Find it in the story and its tradition; don't impose one.
 2. **The ending**: its last picture and its last line, and what it turns (`voice.md` section 2). Ask:
+   - What kind of ending does this story want? Kuafu's is one kind, not the form for all: a hero still at work, a part with
+     a sequel, a book with its own last line and a fairy tale each end differently.
    - What does the opening set up that the ending answers?
    - What does the hero's cost become?
    - Does the story reach the audience's own time?

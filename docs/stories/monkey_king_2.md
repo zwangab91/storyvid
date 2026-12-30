@@ -99,6 +99,8 @@ Part 2 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F84 | He has carried off things and many young ones | 被那廝搶了我們家火，捉了許多子姪 | 西遊記 第二回 |
 | F78 | The demon lives due north, and comes as cloud | 那廝自稱混世魔王，住居在直北下 … 他來時雲，去時霧 | 西遊記 第二回 |
 | F66 | No weapon in his hands (the demon's guards say it, the same day) | 他也沒甚麼器械 … 赤手空拳 | 西遊記 第二回 |
+| F87 | The demon he will meet is three zhang tall, with a great blade in his hand | 腰廣十圍，身高三丈。手執一口刀 | 西遊記 第二回 |
+| F88 | The novel closes its chapters with the storyteller's formula | 畢竟不知怎生結果，居此界終始如何，且聽下回分解 | 西遊記 第二回 |
 
 ## Characters
 
@@ -218,12 +220,15 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 | 17 | 有个妖魔来抢水帘洞，抓走了好多小猴！" | F65, F84 |
 | 18 | 悟空没带回刀，也没带回枪，只带回一身本事，和一个名字。 | F66, F44, F28; ours: the sum of what he brings home |
 | 18 | 名字是谁给的，他半个字也没说。 | F57; ours: that his silence is told here |
-| 19 | 他两手空空，握紧了拳头。 | F66; ours: the gesture |
+| 19 | 他握紧了拳头。 | F66; ours: the gesture |
 | 19 | 北边的天上，压着一团黑云。 | F78; ours: the cloud seen from the mountain |
+| 20 | 那个妖魔有三丈高，提着一把大钢刀。 | F87; ours: told here, before he meets him |
+| 20 | 悟空呢，只有两只拳头。 | F66; ours: the storyteller sets the two side by side |
+| 20 | 且听下回分解。 | F88 |
 
 ## Ours
 
-Of the 77 sentences, 64 are wholly from the book and 13 have something of ours in them, none an event that changes the
+Of the 80 sentences, 65 are wholly from the book and 15 have something of ours in them, none an event that changes the
 story. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the bow to the western sea (¶18) went, a ceremony just when his children have been stolen, and so did the word "red" on the shore (¶2). The
 three that matter most:
@@ -243,7 +248,8 @@ The rest:
 
 - ¶2: 谁也没想过自己会老, said plainly for the book's 更無一個為身命者 (F8). In the pictures the clothes he takes are the red robe of ch. 2: he says
   he has worn these since that country (著此衣，穿此履).
-- ¶19: the closed empty fists, and the black cloud over the north (the demon lives there and comes as cloud, F78).
+- ¶19, ¶20: the closed fists, and the black cloud over the north (the demon lives there and comes as cloud, F78); the demon's size and
+  great blade told before he meets him (F87), set beside his two fists. 且听下回分解 is the novel's own (F88).
 - ¶18: the sum of what he brings home.
 - ¶17: the split stone seen from the air, still the same.
 - ¶16: 拜了又拜, Part 1's phrase.
@@ -310,7 +316,7 @@ What viewers may expect is from general knowledge; no film or series was looked 
   又拜又哭.
 - The pun 姓 / 性 is the book's own joke and works only by ear; the English caption explains it in half a sentence.
 - He takes a frightened man's clothes and the film does not scold him for it. The book does not either.
-- **Length**: 1,262 characters, about 408 s by `storylen.py`, over the 380 s aimed at.
+- **Length**: 1,292 characters, about 418 s by `storylen.py`, over the 380 s aimed at.
 
 ## Working notes
 
@@ -333,7 +339,7 @@ stone of ¶17 (悟空也是). **Pull**: a demon has carried off the little ones,
 | ¶15 半个字也不许 | ¶18 半个字也没说 |
 | ¶15 从哪里来，就回哪里去 | ¶17 home; Part 7, back in a stone |
 | ¶15 你这一去，准会闯祸 | Parts 3 to 7 |
-| ¶17 有个妖魔 | ¶19 the black cloud in the north; Part 3 |
+| ¶17 有个妖魔 | ¶19 the black cloud in the north; ¶20 三丈高，大钢刀; Part 3 |
 
 **Hinge test**: 话说 · 好多天后 · 八九年后 · 洞门关着 · 菩提祖师 · 祖师叫他 · 从此 · 这天 · 教你练功 · 这也不学 · 三更天 · 又过了三年 ·
 夏天 · 祖师听见笑声 · 悟空掉下泪来 · 悟空拜了又拜 · 云底下 · 悟空没带回刀 · 他两手空空.

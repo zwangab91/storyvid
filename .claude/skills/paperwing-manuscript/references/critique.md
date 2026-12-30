@@ -46,7 +46,9 @@ Score each dimension from 1 to 5. Give one line of evidence for each, quoting th
 4. **The ending.** Does it answer the opening, changed by what happened? Is it shown in pictures rather than
    explained? Where the story allows, does it reach past the story into a lasting or present time, such as what is
    still there today, a custom, or the way the world is? Is the meaning stated at most once, plainly, and earned by
-   what came before? (5: an ending you remember. 1: it stops, or it preaches.)
+   what came before? Say your first reaction after the last line: finished or cut off, flat or still in the ear? A promise
+   or a statement with no picture reads as unfinished. If a part follows, do you want it now, and does the last line lead
+   truly into it? (5: an ending you remember. 1: it stops, or it preaches.)
 5. **Transitions.** Does each paragraph hinge on the one before, through time, cause, place or light? Read only the
    first few words of each paragraph in order: do they tell the course of the story?
 6. **Voice and register.** Is the voice right for this story's kind and spirit, and the same from start to finish?

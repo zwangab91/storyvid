@@ -60,6 +60,26 @@ Not every story has a legacy in the world. A fable's ending is a turn and a line
 Section 8 gives each kind its form. Points 3 and 7 hold everywhere: the ending answers the opening, changed by what
 happened, and the meaning is said at most once.
 
+**Ask first what kind of ending this story wants** (the owner, 2026-12-30, on 精卫填海: 有点平淡啊, almost felt it is not
+complete … you should think about this, how each story should be ended):
+
+- **The hero is gone, and something of theirs is still here** (夸父): the living under what they left, and what people
+  remember.
+- **The hero is still at it** (精卫): not 人们就会想起, which would turn them into a memory, but the present tense. The old man
+  says 填得平，填不平，她都会来, and the last lines keep his promise: 太阳从海里升起来。扑通！小小的一声。她又来了. The version that felt
+  unfinished was the same idea as a statement, 东海还没有填平。明天，她还会来: a promise with no picture. A first repair
+  failed the other way, by explaining (东海那么大，她那么小，可是她一天也没有停过, which the story had just shown).
+- **There is a next part**: finish this part on its own last picture, then make the viewer want the next (section 8, chapter
+  novels). The last part of a round makes no promise: it stays on its picture.
+- **The book has its own last line** (most of Andersen): leave it alone.
+- **The book ends on an event** (most of Grimm): at most one quiet picture of ours after it, made of things already in the
+  story, that answers the opening. A picture that only says "they were happy" is flat (Rapunzel singing at an open door); one
+  that answers what hurt is not (she had been shut away: "the door was never shut").
+
+Look at the batch side by side too: a house formula shows when three films end on the same shot or the same words.
+**Test an ending blind**: give fresh readers the script and two or three endings, unlabelled and in random order, and ask
+which feels finished and which stays in the ear. Then have another reader read the chosen one cold, in its place.
+
 ## 3. Plants and payoffs
 
 An ending moves us because it returns to what the opening set up, changed. Plan the pairs before drafting and check
@@ -140,6 +160,7 @@ opening twice, in two registers, and read both aloud.
 | Kind (examples) | Spirit, usually | Voice | Devices | Ending form | Don't |
 |---|---|---|---|---|---|
 | Chinese myth (夸父逐日, 精卫填海, 女娲补天, 后羿射日, 大禹治水) | Sacrifice or endurance at the scale of the world | Solemn and tender, a legend-teller's voice (人们说, 传说) | Pairs and threes, the cycles of nature, a little of the classics' four-character rhythm in names and lines | The mark left on the world today (a grove, a sea, the sky), the people who remember, the meaning in one plain line | Archaic words a child can't follow; gore |
+| Chapter novels told in parts (《西游记》, 《封神演义》) | A character's rise and what it costs, one turn to a part | The storyteller at his table: opens on 话说, quick and funny, never sorry for his hero out loud | Triples, sound words, set phrases that come back from part to part | This part's own last picture; then, if a part follows, one sentence that gives the listener something new and true about what is coming, in a different shape each time (a contrast, "who?", a joke, a contest, a riddle), and the novel's own 且听下回分解 | A question that fits any story (后来出了什么事？); 且听下回分解 where no part follows; giving the outcome away |
 | Chinese fables and idiom stories (守株待兔, 揠苗助长, 刻舟求剑, 自相矛盾, 愚公移山) | One folly or one virtue, seen clearly | Brisk and deadpan; humour by understatement | Escalation, the character's confident line repeated, a sharp turn | The image of the result (weeds overrunning the field while he waits by the stump), then the idiom and its meaning in one line: 这就是成语"守株待兔"的由来 | Making it lyrical or sad; explaining the joke |
 | Chinese folk legends (牛郎织女, 嫦娥奔月, 梁山伯与祝英台) | Love, loyalty, separation | Warm and intimate, sweetly melancholy | Seasons, the night sky, gifts and keepsakes | A custom or sky still there today: 直到今天，每年七月初七…… | Romance beyond a child's measure |
 | Aesop's fables | One turn of character, with wit | Economical and crisp, light irony; dialogue shows the pride or folly | Contrast (fast and slow), a refrain (step, step, step), the turn | The result in one image, then the moral as one short, memorable line, often in a character's mouth | Landscape padding; a lecture. A long film needs a fable with several incidents |

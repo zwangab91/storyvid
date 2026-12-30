@@ -209,7 +209,8 @@ Always the same order from left to right, first to seventh, so that a count is e
 | The bush | ¶27 | one low, bare, thorny bush on the path (F60) |
 | The wedding castle | ¶29–30 | the king's son's father's castle (F62). silent: a stone hall, candles, bright windows, guests in the back; the season is ours: not winter |
 | The iron shoes | ¶30 | red-hot (F68). **Never drawn**: the whole sentence is told over the outside of the palace at night: bright windows, no snow |
-| The last window | ¶31 | ours: a window in the young queen's own home, with a dark frame like the first one, open, snow on the sill; she holds out her hand and the flakes settle on her fingers, where her mother's finger bled |
+| The queen's looking-glass | ¶31 | as in ¶3, on the same wall, in an empty room; silent: dust, winter light, nobody in it |
+| The last window | ¶32 | ours: a window in the young queen's own home, with a dark frame like the first one, open, snow on the sill; she holds out her hand and the flakes settle on her fingers, where her mother's finger bled |
 
 ## Lines
 
@@ -300,7 +301,8 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 29 | There stood Snow White, and the queen could not move for fear. | F67 |
 | 30 | Iron shoes stood glowing on the coals. | F68 |
 | 30 | The wicked queen had to put them on, and dance until she fell down dead. | F68 |
-| 31 | When winter came again, the snow fell like feathers, and the young queen sat at a window, as white as snow, as red as blood, with hair as black as ebony, just as her mother had wished. | F1, F2, F4, F5, F65; ours: the closing picture, a winter day after the wedding |
+| 31 | Far away, her looking-glass still hung on the wall, and no one asked it who was the fairest of all. | F9, F68; ours: the glass after the queen's death: it speaks when it is asked, and the one who asked is dead |
+| 32 | When winter came again, the snow fell like feathers, and at a window sat the young queen, as white as snow, as red as blood, with hair as black as ebony. | F1, F2, F4, F5, F65; ours: the closing picture, a winter day after the wedding, in the words of her mother's wish |
 
 ## Ours
 
@@ -314,8 +316,9 @@ the comb (¶20, F90), and "I love you more than anything in the world" (¶28, F6
    child die, "lange lange Zeit" pass and a young queen marry (F56, F62, F65). It never says that she grew. What it says
    of that time is that she did not decay ("verweste nicht") and was *still* ("noch") as white, as red and as black as
    before; Hunt's English goes further, "she did not change". No German word is contradicted, but it is a true invention.
-2. **The last picture** (¶31, one sentence): a winter after the wedding, the young queen at a window in the snow, told in
-   the story's opening words, as the child her mother wished for. The book ends on the queen's death (F68). This comes
+2. **The looking-glass nobody asks** (¶31): it still hangs on the queen's wall, and the one who asked it is dead. The question that
+   drove the story has stopped. And **the last picture** (¶32, one sentence): a winter after the wedding, the young queen at a
+   window in the snow, told in the words of her mother's wish. The book ends on the queen's death (F68). This comes
    after it and changes nothing in it, but it gives the last word to Snow White.
 3. **The queen asks only for "proof"** (¶8). In the book she orders the child's own lungs and liver as the token (F14). In
    the film they are first named when the huntsman brings a young boar's (¶9, F17). So she is milder than the book's.
@@ -410,8 +413,9 @@ Length decided most of these. Where a cut changes how a person comes out, it say
 2. **The lungs and liver.** The film says "bring me proof" and names them only when the huntsman brings a young boar's. The
    book's order would be: "Kill her, and bring me her lungs and liver as proof." If you want the eating too, this goes at
    the end of ¶9: "The cook had to boil them in salt, and the wicked queen ate them up, and thought they were Snow White's."
-3. **The last picture** (Ours 2): the book stops at the queen's death. The film ends one winter later, on the mother's wish.
-4. **Length.** 1,034 words, about 482 s, a film of about 7 minutes, one of the three longest of this round. It grew because a
+3. **The last picture** (Ours 2): the book stops at the queen's death. The film adds the looking-glass that nobody asks any more, and ends one winter later, in the words of
+   the mother's wish.
+4. **Length.** 1,048 words, about 489 s, a film of about 7.1 minutes, one of the three longest of this round. It grew because a
    child lost the thread in the shorter text: who the pedlar was, why the door is shut, what the king's son asks for. The first
    cut would be the two dwarfs' questions in ¶12.
 5. **The seven dwarfs: a cheap test first.** Draw the seven one by one before the other pictures. No sentence needs all
@@ -427,18 +431,20 @@ mother's wish has come true after all.
 rest, as far as an envious heart can (¶22); no rest until she went to see (¶29). *Pity* (Mitleiden): the huntsman takes
 pity on her (¶9), and she lives; the dwarfs take pity on the king's son (¶26), and so she wakes.
 
-**The ending.** Last event: the book's (the shoes), in one sentence; the picture stays outside the palace. Then the last picture, the first one
+**The ending.** Last event: the book's (the shoes), in one sentence; the picture stays outside the palace. Then a breath: the looking-glass on its wall, and
+no one to ask it (wall / all, 墙上 / 漂亮: its own rhyme, with the question gone). Then the last picture, the first one
 again, changed: snow, a queen at a window, and the three colours, no longer wished for but there. The last words
-are the mother's wish. The meaning is said once, by the book's own line, in ¶22.
+are the mother's wish, and nothing says so ("just as her mother had wished" went on 2026-12-30: it explained the picture, and it
+was Cinderella's ending over again). The meaning is said once, by the book's own line, in ¶22.
 
 **Register.** Grimm: plain, quick, dry, nothing explained; formulas and threes. "Over the seven mountains", "In the
 evening the dwarfs", "white as snow, red as blood, black as ebony" and the glass's rhymes are the music.
 
 | planted | paid off |
 |---|---|
-| ¶1 snow like feathers, a queen at a window | ¶31 the same, with the young queen |
-| ¶1 the wish: snow, blood, ebony | ¶2 "just such a child"; ¶22 mocked by the queen; ¶31 "just as her mother had wished" |
-| ¶3–5 the question to the glass; "content" | ¶14, ¶18, ¶29 every new answer sends her out again |
+| ¶1 snow like feathers, a queen at a window | ¶32 the same, with the young queen |
+| ¶1 the wish: snow, blood, ebony | ¶2 "just such a child"; ¶22 mocked by the queen; ¶32 the same words, true |
+| ¶3–5 the question to the glass; "content" | ¶14, ¶18, ¶29 every new answer sends her out again; ¶31 no one asks |
 | ¶7 "a thousand times fairer than you" | ¶29 the same words about the young queen |
 | ¶8 no rest | ¶22, ¶29 |
 | ¶9 the huntsman takes pity | ¶26 the dwarfs take pity |

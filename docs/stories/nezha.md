@@ -140,6 +140,7 @@ No film, series or modern retelling was consulted for the text.
 | F111 | He is coming back to the army from his master's, healed of a wound | 你如今養的傷痕全愈，你可先下山 | 第七十六回 |
 | F112 | When 李靖 asks, 哪吒 tells him the story of the fire dates himself | 哪吒把火棗之事說了一遍 | 第七十六回 |
 | F113 | He tells his father that he went to heaven's gate to stop the complaint | 請回伯父敖光不必上本 | 第十三回 |
+| F114 | 李靖 goes in to report first, and 哪吒 is then called in after him | 李靖進殿回子牙，備言前事。子牙大喜，傳令：「令來。」哪吒進殿 | 第七十六回 |
 
 ## Characters
 
@@ -281,11 +282,13 @@ Also no Ming or Qing court hats, no anime or game armour.
 | 34 | 是我，哪吒！ | F81 |
 | 34 | 吃了师父三颗枣，就长成这样了！" | F79, F112; ours: that he says it unasked, in a child's words (in the book 李靖 asks first) |
 | 35 | 这一回，没有人逼他。 | F81, F71; ours: the storyteller points it out |
-| 36 | 李靖大吃一惊，慢慢放下了手里的金塔。 | F101, F100; ours: that he lowers the pagoda |
+| 36 | 李靖愣住了，慢慢放下了手里的金塔。 | F101, F100; ours: that he lowers the pagoda |
+| 37 | 那一年，一个在前面逃，一个在后面追。 | F67, F96; ours: the storyteller looks back at ¶26 |
+| 37 | 这一天，父子俩还是一前一后，走进了城门。 | F114; ours: that they walk in through the gate one behind the other (the book: 李靖 goes in first, and 哪吒 is called in after him) |
 
 ## Ours
 
-19 of the 83 sentences have something of ours; the other 64 rest wholly on the book. No event of the book is
+21 of the 85 sentences have something of ours; the other 64 rest wholly on the book. No event of the book is
 changed or moved. What we add is mostly at the death and in the last scene: a cry and a gesture. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the thought at the end, 不是妖，也不是怪，明明是个好孩子, went (nothing he has just seen leads to it), and 哪吒's reason for stopping the Dragon
 King, 怕连累父母, came back from the book (¶14, F35). For
@@ -295,6 +298,8 @@ the owner to approve or strike out, the largest first:
    astonished (F81, F101). That he carries it out to the gate, and that his hand sinks when he hears 父亲, is ours. It makes him
    gentler than the book does: there he only asks 你如何得此大術, how did you come by this great magic, and goes in to report. It is the
    answer to ¶31, where he is given the pagoda to punish his son with.
+   **The two walk in through the gate, one behind the other** (¶37, added 2026-12-30: the pagoda alone felt like stopping a second
+   too soon). In the book 李靖 goes in to report and 哪吒 is then called in after him (F114). Told against the chase of ¶26.
 2. **娘不要你还！ 可是来不及了** (¶17). The book has her weep on the first evening (F34) and after his death (F102), and is
    silent about her at the moment itself. The cry is ours, so that somebody who loves him refuses what he gives.
 3. **这一回，没有人逼他** (¶35). In the book 李靖 asks only who is there, and 哪吒 says "father" at once (F81). That it matters is
@@ -404,8 +409,8 @@ Where a cut makes a person better or worse than the book does, it is said in bol
 
 1. **The last picture, and it is ours**: 李靖 lowers the pagoda (¶36). The scene is the novel's
    (第七十六回); there 哪吒 says "father" at once, and 李靖 is only astonished at the magic. The lowered hand answers ¶31 without a word, and it makes him
-   gentler than the book does. To strike the gesture: "李靖走出去，仰起脸问" in ¶33 and "李靖大吃一惊。"
-   in ¶36. The film could also stop earlier: at the lotus (¶24), bright, but it hides that he then hunts his father; or at the
+   gentler than the book does. To strike the gesture: "李靖走出去，仰起脸问" in ¶33 and "李靖愣住了。"
+   in ¶36. ¶37, the two walking in one behind the other, is ours too, from the order in which the book has them go in. The film could also stop earlier: at the lotus (¶24), bright, but it hides that he then hunts his father; or at the
    pagoda (¶31), honest and cold, a word he was made to say. I would keep the ending as it is.
 2. **娘不要你还！** (¶17), also ours. A child who hears "today I give it back to them" hears at once that his mother does not
    want it. To strike it: "龙王们放了李靖和夫人。哪吒闭上眼睛，死了。"
@@ -424,7 +429,7 @@ Where a cut makes a person better or worse than the book does, it is said in bol
    makes him the lotus body and gives the pagoda. Two books: I would give the two boys different designs and say so in
    the description. The Dragon King can share one design.
 6. **Sheets**: he needs four (newborn, seven, lotus youth, three heads), and 李靖 two (black beard, grey beard).
-7. **Length**: about 456 s read aloud, 6.6 minutes. See Working notes.
+7. **Length**: about 468 s read aloud, 6.8 minutes. See Working notes.
 
 ## Working notes
 
@@ -432,7 +437,8 @@ Where a cut makes a person better or worse than the book does, it is said in bol
 and long after, with nobody making him, he calls his father "father", and his father puts the pagoda down. The feeling to leave: an ache for a seven-year-old, then the quiet of being
 recognised.
 
-**Ending**: the novel's last scene between the two, and the pagoda lowered.
+**Ending**: the novel's last scene between the two, the pagoda lowered, and father and son going in through the gate, one behind the
+other: the shape of the chase, with everything in it changed. No embrace. A fresh reader chose it blind over stopping at the pagoda.
 
 **Register**: the storyteller of a 神魔小说, 话说: quick and funny at the river, plain and slow in the middle, short
 sentences where it hurts, no comment.
@@ -445,11 +451,12 @@ sentences where it hurts, no comment.
 | ¶10 父亲, freely | ¶25 no longer; ¶29 forced; ¶34 freely |
 | ¶12 还给您, the sinew | ¶16 还给他们; ¶17 娘不要你还; ¶22 骨肉我都还了 |
 | ¶26 今天休想我饶你 | ¶27 饶命 |
+| ¶26 he flees in front, his son chases behind | ¶37 一前一后，走进了城门 |
 | ¶28 你认不认父亲, ¶29 哪吒只好喊 | ¶35 没有人逼他 |
 | ¶31 the pagoda, to hold him down | ¶33 in his father's hand; ¶36 lowered |
 | ¶7, ¶8 再也没有起来, 再也不动了 | ¶17 死了 |
 
-**Length**: 1,410 characters, about 456 s by `storylen.py` (57 beats), over the 430 s allowed. If it must be shorter, take
+**Length**: 1,447 characters, about 468 s by `storylen.py` (58 beats), over the 430 s allowed. If it must be shorter, take
 ¶20's second sentence, ¶30's first, or ¶35 whole (the second reader's suggestion).
 
 **For the storyboard**: the river turns red because of the sash, and must look like silk and light, not blood. The

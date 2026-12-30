@@ -211,7 +211,7 @@ the "never" at the end of each look says how.
 | 30 | He saw Rapunzel, and he saw his little boy and his little girl. | F44, F47; ours: that he sees the children, and "his" (the book: the twins she had borne; he can see as before) |
 | 31 | She laid her hand in his, and he led them home to his kingdom, and the people met them with joy. | F48; ours: her hand in his, as in the tower, and "met them" (the book: he is received with joy) |
 | 32 | They lived happily for a long, long time. | F48 |
-| 32 | And in the evenings Rapunzel sang at the open door. | ours: the last picture, after the book's own ending; her singing is the book's (F23), and the tower had no door (F18) |
+| 32 | And in the evenings Rapunzel sang, and the door was never shut. | ours: the last picture, after the book's own ending; her singing is the book's (F23), and the door answers the tower with no door where she was shut away (F18) |
 
 ## Ours
 
@@ -221,9 +221,9 @@ On 2026-12-30 a fresh reader held every addition to the owner's test (a natural 
 went from the last sentence (her voice had always gone out over the trees, ¶10), and the thorns stand beside the tower, no longer
 at its foot, where the callers stand (¶9). For the owner to approve or strike out, the largest first.
 
-1. **The last sentence of the film** (¶32): "And in the evenings Rapunzel sang at the open door." It comes after the book's own
+1. **The last sentence of the film** (¶32): "And in the evenings Rapunzel sang, and the door was never shut." It comes after the book's own
    ending, "glücklich und vergnügt" (F48), so the film's last picture and last words are ours, not the Grimms'. The song rests
-   on her voice (F23), and the open door answers the tower without one (F18). It contradicts nothing.
+   on her voice (F23), and the door answers the tower without one, where she was shut away (F18). It contradicts nothing.
 2. **She sings to the twins, and is singing when he finds her** (¶27, ¶28). The book says only that he heard "eine
    Stimme" that seemed familiar (F45). He had it from her singing (F22, F25) and their evenings together (F33). That
    she sings in the wild land makes her braver there than the book does, which has her live "in großem Jammer und
@@ -312,8 +312,8 @@ makes a person better or worse than the book does, it says so.
 ## For the owner
 
 1. **The film's last words are ours** (Ours, 1). The book ends on "They lived happily for a long, long time." To end where
-   the Grimms do, turn the two sentences of ¶32 round: "In the evenings Rapunzel sang at the open door. And they lived happily for a long, long time." /
-   每到傍晚，莴苣姑娘就在敞开的门前唱歌。他们幸福地生活了很久很久。
+   the Grimms do, turn the two sentences of ¶32 round: "In the evenings Rapunzel sang, and the door was never shut. And they lived happily for a long, long time." /
+   每到傍晚，莴苣姑娘就唱起歌来，家里的门，从来不关。他们幸福地生活了很久很久。
 2. **She sings to the twins, and is singing when he finds her** (Ours, 2). The book says only that he heard a voice, and
    that she lived in grief and want.
 3. **女巫 in the captions.** The book's *Zauberin* is an enchantress, and the English says so; 女巫 is a witch, a shade
@@ -337,8 +337,10 @@ voice: Rapunzel's song brings love to her window, and when everything else has b
 that he finds his way back by. The feeling at the end is relief after long sorrow: everything that was shut stands
 open.*
 
-**The ending.** Its last picture is an open door at evening, Rapunzel singing in it. Its last line is ours; the book's own ending is the sentence before it. It turns: the tower
-with no door (an open door), and the evenings, when the thefts, the trap and the leap happened. The meaning is never stated.
+**The ending.** Its last picture is an open door at evening, Rapunzel singing in it. Its last line is ours; the book's own ending is the sentence before it. (Until 2026-12-30 it was "sang at the open door", where the
+door went by unheard. A reader's other idea, the twins calling "Mother, let down your hair!", was dropped: hair that comes
+down on call puts her back in the tower.) It turns: the tower
+with no door, where she was "shut away" (¶9, ¶21: the door is never shut), and the evenings, when the thefts, the trap and the leap happened. The meaning is never stated.
 
 **The register.** Grimm: a storyteller at the hearth, plain household words, short main clauses, threes, a rhyme that
 comes back. No psychology: they love, fear, long and weep, and the text says so once. No irony about the enchantress.
@@ -349,7 +351,7 @@ comes back. No psychology: they love, fear, long and weep, and the text says so 
 |---|---|
 | ¶3, ¶8 the little window of the house | ¶9 the little window of the tower |
 | ¶2 "all the world was afraid of her" | ¶9 "shut her away from all the world"; ¶21 "I thought I had shut you away from all the world" |
-| ¶9 a tower with no door | ¶32 she sings at the open door |
+| ¶9 "shut her away from all the world", a tower with no door | ¶32 the door was never shut |
 | ¶9 thorns thick beside it | ¶26 down into the thorns |
 | ¶7 "like a mother" | ¶18 "more than the old woman does"; ¶22 "without pity" |
 | ¶10 the song goes out over the trees; he stops and listens | ¶28 he hears singing, stands still and listens |

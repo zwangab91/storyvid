@@ -96,6 +96,9 @@ Missing numbers belonged to sentences since cut, or repeated another row.
 | F57 | Nobody can get near | 眾雷神莫能相近 | 西遊記 第七回 |
 | F86 | They press round him, can't get near, and go on shouting | 當時眾神把大聖攢在一處，卻不能近身，亂嚷亂鬥 | 西遊記 第七回 |
 | F58 | The Jade Emperor is alarmed and orders two envoys to the Buddha in the West | 早驚動玉帝，遂傳旨著遊奕靈官同翊聖真君上西方請佛老降伏 | 西遊記 第七回 |
+| F90 | One somersault carries him a hundred and eight thousand li | 會駕觔斗雲，一縱十萬八千里 | 西遊記 第七回 |
+| F91 | The Buddha opens his right hand, no bigger than a lotus leaf | 伸開右手，卻似個荷葉大小 | 西遊記 第七回 |
+| F92 | The novel closes its chapters with the storyteller's formula | 畢竟不知那猴王性命何如，且聽下回分解 | 西遊記 第六回 |
 
 ## Characters
 
@@ -204,13 +207,18 @@ the Great Sage; hooks through his shoulders.
 | 17 | 天黑了，金箍棒还在转。 | F56, F57; ours: that it goes on into the night |
 | 17 | 忽然，大圣的三张脸，一齐转了过去。 | ours: he sees the light first |
 | 18 | 西边的天，亮了。 | ours: the light that comes before the Buddha of the West (in ch. 8 he sends out a light that fills the sky, 放舍利之光) |
+| 19 | 大圣一个筋斗，十万八千里。 | F90 |
+| 19 | 来的这一位，只伸出一只手。 | F91; ours: told here, before he comes |
+| 19 | 且听下回分解。 | F92 |
 
 ## Ours
 
-Of the 63 sentences, 40 are wholly from the book and 23 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+Of the 66 sentences, 42 are wholly from the book and 24 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 ropes that stop his changes (¶9) went for the book's own hooks (F37, F81), named and never shown, and the dawn that rose in the west
 (¶18) is now only a light in the western sky at night. What stays, the largest first, in the text:
 
+- **The storyteller's riddle** (¶19): one somersault, a hundred and eight thousand li (F90), and one open hand (F91), told before he
+  comes. It gives nothing of the outcome away. 且听下回分解 is the novel's own (F92).
 - **The night, the three faces turning, the light in the west** (¶17, ¶18). The book gives no hour and no sign: the
   Buddha simply arrives, from the west.
 - **"Old Sun will have the Jade Emperor's own chair!"** (¶13). At this point the book gives no aim: 「不分好歹，卻又大亂天宮」. What he
@@ -276,7 +284,7 @@ In the pictures only: **no crown after the furnace**; every look marked `silent:
   which is ours; the book is silent.
 - **The hooks** (¶9, ¶11) are the book's: they are what stops his changes. The book puts them through his collarbones; the film only says
   that they locked him, and the pictures show ropes and closed hooks round him, never through him, no wound.
-- **Length**: 1,396 characters, about 451 s by `storylen.py`; you allowed about 430.
+- **Length**: 1,429 characters, about 462 s by `storylen.py`; you allowed about 430.
 
 ## Working notes
 

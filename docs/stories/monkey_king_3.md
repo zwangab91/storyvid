@@ -105,6 +105,8 @@ In the story's order; the numbers from F64 on were added later.
 | F73 | The feast after the giant | 此時遂大開旗鼓，響振銅鑼，廣設珍饈百味，滿斟椰液萄漿，與眾飲宴多時 | 西遊記 第三回 |
 | F81 | What the Dragon King's complaint names: the weapon first, then the armour; the staff first of the things handed over | 強坐水宅，索兵器，施法施威；要披掛，騁兇騁勢 … 獻神珍之鐵棒，鳳翅之金冠，與那鎖子甲、步雲履，以禮送出 | 西遊記 第三回 |
 | F83 | He plays with the staff, grows happy with it, and so walks out of the cave to grow | 他弄到歡喜處，跳上橋，走出洞外 | 西遊記 第三回 |
+| F84 | In Heaven the Jade Emperor asks which general will go down | 玉帝道：「那路神將下界收伏？」 | 西遊記 第三回 |
+| F85 | The novel closes its chapters with the storyteller's formula | 畢竟不知授個甚麼官爵，且聽下回分解 | 西遊記 第三回 |
 
 ## Characters
 
@@ -219,10 +221,12 @@ like a lamp once he owns it.
 | 21 | 猴子们敲锣打鼓，摆酒庆贺，一直闹到夜深。 | F73; ours: into the night (the book: 多時, for a long time) |
 | 22 | 可是海底下，还亮着灯。 | ours: the night's other light |
 | 22 | 四个龙王正商量着写告状信，要送上天去。 | F63 |
+| 23 | 天上接了信，会派谁来呢？ | F84; ours: the storyteller asks it |
+| 23 | 且听下回分解。 | F85 |
 
 ## Ours
 
-Of the 68 sentences, 51 are wholly from the book and 17 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+Of the 70 sentences, 52 are wholly from the book and 18 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the lonely figure looking at the moon and the needle "come home" (¶21) went, and the book's feast with drums and gongs stands there
 instead (F73); the demon's reason for putting down his sword (¶5, F66), the clothes to match the staff (¶15, F51) and the play that
 carries him out of the cave (¶19, F83) came back. Events and pictures, the largest
@@ -232,6 +236,8 @@ first:
   the giant (F61) with the staff in his hand (F72). It never joins them. The staff stays in his one hand; the moon is for the other.
 - **Evening and night** (¶19–¶22). The book gives no hour for the giant or the feast (多時, for a long time). Its one hour in these
   scenes is 早間: he called on the Dragon King in the morning.
+- **The storyteller's question** (¶23): whom will Heaven send? In the book the Jade Emperor asks it (F84). 且听下回分解 is the novel's
+  own (F85). Part 4 answers it with a surprise, a smiling old man with an invitation, after the two messengers from below.
 - **The lamp under the sea** (¶22). The book has the four kings talking over their complaint as he leaves; the lamp and the hour
   are ours.
 - **The bowls and basins fly home** with the little ones (¶6).
@@ -301,7 +307,7 @@ Nothing that remains changes its cause or its order, except where a line says so
    height. We draw it a little taller than he is, in every part. Is that all right?
 4. **The feasts.** The book has one after the demon's defeat (left out) and one, with drums and gongs, after the giant (¶21).
 5. **The moon.** That he really reaches it is ours.
-6. **Length**: 1,306 characters, about 422 s by `storylen.py`.
+6. **Length**: 1,325 characters, about 429 s by `storylen.py`.
 
 ## Working notes
 

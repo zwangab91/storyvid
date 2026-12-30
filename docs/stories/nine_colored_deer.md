@@ -202,7 +202,8 @@ background, no worn-mural texture, no small forest animals around the deer.
 | 27 | 乌鸦站在它的角上。 | F4; ours: where it sits |
 | 28 | 佛陀讲完了，对弟子阿难说："那只乌鸦，是从前的你。 | F37; ours: said to Ananda (the sutra: to all the disciples) |
 | 28 | 那头九色鹿，是从前的我。 | F37 |
-| 28 | 那时候，我虽然只是一头鹿，可不管是人是兽，我都要把他们驮上岸去。" | F36; ours: "would carry", for "carried"; 驮, the word of the rescue, for 度, carry across |
+| 28 | 那时候，我只是一头鹿。 | F36 |
+| 28 | 可是，谁在水里喊救命，我都驮他上岸。" | F36; ours: the cry from the water; 驮, the word of the rescue, for 度, carry across, and 谁 for 人兽, people and animals alike |
 
 ## Ours
 
@@ -263,7 +264,8 @@ its enemy in life after life). The deer is as in the book.
 - **The tale's own last words**, 其時太平，畢命化去: there was peace, and at the end of their lives they passed on. The
   film puts the evening at the water in their place, and the deer's death is not told.
 - **"Even as an animal he did not give up loving-kindness"** (不捨於慈, F36) is not said in words. ¶27 shows it, and ¶28
-  keeps the second half of the sentence, man and beast carried across (人獸竝度).
+  keeps the second half of the sentence, everyone carried across (人獸竝度), as 谁在水里喊救命，我都驮他上岸. (Until 2026-12-30: 不管是人是兽,
+  in the heaviest sentence of the script.)
 - **Who the others were**: the drowned man as 调达 (Devadatta), who "has been my enemy life after life"; the queen as
   孙陀利; the king as the Buddha's father 悦头檀 (version two) or 鹙鹭子 (六度集经). A child knows none of them, and
   naming the man would turn the end from kindness to an enmity; unnamed, he is only a greedy man, not a lasting enemy. The film keeps the two that matter, the crow and the
@@ -321,7 +323,7 @@ deer's leap into the sky were added for the film.
 - **Spirit**: a deer tells a drowning stranger "don't be afraid" and is sold by him for gold; it answers with tears and the
   truth, not harm, and goes on listening for the next cry, until no creature by that river need be afraid. The feeling at
   the end: hurt that has turned into quiet trust.
-- **Ending**: last words, the Buddha's: man or beast, I would carry them all to the shore. The story turns out to be the
+- **Ending**: last words, the Buddha's: whoever cried for help in the water, I carried him to the shore. The story turns out to be the
   teller's own. Last picture (ours, for the storyboard): while he says it, the deer by the river in the evening.
 - **Register**: Chinese folk legend, plain and warm, short sentences as in the sutra. No "moral of the story": the
   Buddha's own sentence (F36, ¶28) says the meaning once.

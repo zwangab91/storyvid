@@ -112,6 +112,7 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 | F52 | The one it tells is a frog who lives in a well | 埳井之蛙 | 庄子·秋水 |
 | F53 | 禹 worked in the pouring rain, with the wind for his comb; he opened the rivers and led them out | 禹沐浴霪雨，櫛扶風，決江疏河 | 淮南子·脩务训 |
 | F54 | 麻姑 has lived long: she says that she and 王方平 have not met for more than five hundred years | 忽已五百餘年 | 神仙传 卷3, 王远 |
+| F55 | Her work is so small that nobody can see it; people laugh, the poet admires her: she does not ask when it will end, and gives her whole life to it | 渺渺功難見，區區命已輕。人皆譏造次，我獨賞專精。豈計休無日，惟應盡此生 | 韩愈《学诸进士作精卫衔石填海》, 全唐诗 卷343 |
 
 ## Characters
 
@@ -216,14 +217,22 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 | 20 | 难道，它要变成陆地了吗？" | F50 |
 | 21 | 扑通！ | ours: the sound, the third time |
 | 21 | 海面上，一个小小的圆圈，慢慢散开了。 | ours: the ring of ¶15 again |
-| 22 | 直到今天，每到傍晚，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house; 直到今天 is the old book's 今猶 |
-| 22 | 精卫叫着自己的名字，向西飞去。 | F7 F9 F16; ours: at dusk (F41) |
-| 23 | 山上的石头还没有衔完，东海还没有填平。 | F49 |
-| 23 | 明天，她还会来。 | F9 F16; ours: tomorrow |
+| 22 | 直到今天，海边的老人还给孩子们讲女娃的故事。 | ours: the telling; 直到今天 is the old book's 今猶 (F16), and 述异记 gives the tale as what the people of the shore say (海畔俗說) |
+| 22 | 孩子问："东海那么大，她填得平吗？" | F49; ours: a child asks it |
+| 22 | 老人望着海面说："填得平，填不平，她都会来。" | F9 F49 F55; ours: his words, 王建's and 韩愈's lines said for a child |
+| 23 | 太阳落山了，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house |
+| 23 | "来啦——"孩子们光着脚，跑过沙滩。 | ours: 女娃's own answer and bare feet (¶5, ¶6), in today's children |
+| 23 | 沙滩上的小脚印，有去的，也有回来的。 | ours: the answer to ¶8 (只有去的，没有回来的) |
+| 23 | 海面上，精卫叫着自己的名字，向西飞去。 | F7 F9 F16; ours: at dusk (F41) |
+| 24 | 潮水涨了，又落了。 | ours: a night goes by |
+| 24 | 太阳从海里升起来。 | ours: the sunrise of ¶1 again |
+| 24 | 扑通！ | ours: the sound, the last time |
+| 24 | 小小的一声。 | ours: how small it is |
+| 24 | 她又来了。 | F9 F16; ours: this morning too, as in ¶16 |
 
 ## Ours
 
-Of the 71 sentences, 23 are wholly ours, 27 are partly ours and 21 rest wholly on a book. Her own story is about eighty characters.
+Of the 79 sentences, 30 are wholly ours, 29 are partly ours and 20 rest wholly on a book. Her own story is about eighty characters.
 
 **The owner's test (2026-12-29):** an addition must be a natural extension of the old text, and must not feel artificial,
 rigid or invented for its own sake. Every sentence of ours was held to it, by us and by a fresh reader who was not told
@@ -244,14 +253,20 @@ our verdicts. What failed is gone (see "Gone since version 4"). What stays, the 
    always does (常銜西山之木石).
 6. **麻姑 flies over the sea** (¶20). Her words are 神仙传's (F40, F50); in the book she says them at a feast, and not about 精卫.
    The stone and the ring after her question (¶21) let the child wonder. Nothing says that 精卫 made the sea shallower.
-7. **Her day** (¶16, ¶22): out with a stone in the morning, home at dusk, calling. The call and the stones are the book's;
+7. **Her day** (¶16, ¶23, ¶24): out with a stone in the morning, home at dusk, calling. The call and the stones are the book's;
    the hours are ours. She falls into the water in 王建's poem; that she climbs out, dripping, onto the rock is ours.
-8. **家家都在喊孩子回家** (¶22): the father's call, in every house, to this day. 直到今天 is the old book's 今猶 (F16), which
-   it says of 精卫 and her stones, not of the families.
+8. **The ending** (¶22 to ¶24, rewritten 2026-12-30: the owner found the old one 有点平淡, almost not complete). To this day the
+   old people by the sea tell children her story; a child asks whether she can ever fill the sea; 填得平，填不平，她都会来. Then the
+   father's call in every house, today's children answering 来啦 with her bare feet, their footprints 有去的，也有回来的, and at
+   sunrise one small 扑通: 她又来了. What it rests on: 述异记 gives her tale as what the people of the shore say (海畔俗說); 今猶, she
+   still carries stones today (F16); 王建's 高山未盡海未平 (F49); 韩愈's 豈計休無日，惟應盡此生 (F55), which is the old man's answer in
+   a child's words. The old man, the child, the footprints and the sunrise are ours.
 9. **The likeness.** Black hair, patterned band and cold-red feet become the bird's look (F6). The bird's black
    feathers are ours too (the book: shaped like a crow).
 10. **海边的石子，本来就是大海的** (¶12). The old text opens the question itself: why fly to the western mountains for a stone?
     王建's poem has blue-green stones heaped along that shore (海邊石子青磊磊).
+
+**Gone on 2026-12-30:** the old last lines, 山上的石头还没有衔完，东海还没有填平。明天，她还会来.
 
 **Gone since version 4, because they felt stitched on:** the mulberry fields as a scene, with her stones on the dry sea
 floor, children and the bird resting (in no book, and it made her work pointless); 麻姑's 东海三为桑田, for the same reason;
@@ -315,13 +330,13 @@ The first three make someone gentler, or a scene lighter, than the old text does
 1. **Her father's search** (Ours 1), with the torch that burns all night, is a new event for a person of the myth. It is
    what the drowning is told by. Without it, ¶8 and ¶9 would be two sentences.
 2. **The ring on the water after 麻姑's question** (¶21). If it says too much, strike it; the rest stands.
-3. **The poem's darker end** (Left out 2): 王建's bird wishes to die and leave the work to her children. We end on 明天，她还会来.
+3. **The poem's darker end** (Left out 2): 王建's bird wishes to die and leave the work to her children. We end on 她又来了.
 4. **西山.** 山海经 says only 西山 in her story. We take it as the mountains of its own 西山经, now only for the pine wood (¶14)
    and the pictures.
 5. **女娃 and 女娲.** The girl's name (nǚ wá) is one tone away from the goddess of our 女娲补天 (nǚ wā). The text says 小娃娃的娃,
    which tells the character, not the old meaning of the name (说文: 圜深目皃，或曰吳楚之閒謂好曰娃, deep round eyes, or a
    beautiful girl). The video description should say she is the Flame Emperor's daughter, not the goddess.
-6. **Length.** storylen gives about 368 s, a film of about 5.3 minutes, inside the usual 360–380 s of narration.
+6. **Length.** storylen gives about 401 s, a film of about 5.8 minutes; the ending of 2026-12-30 added about 33 s.
 7. **Her reason.** The book gives none: she carries wood and stones to fill the sea. The film says that she resents the sea, which
    did not let her go home (¶11, from 述异记 and 王建).
 
@@ -331,9 +346,11 @@ The first three make someone gentler, or a scene lighter, than the old text does
 time, and nothing anyone says about the size of the sea makes her stop; grief turns into a courage so quiet that we want
 to believe it can be done.
 
-**The ending.** Every family calls its children home; a small black bird flies west over an evening sea. Last line:
-山上的石头还没有衔完，东海还没有填平。明天，她还会来。 It looks forward to tomorrow, where Kuafu's looks back; no grove, no elders
-telling the tale.
+**The ending.** The story reaches today, as Kuafu's does, and is told inside itself: an old man, children, the shore. But Kuafu is
+gone and is remembered; 精卫 is still flying, so there is no 人们就会想起. The old man makes a promise for her (她都会来) and the last
+line keeps it (她又来了). What hurt most, the footprints that only went in (¶8), is answered by today's children, whose footprints
+come back too; nobody points it out. Last picture: sunrise on a huge sea, a very small bird, one ring opening. Chosen blind
+by a fresh reader over the old ending (which it called cut off) and over a first repair that explained too much.
 
 **The shape.** The middle changes: a twig that floats, a stone that sinks, her worn beak and falls, flood, drought,
 东海还是那片东海 (the lowest point), and she comes again; 麻姑's question; a stone again.
@@ -347,8 +364,11 @@ telling the tale.
 | ¶1 a thousand li cannot measure it | ¶19 东海还是那片东海; ¶20 half as deep |
 | ¶4 a small bird, something small in its beak, 一粒一粒, a field of gold, 一年，两年 | ¶14, ¶15 the twig, the stone; ¶19 一年又一年 |
 | ¶3 black hair, patterned band; ¶6 red feet | ¶10 the bird |
-| ¶5 every evening his call, and 来啦; bare feet | ¶9 no answer; ¶16 in the evening she calls her own name; ¶22 every house calls |
-| ¶6 扑通 | ¶15 扑通 and the ring; ¶21 扑通 and the ring |
+| ¶5 every evening his call, and 来啦; bare feet | ¶9 no answer; ¶16 in the evening she calls her own name; ¶23 every house calls, and children answer 来啦 |
+| ¶6 扑通 | ¶15 扑通 and the ring; ¶21 扑通 and the ring; ¶24 扑通 |
+| ¶8 只有去的，没有回来的 | ¶23 有去的，也有回来的 |
+| ¶1 the sun and the stars rise from the sea | ¶24 太阳从海里升起来 |
+| ¶16 第二天早上，她又来了 | ¶22 她都会来; ¶24 她又来了 |
 | ¶9 抹平 | ¶12, ¶23 填平 |
 | ¶11 the rock of her oath | ¶16 she climbs out onto it |
 | ¶13 trees and stones past counting | ¶23 not all carried yet |

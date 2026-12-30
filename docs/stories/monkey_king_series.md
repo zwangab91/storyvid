@@ -36,7 +36,13 @@ From the text (`paperwing/runs/monkey_king_long_zh.txt`) and the posted film (`d
 are in `paperwing/runs/pw_monkey_king_golden.json`). Later parts must not contradict these.
 
 - **The storyteller**: opens with 话说, short plain sentences, sound words (咔嚓, 嗖的一声, 哗啦), triples, monkeys who
-  say a thing twice (没水！没水！), jokes told with a straight face. No 且听下回分解.
+  say a thing twice (没水！没水！), jokes told with a straight face. Part 1 has no 且听下回分解.
+- **How the parts end** (the owner, 2026-12-30: a part with a sequel should make viewers want it). Parts 2 to 6 finish on their own
+  last picture, then add one sentence about what is coming and the novel's own 且听下回分解, with which it closes every one of
+  these chapters: the other half of 话说. The sentence has a new shape each time: 2 a contrast (three zhang and a great sword
+  against two fists), 3 a question (whom will Heaven send?), 4 a joke (a monkey next door to a peach garden), 5 a contest (who
+  can out-change the other?), 6 a riddle (a hundred and eight thousand li, and one open hand). Parts 1 and 7 go without: in
+  Part 1 the troop waits for him, in Part 7 he waits, and nobody knows for how long. Each needs a real pause before it.
 - **The stone** stands on the summit of 花果山 and is now split. In the film: two tall grey-ochre halves pierced with round
   holes, side by side. Refrain: 还是老样子.
 - **He is golden in the film, not grey.** The text of Part 1 says 灰灰的小猴子; the posted film changed the line to
