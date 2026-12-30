@@ -125,7 +125,7 @@ Words in 「」 are the book's.
 | 如来 (¶17, ¶19) | – | not seen in this part: a voice (¶17), and one open hand that is only spoken of (¶19) | – | the one the Jade Emperor sends for. His name is said once, before the voice is heard; in the book two disciples come with him |
 | The troop | all ages | browns, as in Part 1 | in ¶4 they have weapons and armour and throw them down (F64). silent: odd pieces of armour over bare fur, never uniforms | his family |
 
-**Never**: a third eye on 二郎神 (these chapters give him none); 哮天犬 as the hound's name; pale cloud shoes or a headband on
+**Never**: a third eye on 二郎神 (these chapters give him none); 哮天犬 as the hound's name; plumes, pale cloud shoes or a headband on
 the Great Sage; hooks through his shoulders.
 
 ## Places and things

@@ -4,10 +4,10 @@
 #   bash docs/stories/xiyou-battle/archive.sh <out dir> [<work dir>]
 #
 #   battle.png          the finished picture: the original with 悟空's six hands on three staffs (finish.py)
-#   battle-plumes-fangs.png   the owner's look (2026-12-30): yellow fur, fangs, black boots, plumes on the crowns (plumes.py):
-#                       the one to use
+#   battle-owners-look.png   the owner's look (2026-12-30): yellow fur, fangs, black boots, the crown as first drawn: the one to use
 #   mountain.png        悟空 under the mountain, pale ground, as drawn: the one to use
-#   battle-plumes.png, mountain-no-fangs.png   both without the fangs (mountain_mouth.py): tried, not chosen
+#   battle-plumes-fangs.png, battle-plumes.png, mountain-no-fangs.png   plumes on the crowns (plumes.py), no fangs
+#                       (mountain_mouth.py): tried, not chosen
 #   battle-by-the-book.png   by the book: yellow fur, fangs and cloud shoes (by_the_book.py); not the owner's choice
 #   original.png        the picture as first drawn, and as the owner saw and chose it
 #   sheet-wukong.png, sheet-nezha.png   the two character sheets it was drawn from
@@ -35,8 +35,8 @@ cp "$WORK/first/media/sheet-wukong.png" "$WORK/first/media/sheet-nezha.png" "$OU
 "$WORK/venv/bin/python" "$HERE/by_the_book.py" "$OUT/battle.png" "$OUT/battle-by-the-book.png"
 "$WORK/venv/bin/python" "$HERE/by_the_book.py" "$OUT/battle.png" "$WORK/plain.png" --black-boots --no-fangs
 "$WORK/venv/bin/python" "$HERE/plumes.py" "$WORK/plain.png" "$OUT/battle-plumes.png"
-"$WORK/venv/bin/python" "$HERE/by_the_book.py" "$OUT/battle.png" "$WORK/fangs.png" --black-boots
-"$WORK/venv/bin/python" "$HERE/plumes.py" "$WORK/fangs.png" "$OUT/battle-plumes-fangs.png"
+"$WORK/venv/bin/python" "$HERE/by_the_book.py" "$OUT/battle.png" "$OUT/battle-owners-look.png" --black-boots
+"$WORK/venv/bin/python" "$HERE/plumes.py" "$OUT/battle-owners-look.png" "$OUT/battle-plumes-fangs.png"
 cp "$WORK/mountain/media/keyframe-style-mountain.png" "$OUT/mountain.png"
 "$WORK/venv/bin/python" "$HERE/mountain_mouth.py" "$WORK/mountain/media/keyframe-style-mountain.png" \
   "$OUT/mountain-no-fangs.png"
@@ -48,6 +48,7 @@ from PIL import Image
 WANT = {'battle.png': '93d07a5ee88abadb6d39bf6df8b14131b7a7382af2b7eb2031ef20a56f4d6c93',
         'battle-by-the-book.png': '404c28e814518ce18aa000067bb73e6c457ed9472e0f2ba8c485d1f464bed0fe',
         'battle-plumes.png': '3e9db1592ab75c6cdd9fb7f05d0b96018edbeb86b9ae913f480b74db4bfac44d',
+        'battle-owners-look.png': 'ae7970d1f06c594626275f8f6722d952be2a2ed9af9499df4c761161dea9b111',
         'battle-plumes-fangs.png': 'da83da75d5a1020895cc0a42f2cf6bda8a85ab07001c9ddabb418e30b9cabedb',
         'mountain.png': 'aeb9b6b9583bfb033e4d223292dcc51f7bf5ab52b58c45321680704d0a36e16b',
         'mountain-no-fangs.png': '06d9d49f28ff9db2c7879b13c693512df6e13fe8e799f104487ee1f9ae71cb8a'}

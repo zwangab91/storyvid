@@ -124,7 +124,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | The troop | all ages | silent: browns, as in Part 1; the gibbon with the cream ruff among them | none; some with spears and swords (ch. 3) | his family |
 | The heavenly horses | – | a thousand (F23), swift and strong: 嘶風逐電精神壯 (ch. 4). silent: of every colour | none | they obey him (F25) |
 
-**Never**: a third eye for 哪吒 (these chapters give him none), pale cloud shoes for 悟空 (the owner's look:
+**Never**: a third eye for 哪吒 (these chapters give him none), plumes or pale cloud shoes for 悟空 (the owner's look:
 `monkey_king_series.md`, section 3), a golden headband, a groom's livery that hides his fur.
 
 ## Places and things

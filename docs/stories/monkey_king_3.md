@@ -145,7 +145,7 @@ In the story's order; the numbers are only names.
 | The tigers and leopards (¶20) | – | F101: the beasts of the mountain, small below the giant, their heads to the ground | none | wild beasts of the same mountain; they come to serve him in the book (參拜猴王為尊, ch. 3) |
 | The sea court | – | 蝦兵、蟹將 (ch. 3); turtles, fish and shrimps that hide (F49) | silent: shrimps and crabs upright, holding spears | servants |
 
-**Never**: pale cloud shoes (the owner's look for him: `monkey_king_series.md`, section 3), a tiger-skin skirt, a golden headband, a mermaid daughter, the staff glowing
+**Never**: plumes on the crown, pale cloud shoes (the owner's look for him: `monkey_king_series.md`, section 3), a tiger-skin skirt, a golden headband, a mermaid daughter, the staff glowing
 like a lamp once he owns it.
 
 ## Places and things
@@ -316,8 +316,7 @@ Nothing that remains changes its cause or its order, except where a line says so
 - **He robs a whole town first.** Before he asks the Dragon King for anything he has emptied the armoury of 傲来国 without paying: 盡數搬個罄淨 (F27).
 - **He begins politely in the palace**: 特來告求一件 (F35). The threat comes only over the clothes (F70).
 - **The demon is often skipped**; his clumsy sword is why the hero goes for a better weapon (F29).
-- **The crown has phoenix wings**: 鳳翅紫金冠 (F53). The book gives it no plumes; the pictures do
-  (the owner's choice, `monkey_king_series.md`, section 3).
+- **The crown has phoenix wings**: 鳳翅紫金冠 (F53). The book gives it no plumes.
 - **Four old monkeys**, two macaques and two gibbons, send him to the Dragon King (F30, F31).
 
 ## For the owner

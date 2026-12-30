@@ -1,4 +1,5 @@
-"""Two long pheasant plumes with yellow tufts on each of 悟空's crowns (the owner's wish, 2026-12-30: as the television series has him).
+"""Two long pheasant plumes with yellow tufts on each of 悟空's crowns (tried on 2026-12-30, as the
+television series has him; the owner took them off again).
 
     python plumes.py <picture from by_the_book.py --black-boots> <out.png>
 
