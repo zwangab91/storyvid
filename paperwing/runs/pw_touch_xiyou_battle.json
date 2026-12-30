@@ -1,0 +1,16 @@
+{
+  "kind": "paperwing",
+  "film": true,
+  "image_model": "fal:gpt-image-2.6",
+  "budget_usd": 1.35,
+  "minutes": 20,
+  "export": false,
+  "touch_up": {
+    "4": {
+      "change": "The monkey fighter on the left has three heads but only four arms, and his staffs are tangled. Repaint his arms and his staffs: he has exactly six arms with six furry hands, and exactly three black staffs with gold ends, each one straight and whole and held by two of his hands. The first staff is the one raised above his heads, held by the raised arm he has and by a new arm that rises behind his right-hand head. The second staff is level with his chest and points toward the other fighter, held by the arm he stretches out and by a new arm beside it. The third staff runs low across his waist, held by the two lower hands he has. The three staffs do not cross or touch one another, and they stop before they reach the other fighter. The new arms match the old ones: brown fur, red sleeve with gold pattern. Where a staff is taken away there is plain golden silk, cloud, robe or the other fighter's white sleeve and looped rope, whole again.",
+      "area": [[105, 215], [120, 168], [470, 150], [545, 175], [640, 200], [700, 238], [742, 275], [745, 345], [900, 375], [905, 418], [800, 455], [700, 500], [600, 540], [480, 560], [330, 560], [190, 450], [150, 330]],
+      "keep": [[[222, 228], [250, 212], [340, 203], [420, 205], [500, 235], [506, 325], [440, 338], [380, 348], [245, 335]]],
+      "takes": 3
+    }
+  }
+}

@@ -49,6 +49,9 @@ Cloud Run uses (paperwing/job.py).
                                                       # that fits put in (only that line is recorded again)
       "use_voice_take": {"32": 3},                    # optional: put take 3 of beat 32 into the film, inside its
                                                       # One-Take chapter (voicetakes.py; free)
+      "touch_up": {"4": {"change": "…", "area": […]}}, # optional, a "film" run: change one part of beat 4's picture and
+                                                      # keep every other pixel of it (touchup.py; needs a picture model
+                                                      # that takes a mask)
       "edit_clips": {"16": "Remove the white blob."}, # optional, a "film" run: have Omni edit beat 16's clip as it is
                                                       # instead of making it again (clipedits.py; billed like a clip)
       "dub": ["en"],                                  # optional: after the main stages, record each listed audio
@@ -298,6 +301,7 @@ from .choices import CLIP_WORDS, MAX_TAKES, Choices, ManifestError, clip_model_f
 from . import review as R
 from .cinema import CAPTION_MODES, SEAM_PAUSE_RANGE, resolve_seam_pause
 from . import clipedits as E
+from . import touchup as T
 from . import voicetakes as V
 
 
@@ -590,6 +594,30 @@ def retake_from_env(env=None) -> tuple[int, ...] | None:
 # what a retake drops from a beat, so Auto Produce's clip step (studio.wants_clip) animates it again
 RETAKE_DROPS = {"videoClipUrl": None, "videoDurationSec": None, "videoRenderedNarrationText": None,
                 "videoInteractionId": None, "videoError": None, "videoStatus": "idle"}
+
+
+def check_touch_up(project: dict, m: dict, touch: dict, model: str | None, mode: str, stages, remake, edits) -> float:
+    """A run's "touch_up", checked against the film in its folder -> what it will cost. In `project` (in memory) the
+    clips that opened on the old pictures are dropped, as the run drops them, for the estimate."""
+    if mode == "fresh-rebuild" or "keyframes" in (remake or []) or "sheets" in (remake or []):
+        raise ManifestError('"touch_up" changes the pictures the film has: this run draws them again')
+    both = sorted(set(touch) & (set(m.get("_visual") or {}) | set(edits or {})))
+    if both:
+        raise ManifestError(f'"touch_up": beat {", ".join(map(str, both))} also has a "visual" or an "edit_clips" in '
+                            "this run: do one at a time")
+    try:
+        T.check(project, touch, model)
+    except T.TouchUpError as e:
+        raise ManifestError(str(e)) from None
+    usd = T.usd(project, touch, model)
+    changed = [s for s in project["scenes"] if s.get("index") in touch and T.changes(s, touch[s["index"]])]
+    needs = {"keyframes"} | ({"videos"} if any(s.get("videoClipUrl") for s in changed) else set())
+    if stages and not needs <= set(stages):
+        raise ManifestError(f'"touch_up" needs the stage {" and ".join(sorted(needs))} (this run\'s stages: '
+                            f'{" ".join(stages)})')
+    for s in changed:
+        _patch(s, RETAKE_DROPS)
+    return usd
 
 
 def retake_scenes(project: dict, beats, mode: str, stages=None) -> list[dict]:
@@ -901,6 +929,12 @@ def load(path: str) -> dict:
         m["_edit_clips"] = E.parse(m)
     except E.ClipEditError as e:
         raise ManifestError(str(e)) from None
+    try:
+        m["_touch_up"] = T.parse(m)
+    except T.TouchUpError as e:
+        raise ManifestError(str(e)) from None
+    if m["_touch_up"] and not m.get("film"):
+        raise ManifestError('"touch_up" is for a "film" manifest: the film must have the pictures it changes')
     if m["_edit_clips"] and not m.get("film"):
         raise ManifestError('"edit_clips" is for a "film" manifest: the film must have the clips it edits')
     if (m["_voice_takes"] or m["_use_voice_take"]) and not m.get("film"):
@@ -1244,6 +1278,9 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
             E.check(project, edits)
         except E.ClipEditError as e:
             raise ManifestError(str(e)) from None
+    touch, touch_usd = m.get("_touch_up") or {}, 0.0
+    if touch:
+        touch_usd = check_touch_up(project, m, touch, choices.fal_picture, mode, stages, remake, edits)
     look = m.get("_house_look")  # None: the film keeps the house look it has (none: Paperwing's style block)
     had_look = H.described(project.get("styleProfile"))
     if look is not None:  # in memory here: the plan line says what the pictures are drawn with
@@ -1259,7 +1296,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     if vtakes:
         est["usd"] = round(est["usd"] + V.usd(vtakes, VOICE_TAKE_USD), 2)
     edits_usd = E.usd(project, edits) if edits else 0.0
-    est["usd"] = round(est["usd"] + edits_usd, 2)
+    est["usd"] = round(est["usd"] + edits_usd + touch_usd, 2)
     dub_takes = {d["locale"]: d["takes"] for d in m["_dub"] if d.get("takes")}
     for t in dub_takes.values():
         est["usd"] = round(est["usd"] + V.usd(t, VOICE_TAKE_USD), 2)
@@ -1286,6 +1323,7 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
         + (f"; retaking the clip of beat {', '.join(str(b) for b in retake)}" if retake else "")
         + (f"; making the film's {' and '.join(remake)} again" if remake else "")
         + (f"; editing the clip of beat {', '.join(map(str, sorted(edits)))} (~${edits_usd:.2f})" if edits else "")
+        + (f"; touching up the picture of beat {', '.join(map(str, sorted(touch)))} (~${touch_usd:.2f})" if touch else "")
         + (f"; {', '.join(f'{n} voice takes of beat {b}' for b, n in sorted(vtakes.items()))} "
            f"(~${V.usd(vtakes, VOICE_TAKE_USD):.2f})" if vtakes else "")
         + (f"; putting in {', '.join(f'take {k} of beat {b}' for b, k in sorted(vpicks.items()))}" if vpicks else "")
@@ -1402,6 +1440,8 @@ def run(manifest_path: str, out_dir: str, dry_run: bool = False, api_key: str | 
     stopped = None
     wide = {"parallel": width} if width > 1 else {}  # unset: studio.run exactly as it always ran
     try:
+        if touch:  # likewise
+            T.apply(studio, touch, choices.fal_picture, RETAKE_DROPS, log)
         if edits:  # before Auto Produce, which then makes only what the film still lacks
             E.apply(studio, edits, log)
         if stages:

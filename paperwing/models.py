@@ -24,7 +24,8 @@ NUMBER = (int, float)
 PICTURE_SETTINGS = {
     "gemini": {"provider": (str, True), "prices": (dict, True), "upcoming_usd": (NUMBER, True)},
     "fal": {"provider": (str, True), "edit": (str, True), "t2i": (str, True), "max_refs": (int, True),
-            "usd": (NUMBER, True), "usd_per_ref": (NUMBER, True), "estimate": (bool, False), "args": (dict, True)},
+            "usd": (NUMBER, True), "usd_per_ref": (NUMBER, True), "estimate": (bool, False), "mask": (str, False),
+            "args": (dict, True)},
 }
 CLIP_SETTINGS = {
     "fal": {"provider": (str, True), "endpoint": (str, True), "usd_per_sec": (NUMBER, True), "frame": (str, True),

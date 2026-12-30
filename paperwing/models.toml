@@ -42,6 +42,7 @@ upcoming_usd = 0.05
 [pictures."fal:gpt-image-2.6"]
 provider = "fal"
 edit = "openai/gpt-image-2.6/sunburst/edit"
+mask = "mask_url"
 t2i = "openai/gpt-image-2.6/sunburst/text-to-image"
 max_refs = 16
 usd = 0.06
@@ -52,6 +53,7 @@ args = { image_size = { width = 1344, height = 768 }, quality = "high", output_f
 [pictures."fal:gpt-image-2.6-2k"]   # the same model at 2048x1152 (fal's page, 2026-12-30: sides in multiples of 16, up to 3840)
 provider = "fal"
 edit = "openai/gpt-image-2.6/sunburst/edit"
+mask = "mask_url"
 t2i = "openai/gpt-image-2.6/sunburst/text-to-image"
 max_refs = 16
 usd = 0.06
