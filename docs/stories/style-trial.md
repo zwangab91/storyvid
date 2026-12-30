@@ -69,4 +69,51 @@ sheets) gives both a new description: a fawn coat with rows of small dapples in 
 head with two tied tufts, as in old Chinese pictures of children (`pw_style_redesign_mural.json`,
 `pw_style_gpt_redesign_*.json`).
 
-Manifests: `paperwing/runs/pw_style_*.json`, each with its own small budget ($26.40 in all, at most). Estimated: $9.90.
+Manifests: `paperwing/runs/pw_style_*.json`, each with its own small budget.
+
+## What came of it
+
+Every set was looked at picture by picture (Claude, 2026-12-30). Two rounds of three independent readers (Claude agents
+that saw only the pictures): the first scored Gemini's sixteen looks, the second compared the models with the letters
+shuffled. The report for the owner is a private page, "画风试验报告". **The owner has not chosen yet.**
+
+Second round, mean of three scores out of 10:
+
+| Look | GPT 2.6 Image | Gemini | Kling Image 4 |
+|---|---|---|---|
+| puppet | **8.8** | 6.8 | |
+| storybook (textured, by hand) | **8.7** | 6.7 | |
+| temple (New Year prints, temple walls) | **8.7** | 6.5 | |
+| paper-cut | **8.5** | 6.0 | 2.7 |
+| shadow-puppet | **8.5** | 7.0 | 2.3 |
+| mural (Dunhuang) | **8.0** | 6.8 | 2.7 |
+| epic-3d | **8.0** | 7.2 | 3.5 |
+| gongbi | 7.5 | 7.7 | 4.0 |
+| ink-light | 5.7 | **7.0** | |
+| woodcut | 5.5 | **7.3** | |
+| ink | 5.3 | 5.3 | drawn too late to score |
+
+First round, the looks only Gemini drew: feature-2d 9, 7, 7; paper (today's look) 6, 8, 8, from readers who may have
+known it is ours; suzhou-print 6, 6, 6; ink-comic 6, 5, 5; mist-3d 5, 4, 5.
+
+**Proposed to the owner** (all drawn by GPT 2.6 Image): temple for the six Journey to the West films and 哪吒闹海; storybook
+for the Grimm and Andersen films except two; gongbi for 精卫填海, 神农尝百草, 伏羲画卦 and 仓颉造字; paper-cut for 爆竹的来历 and
+五羊衔谷; puppet for 卖火柴的小女孩 and 坚定的锡兵; mural for 九色鹿; shadow-puppet for 燧人取火. Ink, ink-light and woodcut were
+dropped by all three readers of the second round (the owner had asked to keep ink-light: it is their call).
+
+**Faults to expect.** The Monkey King's six arms: of 28 battle pictures counted enlarged, most have four or five hands,
+some seven, and only Gemini's shadow puppets have six and nothing else wrong. Count the hands in every picture of 大闹天宫.
+GPT puts eyeliner and lipstick on children in the temple look, and its 3-D 女娃 looks like Disney's Moana. A drowning man
+with three hands (GPT woodcut and epic-3d). Kling draws the finest materials and light but breaks bodies: a centaur for the
+deer, human legs on 精卫, two joined bodies for 哪吒; its ink set is the exception, clean and the best of
+the three inks (Claude's view). In nearly every set 精卫 still holds the pebble while the ripples spread.
+
+**The redesign** (`paperwing/runs/styles/cn_redesign/`) worked in all four sets: a fawn deer with rows of coloured petal
+dapples instead of a rainbow, 哪吒 plainly a boy with a shaved head and two tufts, the man lying along the deer's back.
+
+**Cost.** $44.58 in all: Gemini $23.81 (467 pictures, by usage), GPT 2.6 Image $13.68 (189, estimated from fal's token
+prices, not a bill), Kling $7.09 (78 pictures, list price; $1.79 of it is two runs whose requests were refused, which fal's
+page says are not charged). A keyframe cost $0.052 with Gemini, $0.075 with GPT and $0.068 with Kling: GPT adds about $1.4 to
+a film.
+
+**Kling's limits for a reference picture:** at least 300 px a side, a width to height ratio of 0.4 to 2.5, 30 MB, ten of them.

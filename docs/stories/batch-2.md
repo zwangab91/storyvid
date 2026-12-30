@@ -58,9 +58,9 @@ than its line, $0.11 a beat for everything else with the pictures drawn again be
   inspection of every frame. If this batch needs only the last kind, at the same rate, it ends near $1,785. That is an assumption
   no film has tested yet. The caps hold it to $2,100 whatever happens. The longest, 冰雪女王 and 海的女儿, would end close to
   their $80.
-- The picture model is `gemini-nano-banana-3`, as in the last batch. The style of the pictures is not settled: the owner
-  asked for a small trial of other art styles, and it comes before the first film's pictures are drawn. Another style on the
-  same models costs the same.
+- The picture model is `gemini-nano-banana-3`, as in the last batch. The style of the pictures is not settled: the
+  trial the owner asked for is done ($44.58, `docs/stories/style-trial.md`), and the owner is choosing. Another style on the
+  same models costs the same; GPT 2.6 Image, which the trial proposes, adds about $1.4 to a film.
 - Each manifest's `budget_usd` is 6: enough for the pictures, not for the clips. The clips come from a film's fix
   manifest, whose budget is set when the owner has approved its pictures.
 
