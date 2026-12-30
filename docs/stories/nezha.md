@@ -310,8 +310,8 @@ the owner to approve or strike out, the largest first:
    ours; the book makes nothing of the word. It is fair because the film no longer hides what speaks against it: ¶31
    says what the pagoda is for, and in ¶33 it is in his father's hand.
 4. **李靖 never once turns the pagoda on him again** (¶32). The book gives it to him to burn 哪吒 with if he disobeys, and after
-   that shows it thrown only at enemies: 罗宣 (F116), 孔宣 and 高觉 (F117). Chapters 15 to 54 and 64 to 100 were searched;
-   55 to 63 could not be had, and 李靖 is not yet back in the story there. The book draws no conclusion; the sentence is ours.
+   that shows it thrown only at enemies: 罗宣 (F116), 孔宣 and 高觉 (F117). Chapters 15 to 100 were searched, all of
+   them (55 to 63 on 2026-12-30: neither 李靖 nor the pagoda is in them). The book draws no conclusion; the sentence is ours.
    And **却谁也不提从前** (¶32). The Taoist orders it: 再不必言其前事 (F75). That they keep to it, on both sides, is ours; the book
    never shows them speaking of it.
 5. **龙筋送回来了，三太子回不来了** (¶13): the storyteller's sum, the hinge of the film. The Dragon King's grief before it is the
