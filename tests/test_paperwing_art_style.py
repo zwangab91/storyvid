@@ -162,13 +162,14 @@ def test_another_clip_model_gets_the_styles_words_too(tmp_path, monkeypatch, gem
         assert S.STYLES["mural"]["film"] in args["prompt"] and not PAPER.search(args["prompt"])
 
 
-def test_every_old_original_is_large_enough_for_the_picture_models():
+def test_every_old_original_has_a_size_the_picture_models_take():
     from PIL import Image
     used = {f for s in S.STYLES.values() for f in s.get("refs", [])}
     assert used
     for name in used:
         with Image.open(os.path.join(os.path.dirname(S.__file__), "style_refs", name)) as im:
             assert min(im.size) >= 300, f"{name} is {im.size}: Kling refuses a side under 300 pixels"
+            assert 0.4 <= im.size[0] / im.size[1] <= 2.5, f"{name} is {im.size}: Kling refuses that shape"
 
 
 def test_without_a_style_the_requests_are_paperwings(tmp_path, monkeypatch, gem):
