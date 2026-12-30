@@ -118,7 +118,7 @@ of coloured petal dapples instead of a rainbow (nine colours and snow-white antl
 the sutra afterwards: the brown face and legs made a tenth colour, now the same fawn; and the man sits astride
 (「汝可騎我背上，捉我兩角」), where these pictures have him lying along its back. The shaved 哪吒 is dropped: he keeps his fringe, his two hair-knots and his hair cut above the shoulder.
 
-**Cost.** $45.50 in all, the two gongbi sets for 西游记 ($0.36 and $0.56) included: Gemini $24.17 (474 pictures, by usage), GPT 2.6 Image $14.24 (196, estimated from fal's token
+**Cost.** $48.07 in all, the four gongbi sets for 西游记 ($0.36, $0.56 and twice $1.28) included: Gemini $24.17 (474 pictures, by usage), GPT 2.6 Image $16.81 (224, estimated from fal's token
 prices, not a bill), Kling $7.09 (78 pictures, list price; $1.79 of it is two runs whose requests were refused, which fal's
 page says are not charged). A keyframe cost $0.052 with Gemini, $0.075 with GPT and $0.068 with Kling: GPT adds about $1.4 to
 a film.
@@ -140,3 +140,10 @@ owner likes the golden silk of the first battle and also the pale mountain pictu
 and more, scenes, side by side. Eight scenes, one of each kind the six films need: a tiny monkey on a raft in an empty sea,
 the iron pillar under the sea, the battle, the hall of Heaven, the peach garden, out of the furnace, the five pillars, under
 the mountain. Same words, same six characters, same model for both, at 2048x1152 (the owner found the 1344x768 picture blurred).
+Result (`style-gpt-xiyou-silk`, `style-gpt-xiyou-bright`; looked at by Claude only): both battles are right to the last hand and
+weapon. Gold is the stronger for Heaven, the treasury, the fight and the furnace, and looks most like an old painting; pale blue
+shows the figures best and suits the quiet scenes, but Heaven and the fire lose force. Proposed to the owner: gold for all six
+films, and pale blue only for the last part of 五行山, under the mountain. To correct in the real pictures: the pillars are too red
+(肉紅), the staffs in battle too short (about three of him), the boots left on in the peach garden, and the gold a little more
+orange than the first battle's (200, 146, 81 against about 207, 142, 62). The pale set's character sheets grew mountains and
+clouds of their own, which then came back in every scene: a pale film needs sheets on a bare ground first.
