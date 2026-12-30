@@ -1,10 +1,11 @@
 """悟空's fur, fangs and shoes put right by the book, in the finished battle picture (battle.png, from finish.py).
 
-    python by_the_book.py <battle.png> <out.png> [--black-boots]
+    python by_the_book.py <battle.png> <out.png> [--black-boots] [--no-fangs]
 
 The owner asked for the yellow fur and the fangs of the pale mountain picture they like (experiments/style-gpt-gongbi-xiyou):
 「一身黃毛」 (ch. 75), 「獠牙向外生」 (ch. 58). And in this fight he wears 「紫金冠 … 黃金甲 … 步雲鞋」 (ch. 4), the 「藕絲步雲履」 of ch. 3,
-where the picture model had drawn black boots, which are ch. 2's 「烏靴」: --black-boots leaves those as they were.
+where the picture model had drawn black boots, which are ch. 2's 「烏靴」: --black-boots leaves those as they were,
+--no-fangs his mouths.
 
 Nothing is drawn again. A strand of fur keeps its place and its rank from dark to light and takes the colour the same rank has
 in the mountain picture, deeper here because the ground is gold too. The boots' black becomes pale grey-blue silk below the
@@ -442,7 +443,8 @@ def fangs(out):
 
 
 if __name__ == "__main__":
-    out = fangs(out)
+    if "--no-fangs" not in sys.argv:
+        out = fangs(out)
     r = np.clip(np.rint(out), 0, 255).astype(np.uint8)
     Image.fromarray(r).save(OUT)
     ch = np.abs(r.astype(int) - a.astype(int)).max(-1) > 0

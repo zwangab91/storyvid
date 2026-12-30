@@ -94,9 +94,24 @@ face and a thunder-god's beak of a mouth: 「一個毛臉雷公」. He rocks whe
 | I. Under the mountain | Part 7 from the feast on; the child comes some 380 to 400 years in (he is 130 when Wukong is freed after 「五百餘年」, ch. 14) | to the storyteller 大圣 until he gives the child his name (¶16), then 孙悟空. In the book people say 「石匣中老猿」, 「神猴」, and he gives his name as 齐天大圣 first, then as 孙悟空 (ch. 14) | only his head and one hand are out of the stone (silent: the right). Bare head; nothing but fur (「赤條條」 when he is freed). Over the years moss, earth and creepers: 「頭上堆苔蘚，耳中生薜蘿。鬢邊少髮多青草，頷下無鬚有綠莎。眉間土，鼻凹泥」 | nothing; the needle is still in his ear, among the creepers (¶14) | move his eyes and his hand, and speak: 「口能言，身不能動」, 「手兒爬出，可以搖掙搖掙」. In the film he speaks only to the child (¶16, ¶17) |
 
 **Never, in any part**: the tight golden headband (it comes only with the pilgrimage), the tiger-skin skirt (the same),
-long pheasant plumes on the crown, a yellow jacket with a neck scarf, opera face paint (a heart-shaped red mask), a cape.
+a yellow jacket with a neck scarf, opera face paint (a heart-shaped red mask), a cape.
 From general knowledge those are the opera's, the 1960s animated film's, the 1986 series' and the games'; none was looked at. The
 crown is 「鳳翅紫金冠」; silent: small, a pair of phoenix wings at its sides.
+
+**The owner's choices for his look** (2026-12-30, 「美化處理」: viewers know him from the television series). They go before the
+table above, the book's words and every part's own notes:
+
+- **Boots: black, in every part.** From the Dragon Palace on, with gold cloud lines: these are the 步云鞋 of Part 3 ¶16 (the book
+  gives 「步雲履」 no colour), so picture and narration agree. Before it, plain black (「烏靴」, ch. 2). No pale cloud shoes.
+- **Teeth: small and even, no fangs.** (The book has 「獠牙向外生」, ch. 58.)
+- **The crown: purple gold with its phoenix wings, and two long pheasant plumes**, each rising from a fluffy yellow tuft and bending
+  back in an arc. The book gives it none; plumes were worn on the stage in Ming plays and are 悟空's in the 西游 plays
+  ([扬子晚报, 2026-03-15](https://www.yzwb.net/news/wy/202603/t20260315_331717.html)). It stays purple, not the series' red:
+  Part 3 says 「一顶紫金冠」. The rest of the series' costume is not copied. Off after the furnace, plumes and all.
+- **Fur: yellow**, as in the mountain picture (「一身黃毛」, ch. 75).
+
+The pictures to draw from: `archive/stories/xiyou-battle/battle-plumes.png` and `mountain-no-fangs.png` in the bucket
+(`style-trial.md`). `sheet-wukong.png` there is older: brown fur, no plumes; his sheet has to be drawn again first.
 
 **The staff** (Part 3 on): black iron with a gold band at each end: 「兩頭是兩個金箍，中間乃一段烏鐵」. In the sea it is a
 pillar as thick as a grain measure and over two 丈 long: 「約有斗來粗，二丈有餘長」. Outside the palace it is still 「二丈長短，碗口粗細」,
@@ -251,7 +266,7 @@ own list. The ones that matter across the series:
 - He is under four feet tall, about a seven-year-old's height, and never grows except by magic.
 - His robe is red and taken from a man on the shore; the ochre-yellow one comes in Part 4 from two one-horned demons.
 - No golden headband, no tiger skin: both belong to the pilgrimage.
-- The crown has phoenix wings, not pheasant plumes.
+- The crown has phoenix wings; its pheasant plumes and his black boots are the owner's choice, not the book's.
 - The staff was a gauge for the depth of the waters, and it was given to him. The crown, mail and shoes he got with a threat. In the
   book the staff is three to five times as long as he is.
 - 弼马温 was a job he liked, until he heard its rank.

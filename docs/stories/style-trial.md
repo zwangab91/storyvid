@@ -171,3 +171,11 @@ Fur, fangs and shoes are put right in place and free (`xiyou-battle/by_the_book.
 `archive/stories/xiyou-battle/battle-by-the-book.png`. Looked at by Claude only. The mountain picture's monkey still has a
 heavier brow and a broader face than this one: one sheet for all six films, from this picture, settles it, and that sheet needs
 the yellow fur, the fangs and the cloud shoes too (`sheet-wukong.png` has none of them).
+
+**The owner's look for 悟空** (2026-12-30, after seeing the version by the book, with a still from the television series): the black
+boots back, no fangs, and the crown as the series has it, with plumes. `battle-plumes.png` (`xiyou-battle/plumes.py`) has the
+yellow fur, the first picture's own boots and mouths, and two plumes with yellow tufts on each crown; the crown stays purple gold
+because Part 3's narration names it so. 3.5 % of the six-hands picture changed, all of it on or above 悟空. The mountain picture
+lost its two fangs to match (`mountain-no-fangs.png`, `mountain_mouth.py`, 0.07 %). Free; looked at by Claude only, and not yet
+tried in motion: six thin plumes are what a clip is most likely to bend or lose. The choices are in
+`monkey_king_series.md`, section 3, and go before the book's words there. **These two pictures are the standard now.**
