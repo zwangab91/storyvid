@@ -200,7 +200,7 @@ like a lamp once he owns it.
 | 14 | 悟空拿出来一看，两头是金箍，中间是黑铁，名叫如意金箍棒，重一万三千五百斤。 | F46, F47 |
 | 14 | "好宝贝，果然如意！" | F48; ours: said aloud, and sure of it (in the book he thinks "it must") |
 | 15 | 他耍起棒来，乌龟缩脖子，鱼虾藏脑袋。 | F49 |
-| 15 | 悟空坐下不走了："还少一身配得上它的衣裳。" | F50, F51 |
+| 15 | 悟空坐下不走了："还少一身衣裳，来配这宝贝。" | F50, F51 |
 | 15 | "没有。" | F74 |
 | 15 | "没有？ | F70 |
 | 15 | 那就拿你试试这根棒子！" | F70 |
@@ -301,7 +301,7 @@ Nothing that remains changes its cause or its order, except where a line says so
    height. We draw it a little taller than he is, in every part. Is that all right?
 4. **The feasts.** The book has one after the demon's defeat (left out) and one, with drums and gongs, after the giant (¶21).
 5. **The moon.** That he really reaches it is ours.
-6. **Length**: 1,305 characters, about 422 s by `storylen.py`.
+6. **Length**: 1,306 characters, about 422 s by `storylen.py`.
 
 ## Working notes
 

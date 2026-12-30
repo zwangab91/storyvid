@@ -218,7 +218,7 @@ Only a man's knee-length coat with breeches was confirmed, from 1666 and for Eng
 | 27 | But it was only the iron bands springing from Faithful Henry's heart, because his master was free and happy. | F70 |
 | 28 | The princess looked back. | ours: her look back, so that she is in the last scene and we see the bands |
 | 28 | Three broken bands lay behind them on the road. | F69, F70; ours: the bands left lying on the road |
-| 28 | They could hold in his sorrow, but not his joy. | F63, F65; ours: that his joy broke them (the book: they sprang off because his master was freed and happy, F70) |
+| 28 | They could hold in Henry's sorrow, but not his joy. | F63, F65; ours: that his joy broke them (the book: they sprang off because his master was freed and happy, F70) |
 
 ## Ours
 
@@ -238,7 +238,7 @@ back, so that the carriage of ¶23 is expected. The additions that stay, the lar
 2. **The last paragraph (¶28).** The book ends on the bands springing off "because his master was free and happy" (F70, our
    ¶27). After that, all is ours:
    - the princess looks back, and three broken bands lie along the road (the book says only that they sprang off);
-   - "They could hold in his sorrow, but not his joy": the sorrow is the book's cause for the bands (F63) and Henry's joy is
+   - "They could hold in Henry's sorrow, but not his joy": the sorrow is the book's cause for the bands (F63) and Henry's joy is
      the book's (F65), but that his joy broke them is ours.
 3. **"She gave him her hand" (¶22).** Ours. The 1857 text says only "by her father's will" (F57), and the film says that too; that she held him
    dear as she had promised is in the 1812 edition only (F57a). It makes her better than the 1857 text does.
@@ -314,7 +314,7 @@ most faithful heart breaks its iron for joy. At the end: laughter at her temper,
 lets go.
 
 **The ending.** Last picture: three broken bands on a morning road, the carriage rolling on, sun on Henry's face. Last
-line: "They could hold in his sorrow, but not his joy." What it turns: iron made to hold sorrow in can't hold joy. The meaning is said once (¶28); the king's two sayings are the book's own.
+line: "They could hold in Henry's sorrow, but not his joy." What it turns: iron made to hold sorrow in can't hold joy. The meaning is said once (¶28); the king's two sayings are the book's own.
 
 **Register.** Grimm: a storyteller's homely voice, short sentences, quick talk, sound words (splish splash, crack), dry
 humour, one comment, on the bands (¶28).
