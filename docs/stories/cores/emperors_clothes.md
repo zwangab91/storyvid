@@ -72,21 +72,19 @@
 | 面 | 稿子在哪里 | 强度 |
 |---|---|---|
 | 一、怕（宫里的人） | ¶6 "that gave him a funny feeling"；¶9 "Could I be stupid? … Nobody must know!"；¶11 "it must be my job I'm not fit for"；¶14 "Am I stupid? Am I not fit to be Emperor?" | **强**，一人一句，层层递上去 |
-| 一、怕（全城的人） | ¶20 "Nobody could see a thing. And nobody said so." | **有但弱**。安徒生在这里把理由又说了一遍，稿子没有说 |
+| 一、怕（全城的人） | ¶19 "They did not dare let on that they saw nothing."；¶20 "whoever saw nothing was not fit for his job, or very stupid" | **强**，两句都是安徒生自己的 |
 | 二、都以为只有自己看不见 | ¶13 "each was sure that everyone else could see it" | **强** |
 | 二、想照别人 | ¶4 "I could see who is not fit for his job, and tell the clever from the stupid!"；¶7 "everyone longed to see how stupid his neighbour was" | **强**。他想拿去查别人的话，到 ¶14 落回他自己头上 |
 | 三、孩子；悄悄话变成喊声 | ¶21–23 | **强** |
 | 四、知道了还走到底 | ¶24 "he thought they were right"；¶25 | **强**，停在"the train that was not there at all"，很好 |
 
-**一个什么都不知道的听众会带走什么**：皇帝爱漂亮，被骗子骗了，大臣们怕丢脸不敢说，一个孩子说了真话，皇帝还是硬着头皮走完。已经很接近内核。缺的一环是街上的人：听到 ¶20，孩子只知道大家没说，不知道大家**跟大臣一样怕**，容易听成中国课堂那种"皇帝和大臣笨，老百姓聪明"。
-
-街上的人为什么怕，要靠 ¶3 和 ¶7 去推：¶3 是骗子说的规矩，隔了十几段；¶7 说的是想看邻居出丑，不是怕自己出丑。
+**一个什么都不知道的听众会带走什么**：皇帝爱漂亮，被骗子骗了，大臣们怕丢脸不敢说，一个孩子说了真话，皇帝还是硬着头皮走完。这就是内核。街上的人也**跟大臣一样怕**（¶20），所以不会听成中国课堂那种"皇帝和大臣笨，老百姓聪明"。
 
 ## 建议修改
 
 **不改。** 结尾 ¶21–25 停在安徒生停的地方，一个字也不动。
 
-有两处的"怕"，书里说了，稿子没有说：¶19 的侍从官"不敢让人看出他们什么也没看见"（F45），¶20 的街上人一说出来就等于不称职、笨得很（F47）。这一层交给画面里的脸。
+¶19 和 ¶20 里"为什么不敢说"的两句是书里的（F45、F47），不要为了篇幅再删。
 
 ## 出处表
 

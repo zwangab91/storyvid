@@ -198,8 +198,9 @@ None of them may look like a figure from a studio film, television version or st
 | 18 | Off came all his fine clothes, and in front of the great mirror, piece by piece, the swindlers dressed him in nothing. | F40, F41 |
 | 18 | "What a perfect fit!" said all his courtiers, and he turned round and round, as if he saw it. | F41, F42, F44 |
 | 19 | Two chamberlains felt along the floor, as if they were picking up the long train of his coat, and walked after him, holding up the air. | F45, F46; ours: that they are two |
+| 19 | They did not dare let on that they saw nothing. | F45 |
 | 20 | Then the Emperor walked out in the great procession, under his splendid canopy. | F46 |
-| 20 | "How marvellous the Emperor's new clothes are!" said everyone in the street and at the windows. | F46 |
+| 20 | "How marvellous the Emperor's new clothes are!" said everyone in the street and at the windows, for whoever saw nothing was not fit for his job, or very stupid. | F46, F47 |
 | 20 | None of the Emperor's clothes had ever been such a success. | F47 |
 | 20 | Nobody could see a thing. | F47 |
 | 20 | And nobody said so. | F47 |
@@ -254,10 +255,6 @@ For length, unless another reason is given. No event, cause or order that remain
   tests in the swindlers' claim (¶3), in his plan (¶4) and in his own fright (¶14).
 - **The swindlers are a little less greedy**: they do not ask a second time for money, silk and gold, which goes into their
   pockets ("De stak Alt i deres egne Lommer").
-- **Why the chamberlains pretend.** The film says that they pretend ("as if they were picking up the long train"), not
-  that they do it because they dare not let on that they see nothing (F45). The picture should show it in their faces.
-- **Why nobody in the crowd says anything**: else he would have been unfit for his office, or very stupid (F47). ¶20 stops
-  at "And nobody said so"; the reason has been given in ¶3 and ¶7.
 - **The old minister** fears only that he is stupid, not also that he is unfit for his office; the second official and the
   Emperor have that fear. **The second official** lies to the Emperor only, not first to the swindlers' faces (F26).
 
