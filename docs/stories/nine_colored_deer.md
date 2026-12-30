@@ -114,6 +114,10 @@ worn surface of the Dunhuang murals. So in our pictures: no white deer, no cresc
 the deer's head, no arrow in the air, no curled clouds or pointed blue and green peaks, no white tree, no red-earth
 background, no worn-mural texture, no small forest animals around the deer.
 
+**Changed by the owner on 2026-12-30**: the manner of the Dunhuang murals may be tried for this film ("因为我们是重新画，其实不怕
+和原电影冲突的"; `style-trial.md`). The rest stands: our own deer with its nine colours, not the 1981 film's white one, and
+none of that film's own designs.
+
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
 | 九色鹿 (the deer of nine colors) | silent: a stag in his prime | F2: nine colours of hair, antlers white as snow. **The nine colours are ours, one fixed list, always in the same places, from front to back:** 1 dark brown: muzzle, face and all four legs; 2 indigo blue: ears, inside and out; 3 vermilion red: neck; 4 orange: chest and shoulders; 5 golden yellow: along the back; 6 leaf green: the sides; 7 turquoise: the belly; 8 violet: the haunches; 9 rose pink: rump and tail. Every hair has a colour: broad matt patches of hand-painted torn tissue paper with soft overlapping edges. Antlers, both sides, pure snow white, thick and large, with many points; dark brown hooves; round, dark, gentle eyes. Ours: the body of the barasingha, a deer of India, sturdy, big and strong enough to carry a man (his back at the height of a man's chest). **Not** the 1981 film's deer: no white or cream body, no small crescents or spots of colour, no pink ears, no thin antlers, no green or blue hooves, no thin stylised legs, no long painted eye, no flying, no ribbons. **Not** a unicorn or a toy rainbow: no even stripes, no smooth rainbow shading, no glow, no halo, no sparkles. The white is only on the antlers | none, never: no saddle, bells, garland or collar | friend of the crow (F4); saves the man (F8, F9); in the closing, the Buddha in an earlier life (F37) |

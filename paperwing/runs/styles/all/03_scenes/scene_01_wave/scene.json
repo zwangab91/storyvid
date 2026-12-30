@@ -1,0 +1,16 @@
+{
+  "id": "style-wave",
+  "index": 1,
+  "title": "The Girl and the Wave",
+  "narrationText": "女娃追着浪花跑，浪花追着女娃跑。身后，一个大浪高高地立了起来。",
+  "translationText": "The Girl and the Wave.",
+  "visualPrompt": "Wide view of a pale sandy beach by an endless sea. In the left foreground Nü Wa runs barefoot along the water's edge towards the viewer, laughing, arms spread, small splashes at her feet. Behind her on the right, filling half the picture, one huge blue-green wave stands up high and curls over; she has not seen it. A line of her small footprints runs along the wet sand. Bright open sky.",
+  "motionPrompt": "She runs laughing along the water's edge while the great wave rises behind her.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "nuwa"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

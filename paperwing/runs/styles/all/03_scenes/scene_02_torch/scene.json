@@ -1,0 +1,16 @@
+{
+  "id": "style-torch",
+  "index": 2,
+  "title": "The Torch on the Beach",
+  "narrationText": "\"女娃——\"炎帝对着大海喊。这一次，没有人答应。",
+  "translationText": "The Torch on the Beach.",
+  "visualPrompt": "Night on the same beach. Yandi stands alone at the edge of the black sea, seen from the side, a burning torch held high in one hand, his mouth open in a call, his face full of worry. The torch throws a pool of warm orange light on the wet sand, where a single line of small child's footprints leads into the water and does not come back. Around him everything is dark, wide and empty.",
+  "motionPrompt": "He calls out over the water; the torch flame bends in the wind.",
+  "backgroundTone": "moonlit-indigo",
+  "musicMood": "somber-tense",
+  "characterIds": [
+    "yandi"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

@@ -130,6 +130,7 @@ request sent by its real server functions). For AI Studio's Kuafu at `b6556b2` a
 | `manifest.py` | `"kind": "paperwing"` manifests (`paperwing/runs/`), made by `python -m paperwing make` on Cloud Run |
 | `models.toml`, `models.py`, `choices.py`, `fal.py` | not ported: the models and ways of asking a manifest may choose in place of Paperwing's (the deviations `image_model`, `clip_model`, `clips`, `takes`, below); the catalogue with settings and prices, its reader, a run's choices, the fal.ai client |
 | `house_look.toml`, `house_look.py` | not ported: the Paperwing house look for people (the deviation `house_look`, below); its texts, and their reader |
+| `art_style.toml`, `art_style.py` | not ported: other art styles than painted paper for a run's pictures and clips (the deviation `art_style`, below, for trials); the styles' words, and the client that puts them into Paperwing's requests |
 | `archive.py` | `src/utils/googleDriveArchive.ts` `loadProjectFromDrive` ("Load from Drive"): a Paperwing Studio archive folder (`project_manifest.json`, `01_story/` … `06_renders/`) as a project, for a manifest's `"archive"` |
 | `gcs.py`, `store.py` | not ported (Paperwing saves to Drive by hand): the bucket and its film versions, below |
 | `pilots.json`, `pilot_assets/` | `src/data/pilotStories.ts` and the pilot art Paperwing ships |
@@ -758,6 +759,19 @@ the requests and an upstream change ports line by line.
     `remake` `sheets keyframes` (or a beat's `"visual"`) to draw them again with it. The dry run's plan line says
     "people drawn in the house look (chinese)"; the estimate does not change.
   - A run with it unset, on a film that has none, is Paperwing's, and the parity check still compares those requests.
+- `"art_style"` (a manifest key, a name in `art_style.toml`; unset by default; for trials, `docs/stories/style-trial.md`):
+  ask for the pictures and clips in another art style than the painted-paper collage.
+  - How. `pipeline.py` builds Paperwing's requests as ever. `choices.py` hands them to `art_style.Styled`, a client that
+    changes their text on the way out: each phrase of Paperwing's that says painted paper becomes the style's own words,
+    and the ART STYLE block becomes the style's block (medium, line, strict constraints). The palette stays. The house
+    look stays too, unless the style's tradition has its own way with people (`people`, e.g. a shadow puppet's profile),
+    which then takes its line's place. Images, order, models and settings do not change.
+  - The guard. A request that still speaks of paper craft afterwards (a new phrase upstream, a character description or
+    a scene written for paper) raises `StyleError` before it is sent. So the text of a film in another style must be
+    free of paper words; the Director writes them today, so a film made this way needs its storyboard step taught first.
+  - Not kept with the film: a later run, or the site's Generate buttons, without the key draws painted paper. Before a
+    real film uses a style it must be saved with the film, as the house look is.
+  - It does not go with `clip_model`. Unset, no client stands between the requests and Gemini.
 - `"review"` (a manifest key; `PAPERWING_REVIEW`, the workflow's `review` input, overrides it; off by default): the
   automatic review above, after the run's last Paperwing step. It adds calls (`REVIEW_MODEL`) but changes none of
   Paperwing's requests or their order; `only` runs nothing of Paperwing's.
@@ -1323,6 +1337,7 @@ sheet), and 夸父 beat 4 is tagged scenery-only although the narration has Kuaf
 storyvid/
 ├── paperwing/          # the pipeline: Python port of Paperwing Studio (section 4)
 │   ├── runs/           # film manifests (pw_<film>_r3.json: three pilots' fresh rebuilds, one custom story)
+│   │   ├── styles/          # the style trial's scenes, one set for every art style (pw_style_*.json run them)
 │   │   └── aistudio/kuafu/  # AI Studio's 夸父 as a Paperwing Studio archive (a manifest's "archive")
 │   ├── review.py       # the automatic review: the owner's evaluation dimensions, scored (opt-in; section 4)
 │   ├── job.py          # one film run on Cloud Run; cloudrun.py starts, lists and follows runs
@@ -1330,6 +1345,7 @@ storyvid/
 │   ├── estimate.py     # what a run would pay for (the dry run, the site's Auto Produce dialog, the service)
 │   ├── models.toml     # models a manifest may choose instead of Paperwing's, their settings and prices (models.py)
 │   ├── choices.py      # a run's model and clip choices (image_model, clip_model, clips, takes); fal.py: fal.ai
+│   ├── art_style.toml  # other art styles to try ("art_style"; art_style.py puts their words into the requests)
 │   ├── house_look.toml # the house look for people a manifest names ("house_look"; house_look.py reads it)
 │   ├── gcs.py, store.py, previews.py   # the bucket, film versions, the Library's preview copies
 │   ├── parity/         # the parity check against Paperwing's TypeScript server

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "studio": "Paperwing Studio",
+  "archiveRef": {
+    "series": "styles",
+    "project": "style-trial-cn",
+    "autoSave": false,
+    "locked": false
+  },
+  "project": {
+    "id": "style-trial-cn",
+    "slug": "style-trial-cn",
+    "title": "Old Tales Retold",
+    "nativeTitle": "画风试验",
+    "subtitle": "One set of scenes in each art style",
+    "language": "zh",
+    "activeAudioLocale": "zh",
+    "isPilot": false,
+    "voiceName": "Kore",
+    "imageQuality": "high",
+    "videoClipDuration": "auto",
+    "musicPrompt": "",
+    "captionMode": "bilingual",
+    "useSearchGrounding": false,
+    "castLocked": false
+  },
+  "departments": {
+    "story": {
+      "manuscriptPath": "01_story/manuscript.txt"
+    },
+    "lookdev": {
+      "styleBiblePath": "02_lookdev/style_bible.json",
+      "characters": [
+        {
+          "id": "nuwa",
+          "name": "Nü Wa",
+          "role": "the Flame Emperor's youngest daughter, a girl of about six",
+          "folder": "02_lookdev/characters/nuwa"
+        },
+        {
+          "id": "yandi",
+          "name": "Yandi",
+          "role": "the Flame Emperor, her father, about forty-five, who teaches people to sow",
+          "folder": "02_lookdev/characters/yandi"
+        },
+        {
+          "id": "jingwei",
+          "name": "Jingwei",
+          "role": "a small bird, shaped like a crow",
+          "folder": "02_lookdev/characters/jingwei"
+        },
+        {
+          "id": "wukong",
+          "name": "Sun Wukong",
+          "role": "the Monkey King, small, quick and proud",
+          "folder": "02_lookdev/characters/wukong"
+        },
+        {
+          "id": "nezha",
+          "name": "Nezha",
+          "role": "the Heavenly King's third son, a boy of about eight",
+          "folder": "02_lookdev/characters/nezha"
+        },
+        {
+          "id": "deer",
+          "name": "the Deer of Nine Colors",
+          "role": "a great stag of the river Ganges, gentle and brave",
+          "folder": "02_lookdev/characters/deer"
+        },
+        {
+          "id": "man",
+          "name": "the drowning man",
+          "role": "a thin man of ancient India, about thirty",
+          "folder": "02_lookdev/characters/man"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "style-wave",
+        "index": 1,
+        "title": "The Girl and the Wave",
+        "folder": "03_scenes/scene_01_wave",
+        "durationSec": 8
+      },
+      {
+        "id": "style-torch",
+        "index": 2,
+        "title": "The Torch on the Beach",
+        "folder": "03_scenes/scene_02_torch",
+        "durationSec": 8
+      },
+      {
+        "id": "style-bird",
+        "index": 3,
+        "title": "One Small Bird, One Great Sea",
+        "folder": "03_scenes/scene_03_bird",
+        "durationSec": 8
+      },
+      {
+        "id": "style-battle",
+        "index": 4,
+        "title": "Three Heads, Six Arms",
+        "folder": "03_scenes/scene_04_battle",
+        "durationSec": 8
+      },
+      {
+        "id": "style-deer",
+        "index": 5,
+        "title": "The Deer in the River",
+        "folder": "03_scenes/scene_05_deer",
+        "durationSec": 8
+      },
+      {
+        "id": "style-eve",
+        "index": 6,
+        "title": "The Deer at Evening",
+        "folder": "03_scenes/scene_06_eve",
+        "durationSec": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+# Style trial, 2026-12-30
+
+The owner asked whether painted paper is the best look for batch 2, gave a list of looks to try, and a budget of **$50 for
+character sheets and key pictures only** (no clips). This is what was looked at, what is drawn, and what came of it.
+
+## The list, and what each look was read from
+
+"Looked at" means still frames: twelve spread over a whole film where an open copy could be read, else three stills per
+trailer or upload that YouTube shows. Nothing was kept, and no frame is ever sent to a picture model.
+
+| `art_style` | the owner's words | looked at | what was taken from it |
+|---|---|---|---|
+| (none) | 彩纸 | our own films | the control: Paperwing's look as it is |
+| `storybook` | 手绘绘本，带纹理 | the 26 video covers of the earlier look at what others post | gouache and crayon grain, shapes from paint, one colour mood |
+| `ink-light` | 水墨淡彩, Chinese stories only | general knowledge of the tradition | wash, bleeding edges, light colour |
+| `gongbi` | 工笔重彩, Chinese stories only | general knowledge of the tradition | even fine outline, mineral colour, silk |
+| `ink` | 水墨, 《小蝌蚪找妈妈》 | 12 frames of the film | no outline, solid soft ink shapes, two thirds empty, one small colour accent |
+| `puppet` | 木偶, 《神笔》 | 9 stills | carved painted heads, sewn clothes, a small real set, painted sky |
+| `paper-cut` | 剪纸, 《金色的海螺》 | 6 stills; 12 frames of 《猴子捞月》 | openwork patterns, flat ground, long-eyed oval faces, a few bold cut shapes |
+| `temple` | 年画、庙宇建筑、佛像雕塑, 《大闹天宫》 | 12 frames of the film | flat pure colour in thin outline, misty green and blue skies, scroll clouds, dance-like poses |
+| `shadow-puppet` | 皮影 | 9 stills; 12 frames of a modern shadow 《西游记》 | strict profile, stained translucent hide, backlit screen |
+| `woodcut` | 版画 | nothing found to look at: general knowledge | black key block, gouged white lines, two or three flat inks |
+| `mural` | 九色鹿: 敦煌壁画 | 12 frames of the 1981 film | flat mineral colour, red-earth or clay plaster, rows of small hills, thin outline |
+| `epic-3d` | 《哪吒之魔童降世》《大圣归来》 | 9 and 18 stills | exaggerated sculpted characters, saturated warm light on cool shadow |
+| `mist-3d` | 《白蛇：缘起》 | 9 stills | porcelain skin, jade and rose light, misty hills |
+| `feature-2d` | 《大鱼海棠》 | 18 stills | clean line and flat colour over deep painted skies, small figures, one red accent |
+| `ink-comic` | 《中国奇谭》 (its first film) | 9 stills | thick wobbly line, dusty flat colour, loose green ink landscape. The anthology has several looks; its paper-cut one is near `paper-cut` |
+
+The words are in `paperwing/art_style.toml`: tradition, material and manner of drawing, with no film title, studio or
+artist, and none of those films' own character designs. Our characters keep the looks in their `docs/stories/` files.
+
+## What is drawn
+
+One set of scenes, so that the pictures can be laid side by side (`paperwing/runs/styles/`): 女娃 and the wave; 炎帝's
+torch at night; 精卫 over the sea; 悟空 and 哪吒 with three heads and six arms; the deer of nine colours in the river, and
+at evening. Six of the looks also draw two scenes of The Little Match Girl; the Chinese traditions do not.
+`nine_colored_deer.md` forbade the Dunhuang look; the owner lifted that on 2026-12-30 ("因为我们是重新画"). The deer keeps
+our nine colours, not the 1981 film's white coat.
+
+Manifests: `paperwing/runs/pw_style_*.json`, each with its own small budget ($26.40 in all, at most). Estimated: $9.90.

@@ -1,0 +1,16 @@
+{
+  "id": "style-bird",
+  "index": 3,
+  "title": "One Small Bird, One Great Sea",
+  "narrationText": "精卫衔着一颗石子，飞过大海。扑通！",
+  "translationText": "One Small Bird, One Great Sea.",
+  "visualPrompt": "A vast evening sea seen from high above, long slow waves to a far horizon under a glowing sky. In the upper left, small against all that water, Jingwei flies with wings wide open and a little grey pebble in its white beak. Far below, one small ring of ripples is spreading on the water where the last pebble fell. A thin strip of distant forested mountains on the horizon.",
+  "motionPrompt": "The bird beats its wings steadily and lets the pebble fall.",
+  "backgroundTone": "warm-dusk",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "jingwei"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}
