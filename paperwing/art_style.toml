@@ -1,0 +1,118 @@
+# Art styles to try in place of Paperwing's painted-paper collage (a deviation, off by default; for trials:
+# docs/stories/style-trial.md). paperwing/art_style.py reads this file and checks it when it loads.
+#
+# A manifest names one, "art_style": "ink-wash". Paperwing's requests are built as ever (pipeline.py is not touched)
+# and, on their way out, every phrase that says painted paper is changed for this style's own words and the ART STYLE
+# block for this style's block. A phrase about paper that has no words here stops the request before it is paid for.
+#
+# Traditions and materials only: no living artist, no studio, no film (CLAUDE.md, "Stories must be free to use").
+#
+#   name       how the owner knows it (the review page)
+#   medium, line, never      the style block: what it is made of; how things are drawn; what it must not become
+#   daylight, dusk, night    the three backdrop tones a storyboard uses
+#   ground, made, swatch     the character sheet: its background, what the figure is made as, its swatches
+#   craft      what an earlier frame is matched for
+#   frame, film              the clip: what Image 1 is, what it is animated as
+#   limbs, layers            what moves in a clip: the figures' parts, the surroundings
+
+[ink-wash]
+name = "水墨淡彩"
+medium = "traditional Chinese ink-wash painting with light colour on absorbent xuan rice paper: wet ink gradations from pale grey to deep black, soft bleeding edges, dry-brush streaks, and a few transparent washes of mineral colour kept for what matters most in the scene"
+line = "confident calligraphic brush lines that swell and thin, figures drawn with few strokes and clear simple faces, generous misty empty space that reads as air, water or snow"
+never = "NO hard outlines of even width, NO opaque flat colour, NO calligraphy, NO red seal stamps, NO scroll mounting"
+daylight = "warm off-white xuan paper with pale washes of mist reaching all four edges"
+dusk = "wet washes of amber, rose and pale ink bleeding into each other across the whole canvas"
+night = "deep layered ink and indigo washes across the whole canvas, the lights left as bare glowing paper"
+ground = "warm off-white xuan paper"
+made = "painted in ink wash with light colour"
+swatch = "ink tones and transparent colour washes"
+craft = "ink tones, brushwork"
+frame = "Chinese ink-wash painting with light colour"
+film = "hand-painted 2D ink-wash animation, in which the brush-painted figures and mist move like living ink"
+limbs = "the brush-painted body, posture"
+layers = "washes of mist, water and cloud"
+
+[gongbi]
+name = "工笔重彩"
+medium = "traditional Chinese gongbi painting in heavy mineral colour on silk: azurite blue, malachite green, cinnabar, ochre and shell white in smooth opaque layers, with fine touches of gold"
+line = "fine, even, elegant ink outlines around every form, delicate patterns on cloth and armour, blue-green mountains in stacked decorative shapes, clouds and waves drawn as rhythmic curling lines"
+never = "NO loose splashes, NO blurry edges, NO harsh modern shading, NO calligraphy, NO red seal stamps, NO scroll mounting"
+daylight = "pale golden-tan silk with soft blue-green land and white clouds reaching all four edges"
+dusk = "aged gold silk warmed with bands of cinnabar and rose cloud across the whole canvas"
+night = "deep azurite and ink blue across the whole canvas, with fine gold and shell-white lights"
+ground = "plain pale golden-tan silk"
+made = "painted in fine outline and mineral colour"
+swatch = "mineral pigments and gold"
+craft = "mineral colour, fine outlines"
+frame = "Chinese gongbi painting in mineral colours"
+film = "2D animation of a gongbi painting come alive, every fine outline and mineral colour kept while it moves"
+limbs = "the finely outlined body, posture"
+layers = "curling clouds, waves and hills"
+
+[woodblock]
+name = "木版年画"
+medium = "traditional Chinese New Year woodblock print: a bold black key block and four or five flat bright inks (vermilion, peach pink, leaf green, golden yellow, violet) on handmade paper, with a slightly uneven impression and a little misregistration"
+line = "thick lively carved black outlines, simplified rounded festive shapes, large expressive eyes and brows, bold decorative patterns filling cloth, cloud and wave, strong silhouettes"
+never = "NO soft shading, NO gradients, NO brush washes, NO lettering, NO couplets, NO decorative print border"
+daylight = "warm cream handmade paper with flat bright printed shapes reaching all four edges"
+dusk = "flat bands of golden yellow, peach pink and vermilion ink across the whole canvas"
+night = "flat deep violet-blue ink across the whole canvas, with printed yellow lights"
+ground = "plain warm cream handmade paper"
+made = "printed as a bold hand-coloured woodblock figure"
+swatch = "flat printing inks with visible wood grain"
+craft = "flat inks, carved black outlines"
+frame = "Chinese New Year woodblock print"
+film = "2D animation of a woodblock print come alive, with flat inks and carved black outlines that hold while the figures move"
+limbs = "the boldly outlined body, posture"
+layers = "printed clouds, waves and patterns"
+
+[watercolour]
+name = "水彩绘本"
+medium = "classic storybook watercolour and pen on cold-pressed paper: luminous transparent washes, soft granulation, gentle wet-in-wet skies and small glazes of deeper colour in the shadows"
+line = "fine, slightly wavering sepia pen lines, warm natural light, tender expressive faces, rich small details of place and clothing"
+never = "NO heavy black outlines, NO opaque flat colour, NO airbrush smoothness"
+daylight = "clear luminous watercolour light with soft washes reaching all four edges"
+dusk = "glowing wet-in-wet washes of amber, apricot and rose across the whole canvas"
+night = "deep transparent indigo and blue-violet washes across the whole canvas, the lights kept as warm glowing paper"
+ground = "plain white watercolour paper"
+made = "drawn in sepia pen and painted in transparent watercolour"
+swatch = "transparent watercolour washes"
+craft = "watercolour washes, pen line"
+frame = "storybook watercolour and pen illustration"
+film = "hand-drawn 2D watercolour animation, soft and full of light, like a storybook page that breathes"
+limbs = "the drawn body, posture"
+layers = "washes of sky, light and weather"
+
+[felt]
+name = "毛毡定格"
+medium = "handmade miniature stop-motion set: needle-felted wool figures with stitched cotton and linen clothes and small glass-bead eyes, in a tabletop landscape of felt, wool roving, twigs and cloth"
+line = "soft rounded felted shapes with visible wool fibres and stitches, simple warm faces, real miniature depth, soft practical stage lighting with gentle shadows"
+never = "NO plastic, NO glossy surfaces, NO flat drawing, NO visible wires, hands or studio equipment"
+daylight = "a soft daylight miniature set of felt and wool filling the whole frame"
+dusk = "a miniature set filling the whole frame, lit in amber and rose"
+night = "a deep-blue miniature night set filling the whole frame, with small warm practical lights"
+ground = "plain cream felt backdrop"
+made = "made as a needle-felted wool puppet in stitched cloth"
+swatch = "wool felt and woven cloth"
+craft = "felt and cloth texture, miniature lighting"
+frame = "photographed handmade felt miniature scene"
+film = "stop-motion puppet animation, filmed on a tabletop set frame by frame"
+limbs = "the jointed felt body, posture"
+layers = "wool clouds, cloth waves and felt scenery"
+
+[three-d]
+name = "三维动画"
+medium = "polished family animated feature film in 3D: appealing sculpted characters, softly detailed cloth, fur and hair, rich believable materials and cinematic volumetric light"
+line = "clear appealing silhouettes, large expressive eyes, gently stylised proportions, layered depth from foreground to far distance, warm film colour"
+never = "NO photographic realism, NO plastic toy look, NO uncanny skin, NO video-game interface"
+daylight = "a bright, airy, fully modelled world filling the whole frame"
+dusk = "a fully modelled world in glowing amber and rose evening light filling the whole frame"
+night = "a fully modelled deep-blue night filling the whole frame, with warm pools of light"
+ground = "plain light neutral studio backdrop"
+made = "modelled as a stylised 3D animated character"
+swatch = "cloth, fur and metal materials"
+craft = "materials, lighting"
+frame = "still from a 3D animated family film"
+film = "3D character animation of feature-film quality"
+limbs = "the body with weight and follow-through, posture"
+layers = "clouds, water, cloth and light"

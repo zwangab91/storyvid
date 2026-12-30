@@ -11,6 +11,7 @@ here (Studio.choices is None).
   Paperwing's Omni text.
 - "takes": make each clip 2 to 4 times, check each take as the automatic review checks a clip (review.py) and keep
   the best (TAKE_SEVERE first).
+- "art_style": ask for the pictures and clips in another art style (art_style.toml) than painted paper, for trials.
 
 Each is a deviation from Paperwing (docs/ARCHITECTURE.md, Deviations). manifest.py reads them (Choices.from_manifest,
 which PAPERWING_CLIPS and --clips override for "clips"), prices them into the run's estimate and gives them to the
@@ -22,6 +23,7 @@ import copy
 import os
 import re
 
+from . import art_style as A
 from . import fal as F
 from . import genai as G
 from . import models
@@ -112,8 +114,9 @@ class Choices:
     """What a run asks its pictures and clips of. Every setting unset (the default) is Paperwing's run."""
 
     def __init__(self, image_model: str | None = None, clip_model: str | None = None, clips: dict | None = None,
-                 takes: int = 1):
+                 takes: int = 1, art_style: str | None = None):
         self.image_model = image_model
+        self.art_style = art_style
         self.clip_model = clip_model
         self.clips = {**PAPERWING_CLIPS, **(clips or {})}
         self.takes = takes
@@ -121,17 +124,23 @@ class Choices:
         if self.clips["native"] and not clip_model:
             raise ManifestError('the clip option "native" asks for a clip_model\'s own kind of prompt: give '
                                 '"clip_model"')
+        if art_style and clip_model:
+            raise ManifestError('"art_style" changes Omni\'s clip request: it does not go with "clip_model"')
 
     @classmethod
     def from_manifest(cls, m: dict, env=None, given: str | None = None) -> "Choices":
         """The manifest's "image_model", "clip_model", "clips" (clips_from: PAPERWING_CLIPS and `given`, the command
-        line's --clips, override it) and "takes", checked; raises ManifestError."""
-        return cls(image_model_from(m), clip_model_from(m), clips_from(m, env, given), takes_from(m))
+        line's --clips, override it), "takes" and "art_style", checked; raises ManifestError."""
+        try:
+            style = A.style_from(m)
+        except A.StyleError as e:
+            raise ManifestError(str(e)) from None
+        return cls(image_model_from(m), clip_model_from(m), clips_from(m, env, given), takes_from(m), style)
 
     @property
     def paperwing_clips(self) -> bool:
         """The clips are Paperwing's: Omni, its request, one take."""
-        return not self.clip_model and self.clips == PAPERWING_CLIPS and self.takes == 1
+        return not self.clip_model and self.clips == PAPERWING_CLIPS and self.takes == 1 and not self.art_style
 
     @property
     def paperwing(self) -> bool:
@@ -166,7 +175,8 @@ class Choices:
     def describe(self, est: dict) -> str:
         """The run's choices as its log line says them ("" for Paperwing's)."""
         fal_picture = self.fal_picture
-        return ((f"; clips: {clips_text(self.clips)}" if clips_text(self.clips) else "")
+        return ((f"; art style: {self.art_style} ({A.STYLES[self.art_style]['name']})" if self.art_style else "")
+                + (f"; clips: {clips_text(self.clips)}" if clips_text(self.clips) else "")
                 + (f"; {self.takes} takes of each clip, the judge picks one (~${est.get('takes_usd', 0):.2f} of it)"
                    if self.takes > 1 else "")
                 + (f"; pictures drawn with {self.image_model}" if self.image_model and not fal_picture else "")
@@ -198,8 +208,12 @@ class Choices:
 
     def painter(self, ai):
         """The client Paperwing's picture requests go to: Gemini, or for a fal.ai picture model a router that sends
-        only those pictures to fal (fal.ImageRouter) and every other call to Gemini."""
-        return F.ImageRouter(ai, self.fal) if self.fal_picture else ai
+        only those pictures to fal (fal.ImageRouter) and every other call to Gemini; in the run's art style, if it
+        has one (art_style.Styled)."""
+        return self.styled(F.ImageRouter(ai, self.fal) if self.fal_picture else ai)
+
+    def styled(self, ai):
+        return A.Styled(ai, self.art_style) if self.art_style else ai
 
     def drawn_with(self) -> dict:
         """The picture model, as keyword arguments of pipeline's picture requests; unset: none, Paperwing's choice."""
@@ -253,7 +267,7 @@ class Choices:
                                           translation_text=scene.get("translationText"), language=p["language"],
                                           character_references=refs or None, **extra,
                                           **({"native": True} if c["native"] else {}))
-        return P.generate_scene_video(studio.ai, studio.path(keyframe), scene["motionPrompt"], target,
+        return P.generate_scene_video(self.styled(studio.ai), studio.path(keyframe), scene["motionPrompt"], target,
                                       p["styleProfile"], visual_prompt=scene["visualPrompt"],
                                       narration_text=scene["narrationText"],
                                       translation_text=scene.get("translationText"), language=p["language"],
