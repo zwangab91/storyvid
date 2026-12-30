@@ -56,5 +56,6 @@ our nine colours, not the 1981 film's white coat.
 
 Six of the looks are also drawn by OpenAI's GPT Image 2.6 (through fal.ai), the owner's idea of 2026-12-30: the same
 characters, scenes and words, so that only the picture model differs (`pw_style_gpt_*.json`, about $1 each, estimated).
+Then the same six by Kling Image 4, also the owner's idea (`pw_style_kling_*.json`, about $0.90 each).
 
 Manifests: `paperwing/runs/pw_style_*.json`, each with its own small budget ($26.40 in all, at most). Estimated: $9.90.

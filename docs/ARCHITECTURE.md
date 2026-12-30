@@ -632,7 +632,7 @@ the requests and an upstream change ports line by line.
   are priced by tokens, so theirs is an estimate), and kept if fal then reports a failure. It needs `FAL_KEY`, as
   `"clip_model"` does.
 - `"clip_model"` (a manifest key, a name under `[clips]` in `models.toml`: `seedance-2.5`, `seedance-2.5-flash`,
-  `kling-3.0`, `wan-3.0`, `minimax-h3`; unset by default): the run's clips are made by that video model through
+  `kling-3.0`, `kling-4.5-preview`, `kling-4.5-preview-draft`, `wan-3.0`, `minimax-h3`; unset by default): the run's clips are made by that video model through
   fal.ai (`paperwing/fal.py`, `choices.Choices.render_clip`) instead of Omni, from the same inputs where the model takes them: the keyframe as the first
   frame, Paperwing's clip text (`pipeline.clip_prompt`, the words the Omni request carries), the same length
   (Omni's, within the model's range), and, for Kling 3.0, whose `elements` take reference images beside the first
@@ -647,7 +647,7 @@ the requests and an upstream change ports line by line.
   the request goes to fal's queue (`queue.fal.run`), and the clip is downloaded at once. Spend: each clip is recorded
   as `fal:<model>` at the model's list price for the seconds asked (`models.toml`; fal's model pages, Dec 9 2026: Seedance 2.5
   $0.473/s at 720p, its Flash $0.3024/s, Kling 3.0 Pro $0.112/s without sound, Wan 3.0 $0.10/s at 720p, MiniMax H3
-  $0.06/s at 768p) when fal accepts the request, and kept if fal then reports a failure (fal does not say a failed
+  $0.06/s at 768p; Dec 30: Kling 4.5 Preview $0.246/s at 1080p, $0.066/s as a 480p draft) when fal accepts the request, and kept if fal then reports a failure (fal does not say a failed
   request is free). The key is `FAL_KEY`: the repository secret, which the deploy copies into the Secret Manager
   secret `fal-api-key` (made by `setup_cloud_run.sh`) and gives the job; a paid run with a `clip_model` and no key
   stops before any call. Only clips the run makes change: give `retake` for clips already made. A run with it unset
@@ -777,7 +777,8 @@ the requests and an upstream change ports line by line.
     free of paper words; the Director writes them today, so a film made this way needs its storyboard step taught first.
   - Not kept with the film: a later run, or the site's Generate buttons, without the key draws painted paper. Before a
     real film uses a style it must be saved with the film, as the house look is.
-  - It does not go with `clip_model`. Unset, no client stands between the requests and Gemini.
+  - With a `clip_model` the clip's text is put into the style as well; not with the clip option `native`, nor with a
+    model that takes only a short text (Kling 3.0). Unset, no client stands between the requests and Gemini.
 - `"review"` (a manifest key; `PAPERWING_REVIEW`, the workflow's `review` input, overrides it; off by default): the
   automatic review above, after the run's last Paperwing step. It adds calls (`REVIEW_MODEL`) but changes none of
   Paperwing's requests or their order; `only` runs nothing of Paperwing's.

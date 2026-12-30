@@ -148,10 +148,11 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
                          style_profile: dict, visual_prompt: str | None = None, narration_text: str | None = None,
                          translation_text: str | None = None, language: str = "en",
                          character_references: list[dict] | None = None, heroic: bool = False,
-                         native: bool = False) -> dict:
+                         native: bool = False, restyle=None) -> dict:
     """pipeline.generate_scene_video's clip, made by `name` (MODELS) through fal; the same answer. `heroic` adds
     pipeline.HEROIC_RULE (play the action big); `native` (a deviation, off by default) sends native_clip_prompt, the
-    same beat written the way video models like Seedance are prompted, instead of Paperwing's Omni text."""
+    same beat written the way video models like Seedance are prompted, instead of Paperwing's Omni text; `restyle`
+    puts the text into the run's art style (art_style.restyle), before anything is paid for."""
     if name not in MODELS:
         raise FalError(f"not a fal clip model: {name} (models: {', '.join(MODELS)})")
     m = MODELS[name]
@@ -181,6 +182,9 @@ def generate_scene_video(ledger: Ledger, fal: Fal, name: str, keyframe_image: st
             prompt = compact_clip_prompt(m["max_prompt"], motion_prompt, seconds, visual_prompt, narration_text,
                                          translation_text, language, active, sheets, label=label, rest=rest,
                                          heroic=heroic)
+    if restyle:
+        prompt = restyle(prompt)
+        full_chars = len(prompt)
     usd = usd_for(name, seconds)
     ledger.check(usd, f"a {seconds}s {name} clip")
     try:

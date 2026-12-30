@@ -14,8 +14,9 @@ from paperwing import art_style as S, cinema, manifest as M, pipeline as P  # no
 from paperwing.genai import Client  # noqa: E402
 
 RUNS = os.path.join(os.path.dirname(__file__), "..", "paperwing", "runs")
-TRIALS = sorted(n for n in os.listdir(RUNS) if n.startswith("pw_style_") and not n.startswith("pw_style_gpt_"))
-GPT = sorted(n for n in os.listdir(RUNS) if n.startswith("pw_style_gpt_"))  # the same requests, drawn by GPT Image
+FAL = sorted(n for n in os.listdir(RUNS) if n.startswith(("pw_style_gpt_", "pw_style_kling_")))  # the same requests,
+# drawn by GPT Image or Kling Image through fal.ai
+TRIALS = sorted(n for n in os.listdir(RUNS) if n.startswith("pw_style_") and n not in FAL)
 # words of Paperwing's own look that no request in another style may still carry
 PAPER = re.compile(r"tissue|carle|caterpillar|scissor|acrylic|collage|cutouts?\b|cut-paper|cardboard|painted paper", re.I)
 
@@ -113,8 +114,8 @@ def test_a_styles_old_originals_follow_paperwings_own_images(tmp_path, monkeypat
         assert sum("OLD ORIGINALS" in (p.get("text") or "") for p in parts) == 1
 
 
-@pytest.mark.parametrize("name", GPT)
-def test_gpt_image_gets_the_same_words_and_pictures(name, tmp_path, monkeypatch, gem):
+@pytest.mark.parametrize("name", FAL)
+def test_another_picture_model_gets_the_same_words_and_pictures(name, tmp_path, monkeypatch, gem):
     from test_paperwing_models import FakeFal
     from paperwing import fal as F
     fake, client = FakeFal(), F.Fal
@@ -144,6 +145,21 @@ def test_the_clips_are_asked_for_in_the_style_too(tmp_path, monkeypatch, gem):
     assert len(clips) == 6
     for t in clips:
         assert S.STYLES["ink-light"]["film"] in t and not PAPER.search(t)
+
+
+def test_another_clip_model_gets_the_styles_words_too(tmp_path, monkeypatch, gem):
+    from test_paperwing_models import FakeFal
+    from paperwing import fal as F
+    fake, client = FakeFal(), F.Fal
+    monkeypatch.setattr(F, "Fal", lambda log=print: client(key="fal-test", session=fake, log=log, sleep=lambda s: None))
+    monkeypatch.setenv("FAL_KEY", "fal-test")
+    run("pw_style_mural.json", tmp_path, monkeypatch, stages="sheets keyframes videos", budget_usd=60,
+        clip_model="kling-4.5-preview")
+    subs = [args for _, _, args, _ in fake.submits()]
+    assert len(subs) == 6
+    for args in subs:
+        assert args["resolution"] == "1080p" and args["start_image_url"] and isinstance(args["duration"], int)
+        assert S.STYLES["mural"]["film"] in args["prompt"] and not PAPER.search(args["prompt"])
 
 
 def test_without_a_style_the_requests_are_paperwings(tmp_path, monkeypatch, gem):

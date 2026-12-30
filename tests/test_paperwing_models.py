@@ -553,7 +553,7 @@ def test_models_toml_is_read_and_checked(tmp_path):
                       (good.replace('seconds = [4, 30]', 'seconds = [30, 4]', 1), "seconds must be"),
                       (good.replace('duration = "number"', 'duration = "int"', 1), "duration must be"),
                       (good.replace('[pictures."fal:flux-3.1"]', '[pictures."flux-3.1"]'), 'named "fal:<name>"'),
-                      (good.replace('usd_per_sec = 0.06', 'usd_per_sec = "cheap"'), "wrong kind of value"),
+                      (good.replace('usd_per_sec = 0.06\n', 'usd_per_sec = "cheap"\n'), "wrong kind of value"),
                       (good.replace('endpoint = "minimax/h3/image-to-video"\n', ''), "endpoint is missing"),
                       (good + '\n[films]\npictures = "x"\n', "unknown table films")):
         path = tmp_path / "models.toml"

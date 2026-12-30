@@ -124,8 +124,9 @@ class Choices:
         if self.clips["native"] and not clip_model:
             raise ManifestError('the clip option "native" asks for a clip_model\'s own kind of prompt: give '
                                 '"clip_model"')
-        if art_style and clip_model:
-            raise ManifestError('"art_style" changes Omni\'s clip request: it does not go with "clip_model"')
+        if art_style and clip_model and (self.clips["native"] or models.CLIPS[clip_model].get("max_prompt")):
+            raise ManifestError(f'"art_style" changes Paperwing\'s own clip text: it does not go with the clip option '
+                                f'"native", or with a clip_model that takes only a short text ({clip_model})')
 
     @classmethod
     def from_manifest(cls, m: dict, env=None, given: str | None = None) -> "Choices":
@@ -266,7 +267,9 @@ class Choices:
                                           visual_prompt=scene["visualPrompt"], narration_text=scene["narrationText"],
                                           translation_text=scene.get("translationText"), language=p["language"],
                                           character_references=refs or None, **extra,
-                                          **({"native": True} if c["native"] else {}))
+                                          **({"native": True} if c["native"] else {}),
+                                          **({"restyle": lambda t: A.restyle(t, self.art_style)}
+                                             if self.art_style else {}))
         return P.generate_scene_video(self.styled(studio.ai), studio.path(keyframe), scene["motionPrompt"], target,
                                       p["styleProfile"], visual_prompt=scene["visualPrompt"],
                                       narration_text=scene["narrationText"],

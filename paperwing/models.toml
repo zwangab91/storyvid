@@ -132,6 +132,24 @@ sheets = "elements"
 max_prompt = 2500
 args = { generate_audio = false }
 
+[clips."kling-4.5-preview"]   # 1080p; the first frame only, no sheets, and no setting for its sound (fal's page, 2026-12-30)
+provider = "fal"
+endpoint = "kling/v4.5-preview/image-to-video"
+usd_per_sec = 0.246
+frame = "start_image_url"
+seconds = [3, 45]
+duration = "number"
+args = { resolution = "1080p" }
+
+[clips."kling-4.5-preview-draft"]   # the same model's cheap 480p draft
+provider = "fal"
+endpoint = "kling/v4.5-preview/image-to-video"
+usd_per_sec = 0.066
+frame = "start_image_url"
+seconds = [3, 45]
+duration = "number"
+args = { resolution = "480p" }
+
 [clips."wan-3.0"]
 provider = "fal"
 endpoint = "alibaba/wan-3.0/image-to-video"
