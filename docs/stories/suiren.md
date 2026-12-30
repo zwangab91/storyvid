@@ -6,7 +6,7 @@ Long film, Chinese with English captions. Manuscript `paperwing/runs/suiren_long
 The oldest books give this story a few lines each. The film joins two of them: the man who saw a bird
 strike fire from a wonderful tree beyond the sun and moon (拾遗记), and the man who "looked up at the stars and down at the five woods" to
 make fire (尸子). 路史, in the 12th century, already tells them one after the other (the bird, then the fire star, then the five woods), as one smooth
-story. The film's turn, that he loses the first fire and has to find it again in plain wood, lies between the two and is ours. The research behind the choice is the core report of this batch (`suiren.md`).
+story. The film's turn, that he loses the first fire and has to find it again in plain wood, lies between the two and is ours.
 
 ## Sources
 
@@ -25,8 +25,9 @@ brackets. Several of the oldest books are lost and survive only as quoted in enc
 5. **《路史》** 卷5, 遂人氏 (罗泌, 12th century; 路史 (四庫全書本)/卷05). A late book that gathers the older ones and tells his whole life; it says that he
    taught people to make fire and that he began the yearly change of fire.
 
-**The new fire (the ending).** 《论语·阳货》; 《周礼·夏官·司爟》, with 郑众's note as quoted in 《太平御览》 卷868; 《管子·禁藏》; 《后汉书·礼仪志》 (後漢書/卷95).
-None of these four names 燧人; only 路史 does.
+**The new fire (the ending).** 《管子·禁藏》 (new fire drilled in spring); 《论语·阳货》 (once a year); 《周礼·夏官·司爟》, with 郑众's note (1st century) as quoted in
+《太平御览》 卷868; 《后汉书·礼仪志》 (後漢書/卷95). None of these four names 燧人; only 路史 does. The books know two customs: 改火, the old fire changed for a new one, and
+出火, the fire that people may bring out of doors in late spring, when the Heart star is seen at dusk. 路史 joins the two and gives both to 燧人. The film tells only the first.
 
 **What fire is.** 《庄子·外物》; 《淮南子·说林训》; 《庄子·养生主》 as quoted, with an old note, in 《太平御览》 卷869.
 
@@ -40,8 +41,8 @@ intangible-heritage list on the 黎 people's fire drilling (https://www.ihchina.
 
 ## Facts
 
-F1–F18, F23b, F28 are his story and what fire is. F19–F23 and F37 are the new fire. F24–F27, F29–F31, F35 lend detail. F33, F34, F36, F38 are rival tellings,
-kept for the record. "御览" is 《太平御览》.
+F1–F18, F23b, F28, F42 are his story and what fire is. F19–F23 and F37 are the new fire. F39–F41 are its star, which the film does not tell. F24–F27, F29–F31, F35 lend detail.
+F33, F34, F36, F38 are rival tellings, kept for the record. "御览" is 《太平御览》.
 
 | id | fact | the book's words | where |
 |---|---|---|---|
@@ -53,7 +54,7 @@ kept for the record. "御览" is 《太平御览》.
 | F6 | Near water they ate fish, turtles, snails and mussels | 近水則食魚鱉、螺蛤 | 古史考, in 御览 卷78 |
 | F7 | He taught people to eat cooked food, and they were very glad | 教人熟食……民人大悅，號曰燧人 | 古史考, in 御览 卷78 |
 | F8 | He was the first to drill wood for fire and cook the raw, so that people had no more bellyache | 燧人始鑽木取火，炮生為熟，令人無腹疾 | 礼含文嘉, in 御览 卷869 |
-| F9 | Ten thousand li away is the land of 燧明, which knows no seasons, no day and no night | 有燧明國不識四時晝夜 | 拾遗记, in 御览 卷869 |
+| F9 | In the country of 申弥, ten thousand li from the capital, is the land of 燧明, which knows no seasons, no day and no night | 申彌國去都萬里，有燧明國不識四時晝夜 | 拾遗记, in 御览 卷869 |
 | F10 | In it is a fire tree called 燧木, coiled over ten thousand 丈, with clouds and mist coming out of its middle | 國有火樹，名燧木，屈槃萬丈，云霧出於中間 | 拾遗记, in 御览 卷869 |
 | F11 | Break its branches, drill one with another, and fire comes out | 折枝相鑽，則火出矣 | 拾遗记, in 御览 卷869 |
 | F12 | A holy man wanted to change the rank taste of food; he wandered beyond the sun and moon, to save all living things with food | 變腥臊之味，游日月之外，以食救萬物 | 拾遗记, in 御览 卷869 |
@@ -66,7 +67,7 @@ kept for the record. "御览" is 《太平御览》.
 | F18 | There is fire in dry bamboo; undrilled, it does not burn | 槁竹有火，弗鑽不燃 | 淮南子·说林训 |
 | F19 | The five woods of the year's fires: elm and willow in spring, jujube and apricot in summer, mulberry and 柘 in late summer, two oaks in autumn, 槐 and 檀 in winter | 春取榆柳之火，夏取棗杏之火，季夏取桑柘之火，秋取柞梄之火，冬取槐檀之火 | 邹子, quoted in 郑众's note on 周礼, in 御览 卷868 |
 | F20 | The officer of fire changes the country's fire with the seasons, to save people from the sicknesses of the season; in late spring the fire is brought out, and all the people follow | 四時變國火以救時疾。季春出火，民咸從之 | 周礼·夏官·司爟 |
-| F21 | When the old grain is gone and the new is in, the wood is drilled and the fire is changed: a year is enough | 鑽燧改火，期可已矣 | 论语·阳货 |
+| F21 | When the old grain is gone and the new is in, the wood is drilled and the fire is changed: a year is enough | 舊穀既沒，新穀既升，鑽燧改火，期可已矣 | 论语·阳货 |
 | F22 | In the three months of spring people drill new fire and clean the wells for new water: that is how they get rid of what is poisonous in them | 當春三月，萩室熯造，鑽燧易火，杼井易水，所以去茲毒也 | 管子·禁藏 |
 | F23 | After the bird, he looked up at the heart of the 辰 stars, made the fire drill, and told the five woods apart, to change the fire | 于是仰察辰心取以出火作鑽燧别五木以改火 | 路史 卷5 |
 | F23b | He taught the people to make fire | 乃教民取火以灼以炳 | 路史 卷5 |
@@ -85,6 +86,10 @@ kept for the record. "御览" is 《太平御览》.
 | F36 | Rival: virtue was already going down when 燧人 and 伏羲 began to rule the world | 逮德下衰，及燧人、伏戲始爲天下 | 庄子·缮性 |
 | F37 | At the Han court the fire was changed at the winter solstice | 日冬至，鑽燧改火 | 后汉书·礼仪志 |
 | F38 | Rival: 伏羲 made fire with wood | 伏羲禪於伯牛，錯木作火 | 河图挺佐辅, in 御览 卷869 |
+| F39 | In late spring the Heart star is seen at dusk and the fire is brought out; that is why 尸子 says that 遂人 watched the Heart star and brought out the fire (left out) | 季春心昏見于辰而出火…故尸子云遂人察辰心而出火 | 路史 卷5, its note |
+| F40 | When the Heart star is seen at 辰 its fire is at its strongest, and so in late spring fires are forbidden: after the star has risen, and not to make room for a new fire (left out) | 夫心見于辰則火大壯故季春禁火 | 路史 卷5, its note |
+| F41 | 郑众 on 季春出火: in the third month, at dusk, the Heart star is seen at 辰, and the people are told to bring out the fire (a thousand years before 路史; he does not name 燧人) | 以三月本時昏，心星見於辰上，使民出火 | 郑众's note on 周礼, in 御览 卷868 |
+| F42 | He travelled by the capital of the sun and the moon, and came to the far south | 有聖人者㳺于日月之都至于南垂 | 路史 卷5 |
 
 ## Characters
 
@@ -97,6 +102,7 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 | 小男孩 (the little boy) | silent (ours). Proposal: about 5; about 6 in ¶21 | round face, short black hair that sticks up, one front tooth missing; **one white feather tucked behind his left ear**, in every scene, so that he is known again in ¶25 | F27: a small sleeveless shift of pale fur, a cord belt, bare feet | he sleeps in the same cave; not called the man's son (F29) |
 | 老爷爷 (the old man, ¶25) | about 70 (ours) | the same boy grown old: white hair that still sticks up a little, a round wrinkled face, only a thin white beard, the same white feather behind the left ear, strong callused hands. **Not** 燧人 grown old (his face is round, 燧人's long and lean) | F27: a long wrap of pale fur, a cord belt | teaches the small girl, holding her hands |
 | 小孩 (the small girl whose hands he holds, ¶25; the text says only 一双小手) | about 5 (ours) | round cheeks, two short tufts of hair tied with grass. No feather, so that she is not taken for the boy | F27: a short brown hide | learns from him |
+| the people of the valley (¶23, ¶24) | all ages | silent: families and neighbours in small groups, each different in height, hair and hide. 燧人 is not among them: many, many years have passed | F27: hides and feathers, no cloth | they have all learned to drill fire (F23b) |
 | 大脚 (the one with the foot, ¶2, ¶19) | about 40 (ours) | a large man with very big bare feet and a bushy beard | F27: a grey hide | of the cave |
 | 大鼻子 (the one with the nose, ¶2, ¶19) | about 50 (ours) | a thin woman with a big round nose and grey-streaked hair in a knot | F27: a cape of brown feathers over a hide | of the cave; it is she who says 别搓了 in ¶15 |
 | the people of the cave | all ages | eight to ten in all with those above, each different in height, hair and hide; no two alike | F27: hides and feathers, no cloth | – |
@@ -107,10 +113,9 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 | what | the book | how to draw it |
 |---|---|---|
 | the cave | F4, F26 | one wide low cave in a wooded hillside, room for ten sleepers side by side; a big tree at its mouth. No paintings on the walls, no doors, no pots. At night without fire: deep blue paper, the people as darker blue shapes with a thin rim of starlight from the mouth, so that the scene can be read; never plain black |
-| the tree at the cave mouth (¶14) | silent (ours) | a big old elm, standing to the left of the mouth in every scene |
-| the big tree by the cave | F17; ours: that it stands there | an ordinary broad old tree close to the cave mouth, there from ¶4 on, in every picture of the place; ¶14 turns on it |
+| the big tree at the cave mouth (¶4, ¶14) | silent (ours) | an ordinary broad old elm, to the left of the mouth, there from ¶4 on in every picture of the place; ¶14 turns on it |
 | the stars | F16 | many, small, clear, in ¶4, ¶17 and ¶25: the same sky over the same hill |
-| the road out (¶6) | F12 | two different lands: a red sun coming up out of a plain of grass; a white moon going down behind snow mountains. Then neither |
+| the road out (¶6) | F12, F42 | two different lands: a red sun coming up out of a plain of grass; a white moon going down behind snow mountains. Then neither |
 | 燧明国 (¶6–¶10) | F9, F24 | no sun, no moon, no stars: a still, even, violet-grey light. No people in it (see Left out) |
 | 燧木, the fire tree (¶7–¶10) | F10, F15b | so large that from far off it is a coiled mountain with mist drifting from its middle; close to, bark. An ordinary brown tree of enormous size: no leaves of flame, no glow of its own |
 | the light from the tree (¶8) | F13 | a burst of gold where the beak strikes the bark; it lasts a moment and burns nothing |
@@ -121,7 +126,7 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 | the carried fire (¶11, ¶12) | silent (ours) | one burning branch in his right hand, a bundle of bare branches on his back that is smaller each time we see it, until none is left |
 | the black stick (¶13) | silent (ours) | the same branch, half as long, wet and charred |
 | the hearth (¶19–¶21) | F2 | a small fire on the cave floor near the mouth, in a ring of stones, always with a grown person beside it |
-| the valley at the end (¶23, ¶24) | F20, F22 (spring) | many years later: the same hillside and the same elm in new leaf, and along a river a dozen shelters of branches and hides, each with one small fire in front of it. No houses with walls, no fields. In ¶24 people put out their own fires with earth, one after another, and the valley turns blue |
+| the valley at the end (¶23, ¶24) | F22 (spring); ours: the valley | many years later: the same hillside and the same elm in new leaf, and along a river a dozen shelters of branches and hides, each with one small fire in front of it. No houses with walls, no fields. In ¶24 people put out their own fires with earth, one after another, and the valley turns blue |
 | 燧, the word | F28, F35 | only spoken. **No writing anywhere in the film** |
 
 ## Lines
@@ -144,7 +149,7 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 | 4 | 那个人睡不着，走到洞口的大树旁边，抬起头。 | F16; ours: that he cannot sleep, the cave mouth, and the tree that ¶14 will need |
 | 4 | 星星又多又亮，可是一颗也够不着。 | F16; ours: he wants a light, and these are out of reach |
 | 5 | 天一亮，他带上一袋栗子，去找一种吃了肚子不疼的东西。 | F12 F25; ours: the morning, the bag of chestnuts for the road |
-| 6 | 他走过太阳升起的地方，走过月亮落下的地方，走到太阳和月亮都照不到的地方。 | F12 F24 |
+| 6 | 他走过太阳升起的地方，走过月亮落下的地方，走到太阳和月亮都照不到的地方。 | F12 F24 F42; ours: sunrise and moonset as the two ends of the road |
 | 6 | 那里没有白天，也没有黑夜。 | F9 |
 | 7 | 前面有一座大山，弯弯曲曲，冒着云雾。 | F10; ours: that he takes it for a mountain |
 | 7 | 走近一看，不是山，是一棵树。 | F10 F15b; ours: the mistake put right |
@@ -164,7 +169,7 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 | 10 | 不涩了，又香又糯。 | F2 F12; ours: what a roasted chestnut is like |
 | 10 | 他坐着，等肚子疼。 | F1; ours: he tests it on himself |
 | 10 | 等啊，等啊，一声也没有响。 | F8; ours: the wait |
-| 11 | 他背上一捆树枝，手里举着火，往家走。 | F12 F14; ours: carrying the fire home (the book goes straight on to 火食起乎玆) |
+| 11 | 他背上一捆树枝，手里举着火，往家走。 | ours: he carries the fire home (the book goes straight on to 火食起乎玆) |
 | 11 | 一根快烧完了，就接上另一根。 | F30; ours: the journey |
 | 12 | 只剩最后一座山，树枝也只剩一根了。 | ours: the end of the journey and of the wood |
 | 12 | 下雨了。 | ours: the difficulty |
@@ -181,7 +186,7 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 | 14 | 鸟嘴里没有火，火是从树里出来的。” | F11 F13 F17; ours: said as his answer |
 | 14 | 话一出口，那个人自己愣住了。 | F14; ours: the second time that something strikes him (感), now his own words |
 | 14 | 洞口，就长着一棵大树。 | F16 F17; ours: the step from the wonderful tree to the plain ones, left for the listener to take |
-| 15 | 他捡来树枝，坐在洞口搓。 | F2 F16 |
+| 15 | 他捡来树枝，坐在洞口搓。 | F2 F16; ours: where he sits, and that the wood is gathered |
 | 15 | 榆树的，不行。 | F16 F19; ours: the first tries fail |
 | 15 | 枣树的，不行。 | F16 F19; ours: the same |
 | 15 | 桑树的，也不行。 | F16 F19; ours: the same |
@@ -219,39 +224,41 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 | 22 | 取火的木头叫“燧”，人们就叫他“燧人”。 | F3 F28 F35 |
 | 23 | 过了很多很多年，又是一年春天。 | F20 F22; ours: the years |
 | 23 | 人们说，火烧了一年，也老了，该换新的了。 | F21 F22 F23; ours: 老, for the harm (茲毒, 時疾) that the books say an old fire does |
-| 24 | 天黑下来，人们把山谷里的火，一处一处，都灭了。 | F21 F22; ours: the valley, that it is done at nightfall |
+| 24 | 天黑下来，人们把山谷里的火，一处一处，都灭了。 | F21 F22; ours: the valley, the nightfall, and that every old fire is put out before the new one is drilled |
 | 24 | 黑得和从前一样，可是没有人哭。 | ours: the dark of ¶1 and ¶21, changed |
 | 24 | 大家坐着，等着。 | ours: the waiting |
 | 25 | 沙，沙，沙。 | F21; ours: the sound |
-| 25 | 一双老手，拢着一双小手，在搓一根木头。 | F21 F23b; ours: as his own were once held |
+| 25 | 一双老手，拢着一双小手，在搓一根木头。 | F21 F23b; ours: the two pairs of hands, as his own were once held |
 | 25 | 那位老爷爷，就是当年喊肚子疼的小男孩。 | ours: the boy of ¶1, grown old |
-| 25 | 两双手底下，亮起了一个红点。 | F21 F18; ours: the new fire at its first moment |
-| 25 | 它比天上哪一颗星星都小，也比哪一颗都近。 | F16; ours: answers ¶4 |
+| 25 | 两双手底下，亮起了一个红点。 | F18 F21; ours: the new fire at its first moment |
+| 25 | 它比天上哪一颗星星都小，也比哪一颗都近。 | F16; ours: the last words, which answer ¶4 |
 
 ## Ours
 
-The books give the reason, the journey, the tree, the bird, the twig, the stars, the five woods, the cooked food, the teaching, the kingship and the name.
+The books give the reason, the journey, the tree, the bird, the twig, the stars, the five woods, the cooked food, the teaching, the kingship, the name and the yearly new fire.
 What is ours, and why it follows from them:
 
-- **The dark, the foot and the nose (¶1, ¶2), and the faces (¶19).** The books speak of caves and of people without fire; none says what a night was like. A film about
-  the first fire has to let us be without it once.
-- **The little boy (¶1 to ¶21).** 民多疾病 is everybody; he is one of them. No book gives 燧人 a companion or a child, and the text does not call the boy his son (F29).
-- **That he looks for a light among the stars (¶4)** joins 上觀星辰 to the dark he has just been through. 尸子 does not say why he looked at the stars; for the
-  calendar and the fire star is the usual guess (路史 speaks of 辰心).
-- **His fright (¶8), the burnt hand, the chestnut in the fire and the waiting for a bellyache (¶10).** The books have one word, 感, for the first and one, 熟, for the last.
-  (Acorns until 2026-12-30: roasting does not take out their bitterness; the 救荒本草 soaks them fifteen times. 庄子's 橡栗 has chestnuts too.)
+- **The little boy, who becomes the old man (¶1 to ¶21, ¶25).** 民多疾病 is everybody; he is one of them. No book gives 燧人 a companion, a pupil or a child, and the text does not call the boy
+  his son (F29). That he is still alive "many, many years" later, and holds a small child's hands as his own were held, is ours.
 - **The fire carried home and lost in the rain (¶11, ¶12), and what he says when he comes home with nothing (¶13).** The largest addition. The book goes at once from the twig
   to 火食起乎玆 ("eating by fire began from this"); it says nothing of how fire got from the end of the world to people's homes. He believes, as anyone would who has seen it once, that
   the fire lives in that tree.
 - **话一出口，那个人自己愣住了 (¶14).** The step from the one tree to every tree: 拾遗记 has the one, 尸子 the five plain woods, 路史 sets them side by side (F23), and 木與木相摩則然 says
   it of all wood. None says how he came from one to the other. The boy only asks; the man hears his own answer, because the books give the discovery to him (聖人感焉). The tree at the cave
-  mouth is left for the listener to put together with it. (Until 2026-12-30 the boy said 这也是树呀; 仓颉 turns on a child's remark too, and there it is needed.)
+  mouth is left for the listener to put together with it.
+- **The last page (¶24, ¶25).** The film ends at night, on the first red point of the new fire under four hands, before any flame: **它比天上哪一颗星星都小，也比哪一颗都近。** These words are ours,
+  not a book's. 鑽燧改火 is in four old books besides 路史; none describes the night of it. Ours are: that everybody puts the old fire out first (it follows from "changing" it), the dark valley, the waiting, the
+  old hands and the small ones, the red point, and that it is set beside the stars.
 - **The failures (¶15 to ¶17):** elm, jujube and mulberry come from the list of the five woods, their failing is ours: the wood is wet, and he changes too soon. Drying it follows 槁竹有火.
 - **总啄同一个地方 (¶8, ¶16).** Birds that peck wood do so, and a drilled fire needs it.
 - **The night the fire goes out, and 没有丢，在这里头呢 (¶21).** 弗鑽不燃 turned round. The one place where the film says its meaning.
+- **That he looks for a light among the stars (¶4)** joins 上觀星辰 to the dark he has just been through. 尸子's sentence does not say why he looked at the stars; 路史's note has him watch for
+  the Heart star, to bring out the fire (F39).
+- **His fright (¶8), the burnt hand, the chestnut in the fire and the waiting for a bellyache (¶10).** The books have one word, 感, for the first and one, 熟, for the last.
+  Chestnuts, not acorns: 庄子's 橡栗 has both, and roasting does not take the bitterness out of acorns.
+- **The dark, the foot and the nose (¶1, ¶2), and the faces (¶19).** The books speak of caves and of people without fire; none says what a night was like. A film about
+  the first fire has to let us be without it once.
 - **人们说，火烧了一年，也老了 (¶23):** in plain words, what 救時疾 and 去茲毒 say of an old fire.
-- **The dark valley and the last picture (¶24, ¶25).** 鑽燧改火 is in four old books; none describes the night of it. That everybody puts the old fire out first follows from "changing" it. The old
-  man, the small hands, the red point and the star are ours.
 
 ## Left out
 
@@ -262,6 +269,9 @@ What is ours, and why it follows from them:
 - 飲血茹毛: said of the oldest people in nearly every book. True to the books, but not needed: the raw mussel says it.
 - 韩非's own point (whoever drilled for fire in 禹's day would be laughed at: times change).
 - His dates, his four ministers, his 230 years (路史).
+- **The star of the fire** (F39–F41). In late spring the Heart star is seen at dusk, and the people are told to bring out their fire; 路史 has 燧人 himself watch for it. The stars of ¶4, ¶17 and ¶25 are just
+  stars: no one waits for one, none is named, and none is red. Nothing in the text says otherwise; the custom would need a lesson.
+- 季秋心昏見于戌而納火 (路史's note): in late autumn the fire is taken in again.
 - The other woods of the list (willow, apricot, 柘, oak, 槐, 檀).
 
 ## Not what people remember
@@ -272,16 +282,16 @@ What is ours, and why it follows from them:
   fires (rain, ¶12; the wood runs out, ¶21) are ours and marked so.
 - **The books disagree about who it was.** 管子 gives the drill to the Yellow Emperor (F33), a Han book to 伏羲 (F38), and 淮南子 knows 炎帝 as the god of fire and the hearth. Most name 燧人, and 拾遗记 puts him before 伏羲.
 - **They disagree about whether it was good.** 庄子 and 淮南子 count the fire drill among the signs of a falling age (F36); 拾遗记 calls the age of drilled fire the kind one (F31).
-- **The yearly new fire** belongs in the old books to the Zhou and Han (F20–F22, F37). Only 路史, of the Song, says that 燧人 began it (F23). The film lets "people" say it, many years after him.
+- **The yearly new fire** belongs in the old books to the Zhou and Han (F20–F22, F37). Only 路史, of the Song, says that 燧人 began it (F23). The film does not say who began it: "people" say that the fire is old, many years after he was made king.
 - **The classical text most often reprinted** ("遂明国不识四时昼夜……", for instance on gushiwen.cn) is given there as 路史. The passage is 拾遗记's, and it survives in 太平御览.
 - **燧人 is a legend.** Scholars of our time take him for the memory of an age rather than a man, and people used fire long before anyone could have been king.
 
 ## For the owner
 
-1. **The ending**: the film stops at the first red point, before the new fire is lit, on 近. No one explains it. The two other endings are in the Working notes.
+1. **The ending**: the film stops at the first red point, before the new fire is lit, on 近. No one explains it. The night of the new fire is told by no book, and the last words are ours. Two other endings are in the Working notes.
 2. **The largest addition** is the fire that dies in the rain (¶11 to ¶13). Without it the film has no difficulty at home and no turn; with it, one event stands in the middle of the film that no
    book has. It could be cut back to: he comes home with a twig of the fire tree, and it is used up.
-3. **The boy becomes the old man.** Seventy years pass between ¶22 and ¶25. He is recognised by the white feather; if the picture model loses it, the sentence 那位老爷爷，就是当年喊肚子疼的小男孩 carries it.
+3. **The boy becomes the old man.** Some sixty-five years pass between ¶22 and ¶25. He is recognised by the white feather; if the picture model loses it, the sentence 那位老爷爷，就是当年喊肚子疼的小男孩 carries it.
 4. **Dark pictures.** Five short scenes happen in the dark (¶1–2, ¶4, ¶17, ¶21, ¶24–25). They need deep blue, not black.
 5. **Fire and children.** Nobody drills or feeds a fire alone except the grown man; whenever a child's hands are on the drill, an adult's are round them. The film shows how a drill works, but no more than any picture book does.
 
@@ -316,7 +326,8 @@ helpless (¶1), beaten (¶12–13), frightened but shown how (¶21), chosen (¶2
 - **B. The counting of the fires.** 夜里，他一个人走上山坡。山谷里，这儿一处火，那儿一处火。他数了一遍，又数了一遍。天上的星星还是够不着，可是地上，也有了一片。 Pretty, but it is 大禹's ending (lamps along the river), and it makes fire a thing to look at and not a thing one does.
 - **C. A stick in your hand.** 你走在树林里，捡起一根干树枝，放在耳朵边。什么也听不见。可是它就在里头，睡着呢。 It stays in the ear, and it speaks to the child. But 后羿 ends by turning to the viewer, and it asks a child to think of fire with a stick in hand and no grown-up there.
 
-**Not like the others.** 夸父 ends on people remembering, 精卫 on her coming again, 女娲 on our mended sky, 大禹 on lamps being lit (here lights are put out), 后羿 on tomorrow's sun, 愚公 on the proverb. No old person tells a story here: the old hands only show. 仓颉 (read as it stood on 2026-12-30) also has a child, a stick put into the child's hand and a "nobody knows any more"; to keep the two apart the child here is a boy (there a girl). The gesture stays, because fire is taught by the hands.
+**Not like the others.** 夸父 ends on people remembering, 精卫 on her coming again, 女娲 on our mended sky, 大禹 on lamps being lit (here lights are put out), 后羿 on tomorrow's sun, 愚公 on the proverb. No old person tells a story here: the old hands only show. 神农 also ends on an old
+man and a child, but there they are strangers, and the child does the teaching. 仓颉 also puts a stick into a child's hand; there it is a girl, who writes, here in ¶21 a boy. The gesture stays, because fire is taught by the hands.
 
 **For the pictures.**
 - Light by scene: deep blue (¶1–4); red dawn, white moon (¶6); violet-grey (¶6–10) with bursts of gold; his torch by night (¶11); rain (¶12); grey indoors (¶13); fresh wet green (¶14–16); starlight (¶17–18); gold (¶19–20); blue again (¶21); full day, people working (¶22); spring green and evening (¶23); blue (¶24–25), with one red point.
@@ -326,6 +337,6 @@ helpless (¶1), beaten (¶12–13), frightened but shown how (¶21), chosen (¶2
 - ¶17: his head stays bent under a sky full of stars.
 - ¶22: made king: people sit round him by the fire in daylight; the only sign of it is where they sit. No throne, no crown.
 - ¶25: begin close on four hands and a stick; stay there; the point is as small as the text says; no flame before the film ends.
-- 红点 is a point of light on the wood, never a star, never in the palm of a hand.
+- 红点 is a point of light on the wood, never a star, never in the palm of a hand. The stars of ¶25 are the small white ones of ¶4; none of them is red.
 
 **Pronunciation.** 燧人 = suì rén; 燧 = suì; 钻 (in 钻木取火) = zuān; 笃 = dǔ; 哧 = chī; 啄 = zhuó; 榆树 = yú shù; 河蚌 = hé bàng; 拢着 = lǒng zhe; 栗子 = lì zi; 涩 = sè; 折下 = zhé xià; 咕噜噜 = gū lū lū.

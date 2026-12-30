@@ -6,8 +6,8 @@ Long film, Chinese with English captions. Manuscript `paperwing/runs/shennong_lo
 The oldest text is one sentence: he tasted the hundred plants and the sweet and bitter springs, so that the people would know what to
 avoid and what to go to, and on one day he met seventy poisons. The film stays with that sentence (know, seventy, avoid) and fills it out from
 other old books: the red whip, the first dose like a grain of millet, the sweet root against poison, the vine that fattens goats and
-kills people, the three hundred and sixty-five. The person around these (his "I don't know", his fear, his fall) and the ending are ours. The
-research behind the choice is the core report of this batch (`shennong.md`).
+kills people, the three hundred and sixty-five. What he fears is the oldest book's too: not that his life is short, but that the people
+are in want. The people round him, his "I don't know", his fall and the whole ending are ours.
 
 He is 炎帝 of our 精卫填海 (`docs/stories/jingwei.md`), and must be drawn as the same man.
 
@@ -19,7 +19,8 @@ names in brackets. Several of the oldest books are lost and survive only as quot
 **The spine (his story).**
 
 1. **《淮南子·脩务训》** (刘安's guests, 2nd century BC; 淮南子/脩務訓, compared with 四部叢刊本 卷第十九). The authority: sowing, tasting, the springs,
-   what to avoid, seventy poisons; and in the same chapter 神農憔悴. Nothing about medicine.
+   what to avoid, seventy poisons; and in the same chapter 神農憔悴, and what he and the other four sages fear: 不憂命之短，而憂百姓之窮.
+   Nothing about medicine.
 2. **《新语·道基》** (陆贾, 2nd century BC; 新語/01). He looked for food that people could eat.
 3. **《帝王世纪》** (皇甫谧, 3rd century, lost), in 《太平御览》 卷721 (太平御覽/0721). Now it is for healing; people use it every day and do not know.
 4. **《搜神记》** 卷1 (干宝, 4th century; 搜神記/第01卷) and **《本草经》** as quoted in 《太平御览》 卷984 (太平御覽/0984). The red whip.
@@ -52,7 +53,7 @@ Where they differ:
 
 ## Facts
 
-F1–F16 are his story. F17–F30 lend detail. F31–F38 are kept for the record. "御览" is 《太平御览》.
+F1–F16, F42 and F43 are his story. F17–F34, F39 and F40 lend detail. F35–F38 and F41 are kept for the record. "御览" is 《太平御览》.
 
 | id | fact | the book's words | where |
 |---|---|---|---|
@@ -61,7 +62,7 @@ F1–F16 are his story. F17–F30 lend detail. F31–F38 are kept for the record
 | F3 | He tasted the hundred plants, and the sweet and bitter springs, to let the people know what to avoid and what to go to | 嘗百草之滋味，水泉之甘苦，令民知所辟就 | 淮南子·脩务训 |
 | F4 | At that time he met seventy poisons in one day | 當此之時，一日而遇七十毒 | 淮南子·脩务训 |
 | F5 | 神农 was gaunt and careworn | 神農憔悴 | 淮南子·脩务训 |
-| F6 | Of such men: they do not mind that their life is short; they mind that the people are in need | 不憂命之短，而憂百姓之窮 | 淮南子·脩务训 |
+| F6 | Of the sages, 神农 the first of the five it has just named: they do not fear that their life is short; they fear that the people are in want | 不憂命之短，而憂百姓之窮 | 淮南子·脩务训 |
 | F7 | Meat could not feed the people, so he looked for things that can be eaten, tasted the fruit of the hundred plants, and learned which were sour and which bitter | 以為行蟲走獸，難以養民，乃求可食之物，嘗百草之實，察酸苦之味 | 新语·道基 |
 | F8 | 炎帝神农氏 tasted plants and trees to find medicine for sickness; the people use it every day and are not aware of it | 嘗味草木，宣藥療疾……百姓日用而不知 | 帝王世纪, in 御览 卷721 |
 | F9 | With a red whip he whipped the hundred plants and knew which were mild and which poisonous, cold or warm, and their smells and tastes | 神農以赭鞭鞭百草，盡知其平毒寒溫之性，臭味所主 | 搜神记 卷1 |
@@ -97,13 +98,15 @@ F1–F16 are his story. F17–F30 lend detail. F31–F38 are kept for the record
 | F39 | The same vine: even half a leaf in the mouth and the eater dies | 半葉許入口即死 | 沈括, 补笔谈 卷下 |
 | F40 | People of the far south chew a little 甘草 before a meal and always carry a few inches of it | 常帶甘草數寸 | 本草纲目 卷12, quoting 苏颂 on 葛洪 |
 | F41 | Where that phrase was first: people live by the Way every day and are not aware of it | 百姓日用而不知 | 周易·系辞上 |
+| F42 | 神农 and the four after him (尧, 舜, 禹, 汤) are great rulers of the world; they wear out their bodies to do the people good and keep harm from them | 此五聖者，天下之盛主，勞形盡慮，為民興利除害而不懈 | 淮南子·脩务训 |
+| F43 | He sowed the hundred grains, and so all the world called him 神农 | 以播百穀，故天下號神農也 | 搜神记 卷1 |
 
 ## Characters
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| 神农 (炎帝), ¶3–¶21 | silent: about 45, the same as in 精卫填海 | F5, F15: gaunt and careworn. As in `jingwei.md`: broad-shouldered but lean, sun-browned, lines round tired kind eyes, thick dark eyebrows, black hair tied up with a plain cord, a short full black beard, earth on his hands. He is thinner from ¶12 on. **Not** an ox's head or horns, a see-through belly, a halo, long white eyebrows | silent (F34: they weave their own cloth). As in `jingwei.md`: a knee-length ochre-red cross-collared hemp tunic, a rope belt, bare shins, straw sandals. **Not** a cape or skirt of leaves, a crown, silk, armour | he teaches everyone to sow (F2) |
-| 神农, old, ¶22–¶25 | F33: a very long life; about 75 is ours | the same man: the same eyes, eyebrows and shoulders, a little bent; hair and beard white, the same length. **Not** a long flowing beard, **not** an immortal | the same tunic, faded and patched | nobody here knows him |
+| 神农 (炎帝), ¶3–¶21 | silent: about 45, the same as in 精卫填海 | F5, F15: gaunt and careworn. As in `jingwei.md`: broad-shouldered but lean, sun-browned, lines round tired kind eyes, thick dark eyebrows, black hair tied up with a plain cord, a short full black beard, earth on his hands. He is thinner from ¶12 on. He has no fear for himself (F6). **Not** an ox's head or horns, a see-through belly, a halo, long white eyebrows | silent (F34: they weave their own cloth). As in `jingwei.md`: a knee-length ochre-red cross-collared hemp tunic, a rope belt, bare shins, straw sandals. **Not** a cape or skirt of leaves, a crown, silk, armour | he teaches everyone to sow (F2) |
+| 神农, old, ¶22–¶25 | F33: a very long life; about 75 is ours | the same man: the same eyes, eyebrows and shoulders, a little bent; hair and beard white, the same length. **Not** a long flowing beard, **not** an immortal | the same tunic, faded and patched | nobody here has seen his face; the name 神农 is known to all the world (F43) |
 | the little girl, ¶1–¶17 | silent: about 6 | silent: a round brown face, two short tufts of hair tied with red cord, bare feet. **Not** 女娃 of 精卫填海: no patterned headband, no loose black hair | silent: a plain sage-green hemp tunic to the knees | Grandma's grandchild |
 | 奶奶 (Grandma), ¶1–¶20 | silent: about 65 | silent: small and quick, a wrinkled brown face, grey hair in a low knot with a wooden pin | silent: a rust-brown hemp tunic to mid-calf, a cord belt, straw sandals | the girl's grandmother |
 | the little boy, ¶23–¶25 | silent: about 6, in another land, many years later | silent: a thin sun-browned face, short tousled hair, a gap in his front teeth. He must not look like the little girl | silent: an undyed hemp tunic with a rope belt; he keeps the dates in its front fold | a stranger to 神农 |
@@ -158,25 +161,24 @@ No bronze, no paper, no writing anywhere.
 | 8 | 啪！草叶断了，冒出一股气味。 | F9 F10; ours: that the smell comes from the broken leaf |
 | 8 | 这一棵香，那一棵臭。 | F9; ours: 臭味 as two smells |
 | 8 | 有没有毒呢？闻不出来。 | F11; ours: that the nose cannot tell |
-| 8 | 他就摘下一点点，放进嘴里。 | F3 F11 F18 |
+| 8 | 他就摘下一点点，放进嘴里。 | F3 F11 F18; ours: so small a piece, by the rule of the sick man's dose |
 | 9 | 每天傍晚，他下山来，把草在地上摆成两排。 | F3; ours: 辟 and 就 laid out as two rows |
 | 9 | "这一排，能吃。这一排，不能吃。" | F3; ours: his words |
 | 9 | 孩子们蹲在旁边，一样一样地认。 | F3; ours: the children learn |
 | 10 | 有一回，他的舌头麻了，只好指着一棵草，对孩子们使劲摇头。 | F4; ours: the numb tongue, the shaken head, the children looking on |
 | 10 | 他又嚼了一种草根，甜丝丝的，舌头慢慢不麻了。 | F21 F22; ours: how he finds it |
-| 10 | 他叫它甘草。 | F12 F21 |
+| 10 | 他叫它甘草。 | F12 F21; ours: that he names this one |
 | 11 | 还有一种草根，苦得他闭紧了眼睛。 | F23; ours: his face |
-| 11 | 可是吃下去，肚子不疼了。 | F23 |
+| 11 | 可是吃下去，肚子不疼了。 | F23; ours: that he finds it out on his own belly |
 | 11 | 它们该摆在哪一排呢？ | ours: the question that opens the third row |
 | 11 | 神农想了想，摆出了第三排："这一排，生病的时候吃。" | F8 F10; ours: medicine as a third row |
 | 12 | 一天又一天，神农越来越瘦。 | F5 F15 |
-| 12 | 有时候，叶子送到嘴边，他的手停住了。 | ours: the hand that stops |
-| 12 | 他也害怕。 | ours: his fear |
 | 12 | 奶奶说："别尝了。谷子能吃，枣能吃，够了。" | F2 F19; ours: her words |
-| 12 | 神农望着远处的山："那边还有呢。" | F15 F16; ours: his words |
+| 12 | 神农不怕自己活得短，只怕大家挨饿。 | F6 F7 |
+| 12 | 他望着远处的山："那边还有呢。" | F15 F16; ours: his words |
 | 13 | 有一天，他碰上了七十种毒。 | F4 |
 | 13 | 这一样麻，那一样辣，还有一样甜甜的，却疼得他直不起腰。 | F4 F32; ours: three of the seventy; sweet is not always safe |
-| 13 | 每中一次毒，他就嚼一口甘草。 | F22 F32 F40; ours: that it is this root |
+| 13 | 每中一次毒，他就嚼一口甘草。 | F22 F32 F40; ours: that he uses this root (no book says so of him) |
 | 13 | 天快黑了，甘草嚼完了。 | ours: that it runs out |
 | 14 | 下山的路上，几只山羊在吃一种藤，藤上开着小黄花。 | F24 F25 F26; ours: that he meets them |
 | 14 | 羊一只比一只胖。 | F25 |
@@ -202,7 +204,7 @@ No bronze, no paper, no writing anywhere.
 | 21 | 遇见泉水，也先尝一口。 | F3 |
 | 21 | 人们说，神农尝百草，尝出了三百六十五种药，一年有多少天，就有多少种。 | F14 F17 |
 | 22 | 许多年过去了，神农的头发和胡子都白了。 | F33; ours: white hair |
-| 22 | 他走到很远很远的地方，没有人认识他。 | F16; ours: that nobody knows his face |
+| 22 | 他走到很远很远的地方，那里没有人见过他。 | F16; ours: a place where nobody has seen him |
 | 22 | 路边有一丛藤，开着小黄花。 | F24 F26; ours: that it grows here too |
 | 22 | 他认得它。 | ours: the old enemy |
 | 22 | 他弯下腰，想把它拔掉。 | ours: he means to clear it from the path |
@@ -216,25 +218,30 @@ No bronze, no paper, no writing anywhere.
 
 ## Ours
 
-Of the 80 rows of the table, 10 rest wholly on a book, 51 partly, and 19 are wholly ours. The oldest text of his story is about sixty characters. The largest
-additions first, each with the line it grows from:
+Of the 79 sentences, 8 rest wholly on a book, 54 are partly ours and 17 are wholly ours. The oldest text of his story is about sixty characters. The
+largest additions first, each with the line it grows from:
 
-1. **The ending** (¶22 to ¶25). An old man whom nobody knows bends down to pull up the vine that nearly killed him, and a child stops him with his own words. It is
-   令民知所辟就 (F3) seen from the other side, and 百姓日用而不知 (F8): they use it without being aware. 皇甫谧 borrows the phrase from the 易 (F41). That nobody knows **who** gave it is our reading. No book tells such a meeting. The boy eats the
-   first date himself, as the old rite has a child do for a parent (F31); nobody says so.
+1. **The ending** (¶22 to ¶25), all twelve sentences of it. The old books stop at the three hundred and sixty-five medicines (¶21); no book tells how he, grown old,
+   meets a child. An old man whom nobody there has seen bends down to pull up the vine that nearly killed him, and a child stops him with his own words. It is
+   令民知所辟就 (F3) seen from the other side, and 百姓日用而不知 (F8): they use it without being aware. 皇甫谧 borrows the phrase from the 易 (F41). That the boy can't say **who**
+   found it out is our reading. The boy eats the first date himself, as the old rite has a child do for a parent (F31); nobody says so. The last word, 甜的, is the taste
+   that the old book gives the date (F19); that he says it is ours.
 2. **The day of the vine** (¶14 to ¶18). 淮南子 gives the seventy poisons and nothing else. The vine, the fat goats, the yellow flowers, the closed throat and the
    sweet root against it are each in an old book (F24 to F28), but no old book puts them in his story. That he misjudges the plant by the goats is ours: it is
    the mistake the old note about the goats invites, and it is why his first words are so exact. That he lives is ours too: the books say that a leaf, or half a leaf, kills (F26, F39), so he takes a
    bit like a grain of millet, by his own rule. He is awake when they feed him; no child should see liquid spooned into someone who does not answer.
 3. **The three rows** (¶9, ¶11, ¶17). 辟 and 就, avoid and go to, laid out on the ground, and medicine arriving later as a third row, in the order in which the books
    come (food in 淮南子 and 新语, medicine in 帝王世纪 and after). The third row then saves him.
-4. **Grandma and the little girl**. Somebody must ask, and somebody must be afraid for him. Grandma's 我老了，我来尝 stands for all the nameless people who had tasted
-   before (F38), as does the death of last year.
-5. **"我不知道"**, his fear and his thin hand (¶3, ¶12), from 神農憔悴 and 形盡悴而不顧 (F5, F15).
+4. **Grandma and the little girl**. Somebody must ask, and somebody must be afraid for him. They, last year's death and every word they say are ours. Grandma's 我老了，我来尝 stands for all the nameless people who had tasted
+   before (F38), as does the one who died.
+5. **"我不知道"** (¶3). The books make him a sage; none has him say that he doesn't know. It grows from the tasting itself: he had to taste because nobody knew.
 6. **His rule for children** (¶7): 不认识的，谁也不许放进嘴里. The film may never invite a child to taste wild plants. No child in it does: the girl is stopped twice, the
    boy eats dates, which everybody knows.
 7. **The whip lets the smell out** (¶8). 搜神记 has him learn smell and taste by whipping. A broken leaf smells; that is how a child can believe it. He still has to taste (F11).
 8. **The first bite like a grain of millet** (¶6). In the book it is how to begin a strong medicine (F18).
+
+**Not ours, though it may look so:** 神农不怕自己活得短，只怕大家挨饿 (¶12) is 淮南子's 不憂命之短，而憂百姓之窮 (F6), from the same chapter as the seventy poisons; and
+that he grows thin is its 神農憔悴 (F5).
 
 ## Left out
 
@@ -242,6 +249,8 @@ additions first, each with the line it grows from:
 - **His talks with 太一小子** about why people die early (御览 卷78), the nine gates of heaven: a second story, and a god who knows the answers.
 - **The hundred and seventy poisons** (御览 卷984), a different count.
 - **A hundred deaths and a hundred lives in one day** (天中记 and 通志: 一日百死百生): a figure of speech that a picture would draw.
+- **That he ruled** (F42: 天下之盛主; F33: a hundred and twenty years). The film says only that he teaches everyone to sow and knows the most (¶3). It makes his rank smaller,
+  not the man.
 - **His reign and burial** (F33). No old book gives him a death by poison, and the film does not end with a death.
 - **His wife, who spun while he ploughed** (吕氏春秋), and his daughters. The film is silent about 女娃 and contradicts nothing in `jingwei.md`.
 - **The plot of the twelve poisons** (盘古至唐虞传), spirits who attack him in one day.
@@ -263,13 +272,16 @@ additions first, each with the line it grows from:
 
 ## For the owner
 
-1. **The sweet root as a cure** (¶10, ¶13, ¶17). The old physicians say it; it is legend, not medicine. Please put one line in the video description: 传说故事；不认识的植物不要吃，误食要马上去医院，甘草解不了毒. If the film has a last card, there too.
-2. **Tea is missing.** Many viewers will look for it. If you want it, the honest place is the description (a later legend), not the film.
-3. **He does not die, and nobody knows him at the end.** Many popular versions end with 断肠草 and his death.
-4. **神农 here, 炎帝 in 精卫填海**: one man. The film uses 神农, the name in the title. His sheet should come from 精卫填海 (a locked cast), with an older second look for ¶22 to ¶25.
-5. **A death is told in the second sentence** (¶2). It is the reason for everything after it.
-6. **Length**: about 399 s by storylen, at the top of the range. If you want it shorter, ¶11 and the spring in ¶21 can go first.
-7. **The four films of inventors**: 燧人取火 also ends with an old man and a child. There it is a handing on; here the child does not know him, and gives him back what he gave.
+1. **The ending is ours** (¶22 to ¶25). It is told as plainly as the rest, without 人们说, so a viewer may take it for an old legend. If it stays, please put one line in the
+   video description: 结尾是我们编的，古书没有. To stop where the books stop, the film would end on ¶21, 一年有多少天，就有多少种.
+2. **The sweet root as a cure** (¶10, ¶13, ¶17). The old physicians say it of the root (F21, F22, F28), no book says it of him; it is legend, not medicine. Please put one
+   line in the video description: 传说故事；不认识的植物不要吃，误食要马上去医院，甘草解不了毒. If the film has a last card, there too.
+3. **Tea is missing.** Many viewers will look for it. If you want it, the honest place is the description (a later legend), not the film.
+4. **He does not die.** Many popular versions end with 断肠草 and his death; no old book we read does.
+5. **神农 here, 炎帝 in 精卫填海**: one man. The film uses 神农, the name in the title. His sheet should come from 精卫填海 (a locked cast), with an older second look for ¶22 to ¶25.
+6. **A death is told in the second paragraph** (¶2). It is the reason for everything after it.
+7. **Length.** 1,254 characters, about 406 s read aloud, a film of about 5.9 minutes.
+8. **The four films of inventors**: 燧人取火 also ends with an old man and a child. There it is a handing on; here the child does not know him, and gives him back what he gave.
 
 ## Working notes
 
@@ -279,16 +291,9 @@ can say, and in the end a child who has never heard of him says it to him.
 **The shape.** A question nobody can answer; the first bite; two rows, then three; the day the root runs out; his own knowledge saves him; the words travel; they come
 back to him from a stranger.
 
-**The ending.** Three were drafted.
-
-A (chosen): ¶22 to ¶25. Everybody knows, and nobody knows him. It answers 那大家就都知道了 (¶5) without a word of explanation, the danger is named by a child who refuses it, and the last
-word is the taste of something safe. It is not Kuafu's: nobody remembers or praises him.
-
-B, the pot: 秋天，谷子熟了，枣也红了。家家的陶罐里，都咕嘟咕嘟煮着红枣粥。/ 一个孩子踮起脚："奶奶，能吃了吗？"/ 奶奶舀起一勺，吹了吹，自己先尝了一口，才送到孩子嘴边。"能吃了。" Warm, and 能吃吗 has become
-能吃了吗. Not chosen: he is not in it, tasting for heat is a small thing beside tasting for poison, and lit homes end 大禹 already.
-
-C, the untasted hill: 天刚亮，神农又上山了。前面还是山，山上的草一眼望不到头。/ 有的叫甘草，有的叫苦菜，还有许许多多，没有名字。/ 他蹲下来，摘下一小片叶子。 Open and brave. Not chosen: the last picture would be a man
-eating an unknown leaf, the one thing a child must not take home; and going on without end is 精卫's ending.
+**The ending.** ¶22 to ¶25, and it is ours (the old books end at ¶21). Everybody knows the words, and nobody there has ever seen the man who paid for them. It answers
+那大家就都知道了 (¶5) without a word of explanation, the danger is named by a child who refuses it, and the last word is the taste of something safe. It is not Kuafu's: nobody
+remembers or praises him.
 
 **Register.** Chinese legend, close to the ground: short spoken lines, a dry humour (his first words after nearly dying), 人们说 where the books only report.
 
@@ -297,12 +302,14 @@ eating an unknown leaf, the one thing a child must not take home; and going on w
 | planted | paid off |
 |---|---|
 | ¶1 能吃吗 | ¶9 the rows; ¶24 枣能吃 |
+| ¶4 谷子不够吃 | ¶12 只怕大家挨饿 |
 | ¶5 那大家就都知道了 | ¶23 大家都知道呀 |
 | ¶6 慢慢地嚼, "甜的" | ¶25 |
 | ¶7 the name 枣; the rule | ¶12, ¶20, ¶24; ¶23 the boy keeps the rule |
 | ¶8 the red whip | ¶15, ¶16 it shows where he lies; ¶20 |
 | ¶9 every evening he lays out the plants | ¶16 nobody comes to lay them out |
 | ¶10 甘草, sweet; ¶11 the third row | ¶13 it runs out; ¶17 甜的那个 |
+| ¶12 不怕自己活得短 | ¶15 he falls; ¶20 he goes out again |
 | ¶14 the vine, the goats | ¶18 his words; ¶22 the vine; ¶23 the same words |
 | ¶20 a handful of dates inside his tunic | ¶24 a handful from the boy's |
 
@@ -323,6 +330,3 @@ eating an unknown leaf, the one thing a child must not take home; and going on w
 
 **Pronunciation.** `藤 = 疼; 中一次毒 = 众一次毒; 塞了 = 腮了`. By ear: 种谷子 (zhòng), 七十种毒 (zhǒng), 慢慢地嚼 (jiáo), 天转起来 (zhuàn), 头发 (fà), 枣 (zǎo, not 早).
 藤 sounds like 疼, which stands just before it in ¶13; the picture and 藤上开着小黄花 tell them apart.
-
-**Checked** 2026-12-30: read cold by a fresh reader (5 5 5 5 4 5 5 5 4), then every quotation and line held against the books by a second agent. Their fixes are in;
-the changed lines have not been scored again.

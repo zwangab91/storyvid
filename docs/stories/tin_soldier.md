@@ -17,7 +17,7 @@ Andersen. House look: `european`.
    | "a glittering tinsel rose" | a spangle, Paillette (F14) |
    | "he was too proud to cry out for help while he wore a uniform" | he did not find it proper to shout, being in uniform (F34) |
    | "don't wish for what does not belong to you" | keep your eyes to yourself (F26) |
-   | "Farewell, warrior! ever brave, / Drifting onward to thy grave." | "Fare, Fare, Krigsmand! / Døden skal Du lide!" (see Left out) |
+   | "Farewell, warrior! ever brave, / Drifting onward to thy grave." | "Fare, Fare, Krigsmand! / Døden skal Du lide!": danger, warrior, you must suffer death (F75) |
    | "They shouldered arms" | they hold their muskets in the arm (F3) |
    | "It touched the tin soldier so much to see her that he almost wept tin tears, but he kept them back" | he was close to weeping tin, but it was not proper (F62) |
 
@@ -41,7 +41,7 @@ Andersen. House look: `european`.
 | F9 | Yet he stands just as firmly on his one leg as the others on their two | dog stod han ligesaa fast paa sit ene, som de andre paa deres to | da.txt, paragraph 1 |
 | F10 | He is the one who comes to something remarkable | det er just ham, som bliver mærkværdig | da.txt, paragraph 1 |
 | F11 | Among the many toys on the table, a pretty paper castle catches the eye most | stod meget andet Legetøi; men det, som faldt meest i Øinene, var et nydeligt Slot af Papir | da.txt, paragraph 2 |
-| F12 | Prettiest of all is a little lady in the middle of the open castle door; she too is cut out of paper | en lille Jomfru, som stod midt i den aabne Slotsdør; hun var ogsaa klippet ud af Papir | da.txt, paragraph 2 |
+| F12 | Prettiest of all is a little lady in the middle of the open castle door; she too is cut out of paper | det Nydeligste blev dog en lille Jomfru, som stod midt i den aabne Slotsdør; hun var ogsaa klippet ud af Papir | da.txt, paragraph 2 |
 | F13 | Her skirt is of the sheerest lawn (fine linen); a narrow blue ribbon goes over her shoulder like a piece of drapery (Paull: a scarf) | hun havde et Skjørt paa af det klareste Linon og et lille smalt blaat Baand over Skulderen ligesom et Gevandt | da.txt, paragraph 2 |
 | F14 | In the middle of the ribbon sits a shining spangle as big as her whole face | midt i det sad en skinnende Paillette, lige saa stor som hele hendes Ansigt | da.txt, paragraph 2 |
 | F15 | She stretches out both arms, for she is a dancer | strakte begge sine Arme ud, for hun var en Dandserinde | da.txt, paragraph 2 |
@@ -105,7 +105,8 @@ Andersen. House look: `european`.
 | F71 | Then the tin soldier melts to a lump | saa smeltede Tinsoldaten til en Klat | da.txt, paragraph 28 |
 | F72 | Next day the maid takes out the ashes and finds him as a little tin heart | da Pigen Dagen efter tog Asken ud, fandt hun ham som et lille Tinhjerte | da.txt, paragraph 28 |
 | F73 | Of the dancer there is only the spangle, and it is burnt coal-black | af Dandserinden derimod var der kun Pailletten, og den var brændt kulsort | da.txt, paragraph 28 |
-| F74 | Towards evening all the other tin soldiers go into their box, and the people of the house go to bed | kom alle de andre Tinsoldater i deres Æske og Folkene i Huset gik til Sengs | da.txt, paragraph 5 |
+| F74 | Towards evening all the other tin soldiers go into their box, and the people of the house go to bed | kom alle de andre Tinsoldater i deres Æske og Folkene i Huset gik til Sengs | da.txt, paragraph 4 |
+| F75 | As he sinks, two lines of verse ring in his ears: "Danger, danger, warrior! Death you must suffer!" ("Fare" can be the noun "danger" or the verb "go") | det klang for Tinsoldatens Øre … “Fare, Fare, Krigsmand! … Døden skal Du lide!” | da.txt, paragraphs 21–23 |
 
 ## Characters
 
@@ -115,7 +116,7 @@ The book gives few looks. `silent` marks a proposal for the place and time: a Da
 |---|---|---|---|---|
 | The tin soldier (the hero) | silent: a young man's face; the tale gives none | **One leg** (F8). He stands as firmly on it as the others on two (F9). silent: a painted cast-tin toy about 6 cm tall (our choice: the maid holds him between two fingers, F58); slim, upright; a round, simple, serious young face, small dark eyes, rosy painted cheeks, no moustache; painted light-brown hair under the cap. **His left leg is missing from the hip: smooth metal there, nothing in its place.** The right leg is straight, with a black boot, in the middle under him. No crutch, no peg leg, no second boot; no base plate (our choice). In the stove he is bare grey tin (F67), and already so when the firelight first shows him: the paint never burns off. Bright paint until the fish. In ¶16–18 (our choice) the pictures don't settle where the colours went, the journey or sorrow, for nobody can say: he is wet, small or against the light, and his paint can't be made out | Red and blue uniform (F4); a cap, Kaskjet (F31); a musket with a bayonet, held in his arm (F3, F31, F40, F55, F68). silent: that it stands upright against his side, never sloped over the shoulder; red coat with a blue collar and one row of brass buttons, blue trousers, white crossed belts, a plain black shako with a small peak. **Our choice, not found in any source**: look for a dated picture of a Danish soldier or toy of the 1830s before the sheet is drawn (not seen yet: Vilhelm Pedersen's illustration to this tale, about 1850, on Wikimedia Commons) | Youngest of the brothers, cast last (F2, F8); loves the dancer (F17). Must not look like: the soldier of *Fantasia 2000*, a nutcracker figure with a big jaw, a British guard in a bearskin, or a living boy in uniform |
 | The other twenty-four soldiers | silent: as he is | The living image of each other (F7), two legs each (F9). Shown once or twice, as toys lying in rows in their open box, or a short row standing on the table seen from a little way off | As his (F4) | His brothers, from the same tin spoon (F2) |
-| The little dancer | silent: a young lady, Jomfru (F12) | Cut out of paper (F12); both arms stretched out (F15); stands on the tip of her toe, one leg lifted very high (F23, F16). silent: about the soldier's height; a flat paper figure with a crisp cut edge; round calm face, dark hair in a smooth bun, small dark eyes. From the front the lifted leg goes straight up behind her skirt, so it is hidden from him | A skirt of the sheerest linen, a narrow blue ribbon over the shoulder like a piece of drapery (F13), and in the middle of the ribbon a shining spangle as big as her whole face (F14). silent: white bodice, and the skirt to mid-calf, as dancers' skirts of the 1830s were longer than today's; white paper slippers, no crown, no wings | The one he loves; she never speaks (F63). Must not look like: Disney's ballerina in *Fantasia 2000*; a fairy; a living girl |
+| The little dancer | silent: a young lady, Jomfru (F12) | The prettiest thing on the table, and cut out of paper (F12); both arms stretched out (F15); stands on the tip of her toe, one leg lifted very high (F23, F16). silent: about the soldier's height; a flat paper figure with a crisp cut edge; round calm face, dark hair in a smooth bun, small dark eyes. From the front the lifted leg goes straight up behind her skirt, so it is hidden from him | A skirt of the sheerest linen, a narrow blue ribbon over the shoulder like a piece of drapery (F13), and in the middle of the ribbon a shining spangle as big as her whole face (F14). silent: white bodice, and the skirt to mid-calf, as dancers' skirts of the 1830s were longer than today's; white paper slippers, no crown, no wings | The one he loves; she never speaks (F63). Must not look like: Disney's ballerina in *Fantasia 2000*; a fairy; a living girl |
 | The troll in the snuffbox | silent: no age | Little and black (F25); he springs up out of the box. silent: a small goblin of Danish folk tales, about as tall as the soldier: coal-dark shaggy fur, a big knobbly nose, long tufted ears, thin arms, yellow eyes; from the waist down he stays in the box | silent: none, only his fur | A toy: the pop-up figure in a trick snuffbox (F25), who scolds the soldier (F26). An animal-like goblin: **never a dark-skinned person or a minstrel figure**, and not a jester or a clown like the one in *Fantasia 2000* |
 | The birthday boy | A little boy (F5). silent: about 6 | silent: round rosy face, straight fair hair | silent: a blue linen smock with a white collar, brown breeches, grey stockings | The soldiers are his birthday present (F6); goes down to look with the maid (F32) |
 | The boy at the stove | One of the little boys (F64) | The book does not say which, and it may be the birthday boy. Our choice: show only a small hand and arm, or his back in shadow, so that the picture does not settle it | silent: a plain white shirtsleeve, which any of the boys might have | One of the children of the house (F64, F60): silent: three of them, the same three in ¶7 and ¶17 |
@@ -159,7 +160,7 @@ seen from down where he is.
 | 2 | They were all alike, except one. | F7 |
 | 2 | He had only one leg, for he was made last, and there was not enough tin for two. | F8 |
 | 2 | But on his one leg he stood as firm and steadfast as the others on two. | F9, F24 |
-| 3 | On the table stood a paper castle, and in its doorway a little dancer, cut out of paper too. | F11, F12, F15 |
+| 3 | On the table stood a paper castle, and in its doorway, loveliest of all, a little dancer, cut out of paper too. | F11, F12, F15 |
 | 3 | On her blue ribbon shone a spangle as big as her face. | F13, F14 |
 | 3 | She held one leg up so high that the tin soldier could not see it, and thought she had only one, like him. | F16 |
 | 4 | "That would be a wife for me," he thought. | F17 |
@@ -206,6 +207,8 @@ seen from down where he is.
 | 13 | Nobody was going to say that he had blinked. | F49 |
 | 13 | The boat spun three or four times, filled to the brim, and the water closed over his head. | F50, F51 |
 | 14 | "Now I shall never see the little dancer again," he thought. | F52; ours: that he says it to himself in words (the book: he thought of her, "whom he should never see again") |
+| 14 | And in his ears it rang: "Danger, danger, warrior! | F75 |
+| 14 | Death you must suffer!" | F75 |
 | 14 | Then the paper came apart, and a great fish swallowed him. | F53 |
 | 15 | It was darker in there than under the plank, and very narrow. | F54 |
 | 15 | But the tin soldier lay steadfast, his musket in his arm. | F55 |
@@ -226,7 +229,7 @@ seen from down where he is.
 | 20 | He looked at her, and she looked at him. | F68 |
 | 20 | He felt himself melting, but still he stood steadfast, his musket in his arm. | F68 |
 | 21 | Then the parlour door opened, and the wind caught the little dancer. | F69; ours: which door (the book: a door) |
-| 21 | She flew straight into the stove, and there she was, beside him. | F69; ours: "beside him" (the book: "to the tin soldier"), answering his wish to have her with him in the boat (F42) |
+| 21 | She flew straight into the stove, and there she was, beside him. | F69; ours: "beside him" (the book: "to the tin soldier"), answering his wish in ¶11 to have her with him in the boat |
 | 21 | She blazed up, and was gone. | F70 |
 | 21 | And the tin soldier melted to a lump. | F71 |
 | 22 | Next morning, when the maid took out the ashes, she found him: a little tin heart. | F72; ours: the time of day (the book: the next day) |
@@ -234,8 +237,14 @@ seen from down where he is.
 
 ## Ours
 
-Of the 79 sentences, 71 rest wholly on the book and 8 have something of ours; none is wholly ours. No event and no cause
-is added, and the film ends where Andersen does. The largest first:
+Of the 81 sentences, 73 rest wholly on the book and 8 have something of ours; none is wholly ours. No event, no cause and
+no person is added.
+
+**The last page is Andersen's to the last word.** The maid finds a little tin heart (F72), and the film ends on the
+dancer's spangle, "burnt black as coal" ("brændt kulsort", F73), as the book does. Nothing is said about the heart, and
+there is no sentence of ours after it.
+
+The additions, the largest first:
 
 1. **"Now I shall never see the little dancer again," he thought** (¶14). The book says that he thought of her, "whom he
    should never see again" (F52). We let him think it in words of his own.
@@ -253,12 +262,12 @@ is added, and the film ends where Andersen does. The largest first:
 
 ## Left out
 
-All for length (the Danish has about 1,470 words, the film 908). Nothing that remains has another cause or another order,
-but two cuts shade someone a little:
+All for length (the Danish has about 1,470 words, the film 924). Nothing that remains has another cause or another order,
+but two of these shade someone a little:
 
-- **The troll sounds more like a real goblin than the book's.** "Det var saadant et Kunststykke" (it was a trick box, F25)
-  is not said. Since 2026-12-30 the film calls him "only a little troll on a spring" (¶6), so that nobody takes him for a
-  goblin; that he is black (F24, F25) is left to the picture, where he is a dark little toy.
+- **The troll's blackness and his trick.** In the book he is "en lille sort Trold, det var saadant et Kunststykke", a little
+  black troll, a trick box (F25). The film calls him "only a little troll on a spring" (¶6), so that he is plainly a toy;
+  that he is black is left to the picture.
 - **He is not called modest.** In the book everyone wants to see the remarkable man who has travelled in a fish, "but the
   tin soldier was not at all proud".
 
@@ -268,17 +277,12 @@ What is not told:
   something remarkable" (F10); the castle's windows, trees, looking-glass lake and wax swans; the dancer's
   outstretched arms and thin linen skirt (they are in the Characters table, for the pictures); "she is rather grand"
   and "that is no place for her"; that he lies down at full length behind the snuffbox (F19), which the picture shows.
-- **At night:** the others being put back in the box and rattling to get out; the nutcracker's somersaults, the slate
-  pencil, the canary who talks in verse.
+- **At night:** the other soldiers rattling in their box, because they want to join in and can't get the lid off; the
+  nutcracker's somersaults, the slate pencil, the canary who talks in verse.
 - **In the street:** the terrible speed of the fall; that they would have found him ("he had only to call" says it); how
   hard it rained (F35); the street boy's "He must go sailing!" (F35a).
 - **In the boat:** that his face doesn't change (F40); "Where am I going now?"; that the rat lives under the plank (F43);
   the stream growing stronger, the daylight and the roar ahead; the water up to his neck.
-- **The two lines of verse** that ring in his ears as he sinks: "Fare, Fare, Krigsmand! / Døden skal Du lide!" They
-  come from a children's singing game, "Bro, bro, brille", where the last child through is caught (Danish Wikipedia).
-  "Fare" can be the noun "danger" or the verb "go"; Paull has "farewell". If the owner wants them back, after "Now I
-  shall never see the little dancer again": *And in his ears rang an old song: "Danger, danger, warrior! Death you
-  must endure."* (about 7 s more).
 - **The fish:** the flash like lightning; the market by name; the big knife.
 - **At the end:** the toys and the castle on the table again; the sylph she flies like (the picture would draw a fairy).
 
@@ -297,22 +301,18 @@ What is not told:
 - **He is not quite motionless.** In the book he lies down behind the snuffbox by himself (F19; the film: "from behind a
   snuffbox he watched her") and tightens his grip on the musket (F45). Otherwise the world moves him.
 - **The boy throws him in for no reason** (F64), not because he has only one leg or is broken.
+- **What rings in his ears is no farewell.** Paull has "Farewell, warrior! ever brave". The Danish tells him that he must
+  die: "Fare, Fare, Krigsmand! / Døden skal Du lide!" (F75).
 - **The dancer does not jump to him.** A door opens and the wind takes her (F69).
 - **A spangle, not a tinsel rose** (F14): the rose is Paull's.
 
 ## For the owner
 
-1. **A last line we left out.** The first draft closed with "There had not been enough tin for two legs. But there
-   was enough for a whole heart." The film now ends as the book does, on her spangle "burnt black as coal", and
-   explains nothing. Say so if you want the line back.
-2. **The verse** as he sinks is left out for length and for young children. Say so if it should come back.
-3. **The musket lies in his arm**, as in the Danish ("Geværet i Armen"), and in the captions too (怀里抱着枪). The old
-   English version, and one of our two readers, have it at his shoulder.
-4. **Which boy throws him into the stove** the book does not say, and it may be the birthday boy. The picture won't
+1. **Which boy throws him into the stove** the book does not say, and it may be the birthday boy. The picture won't
    show his face, so that the film doesn't say either.
-5. **His uniform.** The book gives only red and blue, a cap and a bayonet. The cut (red coat, blue collar, white belts, a
+2. **His uniform.** The book gives only red and blue, a cap and a bayonet. The cut (red coat, blue collar, white belts, a
    shako) is our guess, and no source has been found for it yet.
-6. **Length.** 897 words, about 418 s read aloud, a film of about 6 minutes: some 40 s over the usual 380 s.
+3. **Length.** 924 words, about 431 s read aloud, a film of about 6.2 minutes: some 50 s over the usual 380 s.
 
 ## Working notes
 
@@ -329,7 +329,8 @@ were in that gutter!", "How strange the world can be!"), the feeling in small ex
 his own word, love. The joke of "proper" carries the sorrow.
 
 **Refrain.** "His musket in his arm", in the box, the boat, the fish and the stove: Andersen's own all four times (F3, F40,
-F55, F68). "Looked straight ahead" goes with it in the box and the boat (F3, F40).
+F55, F68). "Looked straight ahead" goes with it in the box and the boat (F3, F40). The musket lies in his arm, as in the
+Danish ("Geværet i Armen"), and in the captions too (怀里抱着枪); Paull has it at his shoulder.
 
 | planted | paid off |
 |---|---|
@@ -337,18 +338,20 @@ F55, F68). "Looked straight ahead" goes with it in the box and the boat (F3, F40
 | ¶1 "Tin soldiers!" as the lid comes off the dark box | ¶16 "Tin soldier!" as light breaks into the dark fish |
 | ¶1 muskets in their arms, looking straight ahead | ¶10, ¶15, ¶20 his musket in his arm, in the boat, the fish and the fire |
 | ¶1 red and blue | ¶20 the red and blue are gone |
+| ¶3 loveliest of all, in the doorway of a paper castle | ¶17 there she still is, on one leg; ¶21 she blazes up, and is gone |
 | ¶3 a spangle as big as her face | ¶17 the spangle shining; ¶22 burnt black as coal |
 | ¶3 he thinks she has one leg, like him; ¶5 neither stirs, he "just as steadfast on his one leg" | ¶17 still on one leg: she was steadfast too |
 | ¶4 she lives in a castle, he has only a box | ¶21 the stove, where she comes to him |
 | ¶6 "Just wait till tomorrow!" | ¶7 troll or draught?; ¶11 "This is the troll's doing"; ¶19 it must have been the troll's doing |
 | ¶8 not proper to shout | ¶18 not proper to weep; neither said a word |
 | ¶11 as dark as in his box; "if only the little dancer were here in the boat" | ¶15 darker than under the plank; ¶21 "there she was, beside him", in the light |
+| ¶14 "Death you must suffer!" | ¶20–21 he melts in the stove, not in the water |
 | ¶7 the draught at the window | ¶21 the wind from the door |
 
 **Hinges.** Once there were · They were all alike · On the table · "That would be a wife for me" · At night · The
 clock struck twelve · In the morning · The maid and the little boy · Then came the rain · What waves · Then the boat
 shot under · Out came a great water rat · Where the plank ended · "Now I shall never see the little dancer again" · It
-was darker in there · The fish darted and twisted · She carried him · The tin soldier nearly wept · Then one of the
+was darker in there · The fish darted and twisted · She carried him · It touched the tin soldier so much · Then one of the
 little boys · There he stood · Then the parlour door opened · Next morning.
 
 **The one leg, scene by scene**, so that few pictures depend on counting:
@@ -368,6 +371,5 @@ door until she flies. ¶21: she burns as one bright flare of light, no figure in
 its door is already open.
 
 **Sound.** Words to listen for in the recording: draught (as "draft"), bayonet, spangle, parlour, and toll (¶12), which
-must not sound like "troll" (¶11).
-
-**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 5 5 5 5 5 5 5 4 4. Changed after it: the other soldiers go back in the box (¶5, F74), the troll is plainly a toy on a spring (¶6), and two captions. The text is now 908 words, ~423 s by `storylen.py`, 53 beats; 79 sentences, 71 wholly from the book, 8 partly ours, 0 wholly ours.
+must not sound like "troll" (¶11). The two lines in ¶14 are verse that he hears, not words that he says. They come from a
+children's singing game, "Bro, bro, brille", where the last child through is caught (Danish Wikipedia).

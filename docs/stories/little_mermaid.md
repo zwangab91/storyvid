@@ -68,7 +68,7 @@ Nothing else was used: no film, stage version, picture book or modern retelling.
 | F46 | The witch sits in a slimy clearing by a house of drowned people's white bones, with a toad and fat water-snakes, on her big spongy breast | Midt paa Pladsen var reist et Huus af strandede Menneskers hvide Been, der sad Havhexen og lod en Skruptudse spise af sin Mund … De hæslige fede Vandsnoge kaldte hun sine smaae Kyllinger og lod dem vælte sig paa hendes store, svampede Bryst. | the witch |
 | F47 | The witch knows what she wants and calls it foolish; she shall have her will, because it will bring her misfortune; the witch laughs loud and horribly | “Jeg veed nok, hvad du vil!” sagde Havhexen, “det er dumt gjort af dig! alligevel skal du faae din Villie, for den vil bringe dig i Ulykke, min deilige Prindsesse. … loe Hexen saa høit og fælt | the witch |
 | F48 | The drink will turn her tail into legs | Jeg skal lave dig en Drik, med den skal du, før Sol staaer op, svømme til Landet, sætte dig paa Bredden der og drikke den, da skilles din Hale ad og snerper ind til hvad Menneskene kalde nydelige Been | the witch |
-| F49 | Every step will be as if she trod on a sharp knife | hvert Skridt du gjør, er som om du traadte paa en skarp Kniv | the witch |
+| F49 | Every step will be as if she trod on a sharp knife, so that her blood must flow; if she will suffer all this, the witch will help her | hvert Skridt du gjør, er som om du traadte paa en skarp Kniv, saa dit Blod maatte flyde. Vil du lide alt dette, saa skal jeg hjælpe dig? | the witch |
 | F50 | She can never again be a mermaid, never go down to her sisters and her father's castle | da kan du aldrig mere blive en Havfrue igjen! du kan aldrig stige ned igjennem Vandet til dine Søstre og til din Faders Slot | the witch |
 | F51 | The first morning after he marries another her heart will break and she will be foam on the water | den første Morgen efter at han er gift med en anden, da maa dit Hjerte briste, og du bliver Skum paa Vandet. | the witch |
 | F52 | "I will do it," she says, pale as death | “Jeg vil det!” sagde den lille Havfrue og var bleg, som en Død. | the witch |
@@ -77,9 +77,9 @@ Nothing else was used: no film, stage version, picture book or modern retelling.
 | F55 | "Put out your little tongue, and I will cut it off in payment" | ræk frem din lille Tunge, saa skjærer jeg den af, i Betaling | the witch |
 | F56 | The witch cuts out her tongue; she can neither sing nor speak | “Der har du den!” sagde Hexen og skar Tungen af den lille Havfrue, som nu var stum, kunde hverken synge eller tale. | the witch |
 | F57 | The drink looks like the clearest water and shines in her hand like a star | den saae ud som det klareste Vand! … den skinnende Drik, der lyste i hendes Haand, ligesom det var en funklende Stjerne | the witch |
-| F58 | Everyone in the castle must be asleep; she takes one flower from each sister's bed and rises | de sov vist Alle derinde … Hun sneeg sig ind i Haven, tog een Blomst af hver af sine Søstres Blomsterbed, kastede med Fingren tusinde Kys henimod Slottet og steeg op igjennem den mørkeblaa Sø. | the farewell |
+| F58 | Everyone in the castle must be asleep, but she dares not go to them, now that she is mute and leaving them for ever; it is as if her heart would break with sorrow; she takes one flower from each sister's bed, throws a thousand kisses towards the castle and rises | de sov vist Alle derinde, men hun vovede dog ikke at søge dem, nu hun var stum og vilde for altid gaae bort fra dem. Det var, som hendes Hjerte skulde gaae itu af Sorg. Hun sneeg sig ind i Haven, tog een Blomst af hver af sine Søstres Blomsterbed, kastede med Fingren tusinde Kys henimod Slottet og steeg op igjennem den mørkeblaa Sø. | the farewell |
 | F59 | Before sunrise she climbs the prince's marble steps; the moon shines | Solen var endnu ikke kommet frem, da hun saae Prindsens Slot og besteg den prægtige Marmortrappe. Maanen skinnede deiligt klart. | the steps |
-| F60 | She drinks, and it is as if a two-edged sword went through her | Den lille Havfrue drak den brændende skarpe Drik, og det var, som gik et tveægget Sværd igjennem hendes fine Legeme, hun besvimede derved og laae, som død. | the steps |
+| F60 | She drinks, and it is as if a two-edged sword went through her; she faints and lies as if dead | Den lille Havfrue drak den brændende skarpe Drik, og det var, som gik et tveægget Sværd igjennem hendes fine Legeme, hun besvimede derved og laae, som død. | the steps |
 | F61 | When the sun shines over the sea she wakes, and the prince stands right before her | Da Solen skinnede hen over Søen, vaagnede hun op, og hun følte en sviende Smerte, men lige for hende stod den deilige unge Prinds | the steps |
 | F62 | Her tail is gone, she has the prettiest small white legs; she is naked and wraps herself in her long hair | saae, at hendes Fiskehale var borte, og at hun havde de nydeligste smaae, hvide Been, nogen lille Pige kunde have, men hun var ganske nøgen, derfor svøbte hun sig ind i sit store, lange Haar | the steps |
 | F63 | The prince asks who she is; she looks at him gently and sadly with dark-blue eyes, for she cannot speak | Prindsen spurgte, hvem hun var, og hvorledes hun var kommet her, og hun saae mildt og dog saa bedrøvet paa ham med sine mørkeblaae Øine, tale kunde hun jo ikke. | the steps |
@@ -117,7 +117,7 @@ Nothing else was used: no film, stage version, picture book or modern retelling.
 | F95 | Unseen she kisses the bride's forehead, smiles at the prince, and rises with the others to a rose-red cloud | Usynlig kyssede hun Brudens Pande, smiilte til ham og steeg med de andre Luftens Børn op paa den rosenrøde Sky, som seilede i Luften. | the air |
 | F96 | "We may come there sooner too," whispers one | “Ogsaa tidligere kunne vi komme der!” hviskede een. | the last words |
 | F97 | Unseen they float into people's houses where there are children | “Usynligt svæve vi ind i Menneskenes Huse, hvor der er Børn | the last words |
-| F98 | For every day they find a good child who gives its parents joy, their time is shortened; when they smile over it, a year is taken from the three hundred; a naughty, wicked child makes them weep, and every tear adds a day | for hver Dag vi finde et godt Barn, som gjør sine Forældre Glæde og fortjener deres Kjærlighed, forkorter Gud vor Prøvetid … maae vi da af Glæde smile over det, da tages et Aar fra de tre hundrede, men see vi et uartigt og ondt Barn, da maae vi græde Sorgens Graad, og hver Taare lægger en Dag til vor Prøvetid! | the last words |
+| F98 | For every day they find a good child who gives its parents joy and deserves their love, God shortens their time of trial; when they smile over it, a year is taken from the three hundred; a naughty, wicked child makes them weep, and every tear adds a day | for hver Dag vi finde et godt Barn, som gjør sine Forældre Glæde og fortjener deres Kjærlighed, forkorter Gud vor Prøvetid … maae vi da af Glæde smile over det, da tages et Aar fra de tre hundrede, men see vi et uartigt og ondt Barn, da maae vi græde Sorgens Graad, og hver Taare lægger en Dag til vor Prøvetid! | the last words |
 | F99 | The child does not know when they fly through the room | Barnet veed ikke, naar vi flyve gjennem Stuen | the last words |
 | F100 | Her long hair streams loose | Sit lange flagrende Haar | the witch's forest |
 | F101 | The old queen's silver crown | den gamle Bedstemoder med Sølvkronen paa Hovedet | the voyage |
@@ -139,17 +139,24 @@ Nothing else was used: no film, stage version, picture book or modern retelling.
 | F117 | The prince and his bride look for her and gaze sadly into the foam | hun saae Prindsen med sin smukke Brud søge efter hende, veemodig stirrede de paa det boblende Skum | the air |
 | F118 | The Sea King's crown | Havkongen, med sin Krone paa Hovedet | the palace |
 | F119 | The prince tells her she is dearest to him and they will never part; if he ever had to choose a bride, it would sooner be her | “Jo, du er mig kjærest,” sagde Prindsen … aldrig ville vi skilles! … skulde jeg engang vælge en Brud, saa blev det snarere dig | the palace; the voyage |
-| F120 | She knew now where he lived; many an evening and night she sat under his marble balcony and watched him in the clear moonlight, when he thought he was quite alone | Her sad hun og saae paa den unge Prinds, der troede, han var ganske ene i det klare Maaneskin | da.txt |
-| F121 | What is loveliest here, her fish's tail, they find ugly up on earth; there one must have two clumsy props, called legs | din Fiskehale, finde de hæsligt deroppe paa Jorden, de forstaae sig nu ikke bedre paa det, man maa der have to klodsede Støtter, som de kalde Been | da.txt |
-| F122 | "Yes," says the little mermaid with a trembling voice, thinking of the prince and of winning an undying soul | “Ja!” sagde den lille Havfrue med bævende Stemme, og tænkte paa Prindsen og paa at vinde en udødelig Sjæl. | da.txt |
-| F123 | At night, when the others slept, she went out on the broad marble stair and cooled her burning feet in the cold sea water | det kjølede hendes brændende Fødder, at staae i det kolde Søvand | da.txt |
-| F124 | One night her sisters came, arm in arm, and sang so sorrowfully, and she waved to them | Een Nat kom hendes Søstre Arm i Arm, de sang saa sorrigfuldt, idet de svømmede over Vandet, og hun vinkede af dem | da.txt |
-| F125 | The girl who found him belongs to the holy temple | hun hører det hellige Tempel til | da.txt |
-| F126 | His parents require the journey | mine Forældre forlange det | da.txt |
-| F127 | The bells rang in the big white building, and many young girls came through the garden | Nu ringede Klokkerne i den store hvide Bygning, og der kom mange unge Piger gjennem Haven | da.txt |
+| F120 | She knew now where he lived; many an evening and night she sat under his marble balcony and watched him in the clear moonlight, when he thought he was quite alone | Her sad hun og saae paa den unge Prinds, der troede, han var ganske ene i det klare Maaneskin | the longing |
+| F121 | What is loveliest here, her fish's tail, they find ugly up on earth; there one must have two clumsy props, called legs | din Fiskehale, finde de hæsligt deroppe paa Jorden, de forstaae sig nu ikke bedre paa det, man maa der have to klodsede Støtter, som de kalde Been | the soul |
+| F122 | "Yes," says the little mermaid with a trembling voice, thinking of the prince and of winning an undying soul | “Ja!” sagde den lille Havfrue med bævende Stemme, og tænkte paa Prindsen og paa at vinde en udødelig Sjæl. | the witch |
+| F123 | At night, when the others slept, she went out on the broad marble stair and cooled her burning feet in the cold sea water | det kjølede hendes brændende Fødder, at staae i det kolde Søvand | the palace |
+| F124 | One night her sisters came, arm in arm, and sang so sorrowfully, and she waved to them | Een Nat kom hendes Søstre Arm i Arm, de sang saa sorrigfuldt, idet de svømmede over Vandet, og hun vinkede af dem | the palace |
+| F125 | The girl who found him belongs to the holy temple | hun hører det hellige Tempel til | the palace |
+| F126 | His parents require the journey | mine Forældre forlange det | the voyage |
+| F127 | The bells rang in the big white building, and many young girls came through the garden | Nu ringede Klokkerne i den store hvide Bygning, og der kom mange unge Piger gjennem Haven | the shore |
 | F128 | On the wedding night she dances as beautifully as never before; the knives in her feet hurt less than her heart | aldrig havde hun dandset saa herligt; det skar som skarpe Knive i de fine Fødder, men hun følte det ikke; det skar hende smerteligere i Hjertet | the wedding |
 | F129 | For him she had left her people and her home and given her lovely voice, and he had no thought of it | for hvem hun havde forladt sin Slægt og sit Hjem, givet sin deilige Stemme og daglig lidt uendelige Qvaler, uden at han havde Tanke derom | the wedding |
-| F130 | On the ship she sees the prince and his bride looking for her; sadly they gaze at the foam, as if they knew | hun saae Prindsen med sin smukke Brud søge efter hende, veemodig stirrede de paa det boblende Skum | da.txt, near the end |
+| F130 | On the ship she sees the prince and his bride looking for her; sadly they gaze at the foam, as if they knew | hun saae Prindsen med sin smukke Brud søge efter hende, veemodig stirrede de paa det boblende Skum | the air |
+| F131 | "You will be glad for my happiness, for you love me most of them all," the prince says to the little mermaid when he has found his bride | Du vil glæde dig ved min Lykke, thi du holder meest af mig blandt dem Alle! | the voyage |
+| F132 | People's souls rise to unknown lovely places as the sea people rise out of the sea and see the people's lands | ligesom vi dykke op af Havet og see Menneskenes Lande, saaledes dykke de op til ubekjendte deilige Steder | the soul |
+| F133 | At the prince's hand she climbs as light as a bubble, and bears the pain gladly | men det taalte hun gjerne; ved Prindsens Haand steeg hun saa let, som en Boble | the palace |
+| F134 | The sea witch may perhaps be able to help her | hun kan maaskee raade og hjælpe! | the decision |
+| F135 | The witch says what she wants: to be rid of her tail and have legs, so that the prince may fall in love with her and she may get him and an undying soul | Du vil gjerne af med din Fiskehale og istedetfor den have to Stumper at gaae paa ligesom Menneskene, for at den unge Prinds kan blive forliebt i dig og du kan faae ham og en udødelig Sjæl! | the witch |
+| F136 | If she does not win the prince's love, so that for her he forgets father and mother, clings to her with his whole mind and lets the priest join their hands as man and wife, she gets no undying soul | vinder du ikke Prindsens Kjærlighed, saa han for dig glemmer Fader og Moder, hænger ved dig med sin hele Tanke og lader Præsten lægge Eders Hænder i hinanden, saa at I blive Mand og Kone, da faaer du ingen udødelig Sjæl! | the witch |
+| F137 | Each of the little princesses has her own small plot in the garden to dig and plant as she likes; one shapes hers like a whale, another like a little mermaid | Hver af de smaa Prindsesser havde sin lille Plet i Haven, hvor hun kunde grave og plante, som hun selv vilde; een gav sin Blomsterplet Skikkelse af en Hvalfisk, en anden syntes bedre om, at hendes lignede en lille Havfrue | the garden |
 
 ## Characters
 
@@ -165,19 +172,19 @@ the prince's black (F21).
 
 | who | age | look | clothes | who they are to the others |
 |---|---|---|---|---|
-| The little mermaid, under the sea | the youngest of six (F6); fifteen when she first rises (F16); older when she drinks: fruit ripens and snow melts in between, and the book says no more (F33). silent: about a year older | the most beautiful of the six, skin clear and fine as a rose petal, eyes blue as the deepest sea, a fish's tail and no feet (F6); long streaming hair (F100); quiet and thoughtful (F9). silent: the hair's colour, in the book and now in the text too, so it is fixed only here and on the sheet: **pale sand-gold, never red**; long, loose and straight to below the waist, parted in the middle; a slight girl with a small, still, listening face; the tail **silver-grey with a shell-pink sheen**. **Not like the famous film mermaid**: never red, copper or auburn hair, no swept-over fringe, no purple shell top, no bright green tail, no big glossy cartoon eyes, no animal friend beside her | silent: the sea-grass tunic, hers the cream of dry sea-grass with a narrow band of small red sea flowers at the neck (F17: her red flowers suited her better than the pearls). The pearl-petalled lily wreath (F17) and the long silver-white veil (F112) of the book are cut and are not drawn | youngest granddaughter of the old queen, youngest daughter of the Sea King; the prince never learns that she saved him (F69) |
+| The little mermaid, under the sea | the youngest of six (F6); fifteen when she first rises (F16); older when she drinks: fruit ripens and snow melts in between, and the book says no more (F33). silent: about a year older | the most beautiful of the six, skin clear and fine as a rose petal, eyes blue as the deepest sea, a fish's tail and no feet (F6); long streaming hair (F100); quiet and thoughtful (F9). silent: the hair's colour; neither the book nor the text gives one, so it is fixed only here and on the sheet: **pale sand-gold, never red**; long, loose and straight to below the waist, parted in the middle; a slight girl with a small, still, listening face; the tail **silver-grey with a shell-pink sheen**. **Not like the famous film mermaid**: never red, copper or auburn hair, no swept-over fringe, no purple shell top, no bright green tail, no big glossy cartoon eyes, no animal friend beside her | silent: the sea-grass tunic, hers the cream of dry sea-grass with a narrow band of small red sea flowers at the neck (F17: her red flowers suited her better than the pearls). The pearl-petalled lily wreath (F17) and the long silver-white veil (F112) of the book are cut and are not drawn | youngest granddaughter of the old queen, youngest daughter of the Sea King; the prince never learns that she saved him (F69) |
 | The little mermaid, on land | silent: about sixteen | the same face, blue eyes and pale sand-gold hair; no tail; small white legs and feet (F62); silent from now on (F56); walks and dances lightly, looks gently and sadly (F63) | on the steps: wrapped in her long hair (F62), with the cream sea-grass tunic falling to her knees under it (ours: she is never shown bare). In the palace: silk and muslin (F65): a plain long white muslin gown with long sleeves and a pale blue silk sash, small, flat slippers. At the wedding and on the last night: silk and gold (F75): the same cut in ivory silk with gold thread | to the prince a dear child and foundling, never a bride (F67) |
 | The little mermaid, daughter of the air | the same | the same face and long pale hair; a transparent body like the others' (F89), the red clouds and the sun showing through it (F87); no tail, **no wings** (F88), feet lost in the drift of her gown. Clear, wet tears on her cheeks for the first time (F94) | silent: a long loose gown like thin mist lit rose and gold by the dawn | one of the daughters of the air |
 | Her five sisters | a year apart, all older (F13): sixteen to twenty when she is fifteen | mermaids with fish's tails (F6), long beautiful hair (F78). silent, to tell them apart (no red hair on any): the eldest tall, dark-brown hair, pearl-grey tail; the second round-faced, black hair, blue-grey tail; the third, the boldest (F111), broad-shouldered, light-brown hair, sand-brown tail; the fourth, not so bold (F111), small, ash-blonde hair, pale-green-grey tail; the fifth slender, honey-brown hair, white-silver tail. **On the last night**: all five pale, their hair cut off raggedly at the ear (F78) | silent: the same sea-grass tunic in five colours: moss, blue, amber, violet, white | sisters of the little mermaid |
 | Their grandmother, the old queen | old; silent: about seventy in looks | a wise woman, proud of her rank, twelve oysters on her tail (F5), white hair (F102), a silver crown (F101). silent: upright, a lined kind face, hair in one long white plait, a grey-silver tail | silent: a sea-grass tunic in deep blue-green with long sleeves (hers alone has sleeves) | the Sea King's mother; she brings up the six princesses (F5) |
 | The Sea King | silent: old enough to have six daughters, his mother's son | named only in the first lines; the film need not show him. The book gives him a crown (F118) and nothing else. If he is drawn: a grey-bearded merman in a long sea-grass robe. **No trident, no bare muscular chest, no stormy temper** | as above | father of the six, a widower (F5) |
-| The prince | about sixteen on the night of the ship: "surely not much over" (F21). silent: about a year older at the wedding | big black eyes (F21), black hair (F103), a high fine forehead (F27). silent: an open, friendly face, hair tied at the neck with a dark ribbon | silent: a knee-length claret-red velvet coat with a little gold braid, a cream waistcoat, white breeches and stockings, buckled shoes; after the wreck the shirt and breeches, wet. **Not like the famous film prince**: no open white shirt with a red sash and blue trousers, no boots, no sheepdog | he believes another girl saved him (F68, F73); he loves the little mermaid as a child (F67), and in the book he also feeds her hopes (F119; Left out) |
+| The prince | about sixteen on the night of the ship: "surely not much over" (F21). silent: about a year older at the wedding | big black eyes (F21), black hair (F103), a high fine forehead (F27). silent: an open, friendly face, hair tied at the neck with a dark ribbon | silent: a knee-length claret-red velvet coat with a little gold braid, a cream waistcoat, white breeches and stockings, buckled shoes; after the wreck the shirt and breeches, wet. **Not like the famous film prince**: no open white shirt with a red sash and blue trousers, no boots, no sheepdog | he believes another girl saved him (F68, F73); he loves the little mermaid as a child (F67), tells her openly that she is like that girl, whom alone he can love (F68), and that they will never part (F119); he means no harm and never knows what she has done for him (F69, F129) |
 | The young girl from the shore, who is the king's daughter and the bride: **one person** | a young girl (F31), the youngest of the girls there (F68); silent: about sixteen or seventeen | fine clear skin, long dark lashes, black-blue faithful eyes (F72). The little mermaid is like her (F68), so (ours) the same pale sand-gold hair, but always plaited up in a crown round her head, so that nobody mixes them up; a little taller, a warm open face. **She is honest: not the witch in disguise, no dark-haired rival** | silent: on the shore a plain white school dress and a short white veil (F71: she is being brought up in a holy temple); as princess a pale-blue silk gown; as bride a white silk gown with gold thread, a long train (F75) and a small wreath | the neighbouring king's daughter (F70); she found the prince on the shore (F31, F73) |
 | The girls and people on the shore | many young girls come through the garden (F110); the girl fetches more people (F31) | silent: four or five near us and more behind, each different in height, face and hair; none with the bride's crown of plaits | silent: white school dresses; two gardeners in shirts and straw hats | they lead the prince in |
-| The sea witch | silent: old | a big spongy breast (F46), black blood (F106); a toad and fat water-snakes about her (F46). silent: a heavy old sea-woman with grey-green skin like wet stone, small sharp eyes, long tangled brown hair like kelp; the book does not say what she has below, so she sits in the mud among weeds and it is not seen. **Never octopus arms, purple skin, cropped white hair, a black evening gown, two eels, or a shell that holds the voice** | silent: a heavy shawl of old fishing net and brown kelp up to the neck | feared by the little mermaid (F43). She wishes her ill: what she says is true, but she grants the wish because it will bring misery, and laughs (F47). No kindly gruffness in her face |
-| The daughters of the air | silent: ageless | a hundred, transparent and lovely (F87), without wings, floating by their own lightness (F88), voices like melody (F88). silent: young women's faces, all different, shapes as thin as breath on glass, the dawn's rose and gold showing through. **Not angels (no wings, no halos), not ghosts, not insect-winged fairies** | silent: long loose gowns that thin out into mist | they take the little mermaid in (F91, F93); each earns her own soul in three hundred years (F116) |
+| The sea witch | silent: old | a big spongy breast (F46), black blood (F106); a toad and fat water-snakes about her (F46). silent: a heavy old sea-woman with grey-green skin like wet stone, small sharp eyes, long tangled brown hair like kelp; the book does not say what she has below, so she sits in the mud among weeds and it is not seen. **Never octopus arms, purple skin, cropped white hair, a black evening gown, two eels, or a shell that holds the voice** | silent: a heavy shawl of old fishing net and brown kelp up to the neck | feared by the little mermaid (F43). She wishes her ill, but what she says is true, and she names the price before the bargain is made (F49, F50, F51); she grants the wish because it will bring misery, and laughs (F47; the laugh is not in the text). No kindly gruffness in her face |
+| The daughters of the air | silent: ageless | a hundred, transparent and lovely (F87), without wings, floating by their own lightness (F88), voices like melody (F88). silent: young women's faces, all different, shapes as thin as breath on glass, the dawn's rose and gold showing through. **Not angels (no wings, no halos), not ghosts, not insect-winged fairies** | silent: long loose gowns that thin out into mist | they take the little mermaid in (F91, F93); they have no undying soul either (F91), and each earns her own in three hundred years (F116) |
 | The sailors and wedding guests | silent: grown men and women | silent: each different | silent: sailors in short jackets and kerchiefs, guests in the prince's period | the ship's people |
-| The child in the last pictures | silent: about six | ours: one sleeping child in a small bed | silent: a white nightgown | nobody in the book; stands for the children in F97 |
+| The children in the last pictures (¶23) | silent: about six | the book gives a good child, who gives its parents joy, and a naughty, wicked one (F98). ours: one of each, in two different houses, unlike in face and hair | silent: plain house clothes or a white nightgown of the late 1700s | nobody else in the tale; the children into whose houses the daughters of the air float unseen (F97, F99) |
 
 ## Places and things
 
@@ -187,19 +194,19 @@ the prince's black (F21).
 | The Sea King's castle | in the deepest place; coral walls, tall pointed amber windows, a roof of mussel shells with a pearl in each (F3) | no golden organ-pipe palace |
 | Her window | one tall pointed amber window of the castle, standing open (F4, F14); fish swim in | no glass, no cave full of collected human things |
 | Her garden | a round bed like the sun with only shining red flowers (F8), on fine blue sand under a blue light, among fire-red and dark-blue trees (F7) | the marble boy of the book is cut and is not drawn |
+| Her sisters' gardens | each has her own plot beside hers, one shaped like a whale, one like a little mermaid (F137); she takes one flower from each (F58, ¶11). silent: five kinds of sea flower in the five colours of the sisters' tunics | no sister awake, nobody at the window |
 | The ship of the birthday | three masts (F19), a hundred coloured lanterns in the rigging (F20), over a hundred rockets (F22); breaks apart, the mast snapped (F23) | no steamship |
 | The shore | a small still bay with fine white sand by a cliff; tall stones standing out of the water; a white church or cloister with lemon and orange trees and palms; green woods; blue mountains with snow (F28, F29, F30) | no writing on the building |
 | The witch's forest | trees and bushes half animal, half plant, every branch a long slimy arm that grips (F44); bare grey sand and whirlpools before it (F107) | no human hands and no skeletons in the pictures; the bones of the book are told in Left out |
 | The witch's place | a slimy clearing, her house of bleached white bones (F46): silent for the film: show only a low pale crooked hut in the dark, so that it can't be read as people | no cauldron full of souls, no glowing contract |
 | The drink | the clearest water, shining like a star in her hand (F57). silent: in a small round glass flask with a stopper of shell | not green, not bubbling |
-| The five flowers | one from each sister's bed (F58). silent: five small sea flowers, one in each sister's colour, held together in one hand | no scent (F11) |
-| The prince's palace | pale-yellow shining stone, gilded domes, pillars; great marble steps, one flight straight down into the sea (F104) | no fairy-tale castle with blue pointed towers |
+| The prince's palace | pale-yellow shining stone, gilded domes, pillars; great marble steps, one flight straight down into the sea (F104): she drinks there, wakes there, goes up them at the prince's hand and cools her feet at the foot of them | no fairy-tale castle with blue pointed towers |
 | The meeting with the princess | on land, in the neighbouring king's splendid city, days after the ship came in (F114). silent: a palace terrace above the harbour | not on the ship |
 | The wedding ship | coloured lamps on the wedding evening (F115); amidships on deck a tent of gold and purple (F76) with a purple curtain (F82). "Purpur" is probably a red purple (the book calls the sun seen from below a "Purpur-Blomst"): not confirmed in a dictionary | the wedding itself is on land (F75, F76) |
 | The knife | one sharp knife from the witch (F79). silent: short, plain, dark blade, held low; never seen pointed at anyone | no blood |
 | The foam | white sea-foam: on her hair (F30), what the sea people become (F37), what she becomes (F85) | |
 | The rose-red cloud | sails in the morning air (F95) | |
-| The child's room | ours: a small old-time bedroom at night, a window standing open, a thin white curtain moving | no flowers in the room (the scent comes in from outside), no toys or things of today |
+| The children's rooms | the book: the room they fly through ("Stuen", F99). ours: a small old-time room in each of two houses, a window, a thin white curtain that moves as they pass | nobody in the room looks at them: the child never knows (F99); no toys or things of today |
 
 ## Lines
 
@@ -220,53 +227,57 @@ the prince's black (F21).
 | 4 | That night a storm broke the ship apart, and the prince sank. | F23 |
 | 4 | For a moment she was glad: he was coming down to her! | F24 |
 | 4 | But people cannot live in the water, and she held his head above the waves till morning. | F24, F25, F26 |
-| 5 | She kissed his forehead, laid him on the white sand, and hid behind the rocks. | F27, F28, F30 |
-| 5 | A young girl came out of a white temple, and found him. | F29, F31, F71; ours: "temple" already here, for the book's white building, "a church or a cloister"; the prince calls it the holy temple later |
+| 5 | She kissed his forehead, laid him on the sand, and hid behind the rocks. | F27, F28, F30 |
+| 5 | A young girl came out of a white temple, and found him. | F29, F31, F68, F127; ours: "a temple" already here, where the book says "a church or a cloister" and lets the prince call it the holy temple later |
 | 5 | He woke, and smiled at all who came, but not out to sea. | F31, F32 |
 | 5 | He did not know that a mermaid had saved him. | F32 |
-| 6 | Night after night she watched him from the moonlit water below his palace, and more and more she came to love people. | F34, F120 |
-| 6 | "Do people live for ever?" she asked her grandmother. | F35 |
+| 6 | Night after night she watched him from the moonlit water below his palace. | F120 |
+| 6 | "If people do not drown," she asked her grandmother, "do they live for ever?" | F35 |
 | 6 | "No. | F36 |
-| 6 | But they have a soul, and a soul lives for ever. | F38 |
-| 6 | It rises through the clear air to the shining stars. | F38 |
+| 6 | But they have a soul that lives for ever, and it rises to the stars, as we rise through the water. | F38, F132 |
 | 6 | We have none. | F37 |
 | 6 | We live three hundred years, and then we are only foam on the sea." | F37 |
 | 7 | "I would give all my three hundred years," said the little mermaid, "to be human for one day, and then rise to the stars." | F38, F39; ours: "the stars", her grandmother's word, for the heavenly world |
 | 7 | "Only a man who loved you above all, and married you, could give you a soul," said her grandmother. | F40 |
 | 7 | "That can never be. | F41 |
 | 7 | Up there they think a fish's tail is ugly." | F121 |
-| 8 | One creature might help her: the sea witch, whom she had always feared. | F43 |
-| 8 | "I will dare anything," she thought, "to win the prince, and a soul." | F43, F113 |
-| 8 | She swam to her through a forest of grasping branches. | F44, F45 |
-| 9 | "I know what you want," said the witch. | F47 |
-| 9 | "You shall have it, for it will bring you misery. | F47 |
-| 9 | My drink will give you legs, but every step will be like treading on knives, and you can never come home. | F48, F49, F50 |
-| 9 | And if the prince marries another, the next morning your heart will break, and you will be foam on the sea." | F51 |
+| 8 | She had always feared the sea witch. | F43 |
+| 8 | "But I will dare anything," she thought, "to win the prince, and a soul." | F43 |
+| 8 | She swam to her, through a forest of grasping branches. | F44, F45 |
+| 9 | "You want the prince, and a soul," said the witch. | F47, F135 |
+| 9 | "You shall have legs, for they will bring you misery. | F47, F48 |
+| 9 | Every step will be like treading on knives, and you can never come home. | F49, F50 |
+| 9 | And if he marries another, the next morning you will be foam on the sea." | F51 |
 | 10 | "I will do it," she said, pale as death. | F52 |
-| 10 | "Then pay me with your voice," said the witch. | F53 |
+| 10 | "Then pay me with your voice." | F53 |
+| 10 | "What shall I have left?" | F54 |
+| 10 | "Your speaking eyes," said the witch. | F54 |
 | 10 | "Put out your little tongue." | F55 |
-| 10 | The witch took it, and gave her a drink that shone like a star. | F56, F57; ours: "took" for the book's "cut off", so that it is clear but not shown |
+| 10 | After that she could neither sing nor speak, but in her hand was a drink that shone like a star. | F56, F57 |
 | 11 | Her sisters were asleep. | F58 |
 | 11 | She picked one flower from each of their gardens, and swam up into the moonlight. | F58, F59 |
-| 11 | On the prince's marble steps she drank, and it went through her like a sword. | F59, F60 |
+| 11 | On the prince's marble steps, she drank. | F59, F60 |
 | 11 | At sunrise she woke. | F61 |
 | 11 | Her tail was gone, and there stood the prince. | F61, F62 |
 | 11 | "Who are you?" he asked. | F63; ours: said aloud, where the book reports it |
 | 11 | She could only look at him with her sad blue eyes. | F56, F63 |
-| 12 | In his palace she danced as no one had ever danced, and every step was like treading on knives. | F64, F66 |
+| 12 | He took her hand. | F64 |
+| 12 | Light as a bubble, she went up beside him, and every step was like treading on knives, as the witch had said. | F64, F133 |
 | 12 | At night she cooled her burning feet in the sea, and her sisters came swimming, arm in arm, and sang to her. | F123, F124 |
-| 13 | The prince loved her as one loves a dear child, and never thought of making her his queen. | F67 |
+| 12 | She could not sing with them, and she could never go home. | F50, F56; ours: the two things she has given up, said while her sisters are there |
+| 13 | The prince loved her as one loves a dear child. | F67 |
 | 13 | "You are like the girl who saved my life," he said. | F68 |
-| 13 | "I can love only her, and she belongs to the temple." | F68, F125 |
-| 13 | And she could not tell him. | F56, F69 |
-| 14 | Then his parents sent him over the sea to meet a king's daughter, and the little mermaid sailed with him. | F70, F126 |
-| 14 | At last the princess came. | F114 |
-| 14 | She had been brought up far away, in the holy temple. | F71 |
-| 14 | She was the girl who had found him. | F31, F73 |
-| 14 | "It is you!" he cried. | F73 |
-| 14 | The little mermaid kissed his hand, and felt her heart breaking. | F74 |
+| 13 | "I can love only her. | F68 |
+| 13 | But you and I shall never part." | F119 |
+| 13 | And he never thought of making her his queen. | F67 |
+| 13 | Then his parents sent him over the sea to meet a king's daughter, and the little mermaid sailed with him. | F70, F126 |
+| 14 | At last the princess came, from the white temple where she had been at school. | F29, F71, F114, F125; ours: "at school" for "brought up there in all royal virtues" |
+| 14 | "It is you!" cried the prince. | F73 |
+| 14 | "You saved me on the shore!" | F73 |
+| 14 | And the little mermaid could not tell him. | F56, F69; ours: set here, at his cry; in the book she thinks "he does not know that I saved his life" when he first speaks of the girl |
+| 14 | She kissed his hand, and felt her heart breaking. | F74 |
 | 15 | The wedding bells rang. | F75 |
-| 15 | That night on the ship she danced more beautifully than ever, and her heart hurt more than her feet. | F76 F128 |
+| 15 | That night on the ship she danced as no one had ever danced, and her heart hurt more than her feet. | F66, F76, F128; ours: "as no one had ever danced" said of the last dance; the book says it of her first, in the palace, and here that she had never danced so beautifully |
 | 15 | For him she had left her home and given her voice, and he never knew. | F129 |
 | 16 | Then all was quiet, and she stood waiting for the sun that would be her death. | F77 |
 | 16 | Up came her sisters. | F78 |
@@ -285,52 +296,48 @@ the prince's black (F21).
 | 19 | Above her floated a hundred lovely beings, and the red clouds shone through them. | F87 |
 | 19 | She had a body like theirs, rising out of the foam. | F89 |
 | 20 | "Who are you?" she asked, and she had a voice again. | F90; ours: the prince's question of ¶11, for the book's "To whom am I coming?" |
-| 20 | "We are the daughters of the air," they said. | F91 |
-| 20 | "We have no souls either, but we do not need anyone to give us one. | F91 |
-| 20 | With three hundred years of good deeds we can make our own. | F91, F116 |
-| 20 | We blow cool winds over the hot lands, and carry the scent of flowers. | F92 |
-| 20 | Little mermaid, you too have tried with your whole heart to do good. | F93 |
-| 20 | You have suffered, and you bore it, and so you have risen to us. | F93 |
-| 20 | Now you can make a soul of your own." | F93 |
+| 20 | "The daughters of the air," they said. | F91 |
+| 20 | "We have no souls either, but no one has to give us one. | F91 |
+| 20 | We make our own, by doing good. | F91, F116 |
+| 20 | You have tried with your whole heart, and suffered, and now you can make yours." | F93 |
 | 21 | She lifted her arms to the sun, and for the first time she felt tears. | F94 |
-| 21 | On the ship, the prince and his bride were looking for her, and gazing sadly down at the foam. | F130 |
+| 21 | Down on the ship the prince and his bride were looking for her, and gazing sadly at the foam. | F130 |
 | 21 | Unseen, she kissed the bride's forehead, smiled at the prince, and floated up to a rose-red cloud. | F95 |
-| 22 | "In three hundred years we shall rise to the stars," they said. | F38, F108; ours: "the stars", the grandmother's word of ¶6, for God's kingdom; "they said" (the book names no speaker) |
-| 22 | "Perhaps sooner," whispered one. | F96 |
-| 22 | "We fly into the houses where children live. | F97 |
-| 22 | When a child is unkind, we weep, and every tear adds a day. | F98 |
-| 22 | But a good child makes us smile, and then we have a whole year less to wait." | F98 |
-| 23 | The child never knows. | F99; ours: said by a daughter of the air in the book, here by the teller |
-| 23 | Perhaps the little mermaid is still flying. | F93; ours: "still", the story carried into the listener's own time (told in 1837: three hundred years are not over) |
-| 23 | Now and then a little breeze comes in at the open window, and it smells of flowers. | F92, F97; ours: the last picture, the coolness and the scent they carry, felt in a child's room |
+| 22 | "We blow cool winds over the hot lands," they told her, "and carry the scent of flowers. | F92; ours: told on the cloud, a moment later than in the book |
+| 22 | In three hundred years we shall float like this into God's kingdom." | F108 |
+| 23 | "Perhaps sooner," whispered one. | F96 |
+| 23 | "Unseen, we float into the houses where children live, and the child never knows that we are flying through the room. | F97, F99 |
+| 23 | When we find a good child, we smile for joy, and that takes a whole year away. | F98 |
+| 23 | But when we see a naughty, unkind child, we weep for sorrow, and every tear adds a day." | F98 |
 
 ## Ours
 
-11 of the 98 sentences have something of ours, none of them wholly by the count of the Lines table; the two in the last
-paragraph are ours in all but their materials. The largest first:
+11 of the 97 sentences have something of ours, and none is ours alone. No event, no cause and no person is changed by an addition.
 
-1. **The last two sentences** (¶23): "The little mermaid may be flying still. Now and then a little breeze comes in at the
-   open window, and it smells of flowers." The coolness, the scent, the houses with children and the three hundred years
-   are Andersen's; that she flies today, and the breeze in the child's room, are ours. "May" keeps it a possibility. They
-   add no event and no moral. "The child never knows", before them, is a daughter's sentence in the book; here the teller
-   says it.
-2. **"The stars" for heaven** (¶7, ¶22). The book has her wish for "the heavenly world" (F39) and the daughters of the air
-   float "into God's kingdom" (F108). The film says both times "rise to the stars", the grandmother's own picture of where
-   souls go (F38). God is not named anywhere (For the owner).
-3. **The white temple on the shore** (¶5). The book says "a church or a cloister" there, and "the holy temple" when the prince
-   speaks of the girl later (F29, F125). The film calls it a temple from the start, so that the girl is known again.
-4. **Her resolve on the way** (¶8): she thinks these words at home in the book, and of the same two things again at the
-   witch's forest (F43, F113).
-5. Small ones: her nights at the window and her sisters' leaving made one moment (¶2); "she took it" for "cut off" (¶10);
-   the scent of flowers and "Who are you?" said aloud, where the book reports them (¶2, ¶11); and her own "Who are you?" to
-   the daughters of the air, the prince's question again, where the book has "To whom am I coming?" (¶20, F90).
+**How the film ends.** As the book does. She becomes foam and rises to the daughters of the air (¶18–21), and the last words are theirs:
+God's kingdom in three hundred years, the good child's year, the naughty child's tears (¶22–23, F108, F96–F99). The film's last
+sentence is the second half of the book's own last sentence, and nothing of ours comes after it.
 
-On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on)
-and found all eleven natural. Two places where a cut had lost the sense got the book's own words back: why a king's daughter was
-at the temple (¶14, F71), and that she will be a mermaid again, without which "come home" contradicts the witch (¶15, F80).
+The additions, the largest first:
 
-No spoken line is invented: every other speech is a shortened translation of a speech in the book. No event, cause or
-person is changed by an addition; what the cuts do is under Left out.
+1. **"The stars" for heaven, in her wish** (¶7). The book has her wish for a share in "the heavenly world" (F39). The film says "rise
+   to the stars", the grandmother's own picture of where souls go (F38). At the end it says "God's kingdom", as the book does (¶22, F108).
+2. **"And the little mermaid could not tell him"** (¶14) stands at his cry to the princess. In the book she thinks "he does
+   not know that I saved his life" when he first talks of the girl (F69); at his cry it only has her kiss his hand (F74).
+3. **"She could not sing with them, and she could never go home"** (¶12). Both are facts of the witch's bargain (F50, F56);
+   that they are said while her sisters sing to her is ours.
+4. **The white temple on the shore** (¶5, ¶14). The book says "a church or a cloister" there, and "the holy temple" when the
+   prince speaks of the girl later (F29, F125). The film calls it a white temple both times, so that the girl is known again;
+   "at school" (¶14) is for "she was brought up there and learned all royal virtues" (F71).
+5. **"She danced as no one had ever danced"** (¶15). The book says these words of her first dance, in the palace (F66); of the
+   wedding night it says that she herself had never danced so beautifully (F128). One dance is told, the last.
+6. Small ones: her nights at the window and her sisters' leaving made one moment (¶2); the scent of flowers and the prince's "Who are
+   you?" said aloud, where the book reports them (¶2, ¶11); her own "Who are you?" to the daughters of the air, the prince's
+   question again, where the book has "To whom am I coming?" (¶20, F90); and what the daughters do for the hot lands told on the
+   cloud, a moment later than in the book (¶22, F92).
+
+No spoken line is invented: every speech is a shortened translation of a speech in the book, or the book's reported words said aloud.
+What the cuts do is under Left out.
 
 **For the pictures only**, not in the text: the sea-grass tunics on every mermaid (the book dresses them only in oysters, a
 wreath and a veil, F5, F17, F112, and has her naked on the steps, F62); her pale sand-gold hair, and the bride's the same,
@@ -339,24 +346,28 @@ child and its room.
 
 ## Left out
 
-The book is more than eight times the film's length (about 8,000 Danish words to about 950). Two things are moved: her
-voice, from the ball to ¶1, and her resolve, from the garden to the forest (¶8). No event that remains has another cause,
-but three people come out a little different:
+The book is about eight times the film's length (about 8,000 Danish words to about 1,100). The rules of the tale are told beforehand, as in
+the book: the grandmother says what a soul is, what foam is, and that only a man who loves her above all and marries her can give
+her a soul (¶6–7); the witch names the price before the bargain, the knives and the way home that is closed, and what happens if he marries
+another (¶9). One thing is moved forward: that no one sings so sweetly, from the ball to ¶1. No event that remains has another cause, but
+four people come out a little different:
 
-- **The prince is plainer than in the book.** There he feeds her hopes without seeing it: he kisses her, says she is dearest
-  to him, that they will never part, and that if he had to choose a bride it would sooner be her (F119); she believes it,
-  since the girl belongs to the temple and will never come out into the world. In the film he says at once that he can love
-  only the other girl. So she has less hope to lose, and he less to answer for.
-- **The witch is a little milder.** Her ill will is told ("for it will bring you misery", F47). Left out: "it is foolish of
+- **The prince is plainer than in the book.** He says, as there, that she is like the girl who saved him, that he can love only that girl
+  (F68), and that they two will never part (F119). Left out: that he kisses the little mermaid and calls her dearest to him, that she
+  almost drives the other's picture out of his soul, that he would sooner choose her than any other bride (F119), and what he says to her in
+  his joy: "You will be glad for my happiness, for you love me most of them all" (F131).
+- **The witch is a little milder.** Her ill will is told ("for they will bring you misery", F47), and so is the price. Left out: "it is foolish of
   you", her loud and horrible laugh, her house of drowned people's bones, the toad fed from her mouth, the snakes, her
-  own black blood in the brew. That the little mermaid has always feared her is told now (¶8, F43).
-- **Her sisters do not say "he or you must die"** (F81). "The sun that would be her death" (¶15) still tells it.
+  own black blood in the brew.
+- **The grandmother** says that such a love can never be (F41). Left out: "you must not go and think of that", and that they are much happier
+  in the sea than people are.
+- **Her sisters do not say "he or you must die"** (F81). "The sun that would be her death" (¶16) still tells it.
 
 In the book's order:
 
 - **The sea and the castle**: the church towers piled up to the surface, the living plants, the castle's coral, amber
-  and pearl roof (drawn, not told); the grandmother's pride and her oysters; the sisters' own gardens; her round garden
-  like the sun (drawn); her long hair (drawn).
+  and pearl roof (drawn, not told); the grandmother's pride and her oysters; the shapes of the sisters' gardens (F137); her round
+  garden like the sun (drawn); her long hair (drawn).
 - **The marble boy** from a wreck, the rose-red weeping willow beside it, and the prince's likeness to him. Her longing
   for the world above is still there before she sees the prince.
 - **The grandmother's joke** that birds are fishes that sing.
@@ -366,33 +377,35 @@ In the book's order:
 - **On the ship**: the music, the sailors' dance, the cabin window, the cannon; that she first thinks the storm is fun;
   the planks that could have crushed her. **On the shore**: the warm sun she lays his head in, the sea-foam on her hair.
 - **The time after**: her silence, her going back to the bay, telling a sister, the friend who knows the prince, the
-  sisters showing her his palace, the fishermen's praise of him. Her nights near his palace are in ¶6 (F120).
-- **In the talk about souls**: that the sea people live longer than people do; that the soul passes over from the husband
-  while he still keeps his own (F40); the green reed that cannot grow again, "we are much happier than they are", the
-  priest (told as "married you"); the two "clumsy props" that people must have to be thought beautiful.
+  sisters showing her his palace, the fishermen's praise of him; that she comes to love all people more and more (F34). Her
+  nights near his palace are in ¶6 (F120).
+- **In the talk about souls**: that people die sooner than the sea people do (F36); the priest who joins their hands, and that the man keeps his
+  own soul while he gives her one (F40); the green reed that cannot grow again; the two "clumsy props" that one must have up there to be thought
+  beautiful (F121).
 - **The court ball** and her singing there.
 - **The way to the witch**: the whirlpools, the hot mud, the drowned men's bones and the strangled little mermaid in
-  the branches; her fear, and the courage she finds (F113). **At the witch's**: that tomorrow would be too late for a year;
-  "What have I left then?" and the answer, her lovely shape, her floating walk and her speaking eyes (F54); the pain
-  foretold; the drop that would burst the branches.
-- **The farewell**: that she dares not go in to them, now that she is mute and leaving for ever; the thousand kisses to the
-  castle. **On the steps**: the swoon, and that she is naked and wraps herself in her long hair (F62).
-- **In the palace**: the slave girls who sing and dance, her grief that he claps for them; "my little foundling"; the
-  velvet cushion outside his door; the man's suit he has made for her, the rides and the mountains with bleeding feet; her
-  grandmother's and father's visits from the water (her burning feet in the sea and her sisters' singing are in ¶12).
-- **The voyage and the city**: that people say he is to marry;
-  that he does not want the princess before he sees her; his talk of the deep, the night at the rail, the cabin boy; the
-  feasts, and the princess who is long in coming; "you will be glad for my happiness".
+  the branches; her fear at its edge, and the courage she finds (F113). **At the witch's**: that tomorrow would be too late for
+  a year; the pain of the change, like a sword, and the witch's question whether she will suffer all this (F49), to which "I will do it" is the
+  answer; her lovely shape and her floating walk, named with her speaking eyes (F54); that her heart will break (F51; it is felt in ¶14);
+  the drop that would burst the branches.
+- **The farewell**: that she dares not go in to her sisters, now that she is mute and leaving for ever, that her heart is near breaking, and
+  the thousand kisses she throws (F58). The flower from each garden is told (¶11). **On the steps**: the pain like a two-edged sword, that
+  she faints and lies as if dead (F60; it can be drawn), and that she is naked and wraps herself in her long hair (F62).
+- **In the palace**: that she bears the pain gladly (F133); the slave girls who sing and dance, her grief that he claps for them; her own dance
+  before him (F66: only the last one is told, ¶15); "my little foundling"; her thought that it was she who carried him over the sea (F69); the
+  velvet cushion outside his door; the man's suit he has made for her, the rides and the mountains with bleeding feet; her grandmother's and
+  father's visits from the water (her burning feet in the sea and her sisters' singing are in ¶12).
+- **The voyage and the city**: that people say he is to marry; that he does not want the princess before he sees her; his talk of the deep, the
+  night at the rail, the cabin boy; the feasts, and the princess who is long in coming.
 - **The wedding**: the bishop, the lamps, the bride's train in her hands; the ship lit up as on the first night; the endless night
-  without thought or dream that waits for one with no soul. (Her last and most beautiful dance, and that he had no thought of
-  what she gave, were cut too; they are back since 2026-12-30: ¶15, F128, F129.)
+  without thought or dream that waits for one with no soul.
 - **In the sisters' speech**: the warm blood on her feet that would make the tail grow; the grandmother's hair fallen
   out from grief.
 - **The waves shining red** like drops of blood where the knife falls, and **her last look at the prince** (F85).
 - **Among the daughters of the air**: the plague in the hot lands, "refreshment and healing", "Poor little mermaid"; that a
-  mermaid's soul hangs on a power outside her (F91); the prince and his bride looking sadly into the foam (F117; it can be
-  drawn under the kiss); that a good child is one who gives its parents joy and deserves their love, and that it is God who
-  shortens the time.
+  mermaid's soul hangs on a power outside her (F91; the grandmother has told it, ¶7); that she has raised herself up to them (F93: ¶19 shows
+  it); that the prince and his bride look into the foam as if they knew (F130); that a good child is one who gives its parents joy and deserves
+  their love, and that it is God who shortens the time (F98).
 
 ## Not what people remember
 
@@ -400,15 +413,15 @@ In the book's order:
   Andersen's or change it. She becomes foam (F85), and then: "den lille Havfrue følte ikke til Døden" (F86). She rises to
   the daughters of the air.
 - **Children have a part in the ending** (F98): a good child takes a year from the three hundred, a naughty one's tears add
-  days. The film keeps both halves (¶22).
-- **She wants a soul as much as the prince.** "Alt vil jeg vove for at vinde ham og en udødelig Sjæl!" (F43). In the
+  days. The film keeps both halves, in the book's order, and ends on the tears as the book does (¶23).
+- **She wants a soul as much as the prince.** "Alt vil jeg vove for at vinde ham og en udødelig Sjæl!" (F43; ¶8). In the
   best-known film she wants the prince and the world on land.
 - **No three days and no kiss.** The witch sets no time and asks for a marriage; the danger is his wedding to someone
   else: "den første Morgen efter at han er gift med en anden, da maa dit Hjerte briste" (F51).
 - **The voice is not caught in a shell.** The witch cuts out her tongue (F55, F56), and she never gets that voice back
   in the sea; she speaks again only in the air (F90).
 - **Every step hurts** like a knife, all her life on land (F49, F64).
-- **The witch wishes her ill, but she is no enemy queen.** What she says is true. She grants the wish "for den vil bringe
+- **The witch wishes her ill, but she is no enemy queen.** What she says is true, and she says it before the bargain (F49, F50, F51). She grants the wish "for den vil bringe
   dig i Ulykke", because it will bring misery, and laughs (F47); later she sells the sisters the knife. She never disguises
   herself, never fights, and is never beaten.
 - **The other girl is not a trick.** She truly found him on the shore, and she is good; the prince is mistaken only
@@ -419,16 +432,14 @@ In the book's order:
 
 ## For the owner
 
-1. **The last two sentences are ours** (¶23): she may be flying still, and the breeze at the window. The book ends
-   with ¶22, on the naughty child's tears; the film turns the two children round there, so that the good child's year comes last.
-2. **God is not named.** Andersen has "Guds Sol" and "Guds Rige"; the film has the sun, and "the stars" for heaven (¶7,
-   ¶22). If you want the book's word in ¶22: "In three hundred years we shall float into God's kingdom."
-3. **The naughty child is told** (¶22), as in the book. It is the part that scolds; many tellings drop it. Without it the
-   three hundred years could only grow shorter.
-4. **Her hair**: the book gives no colour and the text no longer does. The sheet proposes pale sand-gold, never red.
-5. **Length**: about 510 s (1,094 words), a film of about 7.4 minutes, the longest of this round. To bring it to 6.4: strike
-   her nights in the sea with her sisters' song (¶12), "Up there they think a fish's tail is ugly" (¶7) and the storm's
-   "For a moment she was glad" (¶4). Each is the book's own.
+1. **The last sentence is the one that scolds** (¶23): the naughty, unkind child whose every tear adds a day. The book itself ends
+   there; many tellings drop it. Without it the three hundred years could only grow shorter.
+2. **God is named once**, where the book names His kingdom (¶22, "Guds Rige"). Andersen's "Guds Sol" is "the sun" (¶21), and her wish for "the
+   heavenly world" is to "rise to the stars" (¶7).
+3. **Her hair**: neither the book nor the text gives a colour. The sheet proposes pale sand-gold, never red.
+4. **Length**: about 514 s (1,102 words), at the 60-beat limit, a film of about 7.4 minutes. If it must be shorter, "What
+   shall I have left?" and its answer (¶10), or "Up there they think a fish's tail is ugly" (¶7), can go without making anything else untrue.
+5. **"Put out your little tongue"** (¶10) is the book's own line; the act itself falls between two sentences.
 
 ## Working notes
 
@@ -436,66 +447,75 @@ In the book's order:
 will not take another's life to save her own; and what she thought only someone else's love could give her, she is
 allowed to make herself, by doing good. The feeling at the end: grief that turns, quietly, into light and air.
 
-**Ending.** Last picture: a sleeping child, an open window at night, a thin curtain lifted by a breeze. Last line: "and
-it smells of flowers." What it turns: the girl who stood at her open window looking up, in a sea where flowers have no
-scent, now comes in at an open window as the scent of flowers. The bargain she offered (three hundred years for a
-soul) is the very one she is given. The meaning is said once, by the daughters of the air: "We make our own, by three
-hundred years of doing good."
+**Ending.** Last pictures: the daughters of the air passing unseen through children's rooms, a smile over one child, tears over another. Last
+line: "and every tear adds a day", the book's. What it turns: she who had no tears (¶2) can weep, and it is the listener's own good or bad day
+that counts; the bargain she offered (three hundred years for a soul) is the very one she is given. The meaning is said once, by the daughters
+of the air: "no one has to give us one. We make our own, by doing good" (¶20).
 
 **Register.** Andersen: lyrical and close, plain words, short sentences at the hardest places; the narrator never tells
 the listener what to feel.
 
 | planted | paid off |
 |---|---|
-| ¶1 the garden red as the sun | ¶19 the sun warm on the foam; ¶21 her arms lifted to it |
-| ¶1 no one in the sea sang so sweetly | ¶10 given away; ¶12 she could not tell him; ¶20 she had a voice again |
-| ¶2 up above, the flowers have a scent | ¶20 they carry the scent of flowers; ¶23 the last word |
-| ¶2 alone at her open window, looking up | ¶23 the breeze at the open window |
-| ¶2 a mermaid has no tears | ¶21 for the first time she felt tears; ¶22 every tear adds a day |
-| ¶3 light as a bubble she rose | ¶19 rising out of the foam |
-| ¶5 he did not know that a mermaid had saved him; the young girl | ¶12 "the girl who saved my life"; ¶14 "It is you!" |
-| ¶6 a soul rises to the shining stars; ¶7 her wish to rise there | ¶22 "In three hundred years we shall rise to the stars" |
-| ¶6 we are only foam on the sea | ¶18 her body melts into foam; ¶19 she rises out of it |
-| ¶7 three hundred years for a soul; only someone else could give it | ¶20 three hundred years, and a soul of her own making |
-| ¶9 you can never come home | ¶15 "you will be a mermaid again, and can come home"; ¶17 the knife thrown away |
-| ¶9 the morning after he marries another | ¶15 the sun that would be her death |
-| ¶11 one flower from each sleeping sister's garden | ¶15 the sisters' hair given for her |
+| ¶1 no one in the sea sang so sweetly | ¶10 given away; ¶12 she could not sing with them; ¶14 she could not tell him; ¶20 she had a voice again |
+| ¶2 up above, the flowers have a scent | ¶22 they carry the scent of flowers |
+| ¶2 their long hair streaming | ¶16 their long hair was gone |
+| ¶2 a mermaid has no tears | ¶21 for the first time she felt tears; ¶23 every tear adds a day |
+| ¶3 light as a bubble, she rose | ¶12 light as a bubble, she went up beside him (the book's own echo, F18, F133); ¶19 rising out of the foam |
+| ¶5 he smiled at all who came, but not out to sea; he did not know | ¶13 "the girl who saved my life"; ¶14 "You saved me on the shore!"; ¶21 unseen, she smiles at him |
+| ¶5 the white temple | ¶14 the white temple where the princess had been at school |
+| ¶5 she kissed his forehead | ¶17 the little mermaid kissed his forehead |
+| ¶6 a soul lives for ever and rises, as we rise through the water; ¶7 her wish | ¶22 "In three hundred years we shall float like this into God's kingdom" |
+| ¶6 we are only foam on the sea; ¶9 you will be foam on the sea | ¶18 her body melts into foam; ¶19 she rises out of it |
+| ¶7 "I would give all my three hundred years" | ¶22 three hundred years; ¶23 perhaps sooner |
+| ¶7 only a man who loved her above all could give her a soul | ¶13 "I can love only her"; ¶20 "no one has to give us one. We make our own" |
+| ¶9 every step like treading on knives | ¶12 "as the witch had said"; ¶15 her heart hurt more than her feet |
+| ¶9 you can never come home | ¶11 a flower from each sister's garden; ¶12 she could never go home; ¶16 "you will be a mermaid again, and can come home"; ¶17 the knife thrown away |
+| ¶9 the next morning you will be foam | ¶16 the sun that would be her death |
+| ¶10 "Your speaking eyes" | ¶11 she could only look at him |
 
 **Hinge test** (first words): Far out at sea · Up above · At last she was fifteen · That night · She kissed his
-forehead · And more and more · I would give all · Through a forest · I know what you want · I will do it · She took one
-flower · In his palace · Then he was sent · The wedding bells rang · She drew back the curtain · She leapt · The sun
-rose · Who have I come to? · She lifted her arms · In three hundred years · The child never knows.
+forehead · Night after night · I would give all my three hundred years · She had always feared the sea witch · You want the prince · I will do
+it · Her sisters were asleep · He took her hand · The prince loved her · At last the princess came · The wedding bells rang · Then all was
+quiet · She drew back the curtain · She leapt · The sun rose · Who are you? · She lifted her arms · We blow cool winds · Perhaps sooner.
 
 **For the pictures** (`directing.md`):
 - Fix the cast sheets from the Characters table before the keyframes: left alone, the image model will draw the famous
-  red-haired film mermaid, and the text no longer says what colour her hair is. The little mermaid needs three sheets or
+  red-haired film mermaid, and the text does not say what colour her hair is. The little mermaid needs three sheets or
   visuals (sea, land, air), the sisters two (long hair, cut hair). State the eyes in each (the house look asks for small
   dark ones).
 - ¶4 the storm: dark bands of paper water, no Great Wave; show the ship already broken rather than breaking.
 - ¶6-7 the soul and the foam: seen through her window (star-shimmer far up through dark water; foam on a moonlit
   surface), never a thought bubble.
-- ¶9 the witch: a cold pleasure in her face, no motherly warning; no knives in the picture.
+- ¶8 the forest: she darts through the reaching branches, small and quick; no hands among them, no bones.
+- ¶9 the witch: a cold pleasure in her face, no motherly warning; what she foretells (knives, foam, a wedding with another) is not
+  drawn, not even in a thought bubble: the two faces are enough.
 - ¶10 the tongue: never shown, and no glowing voice in a shell. The witch's closed hand and the little mermaid with her
-  fingers on her lips, the drink shining between them.
-- ¶11 the sword is a figure of speech: show her face, then her lying on the steps. The tail to legs: two pictures with the
-  sunrise between them, no melting change in one shot.
-- ¶12 pain: in her face, and in the picture after the dance (she stands still, one hand on a pillar), no blades and no
-  blood.
-- ¶14 two places: the ship at sea with the two of them on deck; then on land, in the neighbouring king's city, the
-  princess coming out to meet him and the little mermaid beside him. Not on deck (F114).
-- ¶15 the bells: the wedding is on land; the ship is that night. The sisters in the water with hair cut short at the ear.
-- ¶16 the knife: held low, dark, small in the frame; the sleepers fully dressed on cushions, seen from a little way
+  fingers on her lips, the drink shining between them. "Your speaking eyes": close on her eyes.
+- ¶11 the farewell: the castle dark and still, she alone in the sisters' gardens with five different flowers in her hand and the drink in the
+  other; then rising toward the moon. The tail to legs: two pictures with the sunrise between them, no melting change in one shot. The drink is
+  drunk from behind or from a little way off.
+- ¶12 going up: his hand holding hers, her small bare feet on the marble, the light walk that everyone sees; the pain only in
+  her face, no blades and no blood. At night: she sits alone on the lowest marble step with her feet in the dark water, the
+  five sisters come close, singing, their hair long and loose; she does not sing.
+- ¶13 he tells her of the girl: the two of them in the palace, he looking past her, she at him; no picture of the shore in a bubble.
+- ¶13-14 two places: the ship at sea with the two of them on deck; then on land, in the neighbouring king's city, the
+  princess coming towards him and the little mermaid beside him, between the two of them or just behind. Not on deck (F114).
+  "It is you!" is said to the princess. She has the girl's face and crown of plaits of ¶5.
+- ¶15 the bells: the wedding is on land; the ship is that night, the lamps lit, the dance seen whole.
+- ¶16 the sisters in the water with hair cut short at the ear.
+- ¶16-17 the knife: held low, dark, small in the frame; the sleepers fully dressed on cushions, seen from a little way
   off, in a tent amidships on deck; the flight of the knife may be cut at the ripple far out.
 - ¶18 the leap: small and from behind, against the red sky, then only the foam on calm water.
-- ¶19 the others show through: rose and gold tissue paper laid over the clouds; no wings, no halos.
-- ¶21 the prince and his bride stand at the rail looking down into the foam (F117) while she kisses the bride's forehead.
-- ¶22 "the stars" are where souls go: at most a few last stars paling in the morning sky.
-- ¶23 no figure is needed in the last shot; the curtain lifts, and the child smiles in its sleep.
+- ¶19 the others show through: rose and gold tissue paper laid over the clouds; no wings, no halos. Give it time: nobody
+  speaks in this paragraph.
+- ¶21 the prince and his bride stand at the rail looking down into the foam (F130) while she kisses the bride's forehead.
+- ¶22 she flies with the others while they speak: over a hot land, over a garden, up into the light. No gate, no throne, no figure of God.
+- ¶23 the rooms: the daughters of the air drift through, clear as breath, and the child does not look up. The naughty child may tease a cat
+  or snatch a toy, nothing worse; the tears are theirs, falling as light drops in the air.
 
 **Captions.** 小人鱼 throughout, never the film title's 小美人鱼; the king is 海底的国王 (海王 is slang today); the
 daughters of the air are 天空的女儿, which answers the title 海的女儿. Translated by us from the English and the Danish,
 with no existing Chinese translation used.
 
 **Sound check.** No names to misread. "breast" (¶17) and "leapt" (¶18) are the only words to listen for.
-
-**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 4 5 4 5 5 4 4 4 4. Changed after it: the two long paragraphs of the feast and the wedding night are four (¶12 to ¶16), the daughters of the air speak closer to the Danish (¶20), the prince and his bride look for her in the foam (F130), and the last two sentences are shorter. The text is now 1,131 words, ~527 s by `storylen.py`, 60 beats; 98 sentences, 87 wholly from the book, 11 partly ours, 0 wholly ours.

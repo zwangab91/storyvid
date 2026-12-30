@@ -144,7 +144,7 @@ None of them may look like a figure from a studio film, television version or st
 | 2 | Of this Emperor they always said, "He is in his dressing room." | F4 |
 | 3 | One day two swindlers came to the city. | F5 |
 | 3 | They said they could weave the loveliest cloth in the world. | F6 |
-| 3 | "But there is one strange thing about it," they said. | F7; ours: their claim in direct speech |
+| 3 | "But there is one strange thing about it," they said. | F7; ours: their claim in direct speech, opened like a warning |
 | 3 | "Anyone who is not fit for his job cannot see it. | F7; ours: the same |
 | 3 | And anyone who is unforgivably stupid cannot see it either." | F7; ours: the same |
 | 4 | "In clothes like that, I could see who is not fit for his job, and tell the clever from the stupid!" thought the Emperor. | F8 |
@@ -197,7 +197,7 @@ None of them may look like a figure from a studio film, television version or st
 | 17 | You would think you had nothing on, but that is just the beauty of it." | F38 |
 | 18 | Off came all his fine clothes, and in front of the great mirror, piece by piece, the swindlers dressed him in nothing. | F40, F41 |
 | 18 | "What a perfect fit!" said all his courtiers, and he turned round and round, as if he saw it. | F41, F42, F44 |
-| 19 | Two chamberlains felt along the floor for the long train of his coat, and walked after him, holding up the air. | F45, F46; ours: that they are two |
+| 19 | Two chamberlains felt along the floor, as if they were picking up the long train of his coat, and walked after him, holding up the air. | F45, F46; ours: that they are two |
 | 20 | Then the Emperor walked out in the great procession, under his splendid canopy. | F46 |
 | 20 | "How marvellous the Emperor's new clothes are!" said everyone in the street and at the windows. | F46 |
 | 20 | None of the Emperor's clothes had ever been such a success. | F47 |
@@ -214,14 +214,21 @@ None of them may look like a figure from a studio film, television version or st
 
 ## Ours
 
-Of the 75 rows of the Lines table, 63 are wholly the book's and 12 hold something of ours; none is ours entirely, and five
-of the 12 are only reported speech said aloud. No event, cause or person is ours. The largest first:
+Of the 76 rows of the Lines table, 64 are wholly the book's and 12 hold something of ours; none is ours entirely, and five
+of the 12 are only reported speech said aloud. No event, cause or person is ours.
+
+**The last page is Andersen's to the last word.** The film ends where the book ends, on "carrying the train that was not
+there at all" ("bar paa Slæbet, som der slet ikke var", F52). The sentence before the last, "And he held himself more
+proudly than ever", is his own too, but of 1850, not 1837 (F53). Nobody laughs, nobody is caught, nobody repents, and no
+moral is said, in the book or in the film.
+
+The additions, the largest first:
 
 1. **What he wears in the pictures from ¶18 on: his crown, a long white shirt and white drawers.** In the book he takes
-   off all his clothes (F41), and the narrator now says the same: "Off came all his fine clothes", then "in his new
-   clothes", then "he hasn't got any clothes on". The narration never mentions the crown or the underclothes, so the
-   sheet, the storyboard and every picture prompt have to. Vilhelm Pedersen drew him crowned and in a shirt too (source
-   6); the drawers are ours alone.
+   off all his clothes (F41), and the narrator says the same: "Off came all his fine clothes", and then the child, "he
+   hasn't got any clothes on". The narration never mentions the crown or the underclothes, so the sheet, the storyboard
+   and every picture prompt have to. Vilhelm Pedersen drew him crowned and in a shirt too (source 6); the drawers are
+   ours alone.
 2. **The bell and the two coats** (¶2 only): blue at ten, red at eleven, as an example of the book's "en Kjole for hver
    Time paa Dagen" (F3). Nothing later depends on them. That he wears the blue one again on the morning of the
    procession is for the pictures only.
@@ -236,21 +243,21 @@ of the 12 are only reported speech said aloud. No event, cause or person is ours
 
 Every face, age and garment marked `silent` in the tables above is ours too.
 
-**Not ours, though not in the text of 1837:** "And he held himself more proudly than ever" (¶25) is Andersen's own sentence
-of 1850 (F53). "But he did not say so", said of the Emperor in ¶14, is the book's as well (F31: "he would not say that he
-could see nothing").
+**Not ours, though it may look so:** "But he did not say so", said of the Emperor in ¶14, is the book's as well (F31: "he
+would not say that he could see nothing").
 
 ## Left out
 
 For length, unless another reason is given. No event, cause or order that remains is changed, but some cuts shade people:
 
-- **The Emperor is a little vainer and less of a ruler.** Half of his plan is gone: the clothes would also show him which men
-  in his realm were not fit for their office (F8). The film keeps the clever and the stupid. His funny feeling in ¶6 is
-  likewise about stupid people only, not the unfit (F13).
+- **The Emperor's** funny feeling in ¶6 is about stupid people only, not also about the unfit (F13). The film has both
+  tests in the swindlers' claim (¶3), in his plan (¶4) and in his own fright (¶14).
 - **The swindlers are a little less greedy**: they do not ask a second time for money, silk and gold, which goes into their
   pockets ("De stak Alt i deres egne Lommer").
-- **The chamberlains may look foolish where the book makes them afraid**: they carry air because they dare not let on that
-  they see nothing (F45). The picture should show it in their faces.
+- **Why the chamberlains pretend.** The film says that they pretend ("as if they were picking up the long train"), not
+  that they do it because they dare not let on that they see nothing (F45). The picture should show it in their faces.
+- **Why nobody in the crowd says anything**: else he would have been unfit for his office, or very stupid (F47). ¶20 stops
+  at "And nobody said so"; the reason has been given in ¶3 and ¶7.
 - **The old minister** fears only that he is stupid, not also that he is unfit for his office; the second official and the
   Emperor have that fear. **The second official** lies to the Emperor only, not first to the swindlers' faces (F26).
 
@@ -267,8 +274,7 @@ What else is not told:
   undress (F40).
 - That the grand gentlemen come with him in the morning (F37). They speak in ¶18, so the picture shows them from ¶17.
 - The Chief Master of Ceremonies, and the Emperor's "I am ready" (F43, F44). The canopy he announces is there in ¶20.
-- The crowd's praise of the train and the fit (F46). (Why nobody in the crowd speaks, F47, is back since
-  2026-12-30: without it the people in the street seem wiser than the ministers.)
+- The crowd's praise of the train and the fit (F46).
 - "Røst": in the book the father bids them hear the *voice* of the innocent (F49).
 - Andersen's other changes for 1850, among them the train tied on round his waist, and the whisper quoted.
 
@@ -310,7 +316,7 @@ there. At the end we laugh, and feel a small pinch: the grown-ups know now, and 
 two solemn men behind him with their hands closed on air. Last lines: "And he held himself more proudly than
 ever. And the chamberlains walked behind him, carrying the train that was not there at all." It turns the opening round:
 the man with a coat for every hour walks through the street without one, and prouder than ever. The test he
-meant for others ("I could tell the clever from the stupid") has tested him. No moral is said.
+meant for others ("tell the clever from the stupid") has tested him. No moral is said.
 
 **The register.** Dry comedy: short plain sentences, a narrator who never raises an eyebrow and never explains a joke.
 No sarcasm, no modern slang, no lyrical weather.
@@ -318,12 +324,12 @@ No sarcasm, no modern slang, no lyrical weather.
 | Planted | Paid off |
 |---|---|
 | ¶1 all his money for new clothes; ¶2 a coat for every hour | ¶18 "Off came all his fine clothes"; ¶21 "he hasn't got any clothes on" |
-| ¶2 he cares only to show off his new clothes | ¶20 he shows himself to the whole city "in his new clothes" (in the picture: his underclothes) |
-| ¶3 the unfit and the stupid cannot see it; ¶4 "I could tell the clever from the stupid" | ¶14 "Am I stupid? Am I not fit to be Emperor?" |
+| ¶2 he cares only to show off his new clothes | ¶20 he shows himself to the whole city, and everyone praises "the Emperor's new clothes" (in the picture: his underclothes) |
+| ¶3 the unfit and the stupid cannot see it; ¶4 "I could see who is not fit for his job, and tell the clever from the stupid!" | ¶14 "Am I stupid? Am I not fit to be Emperor?" |
 | ¶6 "he had nothing to fear for himself" | ¶14 "Am I stupid?" |
-| ¶17 one empty hand each, "as if something hung from it" | ¶19 and ¶25 the chamberlains' empty hands |
-| ¶7 everyone longs to see how stupid his neighbour is | ¶20 nobody in the crowd says that he sees nothing |
-| ¶8 "But he did not say so"; ¶14 the same | ¶20 "nobody said so"; ¶21 the child says so |
+| ¶17 one empty hand each, "as if something hung from it" | ¶19 "as if they were picking up the long train"; ¶25 the chamberlains' empty hands |
+| ¶7 everyone longs to see how stupid his neighbour is | ¶20 "Nobody could see a thing. And nobody said so." |
+| ¶8 "But he did not say so"; ¶14 the same | ¶20 "And nobody said so"; ¶21 the child says so |
 | ¶10 "Quite the loveliest thing!" | ¶11 the second official's very same words |
 | ¶17 "You would think you had nothing on" | ¶21 "But he hasn't got any clothes on" |
 
@@ -336,10 +342,8 @@ row of people admiring bare wood. The night: from the street, through lit window
 "bare wood, no threads, no cloth". "Train" means the tail of a coat (never a railway train), and nothing trails behind
 him. **From ¶18 on the text only says that his clothes are off, so every picture prompt has to say what he wears: his gold
 crown, a loose, opaque white shirt to the thigh, white linen drawers (underpants) tied below the knee, bare feet.** Never
-naked, never bare-chested, and never in anything that looks like new clothes: "in his new clothes" (¶20) is the
-narrator's straight face. Name the Emperor's coat in every picture before that: another one at every visit, blue only in
+naked, never bare-chested, and never in anything that looks like new clothes, though everyone in ¶20 praises "the
+Emperor's new clothes". Name the Emperor's coat in every picture before that: another one at every visit, blue only in
 ¶2 and ¶17. The bell (¶2) has no clock face. The same six gentlemen every time, each different.
 
 **Names for the voice.** None.
-
-**Read cold, 2026-12-30.** A fresh reader, told nothing of our verdicts or of the core, read the whole script and named the story's heart before opening the source: spirit, sources, shape, ending, transitions, voice, music, pictures, audience 5 5 5 5 4 5 5 4 5. Changed after it: "courtiers" for "gentlemen", ¶20 ends on "And nobody said so." without giving the reason a second time, and two captions. The text is now 866 words, ~404 s by `storylen.py`, 50 beats; 76 sentences, 64 wholly from the book, 12 partly ours, 0 wholly ours.
