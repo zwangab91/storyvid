@@ -387,6 +387,25 @@ def test_a_fal_image_model_draws_the_films_pictures_from_paperwings_own_requests
     assert r["spent_usd"] >= 0.03 * len(subs)
 
 
+def test_a_see_through_picture_is_laid_on_white():
+    import io
+    from PIL import Image
+    im = Image.new("RGBA", (64, 36), (0, 0, 0, 0))
+    im.paste((200, 30, 20, 255), (0, 0, 32, 36))
+    im.paste((0, 0, 0, 128), (32, 0, 48, 36))
+    png = io.BytesIO()
+    im.save(png, "PNG")
+    out = Image.open(io.BytesIO(F.on_white(png.getvalue())))
+    assert out.mode == "RGB" and out.size == (64, 36)
+    assert out.getpixel((5, 5)) == (200, 30, 20) and out.getpixel((60, 5)) == (255, 255, 255)
+    assert all(abs(v - 127) < 4 for v in out.getpixel((40, 5)))
+    plain = io.BytesIO()
+    im.convert("RGB").save(plain, "PNG")
+    assert F.on_white(plain.getvalue()) == plain.getvalue() and F.on_white(b"\xff\xd8jpeg") == b"\xff\xd8jpeg"
+    broken = png.getvalue()[:40]
+    assert F.on_white(broken) == broken
+
+
 def test_a_fal_picture_that_fails_is_asked_for_once(tmp_path):
     fake = FakeFal(fail=lambda args: True, error="model not found")
     led = Ledger(str(tmp_path / "spend.json"))

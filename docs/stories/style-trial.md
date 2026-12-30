@@ -59,5 +59,14 @@ our nine colours, not the 1981 film's white coat.
 Six of the looks are also drawn by OpenAI's GPT Image 2.6 (through fal.ai), the owner's idea of 2026-12-30: the same
 characters, scenes and words, so that only the picture model differs (`pw_style_gpt_*.json`, about $1 each, estimated).
 Then the same six by Kling Image 4, also the owner's idea (`pw_style_kling_*.json`, about $0.90 each).
+GPT drew the Chinese media so much closer to the originals that it was given the owner's other five looks too (New
+Year and temple, wooden puppets, woodcut, textured picture book, ink with light colour).
+
+Three independent reviewers of the first sixteen sets (each shown the pictures only) found two faults that come from
+our own character descriptions and not from any look: the deer's nine colours in broad patches read as a rainbow flag,
+and 哪吒 with a fringe and long hair reads as a girl. `styles/cn_redesign` (the battle and the two deer scenes, four
+sheets) gives both a new description: a fawn coat with rows of small dapples in eight more colours, and a boy's shaved
+head with two tied tufts, as in old Chinese pictures of children (`pw_style_redesign_mural.json`,
+`pw_style_gpt_redesign_*.json`).
 
 Manifests: `paperwing/runs/pw_style_*.json`, each with its own small budget ($26.40 in all, at most). Estimated: $9.90.

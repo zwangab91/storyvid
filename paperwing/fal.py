@@ -24,6 +24,7 @@ from __future__ import annotations
 import base64
 import os
 import re
+import subprocess
 import time
 
 import requests
@@ -348,6 +349,19 @@ def image_request(name: str, prompt: str, ref_urls: list[str]) -> tuple[str, dic
     return m["t2i"], args
 
 
+def on_white(raw: bytes) -> bytes:
+    """A PNG with see-through parts (GPT Image sometimes leaves a character sheet's ground out) laid on white: whatever
+    reads such a sheet next may show them as black. Any other picture comes back as it is, as does one that ffmpeg
+    cannot read (it is paid for: better kept than lost)."""
+    if raw[:4] != b"\x89PNG" or len(raw) < 26 or raw[25] not in (4, 6):  # the header's colour type: grey or RGB + alpha
+        return raw
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-filter_complex",
+                        "[0]format=rgba,split[a][b];[a]drawbox=c=white:t=fill:replace=1[w];[w][b]overlay=format=rgb,"
+                        "format=rgb24", "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "pipe:1"],
+                       input=raw, capture_output=True)
+    return r.stdout if r.returncode == 0 and r.stdout[:4] == b"\x89PNG" else raw
+
+
 def draw_image(ledger: Ledger, fal: Fal, name: str, parts: list[dict], purpose: str) -> dict:
     """Paperwing's picture request (a Gemini `parts` list: the attached pictures, then the text) drawn by `name`
     through fal; -> the answer as Gemini gives it (one inline picture), so pipeline reads it as its own."""
@@ -382,6 +396,7 @@ def draw_image(ledger: Ledger, fal: Fal, name: str, parts: list[dict], purpose: 
         raise
     if not mime.startswith("image/"):
         mime = "image/png" if raw[:4] == b"\x89PNG" else "image/jpeg"
+    raw = on_white(raw)
     return {"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": mime,
                                                                   "data": base64.b64encode(raw).decode()}}]}}]}
 

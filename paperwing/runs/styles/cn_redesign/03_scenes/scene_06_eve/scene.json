@@ -1,0 +1,16 @@
+{
+  "id": "style-eve",
+  "index": 6,
+  "title": "The Deer at Evening",
+  "narrationText": "每天傍晚，它都到水边喝水。",
+  "translationText": "The Deer at Evening.",
+  "visualPrompt": "Quiet evening by the great river. The Deer of Nine Colors stands at the water's edge in full side view, head bent right down, his muzzle touching the calm water, which carries his reflection; the small coloured dapples of his coat are clearly seen. One black crow sits on his white antlers. Tall grass, a few large-leaved trees, a wide empty sky.",
+  "motionPrompt": "The deer lowers its head to drink; the crow turns to look.",
+  "backgroundTone": "warm-dusk",
+  "musicMood": "joyful-finale",
+  "characterIds": [
+    "deer"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}

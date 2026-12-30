@@ -627,7 +627,9 @@ the requests and an upstream change ports line by line.
   the prompt and its attached pictures, in order, as `image_urls` (so "Attached Image 1" is still the first), at 16:9
   near 1K (1344×768 where a model takes a size); a request without pictures (a master sheet) goes to the model's
   text-to-image endpoint. Every other call (the reference-mode decision) still goes to Gemini. When a fal picture
-  fails, `pipeline._api`'s second try on `v1` is not sent to fal again. Spend: each picture is recorded as
+  fails, `pipeline._api`'s second try on `v1` is not sent to fal again. A PNG that comes back with
+  see-through parts (GPT Image leaves a sheet's ground out now and then) is laid on white (`fal.on_white`, by ffmpeg),
+  so that no later reader takes them for black. Spend: each picture is recorded as
   `fal:<name>` when fal accepts it, at the model's list price plus its price per reference picture (GPT Image and MAI
   are priced by tokens, so theirs is an estimate), and kept if fal then reports a failure. It needs `FAL_KEY`, as
   `"clip_model"` does.

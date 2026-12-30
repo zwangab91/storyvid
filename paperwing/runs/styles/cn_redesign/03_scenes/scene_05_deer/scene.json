@@ -1,0 +1,17 @@
+{
+  "id": "style-deer",
+  "index": 5,
+  "title": "The Deer in the River",
+  "narrationText": "九色鹿跳进水里：\"别怕！骑到我背上，抓住我的角。\"",
+  "translationText": "The Deer in the River.",
+  "visualPrompt": "A wide, fast river between green banks with large-leaved trees. In the middle of the picture the Deer of Nine Colors swims strongly from right to left, his chest breaking the waves, head and snow-white antlers held high, his dappled back above the water. The drowning man lies low along his back, soaked and frightened, clinging to the antlers with his two hands. A piece of driftwood is carried away behind them. A single black crow watches from a branch on the near bank.",
+  "motionPrompt": "The deer swims steadily to the bank through the strong current.",
+  "backgroundTone": "daylight-paper",
+  "musicMood": "heroic-warm",
+  "characterIds": [
+    "deer",
+    "man"
+  ],
+  "referenceMode": "full",
+  "durationSec": 8
+}
