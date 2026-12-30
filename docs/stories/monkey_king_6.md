@@ -87,8 +87,8 @@ Missing numbers belonged to sentences since cut, or repeated another row.
 | F89 | His threat from the mountain, long before: the Emperor will not keep his throne | 時間就打上靈霄寶殿，教他龍床定坐不成 | 西遊記 第四回 |
 | F50 | Stars shut their doors, the four kings vanish | 打得那九曜星閉門閉戶，四天王無影無形 | 西遊記 第七回 |
 | F51 | To the doors of the Hall of Divine Mists | 只打到通明殿裡，靈霄殿外 | 西遊記 第七回 |
-| F52 | Wang with his golden rod (not in the film: Left out) | 王靈官執殿 … 掣金鞭近前擋住道：「潑猴何往？ | 西遊記 第七回 |
-| F53 | He strikes without a word; an even fight (not in the film: Left out) | 這大聖不由分說，舉棒就打；那靈官鞭起相迎 … 勝敗未分 | 西遊記 第七回 |
+| F52 | Wang Lingguan, on duty before the hall, bars the way with his golden rod | 王靈官執殿 … 掣金鞭近前擋住道：「潑猴何往？ | 西遊記 第七回 |
+| F53 | He strikes without a word; an even fight | 這大聖不由分說，舉棒就打；那靈官鞭起相迎 … 勝敗未分 | 西遊記 第七回 |
 | F54 | Thirty-six thunder generals | 調三十六員雷將齊來，把大聖圍在垓心 | 西遊記 第七回 |
 | F55 | Their weapons | 刀槍劍戟、鞭簡撾鎚、鉞斧金瓜、旄鐮月鏟來的甚緊 | 西遊記 第七回 |
 | F85 | He shouts "Change!" for the three heads and six arms | 好大聖，喝聲：「變！」也變做三頭六臂 | 西遊記 第四回 |
@@ -117,6 +117,7 @@ Words in 「」 are the book's.
 | The temple's spirits (小鬼) | silent: all ages | 「鬼判」 (F30): a temple's ghost officers and guards. silent: small, grey-green faces, more flustered than frightening | silent: temple clerks' and guards' robes and caps | Erlang's household |
 | 太上老君 | silent: very old | silent: bald high brow, white beard | silent: dark blue robe with the eight trigrams at the hem. The ring sits on his left upper arm, under the sleeve (F33) | the alchemist whose pills were eaten |
 | The furnace boys (童子) | silent: about ten | silent: two hair-knots, soot on their cheeks | silent: plain blue tunics; broad plantain-leaf fans (「芭蕉扇」, ch. 39) | Laozi's boys |
+| 王灵官 (¶14) | silent: grown | silent: the novel gives no looks; ours: a broad, stern man with a short black beard and **two** eyes | silent: ours, dark red armour, unlike the thirty-six's; 「金鞭」 (F52), a straight golden fighting rod with ridges, never a whip | the one guard at the door, the only one who holds the Great Sage alone after the furnace |
 | The thirty-six thunder generals | silent: grown | silent: each a different face and weapon (F55) | silent: dark armour, blue-green ribbons | the last guard |
 | 玉帝 | as in Part 4 | – | – | he sends for the Buddha |
 | The troop | all ages | browns, as in Part 1 | in ¶4 they have weapons and armour and throw them down (F64). silent: odd pieces of armour over bare fur, never uniforms | his family |
@@ -198,6 +199,8 @@ the Great Sage; hooks through his shoulders.
 | 13 | 四大天王呢？ | F50 |
 | 13 | 跑得没了影。 | F50 |
 | 14 | 他一直打到灵霄宝殿门外。 | F51 |
+| 14 | 守殿的王灵官举起金鞭，挡在门前。 | F52 |
+| 14 | 鞭来棒往，谁也赢不了谁。 | F53 |
 | 15 | 三十六员雷将赶来了，刀枪斧头，一齐打来。 | F54, F55 |
 | 15 | 大圣喝一声："变！" | F85; ours: the shout, borrowed from ch. 4 (here the book only has 搖身一變) |
 | 15 | 变出三个头，六条胳膊，三根金箍棒，像纺车一样转起来，呼呼呼，呼呼呼，谁也靠近不了。 | F56, F57 |
@@ -213,7 +216,7 @@ the Great Sage; hooks through his shoulders.
 
 ## Ours
 
-Of the 66 sentences, 42 are wholly from the book and 24 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+Of the 68 sentences, 44 are wholly from the book and 24 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 ropes that stop his changes (¶9) went for the book's own hooks (F37, F81), named and never shown, and the dawn that rose in the west
 (¶18) is now only a light in the western sky at night. What stays, the largest first, in the text:
 
@@ -251,10 +254,6 @@ In the pictures only: **no crown after the furnace**; every look marked `silent:
 - **The hooks through his collarbones** (F37). It is the one cruelty of the chapter that the picture could not tell gently.
   The film keeps what they do, that he can't change any more, and gives it to the ropes.
 - The order to cut him to pieces; the search of the mountain by the brothers after his capture; Erlang's reward.
-- **王灵官.** In the book one god stops him before the hall: 王灵官, on duty there with his golden rod (F52), fights him alone to a
-  draw (勝敗未分, F53) until the thirty-six arrive. **Without him the Great Sage looks stronger than the book's**: in the film nobody
-  after the furnace stands up to him alone. He was cut because he came and went in one line. The outcome is the same: he never gets
-  inside.
 - The furnace men and guards he knocks down on his way out; 通明殿, which he fights through; the names of the two envoys; the
   poems.
 
@@ -272,19 +271,19 @@ In the pictures only: **no crown after the furnace**; every look marked `silent:
 - **Two or three thousand monkeys are taken** (F64), the day after not one was.
 - **The furnace gives him his eyes, not his strength.** The strength was the peaches, the wine and the pills.
 - **The throne hall is not the top of Heaven.** Laozi's palace, where he breaks out, is above it (F82).
-- **He never fights his way into it.** He is stopped outside its doors, first by a single god, 王灵官 (not in the film).
+- **He never fights his way into it.** He is stopped outside its doors, first by a single god, 王灵官 (¶14).
 
 ## For the owner
 
 - **The night and the light in the west** (¶17, ¶18; Part 7 ¶2 repeats it) are ours; the book gives no hour and no sign.
 - **要坐玉帝的龙椅** (¶13) puts into his mouth here what he says to the Buddha a little later in the book. With Part 5's chairs it
   gives him a hurt as his reason; the book gives only his pride (強者為尊該讓我).
-- **王灵官 is left out** (Left out). If you want him back, he costs one paragraph, about nine seconds.
+- **王灵官 is back** (¶14), as in the book: about nine seconds, and one more character sheet. Strike him out if you would rather not have it.
 - **The crown.** The text no longer says that it is lost. The pictures of Parts 6 and 7 still leave it off after the furnace,
   which is ours; the book is silent.
 - **The hooks** (¶9, ¶11) are the book's: they are what stops his changes. The book puts them through his collarbones; the film only says
   that they locked him, and the pictures show ropes and closed hooks round him, never through him, no wound.
-- **Length**: 1,429 characters, about 462 s by `storylen.py`; you allowed about 430.
+- **Length**: 1,457 characters, about 471 s by `storylen.py`, 59 beats (60 is the limit); you allowed about 430.
 
 ## Working notes
 
@@ -316,6 +315,7 @@ and the first fact-check: the giants' face and size, the soldiers and the captur
 cut, the ropes that stop his changes, the boys and their fans, an aim after the furnace, the door instead of the highest
 place in Heaven, a night before the light. The fourth, after the second reading and the second fact-check: each shape grows out of the
 last one (¶5), the tusks are back, 老君 unties him before the furnace, he says himself what he wants (the chair), 王灵官 is cut.
+The fifth, after the panel of 2026-12-30 (two of three found the havoc after the furnace thin): 王灵官 is back, in two sentences (¶14).
 
 **Hinge test**: 话说 · 观音菩萨说 · 笑嘻嘻 · 脚底下 · 挡住了洞口 · 灰鹤刚要啄 · 追来一看 · 照妖镜 · 一路打回 · 押到天上 · 解开绳子 ·
 开炉取丹 · 金甲熏黑了 · 一直打到 · 三十六员 · 名字跟天一样高 · 派人到西天 · 西边的天.

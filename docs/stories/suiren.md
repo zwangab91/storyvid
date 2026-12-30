@@ -108,6 +108,7 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 |---|---|---|
 | the cave | F4, F26 | one wide low cave in a wooded hillside, room for ten sleepers side by side; a big tree at its mouth. No paintings on the walls, no doors, no pots. At night without fire: deep blue paper, the people as darker blue shapes with a thin rim of starlight from the mouth, so that the scene can be read; never plain black |
 | the tree at the cave mouth (¶14) | silent (ours) | a big old elm, standing to the left of the mouth in every scene |
+| the big tree by the cave | F17; ours: that it stands there | an ordinary broad old tree close to the cave mouth, there from ¶4 on, in every picture of the place; ¶14 turns on it |
 | the stars | F16 | many, small, clear, in ¶4, ¶17 and ¶25: the same sky over the same hill |
 | the road out (¶6) | F12 | two different lands: a red sun coming up out of a plain of grass; a white moon going down behind snow mountains. Then neither |
 | 燧明国 (¶6–¶10) | F9, F24 | no sun, no moon, no stars: a still, even, violet-grey light. No people in it (see Left out) |
@@ -140,7 +141,7 @@ is a proposal. No one is anyone's father in the text (F29): these are people who
 | 2 | 摸了半天，才摸到那个小肚子。 | F1; ours: how long the dark makes a few steps |
 | 3 | 栗子是涩的，河蚌是腥的，人们都生着吃。 | F1 F5 F6 F25; ours: 涩, the taste of a raw chestnut (the books say only that the food was rank) |
 | 3 | 夜里，肚子就疼。 | F1 F5; ours: at night |
-| 4 | 那个人睡不着，走到洞口，抬起头。 | F16; ours: that he cannot sleep, the cave mouth |
+| 4 | 那个人睡不着，走到洞口的大树旁边，抬起头。 | F16; ours: that he cannot sleep, the cave mouth, and the tree that ¶14 will need |
 | 4 | 星星又多又亮，可是一颗也够不着。 | F16; ours: he wants a light, and these are out of reach |
 | 5 | 天一亮，他带上一袋栗子，去找一种吃了肚子不疼的东西。 | F12 F25; ours: the morning, the bag of chestnuts for the road |
 | 6 | 他走过太阳升起的地方，走过月亮落下的地方，走到太阳和月亮都照不到的地方。 | F12 F24 |

@@ -23,6 +23,11 @@ sentence matches yours, and its "weakest passages" are matters of taste rather t
 usual. Keep each report next to the draft while you work. They don't go in the repo, but the final scores go in the
 stories.md row.
 
+**A whole batch** also needs one reading as a batch: three fresh readers, each every text, in different orders, with the owner's own past complaints as
+the checklist (`docs/stories/panel-2026-12-30.md`). Single readings missed what only shows side by side: 17 of 25 films ended by returning to their opening.
+Choose the kinds of ending for the whole batch before drafting. Two more faults it found: a film that opens on someone about to tell a story instead of on the
+story, and words of ours in the mouth of a real teacher (the Buddha): give such a figure only what the book has him say.
+
 ## The reader's brief
 
 You are reading a story manuscript for a narrated picture-book film. Each sentence of it will be drawn as a

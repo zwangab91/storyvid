@@ -174,7 +174,7 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | the old fisherman | ours: about 60 | ours: lean, grey loose hair (F33) | short tunic, short sleeves (F33), a palm-leaf hat | one of the boatmen who know the sign (F42); only ¶4 and ¶5 |
 | the people of 楚庭 | all ages | F33, F64: loose hair, no tattoos since 2026-12-30 (the books have them, F64, but the text no longer says why). Give each a different age, build and cloth | F33: short plain clothes, short sleeves. Ours: bare feet; hemp and bark-cloth browns and greys. **Not** grass skirts, face paint, feathers or spears | F2 |
 | the people of the later city | all ages | ours: ordinary Chinese townspeople | ours: ¶21, Ming cross-collared clothes, never the Qing shaved forehead and queue | F7, F14 |
-| mother and child | ours: about 30 and 5 | ours: plain and warm | ours: plain cotton jackets; no phones, no logos, no electric gadgets in view | the last picture (¶22), New Year's Eve |
+| mother and child | ours: about 30 and 5 | ours: plain and warm | ours: plain cotton jackets; no phones, no logos, no electric gadgets in view | the last picture (¶22) |
 
 ## Places and things
 
@@ -188,13 +188,13 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | the great wind | F43, F44 | the river over its banks, boats going under empty. No person in the water. **No lightning:** both books say that thunder stops such a wind |
 | the flood | ours (¶6, ¶7); the black mud is F48's | high for three days; on the fourth morning it goes down slowly and leaves black mud, so the rams walk on mud, not through water (¶9 to ¶11) |
 | the hill by the ferry | F15 | low; the rest is ours: round, a few trees, a plank landing at its foot |
-| the great rock and the print | F17, F69 | ours: flat and red-brown. One large foot-shaped hollow with blue-green water. F17 says 拇跡, the print of a big toe (or a thumb); F69's stone says footprint |
+| the great rock and the print | F17, F69 | ours: flat and red-brown. One large foot-shaped hollow with blue-green water. F17 says 拇跡, the print of a big toe (or a thumb); F69's stone says footprint. Only in the picture: the text no longer comes back to it |
 | the grain | F2, F10 | each stalk about three old feet long, **six ears on every stalk**. Rice: arching, golden, fine-awned. In ¶11 the stalk lies across the small bowl |
 | the little hole | ours | one small scrape by the hoof, in the mud beside her feet; seen again in ¶15 |
 | the fields | F48, F49, F76 | small flooded plots of rice in black mud by the river; the dry grains on the slope (¶16). Show the sowing, not ripe wheat (F75) |
 | the pounding trough | F50, F51 | one long hollowed log, men and women on both sides, each with a wooden pestle. It stands in ¶19, when the fields have grown |
 | 五仙观 | F5, F24, F72 | a modest Ming temple at the foot of the hill, beside the same banyan (the banyan is ours; 王士禛 has the temple on the hill); five painted figures, the young one in the middle, five stone rams before them |
-| New Year's Eve | F53, F73, F61 | round golden 煎堆 rolling in hot oil in a home kitchen of today (popped rice inside, not said now); a kapok tree in red bud may stand outside |
+| The last evening | ours | a home kitchen of today with a lit window over the river; a kapok tree in red bud may stand outside (F61) |
 | the last bowl | ours (¶22) | a plain rice bowl, a little yellow ram painted on the rim; not Amei's clay bowl |
 
 ## Lines
@@ -231,7 +231,7 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | 11 | 黄羊走到她跟前，低下头，把稻穗轻轻放进她的小碗里。 | F2 F21; ours: into 阿妹's bowl |
 | 11 | 他用蹄子在泥里刨了一个小坑，就卧在她脚边。 | F8; ours: the little hole that shows her it is seed |
 | 12 | 五位仙人站在小山脚下的大石头上，望着江边的人家，把一句话说了一遍又一遍："愿这里永远没有荒年，家家户户的碗里，永远有饭。" | F3 F12 F17; ours: that they stood on this rock, and the bowls of rice (Ours 7) |
-| 13 | 说完，他们在大石头上轻轻一踩，踏着云，飞进早晨的阳光里。 | F4 F17 F20; ours: that the step leaves the print of ¶21, and the morning sun |
+| 13 | 说完，他们在大石头上轻轻一踩，踏着云，飞进早晨的阳光里。 | F4 F17 F20; ours: that the step leaves a print, which the film no longer comes back to, and the morning sun |
 | 14 | 羊却没有走。 | F4 F72 |
 | 14 | 阿妹伸手去摸黄羊，软软的毛一点一点变硬，变灰。 | F4 F9; ours: under her hand, and that he is a woolly sheep |
 | 14 | 站着的，蹲着的，跳着的，低着头的，卧着的，五只羊都变成了石头，留下来守着这里。 | F4 F6 F8 F72; ours: that they stay to watch over the place (Ours 8) |
@@ -255,14 +255,13 @@ all five** (F2): draw six on every stalk, not only on the rice.
 | 21 | 后来，楚庭长成了大城。 | F67 F68 |
 | 21 | 大家忘不了那株稻穗，也把这座城叫穗城，稻穗的穗。 | F77; ours: that they could not forget it, and which 穗 it is |
 | 21 | 小山脚下，盖起了五仙观。 | F24 F72 |
-| 21 | 大石头上，仙人的脚印里有一汪清水，天再旱也不干。 | F17 F69; ours: that the immortal's print and this print are one |
 | 21 | 人们来求个好收成，把石头羊摸得又光又亮。 | F14 F7 |
 | 22 | 如今，这座城叫广州，人们还叫它羊城。 | F23 |
-| 22 | 大年三十的晚上，江边的窗子里亮起了灯，油锅里的煎堆滚得又圆又黄。 | F53 F73; ours: the last picture |
+| 22 | 傍晚，江边的窗子里亮起了灯。 | ours: the last picture |
 | 22 | 妈妈盛好一碗热腾腾的饭，放到孩子手里。 | ours: the last picture |
 | 22 | 碗边上，画着一只小小的黄羊。 | ours: the ram on the bowl |
+| 22 | 愿这里永远没有荒年，家家户户的碗里，永远有饭。 | F3; ours: that the storyteller says the wish again, and the bowls of rice (Ours 7) |
 | 22 | 一粒饭掉在桌上，孩子捡起来，也吃了。 | ours: the one grain, answering 阿妹's in ¶15 |
-| 22 | 愿这里永远没有荒年，家家户户的碗里，永远有饭。 | F3; ours: that the storyteller says the wish again at the end, and the bowls of rice (Ours 7) |
 
 ## Ours
 
@@ -318,12 +317,12 @@ For the owner to approve or strike out, the largest first:
    town"; the poses are the stones'.
 10. (The crocodiles of ¶2 and ¶3 went on 2026-12-30, a danger the story never came back to; and with them the tattoos that
     kept the people safe, F64: unexplained, they would only puzzle.)
-11. **The rock and the temple.** That the five stood on the rock to give the blessing (¶12) is ours. That the print is an
-    immortal's footprint (¶21) is not: a carved stone said so by the 17th century (F69), though the man who saw it called
-    that laughable. F17 says only 拇跡. That the temple stands where the rams turned to stone is the book's (F72); the
+11. **The rock and the temple.** That the five stood on the rock to give the blessing (¶12) is ours. The footprint in it, with water that never dries (F17, F69), went from ¶21 on
+    2026-12-30: two of the panel's three readers heard a guidebook, and three other films of the batch turn on footprints. That the temple stands where the rams turned to stone is the book's (F72); the
     banyan beside it is ours.
-12. **The last picture** (¶22): the mother, the child, New Year's Eve, the yellow ram painted on the bowl. The storyteller
-    says the wish once more over it. 煎堆 at the turn of the year is the book's (F53, F73). The ram on the bowl is harmless: it says nothing about
+12. **The last picture** (¶22): the mother, the child, any evening, the yellow ram painted on the bowl. The storyteller
+    says the wish over it, and the film ends on the one grain the child picks up. Until 2026-12-30 it was New Year's Eve with 煎堆 (F53, F73) and
+    ended on the wish; 爆竹的来历 ends at New Year and is posted the day before, and the wish covered the grain. The ram on the bowl is harmless: it says nothing about
     the old story.
 
 Small ones: faces, builds and ages; 小米 for 稷 (孙炎, quoted in 广东新语 卷14, says the same: 稷者，粟也); woolly rams, and the
@@ -335,7 +334,7 @@ living ones in the poses of their stones; the morning sun; mending the boats; th
 - **The painting in the governor's hall**, five rams on the beam with five grain bags beside them (F22): cut from the later
   city. It is the oldest trace of the legend: 裴渊 tells the tale to explain that picture.
 - **The fruit and gourds** in the rams' mouths (F11): a second gift would blur the grain.
-- **The popped rice** inside the 煎堆 (F53): cut; the cakes themselves are in the last scene.
+- **煎堆**, the round New Year's cakes (F53, F73), and the popped rice inside them: they went with New Year's Eve (Ours 12).
 - **Shuttlecocks at 五仙观** in the New Year festival (F54), **the five directions** of the five colours (F18) and **the giant
   turtles** of 番禺's water (F31): cut earlier.
 - **Smoke of incense coming out of the stones like clouds**, and foreign visitors bowing to them (广东新语 卷5).
@@ -343,7 +342,7 @@ living ones in the poses of their stones; the morning sun; mending the boats; th
   The film shows one temple, by the hill.
 - **The black millet of the southern sea**, praised in 吕氏春秋 as quoted in 广东新语 卷14 (飯之美者，南海之秬): no room.
 - **崔炜** (太平广记), another tale that passes through the City of Rams.
-- **Lion dances, songs and lanterns** of the New Year (广东新语 卷9): the film keeps only the 煎堆.
+- **Lion dances, songs and lanterns** of the New Year (广东新语 卷9).
 - **Prayers and offerings** as ritual: the film shows people coming and stroking the stones.
 
 No cut makes anyone better or worse than the books do: they give the five no faults, and say nothing of the people.
@@ -389,7 +388,7 @@ No cut makes anyone better or worse than the books do: they give the five no fau
 **Spirit sentence.** Five strangers from the sky leave a handful of seed and one wish, that no one here should go hungry;
 the wish comes true because people plant it, save it and share it, and every full bowl since says it again.
 
-**The ending.** New Year's Eve, lights by the river, round cakes in hot oil. Last picture: a mother puts a full bowl in a
+**The ending.** An ordinary evening, lights by the river. Last picture: a mother puts a full bowl in a
 child's hands, a little yellow ram painted on its rim. Last words: the storyteller says the blessing again, 永远有饭. The
 feeling is gratitude for a bowl of rice.
 
@@ -407,12 +406,11 @@ feeling is gratitude for a bowl of rice.
 | five living poses (¶9, ¶10, ¶11) | five stones (¶14), stroked till they shine (¶21) |
 | the youngest in the middle with rice (¶8) | the temple figures (¶21, in the picture) |
 | the banyan (¶3, ¶9) | the temple beside it (¶21) |
-| the rock (¶12) | the footprint in it (¶21) |
 | the yellow ram (¶8, ¶11) | the ram on the bowl (¶22) |
-| the blessing (¶12) | the last line (¶22) |
+| the blessing (¶12) | said again (¶22) |
 
 **For the narrator.** 盛 (chéng) in ¶19 and ¶22, 长成 (zhǎng) in ¶21, 种子 (zhǒng) but 种下去 and 种在 (zhòng), 衔 (xián), 秆子 (gǎn), 舂
-(chōng), 黍子 (shǔ; it can be heard as 薯子, sweet potato), 扛 (káng), 刨 (páo), 煎堆 (jiān duī), 五仙观 (guàn), 屋檐 (yán), 楚庭 (chǔ
+(chōng), 黍子 (shǔ; it can be heard as 薯子, sweet potato), 扛 (káng), 刨 (páo), 五仙观 (guàn), 屋檐 (yán), 楚庭 (chǔ
 tíng). Check 楚庭, 黍子, 舂 and 五仙观 by ear.
 
 **For the storyboard.** Count five in ¶7, ¶8, ¶12 and ¶14; in ¶9 to ¶11 one ram and one person to a picture, each in another place. The five

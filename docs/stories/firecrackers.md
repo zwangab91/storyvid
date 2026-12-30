@@ -198,7 +198,7 @@ mirror a picture.
 | 13 | 他的影子爬满了草棚。 | ours: the huge shadow of a tiny man |
 | 14 | 小女儿怕山臊。 | ours: her fear |
 | 14 | 可她更怕火灭了，爹爹会冷。 | ours: her reason, the heart of the film |
-| 14 | 她抱起一根爹爹的青竹，轻轻地放进火里。 | F8; ours: who it was, and that it was meant for the New Year's things |
+| 14 | 她抱起一根爹爹的青竹，把一头轻轻推进火里。 | F8; ours: who it was, and that it was meant for the New Year's things |
 | 15 | 青竹不肯着火，竹节上冒出一颗颗水珠，咝咝地响。 | F23 (a Song poem, but what any green bamboo does); ours: the hiss |
 | 15 | 山臊歪着头，凑过去看。 | F4; ours: his curiosity |
 | 16 | 噼——啪！ | F8, F12 |

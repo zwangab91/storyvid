@@ -92,7 +92,7 @@ Part 7 of 7, and for now the last. What must stay the same across the parts is i
 | 阿难 (the book's 阿儺) | silent: a young monk | silent: shaved head | silent: a plain brown robe | the disciple who sticks up the slip (F56). 迦葉 came too (F4): if he is drawn, silent: an old monk in grey |
 | The thirty-six thunder generals | as in Part 6 | – | – | they draw back in ¶2 |
 | 玉帝, 王母 and the gods at the feast | as in Parts 4 and 5 | – | – | the hosts |
-| The messenger, 巡視靈官 (F35) | silent: a young officer; **not** 王灵官 (ch. 7, left out of Part 6) | – | silent: light armour | – |
+| The messenger, 巡視靈官 (F35) | silent: a young officer; **not** 王灵官 (Part 6 ¶14) | – | silent: light armour | – |
 | 土地公公 | silent: very old, tiny; **not** the one of the peach garden | silent: round face, white beard, a knobbed stick | silent: grey-green robe, straw hat | the guard the film gives him (¶13) |
 | The other guards (in the book, not in the text) | silent: grown men | 五方揭諦, five of them (F38); later also 山神 and 天將 (F57). silent: calm guardian figures, each different | silent: temple armour, long scarves | his guards. The text speaks only of the earth god; if a picture shows them, far off, up on the rocks |
 | The child | a small child: 你小時, 我那小時 (F44, F45); silent: six or seven. In the book a boy, 老者 when he is old | silent: hair in two tufts, a gap in the teeth | silent: patched blue tunic, bare feet, a small basket and a little trowel | not afraid of him (F45) |

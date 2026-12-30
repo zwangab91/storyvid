@@ -223,7 +223,7 @@ ink. If a model draws one wrongly, frame the thing itself (sky, wind, water) and
 | 18 | 伏羲低头看看最后那一个，笑出了声： | ours: he knows it |
 | 18 | "原来你长这个样子！" | F33; ours: he answers his own question |
 | 19 | 大家把这八个样子，叫作八卦。 | F15, F20 |
-| 19 | 再打雷的时候，孩子们不躲了，站在洞口数了起来： | F16, F20; ours: the children |
+| 19 | 再打雷的时候，孩子们不捂耳朵了，坐在洞里，望着外面数了起来： | F16, F20; ours: the children, safe inside the cave |
 | 19 | "天！地！山！湖！" | F25, F26, F27 |
 | 19 | 草弯了："风！" | F28; ours: the grass |
 | 19 | 雨点落下来："水！" | F30; ours: the rain |
@@ -328,7 +328,7 @@ understands whose footprint she stood in.
 
 **For the storyboard.** He glides, so the walking-in-place fault should not arise; the tail must stay one tail, on the ground, in every
 picture. ¶7 needs his look at the new age written in. ¶16: show the tail on bare ground and a small tremor in the dust, no lightning
-yet. ¶17: thunder is heard and the ground opens; no figure of a thunder god anywhere. ¶19: the children stay inside the cave mouth.
+yet. ¶17: thunder is heard and the ground opens; no figure of a thunder god anywhere. ¶19: the children sit well inside the cave (never at its mouth: lightning).
 
 **Pronunciation.** 伏羲 fú xī, 华胥 huá xū (汉典 and the 国语辞典; Chinese Wiktionary has huà), 雷泽 léi zé, 八卦 bā guà, 虹 hóng, 当中 dāng zhōng, 长什么样 zhǎng, 盖着 gài zhe,
 空空的 kōng kōng, 数了起来 shǔ.

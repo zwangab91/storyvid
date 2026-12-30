@@ -210,8 +210,8 @@ Always the same order from left to right, first to seventh, so that a count is e
 | The bush | ¶29 | one low, bare, thorny bush on the path (F60) |
 | The wedding castle | ¶32–33 | the king's son's father's castle (F62). silent: a stone hall, candles, bright windows, guests in the back; the season is ours: not winter |
 | The iron shoes | ¶33 | red-hot (F68). **Never drawn**: the whole sentence is told over the outside of the palace at night: bright windows, no snow |
-| The queen's looking-glass | ¶34 | as in ¶3, on the same wall, in an empty room; silent: dust, winter light, nobody in it |
-| The last window | ¶35 | ours: a window in the young queen's own home, with a dark frame like the first one, open, snow on the sill; she holds out her hand and the flakes settle on her fingers, where her mother's finger bled |
+| The queen's looking-glass | ¶35 | as in ¶3, on the same wall, in an empty room; silent: dust, winter light, nobody in it |
+| The last window | ¶34 | ours: a window in the young queen's own home, with a dark frame like the first one, open, snow on the sill; she holds out her hand and the flakes settle on her fingers, where her mother's finger bled |
 
 ## Lines
 
@@ -305,9 +305,9 @@ Always the same order from left to right, first to seventh, so that a count is e
 | 32 | There stood Snow White, and the queen could not move for fear. | F67 |
 | 33 | Iron shoes stood glowing on the coals. | F68 |
 | 33 | The wicked queen had to put them on, and dance until she fell down dead. | F68 |
-| 34 | Far away, her looking-glass still hung on the wall, and no one asked it who was the fairest of all. | F9, F68; ours: the glass after the queen's death: it speaks when it is asked, and the one who asked is dead |
-| 35 | When winter came again, the snow fell like feathers. | F1, F65; ours: the closing picture, a winter day after the wedding |
-| 35 | At a window sat the young queen, as white as snow, as red as blood, with hair as black as ebony, and watched the flakes fall. | F2, F4, F5; ours: the closing picture, in the words of her mother's wish; the old queen looked into a glass, this one looks out |
+| 34 | When winter came again, the snow fell like feathers. | F1, F65; ours: a winter day after the wedding |
+| 34 | At a window sat the young queen, as white as snow, as red as blood, with hair as black as ebony, and watched the flakes fall. | F2, F4, F5; ours: the picture, in the words of her mother's wish; the old queen looked into a glass, this one looks out |
+| 35 | Far away, the wicked queen's looking-glass still hung on its wall, and no one asked it who was the fairest of all. | F9, F68; ours: the glass after the queen's death: it speaks when it is asked, and the one who asked is dead |
 
 ## Ours
 
@@ -324,10 +324,11 @@ the comb (¶21, F90), and "I love you more than anything in the world" (¶30, F6
    before; Hunt's English goes further, "she did not change". No German word is contradicted, but it is ours. The tale's
    oldest cousin has it already: in Basile's *The Young Slave* (1634, II.8) the girl grows in her crystal chests and the chests
    lengthen with her.
-2. **The looking-glass nobody asks** (¶34): it still hangs on the queen's wall, and the one who asked it is dead. The question that
-   drove the story has stopped. And **the last picture** (¶35, one sentence): a winter after the wedding, the young queen at a
+2. **The looking-glass nobody asks** (¶35): it still hangs on the queen's wall, and the one who asked it is dead. The question that
+   drove the story has stopped. And **the winter window** (¶34): a winter after the wedding, the young queen at a
    window in the snow, told in the words of her mother's wish. The book ends on the queen's death (F68). This comes
-   after it and changes nothing in it, but it gives the last word to Snow White.
+   after it and changes nothing in it, but it gives Snow White her peace before the last word. The two changed places on 2026-12-30: all three
+   readers of the panel found the glass the stronger picture, and two found the snow too like 灰姑娘's last page.
 3. **The queen asks only for "proof"** (¶8). In the book she orders the child's own lungs and liver as the token (F14). In
    the film they are first named when the huntsman brings a young boar's (¶9, F17). So she is milder than the book's.
 4. **Winter after winter, the snow on the glass** (¶27), to show the years: the book gives no season after the first line.
@@ -450,9 +451,9 @@ evening the dwarfs", "white as snow, red as blood, black as ebony" and the glass
 
 | planted | paid off |
 |---|---|
-| ¶1 snow like feathers, a queen at a window | ¶35 the same, with the young queen |
-| ¶1 the wish: snow, blood, ebony | ¶2 "just such a child"; ¶24 mocked by the queen; ¶35 the same words, true |
-| ¶3–5 the question to the glass; "content" | ¶14, ¶18, ¶32 every new answer sends her out again; ¶34 no one asks |
+| ¶1 snow like feathers, a queen at a window | ¶34 the same, with the young queen |
+| ¶1 the wish: snow, blood, ebony | ¶2 "just such a child"; ¶24 mocked by the queen; ¶34 the same words, true |
+| ¶3–5 the question to the glass; "content" | ¶14, ¶18, ¶32 every new answer sends her out again; ¶35 no one asks |
 | ¶7 "a thousand times fairer than you" | ¶32 the same words about the young queen |
 | ¶8 no rest | ¶24, ¶32 |
 | ¶9 the huntsman takes pity | ¶28 the dwarfs take pity |

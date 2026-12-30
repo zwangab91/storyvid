@@ -221,12 +221,13 @@ like a lamp once he owns it.
 | 21 | 猴子们敲锣打鼓，摆酒庆贺，一直闹到夜深。 | F73; ours: into the night (the book: 多時, for a long time) |
 | 22 | 可是海底下，还亮着灯。 | ours: the night's other light |
 | 22 | 四个龙王正商量着写告状信，要送上天去。 | F63 |
+| 23 | 花果山上，悟空睡得正香。 | ours: he sleeps after the feast (in the book he falls asleep, drunk, under the pines after a feast) |
 | 23 | 天上接了信，会派谁来呢？ | F84; ours: the storyteller asks it |
 | 23 | 且听下回分解。 | F85 |
 
 ## Ours
 
-Of the 70 sentences, 52 are wholly from the book and 18 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+Of the 71 sentences, 52 are wholly from the book and 19 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the lonely figure looking at the moon and the needle "come home" (¶21) went, and the book's feast with drums and gongs stands there
 instead (F73); the demon's reason for putting down his sword (¶5, F66), the clothes to match the staff (¶15, F51) and the play that
 carries him out of the cave (¶19, F83) came back. Events and pictures, the largest
@@ -238,6 +239,7 @@ first:
   scenes is 早間: he called on the Dragon King in the morning.
 - **The storyteller's question** (¶23): whom will Heaven send? In the book the Jade Emperor asks it (F84). 且听下回分解 is the novel's
   own (F85). Part 4 answers it with a surprise, a smiling old man with an invitation, after the two messengers from below.
+  He sleeps on, not knowing (ours, 2026-12-30: all three readers of the panel found this the plainest hook of the series). Part 4 finds him asleep too, on another day.
 - **The lamp under the sea** (¶22). The book has the four kings talking over their complaint as he leaves; the lamp and the hour
   are ours.
 - **The bowls and basins fly home** with the little ones (¶6).

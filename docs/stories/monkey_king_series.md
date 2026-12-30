@@ -134,7 +134,7 @@ it is too small to read.
 | 二郎神 | 5 (last picture, not named), 6 | 「儀容清俊貌堂堂，兩耳垂肩目有光。頭戴三山飛鳳帽，身穿一領淡鵝黃。縷金靴襯盤龍襪，玉帶團花八寶粧。腰挎彈弓新月樣，手執三尖兩刃槍」; 「鳳目」. As a giant: 「青臉獠牙，朱紅頭髮」 | a man of twenty-five; otherwise the book gives everything: handsome, long-lobed ears, bright eyes, three-peaked phoenix cap, pale gosling-yellow robe, gold-thread boots, jade belt, a small drawn bow that shoots pellets (「取過彈弓，拽滿」), a three-pointed two-edged spear | a third eye: this chapter gives him none; armour; a forked slingshot |
 | His six brothers | 5 (last picture), 6 | 「康、張、姚、李四太尉，郭申、直健二將軍」; the text gives no names | six different young men in short hunting coats over light armour; one carries the hawk, one leads the hound, in both parts | copies of one another |
 | His dog, his hawk | 5 (last picture), 6 | 「二郎爺爺的細犬」; 「駕鷹牽犬」 | a lean, long-legged Chinese sighthound, black; a grey hawk. The brothers hold them | a wolf; the name 哮天犬 is not in these chapters |
-| 王灵官 | **left out** of 6 | 「掣金鞭近前擋住」; he fights the Great Sage alone, 「勝敗未分」. Without him the Great Sage looks stronger than the book's | – | – |
+| 王灵官 | 6 ¶14 | 「掣金鞭近前擋住」; he fights the Great Sage alone, 「勝敗未分」. Two eyes; looks in Part 6's file | – | – |
 | The thunder generals | 6, 7 | 「三十六員雷將」 | dark temple-mural armour, blue-green ribbons, each a different weapon | – |
 | 如来佛祖 | 7 | 「丈六金身」 (a verse at the feast): sixteen feet, about four times Wukong's height; 「伸開右手，卻似個荷葉大小」. He laughs, laughs coldly (「呵呵冷笑」) and scolds (「如來罵道」) | golden, plain ochre-red robe over one shoulder, half-closed eyes; **ours: calm throughout**, milder than the book's | a Buddha as big as the sky; a palm like a landscape: Wukong stands on it at his own size |
 | 阿难, 迦叶 | 7 | 「阿儺、迦葉二尊者」; 阿儺 sticks up the slip | one young monk, one old, in plain robes. The text has only one 弟子, without a name | – |
@@ -294,6 +294,6 @@ own list. The ones that matter across the series:
    with gongs and drums; the first is left out.
 10. **The chair** (5, 6, 7) is ours as a thread. The book gives him the wish for the seat of honour, the missing invitation and the claim to
    Heaven; it does not say that one leads to the other.
-11. **王灵官** is cut from Part 6. The book's only god who holds him alone after the furnace is gone, so he looks stronger than he is there.
+11. **王灵官** is back in Part 6 (¶14, 2026-12-30): the book's only god who holds him alone after the furnace.
 12. **Lengths** by `storylen.py`: Part 2 about 408 s, 3 about 422, 4 about 417, 5 about 458, 6 about 451, 7 about 367. Parts 5 and 6 are over
    the 430 s you allowed, Parts 2 to 4 over the 380 s aimed at.
