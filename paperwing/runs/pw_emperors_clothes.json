@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "The Emperor's New Clothes", "nativeTitle": "皇帝的新装", "language": "en", "source": "emperors_clothes_long_en.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "house_look": "european", "budget_usd": 6, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

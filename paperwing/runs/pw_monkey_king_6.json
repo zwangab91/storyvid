@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "Havoc in Heaven, Part Two", "nativeTitle": "大闹天宫（下）", "language": "zh", "source": "monkey_king_6_long_zh.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "house_look": "chinese", "budget_usd": 6, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

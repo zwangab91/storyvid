@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "The Nine-Colored Deer", "nativeTitle": "九色鹿", "language": "zh", "source": "nine_colored_deer_long_zh.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "阿难 = 阿南", "house_look": "people", "budget_usd": 6, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

@@ -77,3 +77,7 @@ The fourteen `_long_` texts (written 2026-12-12) were each written by one writer
 then read by two independent readers who had not seen the writer's notes, and polished from the second reader's
 report. Their rows give the readers' scores in the order spirit, sources, shape, ending, transitions, voice, music,
 pictures, audience. The owner reads each one before its film is made.
+
+Batch 2's 25 texts (written 2026-12-29 and 30) were approved by the owner on 2026-12-30: `docs/stories/batch-2.md` has the
+record, the estimates and what each film still needs before its pictures; `docs/stories/approved.sha256` tells whether a
+text has changed since.

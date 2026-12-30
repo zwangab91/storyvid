@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "Jingwei Fills the Sea", "nativeTitle": "精卫填海", "language": "zh", "source": "jingwei_long_zh.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "发鸠 = 发究; 商汤 = 伤汤", "house_look": "chinese", "budget_usd": 6, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

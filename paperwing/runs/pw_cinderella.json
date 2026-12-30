@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "Cinderella", "nativeTitle": "灰姑娘", "language": "en", "source": "cinderella_long_en.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "house_look": "european", "budget_usd": 6, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

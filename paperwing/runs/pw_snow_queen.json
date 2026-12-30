@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "The Snow Queen", "nativeTitle": "冰雪女王", "language": "en", "source": "snow_queen_long_en.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "house_look": "european", "budget_usd": 6, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "Why Firecrackers Are Called \"Bamboo\"", "nativeTitle": "爆竹的来历", "language": "zh", "source": "firecrackers_long_zh.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "pronunciation": "山臊 = 山搔", "house_look": "chinese", "budget_usd": 6, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}

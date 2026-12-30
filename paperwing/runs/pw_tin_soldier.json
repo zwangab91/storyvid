@@ -1,0 +1,1 @@
+{"kind": "paperwing", "custom": {"title": "The Steadfast Tin Soldier", "nativeTitle": "坚定的锡兵", "language": "en", "source": "tin_soldier_long_en.txt"}, "beats": "story", "image_model": "gemini-nano-banana-3", "house_look": "european", "budget_usd": 6, "minutes": 150, "export": true, "review": true, "parallel": 4, "seam_pause": true}
