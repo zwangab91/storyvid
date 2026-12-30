@@ -239,7 +239,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 ## Ours
 
-Of the 87 sentences, 69 are wholly from the book and 18 have something of ours in them.
+Of the 89 sentences, 73 are wholly from the book and 16 have something of ours in them.
 
 **How it ends.** The title, the house beside the peach garden, the wine drunk with the star lords and his perfect content are the book's (F48 to F51, F68). What
 follows is ours: the storyteller's word that the name is an empty one (¶21; the empty title and his not knowing are the book's, F47, F71), the scent of peaches over the

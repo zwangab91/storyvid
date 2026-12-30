@@ -219,7 +219,7 @@ the Great Sage; hooks through his shoulders.
 
 ## Ours
 
-Of the 68 sentences, 44 are wholly from the book and 24 have something of ours in them.
+Of the 69 sentences, 45 are wholly from the book and 24 have something of ours in them.
 
 **How it ends.** Somebody says 都停下吧 in the middle of the fight, and his three faces turn. That the Buddha comes while they are still
 shouting, and that he has the fighting stopped, is the book's (F93, F94); that the film does not say yet who spoke, and the three faces,

@@ -377,7 +377,7 @@ what he brings back is his skill and a name, and not a word of whose they were. 
 | ¶6 你从哪里来 | ¶17 从哪里来，就回哪里去; ¶18 home; Part 7, back in a stone |
 | ¶6 走了十几年 | ¶18 来的时候走了十几年；回去，一个时辰也不到 |
 | ¶7 打我，我不气 | ¶11 一点儿也不恼 |
-| ¶8 the name | ¶20 whose gift it was, not said; Part 7, a child asks for it |
+| ¶8 the name | ¶20 whose gift it was, not said; Part 3 ¶7, 咱们一家都有姓了; Part 6 ¶8, 这庙已经姓孙了 |
 | ¶15 出个题目吧 | ¶16 本事是拿来卖弄的吗？ |
 | ¶17 半个字也不许 | ¶20 半个字也没说 |
 | ¶17 你这一去，准会闯祸 | Parts 3 to 7 |
