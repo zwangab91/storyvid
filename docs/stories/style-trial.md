@@ -159,4 +159,15 @@ the staffs it took away. Its third take is finished free from the picture's own 
 picture changed, every other pixel is the original's. Looked at by Claude only, and not yet tried in motion. The picture, the
 original and its two character sheets are in the bucket (`archive/stories/xiyou-battle/`, by `xiyou-battle/archive.sh`).
 Where the 西游记 films are on golden silk (all six, or all but the end of 五行山: the owner has not settled it), **they start from
-this picture**, its `[gongbi]` words and its two sheets, not from `gongbi-silk`. One thing the book has otherwise: its fur is browner than 「一身黃毛」 (ch. 75), and he has no 「獠牙」 (ch. 58); the owner's to decide.
+this picture**, its `[gongbi]` words and its two sheets, not from `gongbi-silk`.
+
+**By the book** (the owner's wish, 2026-12-30: the yellow fur and the fangs of the mountain picture, `style-gpt-gongbi-xiyou`; and
+their question whether his whole costume is the book's). Checked against chapters 2 to 4 (Wikisource): right are the crown with
+phoenix wings (鳳翅紫金冠), the golden ring mail (鎖子黃金甲) and the staff (兩頭是兩個金箍，中間乃一段烏鐵). Wrong were the black boots: in
+this fight he 「登上步雲鞋」 (ch. 4), the 藕絲步雲履 of ch. 3; 「一對烏靴」 are ch. 2's, before the armour. Our own words asked for the
+cloud shoes and the picture model drew boots. The book is silent about what is under the mail here: the red robe and the yellow
+sash are ch. 2's (「穿一領紅色衣，勒一條黃絛」), the white trousers ours. Not changed: 「兩耳過肩」 (ch. 4), ears past his shoulders.
+Fur, fangs and shoes are put right in place and free (`xiyou-battle/by_the_book.py`; 2.9 % of the picture, nothing else touched):
+`archive/stories/xiyou-battle/battle-by-the-book.png`. Looked at by Claude only. The mountain picture's monkey still has a
+heavier brow and a broader face than this one: one sheet for all six films, from this picture, settles it, and that sheet needs
+the yellow fur, the fangs and the cloud shoes too (`sheet-wukong.png` has none of them).

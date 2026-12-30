@@ -4,6 +4,7 @@
 #   bash docs/stories/xiyou-battle/archive.sh <out dir> [<work dir>]
 #
 #   battle.png          the finished picture: the original with 悟空's six hands on three staffs (finish.py)
+#   battle-by-the-book.png   the same with his yellow fur, his fangs and the cloud shoes (by_the_book.py): the one to use
 #   original.png        the picture as first drawn, and as the owner saw and chose it
 #   sheet-wukong.png, sheet-nezha.png   the two character sheets it was drawn from
 #
@@ -26,12 +27,18 @@ cp "$WORK/first/media/sheet-wukong.png" "$WORK/first/media/sheet-nezha.png" "$OU
 "$WORK/venv/bin/python" "$HERE/finish.py" "$OUT/original.png" \
   "$WORK/touched/media/keyframe-style-battle-touch1-3.png" "$OUT/battle.png"
 
-# the very picture that was looked at, pixel for pixel
-"$WORK/venv/bin/python" - "$OUT/battle.png" <<'EOF'
-import hashlib, sys
+"$WORK/venv/bin/python" "$HERE/by_the_book.py" "$OUT/battle.png" "$OUT/battle-by-the-book.png"
+
+# the very pictures that were looked at, pixel for pixel
+"$WORK/venv/bin/python" - "$OUT" <<'EOF'
+import hashlib, os, sys
 from PIL import Image
-have = hashlib.sha256(Image.open(sys.argv[1]).convert('RGB').tobytes()).hexdigest()
-want = '93d07a5ee88abadb6d39bf6df8b14131b7a7382af2b7eb2031ef20a56f4d6c93'
-print('battle.png: the picture that was looked at' if have == want else f'battle.png: other pixels ({have})')
-sys.exit(have != want)
+WANT = {'battle.png': '93d07a5ee88abadb6d39bf6df8b14131b7a7382af2b7eb2031ef20a56f4d6c93',
+        'battle-by-the-book.png': '404c28e814518ce18aa000067bb73e6c457ed9472e0f2ba8c485d1f464bed0fe'}
+bad = 0
+for name, want in WANT.items():
+    have = hashlib.sha256(Image.open(os.path.join(sys.argv[1], name)).convert('RGB').tobytes()).hexdigest()
+    print(f'{name}: ' + ('the picture that was looked at' if have == want else f'other pixels ({have})'))
+    bad += have != want
+sys.exit(bad)
 EOF
