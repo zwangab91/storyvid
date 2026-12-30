@@ -217,8 +217,7 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 | 20 | 难道，它要变成陆地了吗？" | F50 |
 | 21 | 扑通！ | ours: the sound, the third time |
 | 21 | 海面上，一个小小的圆圈，慢慢散开了。 | ours: the ring of ¶15 again |
-| 22 | 直到今天，海边的老人还给孩子们讲女娃的故事。 | ours: the telling; 直到今天 is the old book's 今猶 (F16), and 述异记 gives the tale as what the people of the shore say (海畔俗說) |
-| 22 | 孩子问："东海那么大，她填得平吗？" | F49; ours: a child asks it |
+| 22 | 直到今天，海边的孩子还会问老人："东海那么大，女娃填得平吗？" | F16 F49; ours: the children ask; 直到今天 is the old book's 今猶, which it says of her stones |
 | 22 | 老人望着海面说："填得平，填不平，她都会来。" | F9 F49 F55; ours: his words, 王建's and 韩愈's lines said for a child |
 | 23 | 太阳落山了，家家都在喊孩子回家。 | ours: the father's call of ¶5, in every house |
 | 23 | "来啦——"孩子们光着脚，跑过沙滩。 | ours: 女娃's own answer and bare feet (¶5, ¶6), in today's children |
@@ -232,7 +231,7 @@ fields), F41 (the crows behind her day in ¶16), F42 (the tide of ¶9), F43–F4
 
 ## Ours
 
-Of the 79 sentences, 30 are wholly ours, 29 are partly ours and 20 rest wholly on a book. Her own story is about eighty characters.
+Of the 78 sentences, 29 are wholly ours, 29 are partly ours and 20 rest wholly on a book. Her own story is about eighty characters.
 
 **The owner's test (2026-12-29):** an addition must be a natural extension of the old text, and must not feel artificial,
 rigid or invented for its own sake. Every sentence of ours was held to it, by us and by a fresh reader who was not told
@@ -256,9 +255,9 @@ our verdicts. What failed is gone (see "Gone since version 4"). What stays, the 
 7. **Her day** (¶16, ¶23, ¶24): out with a stone in the morning, home at dusk, calling. The call and the stones are the book's;
    the hours are ours. She falls into the water in 王建's poem; that she climbs out, dripping, onto the rock is ours.
 8. **The ending** (¶22 to ¶24, rewritten 2026-12-30: the owner found the old one 有点平淡, almost not complete). To this day the
-   old people by the sea tell children her story; a child asks whether she can ever fill the sea; 填得平，填不平，她都会来. Then the
+   children by the sea ask the old people whether she can ever fill it; 填得平，填不平，她都会来. Then the
    father's call in every house, today's children answering 来啦 with her bare feet, their footprints 有去的，也有回来的, and at
-   sunrise one small 扑通: 她又来了. What it rests on: 述异记 gives her tale as what the people of the shore say (海畔俗說); 今猶, she
+   sunrise one small 扑通: 她又来了. What it rests on: 今猶, she
    still carries stones today (F16); 王建's 高山未盡海未平 (F49); 韩愈's 豈計休無日，惟應盡此生 (F55), which is the old man's answer in
    a child's words. The old man, the child, the footprints and the sunrise are ours.
 9. **The likeness.** Black hair, patterned band and cold-red feet become the bird's look (F6). The bird's black
@@ -336,7 +335,7 @@ The first three make someone gentler, or a scene lighter, than the old text does
 5. **女娃 and 女娲.** The girl's name (nǚ wá) is one tone away from the goddess of our 女娲补天 (nǚ wā). The text says 小娃娃的娃,
    which tells the character, not the old meaning of the name (说文: 圜深目皃，或曰吳楚之閒謂好曰娃, deep round eyes, or a
    beautiful girl). The video description should say she is the Flame Emperor's daughter, not the goddess.
-6. **Length.** storylen gives about 401 s, a film of about 5.8 minutes; the ending of 2026-12-30 added about 33 s.
+6. **Length.** storylen gives about 399 s, a film of about 5.8 minutes; the ending of 2026-12-30 added about 31 s.
 7. **Her reason.** The book gives none: she carries wood and stones to fill the sea. The film says that she resents the sea, which
    did not let her go home (¶11, from 述异记 and 王建).
 
@@ -346,7 +345,8 @@ The first three make someone gentler, or a scene lighter, than the old text does
 time, and nothing anyone says about the size of the sea makes her stop; grief turns into a courage so quiet that we want
 to believe it can be done.
 
-**The ending.** The story reaches today, as Kuafu's does, and is told inside itself: an old man, children, the shore. But Kuafu is
+**The ending.** The story reaches today, as Kuafu's does, but nobody tells it in the film (a first version had 海边的老人还给孩子们讲女娃的故事, too
+near Kuafu's own line): a child asks an old man about her. But Kuafu is
 gone and is remembered; 精卫 is still flying, so there is no 人们就会想起. The old man makes a promise for her (她都会来) and the last
 line keeps it (她又来了). What hurt most, the footprints that only went in (¶8), is answered by today's children, whose footprints
 come back too; nobody points it out. Last picture: sunrise on a huge sea, a very small bird, one ring opening. Chosen blind
