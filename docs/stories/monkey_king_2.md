@@ -101,6 +101,7 @@ Part 2 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F66 | No weapon in his hands (the demon's guards say it, the same day) | 他也沒甚麼器械 … 赤手空拳 | 西遊記 第二回 |
 | F87 | The demon he will meet is three zhang tall, with a great blade in his hand | 腰廣十圍，身高三丈。手執一口刀 | 西遊記 第二回 |
 | F88 | The novel closes its chapters with the storyteller's formula | 畢竟不知怎生結果，居此界終始如何，且聽下回分解 | 西遊記 第二回 |
+| F89 | "It is hard, so hard!" "Nothing in the world is hard for one who sets his heart on it" | 世上無難事，只怕有心人 | 西遊記 第二回 |
 
 ## Characters
 
@@ -196,7 +197,9 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 | 12 | 又过了三年，祖师教他七十二般变化。 | F43, F44 |
 | 12 | 悟空自己学飞，飞了一顿饭的工夫，来回不到三里。 | F45 |
 | 12 | 祖师笑了："这不叫腾云，叫爬云！" | F46 |
-| 12 | 就传给他筋斗云：一个筋斗，十万八千里！ | F48, F49 |
+| 12 | "腾云好难，好难！" | F89 |
+| 12 | "世上无难事，只怕有心人。" | F89 |
+| 12 | 祖师就传给他筋斗云：一个筋斗，十万八千里！ | F48, F49 |
 | 13 | 夏天，师兄们说："变棵松树看看！" | F50, F51 |
 | 13 | 悟空摇身一变，真成了松树。 | F51 |
 | 13 | "好猴儿！好猴儿！"大家拍手大笑。 | F52 |
@@ -228,7 +231,7 @@ teaches all three schools (三家配合, ch. 2). The series draws him with a top
 
 ## Ours
 
-Of the 80 sentences, 65 are wholly from the book and 15 have something of ours in them, none an event that changes the
+Of the 82 sentences, 67 are wholly from the book and 15 have something of ours in them, none an event that changes the
 story. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the bow to the western sea (¶18) went, a ceremony just when his children have been stolen, and so did the word "red" on the shore (¶2). The
 three that matter most:
@@ -289,7 +292,8 @@ Smaller:
 - That the sweeping and the wood-gathering filled his spare time only (閑時, F29); the film gives one list.
 - The Master's 趕出去 when he hears how far the monkey has come; his scolding at midnight before he is glad; Wukong
   waking the others at dawn as if he had slept.
-- Wukong begging for the cloud, and the Master's 世上無難事，只怕有心人, which was in the first draft and was cut for length.
+- Wukong begging for the cloud on his knees. (The Master's 世上無難事，只怕有心人, cut for length at first, is back since
+  2026-12-30: ¶12, F89. The cloud is earned, not handed to him, and 心 is what the mountain's and the cave's names both spell.)
 - The name of the mountain, 靈臺方寸山, and the great stone tablet. The film names only the cave. (Both names are usually
   read as riddles for the heart, 心; the chapter does not explain them.)
 - 南贍部洲, the continent between the two seas.
@@ -316,10 +320,12 @@ What viewers may expect is from general knowledge; no film or series was looked 
   又拜又哭.
 - The pun 姓 / 性 is the book's own joke and works only by ear; the English caption explains it in half a sentence.
 - He takes a frightened man's clothes and the film does not scold him for it. The book does not either.
-- **Length**: 1,292 characters, about 418 s by `storylen.py`, over the 380 s aimed at.
+- **Length**: 1,318 characters, about 426 s by `storylen.py`, over the 380 s aimed at.
 
 ## Working notes
 
+- **For the pictures (¶11)**: at midnight a thin slanting moon with three stars beside it stands over the back door. Together they
+  draw the character 心, as the cave's name 斜月三星洞 does. Nobody says so.
 **Spirit**: a nobody born of a stone is given a name and a gift by a teacher he may never name. He keeps the
 silence. At the end: pride with an ache in it.
 

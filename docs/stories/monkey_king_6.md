@@ -288,6 +288,8 @@ In the pictures only: **no crown after the furnace**; every look marked `silent:
 
 ## Working notes
 
+- **For the recording**: real pauses round ¶14 and ¶16. He is one door from the throne, and nobody is with him; that is the
+  heart of the part, and it goes by fast.
 **Spirit**: nothing in Heaven can hold him, every fire only makes him harder, and at the Jade Emperor's door he has all the
 gods round him and not one monkey. At the end: exultation, then vertigo.
 

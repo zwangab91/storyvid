@@ -92,6 +92,8 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | F73 | The officers of the stables | 會聚了監丞、監副、典簿、力士、大小官員人等 | 西遊記 第四回 |
 | F74 | He sleeps the night through, his four captains and the troop around him | 四健將領眾圍護，不敢高聲 … 睡這一夜，還不醒來 | 西遊記 第三回 |
 | F76 | The novel closes its chapters with the storyteller's formula | 畢竟不知向後如何，且聽下回分解 | 西遊記 第四回 |
+| F77 | When he hears what his post is worth: they look down on him | 這般藐視老孫 | 西遊記 第四回 |
+| F78 | The Evening Star's verdict: he only knows how to talk, and does not know great from small | 那妖猴只知出言，不知大小 | 西遊記 第四回 |
 
 ## Characters
 
@@ -174,7 +176,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | 12 | "才半个月呀！" | F31 |
 | 12 | "天上一天，地上一年。" | F32 |
 | 12 | 悟空直摇手："羞死人！ | F63 |
-| 12 | 叫我养马！" | F63 |
+| 12 | 玉帝小看我，叫我养马！" | F63, F77 |
 | 13 | 两个独角鬼王，送来一件黄袍："大王这么大的本事，怎么能养马？ | F64, F33, F34 |
 | 13 | 就做个齐天大圣，有什么不行？" | F34 |
 | 13 | "好！好！好！" | F35 |
@@ -192,7 +194,8 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 | 16 | 两个人打得满天都是兵器。 | F43 |
 | 16 | 悟空拔下一根毫毛，变出一个假悟空，在前面打；真悟空跳到哪吒背后，一棒打中他的左胳膊。 | F44 |
 | 16 | 哪吒疼得转身就跑。 | F45 |
-| 17 | 玉帝还要派兵，太白金星又说："再打也是白费力气。 | F46, F66 |
+| 17 | 玉帝还要派兵，太白金星又说："那猴子只会说大话，不知道大小。 | F46, F78 |
+| 17 | 再打也是白费力气。 | F46, F66 |
 | 17 | 他要叫齐天大圣，就让他叫。 | F47 |
 | 17 | 不给事做，也不给工钱，哄住他就是了。" | F47; ours: 哄, taking up Wukong's own word (F30) |
 | 18 | 老头儿又把悟空接上天。 | F67 |
@@ -209,7 +212,7 @@ Part 4 of 7. What must stay the same across the parts is in `docs/stories/monkey
 
 ## Ours
 
-Of the 70 sentences, 52 are wholly from the book and 18 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
+Of the 71 sentences, 53 are wholly from the book and 18 have something of ours in them. On 2026-12-30 a fresh reader held every addition to the owner's test (a natural extension of the book, never stitched on):
 the star lords looking from the empty bottles to him (¶19) went, and the storyteller now says what the book says (加他個空銜 … 更不知官銜品從): he does
 not know that the name is empty; the stone went from ¶5, where a newcomer has never heard of it; and Heaven sends its soldiers because
 he has run away (¶14, F36), as in the book. What stays, the largest first:
@@ -278,7 +281,7 @@ What is dropped, and why nothing that stays is changed by it.
 - He strikes with a trick, from behind. It is the book's, and the film tells it straight.
 - **The troop.** Many of the monkeys stop ageing here (¶5), and in Part 6 many are caught. No part says what becomes of them; the
   book does, in ch. 28 (the series file, §4).
-- **Length**: 1,315 characters, about 425 s by `storylen.py` (6.2 min), over the 360 to 380 s aimed at.
+- **Length**: 1,336 characters, about 432 s by `storylen.py` (6.3 min), over the 360 to 380 s aimed at.
 
 ## Working notes
 

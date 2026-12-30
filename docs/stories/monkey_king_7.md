@@ -81,6 +81,7 @@ Part 7 of 7, and for now the last. What must stay the same across the parts is i
 | F62 | He can speak; his body cannot move | 口能言，身不能動 | 西遊記 第八回 |
 | F63 | Five hundred years on he complains that the Buddha tricked him, and begs 觀音 for a way out | 如來哄了我，把我壓在此山，五百餘年了，不能展掙。萬望菩薩方便一二，救我老孫一救 | 西遊記 第八回 |
 | F64 | The monkeys of the mountain live on without him, about a thousand of them; when he comes back they run up: is the Great Sage home today? | 跳出七八個小猴，一擁上前，圍住叩頭。高叫道：「大聖爺爺，今日來家了？」…群猴道：「老者小者，只有千把。」 | 第二十八回 |
+| F65 | Before the Buddha: the strong should be honoured, so it should be given to me | 強者為尊該讓我，英雄只此敢爭先 | 西遊記 第七回 |
 
 ## Characters
 
@@ -129,7 +130,7 @@ him, no sunset: see Not what people remember.
 | 2 | 大圣收了法术，又是那个小小的猴子，气呼呼地问："你是谁？ | F6, F7 |
 | 2 | 敢来管我！" | F7 |
 | 3 | "你为什么这样闹？" | F50 |
-| 3 | "我要天宫！ | F9 |
+| 3 | "谁的本事大，天宫就该归谁！ | F65 |
 | 3 | 叫玉帝搬出去，让给我！" | F9 |
 | 3 | "玉帝修行了一千七百五十劫，一劫是十二万九千六百年。 | F10 |
 | 3 | 你算算，一共多少年？" | F10 |
@@ -254,10 +255,13 @@ his pity is kept.
   monkeys left (ch. 28); the film does not say so.
 - The monkey pee stays: it is the book's best joke. It is told, and drawn from behind.
 - If the series goes on, the next film can open on this hand.
-- **Length**: 1,135 characters, about 367 s by `storylen.py`.
+- **Length**: 1,143 characters, about 370 s by `storylen.py`.
 
 ## Working notes
 
+- **Before the pictures of ¶15 to ¶17**: one web essay says that the 1986 television series has a child bring him a peach under
+  the mountain. Ours grows from the greens-picker of chapter 14. Nobody here has seen those scenes: look before designing ours,
+  so that nothing resembles them.
 **Spirit**: he could leap to the end of the sky and not out of one open hand; what is left him is a hand held out of the
 stone, and a promise he has not heard. At the end: stillness, a sore heart, and hope.
 

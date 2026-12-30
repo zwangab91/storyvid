@@ -200,7 +200,7 @@ like a lamp once he owns it.
 | 13 | "再细些更好。" | F45 |
 | 13 | 它真的又细了。 | F45 |
 | 14 | 悟空拿出来一看，两头是金箍，中间是黑铁，名叫如意金箍棒，重一万三千五百斤。 | F46, F47 |
-| 14 | "好宝贝，果然如意！" | F48; ours: said aloud, and sure of it (in the book he thinks "it must") |
+| 14 | "好宝贝！想短就短，想细就细，果然如意！" | F48; ours: said aloud, and sure of it (in the book he thinks "it must"); and what 如意 means, in passing, from what it has just done |
 | 15 | 他耍起棒来，乌龟缩脖子，鱼虾藏脑袋。 | F49 |
 | 15 | 悟空坐下不走了："还少一身衣裳，来配这宝贝。" | F50, F51 |
 | 15 | "没有。" | F74 |
@@ -255,7 +255,7 @@ Words:
 - The gibbon speaks for the four old monkeys (¶9); the wife speaks without her daughter, and says 在等他, "waiting for him", where
   the book has "due to appear, and to meet this sage" (¶12).
 - 开口就要兵器 (¶11): blunter than the book's polite request.
-- 好宝贝，果然如意！ said aloud (¶14); the hugging and pushing (¶18).
+- 好宝贝！想短就短，想细就细，果然如意！ said aloud (¶14); the hugging and pushing (¶18).
 
 ## Left out
 
@@ -307,7 +307,7 @@ Nothing that remains changes its cause or its order, except where a line says so
    height. We draw it a little taller than he is, in every part. Is that all right?
 4. **The feasts.** The book has one after the demon's defeat (left out) and one, with drums and gongs, after the giant (¶21).
 5. **The moon.** That he really reaches it is ours.
-6. **Length**: 1,325 characters, about 429 s by `storylen.py`.
+6. **Length**: 1,335 characters, about 432 s by `storylen.py`.
 
 ## Working notes
 
