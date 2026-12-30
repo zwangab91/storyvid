@@ -147,6 +147,8 @@ that what is said about the cuts can be checked.
 | F120 | The clock in Grandmother's room said tick, tock | og Uhret sagde: “dik! dik!” og Viseren dreiede | 7th story |
 | F121 | The robber girl's reindeer stood tied | et Rensdyr, der havde en blank Kobberring om Halsen og var bundet | 5th story |
 | F122 | The Snow Queen's garden begins two miles from the wise woman's house, and there the bush stands | To Mile herfra begynder Sneedronningens Have, derhen kan Du bære den lille Pige | 6th story |
+| F123 | He comes with a big burning-glass and looks at the snowflakes: much more interesting than the real flowers, and not one fault in them, if only they do not melt | det er meget interessantere end med de virkelige Blomster! og der er ikke en eneste Feil ved dem, de ere ganske akkurate, naar de blot ikke smelte! | 2nd story |
+| F124 | Kay lays the ice game of reason; in his eyes the figures are of the very highest importance: that is the grain of glass in his eye | for hans Øine vare Figurerne ganske udmærkede og af den allerhøieste Vigtighed; det gjorde det Glaskorn, der sad ham i Øiet! | 7th story |
 
 ## Characters
 
@@ -227,8 +229,10 @@ has been checked against a period source.
 | 7 | And that rose is worm-eaten!" | F24 |
 | 7 | He tore it off. | F24 |
 | 7 | He mocked everyone now, even Gerda. | F103, F104 |
-| 8 | When winter came, a great white sleigh drove round the square. | F25 |
-| 8 | Kay hitched his little sledge behind, and off they raced into the whirling snow. | F26, F27 |
+| 8 | When winter came, Kay held a magnifying glass over the snowflakes. | F123 |
+| 8 | "Much more interesting than real flowers! | F123 |
+| 8 | Not one fault in them, if only they don't melt!" | F123 |
+| 8 | Then he hitched his little sledge behind a great white sleigh, and off they raced into the whirling snow. | F25 F26 F27 |
 | 8 | Frightened, he tried to say the Lord's Prayer, but only his times tables came out. | F28, F97; ours: "came out", so that it is heard |
 | 9 | Then the sleigh stopped, and the driver stood up, tall and shining white, in a fur coat and cap all of snow. | F29 |
 | 9 | It was the Snow Queen. | F29 |
@@ -257,7 +261,7 @@ has been checked against a period source.
 | 14 | The woman drew him aside, so that Gerda should not hear. | F53 |
 | 14 | "I can give her no greater power than she has. | F54 |
 | 14 | See how people and animals all help her, and how far she has come on bare feet! | F54 |
-| 14 | It is in her heart. | F55, F98 |
+| 14 | It is in her heart, for she is a sweet, innocent child. | F55, F98 |
 | 14 | Take her to the bush with red berries, where the Snow Queen's garden begins, and hurry back. | F108, F122 |
 | 14 | Only she can get the glass out of Kay." | F109 |
 | 15 | At the bush the reindeer kissed her, weeping, and turned back, and she stood barefoot in the terrible cold. | F56, F57 |
@@ -265,9 +269,9 @@ has been checked against a period source.
 | 16 | Gerda said the Lord's Prayer, and her breath became bright little angels, with helmets and spears. | F59 |
 | 16 | They broke the snowflakes to pieces, and stroked her feet and hands, and on she went. | F60, F99 |
 | 17 | The Snow Queen's palace had a hundred halls, empty and shining. | F61 |
-| 17 | There sat Kay, blue with cold, fitting pieces of ice together like a puzzle. | F62, F63 |
+| 17 | There sat Kay, blue with cold, fitting pieces of ice together like a puzzle, and he thought nothing was so important. | F62, F63, F124 |
 | 17 | "Make the word Eternity," said the Snow Queen, "and you shall be free, and have the whole world and a pair of new skates." | F64 |
-| 17 | Then she flew off to the warm lands, to powder the volcanoes with snow. | F65, F119 |
+| 17 | Then she flew off to powder the volcanoes with snow. | F65, F119 |
 | 17 | He tried and tried, but he could not. | F63, F64 |
 | 18 | Gerda came in, and threw her arms round his neck. | F66 |
 | 18 | "Kay! | F66 |
@@ -300,7 +304,7 @@ has been checked against a period source.
 
 ## Ours
 
-7 of the 96 sentences have something of ours, and none is wholly ours. No event, person or ending is changed, and nobody
+7 of the 98 sentences have something of ours, and none is wholly ours. No event, person or ending is changed, and nobody
 has another's deed. Every spoken line is Andersen's, translated and in places shortened. The largest first:
 
 1. **Kay bends his head at Grandmother's door** (¶22), so that the eye sees what the book says in words: going through the
@@ -348,7 +352,7 @@ Gerda has a harder road, barefoot to the end.
   beckoning. The film first shows her when she stands up in the sleigh.
 - The picture book they are looking at when the clock strikes, and that they hold hands and kiss the roses (F19).
 - Two of the three roses, and the kick at the box (F24); how he plagues Grandmother, wearing spectacles to mimic her; the
-  snowflakes under a burning-glass. "He mocked everyone now, even Gerda" (F103, F104) stands for them. That the glass made
+  snowflakes under a burning-glass (back since 2026-12-30: ¶8, F123). "He mocked everyone now, even Gerda" (F103, F104) stands for them. That the glass made
   him do it is said by the order: the glass, then the mocking.
 - Kay trying to loosen his sledge, shouting, and nobody hearing. Only his fright is kept (F97). Without them he seems to go
   a little more willingly than in the book.
@@ -431,7 +435,7 @@ The book's side is quoted in the tables above; what "people remember" is general
 1. **Barefoot from the river on**, as the wise woman says of her in the book. The rug on the reindeer softens it, and the
    angels stroke her feet and hands, so that she feels the cold less (F99, ¶16).
 2. **Two stories cut nearly whole**: the garden of the woman who could conjure, and the crow with the prince and princess.
-   Keeping either would add about a minute. The film is about 487 s of reading (1,044 words, `storylen.py`),
+   Keeping either would add about a minute. The film is about 501 s of reading (1,075 words, `storylen.py`),
    about 7.1 minutes: one of the three longest of this round.
 3. **The prayer, the angels, the hymn and the Bible verse stay**, in plain words, because the plot turns on them.
 4. **The name Kay**: Danish Kay sounds like "kai" (rhymes with "my"); an English narrator will say "kay". Choose one before
@@ -445,7 +449,7 @@ The book's side is quoted in the tables above; what "people remember" is general
 - **Ending**: nothing at home has changed but they. The chairs they sat on, the rose that was torn off, the hymn they sang
   without understanding. Last words Andersen's own: summer, warm and blessed summer, against all the snow.
 - **Register**: Andersen, lyrical and close; seasons as feeling; small jokes left dry (the spinach, the skates). The meaning
-  is said once, by the wise woman ("That power is in her heart, for she is an innocent child"), and
+  is said once, by the wise woman ("It is in her heart, for she is a sweet, innocent child"), and
   once by the verse at the end.
 - **Plants and payoffs**
 
@@ -455,10 +459,11 @@ The book's side is quoted in the tables above; what "people remember" is general
   | ¶3 two little chairs, the arch of roses | ¶23 the same chairs, roses in at the window |
   | ¶4 "Let her come!", "she'll melt" | ¶19 Gerda's tears melt the ice, not the stove; ¶20 "Let the Snow Queen come home now!" |
   | ¶6 the hymn, sung | ¶19 begun again in the ice; ¶24–25 understood |
+  | ¶8 snowflakes better than real flowers, "if only they don't melt" | ¶19 her tears melt the ice in his heart; ¶23 roses in at the window |
   | ¶8 he cannot say the Lord's Prayer | ¶16 she says it |
   | ¶9 the Snow Queen's kiss, and he forgets | ¶20 he knows Gerda: "And where have I been?" |
   | ¶11 the red shoes given to the river | ¶12 and ¶14 "on bare feet"; ¶15 "barefoot in the terrible cold" |
-  | ¶14 "an innocent child" | ¶23 "Unless you become like children"; ¶26 children at heart |
+  | ¶14 "a sweet, innocent child" | ¶23 "Unless you become like children"; ¶26 children at heart |
   | ¶17 "and you shall be free" | ¶20 Kay was free |
 
 - **For the storyboard**: Kay and Gerda need child sheets and separate grown-up sheets; the grown-ups appear only from

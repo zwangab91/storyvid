@@ -147,7 +147,7 @@ None of them may look like a figure from a studio film, television version or st
 | 3 | "But there is one strange thing about it," they said. | F7; ours: their claim in direct speech |
 | 3 | "Anyone who is not fit for his job cannot see it. | F7; ours: the same |
 | 3 | And anyone who is unforgivably stupid cannot see it either." | F7; ours: the same |
-| 4 | "In clothes like that, I could tell the clever from the stupid!" thought the Emperor. | F8 |
+| 4 | "In clothes like that, I could see who is not fit for his job, and tell the clever from the stupid!" thought the Emperor. | F8 |
 | 4 | And he gave them a great deal of money. | F9 |
 | 5 | They set up two looms, and pretended to weave. | F10 |
 | 5 | There was nothing on the looms at all. | F10 |
@@ -198,10 +198,10 @@ None of them may look like a figure from a studio film, television version or st
 | 18 | Off came all his fine clothes, and in front of the great mirror, piece by piece, the swindlers dressed him in nothing. | F40, F41 |
 | 18 | "What a perfect fit!" said all his gentlemen, and he turned round and round, as if he saw it. | F41, F42, F44 |
 | 19 | Two chamberlains felt along the floor for the long train of his coat, and walked after him, holding up the air. | F45, F46; ours: that they are two |
-| 20 | Then the Emperor walked out in the great procession, under his splendid canopy, in his new clothes. | F46 |
+| 20 | Then the Emperor walked out in the great procession, under his splendid canopy. | F46 |
 | 20 | "How marvellous the Emperor's new clothes are!" said everyone in the street and at the windows. | F46 |
-| 20 | Nobody could see a thing, and nobody said so. | F47 |
-| 20 | None of his clothes had ever been such a success. | F47 |
+| 20 | Nobody could see a thing, and nobody said so, for anyone who said so must be very stupid, or not fit for his job. | F47 |
+| 20 | None of the Emperor's clothes had ever been such a success. | F47 |
 | 21 | "But he hasn't got any clothes on," said a little child. | F48 |
 | 22 | "Good heavens, listen to this innocent child!" said the father. | F49 |
 | 22 | And one neighbour whispered to the next what the child had said. | F49 |
@@ -266,8 +266,8 @@ What else is not told:
   undress (F40).
 - That the grand gentlemen come with him in the morning (F37). They speak in ¶18, so the picture shows them from ¶17.
 - The Chief Master of Ceremonies, and the Emperor's "I am ready" (F43, F44). The canopy he announces is there in ¶20.
-- The crowd's praise of the train and the fit (F46). Why nobody in the crowd speaks, because he would be unfit or very stupid
-  (F47): ¶3 and ¶7 have said it.
+- The crowd's praise of the train and the fit (F46). (Why nobody in the crowd speaks, F47, is back since
+  2026-12-30: without it the people in the street seem wiser than the ministers.)
 - "Røst": in the book the father bids them hear the *voice* of the innocent (F49).
 - Andersen's other changes for 1850, among them the train tied on round his waist, and the whisper quoted.
 

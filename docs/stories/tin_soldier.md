@@ -200,7 +200,8 @@ seen from down where he is.
 | 12 | He hasn't shown his passport!" | F47 |
 | 13 | Where the plank ended, the gutter plunged into a canal. | F48 |
 | 13 | To him it was a great waterfall. | F48 |
-| 13 | He never blinked. | F49 |
+| 13 | The poor tin soldier held himself as stiff as he could. | F49 |
+| 13 | Nobody was going to say that he had blinked. | F49 |
 | 13 | The boat spun three or four times, filled to the brim, and the water closed over his head. | F50, F51 |
 | 14 | "Now I shall never see the little dancer again," he thought. | F52; ours: that he says it to himself in words (the book: he thought of her, "whom he should never see again") |
 | 14 | Then the paper came apart, and a great fish swallowed him. | F53 |
@@ -213,7 +214,7 @@ seen from down where he is.
 | 17 | How strange the world can be! | F59 |
 | 17 | It was the very same room, the same children, and there was the little dancer, still on one leg, her spangle shining. | F14, F60, F61; ours: that her spangle is shining now, before the fire |
 | 17 | She was steadfast too. | F61 |
-| 18 | The tin soldier nearly wept tears of tin, but that would not have been proper. | F62 |
+| 18 | It touched the tin soldier so much that he nearly wept tears of tin, but that would not have been proper. | F62 |
 | 18 | He looked at her, and she looked at him, and neither said a word. | F63 |
 | 19 | Then one of the little boys threw him straight into the stove, and gave no reason at all. | F64 |
 | 19 | It must have been the troll's doing. | F65 |
@@ -231,7 +232,7 @@ seen from down where he is.
 
 ## Ours
 
-Of the 77 sentences, 70 rest wholly on the book and 7 have something of ours; none is wholly ours. No event and no cause
+Of the 78 sentences, 71 rest wholly on the book and 7 have something of ours; none is wholly ours. No event and no cause
 is added, and the film ends where Andersen does. The largest first:
 
 1. **"Now I shall never see the little dancer again," he thought** (¶14). The book says that he thought of her, "whom he
@@ -250,13 +251,11 @@ is added, and the film ends where Andersen does. The largest first:
 
 ## Left out
 
-All for length (the Danish has about 1,470 words, the film 874). Nothing that remains has another cause or another order,
-but three cuts shade someone a little:
+All for length (the Danish has about 1,470 words, the film 897). Nothing that remains has another cause or another order,
+but two cuts shade someone a little:
 
 - **The troll sounds more like a real goblin than the book's.** "Det var saadant et Kunststykke" (it was a trick box, F25)
   is not said. The lid, the missing snuff and the picture must show that he is a pop-up toy.
-- **The tin soldier seems more fearless.** In the book he holds himself as stiff as he can, for "nobody shall say of him
-  that he blinked" (F49), and the roar ahead "could well frighten a brave man". The film says only "He never blinked."
 - **He is not called modest.** In the book everyone wants to see the remarkable man who has travelled in a fish, "but the
   tin soldier was not at all proud".
 
@@ -278,8 +277,7 @@ What is not told:
   shall never see the little dancer again": *And in his ears rang an old song: "Danger, danger, warrior! Death you
   must endure."* (about 7 s more).
 - **The fish:** the flash like lightning; the market by name; the big knife.
-- **At the end:** the toys and the castle on the table again; that the sight of her "moved the tin soldier" (F62: his tears
-  say it); the sylph she flies like (the picture would draw a fairy).
+- **At the end:** the toys and the castle on the table again; the sylph she flies like (the picture would draw a fairy).
 
 ## Not what people remember
 
@@ -311,7 +309,7 @@ What is not told:
    show his face, so that the film doesn't say either.
 5. **His uniform.** The book gives only red and blue, a cap and a bayonet. The cut (red coat, blue collar, white belts, a
    shako) is our guess, and no source has been found for it yet.
-6. **Length.** 874 words, about 408 s read aloud, a film of about 6 minutes: some 30 s over the usual 380 s.
+6. **Length.** 897 words, about 418 s read aloud, a film of about 6 minutes: some 40 s over the usual 380 s.
 
 ## Working notes
 

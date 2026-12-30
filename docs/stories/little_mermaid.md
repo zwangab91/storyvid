@@ -147,6 +147,8 @@ Nothing else was used: no film, stage version, picture book or modern retelling.
 | F125 | The girl who found him belongs to the holy temple | hun hører det hellige Tempel til | da.txt |
 | F126 | His parents require the journey | mine Forældre forlange det | da.txt |
 | F127 | The bells rang in the big white building, and many young girls came through the garden | Nu ringede Klokkerne i den store hvide Bygning, og der kom mange unge Piger gjennem Haven | da.txt |
+| F128 | On the wedding night she dances as beautifully as never before; the knives in her feet hurt less than her heart | aldrig havde hun dandset saa herligt; det skar som skarpe Knive i de fine Fødder, men hun følte det ikke; det skar hende smerteligere i Hjertet | the wedding |
+| F129 | For him she had left her people and her home and given her lovely voice, and he had no thought of it | for hvem hun havde forladt sin Slægt og sit Hjem, givet sin deilige Stemme og daglig lidt uendelige Qvaler, uden at han havde Tanke derom | the wedding |
 
 ## Characters
 
@@ -263,7 +265,9 @@ the prince's black (F21).
 | 13 | "It is you!" he cried. | F73 |
 | 13 | The little mermaid kissed his hand, and felt her heart breaking. | F74 |
 | 14 | The wedding bells rang. | F75 |
-| 14 | That night she stood on the quiet ship, waiting for the sun that would be her death. | F76, F77 |
+| 14 | That night on the ship she danced more beautifully than ever, and her heart hurt more than her feet. | F76 F128 |
+| 14 | For him she had left her home and given her voice, and he never knew. | F129 |
+| 14 | Then all was quiet, and she stood waiting for the sun that would be her death. | F77 |
 | 14 | Up came her sisters. | F78 |
 | 14 | Their long hair was gone. | F78 |
 | 14 | "We gave it to the witch for this knife," they said. | F79 |
@@ -281,7 +285,8 @@ the prince's black (F21).
 | 17 | She had a body like theirs, rising out of the foam. | F89 |
 | 18 | "Who are you?" she asked, and she had a voice again. | F90; ours: the prince's question of ¶11, for the book's "To whom am I coming?" |
 | 18 | "We are the daughters of the air," they said. | F91 |
-| 18 | "We have no souls either, but with three hundred years of good deeds we can make our own. | F91, F116 |
+| 18 | "We have no souls either, but no one has to give us one. | F91 |
+| 18 | With three hundred years of good deeds we can make our own. | F91, F116 |
 | 18 | We blow cool winds over the hot lands, and carry the scent of flowers. | F92 |
 | 18 | You tried with your whole heart, and suffered, and you have risen to us. | F93 |
 | 18 | Now you can make yours." | F93 |
@@ -298,7 +303,7 @@ the prince's black (F21).
 
 ## Ours
 
-11 of the 93 sentences have something of ours, none of them wholly by the count of the Lines table; the two in the last
+11 of the 96 sentences have something of ours, none of them wholly by the count of the Lines table; the two in the last
 paragraph are ours in all but their materials. The largest first:
 
 1. **The last two sentences** (¶21): "The little mermaid may be flying still. Now and then a little breeze comes in at the
@@ -375,10 +380,9 @@ In the book's order:
 - **The voyage and the city**: that people say he is to marry;
   that he does not want the princess before he sees her; his talk of the deep, the night at the rail, the cabin boy; the
   feasts, and the princess who is long in coming; "you will be glad for my happiness".
-- **The wedding**: the bishop, the lamps, the bride's train in her hands; the ship lit up as on the first night, and
-  her last and most beautiful dance, when the knives do not hurt because her heart hurts more; the endless night
-  without thought or dream that waits for one with no soul. The hardest cut; the first scene to put back if the film may be
-  longer.
+- **The wedding**: the bishop, the lamps, the bride's train in her hands; the ship lit up as on the first night; the endless night
+  without thought or dream that waits for one with no soul. (Her last and most beautiful dance, and that he had no thought of
+  what she gave, were cut too; they are back since 2026-12-30: ¶14, F128, F129.)
 - **In the sisters' speech**: the warm blood on her feet that would make the tail grow; the grandmother's hair fallen
   out from grief.
 - **The waves shining red** like drops of blood where the knife falls, and **her last look at the prince** (F85).
@@ -419,7 +423,7 @@ In the book's order:
 3. **The naughty child is told** (¶20), as in the book. It is the part that scolds; many tellings drop it. Without it the
    three hundred years could only grow shorter.
 4. **Her hair**: the book gives no colour and the text no longer does. The sheet proposes pale sand-gold, never red.
-5. **Length**: about 491 s (1,054 words), a film of about 7.1 minutes, the longest of this round. To bring it to 6.4: strike
+5. **Length**: about 510 s (1,094 words), a film of about 7.4 minutes, the longest of this round. To bring it to 6.4: strike
    her nights in the sea with her sisters' song (¶12), "Up there they think a fish's tail is ugly" (¶7) and the storm's
    "For a moment she was glad" (¶4). Each is the book's own.
 
